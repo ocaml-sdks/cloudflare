@@ -6,13 +6,17 @@ module Policy_set_policy = struct
   type t = { enforce : bool; policy_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy_set_policy" (fun enforce policy_id ->
-        { enforce; policy_id })
-    |> Jsont.Object.mem "enforce" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enforce)
-    |> Jsont.Object.mem "policy_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy_set_policy" (fun enforce policy_id ->
+             { enforce; policy_id })
+        |> Jsont.Object.mem "enforce"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enforce)
+        |> Jsont.Object.mem "policy_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.policy_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enforce ~policy_id () = { enforce; policy_id }
 end
@@ -31,62 +35,64 @@ module Policy_set = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy_set"
-      (fun
-        created_at
-        description
-        exclude_workload_ids
-        id
-        include_workload_ids
-        name
-        policies
-        tags
-        updated_at
-      ->
-        {
-          created_at;
-          description;
-          exclude_workload_ids;
-          id;
-          include_workload_ids;
-          name;
-          policies;
-          tags;
-          updated_at;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "exclude_workload_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.exclude_workload_ids)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "include_workload_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.include_workload_ids)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "policies"
-         (Jsont.option (Jsont.list Policy_set_policy.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.policies)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy_set"
+           (fun
+             created_at
+             description
+             exclude_workload_ids
+             id
+             include_workload_ids
+             name
+             policies
+             tags
+             updated_at
+           ->
+             {
+               created_at;
+               description;
+               exclude_workload_ids;
+               id;
+               include_workload_ids;
+               name;
+               policies;
+               tags;
+               updated_at;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "exclude_workload_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.exclude_workload_ids)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "include_workload_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.include_workload_ids)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "policies"
+             (Jsont.option (Jsont.list Policy_set_policy.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.policies)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?description ?exclude_workload_ids ?(id = "")
       ?include_workload_ids ~name ?policies ~tags ?updated_at () =
@@ -119,7 +125,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -129,21 +137,27 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Policy_set_policy_input = struct
   type t = { enforce : bool option; policy_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy_set_policy_input" (fun enforce policy_id ->
-        { enforce; policy_id })
-    |> Jsont.Object.mem "enforce" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enforce)
-    |> Jsont.Object.mem "policy_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy_set_policy_input"
+           (fun enforce policy_id -> { enforce; policy_id })
+        |> Jsont.Object.mem "enforce" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enforce)
+        |> Jsont.Object.mem "policy_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.policy_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enforce ~policy_id () = { enforce; policy_id }
 end
@@ -159,45 +173,47 @@ module Create_policy_set_input_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_policy_set_input_body"
-      (fun
-        description
-        exclude_workload_ids
-        include_workload_ids
-        name
-        policies
-        tags
-      ->
-        {
-          description;
-          exclude_workload_ids;
-          include_workload_ids;
-          name;
-          policies;
-          tags;
-        })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "exclude_workload_ids"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_workload_ids)
-    |> Jsont.Object.mem "include_workload_ids"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_workload_ids)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "policies"
-         (Jsont.option (Jsont.list Policy_set_policy_input.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.policies)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_policy_set_input_body"
+           (fun
+             description
+             exclude_workload_ids
+             include_workload_ids
+             name
+             policies
+             tags
+           ->
+             {
+               description;
+               exclude_workload_ids;
+               include_workload_ids;
+               name;
+               policies;
+               tags;
+             })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "exclude_workload_ids"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_workload_ids)
+        |> Jsont.Object.mem "include_workload_ids"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_workload_ids)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "policies"
+             (Jsont.option (Jsont.list Policy_set_policy_input.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.policies)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?exclude_workload_ids ?include_workload_ids ~name
       ?policies ?tags () =
@@ -224,45 +240,47 @@ module Update_policy_set_input_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_policy_set_input_body"
-      (fun
-        description
-        exclude_workload_ids
-        include_workload_ids
-        name
-        policies
-        tags
-      ->
-        {
-          description;
-          exclude_workload_ids;
-          include_workload_ids;
-          name;
-          policies;
-          tags;
-        })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "exclude_workload_ids"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_workload_ids)
-    |> Jsont.Object.mem "include_workload_ids"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_workload_ids)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "policies"
-         (Jsont.option (Jsont.list Policy_set_policy_input.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.policies)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_policy_set_input_body"
+           (fun
+             description
+             exclude_workload_ids
+             include_workload_ids
+             name
+             policies
+             tags
+           ->
+             {
+               description;
+               exclude_workload_ids;
+               include_workload_ids;
+               name;
+               policies;
+               tags;
+             })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "exclude_workload_ids"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_workload_ids)
+        |> Jsont.Object.mem "include_workload_ids"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_workload_ids)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "policies"
+             (Jsont.option (Jsont.list Policy_set_policy_input.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.policies)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?exclude_workload_ids ?include_workload_ids ~name
       ?policies ?tags () =
@@ -282,10 +300,12 @@ module Deleted_result = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end

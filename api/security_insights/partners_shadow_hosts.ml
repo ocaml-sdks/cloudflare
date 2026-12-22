@@ -16,8 +16,10 @@ module Partner_entitlement = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Partner_entitlement" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Partner_entitlement" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Shadow_host_criticality = struct
@@ -40,8 +42,10 @@ module Shadow_host_criticality = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Shadow_host_criticality" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Shadow_host_criticality" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Shadow_host = struct
@@ -55,41 +59,45 @@ module Shadow_host = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Shadow_host"
-      (fun
-        criticality
-        discovered_at
-        hosting_provider
-        hostname
-        ip_address
-        issue_count
-      ->
-        {
-          criticality;
-          discovered_at;
-          hosting_provider;
-          hostname;
-          ip_address;
-          issue_count;
-        })
-    |> Jsont.Object.mem "criticality" Shadow_host_criticality.jsont
-         ~enc:(fun (r : t) -> r.criticality)
-    |> Jsont.Object.mem "discovered_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discovered_at)
-    |> Jsont.Object.mem "hosting_provider"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.hosting_provider)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "ip_address"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "issue_count" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Shadow_host"
+           (fun
+             criticality
+             discovered_at
+             hosting_provider
+             hostname
+             ip_address
+             issue_count
+           ->
+             {
+               criticality;
+               discovered_at;
+               hosting_provider;
+               hostname;
+               ip_address;
+               issue_count;
+             })
+        |> Jsont.Object.mem "criticality" Shadow_host_criticality.jsont
+             ~enc:(fun (r : t) -> r.criticality)
+        |> Jsont.Object.mem "discovered_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discovered_at)
+        |> Jsont.Object.mem "hosting_provider"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hosting_provider)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "ip_address"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ip_address)
+        |> Jsont.Object.mem "issue_count"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~criticality ?discovered_at ~hosting_provider ~hostname ~ip_address
       ?issue_count () =
@@ -113,24 +121,27 @@ module List_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result"
-      (fun collection_truncated domain entitlement items total_count ->
-        { collection_truncated; domain; entitlement; items; total_count })
-    |> Jsont.Object.mem "collection_truncated"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.collection_truncated)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "entitlement" Partner_entitlement.jsont
-         ~enc:(fun (r : t) -> r.entitlement)
-    |> Jsont.Object.mem "items"
-         (Cloudflare_runtime.lenient [] (Jsont.list Shadow_host.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "total_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result"
+           (fun collection_truncated domain entitlement items total_count ->
+             { collection_truncated; domain; entitlement; items; total_count })
+        |> Jsont.Object.mem "collection_truncated"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.collection_truncated)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "entitlement" Partner_entitlement.jsont
+             ~enc:(fun (r : t) -> r.entitlement)
+        |> Jsont.Object.mem "items"
+             (Cloudflare_runtime.lenient [] (Jsont.list Shadow_host.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "total_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~collection_truncated ~domain ~entitlement ~items ~total_count () =
     { collection_truncated; domain; entitlement; items; total_count }

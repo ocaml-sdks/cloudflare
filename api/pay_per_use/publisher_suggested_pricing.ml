@@ -11,21 +11,23 @@ module Ppu_publisher_suggested_price = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_suggested_price"
-      (fun content_type description price_usd_microcents unit ->
-        { content_type; description; price_usd_microcents; unit })
-    |> Jsont.Object.mem "content_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.price_usd_microcents)
-    |> Jsont.Object.mem "unit" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.unit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_suggested_price"
+           (fun content_type description price_usd_microcents unit ->
+             { content_type; description; price_usd_microcents; unit })
+        |> Jsont.Object.mem "content_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "price_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.price_usd_microcents)
+        |> Jsont.Object.mem "unit" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.unit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content_type ?description ~price_usd_microcents ~unit () =
     { content_type; description; price_usd_microcents; unit }
@@ -35,14 +37,16 @@ module Ppu_publisher_suggested_pricing = struct
   type t = { prices : Ppu_publisher_suggested_price.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_suggested_pricing" (fun prices ->
-        { prices })
-    |> Jsont.Object.mem "prices"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ppu_publisher_suggested_price.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.prices)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_suggested_pricing" (fun prices ->
+             { prices })
+        |> Jsont.Object.mem "prices"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ppu_publisher_suggested_price.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.prices)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~prices () = { prices }
 end

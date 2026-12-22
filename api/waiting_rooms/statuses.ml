@@ -25,7 +25,9 @@ module Status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result = struct
@@ -38,37 +40,41 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun
-        estimated_queued_users
-        estimated_total_active_users
-        event_id
-        max_estimated_time_minutes
-        status
-      ->
-        {
-          estimated_queued_users;
-          estimated_total_active_users;
-          event_id;
-          max_estimated_time_minutes;
-          status;
-        })
-    |> Jsont.Object.mem "estimated_queued_users" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.estimated_queued_users)
-    |> Jsont.Object.mem "estimated_total_active_users" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.estimated_total_active_users)
-    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event_id)
-    |> Jsont.Object.mem "max_estimated_time_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_estimated_time_minutes)
-    |> Jsont.Object.mem "status" (Jsont.option Status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun
+             estimated_queued_users
+             estimated_total_active_users
+             event_id
+             max_estimated_time_minutes
+             status
+           ->
+             {
+               estimated_queued_users;
+               estimated_total_active_users;
+               event_id;
+               max_estimated_time_minutes;
+               status;
+             })
+        |> Jsont.Object.mem "estimated_queued_users" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.estimated_queued_users)
+        |> Jsont.Object.mem "estimated_total_active_users"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.estimated_total_active_users)
+        |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event_id)
+        |> Jsont.Object.mem "max_estimated_time_minutes"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.max_estimated_time_minutes)
+        |> Jsont.Object.mem "status" (Jsont.option Status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?estimated_queued_users ?estimated_total_active_users ?event_id
       ?max_estimated_time_minutes ?status () =

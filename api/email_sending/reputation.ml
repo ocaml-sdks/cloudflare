@@ -10,19 +10,21 @@ module Reputation_threshold = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Reputation_threshold"
-      (fun at_risk_at minimum_denominator warning_at ->
-        { at_risk_at; minimum_denominator; warning_at })
-    |> Jsont.Object.mem "at_risk_at"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.at_risk_at)
-    |> Jsont.Object.mem "minimum_denominator"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.minimum_denominator)
-    |> Jsont.Object.mem "warning_at"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.warning_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Reputation_threshold"
+           (fun at_risk_at minimum_denominator warning_at ->
+             { at_risk_at; minimum_denominator; warning_at })
+        |> Jsont.Object.mem "at_risk_at"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.at_risk_at)
+        |> Jsont.Object.mem "minimum_denominator"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.minimum_denominator)
+        |> Jsont.Object.mem "warning_at"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.warning_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~at_risk_at ~minimum_denominator ~warning_at () =
     { at_risk_at; minimum_denominator; warning_at }
@@ -37,19 +39,27 @@ module Reputation_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Reputation_policy"
-      (fun complaint customer_bounce spam_rejection suspension_after_hours ->
-        { complaint; customer_bounce; spam_rejection; suspension_after_hours })
-    |> Jsont.Object.mem "complaint" Reputation_threshold.jsont
-         ~enc:(fun (r : t) -> r.complaint)
-    |> Jsont.Object.mem "customer_bounce" Reputation_threshold.jsont
-         ~enc:(fun (r : t) -> r.customer_bounce)
-    |> Jsont.Object.mem "spam_rejection" Reputation_threshold.jsont
-         ~enc:(fun (r : t) -> r.spam_rejection)
-    |> Jsont.Object.mem "suspension_after_hours"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.suspension_after_hours)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Reputation_policy"
+           (fun
+             complaint customer_bounce spam_rejection suspension_after_hours ->
+             {
+               complaint;
+               customer_bounce;
+               spam_rejection;
+               suspension_after_hours;
+             })
+        |> Jsont.Object.mem "complaint" Reputation_threshold.jsont
+             ~enc:(fun (r : t) -> r.complaint)
+        |> Jsont.Object.mem "customer_bounce" Reputation_threshold.jsont
+             ~enc:(fun (r : t) -> r.customer_bounce)
+        |> Jsont.Object.mem "spam_rejection" Reputation_threshold.jsont
+             ~enc:(fun (r : t) -> r.spam_rejection)
+        |> Jsont.Object.mem "suspension_after_hours"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.suspension_after_hours)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~complaint ~customer_bounce ~spam_rejection ~suspension_after_hours
       () =
@@ -74,8 +84,10 @@ module Sending_reputation_properties_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sending_reputation_properties_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sending_reputation_properties_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Sending_reputation_properties = struct
@@ -88,26 +100,35 @@ module Sending_reputation_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sending_reputation_properties"
-      (fun active_policy evaluated_at grace_started_at status status_since ->
-        { active_policy; evaluated_at; grace_started_at; status; status_since })
-    |> Jsont.Object.mem "active_policy" Reputation_policy.jsont
-         ~enc:(fun (r : t) -> r.active_policy)
-    |> Jsont.Object.mem "evaluated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.evaluated_at)
-    |> Jsont.Object.mem "grace_started_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.grace_started_at)
-    |> Jsont.Object.mem "status" Sending_reputation_properties_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_since"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_since)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sending_reputation_properties"
+           (fun
+             active_policy evaluated_at grace_started_at status status_since ->
+             {
+               active_policy;
+               evaluated_at;
+               grace_started_at;
+               status;
+               status_since;
+             })
+        |> Jsont.Object.mem "active_policy" Reputation_policy.jsont
+             ~enc:(fun (r : t) -> r.active_policy)
+        |> Jsont.Object.mem "evaluated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.evaluated_at)
+        |> Jsont.Object.mem "grace_started_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.grace_started_at)
+        |> Jsont.Object.mem "status" Sending_reputation_properties_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "status_since"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_since)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~active_policy ?evaluated_at ?grace_started_at ~status ?status_since
       () =

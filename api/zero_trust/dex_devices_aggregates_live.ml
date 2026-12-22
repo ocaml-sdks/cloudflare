@@ -6,15 +6,17 @@ module Live_stat = struct
   type t = { unique_devices_total : float option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Live_stat" (fun unique_devices_total value ->
-        { unique_devices_total; value })
-    |> Jsont.Object.mem "uniqueDevicesTotal" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unique_devices_total)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Live_stat" (fun unique_devices_total value ->
+             { unique_devices_total; value })
+        |> Jsont.Object.mem "uniqueDevicesTotal" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unique_devices_total)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?unique_devices_total ?value () = { unique_devices_total; value }
 end
@@ -30,41 +32,49 @@ module Get_result_device_stats = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_device_stats"
-      (fun
-        by_colo by_mode by_platform by_status by_version unique_devices_total ->
-        {
-          by_colo;
-          by_mode;
-          by_platform;
-          by_status;
-          by_version;
-          unique_devices_total;
-        })
-    |> Jsont.Object.mem "byColo"
-         (Jsont.option (Jsont.list Live_stat.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.by_colo)
-    |> Jsont.Object.mem "byMode"
-         (Jsont.option (Jsont.list Live_stat.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.by_mode)
-    |> Jsont.Object.mem "byPlatform"
-         (Jsont.option (Jsont.list Live_stat.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.by_platform)
-    |> Jsont.Object.mem "byStatus"
-         (Jsont.option (Jsont.list Live_stat.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.by_status)
-    |> Jsont.Object.mem "byVersion"
-         (Jsont.option (Jsont.list Live_stat.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.by_version)
-    |> Jsont.Object.mem "uniqueDevicesTotal" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unique_devices_total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_device_stats"
+           (fun
+             by_colo
+             by_mode
+             by_platform
+             by_status
+             by_version
+             unique_devices_total
+           ->
+             {
+               by_colo;
+               by_mode;
+               by_platform;
+               by_status;
+               by_version;
+               unique_devices_total;
+             })
+        |> Jsont.Object.mem "byColo"
+             (Jsont.option (Jsont.list Live_stat.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.by_colo)
+        |> Jsont.Object.mem "byMode"
+             (Jsont.option (Jsont.list Live_stat.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.by_mode)
+        |> Jsont.Object.mem "byPlatform"
+             (Jsont.option (Jsont.list Live_stat.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.by_platform)
+        |> Jsont.Object.mem "byStatus"
+             (Jsont.option (Jsont.list Live_stat.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.by_status)
+        |> Jsont.Object.mem "byVersion"
+             (Jsont.option (Jsont.list Live_stat.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.by_version)
+        |> Jsont.Object.mem "uniqueDevicesTotal" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unique_devices_total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?by_colo ?by_mode ?by_platform ?by_status ?by_version
       ?unique_devices_total () =
@@ -82,12 +92,15 @@ module Get_result = struct
   type t = { device_stats : Get_result_device_stats.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun device_stats -> { device_stats })
-    |> Jsont.Object.mem "deviceStats"
-         (Jsont.option Get_result_device_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_stats)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun device_stats ->
+             { device_stats })
+        |> Jsont.Object.mem "deviceStats"
+             (Jsont.option Get_result_device_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_stats)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?device_stats () = { device_stats }
 end

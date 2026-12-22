@@ -6,14 +6,16 @@ module Grants = struct
   type t = { read : bool option; write : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Grants" (fun read write -> { read; write })
-    |> Jsont.Object.mem "read" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read)
-    |> Jsont.Object.mem "write" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Grants" (fun read write -> { read; write })
+        |> Jsont.Object.mem "read" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read)
+        |> Jsont.Object.mem "write" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?read ?write () = { read; write }
 end
@@ -35,72 +37,74 @@ module Role_permissions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Role_permissions"
-      (fun
-        analytics
-        billing
-        cache_purge
-        dns
-        dns_records
-        lb
-        logs
-        organization
-        ssl
-        waf
-        zone_settings
-        zones
-      ->
-        {
-          analytics;
-          billing;
-          cache_purge;
-          dns;
-          dns_records;
-          lb;
-          logs;
-          organization;
-          ssl;
-          waf;
-          zone_settings;
-          zones;
-        })
-    |> Jsont.Object.mem "analytics" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.analytics)
-    |> Jsont.Object.mem "billing" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing)
-    |> Jsont.Object.mem "cache_purge" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_purge)
-    |> Jsont.Object.mem "dns" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns)
-    |> Jsont.Object.mem "dns_records" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns_records)
-    |> Jsont.Object.mem "lb" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lb)
-    |> Jsont.Object.mem "logs" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logs)
-    |> Jsont.Object.mem "organization" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "ssl" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ssl)
-    |> Jsont.Object.mem "waf" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.waf)
-    |> Jsont.Object.mem "zone_settings" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_settings)
-    |> Jsont.Object.mem "zones" (Jsont.option Grants.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zones)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Role_permissions"
+           (fun
+             analytics
+             billing
+             cache_purge
+             dns
+             dns_records
+             lb
+             logs
+             organization
+             ssl
+             waf
+             zone_settings
+             zones
+           ->
+             {
+               analytics;
+               billing;
+               cache_purge;
+               dns;
+               dns_records;
+               lb;
+               logs;
+               organization;
+               ssl;
+               waf;
+               zone_settings;
+               zones;
+             })
+        |> Jsont.Object.mem "analytics" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.analytics)
+        |> Jsont.Object.mem "billing" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing)
+        |> Jsont.Object.mem "cache_purge" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_purge)
+        |> Jsont.Object.mem "dns" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns)
+        |> Jsont.Object.mem "dns_records" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns_records)
+        |> Jsont.Object.mem "lb" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lb)
+        |> Jsont.Object.mem "logs" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logs)
+        |> Jsont.Object.mem "organization" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "ssl" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ssl)
+        |> Jsont.Object.mem "waf" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.waf)
+        |> Jsont.Object.mem "zone_settings" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_settings)
+        |> Jsont.Object.mem "zones" (Jsont.option Grants.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zones)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?analytics ?billing ?cache_purge ?dns ?dns_records ?lb ?logs
       ?organization ?ssl ?waf ?zone_settings ?zones () =
@@ -129,18 +133,20 @@ module Role = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Role" (fun description id name permissions ->
-        { description; id; name; permissions })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "permissions" Role_permissions.jsont
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Role" (fun description id name permissions ->
+             { description; id; name; permissions })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "permissions" Role_permissions.jsont
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(description = "") ~id ?(name = "") ~permissions () =
     { description; id; name; permissions }

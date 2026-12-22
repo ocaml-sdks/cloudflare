@@ -18,8 +18,10 @@ module Azure_ad_config_prompt = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Azure_ad_config_prompt" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Azure_ad_config_prompt" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Azure_ad_config = struct
@@ -35,53 +37,56 @@ module Azure_ad_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Azure_ad_config"
-      (fun
-        client_id
-        client_secret
-        claims
-        email_claim_name
-        conditional_access_enabled
-        directory_id
-        prompt
-        support_groups
-      ->
-        {
-          client_id;
-          client_secret;
-          claims;
-          email_claim_name;
-          conditional_access_enabled;
-          directory_id;
-          prompt;
-          support_groups;
-        })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "claims"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.claims)
-    |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_claim_name)
-    |> Jsont.Object.mem "conditional_access_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conditional_access_enabled)
-    |> Jsont.Object.mem "directory_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.directory_id)
-    |> Jsont.Object.mem "prompt" (Jsont.option Azure_ad_config_prompt.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "support_groups" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.support_groups)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Azure_ad_config"
+           (fun
+             client_id
+             client_secret
+             claims
+             email_claim_name
+             conditional_access_enabled
+             directory_id
+             prompt
+             support_groups
+           ->
+             {
+               client_id;
+               client_secret;
+               claims;
+               email_claim_name;
+               conditional_access_enabled;
+               directory_id;
+               prompt;
+               support_groups;
+             })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "claims"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.claims)
+        |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_claim_name)
+        |> Jsont.Object.mem "conditional_access_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.conditional_access_enabled)
+        |> Jsont.Object.mem "directory_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.directory_id)
+        |> Jsont.Object.mem "prompt" (Jsont.option Azure_ad_config_prompt.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prompt)
+        |> Jsont.Object.mem "support_groups" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.support_groups)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret ?claims ?email_claim_name
       ?conditional_access_enabled ?directory_id ?prompt ?support_groups () =
@@ -106,22 +111,24 @@ module Saml_certificate = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Saml_certificate"
-      (fun is_current not_after public_certificate uid ->
-        { is_current; not_after; public_certificate; uid })
-    |> Jsont.Object.mem "is_current"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_current)
-    |> Jsont.Object.mem "not_after"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.not_after)
-    |> Jsont.Object.mem "public_certificate"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.public_certificate)
-    |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Saml_certificate"
+           (fun is_current not_after public_certificate uid ->
+             { is_current; not_after; public_certificate; uid })
+        |> Jsont.Object.mem "is_current"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_current)
+        |> Jsont.Object.mem "not_after"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.not_after)
+        |> Jsont.Object.mem "public_certificate"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.public_certificate)
+        |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~is_current ?not_after ~public_certificate ~uid () =
     { is_current; not_after; public_certificate; uid }
@@ -137,34 +144,42 @@ module Saml_certificate_set = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Saml_certificate_set"
-      (fun created_at current_certificate previous_certificate uid updated_at ->
-        {
-          created_at;
-          current_certificate;
-          previous_certificate;
-          uid;
-          updated_at;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "current_certificate"
-         (Jsont.option Saml_certificate.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_certificate)
-    |> Jsont.Object.mem "previous_certificate"
-         (Cloudflare_runtime.nullable Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_certificate)
-    |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Saml_certificate_set"
+           (fun
+             created_at
+             current_certificate
+             previous_certificate
+             uid
+             updated_at
+           ->
+             {
+               created_at;
+               current_certificate;
+               previous_certificate;
+               uid;
+               updated_at;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "current_certificate"
+             (Jsont.option Saml_certificate.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_certificate)
+        |> Jsont.Object.mem "previous_certificate"
+             (Cloudflare_runtime.nullable Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_certificate)
+        |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?current_certificate ?previous_certificate ~uid
       ?updated_at () =
@@ -194,8 +209,10 @@ module Duo_scim_config_identity_update_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Duo_scim_config_identity_update_behavior" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Duo_scim_config_identity_update_behavior"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Duo_scim_config = struct
@@ -210,43 +227,45 @@ module Duo_scim_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Duo_scim_config"
-      (fun
-        enabled
-        identity_update_behavior
-        scim_base_url
-        seat_deprovision
-        secret
-        user_deprovision
-      ->
-        {
-          enabled;
-          identity_update_behavior;
-          scim_base_url;
-          seat_deprovision;
-          secret;
-          user_deprovision;
-        })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "identity_update_behavior"
-         (Jsont.option Duo_scim_config_identity_update_behavior.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.identity_update_behavior)
-    |> Jsont.Object.mem "scim_base_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_base_url)
-    |> Jsont.Object.mem "seat_deprovision" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.seat_deprovision)
-    |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.mem "user_deprovision" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_deprovision)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Duo_scim_config"
+           (fun
+             enabled
+             identity_update_behavior
+             scim_base_url
+             seat_deprovision
+             secret
+             user_deprovision
+           ->
+             {
+               enabled;
+               identity_update_behavior;
+               scim_base_url;
+               seat_deprovision;
+               secret;
+               user_deprovision;
+             })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "identity_update_behavior"
+             (Jsont.option Duo_scim_config_identity_update_behavior.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.identity_update_behavior)
+        |> Jsont.Object.mem "scim_base_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_base_url)
+        |> Jsont.Object.mem "seat_deprovision" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.seat_deprovision)
+        |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "user_deprovision" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_deprovision)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?identity_update_behavior ?scim_base_url ?seat_deprovision
       ?secret ?user_deprovision () =
@@ -322,7 +341,9 @@ module Oidc_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Oidc_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Oidc_type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Azure_ad = struct
@@ -338,49 +359,52 @@ module Azure_ad = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Azure_ad"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Azure_ad_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Azure_ad"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Azure_ad_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -407,43 +431,45 @@ module Centrify_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Centrify_config"
-      (fun
-        client_id
-        client_secret
-        claims
-        email_claim_name
-        centrify_account
-        centrify_app_id
-      ->
-        {
-          client_id;
-          client_secret;
-          claims;
-          email_claim_name;
-          centrify_account;
-          centrify_app_id;
-        })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "claims"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.claims)
-    |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_claim_name)
-    |> Jsont.Object.mem "centrify_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.centrify_account)
-    |> Jsont.Object.mem "centrify_app_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.centrify_app_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Centrify_config"
+           (fun
+             client_id
+             client_secret
+             claims
+             email_claim_name
+             centrify_account
+             centrify_app_id
+           ->
+             {
+               client_id;
+               client_secret;
+               claims;
+               email_claim_name;
+               centrify_account;
+               centrify_app_id;
+             })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "claims"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.claims)
+        |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_claim_name)
+        |> Jsont.Object.mem "centrify_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.centrify_account)
+        |> Jsont.Object.mem "centrify_app_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.centrify_app_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret ?claims ?email_claim_name ?centrify_account
       ?centrify_app_id () =
@@ -470,49 +496,52 @@ module Centrify = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Centrify"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Centrify_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Centrify"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Centrify_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -532,15 +561,17 @@ module Generic_oauth_config = struct
   type t = { client_id : string option; client_secret : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generic_oauth_config"
-      (fun client_id client_secret -> { client_id; client_secret })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generic_oauth_config"
+           (fun client_id client_secret -> { client_id; client_secret })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret () = { client_id; client_secret }
 end
@@ -558,49 +589,52 @@ module Facebook = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Facebook"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Generic_oauth_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Facebook"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Generic_oauth_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -629,49 +663,52 @@ module Github = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Github"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Generic_oauth_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Github"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Generic_oauth_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -696,23 +733,25 @@ module Google_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Google_config"
-      (fun client_id client_secret claims email_claim_name ->
-        { client_id; client_secret; claims; email_claim_name })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "claims"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.claims)
-    |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_claim_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Google_config"
+           (fun client_id client_secret claims email_claim_name ->
+             { client_id; client_secret; claims; email_claim_name })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "claims"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.claims)
+        |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_claim_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret ?claims ?email_claim_name () =
     { client_id; client_secret; claims; email_claim_name }
@@ -731,49 +770,52 @@ module Google = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Google"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Google_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Google"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Google_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -805,8 +847,10 @@ module Google_apps_config_prompt = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Google_apps_config_prompt" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Google_apps_config_prompt" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Google_apps_config = struct
@@ -821,48 +865,51 @@ module Google_apps_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Google_apps_config"
-      (fun
-        client_id
-        client_secret
-        claims
-        email_claim_name
-        apps_domain
-        prompt
-        use_login_hint
-      ->
-        {
-          client_id;
-          client_secret;
-          claims;
-          email_claim_name;
-          apps_domain;
-          prompt;
-          use_login_hint;
-        })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "claims"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.claims)
-    |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_claim_name)
-    |> Jsont.Object.mem "apps_domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.apps_domain)
-    |> Jsont.Object.mem "prompt" (Jsont.option Google_apps_config_prompt.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "use_login_hint" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_login_hint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Google_apps_config"
+           (fun
+             client_id
+             client_secret
+             claims
+             email_claim_name
+             apps_domain
+             prompt
+             use_login_hint
+           ->
+             {
+               client_id;
+               client_secret;
+               claims;
+               email_claim_name;
+               apps_domain;
+               prompt;
+               use_login_hint;
+             })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "claims"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.claims)
+        |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_claim_name)
+        |> Jsont.Object.mem "apps_domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.apps_domain)
+        |> Jsont.Object.mem "prompt"
+             (Jsont.option Google_apps_config_prompt.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prompt)
+        |> Jsont.Object.mem "use_login_hint" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_login_hint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret ?claims ?email_claim_name ?apps_domain
       ?prompt ?use_login_hint () =
@@ -890,49 +937,52 @@ module Google_apps = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Google_apps"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Google_apps_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Google_apps"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Google_apps_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -961,49 +1011,52 @@ module Linkedin = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Linkedin"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Generic_oauth_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Linkedin"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Generic_oauth_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -1033,59 +1086,61 @@ module Oidc_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oidc_config"
-      (fun
-        client_id
-        client_secret
-        claims
-        email_claim_name
-        auth_url
-        certs_url
-        pkce_enabled
-        scopes
-        token_url
-      ->
-        {
-          client_id;
-          client_secret;
-          claims;
-          email_claim_name;
-          auth_url;
-          certs_url;
-          pkce_enabled;
-          scopes;
-          token_url;
-        })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "claims"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.claims)
-    |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_claim_name)
-    |> Jsont.Object.mem "auth_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_url)
-    |> Jsont.Object.mem "certs_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certs_url)
-    |> Jsont.Object.mem "pkce_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pkce_enabled)
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "token_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oidc_config"
+           (fun
+             client_id
+             client_secret
+             claims
+             email_claim_name
+             auth_url
+             certs_url
+             pkce_enabled
+             scopes
+             token_url
+           ->
+             {
+               client_id;
+               client_secret;
+               claims;
+               email_claim_name;
+               auth_url;
+               certs_url;
+               pkce_enabled;
+               scopes;
+               token_url;
+             })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "claims"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.claims)
+        |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_claim_name)
+        |> Jsont.Object.mem "auth_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_url)
+        |> Jsont.Object.mem "certs_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.certs_url)
+        |> Jsont.Object.mem "pkce_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pkce_enabled)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "token_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret ?claims ?email_claim_name ?auth_url
       ?certs_url ?pkce_enabled ?scopes ?token_url () =
@@ -1115,49 +1170,52 @@ module Oidc = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oidc"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Oidc_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oidc"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Oidc_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -1181,19 +1239,21 @@ module Duo_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Duo_config"
-      (fun client_id client_secret issuer_url ->
-        { client_id; client_secret; issuer_url })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "issuer_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issuer_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Duo_config"
+           (fun client_id client_secret issuer_url ->
+             { client_id; client_secret; issuer_url })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "issuer_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issuer_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret ?issuer_url () =
     { client_id; client_secret; issuer_url }
@@ -1212,49 +1272,53 @@ module Duo = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Duo"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Duo_config.jsont ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Duo"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Duo_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config () =
@@ -1281,43 +1345,46 @@ module Okta_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Okta_config"
-      (fun
-        client_id
-        client_secret
-        claims
-        email_claim_name
-        authorization_server_id
-        okta_account
-      ->
-        {
-          client_id;
-          client_secret;
-          claims;
-          email_claim_name;
-          authorization_server_id;
-          okta_account;
-        })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "claims"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.claims)
-    |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_claim_name)
-    |> Jsont.Object.mem "authorization_server_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authorization_server_id)
-    |> Jsont.Object.mem "okta_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.okta_account)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Okta_config"
+           (fun
+             client_id
+             client_secret
+             claims
+             email_claim_name
+             authorization_server_id
+             okta_account
+           ->
+             {
+               client_id;
+               client_secret;
+               claims;
+               email_claim_name;
+               authorization_server_id;
+               okta_account;
+             })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "claims"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.claims)
+        |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_claim_name)
+        |> Jsont.Object.mem "authorization_server_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authorization_server_id)
+        |> Jsont.Object.mem "okta_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.okta_account)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret ?claims ?email_claim_name
       ?authorization_server_id ?okta_account () =
@@ -1344,49 +1411,52 @@ module Okta = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Okta"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Okta_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Okta"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Okta_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -1412,26 +1482,35 @@ module Onelogin_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Onelogin_config"
-      (fun client_id client_secret claims email_claim_name onelogin_account ->
-        { client_id; client_secret; claims; email_claim_name; onelogin_account })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "claims"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.claims)
-    |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_claim_name)
-    |> Jsont.Object.mem "onelogin_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.onelogin_account)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Onelogin_config"
+           (fun
+             client_id client_secret claims email_claim_name onelogin_account ->
+             {
+               client_id;
+               client_secret;
+               claims;
+               email_claim_name;
+               onelogin_account;
+             })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "claims"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.claims)
+        |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_claim_name)
+        |> Jsont.Object.mem "onelogin_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.onelogin_account)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret ?claims ?email_claim_name ?onelogin_account
       () =
@@ -1451,49 +1530,52 @@ module Onelogin = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Onelogin"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Onelogin_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Onelogin"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Onelogin_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -1519,26 +1601,28 @@ module Pingone_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pingone_config"
-      (fun client_id client_secret claims email_claim_name ping_env_id ->
-        { client_id; client_secret; claims; email_claim_name; ping_env_id })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "claims"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.claims)
-    |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_claim_name)
-    |> Jsont.Object.mem "ping_env_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ping_env_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pingone_config"
+           (fun client_id client_secret claims email_claim_name ping_env_id ->
+             { client_id; client_secret; claims; email_claim_name; ping_env_id })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "claims"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.claims)
+        |> Jsont.Object.mem "email_claim_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_claim_name)
+        |> Jsont.Object.mem "ping_env_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ping_env_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret ?claims ?email_claim_name ?ping_env_id () =
     { client_id; client_secret; claims; email_claim_name; ping_env_id }
@@ -1557,49 +1641,52 @@ module Pingone = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pingone"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Pingone_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pingone"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Pingone_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -1619,15 +1706,17 @@ module Saml_config_header_attributes_item = struct
   type t = { attribute_name : string option; header_name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Saml_config_header_attributes_item"
-      (fun attribute_name header_name -> { attribute_name; header_name })
-    |> Jsont.Object.mem "attribute_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attribute_name)
-    |> Jsont.Object.mem "header_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Saml_config_header_attributes_item"
+           (fun attribute_name header_name -> { attribute_name; header_name })
+        |> Jsont.Object.mem "attribute_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attribute_name)
+        |> Jsont.Object.mem "header_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attribute_name ?header_name () = { attribute_name; header_name }
 end
@@ -1648,70 +1737,73 @@ module Saml_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Saml_config"
-      (fun
-        attributes
-        email_attribute_name
-        enable_encryption
-        force_authn
-        header_attributes
-        idp_public_certs
-        issuer_url
-        max_sso_url_length
-        metadata_url
-        sign_request
-        sso_target_url
-      ->
-        {
-          attributes;
-          email_attribute_name;
-          enable_encryption;
-          force_authn;
-          header_attributes;
-          idp_public_certs;
-          issuer_url;
-          max_sso_url_length;
-          metadata_url;
-          sign_request;
-          sso_target_url;
-        })
-    |> Jsont.Object.mem "attributes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attributes)
-    |> Jsont.Object.mem "email_attribute_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_attribute_name)
-    |> Jsont.Object.mem "enable_encryption" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_encryption)
-    |> Jsont.Object.mem "force_authn" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.force_authn)
-    |> Jsont.Object.mem "header_attributes"
-         (Jsont.option (Jsont.list Saml_config_header_attributes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_attributes)
-    |> Jsont.Object.mem "idp_public_certs"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.idp_public_certs)
-    |> Jsont.Object.mem "issuer_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issuer_url)
-    |> Jsont.Object.mem "max_sso_url_length" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_sso_url_length)
-    |> Jsont.Object.mem "metadata_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata_url)
-    |> Jsont.Object.mem "sign_request" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sign_request)
-    |> Jsont.Object.mem "sso_target_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sso_target_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Saml_config"
+           (fun
+             attributes
+             email_attribute_name
+             enable_encryption
+             force_authn
+             header_attributes
+             idp_public_certs
+             issuer_url
+             max_sso_url_length
+             metadata_url
+             sign_request
+             sso_target_url
+           ->
+             {
+               attributes;
+               email_attribute_name;
+               enable_encryption;
+               force_authn;
+               header_attributes;
+               idp_public_certs;
+               issuer_url;
+               max_sso_url_length;
+               metadata_url;
+               sign_request;
+               sso_target_url;
+             })
+        |> Jsont.Object.mem "attributes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attributes)
+        |> Jsont.Object.mem "email_attribute_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_attribute_name)
+        |> Jsont.Object.mem "enable_encryption" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_encryption)
+        |> Jsont.Object.mem "force_authn" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.force_authn)
+        |> Jsont.Object.mem "header_attributes"
+             (Jsont.option
+                (Jsont.list Saml_config_header_attributes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_attributes)
+        |> Jsont.Object.mem "idp_public_certs"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.idp_public_certs)
+        |> Jsont.Object.mem "issuer_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issuer_url)
+        |> Jsont.Object.mem "max_sso_url_length" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_sso_url_length)
+        |> Jsont.Object.mem "metadata_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata_url)
+        |> Jsont.Object.mem "sign_request" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sign_request)
+        |> Jsont.Object.mem "sso_target_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sso_target_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attributes ?email_attribute_name ?enable_encryption ?force_authn
       ?header_attributes ?idp_public_certs ?issuer_url ?max_sso_url_length
@@ -1744,49 +1836,52 @@ module Saml = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Saml"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Saml_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Saml"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Saml_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -1815,49 +1910,52 @@ module Yandex = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Yandex"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Generic_oauth_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Yandex"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Generic_oauth_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config ~type_ () =
@@ -1877,12 +1975,14 @@ module Onetimepin_config = struct
   type t = { redirect_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Onetimepin_config" (fun redirect_url ->
-        { redirect_url })
-    |> Jsont.Object.mem "redirect_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Onetimepin_config" (fun redirect_url ->
+             { redirect_url })
+        |> Jsont.Object.mem "redirect_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redirect_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?redirect_url () = { redirect_url }
 end
@@ -1900,50 +2000,53 @@ module Onetimepin = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Onetimepin"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Onetimepin_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Onetimepin"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Onetimepin_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config () =
@@ -1966,16 +2069,19 @@ module Cloudflare_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cloudflare_config"
-      (fun redirect_url restrict_to_account_members ->
-        { redirect_url; restrict_to_account_members })
-    |> Jsont.Object.mem "redirect_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect_url)
-    |> Jsont.Object.mem "restrict_to_account_members" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restrict_to_account_members)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cloudflare_config"
+           (fun redirect_url restrict_to_account_members ->
+             { redirect_url; restrict_to_account_members })
+        |> Jsont.Object.mem "redirect_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redirect_url)
+        |> Jsont.Object.mem "restrict_to_account_members"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.restrict_to_account_members)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?redirect_url ?restrict_to_account_members () =
     { redirect_url; restrict_to_account_members }
@@ -1994,50 +2100,53 @@ module Cloudflare = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cloudflare"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Cloudflare_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cloudflare"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Cloudflare_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config () =
@@ -2060,16 +2169,18 @@ module Passkeys_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Passkeys_config"
-      (fun login_page_auto_prompt redirect_url ->
-        { login_page_auto_prompt; redirect_url })
-    |> Jsont.Object.mem "login_page_auto_prompt" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.login_page_auto_prompt)
-    |> Jsont.Object.mem "redirect_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Passkeys_config"
+           (fun login_page_auto_prompt redirect_url ->
+             { login_page_auto_prompt; redirect_url })
+        |> Jsont.Object.mem "login_page_auto_prompt" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.login_page_auto_prompt)
+        |> Jsont.Object.mem "redirect_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redirect_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?login_page_auto_prompt ?redirect_url () =
     { login_page_auto_prompt; redirect_url }
@@ -2088,50 +2199,53 @@ module Passkeys = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Passkeys"
-      (fun
-        config
-        id
-        name
-        read_only
-        saml_certificate_set
-        saml_certificate_set_id
-        scim_config
-        type_
-      ->
-        {
-          config;
-          id;
-          name;
-          read_only;
-          saml_certificate_set;
-          saml_certificate_set_id;
-          scim_config;
-          type_;
-        })
-    |> Jsont.Object.mem "config" Passkeys_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "saml_certificate_set"
-         (Jsont.option Saml_certificate_set.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set)
-    |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Passkeys"
+           (fun
+             config
+             id
+             name
+             read_only
+             saml_certificate_set
+             saml_certificate_set_id
+             scim_config
+             type_
+           ->
+             {
+               config;
+               id;
+               name;
+               read_only;
+               saml_certificate_set;
+               saml_certificate_set_id;
+               scim_config;
+               type_;
+             })
+        |> Jsont.Object.mem "config" Passkeys_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "saml_certificate_set"
+             (Jsont.option Saml_certificate_set.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set)
+        |> Jsont.Object.mem "saml_certificate_set_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saml_certificate_set_id)
+        |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim_config)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
       ?saml_certificate_set_id ?scim_config () =
@@ -2169,288 +2283,293 @@ module List_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Azure_ad.jsont
-            (fun x -> Azure_ad x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Centrify.jsont
-            (fun x -> Centrify x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Facebook.jsont
-            (fun x -> Facebook x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Github.jsont
-            (fun x -> Github x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Google.jsont
-            (fun x -> Google x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Google_apps.jsont
-            (fun x -> Google_apps x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Linkedin.jsont
-            (fun x -> Linkedin x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Oidc.jsont
-            (fun x -> Oidc x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Duo.jsont
-            (fun x -> Duo x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Okta.jsont
-            (fun x -> Okta x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Onelogin.jsont
-            (fun x -> Onelogin x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Pingone.jsont
-            (fun x -> Pingone x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Saml.jsont
-            (fun x -> Saml x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Yandex.jsont
-            (fun x -> Yandex x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Onetimepin.jsont
-            (fun x -> Onetimepin x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Cloudflare.jsont
-            (fun x -> Cloudflare x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Passkeys.jsont
-            (fun x -> Passkeys x);
-        ]
-    in
-    let enc = function
-      | Azure_ad x -> Cloudflare_runtime.Untagged.encode Azure_ad.jsont x
-      | Centrify x -> Cloudflare_runtime.Untagged.encode Centrify.jsont x
-      | Facebook x -> Cloudflare_runtime.Untagged.encode Facebook.jsont x
-      | Github x -> Cloudflare_runtime.Untagged.encode Github.jsont x
-      | Google x -> Cloudflare_runtime.Untagged.encode Google.jsont x
-      | Google_apps x -> Cloudflare_runtime.Untagged.encode Google_apps.jsont x
-      | Linkedin x -> Cloudflare_runtime.Untagged.encode Linkedin.jsont x
-      | Oidc x -> Cloudflare_runtime.Untagged.encode Oidc.jsont x
-      | Duo x -> Cloudflare_runtime.Untagged.encode Duo.jsont x
-      | Okta x -> Cloudflare_runtime.Untagged.encode Okta.jsont x
-      | Onelogin x -> Cloudflare_runtime.Untagged.encode Onelogin.jsont x
-      | Pingone x -> Cloudflare_runtime.Untagged.encode Pingone.jsont x
-      | Saml x -> Cloudflare_runtime.Untagged.encode Saml.jsont x
-      | Yandex x -> Cloudflare_runtime.Untagged.encode Yandex.jsont x
-      | Onetimepin x -> Cloudflare_runtime.Untagged.encode Onetimepin.jsont x
-      | Cloudflare x -> Cloudflare_runtime.Untagged.encode Cloudflare.jsont x
-      | Passkeys x -> Cloudflare_runtime.Untagged.encode Passkeys.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Azure_ad.jsont
+                 (fun x -> Azure_ad x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Centrify.jsont
+                 (fun x -> Centrify x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Facebook.jsont
+                 (fun x -> Facebook x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Github.jsont
+                 (fun x -> Github x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Google.jsont
+                 (fun x -> Google x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Google_apps.jsont
+                 (fun x -> Google_apps x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Linkedin.jsont
+                 (fun x -> Linkedin x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Oidc.jsont
+                 (fun x -> Oidc x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Duo.jsont
+                 (fun x -> Duo x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Okta.jsont
+                 (fun x -> Okta x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Onelogin.jsont
+                 (fun x -> Onelogin x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Pingone.jsont
+                 (fun x -> Pingone x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Saml.jsont
+                 (fun x -> Saml x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Yandex.jsont
+                 (fun x -> Yandex x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Onetimepin.jsont
+                 (fun x -> Onetimepin x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Cloudflare.jsont
+                 (fun x -> Cloudflare x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Passkeys.jsont
+                 (fun x -> Passkeys x);
+             ]
+         in
+         let enc = function
+           | Azure_ad x -> Cloudflare_runtime.Untagged.encode Azure_ad.jsont x
+           | Centrify x -> Cloudflare_runtime.Untagged.encode Centrify.jsont x
+           | Facebook x -> Cloudflare_runtime.Untagged.encode Facebook.jsont x
+           | Github x -> Cloudflare_runtime.Untagged.encode Github.jsont x
+           | Google x -> Cloudflare_runtime.Untagged.encode Google.jsont x
+           | Google_apps x ->
+               Cloudflare_runtime.Untagged.encode Google_apps.jsont x
+           | Linkedin x -> Cloudflare_runtime.Untagged.encode Linkedin.jsont x
+           | Oidc x -> Cloudflare_runtime.Untagged.encode Oidc.jsont x
+           | Duo x -> Cloudflare_runtime.Untagged.encode Duo.jsont x
+           | Okta x -> Cloudflare_runtime.Untagged.encode Okta.jsont x
+           | Onelogin x -> Cloudflare_runtime.Untagged.encode Onelogin.jsont x
+           | Pingone x -> Cloudflare_runtime.Untagged.encode Pingone.jsont x
+           | Saml x -> Cloudflare_runtime.Untagged.encode Saml.jsont x
+           | Yandex x -> Cloudflare_runtime.Untagged.encode Yandex.jsont x
+           | Onetimepin x ->
+               Cloudflare_runtime.Untagged.encode Onetimepin.jsont x
+           | Cloudflare x ->
+               Cloudflare_runtime.Untagged.encode Cloudflare.jsont x
+           | Passkeys x -> Cloudflare_runtime.Untagged.encode Passkeys.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_item" ~dec ~enc Jsont.json))
 end
 
 module Account_or_zone = struct
@@ -2467,7 +2586,10 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Identity_providers = struct
@@ -2492,299 +2614,306 @@ module Identity_providers = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Azure_ad.jsont
-            (fun x -> Azure_ad x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Centrify.jsont
-            (fun x -> Centrify x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Facebook.jsont
-            (fun x -> Facebook x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Github.jsont
-            (fun x -> Github x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Google.jsont
-            (fun x -> Google x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Google_apps.jsont
-            (fun x -> Google_apps x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Linkedin.jsont
-            (fun x -> Linkedin x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Oidc.jsont
-            (fun x -> Oidc x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Duo.jsont
-            (fun x -> Duo x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Okta.jsont
-            (fun x -> Okta x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Onelogin.jsont
-            (fun x -> Onelogin x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Pingone.jsont
-            (fun x -> Pingone x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Saml.jsont
-            (fun x -> Saml x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Yandex.jsont
-            (fun x -> Yandex x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Onetimepin.jsont
-            (fun x -> Onetimepin x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Cloudflare.jsont
-            (fun x -> Cloudflare x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "config";
-                   "id";
-                   "name";
-                   "read_only";
-                   "saml_certificate_set";
-                   "saml_certificate_set_id";
-                   "scim_config";
-                   "type";
-                 ],
-                 [ "name"; "type"; "config" ] ))
-            Passkeys.jsont
-            (fun x -> Passkeys x);
-        ]
-    in
-    let enc = function
-      | Azure_ad x -> Cloudflare_runtime.Untagged.encode Azure_ad.jsont x
-      | Centrify x -> Cloudflare_runtime.Untagged.encode Centrify.jsont x
-      | Facebook x -> Cloudflare_runtime.Untagged.encode Facebook.jsont x
-      | Github x -> Cloudflare_runtime.Untagged.encode Github.jsont x
-      | Google x -> Cloudflare_runtime.Untagged.encode Google.jsont x
-      | Google_apps x -> Cloudflare_runtime.Untagged.encode Google_apps.jsont x
-      | Linkedin x -> Cloudflare_runtime.Untagged.encode Linkedin.jsont x
-      | Oidc x -> Cloudflare_runtime.Untagged.encode Oidc.jsont x
-      | Duo x -> Cloudflare_runtime.Untagged.encode Duo.jsont x
-      | Okta x -> Cloudflare_runtime.Untagged.encode Okta.jsont x
-      | Onelogin x -> Cloudflare_runtime.Untagged.encode Onelogin.jsont x
-      | Pingone x -> Cloudflare_runtime.Untagged.encode Pingone.jsont x
-      | Saml x -> Cloudflare_runtime.Untagged.encode Saml.jsont x
-      | Yandex x -> Cloudflare_runtime.Untagged.encode Yandex.jsont x
-      | Onetimepin x -> Cloudflare_runtime.Untagged.encode Onetimepin.jsont x
-      | Cloudflare x -> Cloudflare_runtime.Untagged.encode Cloudflare.jsont x
-      | Passkeys x -> Cloudflare_runtime.Untagged.encode Passkeys.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Identity_providers" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Azure_ad.jsont
+                 (fun x -> Azure_ad x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Centrify.jsont
+                 (fun x -> Centrify x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Facebook.jsont
+                 (fun x -> Facebook x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Github.jsont
+                 (fun x -> Github x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Google.jsont
+                 (fun x -> Google x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Google_apps.jsont
+                 (fun x -> Google_apps x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Linkedin.jsont
+                 (fun x -> Linkedin x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Oidc.jsont
+                 (fun x -> Oidc x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Duo.jsont
+                 (fun x -> Duo x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Okta.jsont
+                 (fun x -> Okta x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Onelogin.jsont
+                 (fun x -> Onelogin x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Pingone.jsont
+                 (fun x -> Pingone x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Saml.jsont
+                 (fun x -> Saml x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Yandex.jsont
+                 (fun x -> Yandex x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Onetimepin.jsont
+                 (fun x -> Onetimepin x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Cloudflare.jsont
+                 (fun x -> Cloudflare x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "config";
+                        "id";
+                        "name";
+                        "read_only";
+                        "saml_certificate_set";
+                        "saml_certificate_set_id";
+                        "scim_config";
+                        "type";
+                      ],
+                      [ "name"; "type"; "config" ] ))
+                 Passkeys.jsont
+                 (fun x -> Passkeys x);
+             ]
+         in
+         let enc = function
+           | Azure_ad x -> Cloudflare_runtime.Untagged.encode Azure_ad.jsont x
+           | Centrify x -> Cloudflare_runtime.Untagged.encode Centrify.jsont x
+           | Facebook x -> Cloudflare_runtime.Untagged.encode Facebook.jsont x
+           | Github x -> Cloudflare_runtime.Untagged.encode Github.jsont x
+           | Google x -> Cloudflare_runtime.Untagged.encode Google.jsont x
+           | Google_apps x ->
+               Cloudflare_runtime.Untagged.encode Google_apps.jsont x
+           | Linkedin x -> Cloudflare_runtime.Untagged.encode Linkedin.jsont x
+           | Oidc x -> Cloudflare_runtime.Untagged.encode Oidc.jsont x
+           | Duo x -> Cloudflare_runtime.Untagged.encode Duo.jsont x
+           | Okta x -> Cloudflare_runtime.Untagged.encode Okta.jsont x
+           | Onelogin x -> Cloudflare_runtime.Untagged.encode Onelogin.jsont x
+           | Pingone x -> Cloudflare_runtime.Untagged.encode Pingone.jsont x
+           | Saml x -> Cloudflare_runtime.Untagged.encode Saml.jsont x
+           | Yandex x -> Cloudflare_runtime.Untagged.encode Yandex.jsont x
+           | Onetimepin x ->
+               Cloudflare_runtime.Untagged.encode Onetimepin.jsont x
+           | Cloudflare x ->
+               Cloudflare_runtime.Untagged.encode Cloudflare.jsont x
+           | Passkeys x -> Cloudflare_runtime.Untagged.encode Passkeys.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Identity_providers" ~dec ~enc Jsont.json))
 end
 
 module Delete_result = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end

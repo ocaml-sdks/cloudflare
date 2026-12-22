@@ -6,12 +6,14 @@ module Scim_group_meta = struct
   type t = { resource_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_group_meta" (fun resource_type ->
-        { resource_type })
-    |> Jsont.Object.mem "resourceType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_group_meta" (fun resource_type ->
+             { resource_type })
+        |> Jsont.Object.mem "resourceType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?resource_type () = { resource_type }
 end
@@ -26,25 +28,27 @@ module Scim_group_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_group_summary"
-      (fun display_name external_id id meta schemas ->
-        { display_name; external_id; id; meta; schemas })
-    |> Jsont.Object.mem "displayName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "externalId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_id)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "meta" (Jsont.option Scim_group_meta.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "schemas"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_group_summary"
+           (fun display_name external_id id meta schemas ->
+             { display_name; external_id; id; meta; schemas })
+        |> Jsont.Object.mem "displayName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "externalId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_id)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "meta" (Jsont.option Scim_group_meta.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "schemas"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~display_name ?external_id ?(id = "") ?meta ~schemas () =
     { display_name; external_id; id; meta; schemas }
@@ -60,26 +64,30 @@ module Scim_group_list_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_group_list_response"
-      (fun resources items_per_page schemas start_index total_results ->
-        { resources; items_per_page; schemas; start_index; total_results })
-    |> Jsont.Object.mem "Resources"
-         (Cloudflare_runtime.lenient [] (Jsont.list Scim_group_summary.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.mem "itemsPerPage" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items_per_page)
-    |> Jsont.Object.mem "schemas"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_index)
-    |> Jsont.Object.mem "totalResults" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_results)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_group_list_response"
+           (fun resources items_per_page schemas start_index total_results ->
+             { resources; items_per_page; schemas; start_index; total_results })
+        |> Jsont.Object.mem "Resources"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Scim_group_summary.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.mem "itemsPerPage" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items_per_page)
+        |> Jsont.Object.mem "schemas"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_index)
+        |> Jsont.Object.mem "totalResults"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_results)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~resources ?items_per_page ~schemas ?start_index ~total_results () =
     { resources; items_per_page; schemas; start_index; total_results }
@@ -89,15 +97,17 @@ module Scim_group_create_request = struct
   type t = { display_name : string; external_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_group_create_request"
-      (fun display_name external_id -> { display_name; external_id })
-    |> Jsont.Object.mem "displayName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "externalId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_group_create_request"
+           (fun display_name external_id -> { display_name; external_id })
+        |> Jsont.Object.mem "displayName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "externalId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~display_name ?external_id () = { display_name; external_id }
 end
@@ -106,15 +116,17 @@ module Scim_group_members_item = struct
   type t = { display : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_group_members_item" (fun display value ->
-        { display; value })
-    |> Jsont.Object.mem "display" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_group_members_item" (fun display value ->
+             { display; value })
+        |> Jsont.Object.mem "display" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display ?value () = { display; value }
 end
@@ -130,29 +142,31 @@ module Scim_group = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_group"
-      (fun display_name external_id id members meta schemas ->
-        { display_name; external_id; id; members; meta; schemas })
-    |> Jsont.Object.mem "displayName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "externalId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_id)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "members"
-         (Jsont.option (Jsont.list Scim_group_members_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members)
-    |> Jsont.Object.mem "meta" (Jsont.option Scim_group_meta.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "schemas"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_group"
+           (fun display_name external_id id members meta schemas ->
+             { display_name; external_id; id; members; meta; schemas })
+        |> Jsont.Object.mem "displayName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "externalId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_id)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "members"
+             (Jsont.option (Jsont.list Scim_group_members_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.members)
+        |> Jsont.Object.mem "meta" (Jsont.option Scim_group_meta.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "schemas"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~display_name ?external_id ?(id = "") ?members ?meta ~schemas () =
     { display_name; external_id; id; members; meta; schemas }
@@ -162,12 +176,14 @@ module Scim_group_patch_member_value = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_group_patch_member_value" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_group_patch_member_value" (fun value ->
+             { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -181,24 +197,26 @@ module Scim_group_replace_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_group_replace_request"
-      (fun display_name external_id members schemas ->
-        { display_name; external_id; members; schemas })
-    |> Jsont.Object.mem "displayName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "externalId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_id)
-    |> Jsont.Object.mem "members"
-         (Jsont.option (Jsont.list Scim_group_patch_member_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members)
-    |> Jsont.Object.mem "schemas"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_group_replace_request"
+           (fun display_name external_id members schemas ->
+             { display_name; external_id; members; schemas })
+        |> Jsont.Object.mem "displayName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "externalId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_id)
+        |> Jsont.Object.mem "members"
+             (Jsont.option (Jsont.list Scim_group_patch_member_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.members)
+        |> Jsont.Object.mem "schemas"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~display_name ?external_id ?members ~schemas () =
     { display_name; external_id; members; schemas }
@@ -220,8 +238,10 @@ module Scim_group_patch_operation_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scim_group_patch_operation_op" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scim_group_patch_operation_op" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Scim_group_patch_operation_value = struct
@@ -231,25 +251,30 @@ module Scim_group_patch_operation_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Scim_group_patch_member_value.jsont) (fun x -> List x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | List x ->
-          Cloudflare_runtime.Untagged.encode
-            (Jsont.list Scim_group_patch_member_value.jsont)
-            x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Scim_group_patch_operation_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array
+                 (Jsont.list Scim_group_patch_member_value.jsont) (fun x ->
+                   List x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | List x ->
+               Cloudflare_runtime.Untagged.encode
+                 (Jsont.list Scim_group_patch_member_value.jsont)
+                 x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Scim_group_patch_operation_value" ~dec ~enc Jsont.json))
 end
 
 module Scim_group_patch_operation = struct
@@ -260,18 +285,20 @@ module Scim_group_patch_operation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_group_patch_operation" (fun op path value ->
-        { op; path; value })
-    |> Jsont.Object.mem "op" Scim_group_patch_operation_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "value"
-         (Jsont.option Scim_group_patch_operation_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_group_patch_operation"
+           (fun op path value -> { op; path; value })
+        |> Jsont.Object.mem "op" Scim_group_patch_operation_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "value"
+             (Jsont.option Scim_group_patch_operation_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~op ?path ?value () = { op; path; value }
 end
@@ -283,18 +310,20 @@ module Scim_group_patch_op_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_group_patch_op_request"
-      (fun operations schemas -> { operations; schemas })
-    |> Jsont.Object.mem "Operations"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Scim_group_patch_operation.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.operations)
-    |> Jsont.Object.mem "schemas"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_group_patch_op_request"
+           (fun operations schemas -> { operations; schemas })
+        |> Jsont.Object.mem "Operations"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Scim_group_patch_operation.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.operations)
+        |> Jsont.Object.mem "schemas"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~operations ~schemas () = { operations; schemas }
 end

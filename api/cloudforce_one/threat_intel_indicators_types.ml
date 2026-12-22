@@ -6,15 +6,17 @@ module Create_body = struct
   type t = { description : string option; indicator_type : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun description indicator_type ->
-        { description; indicator_type })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "indicatorType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.indicator_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun description indicator_type ->
+             { description; indicator_type })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "indicatorType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.indicator_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~indicator_type () = { description; indicator_type }
 end
@@ -27,18 +29,21 @@ module Create_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response"
-      (fun durable_object_id indicator_type message ->
-        { durable_object_id; indicator_type; message })
-    |> Jsont.Object.mem "durableObjectId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.durable_object_id)
-    |> Jsont.Object.mem "indicatorType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.indicator_type)
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response"
+           (fun durable_object_id indicator_type message ->
+             { durable_object_id; indicator_type; message })
+        |> Jsont.Object.mem "durableObjectId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.durable_object_id)
+        |> Jsont.Object.mem "indicatorType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.indicator_type)
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~durable_object_id ~indicator_type ~message () =
     { durable_object_id; indicator_type; message }
@@ -48,10 +53,12 @@ module List_response_items = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_items" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response_items" (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -60,12 +67,15 @@ module List_response = struct
   type t = { items : List_response_items.t; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response" (fun items type_ -> { items; type_ })
-    |> Jsont.Object.mem "items" List_response_items.jsont ~enc:(fun (r : t) ->
-        r.items)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response" (fun items type_ ->
+             { items; type_ })
+        |> Jsont.Object.mem "items" List_response_items.jsont
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~items ~type_ () = { items; type_ }
 end

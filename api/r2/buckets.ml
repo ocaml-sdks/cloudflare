@@ -22,7 +22,10 @@ module Jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Jurisdiction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Jurisdiction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Bucket_location = struct
@@ -47,7 +50,10 @@ module Bucket_location = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bucket_location" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bucket_location" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Storage_class = struct
@@ -64,7 +70,10 @@ module Storage_class = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Storage_class" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Storage_class" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Bucket = struct
@@ -77,25 +86,27 @@ module Bucket = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket"
-      (fun creation_date jurisdiction location name storage_class ->
-        { creation_date; jurisdiction; location; name; storage_class })
-    |> Jsont.Object.mem "creation_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creation_date)
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "location" (Jsont.option Bucket_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "storage_class" (Jsont.option Storage_class.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_class)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket"
+           (fun creation_date jurisdiction location name storage_class ->
+             { creation_date; jurisdiction; location; name; storage_class })
+        |> Jsont.Object.mem "creation_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creation_date)
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "location" (Jsont.option Bucket_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "storage_class" (Jsont.option Storage_class.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.storage_class)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?creation_date ?jurisdiction ?location ?name ?storage_class () =
     { creation_date; jurisdiction; location; name; storage_class }
@@ -105,12 +116,14 @@ module List_result = struct
   type t = { buckets : Bucket.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun buckets -> { buckets })
-    |> Jsont.Object.mem "buckets"
-         (Cloudflare_runtime.lenient [] (Jsont.list Bucket.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.buckets)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun buckets -> { buckets })
+        |> Jsont.Object.mem "buckets"
+             (Cloudflare_runtime.lenient [] (Jsont.list Bucket.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.buckets)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~buckets () = { buckets }
 end
@@ -122,7 +135,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Cf_r2_jurisdiction = struct
@@ -145,8 +161,10 @@ module Cf_r2_jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -157,18 +175,20 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun location_hint name storage_class ->
-        { location_hint; name; storage_class })
-    |> Jsont.Object.mem "locationHint" (Jsont.option Bucket_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location_hint)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "storageClass" (Jsont.option Storage_class.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_class)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun location_hint name storage_class ->
+             { location_hint; name; storage_class })
+        |> Jsont.Object.mem "locationHint" (Jsont.option Bucket_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location_hint)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "storageClass" (Jsont.option Storage_class.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.storage_class)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?location_hint ~name ?storage_class () =
     { location_hint; name; storage_class }

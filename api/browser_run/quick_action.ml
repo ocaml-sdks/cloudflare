@@ -6,13 +6,15 @@ module Pdf_body_1 = struct
   type t = { html : string option; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pdf_body_1" (fun html url -> { html; url })
-    |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pdf_body_1" (fun html url -> { html; url })
+        |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?html ~url () = { html; url }
 end
@@ -21,13 +23,15 @@ module Pdf_body_2 = struct
   type t = { html : string; url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pdf_body_2" (fun html url -> { html; url })
-    |> Jsont.Object.mem "html" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pdf_body_2" (fun html url -> { html; url })
+        |> Jsont.Object.mem "html" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~html ?url () = { html; url }
 end
@@ -39,73 +43,83 @@ module Accessibility_tree_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
-        ]
-    in
-    let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Accessibility_tree_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "url" ]))
+                 Pdf_body_1.jsont
+                 (fun x -> Accessibility_tree_body_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "html" ]))
+                 Pdf_body_2.jsont
+                 (fun x -> Accessibility_tree_body_2 x);
+             ]
+         in
+         let enc = function
+           | Accessibility_tree_body_1 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
+           | Accessibility_tree_body_2 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Accessibility_tree_body" ~dec ~enc Jsont.json))
 end
 
 module Serialized_ax_node_checked = struct
   type t = Bool of bool | Mixed | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "mixed" ]) Jsont.string
-            (fun _ -> Mixed);
-        ]
-    in
-    let enc = function
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Mixed -> Cloudflare_runtime.Untagged.encode Jsont.string "mixed"
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Serialized_ax_node_checked" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "mixed" ]) Jsont.string
+                 (fun _ -> Mixed);
+             ]
+         in
+         let enc = function
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Mixed -> Cloudflare_runtime.Untagged.encode Jsont.string "mixed"
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Serialized_ax_node_checked" ~dec ~enc Jsont.json))
 end
 
 module Serialized_ax_node_value = struct
   type t = String of string | Number of float | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Serialized_ax_node_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Serialized_ax_node_value" ~dec ~enc Jsont.json))
 end
 
 module Serialized_ax_node = struct
@@ -279,7 +293,7 @@ module Serialized_ax_node = struct
            ~enc:(fun (r : t) -> r.valuetext)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?autocomplete ?checked ?children ?description ?disabled ?expanded
       ?focused ?haspopup ?invalid ?keyshortcuts ?level ?modal ?multiline
@@ -346,144 +360,147 @@ module Accessibility_tree_result_accessibility_tree = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Accessibility_tree_result_accessibility_tree"
-      (fun
-        autocomplete
-        checked
-        children
-        description
-        disabled
-        expanded
-        focused
-        haspopup
-        invalid
-        keyshortcuts
-        level
-        modal
-        multiline
-        multiselectable
-        name
-        orientation
-        pressed
-        readonly
-        required
-        role
-        roledescription
-        selected
-        value
-        valuemax
-        valuemin
-        valuetext
-      ->
-        {
-          autocomplete;
-          checked;
-          children;
-          description;
-          disabled;
-          expanded;
-          focused;
-          haspopup;
-          invalid;
-          keyshortcuts;
-          level;
-          modal;
-          multiline;
-          multiselectable;
-          name;
-          orientation;
-          pressed;
-          readonly;
-          required;
-          role;
-          roledescription;
-          selected;
-          value;
-          valuemax;
-          valuemin;
-          valuetext;
-        })
-    |> Jsont.Object.mem "autocomplete" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.autocomplete)
-    |> Jsont.Object.mem "checked"
-         (Jsont.option Serialized_ax_node_checked.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.checked)
-    |> Jsont.Object.mem "children"
-         (Jsont.option (Jsont.list Serialized_ax_node.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.children)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "expanded" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expanded)
-    |> Jsont.Object.mem "focused" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.focused)
-    |> Jsont.Object.mem "haspopup" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.haspopup)
-    |> Jsont.Object.mem "invalid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.invalid)
-    |> Jsont.Object.mem "keyshortcuts" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.keyshortcuts)
-    |> Jsont.Object.mem "level" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.level)
-    |> Jsont.Object.mem "modal" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modal)
-    |> Jsont.Object.mem "multiline" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multiline)
-    |> Jsont.Object.mem "multiselectable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multiselectable)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "orientation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.orientation)
-    |> Jsont.Object.mem "pressed"
-         (Jsont.option Serialized_ax_node_checked.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pressed)
-    |> Jsont.Object.mem "readonly" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.readonly)
-    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "role" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.mem "roledescription" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.roledescription)
-    |> Jsont.Object.mem "selected" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected)
-    |> Jsont.Object.mem "value" (Jsont.option Serialized_ax_node_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.mem "valuemax" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.valuemax)
-    |> Jsont.Object.mem "valuemin" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.valuemin)
-    |> Jsont.Object.mem "valuetext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.valuetext)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Accessibility_tree_result_accessibility_tree"
+           (fun
+             autocomplete
+             checked
+             children
+             description
+             disabled
+             expanded
+             focused
+             haspopup
+             invalid
+             keyshortcuts
+             level
+             modal
+             multiline
+             multiselectable
+             name
+             orientation
+             pressed
+             readonly
+             required
+             role
+             roledescription
+             selected
+             value
+             valuemax
+             valuemin
+             valuetext
+           ->
+             {
+               autocomplete;
+               checked;
+               children;
+               description;
+               disabled;
+               expanded;
+               focused;
+               haspopup;
+               invalid;
+               keyshortcuts;
+               level;
+               modal;
+               multiline;
+               multiselectable;
+               name;
+               orientation;
+               pressed;
+               readonly;
+               required;
+               role;
+               roledescription;
+               selected;
+               value;
+               valuemax;
+               valuemin;
+               valuetext;
+             })
+        |> Jsont.Object.mem "autocomplete" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.autocomplete)
+        |> Jsont.Object.mem "checked"
+             (Jsont.option Serialized_ax_node_checked.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.checked)
+        |> Jsont.Object.mem "children"
+             (Jsont.option (Jsont.list Serialized_ax_node.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.children)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "expanded" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expanded)
+        |> Jsont.Object.mem "focused" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.focused)
+        |> Jsont.Object.mem "haspopup" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.haspopup)
+        |> Jsont.Object.mem "invalid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.invalid)
+        |> Jsont.Object.mem "keyshortcuts" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.keyshortcuts)
+        |> Jsont.Object.mem "level" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.level)
+        |> Jsont.Object.mem "modal" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modal)
+        |> Jsont.Object.mem "multiline" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multiline)
+        |> Jsont.Object.mem "multiselectable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multiselectable)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "orientation" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.orientation)
+        |> Jsont.Object.mem "pressed"
+             (Jsont.option Serialized_ax_node_checked.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pressed)
+        |> Jsont.Object.mem "readonly" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.readonly)
+        |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.required)
+        |> Jsont.Object.mem "role" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.mem "roledescription" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.roledescription)
+        |> Jsont.Object.mem "selected" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected)
+        |> Jsont.Object.mem "value"
+             (Jsont.option Serialized_ax_node_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.mem "valuemax" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.valuemax)
+        |> Jsont.Object.mem "valuemin" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.valuemin)
+        |> Jsont.Object.mem "valuetext" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.valuetext)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?autocomplete ?checked ?children ?description ?disabled ?expanded
       ?focused ?haspopup ?invalid ?keyshortcuts ?level ?modal ?multiline
@@ -525,12 +542,14 @@ module Accessibility_tree_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Accessibility_tree_result"
-      (fun accessibility_tree -> { accessibility_tree })
-    |> Jsont.Object.mem "accessibilityTree"
-         Accessibility_tree_result_accessibility_tree.jsont ~enc:(fun (r : t) ->
-           r.accessibility_tree)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Accessibility_tree_result"
+           (fun accessibility_tree -> { accessibility_tree })
+        |> Jsont.Object.mem "accessibilityTree"
+             Accessibility_tree_result_accessibility_tree.jsont
+             ~enc:(fun (r : t) -> r.accessibility_tree)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accessibility_tree () = { accessibility_tree }
 end
@@ -542,28 +561,32 @@ module Content_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
-        ]
-    in
-    let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Content_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "url" ]))
+                 Pdf_body_1.jsont
+                 (fun x -> Accessibility_tree_body_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "html" ]))
+                 Pdf_body_2.jsont
+                 (fun x -> Accessibility_tree_body_2 x);
+             ]
+         in
+         let enc = function
+           | Accessibility_tree_body_1 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
+           | Accessibility_tree_body_2 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Content_body" ~dec ~enc Jsont.json))
 end
 
 module Json_body = struct
@@ -573,28 +596,32 @@ module Json_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
-        ]
-    in
-    let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Json_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "url" ]))
+                 Pdf_body_1.jsont
+                 (fun x -> Accessibility_tree_body_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "html" ]))
+                 Pdf_body_2.jsont
+                 (fun x -> Accessibility_tree_body_2 x);
+             ]
+         in
+         let enc = function
+           | Accessibility_tree_body_1 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
+           | Accessibility_tree_body_2 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Json_body" ~dec ~enc Jsont.json))
 end
 
 module Links_body = struct
@@ -604,28 +631,32 @@ module Links_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
-        ]
-    in
-    let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Links_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "url" ]))
+                 Pdf_body_1.jsont
+                 (fun x -> Accessibility_tree_body_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "html" ]))
+                 Pdf_body_2.jsont
+                 (fun x -> Accessibility_tree_body_2 x);
+             ]
+         in
+         let enc = function
+           | Accessibility_tree_body_1 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
+           | Accessibility_tree_body_2 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Links_body" ~dec ~enc Jsont.json))
 end
 
 module Markdown_body = Content_body
@@ -637,28 +668,32 @@ module Pdf_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
-        ]
-    in
-    let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Pdf_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "url" ]))
+                 Pdf_body_1.jsont
+                 (fun x -> Accessibility_tree_body_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "html" ]))
+                 Pdf_body_2.jsont
+                 (fun x -> Accessibility_tree_body_2 x);
+             ]
+         in
+         let enc = function
+           | Accessibility_tree_body_1 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
+           | Accessibility_tree_body_2 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Pdf_body" ~dec ~enc Jsont.json))
 end
 
 module Scrape_body = struct
@@ -668,41 +703,47 @@ module Scrape_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
-        ]
-    in
-    let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Scrape_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "url" ]))
+                 Pdf_body_1.jsont
+                 (fun x -> Accessibility_tree_body_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "html" ]))
+                 Pdf_body_2.jsont
+                 (fun x -> Accessibility_tree_body_2 x);
+             ]
+         in
+         let enc = function
+           | Accessibility_tree_body_1 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
+           | Accessibility_tree_body_2 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Scrape_body" ~dec ~enc Jsont.json))
 end
 
 module Scrape_result_item_results_attributes_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scrape_result_item_results_attributes_item"
-      (fun name value -> { name; value })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scrape_result_item_results_attributes_item"
+           (fun name value -> { name; value })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~value () = { name; value }
 end
@@ -719,27 +760,30 @@ module Scrape_result_item_results = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scrape_result_item_results"
-      (fun attributes height html left text top width ->
-        { attributes; height; html; left; text; top; width })
-    |> Jsont.Object.mem "attributes"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Scrape_result_item_results_attributes_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.attributes)
-    |> Jsont.Object.mem "height" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "html" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.mem "left" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.left)
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "top" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.top)
-    |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scrape_result_item_results"
+           (fun attributes height html left text top width ->
+             { attributes; height; html; left; text; top; width })
+        |> Jsont.Object.mem "attributes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Scrape_result_item_results_attributes_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.attributes)
+        |> Jsont.Object.mem "height"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.mem "html" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html)
+        |> Jsont.Object.mem "left" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.left)
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "top" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.top)
+        |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~attributes ~height ~html ~left ~text ~top ~width () =
     { attributes; height; html; left; text; top; width }
@@ -749,13 +793,16 @@ module Scrape_result_item = struct
   type t = { results : Scrape_result_item_results.t; selector : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scrape_result_item" (fun results selector ->
-        { results; selector })
-    |> Jsont.Object.mem "results" Scrape_result_item_results.jsont
-         ~enc:(fun (r : t) -> r.results)
-    |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scrape_result_item" (fun results selector ->
+             { results; selector })
+        |> Jsont.Object.mem "results" Scrape_result_item_results.jsont
+             ~enc:(fun (r : t) -> r.results)
+        |> Jsont.Object.mem "selector"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.selector)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~results ~selector () = { results; selector }
 end
@@ -767,28 +814,32 @@ module Screenshot_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
-        ]
-    in
-    let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Screenshot_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "url" ]))
+                 Pdf_body_1.jsont
+                 (fun x -> Accessibility_tree_body_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "html" ]))
+                 Pdf_body_2.jsont
+                 (fun x -> Accessibility_tree_body_2 x);
+             ]
+         in
+         let enc = function
+           | Accessibility_tree_body_1 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
+           | Accessibility_tree_body_2 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Screenshot_body" ~dec ~enc Jsont.json))
 end
 
 module Snapshot_body = struct
@@ -798,28 +849,32 @@ module Snapshot_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
-        ]
-    in
-    let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Snapshot_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "url" ]))
+                 Pdf_body_1.jsont
+                 (fun x -> Accessibility_tree_body_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "html"; "url" ], [ "html" ]))
+                 Pdf_body_2.jsont
+                 (fun x -> Accessibility_tree_body_2 x);
+             ]
+         in
+         let enc = function
+           | Accessibility_tree_body_1 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
+           | Accessibility_tree_body_2 x ->
+               Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Snapshot_body" ~dec ~enc Jsont.json))
 end
 
 module Snapshot_result_json = struct
@@ -829,40 +884,46 @@ module Snapshot_result_json = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list (Jsont.option Jsont.json))
-            (fun x -> List x);
-        ]
-    in
-    let enc = function
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | List x ->
-          Cloudflare_runtime.Untagged.encode
-            (Jsont.list (Jsont.option Jsont.json))
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Snapshot_result_json" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+                   Json x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array
+                 (Jsont.list (Jsont.option Jsont.json))
+                 (fun x -> List x);
+             ]
+         in
+         let enc = function
+           | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+           | List x ->
+               Cloudflare_runtime.Untagged.encode
+                 (Jsont.list (Jsont.option Jsont.json))
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Snapshot_result_json" ~dec ~enc Jsont.json))
 end
 
 module Snapshot_result_scrape_item_results_item_attributes_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Snapshot_result_scrape_item_results_item_attributes_item"
-      (fun name value -> { name; value })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Snapshot_result_scrape_item_results_item_attributes_item"
+           (fun name value -> { name; value })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~value () = { name; value }
 end
@@ -880,31 +941,34 @@ module Snapshot_result_scrape_item_results_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_result_scrape_item_results_item"
-      (fun attributes height html left text top width ->
-        { attributes; height; html; left; text; top; width })
-    |> Jsont.Object.mem "attributes"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Snapshot_result_scrape_item_results_item_attributes_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.attributes)
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "html" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.mem "left" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.left)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "top" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.top)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot_result_scrape_item_results_item"
+           (fun attributes height html left text top width ->
+             { attributes; height; html; left; text; top; width })
+        |> Jsont.Object.mem "attributes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Snapshot_result_scrape_item_results_item_attributes_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.attributes)
+        |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.mem "html" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html)
+        |> Jsont.Object.mem "left" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.left)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "top" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.top)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~attributes ?height ~html ~left ?text ~top ?width () =
     { attributes; height; html; left; text; top; width }
@@ -917,16 +981,19 @@ module Snapshot_result_scrape_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_result_scrape_item"
-      (fun results selector -> { results; selector })
-    |> Jsont.Object.mem "results"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Snapshot_result_scrape_item_results_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.results)
-    |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot_result_scrape_item"
+           (fun results selector -> { results; selector })
+        |> Jsont.Object.mem "results"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Snapshot_result_scrape_item_results_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.results)
+        |> Jsont.Object.mem "selector"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.selector)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~results ~selector () = { results; selector }
 end
@@ -944,47 +1011,57 @@ module Snapshot_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_result"
-      (fun
-        accessibility_tree content json links markdown pdf scrape screenshot ->
-        {
-          accessibility_tree;
-          content;
-          json;
-          links;
-          markdown;
-          pdf;
-          scrape;
-          screenshot;
-        })
-    |> Jsont.Object.mem "accessibilityTree"
-         (Jsont.option Serialized_ax_node.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accessibility_tree)
-    |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "json" (Jsont.option Snapshot_result_json.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.json)
-    |> Jsont.Object.mem "links"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.mem "markdown" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.markdown)
-    |> Jsont.Object.mem "pdf" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pdf)
-    |> Jsont.Object.mem "scrape"
-         (Jsont.option (Jsont.list Snapshot_result_scrape_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scrape)
-    |> Jsont.Object.mem "screenshot" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.screenshot)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot_result"
+           (fun
+             accessibility_tree
+             content
+             json
+             links
+             markdown
+             pdf
+             scrape
+             screenshot
+           ->
+             {
+               accessibility_tree;
+               content;
+               json;
+               links;
+               markdown;
+               pdf;
+               scrape;
+               screenshot;
+             })
+        |> Jsont.Object.mem "accessibilityTree"
+             (Jsont.option Serialized_ax_node.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accessibility_tree)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "json" (Jsont.option Snapshot_result_json.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.json)
+        |> Jsont.Object.mem "links"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.mem "markdown" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.markdown)
+        |> Jsont.Object.mem "pdf" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pdf)
+        |> Jsont.Object.mem "scrape"
+             (Jsont.option (Jsont.list Snapshot_result_scrape_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scrape)
+        |> Jsont.Object.mem "screenshot" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.screenshot)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accessibility_tree ?content ?json ?links ?markdown ?pdf ?scrape
       ?screenshot () =

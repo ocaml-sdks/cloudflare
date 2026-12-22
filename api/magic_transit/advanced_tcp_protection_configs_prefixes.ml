@@ -13,26 +13,31 @@ module Prefix = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Prefix"
-      (fun comment created_on excluded id modified_on prefix ->
-        { comment; created_on; excluded; id; modified_on; prefix })
-    |> Jsont.Object.mem "comment" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "excluded" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.excluded)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Prefix"
+           (fun comment created_on excluded id modified_on prefix ->
+             { comment; created_on; excluded; id; modified_on; prefix })
+        |> Jsont.Object.mem "comment"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "excluded"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.excluded)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "prefix"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~comment ?created_on ~excluded ~id ?modified_on ~prefix () =
     { comment; created_on; excluded; id; modified_on; prefix }
@@ -42,15 +47,20 @@ module New_prefix = struct
   type t = { comment : string; excluded : bool; prefix : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"New_prefix" (fun comment excluded prefix ->
-        { comment; excluded; prefix })
-    |> Jsont.Object.mem "comment" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "excluded" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.excluded)
-    |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"New_prefix" (fun comment excluded prefix ->
+             { comment; excluded; prefix })
+        |> Jsont.Object.mem "comment"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "excluded"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.excluded)
+        |> Jsont.Object.mem "prefix"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~comment ~excluded ~prefix () = { comment; excluded; prefix }
 end
@@ -59,15 +69,17 @@ module Prefix_update = struct
   type t = { comment : string option; excluded : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Prefix_update" (fun comment excluded ->
-        { comment; excluded })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "excluded" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.excluded)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Prefix_update" (fun comment excluded ->
+             { comment; excluded })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "excluded" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.excluded)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ?excluded () = { comment; excluded }
 end

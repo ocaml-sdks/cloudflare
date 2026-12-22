@@ -6,12 +6,15 @@ module K2_stream_cors_options = struct
   type t = { origins : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_stream_cors_options" (fun origins -> { origins })
-    |> Jsont.Object.mem "origins"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_stream_cors_options" (fun origins ->
+             { origins })
+        |> Jsont.Object.mem "origins"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origins)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?origins () = { origins }
 end
@@ -24,17 +27,21 @@ module K2_stream_http_input = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_stream_http_input"
-      (fun authentication cors enabled -> { authentication; cors; enabled })
-    |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authentication)
-    |> Jsont.Object.mem "cors" (Jsont.option K2_stream_cors_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cors)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_stream_http_input"
+           (fun authentication cors enabled ->
+             { authentication; cors; enabled })
+        |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authentication)
+        |> Jsont.Object.mem "cors" (Jsont.option K2_stream_cors_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cors)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authentication ?cors ~enabled () = { authentication; cors; enabled }
 end
@@ -43,11 +50,14 @@ module K2_stream_worker_binding_input = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_stream_worker_binding_input" (fun enabled ->
-        { enabled })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_stream_worker_binding_input" (fun enabled ->
+             { enabled })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled () = { enabled }
 end
@@ -65,49 +75,53 @@ module K2_stream = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_stream"
-      (fun
-        created_at
-        endpoint
-        http
-        id
-        modified_at
-        name
-        retention_seconds
-        worker_binding
-      ->
-        {
-          created_at;
-          endpoint;
-          http;
-          id;
-          modified_at;
-          name;
-          retention_seconds;
-          worker_binding;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "http" K2_stream_http_input.jsont ~enc:(fun (r : t) ->
-        r.http)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "retention_seconds"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.retention_seconds)
-    |> Jsont.Object.mem "worker_binding" K2_stream_worker_binding_input.jsont
-         ~enc:(fun (r : t) -> r.worker_binding)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_stream"
+           (fun
+             created_at
+             endpoint
+             http
+             id
+             modified_at
+             name
+             retention_seconds
+             worker_binding
+           ->
+             {
+               created_at;
+               endpoint;
+               http;
+               id;
+               modified_at;
+               name;
+               retention_seconds;
+               worker_binding;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "http" K2_stream_http_input.jsont
+             ~enc:(fun (r : t) -> r.http)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "retention_seconds"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.retention_seconds)
+        |> Jsont.Object.mem "worker_binding"
+             K2_stream_worker_binding_input.jsont ~enc:(fun (r : t) ->
+               r.worker_binding)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~endpoint ~http ~id ?modified_at ~name ~retention_seconds
       ~worker_binding () =
@@ -132,22 +146,24 @@ module Create_k2_stream_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_k2_stream_request"
-      (fun http name retention_seconds worker_binding ->
-        { http; name; retention_seconds; worker_binding })
-    |> Jsont.Object.mem "http" (Jsont.option K2_stream_http_input.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "retention_seconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_seconds)
-    |> Jsont.Object.mem "worker_binding"
-         (Jsont.option K2_stream_worker_binding_input.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.worker_binding)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_k2_stream_request"
+           (fun http name retention_seconds worker_binding ->
+             { http; name; retention_seconds; worker_binding })
+        |> Jsont.Object.mem "http" (Jsont.option K2_stream_http_input.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "retention_seconds" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_seconds)
+        |> Jsont.Object.mem "worker_binding"
+             (Jsont.option K2_stream_worker_binding_input.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.worker_binding)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?http ~name ?retention_seconds ?worker_binding () =
     { http; name; retention_seconds; worker_binding }
@@ -161,20 +177,22 @@ module Update_k2_stream_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_k2_stream_request"
-      (fun http retention_seconds worker_binding ->
-        { http; retention_seconds; worker_binding })
-    |> Jsont.Object.mem "http" (Jsont.option K2_stream_http_input.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http)
-    |> Jsont.Object.mem "retention_seconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_seconds)
-    |> Jsont.Object.mem "worker_binding"
-         (Jsont.option K2_stream_worker_binding_input.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.worker_binding)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_k2_stream_request"
+           (fun http retention_seconds worker_binding ->
+             { http; retention_seconds; worker_binding })
+        |> Jsont.Object.mem "http" (Jsont.option K2_stream_http_input.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http)
+        |> Jsont.Object.mem "retention_seconds" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_seconds)
+        |> Jsont.Object.mem "worker_binding"
+             (Jsont.option K2_stream_worker_binding_input.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.worker_binding)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?http ?retention_seconds ?worker_binding () =
     { http; retention_seconds; worker_binding }

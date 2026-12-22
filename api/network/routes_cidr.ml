@@ -34,7 +34,10 @@ module Tunnel_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tunnel_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tunnel_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Teamnet = struct
@@ -52,64 +55,66 @@ module Teamnet = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Teamnet"
-      (fun
-        comment
-        created_at
-        deleted_at
-        id
-        network
-        tun_type
-        tunnel_id
-        tunnel_name
-        virtual_network_id
-        virtual_network_name
-      ->
-        {
-          comment;
-          created_at;
-          deleted_at;
-          id;
-          network;
-          tun_type;
-          tunnel_id;
-          tunnel_name;
-          virtual_network_id;
-          virtual_network_name;
-        })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_at)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.mem "tun_type" (Jsont.option Tunnel_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tun_type)
-    |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tunnel_id)
-    |> Jsont.Object.mem "tunnel_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tunnel_name)
-    |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_network_id)
-    |> Jsont.Object.mem "virtual_network_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_network_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Teamnet"
+           (fun
+             comment
+             created_at
+             deleted_at
+             id
+             network
+             tun_type
+             tunnel_id
+             tunnel_name
+             virtual_network_id
+             virtual_network_name
+           ->
+             {
+               comment;
+               created_at;
+               deleted_at;
+               id;
+               network;
+               tun_type;
+               tunnel_id;
+               tunnel_name;
+               virtual_network_id;
+               virtual_network_name;
+             })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "deleted_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_at)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.mem "tun_type" (Jsont.option Tunnel_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tun_type)
+        |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tunnel_id)
+        |> Jsont.Object.mem "tunnel_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tunnel_name)
+        |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.virtual_network_id)
+        |> Jsont.Object.mem "virtual_network_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.virtual_network_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ?created_at ?deleted_at ?id ?network ?tun_type ?tunnel_id
       ?tunnel_name ?virtual_network_id ?virtual_network_name () =
@@ -136,23 +141,26 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun comment network tunnel_id virtual_network_id ->
-        { comment; network; tunnel_id; virtual_network_id })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "network" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.mem "tunnel_id"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.tunnel_id)
-    |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_network_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun comment network tunnel_id virtual_network_id ->
+             { comment; network; tunnel_id; virtual_network_id })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "network"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.mem "tunnel_id"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.tunnel_id)
+        |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.virtual_network_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ~network ?(tunnel_id = "") ?virtual_network_id () =
     { comment; network; tunnel_id; virtual_network_id }
@@ -170,42 +178,51 @@ module Route = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Route"
-      (fun
-        comment created_at deleted_at id network tunnel_id virtual_network_id ->
-        {
-          comment;
-          created_at;
-          deleted_at;
-          id;
-          network;
-          tunnel_id;
-          virtual_network_id;
-        })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_at)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tunnel_id)
-    |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_network_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Route"
+           (fun
+             comment
+             created_at
+             deleted_at
+             id
+             network
+             tunnel_id
+             virtual_network_id
+           ->
+             {
+               comment;
+               created_at;
+               deleted_at;
+               id;
+               network;
+               tunnel_id;
+               virtual_network_id;
+             })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "deleted_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_at)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tunnel_id)
+        |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.virtual_network_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ?created_at ?deleted_at ?id ?network ?tunnel_id
       ?virtual_network_id () =
@@ -228,21 +245,23 @@ module Create_body_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_2"
-      (fun comment tunnel_id virtual_network_id ->
-        { comment; tunnel_id; virtual_network_id })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "tunnel_id"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.tunnel_id)
-    |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_network_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_2"
+           (fun comment tunnel_id virtual_network_id ->
+             { comment; tunnel_id; virtual_network_id })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "tunnel_id"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.tunnel_id)
+        |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.virtual_network_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ?(tunnel_id = "") ?virtual_network_id () =
     { comment; tunnel_id; virtual_network_id }
@@ -257,22 +276,24 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body"
-      (fun comment network tunnel_id virtual_network_id ->
-        { comment; network; tunnel_id; virtual_network_id })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tunnel_id)
-    |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_network_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body"
+           (fun comment network tunnel_id virtual_network_id ->
+             { comment; network; tunnel_id; virtual_network_id })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tunnel_id)
+        |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.virtual_network_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ?network ?tunnel_id ?virtual_network_id () =
     { comment; network; tunnel_id; virtual_network_id }

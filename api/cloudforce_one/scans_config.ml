@@ -12,25 +12,28 @@ module Scan_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scan_config"
-      (fun account_id frequency id ips ports ->
-        { account_id; frequency; id; ips; ports })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "frequency" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.frequency)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ips"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ips)
-    |> Jsont.Object.mem "ports"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ports)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scan_config"
+           (fun account_id frequency id ips ports ->
+             { account_id; frequency; id; ips; ports })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "frequency"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.frequency)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ips"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ips)
+        |> Jsont.Object.mem "ports"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ports)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~frequency ~id ~ips ~ports () =
     { account_id; frequency; id; ips; ports }
@@ -44,20 +47,22 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun frequency ips ports ->
-        { frequency; ips; ports })
-    |> Jsont.Object.mem "frequency" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frequency)
-    |> Jsont.Object.mem "ips"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ips)
-    |> Jsont.Object.mem "ports"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ports)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun frequency ips ports ->
+             { frequency; ips; ports })
+        |> Jsont.Object.mem "frequency" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frequency)
+        |> Jsont.Object.mem "ips"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ips)
+        |> Jsont.Object.mem "ports"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ports)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?frequency ~ips ?ports () = { frequency; ips; ports }
 end
@@ -70,20 +75,22 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun frequency ips ports ->
-        { frequency; ips; ports })
-    |> Jsont.Object.mem "frequency" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frequency)
-    |> Jsont.Object.mem "ips"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ips)
-    |> Jsont.Object.mem "ports"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ports)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun frequency ips ports ->
+             { frequency; ips; ports })
+        |> Jsont.Object.mem "frequency" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frequency)
+        |> Jsont.Object.mem "ips"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ips)
+        |> Jsont.Object.mem "ports"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ports)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?frequency ?ips ?ports () = { frequency; ips; ports }
 end

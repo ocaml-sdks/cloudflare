@@ -25,17 +25,23 @@ module Worker_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Worker_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Worker_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Worker_validator_status = struct
   type t = { status : Worker_status.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_validator_status" (fun status -> { status })
-    |> Jsont.Object.mem "status" Worker_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Worker_validator_status" (fun status ->
+             { status })
+        |> Jsont.Object.mem "status" Worker_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status () = { status }
 end

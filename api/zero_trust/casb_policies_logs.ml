@@ -6,15 +6,17 @@ module Policy_log_remediation_response = struct
   type t = { id : string; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy_log_remediation_response"
-      (fun id type_ url -> { id; type_; url })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy_log_remediation_response"
+           (fun id type_ url -> { id; type_; url })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~type_ ~url () = { id; type_; url }
 end
@@ -23,13 +25,16 @@ module Policy_log_webhook_response = struct
   type t = { nickname : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy_log_webhook_response" (fun nickname url ->
-        { nickname; url })
-    |> Jsont.Object.mem "nickname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.nickname)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy_log_webhook_response"
+           (fun nickname url -> { nickname; url })
+        |> Jsont.Object.mem "nickname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.nickname)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~nickname ~url () = { nickname; url }
 end
@@ -41,19 +46,21 @@ module Policy_log_actions_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy_log_actions_response"
-      (fun remediations webhooks -> { remediations; webhooks })
-    |> Jsont.Object.mem "remediations"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Policy_log_remediation_response.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.remediations)
-    |> Jsont.Object.mem "webhooks"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Policy_log_webhook_response.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.webhooks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy_log_actions_response"
+           (fun remediations webhooks -> { remediations; webhooks })
+        |> Jsont.Object.mem "remediations"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Policy_log_remediation_response.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.remediations)
+        |> Jsont.Object.mem "webhooks"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Policy_log_webhook_response.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.webhooks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~remediations ~webhooks () = { remediations; webhooks }
 end
@@ -62,13 +69,15 @@ module Policy_log_policy_response = struct
   type t = { name : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy_log_policy_response" (fun name url ->
-        { name; url })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy_log_policy_response" (fun name url ->
+             { name; url })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~url () = { name; url }
 end
@@ -84,42 +93,44 @@ module Policy_log_trigger_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy_log_trigger_response"
-      (fun
-        date_detected
-        fields_of_interest
-        finding_type_name
-        instance_asset
-        integration_name
-        integration_url
-      ->
-        {
-          date_detected;
-          fields_of_interest;
-          finding_type_name;
-          instance_asset;
-          integration_name;
-          integration_url;
-        })
-    |> Jsont.Object.mem "date_detected"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.date_detected)
-    |> Jsont.Object.mem "fields_of_interest" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.fields_of_interest)
-    |> Jsont.Object.mem "finding_type_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.finding_type_name)
-    |> Jsont.Object.mem "instance_asset"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.instance_asset)
-    |> Jsont.Object.mem "integration_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.integration_name)
-    |> Jsont.Object.mem "integration_url"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.integration_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy_log_trigger_response"
+           (fun
+             date_detected
+             fields_of_interest
+             finding_type_name
+             instance_asset
+             integration_name
+             integration_url
+           ->
+             {
+               date_detected;
+               fields_of_interest;
+               finding_type_name;
+               instance_asset;
+               integration_name;
+               integration_url;
+             })
+        |> Jsont.Object.mem "date_detected"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.date_detected)
+        |> Jsont.Object.mem "fields_of_interest" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.fields_of_interest)
+        |> Jsont.Object.mem "finding_type_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.finding_type_name)
+        |> Jsont.Object.mem "instance_asset"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.instance_asset)
+        |> Jsont.Object.mem "integration_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.integration_name)
+        |> Jsont.Object.mem "integration_url"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.integration_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~date_detected ?fields_of_interest ~finding_type_name ~instance_asset
       ~integration_name ~integration_url () =
@@ -142,18 +153,21 @@ module Policy_log_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy_log_response"
-      (fun actions policy timestamp trigger ->
-        { actions; policy; timestamp; trigger })
-    |> Jsont.Object.mem "actions" Policy_log_actions_response.jsont
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.mem "policy" Policy_log_policy_response.jsont
-         ~enc:(fun (r : t) -> r.policy)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "trigger" Policy_log_trigger_response.jsont
-         ~enc:(fun (r : t) -> r.trigger)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy_log_response"
+           (fun actions policy timestamp trigger ->
+             { actions; policy; timestamp; trigger })
+        |> Jsont.Object.mem "actions" Policy_log_actions_response.jsont
+             ~enc:(fun (r : t) -> r.actions)
+        |> Jsont.Object.mem "policy" Policy_log_policy_response.jsont
+             ~enc:(fun (r : t) -> r.policy)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "trigger" Policy_log_trigger_response.jsont
+             ~enc:(fun (r : t) -> r.trigger)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actions ~policy ~timestamp ~trigger () =
     { actions; policy; timestamp; trigger }

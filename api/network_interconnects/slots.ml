@@ -6,15 +6,17 @@ module Facility_info = struct
   type t = { address : string list; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Facility_info" (fun address name ->
-        { address; name })
-    |> Jsont.Object.mem "address"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Facility_info" (fun address name ->
+             { address; name })
+        |> Jsont.Object.mem "address"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~address ~name () = { address; name }
 end
@@ -31,26 +33,29 @@ module Slot_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Slot_info"
-      (fun account ccr_device_name facility id occupied site speed ->
-        { account; ccr_device_name; facility; id; occupied; site; speed })
-    |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "ccr_device_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ccr_device_name)
-    |> Jsont.Object.mem "facility" Facility_info.jsont ~enc:(fun (r : t) ->
-        r.facility)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "occupied" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.occupied)
-    |> Jsont.Object.mem "site" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.site)
-    |> Jsont.Object.mem "speed" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.speed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Slot_info"
+           (fun account ccr_device_name facility id occupied site speed ->
+             { account; ccr_device_name; facility; id; occupied; site; speed })
+        |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "ccr_device_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ccr_device_name)
+        |> Jsont.Object.mem "facility" Facility_info.jsont ~enc:(fun (r : t) ->
+            r.facility)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "occupied"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.occupied)
+        |> Jsont.Object.mem "site" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.site)
+        |> Jsont.Object.mem "speed" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.speed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account ?ccr_device_name ~facility ~id ~occupied ~site ~speed () =
     { account; ccr_device_name; facility; id; occupied; site; speed }
@@ -60,15 +65,17 @@ module Slot_list = struct
   type t = { items : Slot_info.t list; next : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Slot_list" (fun items next -> { items; next })
-    |> Jsont.Object.mem "items"
-         (Cloudflare_runtime.lenient [] (Jsont.list Slot_info.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "next" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Slot_list" (fun items next -> { items; next })
+        |> Jsont.Object.mem "items"
+             (Cloudflare_runtime.lenient [] (Jsont.list Slot_info.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "next" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~items ?next () = { items; next }
 end

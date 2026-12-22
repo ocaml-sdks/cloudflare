@@ -14,39 +14,49 @@ module Automatic_platform_optimization_value_with_cf = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Automatic_platform_optimization_value_with_cf"
-      (fun
-        cache_by_device_type cf enabled hostnames recheck wordpress wp_plugin ->
-        {
-          cache_by_device_type;
-          cf;
-          enabled;
-          hostnames;
-          recheck;
-          wordpress;
-          wp_plugin;
-        })
-    |> Jsont.Object.mem "cache_by_device_type" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_by_device_type)
-    |> Jsont.Object.mem "cf" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.cf)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "hostnames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hostnames)
-    |> Jsont.Object.mem "recheck" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recheck)
-    |> Jsont.Object.mem "wordpress"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.wordpress)
-    |> Jsont.Object.mem "wp_plugin"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.wp_plugin)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Automatic_platform_optimization_value_with_cf"
+           (fun
+             cache_by_device_type
+             cf
+             enabled
+             hostnames
+             recheck
+             wordpress
+             wp_plugin
+           ->
+             {
+               cache_by_device_type;
+               cf;
+               enabled;
+               hostnames;
+               recheck;
+               wordpress;
+               wp_plugin;
+             })
+        |> Jsont.Object.mem "cache_by_device_type" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_by_device_type)
+        |> Jsont.Object.mem "cf" (Cloudflare_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.cf)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "hostnames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hostnames)
+        |> Jsont.Object.mem "recheck" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recheck)
+        |> Jsont.Object.mem "wordpress"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.wordpress)
+        |> Jsont.Object.mem "wp_plugin"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.wp_plugin)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cache_by_device_type ~cf ~enabled ?hostnames ?recheck ~wordpress
       ~wp_plugin () =
@@ -68,37 +78,40 @@ module Automatic_platform_optimization_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "off" ]) Jsont.string (fun _ ->
-              Off);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "cache_by_device_type";
-                   "cf";
-                   "enabled";
-                   "hostnames";
-                   "recheck";
-                   "wordpress";
-                   "wp_plugin";
-                 ],
-                 [ "cf"; "enabled"; "wordpress"; "wp_plugin" ] ))
-            Automatic_platform_optimization_value_with_cf.jsont
-            (fun x -> With_cf x);
-        ]
-    in
-    let enc = function
-      | Off -> Cloudflare_runtime.Untagged.encode Jsont.string "off"
-      | With_cf x ->
-          Cloudflare_runtime.Untagged.encode
-            Automatic_platform_optimization_value_with_cf.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Automatic_platform_optimization_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "off" ]) Jsont.string
+                 (fun _ -> Off);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "cache_by_device_type";
+                        "cf";
+                        "enabled";
+                        "hostnames";
+                        "recheck";
+                        "wordpress";
+                        "wp_plugin";
+                      ],
+                      [ "cf"; "enabled"; "wordpress"; "wp_plugin" ] ))
+                 Automatic_platform_optimization_value_with_cf.jsont
+                 (fun x -> With_cf x);
+             ]
+         in
+         let enc = function
+           | Off -> Cloudflare_runtime.Untagged.encode Jsont.string "off"
+           | With_cf x ->
+               Cloudflare_runtime.Untagged.encode
+                 Automatic_platform_optimization_value_with_cf.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Automatic_platform_optimization_value" ~dec ~enc
+           Jsont.json))
 end
 
 module Automatic_platform_optimization_response = struct
@@ -110,24 +123,26 @@ module Automatic_platform_optimization_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Automatic_platform_optimization_response"
-      (fun editable id modified_on value ->
-        { editable; id; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "value"
-         (Jsont.option Automatic_platform_optimization_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Automatic_platform_optimization_response"
+           (fun editable id modified_on value ->
+             { editable; id; modified_on; value })
+        |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.editable)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "value"
+             (Jsont.option Automatic_platform_optimization_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?editable ?id ?modified_on ?value () =
     { editable; id; modified_on; value }
@@ -146,43 +161,52 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Automatic_platform_optimization_patch_value_with_cache_by_device_type"
-      (fun
-        cache_by_device_type cf enabled hostnames recheck wordpress wp_plugin ->
-        {
-          cache_by_device_type;
-          cf;
-          enabled;
-          hostnames;
-          recheck;
-          wordpress;
-          wp_plugin;
-        })
-    |> Jsont.Object.mem "cache_by_device_type" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_by_device_type)
-    |> Jsont.Object.mem "cf" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cf)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "hostnames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hostnames)
-    |> Jsont.Object.mem "recheck" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recheck)
-    |> Jsont.Object.mem "wordpress" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wordpress)
-    |> Jsont.Object.mem "wp_plugin" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wp_plugin)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Automatic_platform_optimization_patch_value_with_cache_by_device_type"
+           (fun
+             cache_by_device_type
+             cf
+             enabled
+             hostnames
+             recheck
+             wordpress
+             wp_plugin
+           ->
+             {
+               cache_by_device_type;
+               cf;
+               enabled;
+               hostnames;
+               recheck;
+               wordpress;
+               wp_plugin;
+             })
+        |> Jsont.Object.mem "cache_by_device_type" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_by_device_type)
+        |> Jsont.Object.mem "cf" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cf)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "hostnames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hostnames)
+        |> Jsont.Object.mem "recheck" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recheck)
+        |> Jsont.Object.mem "wordpress" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wordpress)
+        |> Jsont.Object.mem "wp_plugin" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wp_plugin)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cache_by_device_type ?cf ?enabled ?hostnames ?recheck ?wordpress
       ?wp_plugin () =
@@ -205,51 +229,55 @@ module Automatic_platform_optimization_patch_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "off" ]) Jsont.string (fun _ ->
-              Off);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "cache_by_device_type";
-                   "cf";
-                   "enabled";
-                   "hostnames";
-                   "recheck";
-                   "wordpress";
-                   "wp_plugin";
-                 ],
-                 [] ))
-            Automatic_platform_optimization_patch_value_with_cache_by_device_type
-            .jsont
-            (fun x -> With_cache_by_device_type x);
-        ]
-    in
-    let enc = function
-      | Off -> Cloudflare_runtime.Untagged.encode Jsont.string "off"
-      | With_cache_by_device_type x ->
-          Cloudflare_runtime.Untagged.encode
-            Automatic_platform_optimization_patch_value_with_cache_by_device_type
-            .jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Automatic_platform_optimization_patch_value" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "off" ]) Jsont.string
+                 (fun _ -> Off);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "cache_by_device_type";
+                        "cf";
+                        "enabled";
+                        "hostnames";
+                        "recheck";
+                        "wordpress";
+                        "wp_plugin";
+                      ],
+                      [] ))
+                 Automatic_platform_optimization_patch_value_with_cache_by_device_type
+                 .jsont
+                 (fun x -> With_cache_by_device_type x);
+             ]
+         in
+         let enc = function
+           | Off -> Cloudflare_runtime.Untagged.encode Jsont.string "off"
+           | With_cache_by_device_type x ->
+               Cloudflare_runtime.Untagged.encode
+                 Automatic_platform_optimization_patch_value_with_cache_by_device_type
+                 .jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Automatic_platform_optimization_patch_value" ~dec ~enc
+           Jsont.json))
 end
 
 module Edit_body = struct
   type t = { value : Automatic_platform_optimization_patch_value.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun value -> { value })
-    |> Jsont.Object.mem "value"
-         Automatic_platform_optimization_patch_value.jsont ~enc:(fun (r : t) ->
-           r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun value -> { value })
+        |> Jsont.Object.mem "value"
+             Automatic_platform_optimization_patch_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end

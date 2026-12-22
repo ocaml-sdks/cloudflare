@@ -6,12 +6,14 @@ module Bulk_create_body = struct
   type t = { ips : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_create_body" (fun ips -> { ips })
-    |> Jsont.Object.mem "ips"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ips)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_create_body" (fun ips -> { ips })
+        |> Jsont.Object.mem "ips"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ips)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ips () = { ips }
 end

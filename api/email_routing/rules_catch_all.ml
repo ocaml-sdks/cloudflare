@@ -18,23 +18,27 @@ module Rule_catchall_action_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_catchall_action_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_catchall_action_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Rule_catchall_action = struct
   type t = { type_ : Rule_catchall_action_type.t; value : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_catchall_action" (fun type_ value ->
-        { type_; value })
-    |> Jsont.Object.mem "type" Rule_catchall_action_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_catchall_action" (fun type_ value ->
+             { type_; value })
+        |> Jsont.Object.mem "type" Rule_catchall_action_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ ?value () = { type_; value }
 end
@@ -43,10 +47,12 @@ module Rule_catchall_matcher = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_catchall_matcher" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_catchall_matcher" (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make () = { type_ = "all" }
 end
@@ -65,7 +71,10 @@ module Rule_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_source" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_source" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Catch_all_rule = struct
@@ -80,33 +89,35 @@ module Catch_all_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Catch_all_rule"
-      (fun actions enabled id matchers name source tag ->
-        { actions; enabled; id; matchers; name; source; tag })
-    |> Jsont.Object.mem "actions"
-         (Jsont.option (Jsont.list Rule_catchall_action.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "matchers"
-         (Jsont.option (Jsont.list Rule_catchall_matcher.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matchers)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source" (Jsont.option Rule_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Catch_all_rule"
+           (fun actions enabled id matchers name source tag ->
+             { actions; enabled; id; matchers; name; source; tag })
+        |> Jsont.Object.mem "actions"
+             (Jsont.option (Jsont.list Rule_catchall_action.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actions)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "matchers"
+             (Jsont.option (Jsont.list Rule_catchall_matcher.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.matchers)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source" (Jsont.option Rule_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?actions ?enabled ?id ?matchers ?name ?source ?tag () =
     { actions; enabled; id; matchers; name; source; tag }
@@ -123,31 +134,34 @@ module Update_catch_all_rule_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_catch_all_rule_properties"
-      (fun actions enabled matchers name owner_worker_tag source ->
-        { actions; enabled; matchers; name; owner_worker_tag; source })
-    |> Jsont.Object.mem "actions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Rule_catchall_action.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "matchers"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Rule_catchall_matcher.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.matchers)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "owner_worker_tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner_worker_tag)
-    |> Jsont.Object.mem "source" (Jsont.option Rule_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_catch_all_rule_properties"
+           (fun actions enabled matchers name owner_worker_tag source ->
+             { actions; enabled; matchers; name; owner_worker_tag; source })
+        |> Jsont.Object.mem "actions"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Rule_catchall_action.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.actions)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "matchers"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Rule_catchall_matcher.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.matchers)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "owner_worker_tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner_worker_tag)
+        |> Jsont.Object.mem "source" (Jsont.option Rule_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actions ?enabled ~matchers ?name ?owner_worker_tag ?source () =
     { actions; enabled; matchers; name; owner_worker_tag; source }

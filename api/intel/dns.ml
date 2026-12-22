@@ -10,20 +10,23 @@ module Passive_dns_by_ip_reverse_records_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Passive_dns_by_ip_reverse_records_item"
-      (fun first_seen hostname last_seen -> { first_seen; hostname; last_seen })
-    |> Jsont.Object.mem "first_seen"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_seen)
-    |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "last_seen"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_seen)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Passive_dns_by_ip_reverse_records_item"
+           (fun first_seen hostname last_seen ->
+             { first_seen; hostname; last_seen })
+        |> Jsont.Object.mem "first_seen"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_seen)
+        |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "last_seen"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_seen)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?first_seen ?hostname ?last_seen () =
     { first_seen; hostname; last_seen }
@@ -38,24 +41,26 @@ module Passive_dns_by_ip = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Passive_dns_by_ip"
-      (fun count page per_page reverse_records ->
-        { count; page; per_page; reverse_records })
-    |> Jsont.Object.mem "count" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "page" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.page)
-    |> Jsont.Object.mem "per_page" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.per_page)
-    |> Jsont.Object.mem "reverse_records"
-         (Jsont.option
-            (Jsont.list Passive_dns_by_ip_reverse_records_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reverse_records)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Passive_dns_by_ip"
+           (fun count page per_page reverse_records ->
+             { count; page; per_page; reverse_records })
+        |> Jsont.Object.mem "count" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "page" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.page)
+        |> Jsont.Object.mem "per_page" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.per_page)
+        |> Jsont.Object.mem "reverse_records"
+             (Jsont.option
+                (Jsont.list Passive_dns_by_ip_reverse_records_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reverse_records)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?count ?page ?per_page ?reverse_records () =
     { count; page; per_page; reverse_records }
@@ -65,16 +70,19 @@ module Start_end_params = struct
   type t = { end_ : Ptime.date option; start : Ptime.date option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Start_end_params" (fun end_ start ->
-        { end_; start })
-    |> Jsont.Object.mem "end" (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "start"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Start_end_params" (fun end_ start ->
+             { end_; start })
+        |> Jsont.Object.mem "end"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_)
+        |> Jsont.Object.mem "start"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_ ?start () = { end_; start }
 end

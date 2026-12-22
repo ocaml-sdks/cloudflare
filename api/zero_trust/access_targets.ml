@@ -6,15 +6,17 @@ module Ip_info_ipv4 = struct
   type t = { ip_addr : string option; virtual_network_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ip_info_ipv4" (fun ip_addr virtual_network_id ->
-        { ip_addr; virtual_network_id })
-    |> Jsont.Object.mem "ip_addr" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_addr)
-    |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_network_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ip_info_ipv4"
+           (fun ip_addr virtual_network_id -> { ip_addr; virtual_network_id })
+        |> Jsont.Object.mem "ip_addr" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_addr)
+        |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.virtual_network_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ip_addr ?virtual_network_id () = { ip_addr; virtual_network_id }
 end
@@ -23,15 +25,17 @@ module Ip_info_ipv6 = struct
   type t = { ip_addr : string option; virtual_network_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ip_info_ipv6" (fun ip_addr virtual_network_id ->
-        { ip_addr; virtual_network_id })
-    |> Jsont.Object.mem "ip_addr" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_addr)
-    |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_network_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ip_info_ipv6"
+           (fun ip_addr virtual_network_id -> { ip_addr; virtual_network_id })
+        |> Jsont.Object.mem "ip_addr" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_addr)
+        |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.virtual_network_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ip_addr ?virtual_network_id () = { ip_addr; virtual_network_id }
 end
@@ -40,14 +44,16 @@ module Ip_info = struct
   type t = { ipv4 : Ip_info_ipv4.t option; ipv6 : Ip_info_ipv6.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ip_info" (fun ipv4 ipv6 -> { ipv4; ipv6 })
-    |> Jsont.Object.mem "ipv4" (Jsont.option Ip_info_ipv4.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv4)
-    |> Jsont.Object.mem "ipv6" (Jsont.option Ip_info_ipv6.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv6)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ip_info" (fun ipv4 ipv6 -> { ipv4; ipv6 })
+        |> Jsont.Object.mem "ipv4" (Jsont.option Ip_info_ipv4.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv4)
+        |> Jsont.Object.mem "ipv6" (Jsont.option Ip_info_ipv6.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv6)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ipv4 ?ipv6 () = { ipv4; ipv6 }
 end
@@ -63,27 +69,30 @@ module Target = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Target"
-      (fun created_at hostname id ip modified_at tags ->
-        { created_at; hostname; id; ip; modified_at; tags })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Target"
+           (fun created_at hostname id ip modified_at tags ->
+             { created_at; hostname; id; ip; modified_at; tags })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~hostname ~id ~ip ?modified_at ?tags () =
     { created_at; hostname; id; ip; modified_at; tags }
@@ -103,7 +112,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Sorting_direction = struct
@@ -113,8 +124,10 @@ module Sorting_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sorting_direction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sorting_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -125,16 +138,20 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun hostname ip tags ->
-        { hostname; ip; tags })
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun hostname ip tags ->
+             { hostname; ip; tags })
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.nullable
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hostname ~ip ?tags () =
     { hostname; ip; tags = Stdlib.Option.map Stdlib.Option.some tags }
@@ -148,16 +165,20 @@ module Bulk_create_body_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_create_body_item" (fun hostname ip tags ->
-        { hostname; ip; tags })
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_create_body_item" (fun hostname ip tags ->
+             { hostname; ip; tags })
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.nullable
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hostname ~ip ?tags () =
     { hostname; ip; tags = Stdlib.Option.map Stdlib.Option.some tags }
@@ -167,13 +188,15 @@ module Bulk_delete_deprecated_body = struct
   type t = { target_ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_delete_deprecated_body" (fun target_ids ->
-        { target_ids })
-    |> Jsont.Object.mem "target_ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.target_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_delete_deprecated_body" (fun target_ids ->
+             { target_ids })
+        |> Jsont.Object.mem "target_ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.target_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~target_ids () = { target_ids }
 end
@@ -184,16 +207,19 @@ module Batch_replace_target_tags_item = struct
   type t = { tags : string Cloudflare_runtime.String_map.t; target_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Batch_replace_target_tags_item"
-      (fun tags target_id -> { tags; target_id })
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "target_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.target_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Batch_replace_target_tags_item"
+           (fun tags target_id -> { tags; target_id })
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "target_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tags ~target_id () = { tags; target_id }
 end
@@ -202,13 +228,16 @@ module Bulk_replace_tags_body = struct
   type t = { items : Batch_replace_target_tags_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_replace_tags_body" (fun items -> { items })
-    |> Jsont.Object.mem "items"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Batch_replace_target_tags_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_replace_tags_body" (fun items ->
+             { items })
+        |> Jsont.Object.mem "items"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Batch_replace_target_tags_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~items () = { items }
 end

@@ -18,8 +18,10 @@ module Wan_health_check_rate = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Wan_health_check_rate" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Wan_health_check_rate" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Wan_static_addressing = struct
@@ -31,27 +33,35 @@ module Wan_static_addressing = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Wan_static_addressing"
-      (fun
-        address gateway_address secondary_address secondary_gateway_address ->
-        {
-          address;
-          gateway_address;
-          secondary_address;
-          secondary_gateway_address;
-        })
-    |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "gateway_address"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.gateway_address)
-    |> Jsont.Object.mem "secondary_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secondary_address)
-    |> Jsont.Object.mem "secondary_gateway_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secondary_gateway_address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Wan_static_addressing"
+           (fun
+             address
+             gateway_address
+             secondary_address
+             secondary_gateway_address
+           ->
+             {
+               address;
+               gateway_address;
+               secondary_address;
+               secondary_gateway_address;
+             })
+        |> Jsont.Object.mem "address"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "gateway_address"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gateway_address)
+        |> Jsont.Object.mem "secondary_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secondary_address)
+        |> Jsont.Object.mem "secondary_gateway_address"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secondary_gateway_address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~address ~gateway_address ?secondary_address
       ?secondary_gateway_address () =
@@ -74,69 +84,71 @@ module Wan = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Wan"
-      (fun
-        health_check_rate
-        id
-        load_balance_inner_flows
-        name
-        physport
-        priority
-        provisioned_download_kbps
-        provisioned_upload_kbps
-        site_id
-        static_addressing
-        vlan_tag
-      ->
-        {
-          health_check_rate;
-          id;
-          load_balance_inner_flows;
-          name;
-          physport;
-          priority;
-          provisioned_download_kbps;
-          provisioned_upload_kbps;
-          site_id;
-          static_addressing;
-          vlan_tag;
-        })
-    |> Jsont.Object.mem "health_check_rate"
-         (Jsont.option Wan_health_check_rate.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_check_rate)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "load_balance_inner_flows" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.load_balance_inner_flows)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "physport" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.physport)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "provisioned_download_kbps" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provisioned_download_kbps)
-    |> Jsont.Object.mem "provisioned_upload_kbps" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provisioned_upload_kbps)
-    |> Jsont.Object.mem "site_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.site_id)
-    |> Jsont.Object.mem "static_addressing"
-         (Jsont.option Wan_static_addressing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.static_addressing)
-    |> Jsont.Object.mem "vlan_tag" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vlan_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Wan"
+           (fun
+             health_check_rate
+             id
+             load_balance_inner_flows
+             name
+             physport
+             priority
+             provisioned_download_kbps
+             provisioned_upload_kbps
+             site_id
+             static_addressing
+             vlan_tag
+           ->
+             {
+               health_check_rate;
+               id;
+               load_balance_inner_flows;
+               name;
+               physport;
+               priority;
+               provisioned_download_kbps;
+               provisioned_upload_kbps;
+               site_id;
+               static_addressing;
+               vlan_tag;
+             })
+        |> Jsont.Object.mem "health_check_rate"
+             (Jsont.option Wan_health_check_rate.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_check_rate)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "load_balance_inner_flows" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.load_balance_inner_flows)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "physport" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.physport)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "provisioned_download_kbps" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provisioned_download_kbps)
+        |> Jsont.Object.mem "provisioned_upload_kbps" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provisioned_upload_kbps)
+        |> Jsont.Object.mem "site_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.site_id)
+        |> Jsont.Object.mem "static_addressing"
+             (Jsont.option Wan_static_addressing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.static_addressing)
+        |> Jsont.Object.mem "vlan_tag" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vlan_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?health_check_rate ?id ?load_balance_inner_flows ?name ?physport
       ?priority ?provisioned_download_kbps ?provisioned_upload_kbps ?site_id
@@ -165,27 +177,35 @@ module Wan_static_addressing_create_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Wan_static_addressing_create_request"
-      (fun
-        address gateway_address secondary_address secondary_gateway_address ->
-        {
-          address;
-          gateway_address;
-          secondary_address;
-          secondary_gateway_address;
-        })
-    |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "gateway_address"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.gateway_address)
-    |> Jsont.Object.mem "secondary_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secondary_address)
-    |> Jsont.Object.mem "secondary_gateway_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secondary_gateway_address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Wan_static_addressing_create_request"
+           (fun
+             address
+             gateway_address
+             secondary_address
+             secondary_gateway_address
+           ->
+             {
+               address;
+               gateway_address;
+               secondary_address;
+               secondary_gateway_address;
+             })
+        |> Jsont.Object.mem "address"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "gateway_address"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gateway_address)
+        |> Jsont.Object.mem "secondary_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secondary_address)
+        |> Jsont.Object.mem "secondary_gateway_address"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secondary_gateway_address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~address ~gateway_address ?secondary_address
       ?secondary_gateway_address () =
@@ -206,58 +226,60 @@ module Wans_add_single_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Wans_add_single_request"
-      (fun
-        health_check_rate
-        load_balance_inner_flows
-        name
-        physport
-        priority
-        provisioned_download_kbps
-        provisioned_upload_kbps
-        static_addressing
-        vlan_tag
-      ->
-        {
-          health_check_rate;
-          load_balance_inner_flows;
-          name;
-          physport;
-          priority;
-          provisioned_download_kbps;
-          provisioned_upload_kbps;
-          static_addressing;
-          vlan_tag;
-        })
-    |> Jsont.Object.mem "health_check_rate"
-         (Jsont.option Wan_health_check_rate.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_check_rate)
-    |> Jsont.Object.mem "load_balance_inner_flows" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.load_balance_inner_flows)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "physport" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.physport)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "provisioned_download_kbps" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provisioned_download_kbps)
-    |> Jsont.Object.mem "provisioned_upload_kbps" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provisioned_upload_kbps)
-    |> Jsont.Object.mem "static_addressing"
-         (Jsont.option Wan_static_addressing_create_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.static_addressing)
-    |> Jsont.Object.mem "vlan_tag" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vlan_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Wans_add_single_request"
+           (fun
+             health_check_rate
+             load_balance_inner_flows
+             name
+             physport
+             priority
+             provisioned_download_kbps
+             provisioned_upload_kbps
+             static_addressing
+             vlan_tag
+           ->
+             {
+               health_check_rate;
+               load_balance_inner_flows;
+               name;
+               physport;
+               priority;
+               provisioned_download_kbps;
+               provisioned_upload_kbps;
+               static_addressing;
+               vlan_tag;
+             })
+        |> Jsont.Object.mem "health_check_rate"
+             (Jsont.option Wan_health_check_rate.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_check_rate)
+        |> Jsont.Object.mem "load_balance_inner_flows" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.load_balance_inner_flows)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "physport" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.physport)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "provisioned_download_kbps" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provisioned_download_kbps)
+        |> Jsont.Object.mem "provisioned_upload_kbps" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provisioned_upload_kbps)
+        |> Jsont.Object.mem "static_addressing"
+             (Jsont.option Wan_static_addressing_create_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.static_addressing)
+        |> Jsont.Object.mem "vlan_tag" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vlan_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?health_check_rate ?load_balance_inner_flows ?name ~physport
       ?priority ?provisioned_download_kbps ?provisioned_upload_kbps
@@ -291,8 +313,10 @@ module Wan_update_request_health_check_rate = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Wan_update_request_health_check_rate" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Wan_update_request_health_check_rate" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Wan_static_addressing_update = struct
@@ -304,29 +328,35 @@ module Wan_static_addressing_update = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Wan_static_addressing_update"
-      (fun
-        address gateway_address secondary_address secondary_gateway_address ->
-        {
-          address;
-          gateway_address;
-          secondary_address;
-          secondary_gateway_address;
-        })
-    |> Jsont.Object.mem "address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "gateway_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gateway_address)
-    |> Jsont.Object.mem "secondary_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secondary_address)
-    |> Jsont.Object.mem "secondary_gateway_address"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secondary_gateway_address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Wan_static_addressing_update"
+           (fun
+             address
+             gateway_address
+             secondary_address
+             secondary_gateway_address
+           ->
+             {
+               address;
+               gateway_address;
+               secondary_address;
+               secondary_gateway_address;
+             })
+        |> Jsont.Object.mem "address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "gateway_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gateway_address)
+        |> Jsont.Object.mem "secondary_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secondary_address)
+        |> Jsont.Object.mem "secondary_gateway_address"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secondary_gateway_address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?address ?gateway_address ?secondary_address
       ?secondary_gateway_address () =
@@ -353,62 +383,64 @@ module Wan_update_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Wan_update_request"
-      (fun
-        health_check_rate
-        load_balance_inner_flows
-        name
-        physport
-        priority
-        provisioned_download_kbps
-        provisioned_upload_kbps
-        static_addressing
-        vlan_tag
-      ->
-        {
-          health_check_rate;
-          load_balance_inner_flows;
-          name;
-          physport;
-          priority;
-          provisioned_download_kbps;
-          provisioned_upload_kbps;
-          static_addressing;
-          vlan_tag;
-        })
-    |> Jsont.Object.mem "health_check_rate"
-         (Jsont.option Wan_update_request_health_check_rate.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_check_rate)
-    |> Jsont.Object.mem "load_balance_inner_flows"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.load_balance_inner_flows)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "physport" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.physport)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "provisioned_download_kbps"
-         (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provisioned_download_kbps)
-    |> Jsont.Object.mem "provisioned_upload_kbps"
-         (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provisioned_upload_kbps)
-    |> Jsont.Object.mem "static_addressing"
-         (Jsont.option Wan_static_addressing_update.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.static_addressing)
-    |> Jsont.Object.mem "vlan_tag" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vlan_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Wan_update_request"
+           (fun
+             health_check_rate
+             load_balance_inner_flows
+             name
+             physport
+             priority
+             provisioned_download_kbps
+             provisioned_upload_kbps
+             static_addressing
+             vlan_tag
+           ->
+             {
+               health_check_rate;
+               load_balance_inner_flows;
+               name;
+               physport;
+               priority;
+               provisioned_download_kbps;
+               provisioned_upload_kbps;
+               static_addressing;
+               vlan_tag;
+             })
+        |> Jsont.Object.mem "health_check_rate"
+             (Jsont.option Wan_update_request_health_check_rate.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_check_rate)
+        |> Jsont.Object.mem "load_balance_inner_flows"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.load_balance_inner_flows)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "physport" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.physport)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "provisioned_download_kbps"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provisioned_download_kbps)
+        |> Jsont.Object.mem "provisioned_upload_kbps"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provisioned_upload_kbps)
+        |> Jsont.Object.mem "static_addressing"
+             (Jsont.option Wan_static_addressing_update.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.static_addressing)
+        |> Jsont.Object.mem "vlan_tag" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vlan_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?health_check_rate ?load_balance_inner_flows ?name ?physport
       ?priority ?provisioned_download_kbps ?provisioned_upload_kbps

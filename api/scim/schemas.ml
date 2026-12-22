@@ -20,8 +20,10 @@ module Scim_schema_attr_mutability = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scim_schema_attr_mutability" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scim_schema_attr_mutability" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Scim_schema_attr_returned = struct
@@ -42,8 +44,10 @@ module Scim_schema_attr_returned = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scim_schema_attr_returned" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scim_schema_attr_returned" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Scim_schema_attr_type = struct
@@ -78,8 +82,10 @@ module Scim_schema_attr_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scim_schema_attr_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scim_schema_attr_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Scim_schema_attr_uniqueness = struct
@@ -98,8 +104,10 @@ module Scim_schema_attr_uniqueness = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scim_schema_attr_uniqueness" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scim_schema_attr_uniqueness" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Scim_schema_attr = struct
@@ -185,7 +193,7 @@ module Scim_schema_attr = struct
            ~enc:(fun (r : t) -> r.uniqueness)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?canonical_values ~case_exact ~description ~multi_valued ~mutability
       ~name ?reference_types ~required ~returned ?sub_attributes ~type_
@@ -210,15 +218,17 @@ module Scim_schema_meta = struct
   type t = { location : string option; resource_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_schema_meta" (fun location resource_type ->
-        { location; resource_type })
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "resourceType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_schema_meta"
+           (fun location resource_type -> { location; resource_type })
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "resourceType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?location ?resource_type () = { location; resource_type }
 end
@@ -234,28 +244,30 @@ module Scim_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_schema"
-      (fun attributes description id meta name schemas ->
-        { attributes; description; id; meta; name; schemas })
-    |> Jsont.Object.mem "attributes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Scim_schema_attr.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.attributes)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "meta" (Jsont.option Scim_schema_meta.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "schemas"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_schema"
+           (fun attributes description id meta name schemas ->
+             { attributes; description; id; meta; name; schemas })
+        |> Jsont.Object.mem "attributes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Scim_schema_attr.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.attributes)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "meta" (Jsont.option Scim_schema_meta.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "schemas"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~attributes ?description ~id ?meta ~name ~schemas () =
     { attributes; description; id; meta; name; schemas }
@@ -271,26 +283,29 @@ module Scim_schema_list_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_schema_list_response"
-      (fun resources items_per_page schemas start_index total_results ->
-        { resources; items_per_page; schemas; start_index; total_results })
-    |> Jsont.Object.mem "Resources"
-         (Cloudflare_runtime.lenient [] (Jsont.list Scim_schema.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.mem "itemsPerPage" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items_per_page)
-    |> Jsont.Object.mem "schemas"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_index)
-    |> Jsont.Object.mem "totalResults" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_results)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_schema_list_response"
+           (fun resources items_per_page schemas start_index total_results ->
+             { resources; items_per_page; schemas; start_index; total_results })
+        |> Jsont.Object.mem "Resources"
+             (Cloudflare_runtime.lenient [] (Jsont.list Scim_schema.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.mem "itemsPerPage" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items_per_page)
+        |> Jsont.Object.mem "schemas"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_index)
+        |> Jsont.Object.mem "totalResults"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_results)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~resources ?items_per_page ~schemas ?start_index ~total_results () =
     { resources; items_per_page; schemas; start_index; total_results }

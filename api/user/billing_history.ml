@@ -6,11 +6,13 @@ module Schemas_zone = struct
   type t = { name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schemas_zone" (fun name -> { name })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schemas_zone" (fun name -> { name })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name () = { name }
 end
@@ -28,28 +30,43 @@ module Billing_history = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_history"
-      (fun action amount currency description id occurred_at type_ zone ->
-        { action; amount; currency; description; id; occurred_at; type_; zone })
-    |> Jsont.Object.mem "action" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "amount" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "currency" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "occurred_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.occurred_at)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "zone" Schemas_zone.jsont ~enc:(fun (r : t) -> r.zone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_history"
+           (fun action amount currency description id occurred_at type_ zone ->
+             {
+               action;
+               amount;
+               currency;
+               description;
+               id;
+               occurred_at;
+               type_;
+               zone;
+             })
+        |> Jsont.Object.mem "action"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "amount"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "currency"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "occurred_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.occurred_at)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "zone" Schemas_zone.jsont ~enc:(fun (r : t) ->
+            r.zone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(action = "") ?(amount = 0.) ?(currency = "") ?(description = "")
       ?(id = "") ?occurred_at ?(type_ = "") ~zone () =
@@ -72,7 +89,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let list ?page ?per_page ?order ?occurred_at ?type_ ?action () =

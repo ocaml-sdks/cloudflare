@@ -6,11 +6,14 @@ module Generate_body = struct
   type t = { requirement : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_body" (fun requirement -> { requirement })
-    |> Jsont.Object.mem "requirement"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.requirement)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_body" (fun requirement ->
+             { requirement })
+        |> Jsont.Object.mem "requirement"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.requirement)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~requirement () = { requirement }
 end
@@ -71,8 +74,10 @@ module Generate_result_branches_item_item_1_field = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_result_branches_item_item_1_field" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_result_branches_item_item_1_field"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Generate_result_branches_item_item_1_op = struct
@@ -122,8 +127,10 @@ module Generate_result_branches_item_item_1_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_result_branches_item_item_1_op" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_result_branches_item_item_1_op"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Generate_result_branches_item_item_1 = struct
@@ -134,15 +141,18 @@ module Generate_result_branches_item_item_1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_branches_item_item_1"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" Generate_result_branches_item_item_1_field.jsont
-         ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Generate_result_branches_item_item_1_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_branches_item_item_1"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field"
+             Generate_result_branches_item_item_1_field.jsont
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Generate_result_branches_item_item_1_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~field ~op ~value () = { field; op; value }
 end
@@ -154,8 +164,10 @@ module Generate_result_branches_item_item_2_op = struct
   let to_string = function In -> "in" | Not_in -> "notIn" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_result_branches_item_item_2_op" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_result_branches_item_item_2_op"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Generate_result_branches_item_item_2 = struct
@@ -166,17 +178,20 @@ module Generate_result_branches_item_item_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_branches_item_item_2"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" Generate_result_branches_item_item_1_field.jsont
-         ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Generate_result_branches_item_item_2_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_branches_item_item_2"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field"
+             Generate_result_branches_item_item_1_field.jsont
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Generate_result_branches_item_item_2_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~field ~op ~value () = { field; op; value }
 end
@@ -231,8 +246,10 @@ module Generate_result_branches_item_item_3_field = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_result_branches_item_item_3_field" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_result_branches_item_item_3_field"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Generate_result_branches_item_item_3 = struct
@@ -243,17 +260,20 @@ module Generate_result_branches_item_item_3 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_branches_item_item_3"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" Generate_result_branches_item_item_3_field.jsont
-         ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_branches_item_item_3"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field"
+             Generate_result_branches_item_item_3_field.jsont
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~field ~value () = { field; op = "containsAny"; value }
 end
@@ -280,31 +300,37 @@ module Generate_result_branches_item_item_4_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_result_branches_item_item_4_op" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_result_branches_item_item_4_op"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Generate_result_branches_item_item_4_value = struct
   type t = Number of float | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Generate_result_branches_item_item_4_value" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Generate_result_branches_item_item_4_value" ~dec ~enc
+           Jsont.json))
 end
 
 module Generate_result_branches_item_item_4 = struct
@@ -315,15 +341,18 @@ module Generate_result_branches_item_item_4 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_branches_item_item_4"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Generate_result_branches_item_item_4_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value" Generate_result_branches_item_item_4_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_branches_item_item_4"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Generate_result_branches_item_item_4_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             Generate_result_branches_item_item_4_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~op ~value () = { field = "killChain"; op; value }
 end
@@ -336,18 +365,20 @@ module Generate_result_branches_item_item_5 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_branches_item_item_5"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Generate_result_branches_item_item_2_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Generate_result_branches_item_item_4_value.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_branches_item_item_5"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Generate_result_branches_item_item_2_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Generate_result_branches_item_item_4_value.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~op ~value () = { field = "killChain"; op; value }
 end
@@ -364,42 +395,46 @@ module Generate_result_branches_item_item_6_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "true" ]) Jsont.string (fun _ ->
-              True);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "false" ]) Jsont.string
-            (fun _ -> False);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number_2 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "1" ]) Jsont.string (fun _ ->
-              M1);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "0" ]) Jsont.string (fun _ ->
-              M0);
-        ]
-    in
-    let enc = function
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | True -> Cloudflare_runtime.Untagged.encode Jsont.string "true"
-      | False -> Cloudflare_runtime.Untagged.encode Jsont.string "false"
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Number_2 x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | M1 -> Cloudflare_runtime.Untagged.encode Jsont.string "1"
-      | M0 -> Cloudflare_runtime.Untagged.encode Jsont.string "0"
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Generate_result_branches_item_item_6_value" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "true" ]) Jsont.string
+                 (fun _ -> True);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "false" ]) Jsont.string
+                 (fun _ -> False);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number_2 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "1" ]) Jsont.string
+                 (fun _ -> M1);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "0" ]) Jsont.string
+                 (fun _ -> M0);
+             ]
+         in
+         let enc = function
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | True -> Cloudflare_runtime.Untagged.encode Jsont.string "true"
+           | False -> Cloudflare_runtime.Untagged.encode Jsont.string "false"
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Number_2 x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | M1 -> Cloudflare_runtime.Untagged.encode Jsont.string "1"
+           | M0 -> Cloudflare_runtime.Untagged.encode Jsont.string "0"
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Generate_result_branches_item_item_6_value" ~dec ~enc
+           Jsont.json))
 end
 
 module Generate_result_branches_item_item_6 = struct
@@ -410,15 +445,18 @@ module Generate_result_branches_item_item_6 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_branches_item_item_6"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Generate_result_branches_item_item_4_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value" Generate_result_branches_item_item_6_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_branches_item_item_6"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Generate_result_branches_item_item_4_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             Generate_result_branches_item_item_6_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~op ~value () = { field = "hasChildren"; op; value }
 end
@@ -431,18 +469,20 @@ module Generate_result_branches_item_item_7 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_branches_item_item_7"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Generate_result_branches_item_item_2_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Generate_result_branches_item_item_6_value.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_branches_item_item_7"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Generate_result_branches_item_item_2_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Generate_result_branches_item_item_6_value.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~op ~value () = { field = "hasChildren"; op; value }
 end
@@ -466,72 +506,75 @@ module Generate_result_branches_item_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Generate_result_branches_item_item_1.jsont
-            (fun x -> Generate_result_branches_item_item_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Generate_result_branches_item_item_2.jsont
-            (fun x -> Generate_result_branches_item_item_2 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Generate_result_branches_item_item_3.jsont
-            (fun x -> Generate_result_branches_item_item_3 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Generate_result_branches_item_item_4.jsont
-            (fun x -> Generate_result_branches_item_item_4 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Generate_result_branches_item_item_5.jsont
-            (fun x -> Generate_result_branches_item_item_5 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Generate_result_branches_item_item_6.jsont
-            (fun x -> Generate_result_branches_item_item_6 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Generate_result_branches_item_item_7.jsont
-            (fun x -> Generate_result_branches_item_item_7 x);
-        ]
-    in
-    let enc = function
-      | Generate_result_branches_item_item_1 x ->
-          Cloudflare_runtime.Untagged.encode
-            Generate_result_branches_item_item_1.jsont x
-      | Generate_result_branches_item_item_2 x ->
-          Cloudflare_runtime.Untagged.encode
-            Generate_result_branches_item_item_2.jsont x
-      | Generate_result_branches_item_item_3 x ->
-          Cloudflare_runtime.Untagged.encode
-            Generate_result_branches_item_item_3.jsont x
-      | Generate_result_branches_item_item_4 x ->
-          Cloudflare_runtime.Untagged.encode
-            Generate_result_branches_item_item_4.jsont x
-      | Generate_result_branches_item_item_5 x ->
-          Cloudflare_runtime.Untagged.encode
-            Generate_result_branches_item_item_5.jsont x
-      | Generate_result_branches_item_item_6 x ->
-          Cloudflare_runtime.Untagged.encode
-            Generate_result_branches_item_item_6.jsont x
-      | Generate_result_branches_item_item_7 x ->
-          Cloudflare_runtime.Untagged.encode
-            Generate_result_branches_item_item_7.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Generate_result_branches_item_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Generate_result_branches_item_item_1.jsont
+                 (fun x -> Generate_result_branches_item_item_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Generate_result_branches_item_item_2.jsont
+                 (fun x -> Generate_result_branches_item_item_2 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Generate_result_branches_item_item_3.jsont
+                 (fun x -> Generate_result_branches_item_item_3 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Generate_result_branches_item_item_4.jsont
+                 (fun x -> Generate_result_branches_item_item_4 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Generate_result_branches_item_item_5.jsont
+                 (fun x -> Generate_result_branches_item_item_5 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Generate_result_branches_item_item_6.jsont
+                 (fun x -> Generate_result_branches_item_item_6 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Generate_result_branches_item_item_7.jsont
+                 (fun x -> Generate_result_branches_item_item_7 x);
+             ]
+         in
+         let enc = function
+           | Generate_result_branches_item_item_1 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Generate_result_branches_item_item_1.jsont x
+           | Generate_result_branches_item_item_2 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Generate_result_branches_item_item_2.jsont x
+           | Generate_result_branches_item_item_3 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Generate_result_branches_item_item_3.jsont x
+           | Generate_result_branches_item_item_4 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Generate_result_branches_item_item_4.jsont x
+           | Generate_result_branches_item_item_5 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Generate_result_branches_item_item_5.jsont x
+           | Generate_result_branches_item_item_6 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Generate_result_branches_item_item_6.jsont x
+           | Generate_result_branches_item_item_7 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Generate_result_branches_item_item_7.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Generate_result_branches_item_item" ~dec ~enc
+           Jsont.json))
 end
 
 module Generate_result_coverage = struct
@@ -550,8 +593,10 @@ module Generate_result_coverage = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_result_coverage" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_result_coverage" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Generate_result_intent_clauses_item = struct
@@ -567,60 +612,62 @@ module Generate_result_intent_clauses_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_intent_clauses_item"
-      (fun
-        actors
-        attacker_countries
-        categories
-        cves
-        keywords
-        target_countries
-        target_industries
-        techniques
-      ->
-        {
-          actors;
-          attacker_countries;
-          categories;
-          cves;
-          keywords;
-          target_countries;
-          target_industries;
-          techniques;
-        })
-    |> Jsont.Object.mem "actors"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.actors)
-    |> Jsont.Object.mem "attacker_countries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.attacker_countries)
-    |> Jsont.Object.mem "categories"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.categories)
-    |> Jsont.Object.mem "cves"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.cves)
-    |> Jsont.Object.mem "keywords"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.keywords)
-    |> Jsont.Object.mem "target_countries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.target_countries)
-    |> Jsont.Object.mem "target_industries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.target_industries)
-    |> Jsont.Object.mem "techniques"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.techniques)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_intent_clauses_item"
+           (fun
+             actors
+             attacker_countries
+             categories
+             cves
+             keywords
+             target_countries
+             target_industries
+             techniques
+           ->
+             {
+               actors;
+               attacker_countries;
+               categories;
+               cves;
+               keywords;
+               target_countries;
+               target_industries;
+               techniques;
+             })
+        |> Jsont.Object.mem "actors"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.actors)
+        |> Jsont.Object.mem "attacker_countries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.attacker_countries)
+        |> Jsont.Object.mem "categories"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "cves"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.cves)
+        |> Jsont.Object.mem "keywords"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.keywords)
+        |> Jsont.Object.mem "target_countries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.target_countries)
+        |> Jsont.Object.mem "target_industries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.target_industries)
+        |> Jsont.Object.mem "techniques"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.techniques)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actors ~attacker_countries ~categories ~cves ~keywords
       ~target_countries ~target_industries ~techniques () =
@@ -649,60 +696,62 @@ module Generate_result_intent_exclusions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_intent_exclusions"
-      (fun
-        actors
-        attacker_countries
-        categories
-        cves
-        keywords
-        target_countries
-        target_industries
-        techniques
-      ->
-        {
-          actors;
-          attacker_countries;
-          categories;
-          cves;
-          keywords;
-          target_countries;
-          target_industries;
-          techniques;
-        })
-    |> Jsont.Object.mem "actors"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.actors)
-    |> Jsont.Object.mem "attacker_countries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.attacker_countries)
-    |> Jsont.Object.mem "categories"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.categories)
-    |> Jsont.Object.mem "cves"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.cves)
-    |> Jsont.Object.mem "keywords"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.keywords)
-    |> Jsont.Object.mem "target_countries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.target_countries)
-    |> Jsont.Object.mem "target_industries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.target_industries)
-    |> Jsont.Object.mem "techniques"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.techniques)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_intent_exclusions"
+           (fun
+             actors
+             attacker_countries
+             categories
+             cves
+             keywords
+             target_countries
+             target_industries
+             techniques
+           ->
+             {
+               actors;
+               attacker_countries;
+               categories;
+               cves;
+               keywords;
+               target_countries;
+               target_industries;
+               techniques;
+             })
+        |> Jsont.Object.mem "actors"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.actors)
+        |> Jsont.Object.mem "attacker_countries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.attacker_countries)
+        |> Jsont.Object.mem "categories"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "cves"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.cves)
+        |> Jsont.Object.mem "keywords"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.keywords)
+        |> Jsont.Object.mem "target_countries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.target_countries)
+        |> Jsont.Object.mem "target_industries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.target_industries)
+        |> Jsont.Object.mem "techniques"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.techniques)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actors ~attacker_countries ~categories ~cves ~keywords
       ~target_countries ~target_industries ~techniques () =
@@ -727,27 +776,29 @@ module Generate_result_intent = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_intent"
-      (fun clauses exclusions indicators unsupported_terms ->
-        { clauses; exclusions; indicators; unsupported_terms })
-    |> Jsont.Object.mem "clauses"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Generate_result_intent_clauses_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.clauses)
-    |> Jsont.Object.mem "exclusions"
-         (Jsont.option Generate_result_intent_exclusions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclusions)
-    |> Jsont.Object.mem "indicators"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.indicators)
-    |> Jsont.Object.mem "unsupported_terms"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.unsupported_terms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_intent"
+           (fun clauses exclusions indicators unsupported_terms ->
+             { clauses; exclusions; indicators; unsupported_terms })
+        |> Jsont.Object.mem "clauses"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Generate_result_intent_clauses_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.clauses)
+        |> Jsont.Object.mem "exclusions"
+             (Jsont.option Generate_result_intent_exclusions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclusions)
+        |> Jsont.Object.mem "indicators"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.indicators)
+        |> Jsont.Object.mem "unsupported_terms"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.unsupported_terms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~clauses ?exclusions ~indicators ~unsupported_terms () =
     { clauses; exclusions; indicators; unsupported_terms }
@@ -791,8 +842,10 @@ module Generate_result_unresolved_terms_item_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_result_unresolved_terms_item_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_result_unresolved_terms_item_reason"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Generate_result_unresolved_terms_item = struct
@@ -802,14 +855,16 @@ module Generate_result_unresolved_terms_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_unresolved_terms_item"
-      (fun reason term -> { reason; term })
-    |> Jsont.Object.mem "reason"
-         Generate_result_unresolved_terms_item_reason.jsont ~enc:(fun (r : t) ->
-           r.reason)
-    |> Jsont.Object.mem "term" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.term)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_unresolved_terms_item"
+           (fun reason term -> { reason; term })
+        |> Jsont.Object.mem "reason"
+             Generate_result_unresolved_terms_item_reason.jsont
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "term" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.term)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reason ~term () = { reason; term }
 end
@@ -824,26 +879,29 @@ module Generate_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result"
-      (fun branches coverage intent model unresolved_terms ->
-        { branches; coverage; intent; model; unresolved_terms })
-    |> Jsont.Object.mem "branches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list (Jsont.list Generate_result_branches_item_item.jsont)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.branches)
-    |> Jsont.Object.mem "coverage" Generate_result_coverage.jsont
-         ~enc:(fun (r : t) -> r.coverage)
-    |> Jsont.Object.mem "intent" Generate_result_intent.jsont
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "unresolved_terms"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Generate_result_unresolved_terms_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.unresolved_terms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result"
+           (fun branches coverage intent model unresolved_terms ->
+             { branches; coverage; intent; model; unresolved_terms })
+        |> Jsont.Object.mem "branches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   (Jsont.list Generate_result_branches_item_item.jsont)))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.branches)
+        |> Jsont.Object.mem "coverage" Generate_result_coverage.jsont
+             ~enc:(fun (r : t) -> r.coverage)
+        |> Jsont.Object.mem "intent" Generate_result_intent.jsont
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "unresolved_terms"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Generate_result_unresolved_terms_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.unresolved_terms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~branches ~coverage ~intent ~model ~unresolved_terms () =
     { branches; coverage; intent; model; unresolved_terms }

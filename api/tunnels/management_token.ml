@@ -6,12 +6,14 @@ module Create_body = struct
   type t = { resources : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun resources -> { resources })
-    |> Jsont.Object.mem "resources"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun resources -> { resources })
+        |> Jsont.Object.mem "resources"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~resources () = { resources }
 end

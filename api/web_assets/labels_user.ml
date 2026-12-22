@@ -10,17 +10,19 @@ module Label_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Label_request" (fun description metadata name ->
-        { description; metadata; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Label_request"
+           (fun description metadata name -> { description; metadata; name })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?metadata ~name () = { description; metadata; name }
 end
@@ -39,7 +41,10 @@ module Label_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Label_source" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Label_source" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Label = struct
@@ -53,26 +58,29 @@ module Label = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Label"
-      (fun created_at description last_updated metadata name source ->
-        { created_at; description; last_updated; metadata; name; source })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source" Label_source.jsont ~enc:(fun (r : t) ->
-        r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Label"
+           (fun created_at description last_updated metadata name source ->
+             { created_at; description; last_updated; metadata; name; source })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) ->
+            r.metadata)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source" Label_source.jsont ~enc:(fun (r : t) ->
+            r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~description ?last_updated ~metadata ~name ~source () =
     { created_at; description; last_updated; metadata; name; source }
@@ -90,45 +98,48 @@ module Full_label = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Full_label"
-      (fun
-        created_at
-        description
-        last_updated
-        metadata
-        name
-        source
-        mapped_resources
-      ->
-        {
-          created_at;
-          description;
-          last_updated;
-          metadata;
-          name;
-          source;
-          mapped_resources;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source" Label_source.jsont ~enc:(fun (r : t) ->
-        r.source)
-    |> Jsont.Object.mem "mapped_resources" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mapped_resources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Full_label"
+           (fun
+             created_at
+             description
+             last_updated
+             metadata
+             name
+             source
+             mapped_resources
+           ->
+             {
+               created_at;
+               description;
+               last_updated;
+               metadata;
+               name;
+               source;
+               mapped_resources;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) ->
+            r.metadata)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source" Label_source.jsont ~enc:(fun (r : t) ->
+            r.source)
+        |> Jsont.Object.mem "mapped_resources" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mapped_resources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~description ?last_updated ~metadata ~name ~source
       ?mapped_resources () =
@@ -147,15 +158,17 @@ module Put_label_request = struct
   type t = { description : string option; metadata : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Put_label_request" (fun description metadata ->
-        { description; metadata })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Put_label_request" (fun description metadata ->
+             { description; metadata })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?metadata () = { description; metadata }
 end
@@ -164,15 +177,17 @@ module Patch_label_request = struct
   type t = { description : string option; metadata : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Patch_label_request" (fun description metadata ->
-        { description; metadata })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Patch_label_request"
+           (fun description metadata -> { description; metadata })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?metadata () = { description; metadata }
 end

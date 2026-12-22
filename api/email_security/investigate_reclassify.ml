@@ -31,8 +31,10 @@ module Reclassify_request_expected_disposition = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Reclassify_request_expected_disposition" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Reclassify_request_expected_disposition"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Reclassify_request = struct
@@ -43,19 +45,22 @@ module Reclassify_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Reclassify_request"
-      (fun eml_content escalated_submission_id expected_disposition ->
-        { eml_content; escalated_submission_id; expected_disposition })
-    |> Jsont.Object.mem "eml_content" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eml_content)
-    |> Jsont.Object.mem "escalated_submission_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.escalated_submission_id)
-    |> Jsont.Object.mem "expected_disposition"
-         Reclassify_request_expected_disposition.jsont ~enc:(fun (r : t) ->
-           r.expected_disposition)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Reclassify_request"
+           (fun eml_content escalated_submission_id expected_disposition ->
+             { eml_content; escalated_submission_id; expected_disposition })
+        |> Jsont.Object.mem "eml_content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eml_content)
+        |> Jsont.Object.mem "escalated_submission_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.escalated_submission_id)
+        |> Jsont.Object.mem "expected_disposition"
+             Reclassify_request_expected_disposition.jsont ~enc:(fun (r : t) ->
+               r.expected_disposition)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?eml_content ?escalated_submission_id ~expected_disposition () =
     { eml_content; escalated_submission_id; expected_disposition }

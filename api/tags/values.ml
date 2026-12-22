@@ -154,7 +154,10 @@ module Resource_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Resource_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Resource_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ~tag_key ?type_ ?cursor () =

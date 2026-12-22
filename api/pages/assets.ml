@@ -6,12 +6,14 @@ module Pages_assets_upload_request_item_metadata = struct
   type t = { content_type : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pages_assets_upload_request_item_metadata"
-      (fun content_type -> { content_type })
-    |> Jsont.Object.mem "contentType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pages_assets_upload_request_item_metadata"
+           (fun content_type -> { content_type })
+        |> Jsont.Object.mem "contentType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content_type () = { content_type }
 end
@@ -25,18 +27,21 @@ module Pages_assets_upload_request_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pages_assets_upload_request_item"
-      (fun base64 key metadata value -> { base64; key; metadata; value })
-    |> Jsont.Object.mem "base64" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.base64)
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "metadata"
-         Pages_assets_upload_request_item_metadata.jsont ~enc:(fun (r : t) ->
-           r.metadata)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pages_assets_upload_request_item"
+           (fun base64 key metadata value -> { base64; key; metadata; value })
+        |> Jsont.Object.mem "base64"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.base64)
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "metadata"
+             Pages_assets_upload_request_item_metadata.jsont
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~base64 ~key ~metadata ~value () = { base64; key; metadata; value }
 end

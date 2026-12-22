@@ -20,8 +20,10 @@ module Payload_log_masking_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Payload_log_masking_level" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Payload_log_masking_level" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Payload_log_setting = struct
@@ -32,21 +34,23 @@ module Payload_log_setting = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Payload_log_setting"
-      (fun masking_level public_key updated_at ->
-        { masking_level; public_key; updated_at })
-    |> Jsont.Object.mem "masking_level"
-         (Jsont.option Payload_log_masking_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.masking_level)
-    |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_key)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payload_log_setting"
+           (fun masking_level public_key updated_at ->
+             { masking_level; public_key; updated_at })
+        |> Jsont.Object.mem "masking_level"
+             (Jsont.option Payload_log_masking_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.masking_level)
+        |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_key)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?masking_level ?public_key ?updated_at () =
     { masking_level; public_key; updated_at }
@@ -59,16 +63,19 @@ module Payload_log_setting_update_legacy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Payload_log_setting_update_legacy"
-      (fun masking_level public_key -> { masking_level; public_key })
-    |> Jsont.Object.mem "masking_level"
-         (Jsont.option Payload_log_masking_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.masking_level)
-    |> Jsont.Object.mem "public_key" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payload_log_setting_update_legacy"
+           (fun masking_level public_key -> { masking_level; public_key })
+        |> Jsont.Object.mem "masking_level"
+             (Jsont.option Payload_log_masking_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.masking_level)
+        |> Jsont.Object.mem "public_key"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?masking_level ?public_key () =
     {

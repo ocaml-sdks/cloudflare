@@ -6,15 +6,17 @@ module User_ssh_public_key = struct
   type t = { name : string option; public_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_ssh_public_key" (fun name public_key ->
-        { name; public_key })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "public_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.public_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_ssh_public_key" (fun name public_key ->
+             { name; public_key })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "public_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.public_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ~public_key () = { name; public_key }
 end
@@ -23,13 +25,15 @@ module Environment_variable = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Environment_variable" (fun name value ->
-        { name; value })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Environment_variable" (fun name value ->
+             { name; value })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~value () = { name; value }
 end
@@ -63,18 +67,24 @@ module Instance_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Instance_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Instance_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Observability_logs = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Observability_logs" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Observability_logs" (fun enabled ->
+             { enabled })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () = { enabled }
 end
@@ -83,11 +93,14 @@ module Deployment_observability = struct
   type t = { logs : Observability_logs.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deployment_observability" (fun logs -> { logs })
-    |> Jsont.Object.mem "logs" (Jsont.option Observability_logs.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deployment_observability" (fun logs ->
+             { logs })
+        |> Jsont.Object.mem "logs" (Jsont.option Observability_logs.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?logs () = { logs }
 end
@@ -104,52 +117,54 @@ module Modify_user_deployment_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Modify_user_deployment_configuration"
-      (fun
-        authorized_keys
-        command
-        entrypoint
-        environment_variables
-        image
-        instance_type
-        observability
-      ->
-        {
-          authorized_keys;
-          command;
-          entrypoint;
-          environment_variables;
-          image;
-          instance_type;
-          observability;
-        })
-    |> Jsont.Object.mem "authorized_keys"
-         (Jsont.option (Jsont.list User_ssh_public_key.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authorized_keys)
-    |> Jsont.Object.mem "command"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.command)
-    |> Jsont.Object.mem "entrypoint"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entrypoint)
-    |> Jsont.Object.mem "environment_variables"
-         (Jsont.option (Jsont.list Environment_variable.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.environment_variables)
-    |> Jsont.Object.mem "image" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "instance_type" (Jsont.option Instance_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instance_type)
-    |> Jsont.Object.mem "observability"
-         (Jsont.option Deployment_observability.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.observability)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Modify_user_deployment_configuration"
+           (fun
+             authorized_keys
+             command
+             entrypoint
+             environment_variables
+             image
+             instance_type
+             observability
+           ->
+             {
+               authorized_keys;
+               command;
+               entrypoint;
+               environment_variables;
+               image;
+               instance_type;
+               observability;
+             })
+        |> Jsont.Object.mem "authorized_keys"
+             (Jsont.option (Jsont.list User_ssh_public_key.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authorized_keys)
+        |> Jsont.Object.mem "command"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.command)
+        |> Jsont.Object.mem "entrypoint"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entrypoint)
+        |> Jsont.Object.mem "environment_variables"
+             (Jsont.option (Jsont.list Environment_variable.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.environment_variables)
+        |> Jsont.Object.mem "image" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image)
+        |> Jsont.Object.mem "instance_type" (Jsont.option Instance_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instance_type)
+        |> Jsont.Object.mem "observability"
+             (Jsont.option Deployment_observability.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.observability)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authorized_keys ?command ?entrypoint ?environment_variables ?image
       ?instance_type ?observability () =
@@ -172,17 +187,20 @@ module Application_version = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Application_version"
-      (fun configuration percentage version ->
-        { configuration; percentage; version })
-    |> Jsont.Object.mem "configuration"
-         Modify_user_deployment_configuration.jsont ~enc:(fun (r : t) ->
-           r.configuration)
-    |> Jsont.Object.mem "percentage" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.percentage)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Application_version"
+           (fun configuration percentage version ->
+             { configuration; percentage; version })
+        |> Jsont.Object.mem "configuration"
+             Modify_user_deployment_configuration.jsont ~enc:(fun (r : t) ->
+               r.configuration)
+        |> Jsont.Object.mem "percentage"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.percentage)
+        |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~configuration ~percentage ~version () =
     { configuration; percentage; version }

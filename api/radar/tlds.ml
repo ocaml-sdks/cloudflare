@@ -6,15 +6,18 @@ module List_result_tlds_item = struct
   type t = { manager : string; tld : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_tlds_item" (fun manager tld type_ ->
-        { manager; tld; type_ })
-    |> Jsont.Object.mem "manager" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.manager)
-    |> Jsont.Object.mem "tld" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tld)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_tlds_item"
+           (fun manager tld type_ -> { manager; tld; type_ })
+        |> Jsont.Object.mem "manager"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.manager)
+        |> Jsont.Object.mem "tld" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tld)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~manager ~tld ~type_ () = { manager; tld; type_ }
 end
@@ -23,13 +26,15 @@ module List_result = struct
   type t = { tlds : List_result_tlds_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun tlds -> { tlds })
-    |> Jsont.Object.mem "tlds"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_tlds_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tlds)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun tlds -> { tlds })
+        |> Jsont.Object.mem "tlds"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_tlds_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tlds)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tlds () = { tlds }
 end
@@ -63,7 +68,10 @@ module List_tld_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_tld_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_tld_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Format = struct
@@ -73,22 +81,27 @@ module Format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result_tld = struct
   type t = { manager : string; tld : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_tld" (fun manager tld type_ ->
-        { manager; tld; type_ })
-    |> Jsont.Object.mem "manager" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.manager)
-    |> Jsont.Object.mem "tld" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tld)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_tld" (fun manager tld type_ ->
+             { manager; tld; type_ })
+        |> Jsont.Object.mem "manager"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.manager)
+        |> Jsont.Object.mem "tld" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tld)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~manager ~tld ~type_ () = { manager; tld; type_ }
 end
@@ -97,9 +110,12 @@ module Get_result = struct
   type t = { tld : Get_result_tld.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun tld -> { tld })
-    |> Jsont.Object.mem "tld" Get_result_tld.jsont ~enc:(fun (r : t) -> r.tld)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun tld -> { tld })
+        |> Jsont.Object.mem "tld" Get_result_tld.jsont ~enc:(fun (r : t) ->
+            r.tld)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tld () = { tld }
 end

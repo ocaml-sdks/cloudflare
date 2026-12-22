@@ -9,8 +9,10 @@ module Create_body_scope = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -21,17 +23,19 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun repo scope ttl ->
-        { repo; scope; ttl })
-    |> Jsont.Object.mem "repo" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.repo)
-    |> Jsont.Object.mem "scope" (Jsont.option Create_body_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun repo scope ttl ->
+             { repo; scope; ttl })
+        |> Jsont.Object.mem "repo" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.repo)
+        |> Jsont.Object.mem "scope" (Jsont.option Create_body_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~repo ?scope ?ttl () = { repo; scope; ttl }
 end
@@ -45,19 +49,23 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun expires_at id plaintext scope ->
-        { expires_at; id; plaintext; scope })
-    |> Jsont.Object.mem "expires_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "plaintext" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.plaintext)
-    |> Jsont.Object.mem "scope" Create_body_scope.jsont ~enc:(fun (r : t) ->
-        r.scope)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result"
+           (fun expires_at id plaintext scope ->
+             { expires_at; id; plaintext; scope })
+        |> Jsont.Object.mem "expires_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "plaintext"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.plaintext)
+        |> Jsont.Object.mem "scope" Create_body_scope.jsont ~enc:(fun (r : t) ->
+            r.scope)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expires_at ~id ~plaintext ~scope () =
     { expires_at; id; plaintext; scope }
@@ -67,10 +75,12 @@ module Revoke_result = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Revoke_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Revoke_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end

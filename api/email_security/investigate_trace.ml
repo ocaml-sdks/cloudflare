@@ -11,22 +11,24 @@ module Trace_line = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Trace_line" (fun lineno logged_at message ts ->
-        { lineno; logged_at; message; ts })
-    |> Jsont.Object.mem "lineno" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lineno)
-    |> Jsont.Object.mem "logged_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logged_at)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "ts" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Trace_line" (fun lineno logged_at message ts ->
+             { lineno; logged_at; message; ts })
+        |> Jsont.Object.mem "lineno" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lineno)
+        |> Jsont.Object.mem "logged_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logged_at)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "ts" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?lineno ?logged_at ?message ?ts () =
     { lineno; logged_at; message; ts }
@@ -36,16 +38,18 @@ module Message_trace_inbound = struct
   type t = { lines : Trace_line.t list option; pending : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_trace_inbound" (fun lines pending ->
-        { lines; pending })
-    |> Jsont.Object.mem "lines"
-         (Jsont.option (Jsont.list Trace_line.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lines)
-    |> Jsont.Object.mem "pending" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_trace_inbound" (fun lines pending ->
+             { lines; pending })
+        |> Jsont.Object.mem "lines"
+             (Jsont.option (Jsont.list Trace_line.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lines)
+        |> Jsont.Object.mem "pending" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pending)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?lines ?pending () = { lines; pending }
 end
@@ -57,13 +61,15 @@ module Message_trace = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_trace" (fun inbound outbound ->
-        { inbound; outbound })
-    |> Jsont.Object.mem "inbound" Message_trace_inbound.jsont
-         ~enc:(fun (r : t) -> r.inbound)
-    |> Jsont.Object.mem "outbound" Message_trace_inbound.jsont
-         ~enc:(fun (r : t) -> r.outbound)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_trace" (fun inbound outbound ->
+             { inbound; outbound })
+        |> Jsont.Object.mem "inbound" Message_trace_inbound.jsont
+             ~enc:(fun (r : t) -> r.inbound)
+        |> Jsont.Object.mem "outbound" Message_trace_inbound.jsont
+             ~enc:(fun (r : t) -> r.outbound)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~inbound ~outbound () = { inbound; outbound }
 end

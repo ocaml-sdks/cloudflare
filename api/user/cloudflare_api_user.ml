@@ -16,8 +16,10 @@ module Components_schemas_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Components_schemas_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Components_schemas_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Organization = struct
@@ -30,27 +32,30 @@ module Organization = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Organization"
-      (fun id name permissions roles status ->
-        { id; name; permissions; roles; status })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "roles"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.roles)
-    |> Jsont.Object.mem "status" (Jsont.option Components_schemas_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Organization"
+           (fun id name permissions roles status ->
+             { id; name; permissions; roles; status })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "roles"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.roles)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Components_schemas_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?name ?permissions ?roles ?status () =
     { id; name; permissions; roles; status }
@@ -76,89 +81,91 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun
-        betas
-        country
-        email
-        first_name
-        has_business_zones
-        has_enterprise_zones
-        has_pro_zones
-        id
-        last_name
-        organizations
-        suspended
-        telephone
-        two_factor_authentication_enabled
-        two_factor_authentication_locked
-        zipcode
-      ->
-        {
-          betas;
-          country;
-          email;
-          first_name;
-          has_business_zones;
-          has_enterprise_zones;
-          has_pro_zones;
-          id;
-          last_name;
-          organizations;
-          suspended;
-          telephone;
-          two_factor_authentication_enabled;
-          two_factor_authentication_locked;
-          zipcode;
-        })
-    |> Jsont.Object.mem "betas"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.betas)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "first_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_name)
-    |> Jsont.Object.mem "has_business_zones" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_business_zones)
-    |> Jsont.Object.mem "has_enterprise_zones" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_enterprise_zones)
-    |> Jsont.Object.mem "has_pro_zones" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_pro_zones)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_name)
-    |> Jsont.Object.mem "organizations"
-         (Jsont.option (Jsont.list Organization.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organizations)
-    |> Jsont.Object.mem "suspended" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suspended)
-    |> Jsont.Object.mem "telephone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.telephone)
-    |> Jsont.Object.mem "two_factor_authentication_enabled"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.two_factor_authentication_enabled)
-    |> Jsont.Object.mem "two_factor_authentication_locked"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.two_factor_authentication_locked)
-    |> Jsont.Object.mem "zipcode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zipcode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun
+             betas
+             country
+             email
+             first_name
+             has_business_zones
+             has_enterprise_zones
+             has_pro_zones
+             id
+             last_name
+             organizations
+             suspended
+             telephone
+             two_factor_authentication_enabled
+             two_factor_authentication_locked
+             zipcode
+           ->
+             {
+               betas;
+               country;
+               email;
+               first_name;
+               has_business_zones;
+               has_enterprise_zones;
+               has_pro_zones;
+               id;
+               last_name;
+               organizations;
+               suspended;
+               telephone;
+               two_factor_authentication_enabled;
+               two_factor_authentication_locked;
+               zipcode;
+             })
+        |> Jsont.Object.mem "betas"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.betas)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "first_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_name)
+        |> Jsont.Object.mem "has_business_zones" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_business_zones)
+        |> Jsont.Object.mem "has_enterprise_zones" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_enterprise_zones)
+        |> Jsont.Object.mem "has_pro_zones" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_pro_zones)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_name)
+        |> Jsont.Object.mem "organizations"
+             (Jsont.option (Jsont.list Organization.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organizations)
+        |> Jsont.Object.mem "suspended" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suspended)
+        |> Jsont.Object.mem "telephone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.telephone)
+        |> Jsont.Object.mem "two_factor_authentication_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.two_factor_authentication_enabled)
+        |> Jsont.Object.mem "two_factor_authentication_locked"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.two_factor_authentication_locked)
+        |> Jsont.Object.mem "zipcode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zipcode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?betas ?country ?(email = "") ?first_name ?has_business_zones
       ?has_enterprise_zones ?has_pro_zones ?(id = "") ?last_name ?organizations
@@ -193,25 +200,30 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body"
-      (fun country first_name last_name telephone zipcode ->
-        { country; first_name; last_name; telephone; zipcode })
-    |> Jsont.Object.mem "country" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "first_name" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_name)
-    |> Jsont.Object.mem "last_name" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_name)
-    |> Jsont.Object.mem "telephone" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.telephone)
-    |> Jsont.Object.mem "zipcode" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zipcode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body"
+           (fun country first_name last_name telephone zipcode ->
+             { country; first_name; last_name; telephone; zipcode })
+        |> Jsont.Object.mem "country" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "first_name"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_name)
+        |> Jsont.Object.mem "last_name"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_name)
+        |> Jsont.Object.mem "telephone"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.telephone)
+        |> Jsont.Object.mem "zipcode" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zipcode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?country ?first_name ?last_name ?telephone ?zipcode () =
     {

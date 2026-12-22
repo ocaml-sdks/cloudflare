@@ -18,7 +18,10 @@ module Bundle_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bundle_method" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bundle_method" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -28,15 +31,17 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun bundle_method certificate ->
-        { bundle_method; certificate })
-    |> Jsont.Object.mem "bundle_method" (Jsont.option Bundle_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bundle_method)
-    |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun bundle_method certificate ->
+             { bundle_method; certificate })
+        |> Jsont.Object.mem "bundle_method" (Jsont.option Bundle_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bundle_method)
+        |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.certificate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bundle_method ?certificate () = { bundle_method; certificate }
 end

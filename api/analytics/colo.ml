@@ -6,18 +6,20 @@ module Bandwidth_by_colo = struct
   type t = { all : int option; cached : int option; uncached : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bandwidth_by_colo" (fun all cached uncached ->
-        { all; cached; uncached })
-    |> Jsont.Object.mem "all" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.all)
-    |> Jsont.Object.mem "cached" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cached)
-    |> Jsont.Object.mem "uncached" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uncached)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bandwidth_by_colo" (fun all cached uncached ->
+             { all; cached; uncached })
+        |> Jsont.Object.mem "all" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.all)
+        |> Jsont.Object.mem "cached" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cached)
+        |> Jsont.Object.mem "uncached" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uncached)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?all ?cached ?uncached () = { all; cached; uncached }
 end
@@ -32,25 +34,27 @@ module Requests_by_colo = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Requests_by_colo"
-      (fun all cached country http_status uncached ->
-        { all; cached; country; http_status; uncached })
-    |> Jsont.Object.mem "all" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.all)
-    |> Jsont.Object.mem "cached" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cached)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "http_status" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_status)
-    |> Jsont.Object.mem "uncached" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uncached)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Requests_by_colo"
+           (fun all cached country http_status uncached ->
+             { all; cached; country; http_status; uncached })
+        |> Jsont.Object.mem "all" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.all)
+        |> Jsont.Object.mem "cached" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cached)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "http_status" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_status)
+        |> Jsont.Object.mem "uncached" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uncached)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?all ?cached ?country ?http_status ?uncached () =
     { all; cached; country; http_status; uncached }
@@ -60,22 +64,25 @@ module Since = struct
   type t = String of string | Int of int | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
-            Jsont.int (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Since" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Integer Jsont.int (fun x -> Int x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Since" ~dec ~enc Jsont.json))
 end
 
 module Threats = struct
@@ -86,18 +93,20 @@ module Threats = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Threats" (fun all country type_ ->
-        { all; country; type_ })
-    |> Jsont.Object.mem "all" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.all)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Threats" (fun all country type_ ->
+             { all; country; type_ })
+        |> Jsont.Object.mem "all" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.all)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?all ?country ?type_ () = { all; country; type_ }
 end
@@ -106,22 +115,25 @@ module Until = struct
   type t = String of string | Int of int | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
-            Jsont.int (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Until" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Integer Jsont.int (fun x -> Int x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Until" ~dec ~enc Jsont.json))
 end
 
 module Timeseries_by_colo_item = struct
@@ -134,25 +146,27 @@ module Timeseries_by_colo_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_by_colo_item"
-      (fun bandwidth requests since threats until ->
-        { bandwidth; requests; since; threats; until })
-    |> Jsont.Object.mem "bandwidth" (Jsont.option Bandwidth_by_colo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bandwidth)
-    |> Jsont.Object.mem "requests" (Jsont.option Requests_by_colo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requests)
-    |> Jsont.Object.mem "since" (Jsont.option Since.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.since)
-    |> Jsont.Object.mem "threats" (Jsont.option Threats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.threats)
-    |> Jsont.Object.mem "until" (Jsont.option Until.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeseries_by_colo_item"
+           (fun bandwidth requests since threats until ->
+             { bandwidth; requests; since; threats; until })
+        |> Jsont.Object.mem "bandwidth" (Jsont.option Bandwidth_by_colo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bandwidth)
+        |> Jsont.Object.mem "requests" (Jsont.option Requests_by_colo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requests)
+        |> Jsont.Object.mem "since" (Jsont.option Since.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.since)
+        |> Jsont.Object.mem "threats" (Jsont.option Threats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.threats)
+        |> Jsont.Object.mem "until" (Jsont.option Until.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.until)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bandwidth ?requests ?since ?threats ?until () =
     { bandwidth; requests; since; threats; until }
@@ -168,25 +182,27 @@ module Totals_by_colo = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Totals_by_colo"
-      (fun bandwidth requests since threats until ->
-        { bandwidth; requests; since; threats; until })
-    |> Jsont.Object.mem "bandwidth" (Jsont.option Bandwidth_by_colo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bandwidth)
-    |> Jsont.Object.mem "requests" (Jsont.option Requests_by_colo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requests)
-    |> Jsont.Object.mem "since" (Jsont.option Since.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.since)
-    |> Jsont.Object.mem "threats" (Jsont.option Threats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.threats)
-    |> Jsont.Object.mem "until" (Jsont.option Until.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Totals_by_colo"
+           (fun bandwidth requests since threats until ->
+             { bandwidth; requests; since; threats; until })
+        |> Jsont.Object.mem "bandwidth" (Jsont.option Bandwidth_by_colo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bandwidth)
+        |> Jsont.Object.mem "requests" (Jsont.option Requests_by_colo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requests)
+        |> Jsont.Object.mem "since" (Jsont.option Since.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.since)
+        |> Jsont.Object.mem "threats" (Jsont.option Threats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.threats)
+        |> Jsont.Object.mem "until" (Jsont.option Until.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.until)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bandwidth ?requests ?since ?threats ?until () =
     { bandwidth; requests; since; threats; until }
@@ -200,19 +216,21 @@ module Datacenters_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Datacenters_item" (fun colo_id timeseries totals ->
-        { colo_id; timeseries; totals })
-    |> Jsont.Object.mem "colo_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.colo_id)
-    |> Jsont.Object.mem "timeseries"
-         (Jsont.option (Jsont.list Timeseries_by_colo_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeseries)
-    |> Jsont.Object.mem "totals" (Jsont.option Totals_by_colo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.totals)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Datacenters_item"
+           (fun colo_id timeseries totals -> { colo_id; timeseries; totals })
+        |> Jsont.Object.mem "colo_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.colo_id)
+        |> Jsont.Object.mem "timeseries"
+             (Jsont.option (Jsont.list Timeseries_by_colo_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeseries)
+        |> Jsont.Object.mem "totals" (Jsont.option Totals_by_colo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.totals)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?colo_id ?timeseries ?totals () = { colo_id; timeseries; totals }
 end
@@ -221,22 +239,25 @@ module Get_since = struct
   type t = String of string | Int of int | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
-            Jsont.int (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Get_since" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Integer Jsont.int (fun x -> Int x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Get_since" ~dec ~enc Jsont.json))
 end
 
 let get ~zone_id ?until ?since ?continuous () =

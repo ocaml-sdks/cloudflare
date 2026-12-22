@@ -6,15 +6,17 @@ module Auth_criteria = struct
   type t = { kind : string; status_codes : int list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_criteria" (fun kind status_codes ->
-        { kind; status_codes })
-    |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "status_codes"
-         (Jsont.option (Jsont.list Jsont.int))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_codes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_criteria" (fun kind status_codes ->
+             { kind; status_codes })
+        |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "status_codes"
+             (Jsont.option (Jsont.list Jsont.int))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_codes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?status_codes () = { kind = "status_code"; status_codes }
 end
@@ -26,16 +28,20 @@ module Authentication_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Authentication_settings"
-      (fun failure_criteria success_criteria ->
-        { failure_criteria; success_criteria })
-    |> Jsont.Object.mem "failure_criteria" (Jsont.option Auth_criteria.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failure_criteria)
-    |> Jsont.Object.mem "success_criteria" (Jsont.option Auth_criteria.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.success_criteria)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Authentication_settings"
+           (fun failure_criteria success_criteria ->
+             { failure_criteria; success_criteria })
+        |> Jsont.Object.mem "failure_criteria"
+             (Jsont.option Auth_criteria.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failure_criteria)
+        |> Jsont.Object.mem "success_criteria"
+             (Jsont.option Auth_criteria.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.success_criteria)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?failure_criteria ?success_criteria () =
     { failure_criteria; success_criteria }
@@ -55,8 +61,10 @@ module User_profiles_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profiles_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profiles_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Fraud_settings = struct
@@ -67,22 +75,24 @@ module Fraud_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Fraud_settings"
-      (fun authentication_settings user_profiles username_expressions ->
-        { authentication_settings; user_profiles; username_expressions })
-    |> Jsont.Object.mem "authentication_settings"
-         (Jsont.option Authentication_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authentication_settings)
-    |> Jsont.Object.mem "user_profiles"
-         (Jsont.option User_profiles_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_profiles)
-    |> Jsont.Object.mem "username_expressions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.username_expressions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Fraud_settings"
+           (fun authentication_settings user_profiles username_expressions ->
+             { authentication_settings; user_profiles; username_expressions })
+        |> Jsont.Object.mem "authentication_settings"
+             (Jsont.option Authentication_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authentication_settings)
+        |> Jsont.Object.mem "user_profiles"
+             (Jsont.option User_profiles_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_profiles)
+        |> Jsont.Object.mem "username_expressions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.username_expressions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authentication_settings ?user_profiles ?username_expressions () =
     { authentication_settings; user_profiles; username_expressions }

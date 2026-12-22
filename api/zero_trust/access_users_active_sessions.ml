@@ -11,21 +11,23 @@ module List_item_metadata_apps_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_metadata_apps_value"
-      (fun hostname name type_ uid -> { hostname; name; type_; uid })
-    |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item_metadata_apps_value"
+           (fun hostname name type_ uid -> { hostname; name; type_; uid })
+        |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?hostname ?name ?type_ ?uid () = { hostname; name; type_; uid }
 end
@@ -41,26 +43,29 @@ module List_item_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_metadata"
-      (fun apps expires iat nonce ttl -> { apps; expires; iat; nonce; ttl })
-    |> Jsont.Object.mem "apps"
-         (Jsont.option
-            (Jsont.Object.as_string_map List_item_metadata_apps_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.apps)
-    |> Jsont.Object.mem "expires" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires)
-    |> Jsont.Object.mem "iat" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.iat)
-    |> Jsont.Object.mem "nonce" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nonce)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item_metadata"
+           (fun apps expires iat nonce ttl ->
+             { apps; expires; iat; nonce; ttl })
+        |> Jsont.Object.mem "apps"
+             (Jsont.option
+                (Jsont.Object.as_string_map List_item_metadata_apps_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.apps)
+        |> Jsont.Object.mem "expires" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires)
+        |> Jsont.Object.mem "iat" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iat)
+        |> Jsont.Object.mem "nonce" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nonce)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?apps ?expires ?iat ?nonce ?ttl () =
     { apps; expires; iat; nonce; ttl }
@@ -74,18 +79,20 @@ module List_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item" (fun expiration metadata name ->
-        { expiration; metadata; name })
-    |> Jsont.Object.mem "expiration" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration)
-    |> Jsont.Object.mem "metadata" (Jsont.option List_item_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item" (fun expiration metadata name ->
+             { expiration; metadata; name })
+        |> Jsont.Object.mem "expiration" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration)
+        |> Jsont.Object.mem "metadata" (Jsont.option List_item_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expiration ?metadata ?name () = { expiration; metadata; name }
 end
@@ -94,15 +101,17 @@ module Device_posture_check = struct
   type t = { exists : bool option; path : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Device_posture_check" (fun exists path ->
-        { exists; path })
-    |> Jsont.Object.mem "exists" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exists)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Device_posture_check" (fun exists path ->
+             { exists; path })
+        |> Jsont.Object.mem "exists" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exists)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?exists ?path () = { exists; path }
 end
@@ -121,47 +130,59 @@ module Device_posture_rule_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Device_posture_rule_2"
-      (fun check data description error id rule_name success timestamp type_ ->
-        {
-          check;
-          data;
-          description;
-          error;
-          id;
-          rule_name;
-          success;
-          timestamp;
-          type_;
-        })
-    |> Jsont.Object.mem "check" (Jsont.option Device_posture_check.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.check)
-    |> Jsont.Object.mem "data" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "rule_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rule_name)
-    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Device_posture_rule_2"
+           (fun
+             check
+             data
+             description
+             error
+             id
+             rule_name
+             success
+             timestamp
+             type_
+           ->
+             {
+               check;
+               data;
+               description;
+               error;
+               id;
+               rule_name;
+               success;
+               timestamp;
+               type_;
+             })
+        |> Jsont.Object.mem "check" (Jsont.option Device_posture_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.check)
+        |> Jsont.Object.mem "data" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "rule_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rule_name)
+        |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?check ?data ?description ?error ?id ?rule_name ?success ?timestamp
       ?type_ () =
@@ -182,12 +203,14 @@ module Device_session = struct
   type t = { last_authenticated : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Device_session" (fun last_authenticated ->
-        { last_authenticated })
-    |> Jsont.Object.mem "last_authenticated" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_authenticated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Device_session" (fun last_authenticated ->
+             { last_authenticated })
+        |> Jsont.Object.mem "last_authenticated" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_authenticated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?last_authenticated () = { last_authenticated }
 end
@@ -196,11 +219,13 @@ module Geo = struct
   type t = { country : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Geo" (fun country -> { country })
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Geo" (fun country -> { country })
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?country () = { country }
 end
@@ -209,14 +234,16 @@ module Get_result_idp = struct
   type t = { id : string option; type_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_idp" (fun id type_ -> { id; type_ })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_idp" (fun id type_ -> { id; type_ })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?type_ () = { id; type_ }
 end
@@ -231,32 +258,39 @@ module Get_result_mtls_auth = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_mtls_auth"
-      (fun
-        auth_status cert_issuer_dn cert_issuer_ski cert_presented cert_serial ->
-        {
-          auth_status;
-          cert_issuer_dn;
-          cert_issuer_ski;
-          cert_presented;
-          cert_serial;
-        })
-    |> Jsont.Object.mem "auth_status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_status)
-    |> Jsont.Object.mem "cert_issuer_dn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cert_issuer_dn)
-    |> Jsont.Object.mem "cert_issuer_ski" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cert_issuer_ski)
-    |> Jsont.Object.mem "cert_presented" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cert_presented)
-    |> Jsont.Object.mem "cert_serial" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cert_serial)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_mtls_auth"
+           (fun
+             auth_status
+             cert_issuer_dn
+             cert_issuer_ski
+             cert_presented
+             cert_serial
+           ->
+             {
+               auth_status;
+               cert_issuer_dn;
+               cert_issuer_ski;
+               cert_presented;
+               cert_serial;
+             })
+        |> Jsont.Object.mem "auth_status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_status)
+        |> Jsont.Object.mem "cert_issuer_dn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cert_issuer_dn)
+        |> Jsont.Object.mem "cert_issuer_ski" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cert_issuer_ski)
+        |> Jsont.Object.mem "cert_presented" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cert_presented)
+        |> Jsont.Object.mem "cert_serial" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cert_serial)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auth_status ?cert_issuer_dn ?cert_issuer_ski ?cert_presented
       ?cert_serial () =
@@ -294,109 +328,113 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun
-        account_id
-        auth_status
-        common_name
-        device_posture
-        device_id
-        device_sessions
-        email
-        geo
-        iat
-        idp
-        ip
-        is_gateway
-        is_warp
-        mtls_auth
-        service_token_id
-        service_token_status
-        user_uuid
-        version
-        is_active
-      ->
-        {
-          account_id;
-          auth_status;
-          common_name;
-          device_posture;
-          device_id;
-          device_sessions;
-          email;
-          geo;
-          iat;
-          idp;
-          ip;
-          is_gateway;
-          is_warp;
-          mtls_auth;
-          service_token_id;
-          service_token_status;
-          user_uuid;
-          version;
-          is_active;
-        })
-    |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "auth_status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_status)
-    |> Jsont.Object.mem "common_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.common_name)
-    |> Jsont.Object.mem "devicePosture"
-         (Jsont.option (Jsont.Object.as_string_map Device_posture_rule_2.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_posture)
-    |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_id)
-    |> Jsont.Object.mem "device_sessions"
-         (Jsont.option (Jsont.Object.as_string_map Device_session.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_sessions)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "geo" (Jsont.option Geo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.geo)
-    |> Jsont.Object.mem "iat" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.iat)
-    |> Jsont.Object.mem "idp" (Jsont.option Get_result_idp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.idp)
-    |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "is_gateway" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_gateway)
-    |> Jsont.Object.mem "is_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_warp)
-    |> Jsont.Object.mem "mtls_auth" (Jsont.option Get_result_mtls_auth.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtls_auth)
-    |> Jsont.Object.mem "service_token_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_token_id)
-    |> Jsont.Object.mem "service_token_status" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_token_status)
-    |> Jsont.Object.mem "user_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_uuid)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "isActive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_active)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun
+             account_id
+             auth_status
+             common_name
+             device_posture
+             device_id
+             device_sessions
+             email
+             geo
+             iat
+             idp
+             ip
+             is_gateway
+             is_warp
+             mtls_auth
+             service_token_id
+             service_token_status
+             user_uuid
+             version
+             is_active
+           ->
+             {
+               account_id;
+               auth_status;
+               common_name;
+               device_posture;
+               device_id;
+               device_sessions;
+               email;
+               geo;
+               iat;
+               idp;
+               ip;
+               is_gateway;
+               is_warp;
+               mtls_auth;
+               service_token_id;
+               service_token_status;
+               user_uuid;
+               version;
+               is_active;
+             })
+        |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "auth_status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_status)
+        |> Jsont.Object.mem "common_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.common_name)
+        |> Jsont.Object.mem "devicePosture"
+             (Jsont.option
+                (Jsont.Object.as_string_map Device_posture_rule_2.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_posture)
+        |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_id)
+        |> Jsont.Object.mem "device_sessions"
+             (Jsont.option (Jsont.Object.as_string_map Device_session.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_sessions)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "geo" (Jsont.option Geo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geo)
+        |> Jsont.Object.mem "iat" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iat)
+        |> Jsont.Object.mem "idp" (Jsont.option Get_result_idp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.idp)
+        |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "is_gateway" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_gateway)
+        |> Jsont.Object.mem "is_warp" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_warp)
+        |> Jsont.Object.mem "mtls_auth"
+             (Jsont.option Get_result_mtls_auth.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtls_auth)
+        |> Jsont.Object.mem "service_token_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_token_id)
+        |> Jsont.Object.mem "service_token_status" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_token_status)
+        |> Jsont.Object.mem "user_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_uuid)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "isActive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_active)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account_id ?auth_status ?common_name ?device_posture ?device_id
       ?device_sessions ?email ?geo ?iat ?idp ?ip ?is_gateway ?is_warp ?mtls_auth

@@ -6,15 +6,17 @@ module Tls_config_response = struct
   type t = { sha256 : string option; tls_sockaddr : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tls_config_response" (fun sha256 tls_sockaddr ->
-        { sha256; tls_sockaddr })
-    |> Jsont.Object.mem "sha256" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256)
-    |> Jsont.Object.mem "tls_sockaddr"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.tls_sockaddr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tls_config_response"
+           (fun sha256 tls_sockaddr -> { sha256; tls_sockaddr })
+        |> Jsont.Object.mem "sha256" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha256)
+        |> Jsont.Object.mem "tls_sockaddr"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tls_sockaddr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?sha256 ~tls_sockaddr () = { sha256; tls_sockaddr }
 end
@@ -30,21 +32,25 @@ module Device_managed_networks = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Device_managed_networks"
-      (fun config name network_id type_ -> { config; name; network_id; type_ })
-    |> Jsont.Object.mem "config" (Jsont.option Schemas_config_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "network_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_id)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Device_managed_networks"
+           (fun config name network_id type_ ->
+             { config; name; network_id; type_ })
+        |> Jsont.Object.mem "config"
+             (Jsont.option Schemas_config_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "network_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_id)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ?name ?network_id ?type_ () =
     { config; name; network_id; type_ }
@@ -54,15 +60,17 @@ module Tls_config_request = struct
   type t = { sha256 : string option; tls_sockaddr : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tls_config_request" (fun sha256 tls_sockaddr ->
-        { sha256; tls_sockaddr })
-    |> Jsont.Object.mem "sha256" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256)
-    |> Jsont.Object.mem "tls_sockaddr"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.tls_sockaddr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tls_config_request" (fun sha256 tls_sockaddr ->
+             { sha256; tls_sockaddr })
+        |> Jsont.Object.mem "sha256" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha256)
+        |> Jsont.Object.mem "tls_sockaddr"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tls_sockaddr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?sha256 ~tls_sockaddr () = { sha256; tls_sockaddr }
 end
@@ -73,15 +81,17 @@ module Create_body = struct
   type t = { config : Schemas_config_request.t; name : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun config name type_ ->
-        { config; name; type_ })
-    |> Jsont.Object.mem "config" Schemas_config_request.jsont
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun config name type_ ->
+             { config; name; type_ })
+        |> Jsont.Object.mem "config" Schemas_config_request.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ~name () = { config; name; type_ = "tls" }
 end
@@ -94,18 +104,20 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun config name type_ ->
-        { config; name; type_ })
-    |> Jsont.Object.mem "config" (Jsont.option Schemas_config_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun config name type_ ->
+             { config; name; type_ })
+        |> Jsont.Object.mem "config" (Jsont.option Schemas_config_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ?name ?type_ () = { config; name; type_ }
 end

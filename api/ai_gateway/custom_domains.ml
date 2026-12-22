@@ -28,7 +28,10 @@ module List_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_result_item = struct
@@ -42,30 +45,43 @@ module List_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item"
-      (fun created_at gateway_id hostname modified_at ssl_hostname_id status ->
-        {
-          created_at;
-          gateway_id;
-          hostname;
-          modified_at;
-          ssl_hostname_id;
-          status;
-        })
-    |> Jsont.Object.mem "created_at" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "gateway_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.gateway_id)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "modified_at" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "ssl_hostname_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ssl_hostname_id)
-    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_item"
+           (fun
+             created_at
+             gateway_id
+             hostname
+             modified_at
+             ssl_hostname_id
+             status
+           ->
+             {
+               created_at;
+               gateway_id;
+               hostname;
+               modified_at;
+               ssl_hostname_id;
+               status;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "gateway_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gateway_id)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "ssl_hostname_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.ssl_hostname_id)
+        |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~gateway_id ~hostname ~modified_at ?ssl_hostname_id
       ~status () =
@@ -90,8 +106,10 @@ module Create_body_min_tls = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_min_tls" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_min_tls" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -102,16 +120,20 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun domain min_tls zone_id ->
-        { domain; min_tls; zone_id })
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "minTLS" (Jsont.option Create_body_min_tls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_tls)
-    |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun domain min_tls zone_id ->
+             { domain; min_tls; zone_id })
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "minTLS" (Jsont.option Create_body_min_tls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_tls)
+        |> Jsont.Object.mem "zone_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain ?min_tls ~zone_id () = { domain; min_tls; zone_id }
 end
@@ -142,8 +164,10 @@ module Create_result_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_result_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_result_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_result = struct
@@ -157,24 +181,37 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
-      (fun cname_target created_at gateway_id hostname modified_at status ->
-        { cname_target; created_at; gateway_id; hostname; modified_at; status })
-    |> Jsont.Object.mem "cname_target"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.cname_target)
-    |> Jsont.Object.mem "created_at" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "gateway_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.gateway_id)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "modified_at" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "status" Create_result_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result"
+           (fun
+             cname_target created_at gateway_id hostname modified_at status ->
+             {
+               cname_target;
+               created_at;
+               gateway_id;
+               hostname;
+               modified_at;
+               status;
+             })
+        |> Jsont.Object.mem "cname_target"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cname_target)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "gateway_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gateway_id)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "status" Create_result_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cname_target ~created_at ~gateway_id ~hostname ~modified_at ~status
       () =
@@ -192,30 +229,43 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun created_at gateway_id hostname modified_at ssl_hostname_id status ->
-        {
-          created_at;
-          gateway_id;
-          hostname;
-          modified_at;
-          ssl_hostname_id;
-          status;
-        })
-    |> Jsont.Object.mem "created_at" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "gateway_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.gateway_id)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "modified_at" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "ssl_hostname_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ssl_hostname_id)
-    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun
+             created_at
+             gateway_id
+             hostname
+             modified_at
+             ssl_hostname_id
+             status
+           ->
+             {
+               created_at;
+               gateway_id;
+               hostname;
+               modified_at;
+               ssl_hostname_id;
+               status;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "gateway_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gateway_id)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "ssl_hostname_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.ssl_hostname_id)
+        |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~gateway_id ~hostname ~modified_at ?ssl_hostname_id
       ~status () =

@@ -6,13 +6,16 @@ module Test_stat_pct_over_time_slots_item = struct
   type t = { timestamp : string; value : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Test_stat_pct_over_time_slots_item"
-      (fun timestamp value -> { timestamp; value })
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Test_stat_pct_over_time_slots_item"
+           (fun timestamp value -> { timestamp; value })
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~timestamp ~value () = { timestamp; value }
 end
@@ -26,23 +29,25 @@ module Test_stat_pct_over_time = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Test_stat_pct_over_time" (fun avg max min slots ->
-        { avg; max; min; slots })
-    |> Jsont.Object.mem "avg" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.avg)
-    |> Jsont.Object.mem "max" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max)
-    |> Jsont.Object.mem "min" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min)
-    |> Jsont.Object.mem "slots"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Test_stat_pct_over_time_slots_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.slots)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Test_stat_pct_over_time"
+           (fun avg max min slots -> { avg; max; min; slots })
+        |> Jsont.Object.mem "avg" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.avg)
+        |> Jsont.Object.mem "max" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max)
+        |> Jsont.Object.mem "min" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min)
+        |> Jsont.Object.mem "slots"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Test_stat_pct_over_time_slots_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.slots)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?avg ?max ?min ~slots () = { avg; max; min; slots }
 end
@@ -51,13 +56,16 @@ module Test_stat_over_time_slots_item = struct
   type t = { timestamp : string; value : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Test_stat_over_time_slots_item"
-      (fun timestamp value -> { timestamp; value })
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Test_stat_over_time_slots_item"
+           (fun timestamp value -> { timestamp; value })
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~timestamp ~value () = { timestamp; value }
 end
@@ -71,23 +79,25 @@ module Test_stat_over_time = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Test_stat_over_time" (fun avg max min slots ->
-        { avg; max; min; slots })
-    |> Jsont.Object.mem "avg" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.avg)
-    |> Jsont.Object.mem "max" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max)
-    |> Jsont.Object.mem "min" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min)
-    |> Jsont.Object.mem "slots"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Test_stat_over_time_slots_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.slots)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Test_stat_over_time" (fun avg max min slots ->
+             { avg; max; min; slots })
+        |> Jsont.Object.mem "avg" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.avg)
+        |> Jsont.Object.mem "max" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max)
+        |> Jsont.Object.mem "min" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min)
+        |> Jsont.Object.mem "slots"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Test_stat_over_time_slots_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.slots)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?avg ?max ?min ~slots () = { avg; max; min; slots }
 end
@@ -102,21 +112,24 @@ module Http_details_response_http_stats_http_status_code_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Http_details_response_http_stats_http_status_code_item"
-      (fun status200 status300 status400 status500 timestamp ->
-        { status200; status300; status400; status500; timestamp })
-    |> Jsont.Object.mem "status200" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.status200)
-    |> Jsont.Object.mem "status300" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.status300)
-    |> Jsont.Object.mem "status400" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.status400)
-    |> Jsont.Object.mem "status500" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.status500)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Http_details_response_http_stats_http_status_code_item"
+           (fun status200 status300 status400 status500 timestamp ->
+             { status200; status300; status400; status500; timestamp })
+        |> Jsont.Object.mem "status200" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.status200)
+        |> Jsont.Object.mem "status300" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.status300)
+        |> Jsont.Object.mem "status400" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.status400)
+        |> Jsont.Object.mem "status500" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.status500)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status200 ~status300 ~status400 ~status500 ~timestamp () =
     { status200; status300; status400; status500; timestamp }
@@ -134,41 +147,43 @@ module Http_details_response_http_stats = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_details_response_http_stats"
-      (fun
-        availability_pct
-        dns_response_time_ms
-        http_status_code
-        resource_fetch_time_ms
-        server_response_time_ms
-        unique_devices_total
-      ->
-        {
-          availability_pct;
-          dns_response_time_ms;
-          http_status_code;
-          resource_fetch_time_ms;
-          server_response_time_ms;
-          unique_devices_total;
-        })
-    |> Jsont.Object.mem "availabilityPct" Test_stat_pct_over_time.jsont
-         ~enc:(fun (r : t) -> r.availability_pct)
-    |> Jsont.Object.mem "dnsResponseTimeMs" Test_stat_over_time.jsont
-         ~enc:(fun (r : t) -> r.dns_response_time_ms)
-    |> Jsont.Object.mem "httpStatusCode"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Http_details_response_http_stats_http_status_code_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.http_status_code)
-    |> Jsont.Object.mem "resourceFetchTimeMs" Test_stat_over_time.jsont
-         ~enc:(fun (r : t) -> r.resource_fetch_time_ms)
-    |> Jsont.Object.mem "serverResponseTimeMs" Test_stat_over_time.jsont
-         ~enc:(fun (r : t) -> r.server_response_time_ms)
-    |> Jsont.Object.mem "uniqueDevicesTotal"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.unique_devices_total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Http_details_response_http_stats"
+           (fun
+             availability_pct
+             dns_response_time_ms
+             http_status_code
+             resource_fetch_time_ms
+             server_response_time_ms
+             unique_devices_total
+           ->
+             {
+               availability_pct;
+               dns_response_time_ms;
+               http_status_code;
+               resource_fetch_time_ms;
+               server_response_time_ms;
+               unique_devices_total;
+             })
+        |> Jsont.Object.mem "availabilityPct" Test_stat_pct_over_time.jsont
+             ~enc:(fun (r : t) -> r.availability_pct)
+        |> Jsont.Object.mem "dnsResponseTimeMs" Test_stat_over_time.jsont
+             ~enc:(fun (r : t) -> r.dns_response_time_ms)
+        |> Jsont.Object.mem "httpStatusCode"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Http_details_response_http_stats_http_status_code_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.http_status_code)
+        |> Jsont.Object.mem "resourceFetchTimeMs" Test_stat_over_time.jsont
+             ~enc:(fun (r : t) -> r.resource_fetch_time_ms)
+        |> Jsont.Object.mem "serverResponseTimeMs" Test_stat_over_time.jsont
+             ~enc:(fun (r : t) -> r.server_response_time_ms)
+        |> Jsont.Object.mem "uniqueDevicesTotal"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.unique_devices_total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~availability_pct ~dns_response_time_ms ~http_status_code
       ~resource_fetch_time_ms ~server_response_time_ms ~unique_devices_total ()
@@ -196,45 +211,47 @@ module Http_details_response_http_stats_by_colo_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_details_response_http_stats_by_colo_item"
-      (fun
-        availability_pct
-        colo
-        dns_response_time_ms
-        http_status_code
-        resource_fetch_time_ms
-        server_response_time_ms
-        unique_devices_total
-      ->
-        {
-          availability_pct;
-          colo;
-          dns_response_time_ms;
-          http_status_code;
-          resource_fetch_time_ms;
-          server_response_time_ms;
-          unique_devices_total;
-        })
-    |> Jsont.Object.mem "availabilityPct" Test_stat_pct_over_time.jsont
-         ~enc:(fun (r : t) -> r.availability_pct)
-    |> Jsont.Object.mem "colo" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.colo)
-    |> Jsont.Object.mem "dnsResponseTimeMs" Test_stat_over_time.jsont
-         ~enc:(fun (r : t) -> r.dns_response_time_ms)
-    |> Jsont.Object.mem "httpStatusCode"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Http_details_response_http_stats_http_status_code_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.http_status_code)
-    |> Jsont.Object.mem "resourceFetchTimeMs" Test_stat_over_time.jsont
-         ~enc:(fun (r : t) -> r.resource_fetch_time_ms)
-    |> Jsont.Object.mem "serverResponseTimeMs" Test_stat_over_time.jsont
-         ~enc:(fun (r : t) -> r.server_response_time_ms)
-    |> Jsont.Object.mem "uniqueDevicesTotal"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.unique_devices_total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Http_details_response_http_stats_by_colo_item"
+           (fun
+             availability_pct
+             colo
+             dns_response_time_ms
+             http_status_code
+             resource_fetch_time_ms
+             server_response_time_ms
+             unique_devices_total
+           ->
+             {
+               availability_pct;
+               colo;
+               dns_response_time_ms;
+               http_status_code;
+               resource_fetch_time_ms;
+               server_response_time_ms;
+               unique_devices_total;
+             })
+        |> Jsont.Object.mem "availabilityPct" Test_stat_pct_over_time.jsont
+             ~enc:(fun (r : t) -> r.availability_pct)
+        |> Jsont.Object.mem "colo" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.colo)
+        |> Jsont.Object.mem "dnsResponseTimeMs" Test_stat_over_time.jsont
+             ~enc:(fun (r : t) -> r.dns_response_time_ms)
+        |> Jsont.Object.mem "httpStatusCode"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Http_details_response_http_stats_http_status_code_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.http_status_code)
+        |> Jsont.Object.mem "resourceFetchTimeMs" Test_stat_over_time.jsont
+             ~enc:(fun (r : t) -> r.resource_fetch_time_ms)
+        |> Jsont.Object.mem "serverResponseTimeMs" Test_stat_over_time.jsont
+             ~enc:(fun (r : t) -> r.server_response_time_ms)
+        |> Jsont.Object.mem "uniqueDevicesTotal"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.unique_devices_total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~availability_pct ~colo ~dns_response_time_ms ~http_status_code
       ~resource_fetch_time_ms ~server_response_time_ms ~unique_devices_total ()
@@ -254,15 +271,18 @@ module Http_details_response_target_policies_item = struct
   type t = { default : bool; id : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_details_response_target_policies_item"
-      (fun default id name -> { default; id; name })
-    |> Jsont.Object.mem "default" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Http_details_response_target_policies_item"
+           (fun default id name -> { default; id; name })
+        |> Jsont.Object.mem "default"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~default ~id ~name () = { default; id; name }
 end
@@ -282,62 +302,64 @@ module Http_details_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_details_response"
-      (fun
-        host
-        http_stats
-        http_stats_by_colo
-        interval
-        kind
-        method_
-        name
-        target_policies
-        targeted
-      ->
-        {
-          host;
-          http_stats;
-          http_stats_by_colo;
-          interval;
-          kind;
-          method_;
-          name;
-          target_policies;
-          targeted;
-        })
-    |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "httpStats"
-         (Jsont.option Http_details_response_http_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_stats)
-    |> Jsont.Object.mem "httpStatsByColo"
-         (Jsont.option
-            (Jsont.list Http_details_response_http_stats_by_colo_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_stats_by_colo)
-    |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "method" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "target_policies"
-         (Jsont.option
-            (Jsont.list Http_details_response_target_policies_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_policies)
-    |> Jsont.Object.mem "targeted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.targeted)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Http_details_response"
+           (fun
+             host
+             http_stats
+             http_stats_by_colo
+             interval
+             kind
+             method_
+             name
+             target_policies
+             targeted
+           ->
+             {
+               host;
+               http_stats;
+               http_stats_by_colo;
+               interval;
+               kind;
+               method_;
+               name;
+               target_policies;
+               targeted;
+             })
+        |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "httpStats"
+             (Jsont.option Http_details_response_http_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_stats)
+        |> Jsont.Object.mem "httpStatsByColo"
+             (Jsont.option
+                (Jsont.list Http_details_response_http_stats_by_colo_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_stats_by_colo)
+        |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "method" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.method_)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "target_policies"
+             (Jsont.option
+                (Jsont.list Http_details_response_target_policies_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_policies)
+        |> Jsont.Object.mem "targeted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.targeted)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?host ?http_stats ?http_stats_by_colo ?interval ?kind ?method_ ?name
       ?target_policies ?targeted () =
@@ -361,7 +383,10 @@ module Get_interval = struct
   let to_string = function Minute -> "minute" | Hour -> "hour" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_interval" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_interval" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_id ~test_id ?device_id ~from ~to_ ~interval ?colo () =

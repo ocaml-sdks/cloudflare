@@ -10,20 +10,23 @@ module Snippet = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snippet" (fun created_on modified_on snippet_name ->
-        { created_on; modified_on; snippet_name })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "snippet_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.snippet_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snippet"
+           (fun created_on modified_on snippet_name ->
+             { created_on; modified_on; snippet_name })
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "snippet_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.snippet_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_on ?modified_on ~snippet_name () =
     { created_on; modified_on; snippet_name }
@@ -33,12 +36,14 @@ module Update_body_metadata = struct
   type t = { main_module : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_metadata" (fun main_module ->
-        { main_module })
-    |> Jsont.Object.mem "main_module"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.main_module)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_metadata" (fun main_module ->
+             { main_module })
+        |> Jsont.Object.mem "main_module"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.main_module)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~main_module () = { main_module }
 end

@@ -6,12 +6,14 @@ module Payload_logging_key = struct
   type t = { public_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Payload_logging_key" (fun public_key ->
-        { public_key })
-    |> Jsont.Object.mem "public_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.public_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Payload_logging_key" (fun public_key ->
+             { public_key })
+        |> Jsont.Object.mem "public_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.public_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~public_key () = { public_key }
 end
@@ -30,7 +32,10 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_or_zone ~account_or_zone_id () =

@@ -10,18 +10,20 @@ module Get_result_traffic_anomalies_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_traffic_anomalies_item"
-      (fun client_country_alpha2 client_country_name value ->
-        { client_country_alpha2; client_country_name; value })
-    |> Jsont.Object.mem "clientCountryAlpha2"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.client_country_alpha2)
-    |> Jsont.Object.mem "clientCountryName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.client_country_name)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_traffic_anomalies_item"
+           (fun client_country_alpha2 client_country_name value ->
+             { client_country_alpha2; client_country_name; value })
+        |> Jsont.Object.mem "clientCountryAlpha2"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_country_alpha2)
+        |> Jsont.Object.mem "clientCountryName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_country_name)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~client_country_alpha2 ~client_country_name ~value () =
     { client_country_alpha2; client_country_name; value }
@@ -31,14 +33,16 @@ module Get_result = struct
   type t = { traffic_anomalies : Get_result_traffic_anomalies_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun traffic_anomalies ->
-        { traffic_anomalies })
-    |> Jsont.Object.mem "trafficAnomalies"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_traffic_anomalies_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.traffic_anomalies)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun traffic_anomalies ->
+             { traffic_anomalies })
+        |> Jsont.Object.mem "trafficAnomalies"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_traffic_anomalies_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.traffic_anomalies)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~traffic_anomalies () = { traffic_anomalies }
 end
@@ -57,7 +61,9 @@ module Get_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_status" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_format = struct
@@ -67,7 +73,9 @@ module Get_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let get ?limit ?date_range ?date_start ?date_end ?status ?format () =

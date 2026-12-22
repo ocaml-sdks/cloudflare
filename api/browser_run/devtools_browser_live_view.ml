@@ -6,10 +6,12 @@ module Create_body_guardrails = struct
   type t = { mode : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_guardrails" (fun mode -> { mode })
-    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_guardrails" (fun mode -> { mode })
+        |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make () = { mode = "readonly" }
 end
@@ -30,8 +32,10 @@ module Create_body_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -43,22 +47,25 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun expires_in_ms guardrails mode target_id ->
-        { expires_in_ms; guardrails; mode; target_id })
-    |> Jsont.Object.mem "expiresInMs" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_in_ms)
-    |> Jsont.Object.mem "guardrails" (Jsont.option Create_body_guardrails.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guardrails)
-    |> Jsont.Object.mem "mode" (Jsont.option Create_body_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "targetId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun expires_in_ms guardrails mode target_id ->
+             { expires_in_ms; guardrails; mode; target_id })
+        |> Jsont.Object.mem "expiresInMs" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_in_ms)
+        |> Jsont.Object.mem "guardrails"
+             (Jsont.option Create_body_guardrails.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guardrails)
+        |> Jsont.Object.mem "mode" (Jsont.option Create_body_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "targetId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expires_in_ms ?guardrails ?mode ?target_id () =
     { expires_in_ms; guardrails; mode; target_id }
@@ -68,11 +75,13 @@ module Create_response_options_guardrails = struct
   type t = { mode : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_options_guardrails" (fun mode ->
-        { mode })
-    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_options_guardrails"
+           (fun mode -> { mode })
+        |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make () = { mode = "readonly" }
 end
@@ -93,8 +102,10 @@ module Create_response_options_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_response_options_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_response_options_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_response_options = struct
@@ -104,15 +115,17 @@ module Create_response_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_options" (fun guardrails mode ->
-        { guardrails; mode })
-    |> Jsont.Object.mem "guardrails"
-         (Jsont.option Create_response_options_guardrails.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guardrails)
-    |> Jsont.Object.mem "mode" Create_response_options_mode.jsont
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_options"
+           (fun guardrails mode -> { guardrails; mode })
+        |> Jsont.Object.mem "guardrails"
+             (Jsont.option Create_response_options_guardrails.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guardrails)
+        |> Jsont.Object.mem "mode" Create_response_options_mode.jsont
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?guardrails ~mode () = { guardrails; mode }
 end
@@ -126,20 +139,22 @@ module Create_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response"
-      (fun devtools_frontend_url id options web_socket_debugger_url ->
-        { devtools_frontend_url; id; options; web_socket_debugger_url })
-    |> Jsont.Object.mem "devtoolsFrontendUrl"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.devtools_frontend_url)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "options" Create_response_options.jsont
-         ~enc:(fun (r : t) -> r.options)
-    |> Jsont.Object.mem "webSocketDebuggerUrl"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.web_socket_debugger_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response"
+           (fun devtools_frontend_url id options web_socket_debugger_url ->
+             { devtools_frontend_url; id; options; web_socket_debugger_url })
+        |> Jsont.Object.mem "devtoolsFrontendUrl"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.devtools_frontend_url)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "options" Create_response_options.jsont
+             ~enc:(fun (r : t) -> r.options)
+        |> Jsont.Object.mem "webSocketDebuggerUrl"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.web_socket_debugger_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~devtools_frontend_url ~id ~options ~web_socket_debugger_url () =
     { devtools_frontend_url; id; options; web_socket_debugger_url }

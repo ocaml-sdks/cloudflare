@@ -12,27 +12,30 @@ module Lan_acl_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Lan_acl_configuration"
-      (fun lan_id lan_name port_ranges ports subnets ->
-        { lan_id; lan_name; port_ranges; ports; subnets })
-    |> Jsont.Object.mem "lan_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.lan_id)
-    |> Jsont.Object.mem "lan_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lan_name)
-    |> Jsont.Object.mem "port_ranges"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.port_ranges)
-    |> Jsont.Object.mem "ports"
-         (Jsont.option (Jsont.list Jsont.int))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ports)
-    |> Jsont.Object.mem "subnets"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subnets)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Lan_acl_configuration"
+           (fun lan_id lan_name port_ranges ports subnets ->
+             { lan_id; lan_name; port_ranges; ports; subnets })
+        |> Jsont.Object.mem "lan_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.lan_id)
+        |> Jsont.Object.mem "lan_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lan_name)
+        |> Jsont.Object.mem "port_ranges"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.port_ranges)
+        |> Jsont.Object.mem "ports"
+             (Jsont.option (Jsont.list Jsont.int))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ports)
+        |> Jsont.Object.mem "subnets"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subnets)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~lan_id ?lan_name ?port_ranges ?ports ?subnets () =
     { lan_id; lan_name; port_ranges; ports; subnets }
@@ -54,8 +57,10 @@ module Acl_protocols_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Acl_protocols_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Acl_protocols_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Acl = struct
@@ -71,53 +76,55 @@ module Acl = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Acl"
-      (fun
-        description
-        forward_locally
-        id
-        lan_1
-        lan_2
-        name
-        protocols
-        unidirectional
-      ->
-        {
-          description;
-          forward_locally;
-          id;
-          lan_1;
-          lan_2;
-          name;
-          protocols;
-          unidirectional;
-        })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "forward_locally" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.forward_locally)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "lan_1" (Jsont.option Lan_acl_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lan_1)
-    |> Jsont.Object.mem "lan_2" (Jsont.option Lan_acl_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lan_2)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "protocols"
-         (Jsont.option (Jsont.list Acl_protocols_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protocols)
-    |> Jsont.Object.mem "unidirectional" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unidirectional)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Acl"
+           (fun
+             description
+             forward_locally
+             id
+             lan_1
+             lan_2
+             name
+             protocols
+             unidirectional
+           ->
+             {
+               description;
+               forward_locally;
+               id;
+               lan_1;
+               lan_2;
+               name;
+               protocols;
+               unidirectional;
+             })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "forward_locally" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.forward_locally)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "lan_1" (Jsont.option Lan_acl_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lan_1)
+        |> Jsont.Object.mem "lan_2" (Jsont.option Lan_acl_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lan_2)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "protocols"
+             (Jsont.option (Jsont.list Acl_protocols_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protocols)
+        |> Jsont.Object.mem "unidirectional" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unidirectional)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?forward_locally ?id ?lan_1 ?lan_2 ?name ?protocols
       ?unidirectional () =
@@ -145,38 +152,47 @@ module Acls_add_single_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Acls_add_single_request"
-      (fun
-        description forward_locally lan_1 lan_2 name protocols unidirectional ->
-        {
-          description;
-          forward_locally;
-          lan_1;
-          lan_2;
-          name;
-          protocols;
-          unidirectional;
-        })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "forward_locally" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.forward_locally)
-    |> Jsont.Object.mem "lan_1" Lan_acl_configuration.jsont ~enc:(fun (r : t) ->
-        r.lan_1)
-    |> Jsont.Object.mem "lan_2" Lan_acl_configuration.jsont ~enc:(fun (r : t) ->
-        r.lan_2)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "protocols"
-         (Jsont.option (Jsont.list Acl_protocols_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protocols)
-    |> Jsont.Object.mem "unidirectional" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unidirectional)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Acls_add_single_request"
+           (fun
+             description
+             forward_locally
+             lan_1
+             lan_2
+             name
+             protocols
+             unidirectional
+           ->
+             {
+               description;
+               forward_locally;
+               lan_1;
+               lan_2;
+               name;
+               protocols;
+               unidirectional;
+             })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "forward_locally" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.forward_locally)
+        |> Jsont.Object.mem "lan_1" Lan_acl_configuration.jsont
+             ~enc:(fun (r : t) -> r.lan_1)
+        |> Jsont.Object.mem "lan_2" Lan_acl_configuration.jsont
+             ~enc:(fun (r : t) -> r.lan_2)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "protocols"
+             (Jsont.option (Jsont.list Acl_protocols_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protocols)
+        |> Jsont.Object.mem "unidirectional" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unidirectional)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?forward_locally ~lan_1 ~lan_2 ~name ?protocols
       ?unidirectional () =
@@ -203,41 +219,50 @@ module Acl_update_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Acl_update_request"
-      (fun
-        description forward_locally lan_1 lan_2 name protocols unidirectional ->
-        {
-          description;
-          forward_locally;
-          lan_1;
-          lan_2;
-          name;
-          protocols;
-          unidirectional;
-        })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "forward_locally" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.forward_locally)
-    |> Jsont.Object.mem "lan_1" (Jsont.option Lan_acl_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lan_1)
-    |> Jsont.Object.mem "lan_2" (Jsont.option Lan_acl_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lan_2)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "protocols"
-         (Jsont.option (Jsont.list Acl_protocols_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protocols)
-    |> Jsont.Object.mem "unidirectional" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unidirectional)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Acl_update_request"
+           (fun
+             description
+             forward_locally
+             lan_1
+             lan_2
+             name
+             protocols
+             unidirectional
+           ->
+             {
+               description;
+               forward_locally;
+               lan_1;
+               lan_2;
+               name;
+               protocols;
+               unidirectional;
+             })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "forward_locally" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.forward_locally)
+        |> Jsont.Object.mem "lan_1" (Jsont.option Lan_acl_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lan_1)
+        |> Jsont.Object.mem "lan_2" (Jsont.option Lan_acl_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lan_2)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "protocols"
+             (Jsont.option (Jsont.list Acl_protocols_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protocols)
+        |> Jsont.Object.mem "unidirectional" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unidirectional)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?forward_locally ?lan_1 ?lan_2 ?name ?protocols
       ?unidirectional () =

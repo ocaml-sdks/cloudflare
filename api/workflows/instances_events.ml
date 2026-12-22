@@ -6,16 +6,18 @@ module Send_result = struct
   type t = { instance_id : string; timestamp : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Send_result" (fun instance_id timestamp ->
-        { instance_id; timestamp })
-    |> Jsont.Object.mem "instanceId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.instance_id)
-    |> Jsont.Object.mem "timestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Send_result" (fun instance_id timestamp ->
+             { instance_id; timestamp })
+        |> Jsont.Object.mem "instanceId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.instance_id)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~instance_id ?timestamp () = { instance_id; timestamp }
 end

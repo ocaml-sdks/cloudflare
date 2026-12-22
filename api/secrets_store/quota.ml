@@ -6,13 +6,15 @@ module Usage_quota_object = struct
   type t = { quota : float; usage : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Usage_quota_object" (fun quota usage ->
-        { quota; usage })
-    |> Jsont.Object.mem "quota" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.quota)
-    |> Jsont.Object.mem "usage" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.usage)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Usage_quota_object" (fun quota usage ->
+             { quota; usage })
+        |> Jsont.Object.mem "quota" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.quota)
+        |> Jsont.Object.mem "usage" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.usage)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~quota ~usage () = { quota; usage }
 end
@@ -21,10 +23,13 @@ module Secrets_usage_object = struct
   type t = { secrets : Usage_quota_object.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secrets_usage_object" (fun secrets -> { secrets })
-    |> Jsont.Object.mem "secrets" Usage_quota_object.jsont ~enc:(fun (r : t) ->
-        r.secrets)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secrets_usage_object" (fun secrets ->
+             { secrets })
+        |> Jsont.Object.mem "secrets" Usage_quota_object.jsont
+             ~enc:(fun (r : t) -> r.secrets)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~secrets () = { secrets }
 end

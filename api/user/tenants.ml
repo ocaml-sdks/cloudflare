@@ -6,15 +6,17 @@ module Legacy_tenant_tenant_contacts = struct
   type t = { email : string option; website : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_tenant_tenant_contacts" (fun email website ->
-        { email; website })
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "website" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.website)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_tenant_tenant_contacts"
+           (fun email website -> { email; website })
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "website" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.website)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?email ?website () = { email; website }
 end
@@ -23,13 +25,15 @@ module Legacy_tenant_tenant_metadata_dns_ns_pool = struct
   type t = { primary : string option; secondary : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_tenant_tenant_metadata_dns_ns_pool"
-      (fun primary secondary -> { primary; secondary })
-    |> Jsont.Object.mem "primary" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.primary)
-    |> Jsont.Object.mem "secondary" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.secondary)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_tenant_tenant_metadata_dns_ns_pool"
+           (fun primary secondary -> { primary; secondary })
+        |> Jsont.Object.mem "primary" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.primary)
+        |> Jsont.Object.mem "secondary" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.secondary)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?primary ?secondary () = { primary; secondary }
 end
@@ -38,12 +42,14 @@ module Legacy_tenant_tenant_metadata_dns = struct
   type t = { ns_pool : Legacy_tenant_tenant_metadata_dns_ns_pool.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_tenant_tenant_metadata_dns" (fun ns_pool ->
-        { ns_pool })
-    |> Jsont.Object.mem "ns_pool"
-         Legacy_tenant_tenant_metadata_dns_ns_pool.jsont ~enc:(fun (r : t) ->
-           r.ns_pool)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_tenant_tenant_metadata_dns"
+           (fun ns_pool -> { ns_pool })
+        |> Jsont.Object.mem "ns_pool"
+             Legacy_tenant_tenant_metadata_dns_ns_pool.jsont
+             ~enc:(fun (r : t) -> r.ns_pool)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ns_pool () = { ns_pool }
 end
@@ -58,13 +64,15 @@ module User_tenant_allocation = struct
   type t = { type_ : string; value : User_tenant_allocation_value.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_tenant_allocation" (fun type_ value ->
-        { type_; value })
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" User_tenant_allocation_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_tenant_allocation" (fun type_ value ->
+             { type_; value })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value" User_tenant_allocation_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ ~value () = { type_; value }
 end
@@ -73,10 +81,12 @@ module Feature = struct
   type t = { key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feature" (fun key -> { key })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feature" (fun key -> { key })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key () = { key }
 end
@@ -85,12 +95,15 @@ module User_tenant_entitlement = struct
   type t = { allocation : User_tenant_allocation.t; feature : Feature.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_tenant_entitlement" (fun allocation feature ->
-        { allocation; feature })
-    |> Jsont.Object.mem "allocation" User_tenant_allocation.jsont
-         ~enc:(fun (r : t) -> r.allocation)
-    |> Jsont.Object.mem "feature" Feature.jsont ~enc:(fun (r : t) -> r.feature)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_tenant_entitlement"
+           (fun allocation feature -> { allocation; feature })
+        |> Jsont.Object.mem "allocation" User_tenant_allocation.jsont
+             ~enc:(fun (r : t) -> r.allocation)
+        |> Jsont.Object.mem "feature" Feature.jsont ~enc:(fun (r : t) ->
+            r.feature)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allocation ~feature () = { allocation; feature }
 end
@@ -107,51 +120,53 @@ module Legacy_tenant_tenant_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_tenant_tenant_metadata"
-      (fun
-        billing_account_type
-        configuration_account
-        created_by
-        dns
-        flags
-        innate_account_entitlements
-        tenant_entitlements
-      ->
-        {
-          billing_account_type;
-          configuration_account;
-          created_by;
-          dns;
-          flags;
-          innate_account_entitlements;
-          tenant_entitlements;
-        })
-    |> Jsont.Object.mem "billing_account_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_account_type)
-    |> Jsont.Object.mem "configuration_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.configuration_account)
-    |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.mem "dns"
-         (Jsont.option Legacy_tenant_tenant_metadata_dns.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns)
-    |> Jsont.Object.mem "flags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flags)
-    |> Jsont.Object.mem "innate_account_entitlements"
-         (Jsont.option (Jsont.list User_tenant_entitlement.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.innate_account_entitlements)
-    |> Jsont.Object.mem "tenant_entitlements"
-         (Jsont.option (Jsont.list User_tenant_entitlement.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tenant_entitlements)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_tenant_tenant_metadata"
+           (fun
+             billing_account_type
+             configuration_account
+             created_by
+             dns
+             flags
+             innate_account_entitlements
+             tenant_entitlements
+           ->
+             {
+               billing_account_type;
+               configuration_account;
+               created_by;
+               dns;
+               flags;
+               innate_account_entitlements;
+               tenant_entitlements;
+             })
+        |> Jsont.Object.mem "billing_account_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_account_type)
+        |> Jsont.Object.mem "configuration_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.configuration_account)
+        |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.mem "dns"
+             (Jsont.option Legacy_tenant_tenant_metadata_dns.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns)
+        |> Jsont.Object.mem "flags"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flags)
+        |> Jsont.Object.mem "innate_account_entitlements"
+             (Jsont.option (Jsont.list User_tenant_entitlement.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.innate_account_entitlements)
+        |> Jsont.Object.mem "tenant_entitlements"
+             (Jsont.option (Jsont.list User_tenant_entitlement.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tenant_entitlements)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?billing_account_type ?configuration_account ?created_by ?dns ?flags
       ?innate_account_entitlements ?tenant_entitlements () =
@@ -170,13 +185,15 @@ module Legacy_tenant_tenant_network = struct
   type t = { choices : Jsont.json Cloudflare_runtime.String_map.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_tenant_tenant_network" (fun choices ->
-        { choices })
-    |> Jsont.Object.mem "choices"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.choices)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_tenant_tenant_network" (fun choices ->
+             { choices })
+        |> Jsont.Object.mem "choices"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.choices)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?choices () = { choices }
 end
@@ -189,18 +206,20 @@ module Tenant_unit_membership = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tenant_unit_membership"
-      (fun member_metadata member_status member_tag ->
-        { member_metadata; member_status; member_tag })
-    |> Jsont.Object.mem "member_metadata" Jsont.json ~enc:(fun (r : t) ->
-        r.member_metadata)
-    |> Jsont.Object.mem "member_status"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.member_status)
-    |> Jsont.Object.mem "member_tag"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.member_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tenant_unit_membership"
+           (fun member_metadata member_status member_tag ->
+             { member_metadata; member_status; member_tag })
+        |> Jsont.Object.mem "member_metadata" Jsont.json ~enc:(fun (r : t) ->
+            r.member_metadata)
+        |> Jsont.Object.mem "member_status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.member_status)
+        |> Jsont.Object.mem "member_tag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.member_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~member_metadata ~member_status ~member_tag () =
     { member_metadata; member_status; member_tag }
@@ -216,23 +235,33 @@ module Tenant_unit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tenant_unit"
-      (fun unit_memberships unit_metadata unit_name unit_status unit_tag ->
-        { unit_memberships; unit_metadata; unit_name; unit_status; unit_tag })
-    |> Jsont.Object.mem "unit_memberships"
-         (Jsont.option (Jsont.list Tenant_unit_membership.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.unit_memberships)
-    |> Jsont.Object.mem "unit_metadata" Jsont.json ~enc:(fun (r : t) ->
-        r.unit_metadata)
-    |> Jsont.Object.mem "unit_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_name)
-    |> Jsont.Object.mem "unit_status"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.unit_status)
-    |> Jsont.Object.mem "unit_tag" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tenant_unit"
+           (fun unit_memberships unit_metadata unit_name unit_status unit_tag ->
+             {
+               unit_memberships;
+               unit_metadata;
+               unit_name;
+               unit_status;
+               unit_tag;
+             })
+        |> Jsont.Object.mem "unit_memberships"
+             (Jsont.option (Jsont.list Tenant_unit_membership.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.unit_memberships)
+        |> Jsont.Object.mem "unit_metadata" Jsont.json ~enc:(fun (r : t) ->
+            r.unit_metadata)
+        |> Jsont.Object.mem "unit_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.unit_name)
+        |> Jsont.Object.mem "unit_status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.unit_status)
+        |> Jsont.Object.mem "unit_tag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.unit_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?unit_memberships ~unit_metadata ~unit_name ~unit_status ~unit_tag ()
       =
@@ -243,15 +272,18 @@ module Legacy_tenant_ui_flags = struct
   type t = { show_orgs_ui : bool; show_tenants_ui : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_tenant_ui_flags"
-      (fun show_orgs_ui show_tenants_ui -> { show_orgs_ui; show_tenants_ui })
-    |> Jsont.Object.mem "show_orgs_ui"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.show_orgs_ui)
-    |> Jsont.Object.mem "show_tenants_ui"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.show_tenants_ui)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_tenant_ui_flags"
+           (fun show_orgs_ui show_tenants_ui ->
+             { show_orgs_ui; show_tenants_ui })
+        |> Jsont.Object.mem "show_orgs_ui"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.show_orgs_ui)
+        |> Jsont.Object.mem "show_tenants_ui"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.show_tenants_ui)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~show_orgs_ui ~show_tenants_ui () = { show_orgs_ui; show_tenants_ui }
 end
@@ -274,76 +306,80 @@ module Legacy_tenant = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_tenant"
-      (fun
-        cdate
-        customer_id
-        edate
-        tenant_contacts
-        tenant_labels
-        tenant_metadata
-        tenant_name
-        tenant_network
-        tenant_status
-        tenant_tag
-        tenant_type
-        tenant_units
-        ui_flags
-      ->
-        {
-          cdate;
-          customer_id;
-          edate;
-          tenant_contacts;
-          tenant_labels;
-          tenant_metadata;
-          tenant_name;
-          tenant_network;
-          tenant_status;
-          tenant_tag;
-          tenant_type;
-          tenant_units;
-          ui_flags;
-        })
-    |> Jsont.Object.mem "cdate"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cdate)
-    |> Jsont.Object.mem "customer_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer_id)
-    |> Jsont.Object.mem "edate"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.edate)
-    |> Jsont.Object.mem "tenant_contacts" Legacy_tenant_tenant_contacts.jsont
-         ~enc:(fun (r : t) -> r.tenant_contacts)
-    |> Jsont.Object.mem "tenant_labels"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.tenant_labels)
-    |> Jsont.Object.mem "tenant_metadata" Legacy_tenant_tenant_metadata.jsont
-         ~enc:(fun (r : t) -> r.tenant_metadata)
-    |> Jsont.Object.mem "tenant_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.tenant_name)
-    |> Jsont.Object.mem "tenant_network" Legacy_tenant_tenant_network.jsont
-         ~enc:(fun (r : t) -> r.tenant_network)
-    |> Jsont.Object.mem "tenant_status"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.tenant_status)
-    |> Jsont.Object.mem "tenant_tag"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.tenant_tag)
-    |> Jsont.Object.mem "tenant_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.tenant_type)
-    |> Jsont.Object.mem "tenant_units"
-         (Jsont.option (Jsont.list Tenant_unit.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.tenant_units)
-    |> Jsont.Object.mem "ui_flags" Legacy_tenant_ui_flags.jsont
-         ~enc:(fun (r : t) -> r.ui_flags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_tenant"
+           (fun
+             cdate
+             customer_id
+             edate
+             tenant_contacts
+             tenant_labels
+             tenant_metadata
+             tenant_name
+             tenant_network
+             tenant_status
+             tenant_tag
+             tenant_type
+             tenant_units
+             ui_flags
+           ->
+             {
+               cdate;
+               customer_id;
+               edate;
+               tenant_contacts;
+               tenant_labels;
+               tenant_metadata;
+               tenant_name;
+               tenant_network;
+               tenant_status;
+               tenant_tag;
+               tenant_type;
+               tenant_units;
+               ui_flags;
+             })
+        |> Jsont.Object.mem "cdate"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cdate)
+        |> Jsont.Object.mem "customer_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer_id)
+        |> Jsont.Object.mem "edate"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.edate)
+        |> Jsont.Object.mem "tenant_contacts"
+             Legacy_tenant_tenant_contacts.jsont ~enc:(fun (r : t) ->
+               r.tenant_contacts)
+        |> Jsont.Object.mem "tenant_labels"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.tenant_labels)
+        |> Jsont.Object.mem "tenant_metadata"
+             Legacy_tenant_tenant_metadata.jsont ~enc:(fun (r : t) ->
+               r.tenant_metadata)
+        |> Jsont.Object.mem "tenant_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tenant_name)
+        |> Jsont.Object.mem "tenant_network" Legacy_tenant_tenant_network.jsont
+             ~enc:(fun (r : t) -> r.tenant_network)
+        |> Jsont.Object.mem "tenant_status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tenant_status)
+        |> Jsont.Object.mem "tenant_tag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tenant_tag)
+        |> Jsont.Object.mem "tenant_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tenant_type)
+        |> Jsont.Object.mem "tenant_units"
+             (Jsont.option (Jsont.list Tenant_unit.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.tenant_units)
+        |> Jsont.Object.mem "ui_flags" Legacy_tenant_ui_flags.jsont
+             ~enc:(fun (r : t) -> r.ui_flags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cdate ?customer_id ?edate ~tenant_contacts ?tenant_labels
       ~tenant_metadata ~tenant_name ~tenant_network ~tenant_status ~tenant_tag

@@ -6,10 +6,12 @@ module Ingress_create_params = struct
   type t = { cidr : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ingress_create_params" (fun cidr -> { cidr })
-    |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ingress_create_params" (fun cidr -> { cidr })
+        |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cidr () = { cidr }
 end
@@ -25,30 +27,32 @@ module Ingress_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ingress_item"
-      (fun cidr created_on id modified_on sinkhole_id zone_tag ->
-        { cidr; created_on; id; modified_on; sinkhole_id; zone_tag })
-    |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "sinkhole_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sinkhole_id)
-    |> Jsont.Object.mem "zone_tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ingress_item"
+           (fun cidr created_on id modified_on sinkhole_id zone_tag ->
+             { cidr; created_on; id; modified_on; sinkhole_id; zone_tag })
+        |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "sinkhole_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sinkhole_id)
+        |> Jsont.Object.mem "zone_tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cidr ?created_on ?id ?modified_on ?sinkhole_id ?zone_tag () =
     { cidr; created_on; id; modified_on; sinkhole_id; zone_tag }
@@ -68,8 +72,10 @@ module List_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let create ~zone_id ~sinkhole_id ~body () =

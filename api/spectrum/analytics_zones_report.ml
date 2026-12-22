@@ -6,15 +6,19 @@ module Zone_report_totals_bandwidth = struct
   type t = { all : float; egress : float; ingress : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_report_totals_bandwidth"
-      (fun all egress ingress -> { all; egress; ingress })
-    |> Jsont.Object.mem "all" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.all)
-    |> Jsont.Object.mem "egress" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.egress)
-    |> Jsont.Object.mem "ingress" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.ingress)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone_report_totals_bandwidth"
+           (fun all egress ingress -> { all; egress; ingress })
+        |> Jsont.Object.mem "all" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.all)
+        |> Jsont.Object.mem "egress"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.egress)
+        |> Jsont.Object.mem "ingress"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.ingress)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~all ~egress ~ingress () = { all; egress; ingress }
 end
@@ -23,10 +27,13 @@ module Zone_report_totals = struct
   type t = { bandwidth : Zone_report_totals_bandwidth.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_report_totals" (fun bandwidth -> { bandwidth })
-    |> Jsont.Object.mem "bandwidth" Zone_report_totals_bandwidth.jsont
-         ~enc:(fun (r : t) -> r.bandwidth)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone_report_totals" (fun bandwidth ->
+             { bandwidth })
+        |> Jsont.Object.mem "bandwidth" Zone_report_totals_bandwidth.jsont
+             ~enc:(fun (r : t) -> r.bandwidth)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bandwidth () = { bandwidth }
 end
@@ -35,13 +42,16 @@ module Zone_report = struct
   type t = { totals : Zone_report_totals.t; zone_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_report" (fun totals zone_id ->
-        { totals; zone_id })
-    |> Jsont.Object.mem "totals" Zone_report_totals.jsont ~enc:(fun (r : t) ->
-        r.totals)
-    |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone_report" (fun totals zone_id ->
+             { totals; zone_id })
+        |> Jsont.Object.mem "totals" Zone_report_totals.jsont
+             ~enc:(fun (r : t) -> r.totals)
+        |> Jsont.Object.mem "zone_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~totals ~zone_id () = { totals; zone_id }
 end

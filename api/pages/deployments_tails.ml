@@ -6,12 +6,14 @@ module Create_body = struct
   type t = { filters : Jsont.json list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun filters -> { filters })
-    |> Jsont.Object.mem "filters"
-         (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun filters -> { filters })
+        |> Jsont.Object.mem "filters"
+             (Jsont.option (Jsont.list Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filters)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?filters () = { filters }
 end
@@ -20,13 +22,15 @@ module Tail = struct
   type t = { id : string; url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tail" (fun id url -> { id; url })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tail" (fun id url -> { id; url })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(id = "") ?url () = { id; url }
 end

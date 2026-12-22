@@ -31,7 +31,9 @@ module Status_4 = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status_4" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status_4" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Fallbackorigin = struct
@@ -44,28 +46,30 @@ module Fallbackorigin = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Fallbackorigin"
-      (fun created_at errors origin status updated_at ->
-        { created_at; errors; origin; status; updated_at })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "errors"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "origin" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "status" (Jsont.option Status_4.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Fallbackorigin"
+           (fun created_at errors origin status updated_at ->
+             { created_at; errors; origin; status; updated_at })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "errors"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "origin" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "status" (Jsont.option Status_4.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?errors ?origin ?status ?updated_at () =
     { created_at; errors; origin; status; updated_at }
@@ -75,10 +79,13 @@ module Update_body = struct
   type t = { origin : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun origin -> { origin })
-    |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun origin -> { origin })
+        |> Jsont.Object.mem "origin"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~origin () = { origin }
 end

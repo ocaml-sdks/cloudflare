@@ -6,15 +6,18 @@ module Domain_history_categorizations_item_categories_item = struct
   type t = { id : int option; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain_history_categorizations_item_categories_item"
-      (fun id name -> { id; name })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Domain_history_categorizations_item_categories_item"
+           (fun id name -> { id; name })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?name () = { id; name }
 end
@@ -28,22 +31,25 @@ module Domain_history_categorizations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain_history_categorizations_item"
-      (fun categories end_ start -> { categories; end_; start })
-    |> Jsont.Object.mem "categories"
-         (Jsont.option
-            (Jsont.list
-               Domain_history_categorizations_item_categories_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.categories)
-    |> Jsont.Object.mem "end" (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "start"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Domain_history_categorizations_item"
+           (fun categories end_ start -> { categories; end_; start })
+        |> Jsont.Object.mem "categories"
+             (Jsont.option
+                (Jsont.list
+                   Domain_history_categorizations_item_categories_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "end"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_)
+        |> Jsont.Object.mem "start"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?categories ?end_ ?start () = { categories; end_; start }
 end
@@ -55,16 +61,19 @@ module Domain_history = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain_history" (fun categorizations domain ->
-        { categorizations; domain })
-    |> Jsont.Object.mem "categorizations"
-         (Jsont.option (Jsont.list Domain_history_categorizations_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.categorizations)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Domain_history" (fun categorizations domain ->
+             { categorizations; domain })
+        |> Jsont.Object.mem "categorizations"
+             (Jsont.option
+                (Jsont.list Domain_history_categorizations_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categorizations)
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?categorizations ?domain () = { categorizations; domain }
 end

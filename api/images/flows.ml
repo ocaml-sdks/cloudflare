@@ -6,13 +6,17 @@ module Get_result_flows_item_Provider = struct
   type t = { provider : string; version : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_flows_item_Provider"
-      (fun provider version -> { provider; version })
-    |> Jsont.Object.mem "provider" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.provider)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_flows_item_Provider"
+           (fun provider version -> { provider; version })
+        |> Jsont.Object.mem "provider"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.provider)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~version () = { provider = "fastly"; version }
 end
@@ -21,13 +25,16 @@ module Get_result_flows_item_Custom_transformations_item = struct
   type t = { key : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_flows_item_Custom_transformations_item"
-      (fun key value -> { key; value })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_result_flows_item_Custom_transformations_item"
+           (fun key value -> { key; value })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ~value () = { key; value }
 end
@@ -36,13 +43,15 @@ module Get_result_flows_item_Custom_trigger_And = struct
   type t = { triggers : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger_And"
-      (fun triggers -> { triggers })
-    |> Jsont.Object.mem "triggers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger_And"
+           (fun triggers -> { triggers })
+        |> Jsont.Object.mem "triggers"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~triggers () = { triggers }
 end
@@ -51,13 +60,15 @@ module Get_result_flows_item_Custom_trigger_Or = struct
   type t = { triggers : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger_Or"
-      (fun triggers -> { triggers })
-    |> Jsont.Object.mem "triggers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger_Or"
+           (fun triggers -> { triggers })
+        |> Jsont.Object.mem "triggers"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~triggers () = { triggers }
 end
@@ -66,13 +77,15 @@ module Get_result_flows_item_Custom_trigger_Path = struct
   type t = { paths : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger_Path"
-      (fun paths -> { paths })
-    |> Jsont.Object.mem "paths"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.paths)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger_Path"
+           (fun paths -> { paths })
+        |> Jsont.Object.mem "paths"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.paths)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~paths () = { paths }
 end
@@ -81,13 +94,15 @@ module Get_result_flows_item_Custom_trigger_Extension = struct
   type t = { extensions : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger_Extension"
-      (fun extensions -> { extensions })
-    |> Jsont.Object.mem "extensions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.extensions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger_Extension"
+           (fun extensions -> { extensions })
+        |> Jsont.Object.mem "extensions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.extensions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~extensions () = { extensions }
 end
@@ -96,14 +111,18 @@ module Get_result_flows_item_Custom_trigger_Query_param = struct
   type t = { params : Get_result_flows_item_Custom_transformations_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger_Query_param"
-      (fun params -> { params })
-    |> Jsont.Object.mem "params"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_flows_item_Custom_transformations_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.params)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_result_flows_item_Custom_trigger_Query_param"
+           (fun params -> { params })
+        |> Jsont.Object.mem "params"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Get_result_flows_item_Custom_transformations_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.params)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~params () = { params }
 end
@@ -120,63 +139,76 @@ module Get_result_flows_item_Custom_trigger = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "and"; "or"; "path"; "extension"; "query-param" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_And =
-      Jsont.Object.Case.map (Stdlib.Option.Some "and")
-        Get_result_flows_item_Custom_trigger_And.jsont ~dec:(fun x -> And x)
-    in
-    let case_Or =
-      Jsont.Object.Case.map (Stdlib.Option.Some "or")
-        Get_result_flows_item_Custom_trigger_Or.jsont ~dec:(fun x -> Or x)
-    in
-    let case_Path =
-      Jsont.Object.Case.map (Stdlib.Option.Some "path")
-        Get_result_flows_item_Custom_trigger_Path.jsont ~dec:(fun x -> Path x)
-    in
-    let case_Extension =
-      Jsont.Object.Case.map (Stdlib.Option.Some "extension")
-        Get_result_flows_item_Custom_trigger_Extension.jsont ~dec:(fun x ->
-          Extension x)
-    in
-    let case_Query_param =
-      Jsont.Object.Case.map (Stdlib.Option.Some "query-param")
-        Get_result_flows_item_Custom_trigger_Query_param.jsont ~dec:(fun x ->
-          Query_param x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | And x -> Jsont.Object.Case.value case_And x
-           | Or x -> Jsont.Object.Case.value case_Or x
-           | Path x -> Jsont.Object.Case.value case_Path x
-           | Extension x -> Jsont.Object.Case.value case_Extension x
-           | Query_param x -> Jsont.Object.Case.value case_Query_param x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_And;
-             make case_Or;
-             make case_Path;
-             make case_Extension;
-             make case_Query_param;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "and"; "or"; "path"; "extension"; "query-param" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_And =
+           Jsont.Object.Case.map (Stdlib.Option.Some "and")
+             (object_codec Get_result_flows_item_Custom_trigger_And.jsont)
+             ~dec:(fun x -> And x)
+         in
+         let case_Or =
+           Jsont.Object.Case.map (Stdlib.Option.Some "or")
+             (object_codec Get_result_flows_item_Custom_trigger_Or.jsont)
+             ~dec:(fun x -> Or x)
+         in
+         let case_Path =
+           Jsont.Object.Case.map (Stdlib.Option.Some "path")
+             (object_codec Get_result_flows_item_Custom_trigger_Path.jsont)
+             ~dec:(fun x -> Path x)
+         in
+         let case_Extension =
+           Jsont.Object.Case.map (Stdlib.Option.Some "extension")
+             (object_codec Get_result_flows_item_Custom_trigger_Extension.jsont)
+             ~dec:(fun x -> Extension x)
+         in
+         let case_Query_param =
+           Jsont.Object.Case.map (Stdlib.Option.Some "query-param")
+             (object_codec
+                Get_result_flows_item_Custom_trigger_Query_param.jsont)
+             ~dec:(fun x -> Query_param x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | And x -> Jsont.Object.Case.value case_And x
+                | Or x -> Jsont.Object.Case.value case_Or x
+                | Path x -> Jsont.Object.Case.value case_Path x
+                | Extension x -> Jsont.Object.Case.value case_Extension x
+                | Query_param x -> Jsont.Object.Case.value case_Query_param x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_And;
+                  make case_Or;
+                  make case_Path;
+                  make case_Extension;
+                  make case_Query_param;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -189,18 +221,22 @@ module Get_result_flows_item_Custom = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_flows_item_Custom"
-      (fun name transformations trigger -> { name; transformations; trigger })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "transformations"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_flows_item_Custom_transformations_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.transformations)
-    |> Jsont.Object.mem "trigger" Get_result_flows_item_Custom_trigger.jsont
-         ~enc:(fun (r : t) -> r.trigger)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_flows_item_Custom"
+           (fun name transformations trigger ->
+             { name; transformations; trigger })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "transformations"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Get_result_flows_item_Custom_transformations_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.transformations)
+        |> Jsont.Object.mem "trigger" Get_result_flows_item_Custom_trigger.jsont
+             ~enc:(fun (r : t) -> r.trigger)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~transformations ~trigger () =
     { name; transformations; trigger }
@@ -215,41 +251,53 @@ module Get_result_flows_item = struct
   type t = { enabled : bool; type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "provider"; "custom" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Provider =
-      Jsont.Object.Case.map (Stdlib.Option.Some "provider")
-        Get_result_flows_item_Provider.jsont ~dec:(fun x -> Provider x)
-    in
-    let case_Custom =
-      Jsont.Object.Case.map (Stdlib.Option.Some "custom")
-        Get_result_flows_item_Custom.jsont ~dec:(fun x -> Custom x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Get_result_flows_item" (fun enabled type_ ->
-        { enabled; type_ })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Provider x -> Jsont.Object.Case.value case_Provider x
-           | Custom x -> Jsont.Object.Case.value case_Custom x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Provider; make case_Custom; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "provider"; "custom" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Provider =
+           Jsont.Object.Case.map (Stdlib.Option.Some "provider")
+             (object_codec Get_result_flows_item_Provider.jsont) ~dec:(fun x ->
+               Provider x)
+         in
+         let case_Custom =
+           Jsont.Object.Case.map (Stdlib.Option.Some "custom")
+             (object_codec Get_result_flows_item_Custom.jsont) ~dec:(fun x ->
+               Custom x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Get_result_flows_item" (fun enabled type_ ->
+             { enabled; type_ })
+         |> Jsont.Object.mem "enabled"
+              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+              ~enc:(fun (r : t) -> r.enabled)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Provider x -> Jsont.Object.Case.value case_Provider x
+                | Custom x -> Jsont.Object.Case.value case_Custom x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Provider; make case_Custom; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~enabled ~type_ () = { enabled; type_ }
 end
@@ -262,19 +310,22 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun etag flows version ->
-        { etag; flows; version })
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "flows"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_flows_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.flows)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun etag flows version ->
+             { etag; flows; version })
+        |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "flows"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_flows_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.flows)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?etag ~flows ~version () = { etag; flows; version }
 end

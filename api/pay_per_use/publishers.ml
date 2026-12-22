@@ -11,21 +11,23 @@ module Ppu_publisher_suggested_price = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_suggested_price"
-      (fun content_type description price_usd_microcents unit ->
-        { content_type; description; price_usd_microcents; unit })
-    |> Jsont.Object.mem "content_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.price_usd_microcents)
-    |> Jsont.Object.mem "unit" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.unit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_suggested_price"
+           (fun content_type description price_usd_microcents unit ->
+             { content_type; description; price_usd_microcents; unit })
+        |> Jsont.Object.mem "content_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "price_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.price_usd_microcents)
+        |> Jsont.Object.mem "unit" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.unit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content_type ?description ~price_usd_microcents ~unit () =
     { content_type; description; price_usd_microcents; unit }
@@ -42,45 +44,47 @@ module Ppu_catalog_publisher = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_catalog_publisher"
-      (fun
-        description
-        domains
-        labels
-        publisher_id
-        publisher_name
-        suggested_prices
-      ->
-        {
-          description;
-          domains;
-          labels;
-          publisher_id;
-          publisher_name;
-          suggested_prices;
-        })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "domains"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.mem "labels"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "publisher_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.publisher_id)
-    |> Jsont.Object.mem "publisher_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.publisher_name)
-    |> Jsont.Object.mem "suggested_prices"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ppu_publisher_suggested_price.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.suggested_prices)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_catalog_publisher"
+           (fun
+             description
+             domains
+             labels
+             publisher_id
+             publisher_name
+             suggested_prices
+           ->
+             {
+               description;
+               domains;
+               labels;
+               publisher_id;
+               publisher_name;
+               suggested_prices;
+             })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "domains"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.mem "labels"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "publisher_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.publisher_id)
+        |> Jsont.Object.mem "publisher_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.publisher_name)
+        |> Jsont.Object.mem "suggested_prices"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ppu_publisher_suggested_price.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.suggested_prices)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~domains ~labels ~publisher_id ~publisher_name
       ~suggested_prices () =
@@ -98,16 +102,18 @@ module List_result = struct
   type t = { cursor : string option; publishers : Ppu_catalog_publisher.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun cursor publishers ->
-        { cursor; publishers })
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.mem "publishers"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ppu_catalog_publisher.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.publishers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun cursor publishers ->
+             { cursor; publishers })
+        |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.mem "publishers"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ppu_catalog_publisher.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.publishers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cursor ~publishers () = { cursor; publishers }
 end

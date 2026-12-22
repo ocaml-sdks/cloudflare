@@ -6,16 +6,19 @@ module Cmb_config = struct
   type t = { allow_out_of_region_access : bool option; regions : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cmb_config"
-      (fun allow_out_of_region_access regions ->
-        { allow_out_of_region_access; regions })
-    |> Jsont.Object.mem "allow_out_of_region_access" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_out_of_region_access)
-    |> Jsont.Object.mem "regions" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.regions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cmb_config"
+           (fun allow_out_of_region_access regions ->
+             { allow_out_of_region_access; regions })
+        |> Jsont.Object.mem "allow_out_of_region_access"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.allow_out_of_region_access)
+        |> Jsont.Object.mem "regions" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.regions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_out_of_region_access ?regions () =
     { allow_out_of_region_access; regions }

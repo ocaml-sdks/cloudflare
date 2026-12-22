@@ -22,18 +22,22 @@ module Compatible_filters_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Compatible_filters_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Compatible_filters_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Referencing_count = struct
   type t = { rules : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Referencing_count" (fun rules -> { rules })
-    |> Jsont.Object.mem "rules" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Referencing_count" (fun rules -> { rules })
+        |> Jsont.Object.mem "rules" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~rules () = { rules }
 end
@@ -54,7 +58,9 @@ module Section = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Section" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Section" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Profile = struct
@@ -71,58 +77,61 @@ module Profile = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Profile"
-      (fun
-        compatible_filters
-        created_at
-        description
-        expression
-        id
-        name
-        referencing_count
-        section
-        updated_at
-      ->
-        {
-          compatible_filters;
-          created_at;
-          description;
-          expression;
-          id;
-          name;
-          referencing_count;
-          section;
-          updated_at;
-        })
-    |> Jsont.Object.mem "compatible_filters"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Compatible_filters_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.compatible_filters)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "referencing_count"
-         (Jsont.option Referencing_count.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.referencing_count)
-    |> Jsont.Object.mem "section" Section.jsont ~enc:(fun (r : t) -> r.section)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Profile"
+           (fun
+             compatible_filters
+             created_at
+             description
+             expression
+             id
+             name
+             referencing_count
+             section
+             updated_at
+           ->
+             {
+               compatible_filters;
+               created_at;
+               description;
+               expression;
+               id;
+               name;
+               referencing_count;
+               section;
+               updated_at;
+             })
+        |> Jsont.Object.mem "compatible_filters"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Compatible_filters_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.compatible_filters)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "expression"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "referencing_count"
+             (Jsont.option Referencing_count.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.referencing_count)
+        |> Jsont.Object.mem "section" Section.jsont ~enc:(fun (r : t) ->
+            r.section)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(compatible_filters = []) ?created_at ?(description = "")
       ~expression ?(id = "") ~name ?referencing_count ~section ?updated_at () =
@@ -155,7 +164,10 @@ module List_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_direction = struct
@@ -165,24 +177,30 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Profile_request = struct
   type t = { description : string option; expression : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Profile_request" (fun description expression name ->
-        { description; expression; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Profile_request"
+           (fun description expression name ->
+             { description; expression; name })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "expression"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~expression ~name () = { description; expression; name }
 end
@@ -191,12 +209,14 @@ module Referencing_rule = struct
   type t = { id : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Referencing_rule" (fun id name -> { id; name })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Referencing_rule" (fun id name -> { id; name })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name () = { id; name }
 end
@@ -208,17 +228,19 @@ module References_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"References_result"
-      (fun referencing_rules total_referencing_count ->
-        { referencing_rules; total_referencing_count })
-    |> Jsont.Object.mem "referencing_rules"
-         (Cloudflare_runtime.lenient [] (Jsont.list Referencing_rule.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.referencing_rules)
-    |> Jsont.Object.mem "total_referencing_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.total_referencing_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"References_result"
+           (fun referencing_rules total_referencing_count ->
+             { referencing_rules; total_referencing_count })
+        |> Jsont.Object.mem "referencing_rules"
+             (Cloudflare_runtime.lenient [] (Jsont.list Referencing_rule.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.referencing_rules)
+        |> Jsont.Object.mem "total_referencing_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_referencing_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~referencing_rules ~total_referencing_count () =
     { referencing_rules; total_referencing_count }

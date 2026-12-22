@@ -42,5 +42,5 @@
  (modules native_async)
  (libraries queue_check cloudflare_runtime
   (select native_async.ml from
-   (cloudflare_queues_async async_kernel async_unix core -> native_async.real.ml)
+   (cloudflare_queues_async openapi-async-curl async_kernel async_unix core -> native_async.real.ml)
    (-> native_async.missing.ml))))

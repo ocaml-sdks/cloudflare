@@ -34,7 +34,10 @@ module Scopes_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scopes_item" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scopes_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Secret_status = struct
@@ -53,7 +56,10 @@ module Secret_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Secret_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Secret_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Secret_object = struct
@@ -69,33 +75,36 @@ module Secret_object = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_object"
-      (fun comment created id modified name scopes status store_id ->
-        { comment; created; id; modified; name; scopes; status; store_id })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Scopes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "status" Secret_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "store_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.store_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_object"
+           (fun comment created id modified name scopes status store_id ->
+             { comment; created; id; modified; name; scopes; status; store_id })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Scopes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "status" Secret_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.mem "store_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.store_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ?created ?(id = "") ?modified ~name ?scopes ~status
       ?(store_id = "") () =
@@ -109,7 +118,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_order = struct
@@ -132,7 +144,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_scopes_item = struct
@@ -167,8 +181,10 @@ module List_scopes_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_scopes_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_scopes_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_secret_object = struct
@@ -180,20 +196,22 @@ module Create_secret_object = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_secret_object"
-      (fun comment name scopes value -> { comment; name; scopes; value })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Scopes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_secret_object"
+           (fun comment name scopes value -> { comment; name; scopes; value })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Scopes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ~name ?scopes ~value () = { comment; name; scopes; value }
 end
@@ -202,12 +220,14 @@ module Delete_secrets_request = struct
   type t = { ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_secrets_request" (fun ids -> { ids })
-    |> Jsont.Object.mem "ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_secrets_request" (fun ids -> { ids })
+        |> Jsont.Object.mem "ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ids () = { ids }
 end
@@ -220,19 +240,21 @@ module Patch_secret_object = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Patch_secret_object" (fun comment scopes value ->
-        { comment; scopes; value })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "scopes"
-         (Cloudflare_runtime.nullable (Jsont.list Scopes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Patch_secret_object"
+           (fun comment scopes value -> { comment; scopes; value })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "scopes"
+             (Cloudflare_runtime.nullable (Jsont.list Scopes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ?scopes ?value () =
     { comment; scopes = Stdlib.Option.map Stdlib.Option.some scopes; value }
@@ -246,18 +268,20 @@ module Duplicate_secret_object = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Duplicate_secret_object" (fun comment name scopes ->
-        { comment; name; scopes })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Scopes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Duplicate_secret_object"
+           (fun comment name scopes -> { comment; name; scopes })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Scopes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ~name ?scopes () = { comment; name; scopes }
 end

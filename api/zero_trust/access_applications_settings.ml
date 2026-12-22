@@ -6,16 +6,18 @@ module App_settings_request = struct
   type t = { allow_iframe : bool option; skip_interstitial : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"App_settings_request"
-      (fun allow_iframe skip_interstitial ->
-        { allow_iframe; skip_interstitial })
-    |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_iframe)
-    |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skip_interstitial)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"App_settings_request"
+           (fun allow_iframe skip_interstitial ->
+             { allow_iframe; skip_interstitial })
+        |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_iframe)
+        |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skip_interstitial)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_iframe ?skip_interstitial () =
     { allow_iframe; skip_interstitial }
@@ -25,16 +27,18 @@ module App_settings_response = struct
   type t = { allow_iframe : bool option; skip_interstitial : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"App_settings_response"
-      (fun allow_iframe skip_interstitial ->
-        { allow_iframe; skip_interstitial })
-    |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_iframe)
-    |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skip_interstitial)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"App_settings_response"
+           (fun allow_iframe skip_interstitial ->
+             { allow_iframe; skip_interstitial })
+        |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_iframe)
+        |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skip_interstitial)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_iframe ?skip_interstitial () =
     { allow_iframe; skip_interstitial }
@@ -54,7 +58,10 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let update ~account_or_zone ~account_or_zone_id ~app_id ~body () =

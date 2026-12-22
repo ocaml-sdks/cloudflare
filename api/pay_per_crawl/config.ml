@@ -16,7 +16,10 @@ module Bot_access_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_access_mode" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bot_access_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Daric_config = struct
@@ -27,21 +30,23 @@ module Daric_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Daric_config"
-      (fun bot_overrides enabled price_usd_microcents ->
-        { bot_overrides; enabled; price_usd_microcents })
-    |> Jsont.Object.mem "bot_overrides"
-         (Jsont.option (Jsont.Object.as_string_map Bot_access_mode.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bot_overrides)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "price_usd_microcents"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.price_usd_microcents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Daric_config"
+           (fun bot_overrides enabled price_usd_microcents ->
+             { bot_overrides; enabled; price_usd_microcents })
+        |> Jsont.Object.mem "bot_overrides"
+             (Jsont.option (Jsont.Object.as_string_map Bot_access_mode.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bot_overrides)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "price_usd_microcents"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.price_usd_microcents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bot_overrides ?enabled ?price_usd_microcents () =
     { bot_overrides; enabled; price_usd_microcents }
@@ -55,20 +60,23 @@ module Daric_config_create = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Daric_config_create"
-      (fun bot_overrides enabled price_usd_microcents ->
-        { bot_overrides; enabled; price_usd_microcents })
-    |> Jsont.Object.mem "bot_overrides"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Bot_access_mode.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.bot_overrides)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.price_usd_microcents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Daric_config_create"
+           (fun bot_overrides enabled price_usd_microcents ->
+             { bot_overrides; enabled; price_usd_microcents })
+        |> Jsont.Object.mem "bot_overrides"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Bot_access_mode.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.bot_overrides)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "price_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.price_usd_microcents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bot_overrides ~enabled ~price_usd_microcents () =
     { bot_overrides; enabled; price_usd_microcents }

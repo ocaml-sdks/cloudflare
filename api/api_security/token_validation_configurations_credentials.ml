@@ -24,8 +24,10 @@ module Credentials_jwt_key_rsa_alg = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Credentials_jwt_key_rsa_alg" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Credentials_jwt_key_rsa_alg" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Credentials_jwt_key_rsa = struct
@@ -38,19 +40,21 @@ module Credentials_jwt_key_rsa = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credentials_jwt_key_rsa" (fun kid alg e kty n ->
-        { kid; alg; e; kty; n })
-    |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
-    |> Jsont.Object.mem "alg" Credentials_jwt_key_rsa_alg.jsont
-         ~enc:(fun (r : t) -> r.alg)
-    |> Jsont.Object.mem "e" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.e)
-    |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
-    |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.n)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credentials_jwt_key_rsa"
+           (fun kid alg e kty n -> { kid; alg; e; kty; n })
+        |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
+        |> Jsont.Object.mem "alg" Credentials_jwt_key_rsa_alg.jsont
+             ~enc:(fun (r : t) -> r.alg)
+        |> Jsont.Object.mem "e" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.e)
+        |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
+        |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.n)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~kid ~alg ~e ~n () = { kid; alg; e; kty = "RSA"; n }
 end
@@ -66,21 +70,23 @@ module Credentials_jwt_key_ec_es256 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credentials_jwt_key_ec_es256"
-      (fun kid kty x y alg crv -> { kid; kty; x; y; alg; crv })
-    |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
-    |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
-    |> Jsont.Object.mem "x" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.x)
-    |> Jsont.Object.mem "y" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.y)
-    |> Jsont.Object.mem "alg" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.alg)
-    |> Jsont.Object.mem "crv" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.crv)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credentials_jwt_key_ec_es256"
+           (fun kid kty x y alg crv -> { kid; kty; x; y; alg; crv })
+        |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
+        |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
+        |> Jsont.Object.mem "x" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.x)
+        |> Jsont.Object.mem "y" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.y)
+        |> Jsont.Object.mem "alg" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.alg)
+        |> Jsont.Object.mem "crv" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.crv)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~kid ~x ~y () =
     { kid; kty = "EC"; x; y; alg = "ES256"; crv = "P-256" }
@@ -97,21 +103,23 @@ module Credentials_jwt_key_ec_es384 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credentials_jwt_key_ec_es384"
-      (fun kid kty x y alg crv -> { kid; kty; x; y; alg; crv })
-    |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
-    |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
-    |> Jsont.Object.mem "x" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.x)
-    |> Jsont.Object.mem "y" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.y)
-    |> Jsont.Object.mem "alg" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.alg)
-    |> Jsont.Object.mem "crv" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.crv)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credentials_jwt_key_ec_es384"
+           (fun kid kty x y alg crv -> { kid; kty; x; y; alg; crv })
+        |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
+        |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
+        |> Jsont.Object.mem "x" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.x)
+        |> Jsont.Object.mem "y" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.y)
+        |> Jsont.Object.mem "alg" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.alg)
+        |> Jsont.Object.mem "crv" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.crv)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~kid ~x ~y () =
     { kid; kty = "EC"; x; y; alg = "ES384"; crv = "P-384" }
@@ -133,8 +141,10 @@ module Credentials_jwt_key_oct_request_alg = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Credentials_jwt_key_oct_request_alg" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Credentials_jwt_key_oct_request_alg" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Credentials_jwt_key_oct_request = struct
@@ -146,17 +156,19 @@ module Credentials_jwt_key_oct_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credentials_jwt_key_oct_request"
-      (fun kid alg k kty -> { kid; alg; k; kty })
-    |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
-    |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_request_alg.jsont
-         ~enc:(fun (r : t) -> r.alg)
-    |> Jsont.Object.mem "k" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.k)
-    |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credentials_jwt_key_oct_request"
+           (fun kid alg k kty -> { kid; alg; k; kty })
+        |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
+        |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_request_alg.jsont
+             ~enc:(fun (r : t) -> r.alg)
+        |> Jsont.Object.mem "k" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.k)
+        |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~kid ~alg ~k () = { kid; alg; k; kty = "oct" }
 end
@@ -170,63 +182,68 @@ module Credentials_jwt_key_request = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "kid"; "alg"; "e"; "kty"; "n" ],
-                 [ "kid"; "kty"; "alg"; "n"; "e" ] ))
-            Credentials_jwt_key_rsa.jsont
-            (fun x -> Credentials_jwt_key_rsa x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
-                 [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
-            Credentials_jwt_key_ec_es256.jsont
-            (fun x -> Credentials_jwt_key_ec_es256 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
-                 [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
-            Credentials_jwt_key_ec_es384.jsont
-            (fun x -> Credentials_jwt_key_ec_es384 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "kid"; "alg"; "k"; "kty" ], [ "kid"; "kty"; "alg"; "k" ]))
-            Credentials_jwt_key_oct_request.jsont
-            (fun x -> Credentials_jwt_key_oct_request x);
-        ]
-    in
-    let enc = function
-      | Credentials_jwt_key_rsa x ->
-          Cloudflare_runtime.Untagged.encode Credentials_jwt_key_rsa.jsont x
-      | Credentials_jwt_key_ec_es256 x ->
-          Cloudflare_runtime.Untagged.encode Credentials_jwt_key_ec_es256.jsont
-            x
-      | Credentials_jwt_key_ec_es384 x ->
-          Cloudflare_runtime.Untagged.encode Credentials_jwt_key_ec_es384.jsont
-            x
-      | Credentials_jwt_key_oct_request x ->
-          Cloudflare_runtime.Untagged.encode
-            Credentials_jwt_key_oct_request.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Credentials_jwt_key_request" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "kid"; "alg"; "e"; "kty"; "n" ],
+                      [ "kid"; "kty"; "alg"; "n"; "e" ] ))
+                 Credentials_jwt_key_rsa.jsont
+                 (fun x -> Credentials_jwt_key_rsa x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
+                      [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
+                 Credentials_jwt_key_ec_es256.jsont
+                 (fun x -> Credentials_jwt_key_ec_es256 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
+                      [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
+                 Credentials_jwt_key_ec_es384.jsont
+                 (fun x -> Credentials_jwt_key_ec_es384 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "kid"; "alg"; "k"; "kty" ], [ "kid"; "kty"; "alg"; "k" ]))
+                 Credentials_jwt_key_oct_request.jsont
+                 (fun x -> Credentials_jwt_key_oct_request x);
+             ]
+         in
+         let enc = function
+           | Credentials_jwt_key_rsa x ->
+               Cloudflare_runtime.Untagged.encode Credentials_jwt_key_rsa.jsont
+                 x
+           | Credentials_jwt_key_ec_es256 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Credentials_jwt_key_ec_es256.jsont x
+           | Credentials_jwt_key_ec_es384 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Credentials_jwt_key_ec_es384.jsont x
+           | Credentials_jwt_key_oct_request x ->
+               Cloudflare_runtime.Untagged.encode
+                 Credentials_jwt_key_oct_request.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Credentials_jwt_key_request" ~dec ~enc Jsont.json))
 end
 
 module Credentials_request = struct
   type t = { keys : Credentials_jwt_key_request.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credentials_request" (fun keys -> { keys })
-    |> Jsont.Object.mem "keys"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Credentials_jwt_key_request.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credentials_request" (fun keys -> { keys })
+        |> Jsont.Object.mem "keys"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Credentials_jwt_key_request.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~keys () = { keys }
 end
@@ -239,15 +256,17 @@ module Credentials_jwt_key_oct_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credentials_jwt_key_oct_response"
-      (fun kid alg kty -> { kid; alg; kty })
-    |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
-    |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_request_alg.jsont
-         ~enc:(fun (r : t) -> r.alg)
-    |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credentials_jwt_key_oct_response"
+           (fun kid alg kty -> { kid; alg; kty })
+        |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
+        |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_request_alg.jsont
+             ~enc:(fun (r : t) -> r.alg)
+        |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~kid ~alg () = { kid; alg; kty = "oct" }
 end
@@ -261,63 +280,68 @@ module Credentials_jwt_key_response = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "kid"; "alg"; "e"; "kty"; "n" ],
-                 [ "kid"; "kty"; "alg"; "n"; "e" ] ))
-            Credentials_jwt_key_rsa.jsont
-            (fun x -> Credentials_jwt_key_rsa x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
-                 [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
-            Credentials_jwt_key_ec_es256.jsont
-            (fun x -> Credentials_jwt_key_ec_es256 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
-                 [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
-            Credentials_jwt_key_ec_es384.jsont
-            (fun x -> Credentials_jwt_key_ec_es384 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "kid"; "alg"; "kty" ], [ "kid"; "kty"; "alg" ]))
-            Credentials_jwt_key_oct_response.jsont
-            (fun x -> Credentials_jwt_key_oct_response x);
-        ]
-    in
-    let enc = function
-      | Credentials_jwt_key_rsa x ->
-          Cloudflare_runtime.Untagged.encode Credentials_jwt_key_rsa.jsont x
-      | Credentials_jwt_key_ec_es256 x ->
-          Cloudflare_runtime.Untagged.encode Credentials_jwt_key_ec_es256.jsont
-            x
-      | Credentials_jwt_key_ec_es384 x ->
-          Cloudflare_runtime.Untagged.encode Credentials_jwt_key_ec_es384.jsont
-            x
-      | Credentials_jwt_key_oct_response x ->
-          Cloudflare_runtime.Untagged.encode
-            Credentials_jwt_key_oct_response.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Credentials_jwt_key_response" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "kid"; "alg"; "e"; "kty"; "n" ],
+                      [ "kid"; "kty"; "alg"; "n"; "e" ] ))
+                 Credentials_jwt_key_rsa.jsont
+                 (fun x -> Credentials_jwt_key_rsa x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
+                      [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
+                 Credentials_jwt_key_ec_es256.jsont
+                 (fun x -> Credentials_jwt_key_ec_es256 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
+                      [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
+                 Credentials_jwt_key_ec_es384.jsont
+                 (fun x -> Credentials_jwt_key_ec_es384 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "kid"; "alg"; "kty" ], [ "kid"; "kty"; "alg" ]))
+                 Credentials_jwt_key_oct_response.jsont
+                 (fun x -> Credentials_jwt_key_oct_response x);
+             ]
+         in
+         let enc = function
+           | Credentials_jwt_key_rsa x ->
+               Cloudflare_runtime.Untagged.encode Credentials_jwt_key_rsa.jsont
+                 x
+           | Credentials_jwt_key_ec_es256 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Credentials_jwt_key_ec_es256.jsont x
+           | Credentials_jwt_key_ec_es384 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Credentials_jwt_key_ec_es384.jsont x
+           | Credentials_jwt_key_oct_response x ->
+               Cloudflare_runtime.Untagged.encode
+                 Credentials_jwt_key_oct_response.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Credentials_jwt_key_response" ~dec ~enc Jsont.json))
 end
 
 module Credentials = struct
   type t = { keys : Credentials_jwt_key_response.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credentials" (fun keys -> { keys })
-    |> Jsont.Object.mem "keys"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Credentials_jwt_key_response.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credentials" (fun keys -> { keys })
+        |> Jsont.Object.mem "keys"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Credentials_jwt_key_response.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~keys () = { keys }
 end
@@ -331,18 +355,20 @@ module Credentials_jwt_key_oct_patch_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credentials_jwt_key_oct_patch_request"
-      (fun kid alg k kty -> { kid; alg; k; kty })
-    |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
-    |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_request_alg.jsont
-         ~enc:(fun (r : t) -> r.alg)
-    |> Jsont.Object.mem "k" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.k)
-    |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credentials_jwt_key_oct_patch_request"
+           (fun kid alg k kty -> { kid; alg; k; kty })
+        |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
+        |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_request_alg.jsont
+             ~enc:(fun (r : t) -> r.alg)
+        |> Jsont.Object.mem "k" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.k)
+        |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~kid ~alg ?k () = { kid; alg; k; kty = "oct" }
 end
@@ -357,63 +383,70 @@ module Credentials_jwt_key_patch_request = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "kid"; "alg"; "e"; "kty"; "n" ],
-                 [ "kid"; "kty"; "alg"; "n"; "e" ] ))
-            Credentials_jwt_key_rsa.jsont
-            (fun x -> Credentials_jwt_key_rsa x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
-                 [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
-            Credentials_jwt_key_ec_es256.jsont
-            (fun x -> Credentials_jwt_key_ec_es256 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
-                 [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
-            Credentials_jwt_key_ec_es384.jsont
-            (fun x -> Credentials_jwt_key_ec_es384 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "kid"; "alg"; "k"; "kty" ], [ "kid"; "kty"; "alg" ]))
-            Credentials_jwt_key_oct_patch_request.jsont
-            (fun x -> Credentials_jwt_key_oct_patch_request x);
-        ]
-    in
-    let enc = function
-      | Credentials_jwt_key_rsa x ->
-          Cloudflare_runtime.Untagged.encode Credentials_jwt_key_rsa.jsont x
-      | Credentials_jwt_key_ec_es256 x ->
-          Cloudflare_runtime.Untagged.encode Credentials_jwt_key_ec_es256.jsont
-            x
-      | Credentials_jwt_key_ec_es384 x ->
-          Cloudflare_runtime.Untagged.encode Credentials_jwt_key_ec_es384.jsont
-            x
-      | Credentials_jwt_key_oct_patch_request x ->
-          Cloudflare_runtime.Untagged.encode
-            Credentials_jwt_key_oct_patch_request.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Credentials_jwt_key_patch_request" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "kid"; "alg"; "e"; "kty"; "n" ],
+                      [ "kid"; "kty"; "alg"; "n"; "e" ] ))
+                 Credentials_jwt_key_rsa.jsont
+                 (fun x -> Credentials_jwt_key_rsa x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
+                      [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
+                 Credentials_jwt_key_ec_es256.jsont
+                 (fun x -> Credentials_jwt_key_ec_es256 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ],
+                      [ "kid"; "kty"; "x"; "y"; "alg"; "crv" ] ))
+                 Credentials_jwt_key_ec_es384.jsont
+                 (fun x -> Credentials_jwt_key_ec_es384 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "kid"; "alg"; "k"; "kty" ], [ "kid"; "kty"; "alg" ]))
+                 Credentials_jwt_key_oct_patch_request.jsont
+                 (fun x -> Credentials_jwt_key_oct_patch_request x);
+             ]
+         in
+         let enc = function
+           | Credentials_jwt_key_rsa x ->
+               Cloudflare_runtime.Untagged.encode Credentials_jwt_key_rsa.jsont
+                 x
+           | Credentials_jwt_key_ec_es256 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Credentials_jwt_key_ec_es256.jsont x
+           | Credentials_jwt_key_ec_es384 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Credentials_jwt_key_ec_es384.jsont x
+           | Credentials_jwt_key_oct_patch_request x ->
+               Cloudflare_runtime.Untagged.encode
+                 Credentials_jwt_key_oct_patch_request.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Credentials_jwt_key_patch_request" ~dec ~enc
+           Jsont.json))
 end
 
 module Credentials_patch_request = struct
   type t = { keys : Credentials_jwt_key_patch_request.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Credentials_patch_request" (fun keys -> { keys })
-    |> Jsont.Object.mem "keys"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Credentials_jwt_key_patch_request.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Credentials_patch_request" (fun keys ->
+             { keys })
+        |> Jsont.Object.mem "keys"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Credentials_jwt_key_patch_request.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~keys () = { keys }
 end

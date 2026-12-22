@@ -6,17 +6,19 @@ module Flag_definitions_event_streams_item = struct
   type t = { inactivity_delay_sec : int; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Flag_definitions_event_streams_item"
-      (fun inactivity_delay_sec type_ url ->
-        { inactivity_delay_sec; type_; url })
-    |> Jsont.Object.mem "inactivityDelaySec"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.inactivity_delay_sec)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Flag_definitions_event_streams_item"
+           (fun inactivity_delay_sec type_ url ->
+             { inactivity_delay_sec; type_; url })
+        |> Jsont.Object.mem "inactivityDelaySec"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.inactivity_delay_sec)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~inactivity_delay_sec ~url () =
     { inactivity_delay_sec; type_ = "sse"; url }
@@ -30,26 +32,30 @@ module Flag_definitions_flags_value_metadata_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-        ]
-    in
-    let enc = function
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Flag_definitions_flags_value_metadata_value" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+             ]
+         in
+         let enc = function
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Flag_definitions_flags_value_metadata_value" ~dec ~enc
+           Jsont.json))
 end
 
 module Base_condition_operator = struct
@@ -102,8 +108,10 @@ module Base_condition_operator = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Base_condition_operator" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Base_condition_operator" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Json_value = struct
@@ -120,14 +128,18 @@ module Base_condition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Base_condition" (fun attribute operator value ->
-        { attribute; operator; value })
-    |> Jsont.Object.mem "attribute" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.attribute)
-    |> Jsont.Object.mem "operator" Base_condition_operator.jsont
-         ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "value" Json_value.jsont ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Base_condition"
+           (fun attribute operator value -> { attribute; operator; value })
+        |> Jsont.Object.mem "attribute"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.attribute)
+        |> Jsont.Object.mem "operator" Base_condition_operator.jsont
+             ~enc:(fun (r : t) -> r.operator)
+        |> Jsont.Object.mem "value" Json_value.jsont ~enc:(fun (r : t) ->
+            r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~attribute ~operator ~value () = { attribute; operator; value }
 end
@@ -139,8 +151,10 @@ module Logical_condition_logical_operator = struct
   let to_string = function AND -> "AND" | OR -> "OR" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Logical_condition_logical_operator" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Logical_condition_logical_operator" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Logical_condition4 = struct
@@ -150,16 +164,18 @@ module Logical_condition4 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logical_condition4" (fun clauses logical_operator ->
-        { clauses; logical_operator })
-    |> Jsont.Object.mem "clauses"
-         (Cloudflare_runtime.lenient [] (Jsont.list Base_condition.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.clauses)
-    |> Jsont.Object.mem "logical_operator"
-         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
-           r.logical_operator)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logical_condition4"
+           (fun clauses logical_operator -> { clauses; logical_operator })
+        |> Jsont.Object.mem "clauses"
+             (Cloudflare_runtime.lenient [] (Jsont.list Base_condition.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.clauses)
+        |> Jsont.Object.mem "logical_operator"
+             Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
+               r.logical_operator)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
@@ -171,32 +187,34 @@ module Condition4 = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "attribute"; "operator"; "value" ],
-                 [ "attribute"; "operator"; "value" ] ))
-            Base_condition.jsont
-            (fun x -> Base_condition x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "clauses"; "logical_operator" ],
-                 [ "logical_operator"; "clauses" ] ))
-            Logical_condition4.jsont
-            (fun x -> Logical_condition4 x);
-        ]
-    in
-    let enc = function
-      | Base_condition x ->
-          Cloudflare_runtime.Untagged.encode Base_condition.jsont x
-      | Logical_condition4 x ->
-          Cloudflare_runtime.Untagged.encode Logical_condition4.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Condition4" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "attribute"; "operator"; "value" ],
+                      [ "attribute"; "operator"; "value" ] ))
+                 Base_condition.jsont
+                 (fun x -> Base_condition x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "clauses"; "logical_operator" ],
+                      [ "logical_operator"; "clauses" ] ))
+                 Logical_condition4.jsont
+                 (fun x -> Logical_condition4 x);
+             ]
+         in
+         let enc = function
+           | Base_condition x ->
+               Cloudflare_runtime.Untagged.encode Base_condition.jsont x
+           | Logical_condition4 x ->
+               Cloudflare_runtime.Untagged.encode Logical_condition4.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Condition4" ~dec ~enc Jsont.json))
 end
 
 module Logical_condition3 = struct
@@ -206,16 +224,18 @@ module Logical_condition3 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logical_condition3" (fun clauses logical_operator ->
-        { clauses; logical_operator })
-    |> Jsont.Object.mem "clauses"
-         (Cloudflare_runtime.lenient [] (Jsont.list Condition4.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.clauses)
-    |> Jsont.Object.mem "logical_operator"
-         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
-           r.logical_operator)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logical_condition3"
+           (fun clauses logical_operator -> { clauses; logical_operator })
+        |> Jsont.Object.mem "clauses"
+             (Cloudflare_runtime.lenient [] (Jsont.list Condition4.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.clauses)
+        |> Jsont.Object.mem "logical_operator"
+             Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
+               r.logical_operator)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
@@ -227,32 +247,34 @@ module Condition3 = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "attribute"; "operator"; "value" ],
-                 [ "attribute"; "operator"; "value" ] ))
-            Base_condition.jsont
-            (fun x -> Base_condition x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "clauses"; "logical_operator" ],
-                 [ "logical_operator"; "clauses" ] ))
-            Logical_condition3.jsont
-            (fun x -> Logical_condition3 x);
-        ]
-    in
-    let enc = function
-      | Base_condition x ->
-          Cloudflare_runtime.Untagged.encode Base_condition.jsont x
-      | Logical_condition3 x ->
-          Cloudflare_runtime.Untagged.encode Logical_condition3.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Condition3" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "attribute"; "operator"; "value" ],
+                      [ "attribute"; "operator"; "value" ] ))
+                 Base_condition.jsont
+                 (fun x -> Base_condition x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "clauses"; "logical_operator" ],
+                      [ "logical_operator"; "clauses" ] ))
+                 Logical_condition3.jsont
+                 (fun x -> Logical_condition3 x);
+             ]
+         in
+         let enc = function
+           | Base_condition x ->
+               Cloudflare_runtime.Untagged.encode Base_condition.jsont x
+           | Logical_condition3 x ->
+               Cloudflare_runtime.Untagged.encode Logical_condition3.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Condition3" ~dec ~enc Jsont.json))
 end
 
 module Logical_condition2 = struct
@@ -262,16 +284,18 @@ module Logical_condition2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logical_condition2" (fun clauses logical_operator ->
-        { clauses; logical_operator })
-    |> Jsont.Object.mem "clauses"
-         (Cloudflare_runtime.lenient [] (Jsont.list Condition3.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.clauses)
-    |> Jsont.Object.mem "logical_operator"
-         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
-           r.logical_operator)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logical_condition2"
+           (fun clauses logical_operator -> { clauses; logical_operator })
+        |> Jsont.Object.mem "clauses"
+             (Cloudflare_runtime.lenient [] (Jsont.list Condition3.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.clauses)
+        |> Jsont.Object.mem "logical_operator"
+             Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
+               r.logical_operator)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
@@ -283,32 +307,34 @@ module Condition2 = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "attribute"; "operator"; "value" ],
-                 [ "attribute"; "operator"; "value" ] ))
-            Base_condition.jsont
-            (fun x -> Base_condition x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "clauses"; "logical_operator" ],
-                 [ "logical_operator"; "clauses" ] ))
-            Logical_condition2.jsont
-            (fun x -> Logical_condition2 x);
-        ]
-    in
-    let enc = function
-      | Base_condition x ->
-          Cloudflare_runtime.Untagged.encode Base_condition.jsont x
-      | Logical_condition2 x ->
-          Cloudflare_runtime.Untagged.encode Logical_condition2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Condition2" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "attribute"; "operator"; "value" ],
+                      [ "attribute"; "operator"; "value" ] ))
+                 Base_condition.jsont
+                 (fun x -> Base_condition x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "clauses"; "logical_operator" ],
+                      [ "logical_operator"; "clauses" ] ))
+                 Logical_condition2.jsont
+                 (fun x -> Logical_condition2 x);
+             ]
+         in
+         let enc = function
+           | Base_condition x ->
+               Cloudflare_runtime.Untagged.encode Base_condition.jsont x
+           | Logical_condition2 x ->
+               Cloudflare_runtime.Untagged.encode Logical_condition2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Condition2" ~dec ~enc Jsont.json))
 end
 
 module Logical_condition1 = struct
@@ -318,16 +344,18 @@ module Logical_condition1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logical_condition1" (fun clauses logical_operator ->
-        { clauses; logical_operator })
-    |> Jsont.Object.mem "clauses"
-         (Cloudflare_runtime.lenient [] (Jsont.list Condition2.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.clauses)
-    |> Jsont.Object.mem "logical_operator"
-         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
-           r.logical_operator)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logical_condition1"
+           (fun clauses logical_operator -> { clauses; logical_operator })
+        |> Jsont.Object.mem "clauses"
+             (Cloudflare_runtime.lenient [] (Jsont.list Condition2.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.clauses)
+        |> Jsont.Object.mem "logical_operator"
+             Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
+               r.logical_operator)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
@@ -339,32 +367,34 @@ module Condition1 = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "attribute"; "operator"; "value" ],
-                 [ "attribute"; "operator"; "value" ] ))
-            Base_condition.jsont
-            (fun x -> Base_condition x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "clauses"; "logical_operator" ],
-                 [ "logical_operator"; "clauses" ] ))
-            Logical_condition1.jsont
-            (fun x -> Logical_condition1 x);
-        ]
-    in
-    let enc = function
-      | Base_condition x ->
-          Cloudflare_runtime.Untagged.encode Base_condition.jsont x
-      | Logical_condition1 x ->
-          Cloudflare_runtime.Untagged.encode Logical_condition1.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Condition1" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "attribute"; "operator"; "value" ],
+                      [ "attribute"; "operator"; "value" ] ))
+                 Base_condition.jsont
+                 (fun x -> Base_condition x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "clauses"; "logical_operator" ],
+                      [ "logical_operator"; "clauses" ] ))
+                 Logical_condition1.jsont
+                 (fun x -> Logical_condition1 x);
+             ]
+         in
+         let enc = function
+           | Base_condition x ->
+               Cloudflare_runtime.Untagged.encode Base_condition.jsont x
+           | Logical_condition1 x ->
+               Cloudflare_runtime.Untagged.encode Logical_condition1.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Condition1" ~dec ~enc Jsont.json))
 end
 
 module Logical_condition = struct
@@ -374,16 +404,18 @@ module Logical_condition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logical_condition" (fun clauses logical_operator ->
-        { clauses; logical_operator })
-    |> Jsont.Object.mem "clauses"
-         (Cloudflare_runtime.lenient [] (Jsont.list Condition1.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.clauses)
-    |> Jsont.Object.mem "logical_operator"
-         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
-           r.logical_operator)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logical_condition"
+           (fun clauses logical_operator -> { clauses; logical_operator })
+        |> Jsont.Object.mem "clauses"
+             (Cloudflare_runtime.lenient [] (Jsont.list Condition1.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.clauses)
+        |> Jsont.Object.mem "logical_operator"
+             Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
+               r.logical_operator)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
@@ -395,47 +427,51 @@ module Condition = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "attribute"; "operator"; "value" ],
-                 [ "attribute"; "operator"; "value" ] ))
-            Base_condition.jsont
-            (fun x -> Base_condition x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "clauses"; "logical_operator" ],
-                 [ "logical_operator"; "clauses" ] ))
-            Logical_condition.jsont
-            (fun x -> Logical_condition x);
-        ]
-    in
-    let enc = function
-      | Base_condition x ->
-          Cloudflare_runtime.Untagged.encode Base_condition.jsont x
-      | Logical_condition x ->
-          Cloudflare_runtime.Untagged.encode Logical_condition.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Condition" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "attribute"; "operator"; "value" ],
+                      [ "attribute"; "operator"; "value" ] ))
+                 Base_condition.jsont
+                 (fun x -> Base_condition x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "clauses"; "logical_operator" ],
+                      [ "logical_operator"; "clauses" ] ))
+                 Logical_condition.jsont
+                 (fun x -> Logical_condition x);
+             ]
+         in
+         let enc = function
+           | Base_condition x ->
+               Cloudflare_runtime.Untagged.encode Base_condition.jsont x
+           | Logical_condition x ->
+               Cloudflare_runtime.Untagged.encode Logical_condition.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Condition" ~dec ~enc Jsont.json))
 end
 
 module Evaluation_rule_rollout = struct
   type t = { attribute : string option; percentage : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Evaluation_rule_rollout"
-      (fun attribute percentage -> { attribute; percentage })
-    |> Jsont.Object.mem "attribute" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attribute)
-    |> Jsont.Object.mem "percentage"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.percentage)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Evaluation_rule_rollout"
+           (fun attribute percentage -> { attribute; percentage })
+        |> Jsont.Object.mem "attribute" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attribute)
+        |> Jsont.Object.mem "percentage"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.percentage)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attribute ~percentage () = { attribute; percentage }
 end
@@ -448,20 +484,23 @@ module Evaluation_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Evaluation_rule"
-      (fun conditions rollout serve_variation ->
-        { conditions; rollout; serve_variation })
-    |> Jsont.Object.mem "conditions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Condition.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "rollout" (Jsont.option Evaluation_rule_rollout.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rollout)
-    |> Jsont.Object.mem "serve_variation"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.serve_variation)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Evaluation_rule"
+           (fun conditions rollout serve_variation ->
+             { conditions; rollout; serve_variation })
+        |> Jsont.Object.mem "conditions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Condition.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.conditions)
+        |> Jsont.Object.mem "rollout"
+             (Jsont.option Evaluation_rule_rollout.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rollout)
+        |> Jsont.Object.mem "serve_variation"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.serve_variation)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~conditions ?rollout ~serve_variation () =
     { conditions; rollout; serve_variation }
@@ -482,35 +521,47 @@ module Flag_definitions_flags_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Flag_definitions_flags_value"
-      (fun default_variation enabled key metadata public rules variations ->
-        { default_variation; enabled; key; metadata; public; rules; variations })
-    |> Jsont.Object.mem "default_variation"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.default_variation)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Flag_definitions_flags_value_metadata_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "public" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public)
-    |> Jsont.Object.mem "rules"
-         (Cloudflare_runtime.lenient [] (Jsont.list Evaluation_rule.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.mem "variations"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Json_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.variations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Flag_definitions_flags_value"
+           (fun
+             default_variation enabled key metadata public rules variations ->
+             {
+               default_variation;
+               enabled;
+               key;
+               metadata;
+               public;
+               rules;
+               variations;
+             })
+        |> Jsont.Object.mem "default_variation"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.default_variation)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Flag_definitions_flags_value_metadata_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "public" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public)
+        |> Jsont.Object.mem "rules"
+             (Cloudflare_runtime.lenient [] (Jsont.list Evaluation_rule.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.mem "variations"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Json_value.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.variations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~default_variation ~enabled ~key ?metadata ?public ~rules ~variations
       () =
@@ -521,11 +572,14 @@ module Flag_definitions_metadata = struct
   type t = { version : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Flag_definitions_metadata" (fun version ->
-        { version })
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Flag_definitions_metadata" (fun version ->
+             { version })
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~version () = { version }
 end
@@ -538,20 +592,24 @@ module Flag_definitions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Flag_definitions"
-      (fun event_streams flags metadata -> { event_streams; flags; metadata })
-    |> Jsont.Object.mem "eventStreams"
-         (Jsont.option (Jsont.list Flag_definitions_event_streams_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event_streams)
-    |> Jsont.Object.mem "flags"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Flag_definitions_flags_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.flags)
-    |> Jsont.Object.mem "metadata" Flag_definitions_metadata.jsont
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Flag_definitions"
+           (fun event_streams flags metadata ->
+             { event_streams; flags; metadata })
+        |> Jsont.Object.mem "eventStreams"
+             (Jsont.option
+                (Jsont.list Flag_definitions_event_streams_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event_streams)
+        |> Jsont.Object.mem "flags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Flag_definitions_flags_value.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.flags)
+        |> Jsont.Object.mem "metadata" Flag_definitions_metadata.jsont
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?event_streams ~flags ~metadata () =
     { event_streams; flags; metadata }

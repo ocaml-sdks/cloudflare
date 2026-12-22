@@ -25,22 +25,26 @@ module Kind = struct
     | Asn -> "asn"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"Kind" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Kind" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body = struct
   type t = { description : string option; kind : Kind.t; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun description kind name ->
-        { description; kind; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "kind" Kind.jsont ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun description kind name ->
+             { description; kind; name })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "kind" Kind.jsont ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~kind ~name () = { description; kind; name }
 end
@@ -52,11 +56,14 @@ module Update_body = struct
   type t = { description : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun description -> { description })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun description ->
+             { description })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description () = { description }
 end

@@ -10,18 +10,20 @@ module Create_body_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_body" (fun base64 json plain_text ->
-        { base64; json; plain_text })
-    |> Jsont.Object.mem "base64" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base64)
-    |> Jsont.Object.mem "json" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.json)
-    |> Jsont.Object.mem "plain_text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.plain_text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_body"
+           (fun base64 json plain_text -> { base64; json; plain_text })
+        |> Jsont.Object.mem "base64" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base64)
+        |> Jsont.Object.mem "json" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.json)
+        |> Jsont.Object.mem "plain_text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.plain_text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?base64 ?json ?plain_text () = { base64; json; plain_text }
 end
@@ -41,62 +43,64 @@ module Create_body_context_geoloc = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_context_geoloc"
-      (fun
-        city
-        continent
-        is_eu_country
-        iso_code
-        latitude
-        longitude
-        postal_code
-        region_code
-        subdivision_2_iso_code
-        timezone
-      ->
-        {
-          city;
-          continent;
-          is_eu_country;
-          iso_code;
-          latitude;
-          longitude;
-          postal_code;
-          region_code;
-          subdivision_2_iso_code;
-          timezone;
-        })
-    |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "continent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.continent)
-    |> Jsont.Object.mem "is_eu_country" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_eu_country)
-    |> Jsont.Object.mem "iso_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.iso_code)
-    |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.postal_code)
-    |> Jsont.Object.mem "region_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region_code)
-    |> Jsont.Object.mem "subdivision_2_iso_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subdivision_2_iso_code)
-    |> Jsont.Object.mem "timezone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timezone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_context_geoloc"
+           (fun
+             city
+             continent
+             is_eu_country
+             iso_code
+             latitude
+             longitude
+             postal_code
+             region_code
+             subdivision_2_iso_code
+             timezone
+           ->
+             {
+               city;
+               continent;
+               is_eu_country;
+               iso_code;
+               latitude;
+               longitude;
+               postal_code;
+               region_code;
+               subdivision_2_iso_code;
+               timezone;
+             })
+        |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "continent" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.continent)
+        |> Jsont.Object.mem "is_eu_country" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_eu_country)
+        |> Jsont.Object.mem "iso_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.iso_code)
+        |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.postal_code)
+        |> Jsont.Object.mem "region_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region_code)
+        |> Jsont.Object.mem "subdivision_2_iso_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subdivision_2_iso_code)
+        |> Jsont.Object.mem "timezone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timezone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ?continent ?is_eu_country ?iso_code ?latitude ?longitude
       ?postal_code ?region_code ?subdivision_2_iso_code ?timezone () =
@@ -123,22 +127,25 @@ module Create_body_context = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_context"
-      (fun bot_score geoloc skip_challenge threat_score ->
-        { bot_score; geoloc; skip_challenge; threat_score })
-    |> Jsont.Object.mem "bot_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bot_score)
-    |> Jsont.Object.mem "geoloc" (Jsont.option Create_body_context_geoloc.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.geoloc)
-    |> Jsont.Object.mem "skip_challenge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skip_challenge)
-    |> Jsont.Object.mem "threat_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.threat_score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_context"
+           (fun bot_score geoloc skip_challenge threat_score ->
+             { bot_score; geoloc; skip_challenge; threat_score })
+        |> Jsont.Object.mem "bot_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bot_score)
+        |> Jsont.Object.mem "geoloc"
+             (Jsont.option Create_body_context_geoloc.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geoloc)
+        |> Jsont.Object.mem "skip_challenge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skip_challenge)
+        |> Jsont.Object.mem "threat_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.threat_score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bot_score ?geoloc ?skip_challenge ?threat_score () =
     { bot_score; geoloc; skip_challenge; threat_score }
@@ -157,43 +164,47 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun body context cookies headers method_ protocol skip_response url ->
-        {
-          body;
-          context;
-          cookies;
-          headers;
-          method_;
-          protocol;
-          skip_response;
-          url;
-        })
-    |> Jsont.Object.mem "body" (Jsont.option Create_body_body.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "context" (Jsont.option Create_body_context.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "cookies"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cookies)
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "method" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "protocol" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protocol)
-    |> Jsont.Object.mem "skip_response" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skip_response)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             body context cookies headers method_ protocol skip_response url ->
+             {
+               body;
+               context;
+               cookies;
+               headers;
+               method_;
+               protocol;
+               skip_response;
+               url;
+             })
+        |> Jsont.Object.mem "body" (Jsont.option Create_body_body.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "context" (Jsont.option Create_body_context.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "cookies"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cookies)
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "method"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.method_)
+        |> Jsont.Object.mem "protocol" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protocol)
+        |> Jsont.Object.mem "skip_response" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skip_response)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?body ?context ?cookies ?headers ~method_ ?protocol ?skip_response
       ~url () =
@@ -274,7 +285,7 @@ module Trace_item = struct
            ~enc:(fun (r : t) -> r.type_)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?action ?action_parameters ?description ?expression ?kind ?matched
       ?name ?step_name ?trace ?type_ () =
@@ -296,16 +307,18 @@ module Create_result = struct
   type t = { status_code : int option; trace : Trace_item.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun status_code trace ->
-        { status_code; trace })
-    |> Jsont.Object.mem "status_code" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_code)
-    |> Jsont.Object.mem "trace"
-         (Jsont.option (Jsont.list Trace_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trace)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun status_code trace ->
+             { status_code; trace })
+        |> Jsont.Object.mem "status_code" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_code)
+        |> Jsont.Object.mem "trace"
+             (Jsont.option (Jsont.list Trace_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trace)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?status_code ?trace () = { status_code; trace }
 end

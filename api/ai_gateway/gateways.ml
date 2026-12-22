@@ -9,8 +9,10 @@ module Create_body_dlp_with_action_action = struct
   let to_string = function BLOCK -> "BLOCK" | FLAG -> "FLAG" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_dlp_with_action_action" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_dlp_with_action_action" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_dlp_with_action = struct
@@ -21,17 +23,20 @@ module Create_body_dlp_with_action = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_dlp_with_action"
-      (fun action enabled profiles -> { action; enabled; profiles })
-    |> Jsont.Object.mem "action" Create_body_dlp_with_action_action.jsont
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "profiles"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.profiles)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_dlp_with_action"
+           (fun action enabled profiles -> { action; enabled; profiles })
+        |> Jsont.Object.mem "action" Create_body_dlp_with_action_action.jsont
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "profiles"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.profiles)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ~enabled ~profiles () = { action; enabled; profiles }
 end
@@ -43,8 +48,10 @@ module List_result_item_guardrails_prompt_p1 = struct
   let to_string = function FLAG -> "FLAG" | BLOCK -> "BLOCK" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_guardrails_prompt_p1" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_result_item_guardrails_prompt_p1" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_dlp_with_policies_policies_item_check_item = struct
@@ -61,8 +68,11 @@ module Create_body_dlp_with_policies_policies_item_check_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_dlp_with_policies_policies_item_check_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Create_body_dlp_with_policies_policies_item_check_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_dlp_with_policies_policies_item = struct
@@ -75,26 +85,29 @@ module Create_body_dlp_with_policies_policies_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_dlp_with_policies_policies_item"
-      (fun action check enabled id profiles ->
-        { action; check; enabled; id; profiles })
-    |> Jsont.Object.mem "action" List_result_item_guardrails_prompt_p1.jsont
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "check"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Create_body_dlp_with_policies_policies_item_check_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.check)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "profiles"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.profiles)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_dlp_with_policies_policies_item"
+           (fun action check enabled id profiles ->
+             { action; check; enabled; id; profiles })
+        |> Jsont.Object.mem "action" List_result_item_guardrails_prompt_p1.jsont
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "check"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Create_body_dlp_with_policies_policies_item_check_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.check)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "profiles"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.profiles)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ~check ~enabled ~id ~profiles () =
     { action; check; enabled; id; profiles }
@@ -107,16 +120,19 @@ module Create_body_dlp_with_policies = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_dlp_with_policies"
-      (fun enabled policies -> { enabled; policies })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "policies"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Create_body_dlp_with_policies_policies_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.policies)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_dlp_with_policies"
+           (fun enabled policies -> { enabled; policies })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "policies"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Create_body_dlp_with_policies_policies_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.policies)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~policies () = { enabled; policies }
 end
@@ -128,32 +144,35 @@ module Create_body_dlp = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "action"; "enabled"; "profiles" ],
-                 [ "profiles"; "enabled"; "action" ] ))
-            Create_body_dlp_with_action.jsont
-            (fun x -> With_action x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "enabled"; "policies" ], [ "enabled"; "policies" ]))
-            Create_body_dlp_with_policies.jsont
-            (fun x -> With_policies x);
-        ]
-    in
-    let enc = function
-      | With_action x ->
-          Cloudflare_runtime.Untagged.encode Create_body_dlp_with_action.jsont x
-      | With_policies x ->
-          Cloudflare_runtime.Untagged.encode Create_body_dlp_with_policies.jsont
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_dlp" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "action"; "enabled"; "profiles" ],
+                      [ "profiles"; "enabled"; "action" ] ))
+                 Create_body_dlp_with_action.jsont
+                 (fun x -> With_action x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "enabled"; "policies" ], [ "enabled"; "policies" ]))
+                 Create_body_dlp_with_policies.jsont
+                 (fun x -> With_policies x);
+             ]
+         in
+         let enc = function
+           | With_action x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_dlp_with_action.jsont x
+           | With_policies x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_dlp_with_policies.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body_dlp" ~dec ~enc Jsont.json))
 end
 
 module Create_result_fedramp_level = struct
@@ -170,8 +189,10 @@ module Create_result_fedramp_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_result_fedramp_level" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_result_fedramp_level" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_result_fedramp_mode = struct
@@ -188,8 +209,10 @@ module Create_result_fedramp_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_result_fedramp_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_result_fedramp_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_guardrails_prompt = struct
@@ -212,70 +235,72 @@ module Create_body_guardrails_prompt = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_guardrails_prompt"
-      (fun p1 s1 s10 s11 s12 s13 s14 s2 s3 s4 s5 s6 s7 s8 s9 ->
-        { p1; s1; s10; s11; s12; s13; s14; s2; s3; s4; s5; s6; s7; s8; s9 })
-    |> Jsont.Object.mem "P1"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.p1)
-    |> Jsont.Object.mem "S1"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s1)
-    |> Jsont.Object.mem "S10"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s10)
-    |> Jsont.Object.mem "S11"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s11)
-    |> Jsont.Object.mem "S12"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s12)
-    |> Jsont.Object.mem "S13"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s13)
-    |> Jsont.Object.mem "S14"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s14)
-    |> Jsont.Object.mem "S2"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s2)
-    |> Jsont.Object.mem "S3"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s3)
-    |> Jsont.Object.mem "S4"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s4)
-    |> Jsont.Object.mem "S5"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s5)
-    |> Jsont.Object.mem "S6"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s6)
-    |> Jsont.Object.mem "S7"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s7)
-    |> Jsont.Object.mem "S8"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s8)
-    |> Jsont.Object.mem "S9"
-         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.s9)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_guardrails_prompt"
+           (fun p1 s1 s10 s11 s12 s13 s14 s2 s3 s4 s5 s6 s7 s8 s9 ->
+             { p1; s1; s10; s11; s12; s13; s14; s2; s3; s4; s5; s6; s7; s8; s9 })
+        |> Jsont.Object.mem "P1"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.p1)
+        |> Jsont.Object.mem "S1"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s1)
+        |> Jsont.Object.mem "S10"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s10)
+        |> Jsont.Object.mem "S11"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s11)
+        |> Jsont.Object.mem "S12"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s12)
+        |> Jsont.Object.mem "S13"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s13)
+        |> Jsont.Object.mem "S14"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s14)
+        |> Jsont.Object.mem "S2"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s2)
+        |> Jsont.Object.mem "S3"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s3)
+        |> Jsont.Object.mem "S4"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s4)
+        |> Jsont.Object.mem "S5"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s5)
+        |> Jsont.Object.mem "S6"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s6)
+        |> Jsont.Object.mem "S7"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s7)
+        |> Jsont.Object.mem "S8"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s8)
+        |> Jsont.Object.mem "S9"
+             (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.s9)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?p1 ?s1 ?s10 ?s11 ?s12 ?s13 ?s14 ?s2 ?s3 ?s4 ?s5 ?s6 ?s7 ?s8 ?s9 () =
     { p1; s1; s10; s11; s12; s13; s14; s2; s3; s4; s5; s6; s7; s8; s9 }
@@ -288,13 +313,15 @@ module Create_body_guardrails = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_guardrails" (fun prompt response ->
-        { prompt; response })
-    |> Jsont.Object.mem "prompt" Create_body_guardrails_prompt.jsont
-         ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "response" Create_body_guardrails_prompt.jsont
-         ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_guardrails" (fun prompt response ->
+             { prompt; response })
+        |> Jsont.Object.mem "prompt" Create_body_guardrails_prompt.jsont
+             ~enc:(fun (r : t) -> r.prompt)
+        |> Jsont.Object.mem "response" Create_body_guardrails_prompt.jsont
+             ~enc:(fun (r : t) -> r.response)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~prompt ~response () = { prompt; response }
 end
@@ -313,8 +340,10 @@ module Create_body_log_management_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_log_management_strategy" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_log_management_strategy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_otel_item_content_type = struct
@@ -331,8 +360,10 @@ module Create_body_otel_item_content_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_otel_item_content_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_otel_item_content_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_otel_item = struct
@@ -344,24 +375,26 @@ module Create_body_otel_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_otel_item"
-      (fun authorization content_type headers url ->
-        { authorization; content_type; headers; url })
-    |> Jsont.Object.mem "authorization" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authorization)
-    |> Jsont.Object.mem "content_type"
-         (Jsont.option Create_body_otel_item_content_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "headers"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_otel_item"
+           (fun authorization content_type headers url ->
+             { authorization; content_type; headers; url })
+        |> Jsont.Object.mem "authorization" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authorization)
+        |> Jsont.Object.mem "content_type"
+             (Jsont.option Create_body_otel_item_content_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "headers"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authorization ?content_type ~headers ~url () =
     { authorization; content_type; headers; url }
@@ -381,8 +414,10 @@ module Create_body_rate_limiting_technique = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_rate_limiting_technique" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_rate_limiting_technique" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_retry_backoff = struct
@@ -401,8 +436,10 @@ module Create_body_retry_backoff = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_retry_backoff" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_retry_backoff" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_secret_name_format = struct
@@ -419,22 +456,26 @@ module Create_body_secret_name_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_secret_name_format" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_secret_name_format" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_spend_limits_rules_item_metadata_value_Filter = struct
   type t = { values : string list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Create_body_spend_limits_rules_item_metadata_value_Filter"
-      (fun values -> { values })
-    |> Jsont.Object.mem "values"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_body_spend_limits_rules_item_metadata_value_Filter"
+           (fun values -> { values })
+        |> Jsont.Object.mem "values"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~values () = { values }
 end
@@ -448,42 +489,53 @@ module Create_body_spend_limits_rules_item_metadata_value = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "partition"; "filter" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Partition =
-      Jsont.Object.Case.map (Stdlib.Option.Some "partition")
-        (Jsont.Object.map ~kind:"partition" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Partition)
-    in
-    let case_Filter =
-      Jsont.Object.Case.map (Stdlib.Option.Some "filter")
-        Create_body_spend_limits_rules_item_metadata_value_Filter.jsont
-        ~dec:(fun x -> Filter x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Create_body_spend_limits_rules_item_metadata_value"
-      (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Partition -> Jsont.Object.Case.value case_Partition ()
-           | Filter x -> Jsont.Object.Case.value case_Filter x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Partition; make case_Filter; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "partition"; "filter" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Partition =
+           Jsont.Object.Case.map (Stdlib.Option.Some "partition")
+             (Jsont.Object.map ~kind:"partition" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Partition)
+         in
+         let case_Filter =
+           Jsont.Object.Case.map (Stdlib.Option.Some "filter")
+             (object_codec
+                Create_body_spend_limits_rules_item_metadata_value_Filter.jsont)
+             ~dec:(fun x -> Filter x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Create_body_spend_limits_rules_item_metadata_value"
+           (fun mode -> { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Partition -> Jsont.Object.Case.value case_Partition ()
+                | Filter x -> Jsont.Object.Case.value case_Filter x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Partition; make case_Filter; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -492,15 +544,17 @@ module Create_body_spend_limits_rules_item_model = struct
   type t = { mode : string; values : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_spend_limits_rules_item_model"
-      (fun mode values -> { mode; values })
-    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "values"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_spend_limits_rules_item_model"
+           (fun mode values -> { mode; values })
+        |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "values"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~values () = { mode = "filter"; values }
 end
@@ -519,8 +573,10 @@ module Create_body_spend_limits_rules_item_technique = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_spend_limits_rules_item_technique"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_spend_limits_rules_item_technique"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_spend_limits_rules_item = struct
@@ -540,51 +596,63 @@ module Create_body_spend_limits_rules_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_spend_limits_rules_item"
-      (fun
-        enabled id limit limit_type metadata model provider technique window ->
-        {
-          enabled;
-          id;
-          limit;
-          limit_type;
-          metadata;
-          model;
-          provider;
-          technique;
-          window;
-        })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "limitType" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.limit_type)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Create_body_spend_limits_rules_item_metadata_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "model"
-         (Jsont.option Create_body_spend_limits_rules_item_model.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "provider"
-         (Jsont.option Create_body_spend_limits_rules_item_model.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider)
-    |> Jsont.Object.mem "technique"
-         (Jsont.option Create_body_spend_limits_rules_item_technique.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technique)
-    |> Jsont.Object.mem "window" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.window)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_spend_limits_rules_item"
+           (fun
+             enabled
+             id
+             limit
+             limit_type
+             metadata
+             model
+             provider
+             technique
+             window
+           ->
+             {
+               enabled;
+               id;
+               limit;
+               limit_type;
+               metadata;
+               model;
+               provider;
+               technique;
+               window;
+             })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "limitType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.limit_type)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Create_body_spend_limits_rules_item_metadata_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "model"
+             (Jsont.option Create_body_spend_limits_rules_item_model.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "provider"
+             (Jsont.option Create_body_spend_limits_rules_item_model.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider)
+        |> Jsont.Object.mem "technique"
+             (Jsont.option Create_body_spend_limits_rules_item_technique.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technique)
+        |> Jsont.Object.mem "window" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.window)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?id ~limit ?metadata ?model ?provider ?technique ~window ()
       =
@@ -608,16 +676,19 @@ module Create_body_spend_limits = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_spend_limits" (fun enabled rules ->
-        { enabled; rules })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "rules"
-         (Jsont.option (Jsont.list Create_body_spend_limits_rules_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_spend_limits" (fun enabled rules ->
+             { enabled; rules })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "rules"
+             (Jsont.option
+                (Jsont.list Create_body_spend_limits_rules_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?rules () = { enabled; rules }
 end
@@ -626,11 +697,14 @@ module Create_body_stripe_usage_events_item = struct
   type t = { payload : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_stripe_usage_events_item"
-      (fun payload -> { payload })
-    |> Jsont.Object.mem "payload" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_stripe_usage_events_item"
+           (fun payload -> { payload })
+        |> Jsont.Object.mem "payload"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~payload () = { payload }
 end
@@ -642,17 +716,19 @@ module Create_body_stripe = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_stripe"
-      (fun authorization usage_events -> { authorization; usage_events })
-    |> Jsont.Object.mem "authorization"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.authorization)
-    |> Jsont.Object.mem "usage_events"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Create_body_stripe_usage_events_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.usage_events)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_stripe"
+           (fun authorization usage_events -> { authorization; usage_events })
+        |> Jsont.Object.mem "authorization"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.authorization)
+        |> Jsont.Object.mem "usage_events"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Create_body_stripe_usage_events_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.usage_events)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~authorization ~usage_events () = { authorization; usage_events }
 end
@@ -671,8 +747,10 @@ module Create_body_workers_ai_billing_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_workers_ai_billing_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_workers_ai_billing_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_result_item = struct
@@ -714,190 +792,193 @@ module List_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item"
-      (fun
-        authentication
-        byok_only
-        cache_invalidate_on_update
-        cache_ttl
-        collect_logs
-        created_at
-        dlp
-        fedramp_level
-        fedramp_mode
-        guardrails
-        id
-        internal_id
-        is_default
-        log_classification
-        log_management
-        log_management_strategy
-        logpush
-        logpush_public_key
-        modified_at
-        multiprovider_enabled
-        otel
-        rate_limiting_interval
-        rate_limiting_limit
-        rate_limiting_technique
-        retry_backoff
-        retry_delay
-        retry_max_attempts
-        secret_name_format
-        secret_name_prefix
-        spend_limits
-        store_id
-        stripe
-        workers_ai_billing_mode
-        zdr
-      ->
-        {
-          authentication;
-          byok_only;
-          cache_invalidate_on_update;
-          cache_ttl;
-          collect_logs;
-          created_at;
-          dlp;
-          fedramp_level;
-          fedramp_mode;
-          guardrails;
-          id;
-          internal_id;
-          is_default;
-          log_classification;
-          log_management;
-          log_management_strategy;
-          logpush;
-          logpush_public_key;
-          modified_at;
-          multiprovider_enabled;
-          otel;
-          rate_limiting_interval;
-          rate_limiting_limit;
-          rate_limiting_technique;
-          retry_backoff;
-          retry_delay;
-          retry_max_attempts;
-          secret_name_format;
-          secret_name_prefix;
-          spend_limits;
-          store_id;
-          stripe;
-          workers_ai_billing_mode;
-          zdr;
-        })
-    |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authentication)
-    |> Jsont.Object.mem "byok_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.byok_only)
-    |> Jsont.Object.mem "cache_invalidate_on_update"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.cache_invalidate_on_update)
-    |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cache_ttl)
-    |> Jsont.Object.mem "collect_logs"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.collect_logs)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dlp)
-    |> Jsont.Object.mem "fedramp_level"
-         (Jsont.option Create_result_fedramp_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fedramp_level)
-    |> Jsont.Object.mem "fedramp_mode"
-         (Jsont.option Create_result_fedramp_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fedramp_mode)
-    |> Jsont.Object.mem "guardrails" (Jsont.option Create_body_guardrails.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guardrails)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "internal_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.internal_id)
-    |> Jsont.Object.mem "is_default" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_default)
-    |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_classification)
-    |> Jsont.Object.mem "log_management" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_management)
-    |> Jsont.Object.mem "log_management_strategy"
-         (Jsont.option Create_body_log_management_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_management_strategy)
-    |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logpush)
-    |> Jsont.Object.mem "logpush_public_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logpush_public_key)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multiprovider_enabled)
-    |> Jsont.Object.mem "otel"
-         (Jsont.option (Jsont.list Create_body_otel_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.otel)
-    |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.rate_limiting_interval)
-    |> Jsont.Object.mem "rate_limiting_limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.rate_limiting_limit)
-    |> Jsont.Object.mem "rate_limiting_technique"
-         (Jsont.option Create_body_rate_limiting_technique.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_limiting_technique)
-    |> Jsont.Object.mem "retry_backoff"
-         (Jsont.option Create_body_retry_backoff.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_backoff)
-    |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_delay)
-    |> Jsont.Object.mem "retry_max_attempts" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_max_attempts)
-    |> Jsont.Object.mem "secret_name_format"
-         Create_body_secret_name_format.jsont ~enc:(fun (r : t) ->
-           r.secret_name_format)
-    |> Jsont.Object.mem "secret_name_prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_name_prefix)
-    |> Jsont.Object.mem "spend_limits"
-         (Jsont.option Create_body_spend_limits.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spend_limits)
-    |> Jsont.Object.mem "store_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.store_id)
-    |> Jsont.Object.mem "stripe" (Jsont.option Create_body_stripe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stripe)
-    |> Jsont.Object.mem "workers_ai_billing_mode"
-         (Jsont.option Create_body_workers_ai_billing_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
-    |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zdr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_item"
+           (fun
+             authentication
+             byok_only
+             cache_invalidate_on_update
+             cache_ttl
+             collect_logs
+             created_at
+             dlp
+             fedramp_level
+             fedramp_mode
+             guardrails
+             id
+             internal_id
+             is_default
+             log_classification
+             log_management
+             log_management_strategy
+             logpush
+             logpush_public_key
+             modified_at
+             multiprovider_enabled
+             otel
+             rate_limiting_interval
+             rate_limiting_limit
+             rate_limiting_technique
+             retry_backoff
+             retry_delay
+             retry_max_attempts
+             secret_name_format
+             secret_name_prefix
+             spend_limits
+             store_id
+             stripe
+             workers_ai_billing_mode
+             zdr
+           ->
+             {
+               authentication;
+               byok_only;
+               cache_invalidate_on_update;
+               cache_ttl;
+               collect_logs;
+               created_at;
+               dlp;
+               fedramp_level;
+               fedramp_mode;
+               guardrails;
+               id;
+               internal_id;
+               is_default;
+               log_classification;
+               log_management;
+               log_management_strategy;
+               logpush;
+               logpush_public_key;
+               modified_at;
+               multiprovider_enabled;
+               otel;
+               rate_limiting_interval;
+               rate_limiting_limit;
+               rate_limiting_technique;
+               retry_backoff;
+               retry_delay;
+               retry_max_attempts;
+               secret_name_format;
+               secret_name_prefix;
+               spend_limits;
+               store_id;
+               stripe;
+               workers_ai_billing_mode;
+               zdr;
+             })
+        |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authentication)
+        |> Jsont.Object.mem "byok_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.byok_only)
+        |> Jsont.Object.mem "cache_invalidate_on_update"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.cache_invalidate_on_update)
+        |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cache_ttl)
+        |> Jsont.Object.mem "collect_logs"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.collect_logs)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dlp)
+        |> Jsont.Object.mem "fedramp_level"
+             (Jsont.option Create_result_fedramp_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fedramp_level)
+        |> Jsont.Object.mem "fedramp_mode"
+             (Jsont.option Create_result_fedramp_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fedramp_mode)
+        |> Jsont.Object.mem "guardrails"
+             (Jsont.option Create_body_guardrails.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guardrails)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "internal_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.internal_id)
+        |> Jsont.Object.mem "is_default" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_default)
+        |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_classification)
+        |> Jsont.Object.mem "log_management" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_management)
+        |> Jsont.Object.mem "log_management_strategy"
+             (Jsont.option Create_body_log_management_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_management_strategy)
+        |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logpush)
+        |> Jsont.Object.mem "logpush_public_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logpush_public_key)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multiprovider_enabled)
+        |> Jsont.Object.mem "otel"
+             (Jsont.option (Jsont.list Create_body_otel_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.otel)
+        |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rate_limiting_interval)
+        |> Jsont.Object.mem "rate_limiting_limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rate_limiting_limit)
+        |> Jsont.Object.mem "rate_limiting_technique"
+             (Jsont.option Create_body_rate_limiting_technique.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_limiting_technique)
+        |> Jsont.Object.mem "retry_backoff"
+             (Jsont.option Create_body_retry_backoff.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_backoff)
+        |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_delay)
+        |> Jsont.Object.mem "retry_max_attempts" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_max_attempts)
+        |> Jsont.Object.mem "secret_name_format"
+             Create_body_secret_name_format.jsont ~enc:(fun (r : t) ->
+               r.secret_name_format)
+        |> Jsont.Object.mem "secret_name_prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_name_prefix)
+        |> Jsont.Object.mem "spend_limits"
+             (Jsont.option Create_body_spend_limits.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spend_limits)
+        |> Jsont.Object.mem "store_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.store_id)
+        |> Jsont.Object.mem "stripe" (Jsont.option Create_body_stripe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stripe)
+        |> Jsont.Object.mem "workers_ai_billing_mode"
+             (Jsont.option Create_body_workers_ai_billing_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
+        |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zdr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authentication ?byok_only ~cache_invalidate_on_update ?cache_ttl
       ~collect_logs ?created_at ?dlp ?fedramp_level ?fedramp_mode ?guardrails
@@ -979,156 +1060,164 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        authentication
-        byok_only
-        cache_invalidate_on_update
-        cache_ttl
-        collect_logs
-        dlp
-        guardrails
-        id
-        log_classification
-        log_management
-        log_management_strategy
-        logpush
-        logpush_public_key
-        multiprovider_enabled
-        otel
-        rate_limiting_interval
-        rate_limiting_limit
-        rate_limiting_technique
-        retry_backoff
-        retry_delay
-        retry_max_attempts
-        secret_name_format
-        spend_limits
-        store_id
-        stripe
-        workers_ai_billing_mode
-        zdr
-      ->
-        {
-          authentication;
-          byok_only;
-          cache_invalidate_on_update;
-          cache_ttl;
-          collect_logs;
-          dlp;
-          guardrails;
-          id;
-          log_classification;
-          log_management;
-          log_management_strategy;
-          logpush;
-          logpush_public_key;
-          multiprovider_enabled;
-          otel;
-          rate_limiting_interval;
-          rate_limiting_limit;
-          rate_limiting_technique;
-          retry_backoff;
-          retry_delay;
-          retry_max_attempts;
-          secret_name_format;
-          spend_limits;
-          store_id;
-          stripe;
-          workers_ai_billing_mode;
-          zdr;
-        })
-    |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authentication)
-    |> Jsont.Object.mem "byok_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.byok_only)
-    |> Jsont.Object.mem "cache_invalidate_on_update"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.cache_invalidate_on_update)
-    |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cache_ttl)
-    |> Jsont.Object.mem "collect_logs"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.collect_logs)
-    |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dlp)
-    |> Jsont.Object.mem "guardrails"
-         (Cloudflare_runtime.nullable Create_body_guardrails.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guardrails)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_classification)
-    |> Jsont.Object.mem "log_management" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_management)
-    |> Jsont.Object.mem "log_management_strategy"
-         (Cloudflare_runtime.nullable Create_body_log_management_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_management_strategy)
-    |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logpush)
-    |> Jsont.Object.mem "logpush_public_key"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logpush_public_key)
-    |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multiprovider_enabled)
-    |> Jsont.Object.mem "otel"
-         (Cloudflare_runtime.nullable (Jsont.list Create_body_otel_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.otel)
-    |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.rate_limiting_interval)
-    |> Jsont.Object.mem "rate_limiting_limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.rate_limiting_limit)
-    |> Jsont.Object.mem "rate_limiting_technique"
-         (Cloudflare_runtime.nullable Create_body_rate_limiting_technique.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_limiting_technique)
-    |> Jsont.Object.mem "retry_backoff"
-         (Cloudflare_runtime.nullable Create_body_retry_backoff.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_backoff)
-    |> Jsont.Object.mem "retry_delay" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_delay)
-    |> Jsont.Object.mem "retry_max_attempts"
-         (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_max_attempts)
-    |> Jsont.Object.mem "secret_name_format"
-         (Jsont.option Create_body_secret_name_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_name_format)
-    |> Jsont.Object.mem "spend_limits"
-         (Cloudflare_runtime.nullable Create_body_spend_limits.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spend_limits)
-    |> Jsont.Object.mem "store_id" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.store_id)
-    |> Jsont.Object.mem "stripe"
-         (Cloudflare_runtime.nullable Create_body_stripe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stripe)
-    |> Jsont.Object.mem "workers_ai_billing_mode"
-         (Jsont.option Create_body_workers_ai_billing_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
-    |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zdr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             authentication
+             byok_only
+             cache_invalidate_on_update
+             cache_ttl
+             collect_logs
+             dlp
+             guardrails
+             id
+             log_classification
+             log_management
+             log_management_strategy
+             logpush
+             logpush_public_key
+             multiprovider_enabled
+             otel
+             rate_limiting_interval
+             rate_limiting_limit
+             rate_limiting_technique
+             retry_backoff
+             retry_delay
+             retry_max_attempts
+             secret_name_format
+             spend_limits
+             store_id
+             stripe
+             workers_ai_billing_mode
+             zdr
+           ->
+             {
+               authentication;
+               byok_only;
+               cache_invalidate_on_update;
+               cache_ttl;
+               collect_logs;
+               dlp;
+               guardrails;
+               id;
+               log_classification;
+               log_management;
+               log_management_strategy;
+               logpush;
+               logpush_public_key;
+               multiprovider_enabled;
+               otel;
+               rate_limiting_interval;
+               rate_limiting_limit;
+               rate_limiting_technique;
+               retry_backoff;
+               retry_delay;
+               retry_max_attempts;
+               secret_name_format;
+               spend_limits;
+               store_id;
+               stripe;
+               workers_ai_billing_mode;
+               zdr;
+             })
+        |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authentication)
+        |> Jsont.Object.mem "byok_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.byok_only)
+        |> Jsont.Object.mem "cache_invalidate_on_update"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.cache_invalidate_on_update)
+        |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cache_ttl)
+        |> Jsont.Object.mem "collect_logs"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.collect_logs)
+        |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dlp)
+        |> Jsont.Object.mem "guardrails"
+             (Cloudflare_runtime.nullable Create_body_guardrails.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guardrails)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_classification)
+        |> Jsont.Object.mem "log_management"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_management)
+        |> Jsont.Object.mem "log_management_strategy"
+             (Cloudflare_runtime.nullable
+                Create_body_log_management_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_management_strategy)
+        |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logpush)
+        |> Jsont.Object.mem "logpush_public_key"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logpush_public_key)
+        |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multiprovider_enabled)
+        |> Jsont.Object.mem "otel"
+             (Cloudflare_runtime.nullable
+                (Jsont.list Create_body_otel_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.otel)
+        |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rate_limiting_interval)
+        |> Jsont.Object.mem "rate_limiting_limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rate_limiting_limit)
+        |> Jsont.Object.mem "rate_limiting_technique"
+             (Cloudflare_runtime.nullable
+                Create_body_rate_limiting_technique.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_limiting_technique)
+        |> Jsont.Object.mem "retry_backoff"
+             (Cloudflare_runtime.nullable Create_body_retry_backoff.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_backoff)
+        |> Jsont.Object.mem "retry_delay"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_delay)
+        |> Jsont.Object.mem "retry_max_attempts"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_max_attempts)
+        |> Jsont.Object.mem "secret_name_format"
+             (Jsont.option Create_body_secret_name_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_name_format)
+        |> Jsont.Object.mem "spend_limits"
+             (Cloudflare_runtime.nullable Create_body_spend_limits.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spend_limits)
+        |> Jsont.Object.mem "store_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.store_id)
+        |> Jsont.Object.mem "stripe"
+             (Cloudflare_runtime.nullable Create_body_stripe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stripe)
+        |> Jsont.Object.mem "workers_ai_billing_mode"
+             (Jsont.option Create_body_workers_ai_billing_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
+        |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zdr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authentication ?byok_only ~cache_invalidate_on_update ?cache_ttl
       ~collect_logs ?dlp ?guardrails ~id ?log_classification ?log_management
@@ -1211,190 +1300,193 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
-      (fun
-        authentication
-        byok_only
-        cache_invalidate_on_update
-        cache_ttl
-        collect_logs
-        created_at
-        dlp
-        fedramp_level
-        fedramp_mode
-        guardrails
-        id
-        internal_id
-        is_default
-        log_classification
-        log_management
-        log_management_strategy
-        logpush
-        logpush_public_key
-        modified_at
-        multiprovider_enabled
-        otel
-        rate_limiting_interval
-        rate_limiting_limit
-        rate_limiting_technique
-        retry_backoff
-        retry_delay
-        retry_max_attempts
-        secret_name_format
-        secret_name_prefix
-        spend_limits
-        store_id
-        stripe
-        workers_ai_billing_mode
-        zdr
-      ->
-        {
-          authentication;
-          byok_only;
-          cache_invalidate_on_update;
-          cache_ttl;
-          collect_logs;
-          created_at;
-          dlp;
-          fedramp_level;
-          fedramp_mode;
-          guardrails;
-          id;
-          internal_id;
-          is_default;
-          log_classification;
-          log_management;
-          log_management_strategy;
-          logpush;
-          logpush_public_key;
-          modified_at;
-          multiprovider_enabled;
-          otel;
-          rate_limiting_interval;
-          rate_limiting_limit;
-          rate_limiting_technique;
-          retry_backoff;
-          retry_delay;
-          retry_max_attempts;
-          secret_name_format;
-          secret_name_prefix;
-          spend_limits;
-          store_id;
-          stripe;
-          workers_ai_billing_mode;
-          zdr;
-        })
-    |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authentication)
-    |> Jsont.Object.mem "byok_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.byok_only)
-    |> Jsont.Object.mem "cache_invalidate_on_update"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.cache_invalidate_on_update)
-    |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cache_ttl)
-    |> Jsont.Object.mem "collect_logs"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.collect_logs)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dlp)
-    |> Jsont.Object.mem "fedramp_level"
-         (Jsont.option Create_result_fedramp_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fedramp_level)
-    |> Jsont.Object.mem "fedramp_mode"
-         (Jsont.option Create_result_fedramp_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fedramp_mode)
-    |> Jsont.Object.mem "guardrails" (Jsont.option Create_body_guardrails.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guardrails)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "internal_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.internal_id)
-    |> Jsont.Object.mem "is_default" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_default)
-    |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_classification)
-    |> Jsont.Object.mem "log_management" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_management)
-    |> Jsont.Object.mem "log_management_strategy"
-         (Jsont.option Create_body_log_management_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_management_strategy)
-    |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logpush)
-    |> Jsont.Object.mem "logpush_public_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logpush_public_key)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multiprovider_enabled)
-    |> Jsont.Object.mem "otel"
-         (Jsont.option (Jsont.list Create_body_otel_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.otel)
-    |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.rate_limiting_interval)
-    |> Jsont.Object.mem "rate_limiting_limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.rate_limiting_limit)
-    |> Jsont.Object.mem "rate_limiting_technique"
-         (Jsont.option Create_body_rate_limiting_technique.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_limiting_technique)
-    |> Jsont.Object.mem "retry_backoff"
-         (Jsont.option Create_body_retry_backoff.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_backoff)
-    |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_delay)
-    |> Jsont.Object.mem "retry_max_attempts" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_max_attempts)
-    |> Jsont.Object.mem "secret_name_format"
-         Create_body_secret_name_format.jsont ~enc:(fun (r : t) ->
-           r.secret_name_format)
-    |> Jsont.Object.mem "secret_name_prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_name_prefix)
-    |> Jsont.Object.mem "spend_limits"
-         (Jsont.option Create_body_spend_limits.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spend_limits)
-    |> Jsont.Object.mem "store_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.store_id)
-    |> Jsont.Object.mem "stripe" (Jsont.option Create_body_stripe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stripe)
-    |> Jsont.Object.mem "workers_ai_billing_mode"
-         (Jsont.option Create_body_workers_ai_billing_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
-    |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zdr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result"
+           (fun
+             authentication
+             byok_only
+             cache_invalidate_on_update
+             cache_ttl
+             collect_logs
+             created_at
+             dlp
+             fedramp_level
+             fedramp_mode
+             guardrails
+             id
+             internal_id
+             is_default
+             log_classification
+             log_management
+             log_management_strategy
+             logpush
+             logpush_public_key
+             modified_at
+             multiprovider_enabled
+             otel
+             rate_limiting_interval
+             rate_limiting_limit
+             rate_limiting_technique
+             retry_backoff
+             retry_delay
+             retry_max_attempts
+             secret_name_format
+             secret_name_prefix
+             spend_limits
+             store_id
+             stripe
+             workers_ai_billing_mode
+             zdr
+           ->
+             {
+               authentication;
+               byok_only;
+               cache_invalidate_on_update;
+               cache_ttl;
+               collect_logs;
+               created_at;
+               dlp;
+               fedramp_level;
+               fedramp_mode;
+               guardrails;
+               id;
+               internal_id;
+               is_default;
+               log_classification;
+               log_management;
+               log_management_strategy;
+               logpush;
+               logpush_public_key;
+               modified_at;
+               multiprovider_enabled;
+               otel;
+               rate_limiting_interval;
+               rate_limiting_limit;
+               rate_limiting_technique;
+               retry_backoff;
+               retry_delay;
+               retry_max_attempts;
+               secret_name_format;
+               secret_name_prefix;
+               spend_limits;
+               store_id;
+               stripe;
+               workers_ai_billing_mode;
+               zdr;
+             })
+        |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authentication)
+        |> Jsont.Object.mem "byok_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.byok_only)
+        |> Jsont.Object.mem "cache_invalidate_on_update"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.cache_invalidate_on_update)
+        |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cache_ttl)
+        |> Jsont.Object.mem "collect_logs"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.collect_logs)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dlp)
+        |> Jsont.Object.mem "fedramp_level"
+             (Jsont.option Create_result_fedramp_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fedramp_level)
+        |> Jsont.Object.mem "fedramp_mode"
+             (Jsont.option Create_result_fedramp_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fedramp_mode)
+        |> Jsont.Object.mem "guardrails"
+             (Jsont.option Create_body_guardrails.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guardrails)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "internal_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.internal_id)
+        |> Jsont.Object.mem "is_default" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_default)
+        |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_classification)
+        |> Jsont.Object.mem "log_management" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_management)
+        |> Jsont.Object.mem "log_management_strategy"
+             (Jsont.option Create_body_log_management_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_management_strategy)
+        |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logpush)
+        |> Jsont.Object.mem "logpush_public_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logpush_public_key)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multiprovider_enabled)
+        |> Jsont.Object.mem "otel"
+             (Jsont.option (Jsont.list Create_body_otel_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.otel)
+        |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rate_limiting_interval)
+        |> Jsont.Object.mem "rate_limiting_limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rate_limiting_limit)
+        |> Jsont.Object.mem "rate_limiting_technique"
+             (Jsont.option Create_body_rate_limiting_technique.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_limiting_technique)
+        |> Jsont.Object.mem "retry_backoff"
+             (Jsont.option Create_body_retry_backoff.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_backoff)
+        |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_delay)
+        |> Jsont.Object.mem "retry_max_attempts" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_max_attempts)
+        |> Jsont.Object.mem "secret_name_format"
+             Create_body_secret_name_format.jsont ~enc:(fun (r : t) ->
+               r.secret_name_format)
+        |> Jsont.Object.mem "secret_name_prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_name_prefix)
+        |> Jsont.Object.mem "spend_limits"
+             (Jsont.option Create_body_spend_limits.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spend_limits)
+        |> Jsont.Object.mem "store_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.store_id)
+        |> Jsont.Object.mem "stripe" (Jsont.option Create_body_stripe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stripe)
+        |> Jsont.Object.mem "workers_ai_billing_mode"
+             (Jsont.option Create_body_workers_ai_billing_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
+        |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zdr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authentication ?byok_only ~cache_invalidate_on_update ?cache_ttl
       ~collect_logs ?created_at ?dlp ?fedramp_level ?fedramp_mode ?guardrails
@@ -1458,8 +1550,10 @@ module Update_body_workers_ai_billing_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_workers_ai_billing_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_body_workers_ai_billing_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_body = struct
@@ -1494,146 +1588,154 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun
-        authentication
-        byok_only
-        cache_invalidate_on_update
-        cache_ttl
-        collect_logs
-        dlp
-        guardrails
-        log_classification
-        log_management
-        log_management_strategy
-        logpush
-        logpush_public_key
-        multiprovider_enabled
-        otel
-        rate_limiting_interval
-        rate_limiting_limit
-        rate_limiting_technique
-        retry_backoff
-        retry_delay
-        retry_max_attempts
-        spend_limits
-        store_id
-        stripe
-        workers_ai_billing_mode
-        zdr
-      ->
-        {
-          authentication;
-          byok_only;
-          cache_invalidate_on_update;
-          cache_ttl;
-          collect_logs;
-          dlp;
-          guardrails;
-          log_classification;
-          log_management;
-          log_management_strategy;
-          logpush;
-          logpush_public_key;
-          multiprovider_enabled;
-          otel;
-          rate_limiting_interval;
-          rate_limiting_limit;
-          rate_limiting_technique;
-          retry_backoff;
-          retry_delay;
-          retry_max_attempts;
-          spend_limits;
-          store_id;
-          stripe;
-          workers_ai_billing_mode;
-          zdr;
-        })
-    |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authentication)
-    |> Jsont.Object.mem "byok_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.byok_only)
-    |> Jsont.Object.mem "cache_invalidate_on_update"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.cache_invalidate_on_update)
-    |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cache_ttl)
-    |> Jsont.Object.mem "collect_logs"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.collect_logs)
-    |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dlp)
-    |> Jsont.Object.mem "guardrails"
-         (Cloudflare_runtime.nullable Create_body_guardrails.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guardrails)
-    |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_classification)
-    |> Jsont.Object.mem "log_management" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_management)
-    |> Jsont.Object.mem "log_management_strategy"
-         (Cloudflare_runtime.nullable Create_body_log_management_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_management_strategy)
-    |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logpush)
-    |> Jsont.Object.mem "logpush_public_key"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logpush_public_key)
-    |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multiprovider_enabled)
-    |> Jsont.Object.mem "otel"
-         (Cloudflare_runtime.nullable (Jsont.list Create_body_otel_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.otel)
-    |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.rate_limiting_interval)
-    |> Jsont.Object.mem "rate_limiting_limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.rate_limiting_limit)
-    |> Jsont.Object.mem "rate_limiting_technique"
-         (Cloudflare_runtime.nullable Create_body_rate_limiting_technique.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_limiting_technique)
-    |> Jsont.Object.mem "retry_backoff"
-         (Cloudflare_runtime.nullable Create_body_retry_backoff.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_backoff)
-    |> Jsont.Object.mem "retry_delay" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_delay)
-    |> Jsont.Object.mem "retry_max_attempts"
-         (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_max_attempts)
-    |> Jsont.Object.mem "spend_limits"
-         (Cloudflare_runtime.nullable Create_body_spend_limits.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spend_limits)
-    |> Jsont.Object.mem "store_id" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.store_id)
-    |> Jsont.Object.mem "stripe"
-         (Cloudflare_runtime.nullable Create_body_stripe.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stripe)
-    |> Jsont.Object.mem "workers_ai_billing_mode"
-         (Jsont.option Update_body_workers_ai_billing_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
-    |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zdr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun
+             authentication
+             byok_only
+             cache_invalidate_on_update
+             cache_ttl
+             collect_logs
+             dlp
+             guardrails
+             log_classification
+             log_management
+             log_management_strategy
+             logpush
+             logpush_public_key
+             multiprovider_enabled
+             otel
+             rate_limiting_interval
+             rate_limiting_limit
+             rate_limiting_technique
+             retry_backoff
+             retry_delay
+             retry_max_attempts
+             spend_limits
+             store_id
+             stripe
+             workers_ai_billing_mode
+             zdr
+           ->
+             {
+               authentication;
+               byok_only;
+               cache_invalidate_on_update;
+               cache_ttl;
+               collect_logs;
+               dlp;
+               guardrails;
+               log_classification;
+               log_management;
+               log_management_strategy;
+               logpush;
+               logpush_public_key;
+               multiprovider_enabled;
+               otel;
+               rate_limiting_interval;
+               rate_limiting_limit;
+               rate_limiting_technique;
+               retry_backoff;
+               retry_delay;
+               retry_max_attempts;
+               spend_limits;
+               store_id;
+               stripe;
+               workers_ai_billing_mode;
+               zdr;
+             })
+        |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authentication)
+        |> Jsont.Object.mem "byok_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.byok_only)
+        |> Jsont.Object.mem "cache_invalidate_on_update"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.cache_invalidate_on_update)
+        |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cache_ttl)
+        |> Jsont.Object.mem "collect_logs"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.collect_logs)
+        |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dlp)
+        |> Jsont.Object.mem "guardrails"
+             (Cloudflare_runtime.nullable Create_body_guardrails.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guardrails)
+        |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_classification)
+        |> Jsont.Object.mem "log_management"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_management)
+        |> Jsont.Object.mem "log_management_strategy"
+             (Cloudflare_runtime.nullable
+                Create_body_log_management_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_management_strategy)
+        |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logpush)
+        |> Jsont.Object.mem "logpush_public_key"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logpush_public_key)
+        |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multiprovider_enabled)
+        |> Jsont.Object.mem "otel"
+             (Cloudflare_runtime.nullable
+                (Jsont.list Create_body_otel_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.otel)
+        |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rate_limiting_interval)
+        |> Jsont.Object.mem "rate_limiting_limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rate_limiting_limit)
+        |> Jsont.Object.mem "rate_limiting_technique"
+             (Cloudflare_runtime.nullable
+                Create_body_rate_limiting_technique.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_limiting_technique)
+        |> Jsont.Object.mem "retry_backoff"
+             (Cloudflare_runtime.nullable Create_body_retry_backoff.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_backoff)
+        |> Jsont.Object.mem "retry_delay"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_delay)
+        |> Jsont.Object.mem "retry_max_attempts"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_max_attempts)
+        |> Jsont.Object.mem "spend_limits"
+             (Cloudflare_runtime.nullable Create_body_spend_limits.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spend_limits)
+        |> Jsont.Object.mem "store_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.store_id)
+        |> Jsont.Object.mem "stripe"
+             (Cloudflare_runtime.nullable Create_body_stripe.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stripe)
+        |> Jsont.Object.mem "workers_ai_billing_mode"
+             (Jsont.option Update_body_workers_ai_billing_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
+        |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zdr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authentication ?byok_only ~cache_invalidate_on_update ?cache_ttl
       ~collect_logs ?dlp ?guardrails ?log_classification ?log_management

@@ -9,8 +9,10 @@ module Access_rules_action = struct
   let to_string = function Allow -> "allow" | Block -> "block" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Access_rules_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Access_rules_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Access_rules_type = struct
@@ -29,8 +31,10 @@ module Access_rules_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Access_rules_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Access_rules_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Access_rules = struct
@@ -42,23 +46,25 @@ module Access_rules = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Access_rules" (fun action country ip type_ ->
-        { action; country; ip; type_ })
-    |> Jsont.Object.mem "action" (Jsont.option Access_rules_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "country"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "ip"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "type" (Jsont.option Access_rules_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Access_rules" (fun action country ip type_ ->
+             { action; country; ip; type_ })
+        |> Jsont.Object.mem "action" (Jsont.option Access_rules_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "country"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "ip"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "type" (Jsont.option Access_rules_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?action ?country ?ip ?type_ () = { action; country; ip; type_ }
 end
@@ -67,12 +73,14 @@ module Signed_token_request_flags = struct
   type t = { original : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Signed_token_request_flags" (fun original ->
-        { original })
-    |> Jsont.Object.mem "original" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.original)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Signed_token_request_flags" (fun original ->
+             { original })
+        |> Jsont.Object.mem "original" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.original)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?original () = { original }
 end
@@ -89,32 +97,35 @@ module Signed_token_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Signed_token_request"
-      (fun access_rules downloadable exp flags id nbf pem ->
-        { access_rules; downloadable; exp; flags; id; nbf; pem })
-    |> Jsont.Object.mem "accessRules"
-         (Jsont.option (Jsont.list Access_rules.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access_rules)
-    |> Jsont.Object.mem "downloadable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.downloadable)
-    |> Jsont.Object.mem "exp" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exp)
-    |> Jsont.Object.mem "flags" (Jsont.option Signed_token_request_flags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flags)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "nbf" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nbf)
-    |> Jsont.Object.mem "pem" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pem)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Signed_token_request"
+           (fun access_rules downloadable exp flags id nbf pem ->
+             { access_rules; downloadable; exp; flags; id; nbf; pem })
+        |> Jsont.Object.mem "accessRules"
+             (Jsont.option (Jsont.list Access_rules.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access_rules)
+        |> Jsont.Object.mem "downloadable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.downloadable)
+        |> Jsont.Object.mem "exp" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exp)
+        |> Jsont.Object.mem "flags"
+             (Jsont.option Signed_token_request_flags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flags)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "nbf" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nbf)
+        |> Jsont.Object.mem "pem" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pem)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?access_rules ?downloadable ?exp ?flags ?id ?nbf ?pem () =
     { access_rules; downloadable; exp; flags; id; nbf; pem }
@@ -124,11 +135,13 @@ module Create_result = struct
   type t = { token : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun token -> { token })
-    |> Jsont.Object.mem "token" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun token -> { token })
+        |> Jsont.Object.mem "token" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?token () = { token }
 end

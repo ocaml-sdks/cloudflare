@@ -6,15 +6,17 @@ module Account_log_options = struct
   type t = { log_all : bool option; log_blocks : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_log_options" (fun log_all log_blocks ->
-        { log_all; log_blocks })
-    |> Jsont.Object.mem "log_all" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_all)
-    |> Jsont.Object.mem "log_blocks" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.log_blocks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_log_options" (fun log_all log_blocks ->
+             { log_all; log_blocks })
+        |> Jsont.Object.mem "log_all" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_all)
+        |> Jsont.Object.mem "log_blocks" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.log_blocks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?log_all ?log_blocks () = { log_all; log_blocks }
 end
@@ -27,19 +29,21 @@ module Gateway_account_logging_settings_settings_by_rule_type = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Gateway_account_logging_settings_settings_by_rule_type"
-      (fun dns http l4 -> { dns; http; l4 })
-    |> Jsont.Object.mem "dns" (Jsont.option Account_log_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns)
-    |> Jsont.Object.mem "http" (Jsont.option Account_log_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http)
-    |> Jsont.Object.mem "l4" (Jsont.option Account_log_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.l4)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Gateway_account_logging_settings_settings_by_rule_type"
+           (fun dns http l4 -> { dns; http; l4 })
+        |> Jsont.Object.mem "dns" (Jsont.option Account_log_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns)
+        |> Jsont.Object.mem "http" (Jsont.option Account_log_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http)
+        |> Jsont.Object.mem "l4" (Jsont.option Account_log_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.l4)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dns ?http ?l4 () = { dns; http; l4 }
 end
@@ -52,18 +56,20 @@ module Gateway_account_logging_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gateway_account_logging_settings"
-      (fun redact_pii settings_by_rule_type ->
-        { redact_pii; settings_by_rule_type })
-    |> Jsont.Object.mem "redact_pii" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redact_pii)
-    |> Jsont.Object.mem "settings_by_rule_type"
-         (Jsont.option
-            Gateway_account_logging_settings_settings_by_rule_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings_by_rule_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gateway_account_logging_settings"
+           (fun redact_pii settings_by_rule_type ->
+             { redact_pii; settings_by_rule_type })
+        |> Jsont.Object.mem "redact_pii" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redact_pii)
+        |> Jsont.Object.mem "settings_by_rule_type"
+             (Jsont.option
+                Gateway_account_logging_settings_settings_by_rule_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings_by_rule_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?redact_pii ?settings_by_rule_type () =
     { redact_pii; settings_by_rule_type }

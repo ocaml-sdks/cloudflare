@@ -9,17 +9,19 @@ module Url_submit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Url_submit" (fun skipped_urls submitted_urls ->
-        { skipped_urls; submitted_urls })
-    |> Jsont.Object.mem "skipped_urls"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skipped_urls)
-    |> Jsont.Object.mem "submitted_urls"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submitted_urls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Url_submit" (fun skipped_urls submitted_urls ->
+             { skipped_urls; submitted_urls })
+        |> Jsont.Object.mem "skipped_urls"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skipped_urls)
+        |> Jsont.Object.mem "submitted_urls"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submitted_urls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?skipped_urls ?submitted_urls () = { skipped_urls; submitted_urls }
 end

@@ -6,16 +6,18 @@ module List_result_categories_item = struct
   type t = { description : string; id : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_categories_item"
-      (fun description id name -> { description; id; name })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_categories_item"
+           (fun description id name -> { description; id; name })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~id ~name () = { description; id; name }
 end
@@ -24,13 +26,15 @@ module List_result = struct
   type t = { categories : List_result_categories_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun categories -> { categories })
-    |> Jsont.Object.mem "categories"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_categories_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.categories)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun categories -> { categories })
+        |> Jsont.Object.mem "categories"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_categories_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~categories () = { categories }
 end

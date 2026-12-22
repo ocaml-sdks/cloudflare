@@ -6,16 +6,18 @@ module Create_body = struct
   type t = { destination_conf : string; ownership_challenge : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun destination_conf ownership_challenge ->
-        { destination_conf; ownership_challenge })
-    |> Jsont.Object.mem "destination_conf"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_conf)
-    |> Jsont.Object.mem "ownership_challenge"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.ownership_challenge)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun destination_conf ownership_challenge ->
+             { destination_conf; ownership_challenge })
+        |> Jsont.Object.mem "destination_conf"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_conf)
+        |> Jsont.Object.mem "ownership_challenge"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ownership_challenge)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination_conf ~ownership_challenge () =
     { destination_conf; ownership_challenge }
@@ -25,11 +27,13 @@ module Create_result = struct
   type t = { valid : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun valid -> { valid })
-    |> Jsont.Object.mem "valid" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.valid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun valid -> { valid })
+        |> Jsont.Object.mem "valid" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.valid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?valid () = { valid }
 end
@@ -48,8 +52,10 @@ module Create_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let create ~account_or_zone ~account_or_zone_id ~body () =

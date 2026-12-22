@@ -6,16 +6,18 @@ module Create_body_based_on = struct
   type t = { profile_revision : int; topic_fingerprint : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_based_on"
-      (fun profile_revision topic_fingerprint ->
-        { profile_revision; topic_fingerprint })
-    |> Jsont.Object.mem "profile_revision"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.profile_revision)
-    |> Jsont.Object.mem "topic_fingerprint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.topic_fingerprint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_based_on"
+           (fun profile_revision topic_fingerprint ->
+             { profile_revision; topic_fingerprint })
+        |> Jsont.Object.mem "profile_revision"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.profile_revision)
+        |> Jsont.Object.mem "topic_fingerprint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.topic_fingerprint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~profile_revision ?topic_fingerprint () =
     { profile_revision; topic_fingerprint }
@@ -25,13 +27,15 @@ module Create_body_dataset_scope_Datasets = struct
   type t = { dataset_ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_dataset_scope_Datasets"
-      (fun dataset_ids -> { dataset_ids })
-    |> Jsont.Object.mem "dataset_ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.dataset_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_dataset_scope_Datasets"
+           (fun dataset_ids -> { dataset_ids })
+        |> Jsont.Object.mem "dataset_ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.dataset_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset_ids () = { dataset_ids }
 end
@@ -45,40 +49,51 @@ module Create_body_dataset_scope = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "default"; "datasets" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Default =
-      Jsont.Object.Case.map (Stdlib.Option.Some "default")
-        (Jsont.Object.map ~kind:"default" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Default)
-    in
-    let case_Datasets =
-      Jsont.Object.Case.map (Stdlib.Option.Some "datasets")
-        Create_body_dataset_scope_Datasets.jsont ~dec:(fun x -> Datasets x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Create_body_dataset_scope" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Default -> Jsont.Object.Case.value case_Default ()
-           | Datasets x -> Jsont.Object.Case.value case_Datasets x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Default; make case_Datasets; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "default"; "datasets" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Default =
+           Jsont.Object.Case.map (Stdlib.Option.Some "default")
+             (Jsont.Object.map ~kind:"default" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Default)
+         in
+         let case_Datasets =
+           Jsont.Object.Case.map (Stdlib.Option.Some "datasets")
+             (object_codec Create_body_dataset_scope_Datasets.jsont)
+             ~dec:(fun x -> Datasets x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Create_body_dataset_scope" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Default -> Jsont.Object.Case.value case_Default ()
+                | Datasets x -> Jsont.Object.Case.value case_Datasets x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Default; make case_Datasets; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -97,8 +112,10 @@ module Pir_definition_event_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_definition_event_source" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_definition_event_source" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pir_selections_actor_types_Replace_value_item = struct
@@ -145,22 +162,26 @@ module Pir_selections_actor_types_Replace_value_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_selections_actor_types_Replace_value_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_selections_actor_types_Replace_value_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Pir_selections_actor_types_Replace = struct
   type t = { value : Pir_selections_actor_types_Replace_value_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_selections_actor_types_Replace" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_selections_actor_types_Replace_value_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_selections_actor_types_Replace"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_selections_actor_types_Replace_value_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -174,40 +195,51 @@ module Pir_selections_actor_types = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "inherit"; "replace" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Inherit =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
-        (Jsont.Object.map ~kind:"inherit" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
-    in
-    let case_Replace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "replace")
-        Pir_selections_actor_types_Replace.jsont ~dec:(fun x -> Replace x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Pir_selections_actor_types" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Inherit -> Jsont.Object.Case.value case_Inherit ()
-           | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Inherit; make case_Replace; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "inherit"; "replace" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Inherit =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
+             (Jsont.Object.map ~kind:"inherit" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Inherit)
+         in
+         let case_Replace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "replace")
+             (object_codec Pir_selections_actor_types_Replace.jsont)
+             ~dec:(fun x -> Replace x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Pir_selections_actor_types" (fun mode ->
+             { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Inherit -> Jsont.Object.Case.value case_Inherit ()
+                | Replace x -> Jsont.Object.Case.value case_Replace x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Inherit; make case_Replace; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -216,17 +248,19 @@ module Pir_selections_actors = struct
   type t = { add : string list option; remove : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_selections_actors" (fun add remove ->
-        { add; remove })
-    |> Jsont.Object.mem "add"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.add)
-    |> Jsont.Object.mem "remove"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.remove)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_selections_actors" (fun add remove ->
+             { add; remove })
+        |> Jsont.Object.mem "add"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.add)
+        |> Jsont.Object.mem "remove"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.remove)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?add ?remove () = { add; remove }
 end
@@ -235,13 +269,15 @@ module Pir_selections_countries_Replace = struct
   type t = { value : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_selections_countries_Replace" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_selections_countries_Replace" (fun value ->
+             { value })
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -255,40 +291,51 @@ module Pir_selections_countries = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "inherit"; "replace" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Inherit =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
-        (Jsont.Object.map ~kind:"inherit" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
-    in
-    let case_Replace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "replace")
-        Pir_selections_countries_Replace.jsont ~dec:(fun x -> Replace x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Pir_selections_countries" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Inherit -> Jsont.Object.Case.value case_Inherit ()
-           | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Inherit; make case_Replace; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "inherit"; "replace" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Inherit =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
+             (Jsont.Object.map ~kind:"inherit" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Inherit)
+         in
+         let case_Replace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "replace")
+             (object_codec Pir_selections_countries_Replace.jsont)
+             ~dec:(fun x -> Replace x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Pir_selections_countries" (fun mode ->
+             { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Inherit -> Jsont.Object.Case.value case_Inherit ()
+                | Replace x -> Jsont.Object.Case.value case_Replace x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Inherit; make case_Replace; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -297,15 +344,17 @@ module Pir_organization_reference = struct
   type t = { domains : string list option; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_organization_reference" (fun domains name ->
-        { domains; name })
-    |> Jsont.Object.mem "domains"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_organization_reference"
+           (fun domains name -> { domains; name })
+        |> Jsont.Object.mem "domains"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?domains ~name () = { domains; name }
 end
@@ -314,14 +363,16 @@ module Pir_selections_peers_Replace = struct
   type t = { value : Pir_organization_reference.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_selections_peers_Replace" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_organization_reference.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_selections_peers_Replace" (fun value ->
+             { value })
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_organization_reference.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -335,40 +386,50 @@ module Pir_selections_peers = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "inherit"; "replace" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Inherit =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
-        (Jsont.Object.map ~kind:"inherit" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
-    in
-    let case_Replace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "replace")
-        Pir_selections_peers_Replace.jsont ~dec:(fun x -> Replace x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Pir_selections_peers" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Inherit -> Jsont.Object.Case.value case_Inherit ()
-           | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Inherit; make case_Replace; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "inherit"; "replace" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Inherit =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
+             (Jsont.Object.map ~kind:"inherit" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Inherit)
+         in
+         let case_Replace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "replace")
+             (object_codec Pir_selections_peers_Replace.jsont) ~dec:(fun x ->
+               Replace x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Pir_selections_peers" (fun mode -> { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Inherit -> Jsont.Object.Case.value case_Inherit ()
+                | Replace x -> Jsont.Object.Case.value case_Replace x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Inherit; make case_Replace; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -405,22 +466,26 @@ module Pir_selections_motivations_Replace_value_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_selections_motivations_Replace_value_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_selections_motivations_Replace_value_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Pir_selections_motivations_Replace = struct
   type t = { value : Pir_selections_motivations_Replace_value_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_selections_motivations_Replace" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_selections_motivations_Replace_value_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_selections_motivations_Replace"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_selections_motivations_Replace_value_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -434,40 +499,51 @@ module Pir_selections_motivations = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "inherit"; "replace" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Inherit =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
-        (Jsont.Object.map ~kind:"inherit" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
-    in
-    let case_Replace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "replace")
-        Pir_selections_motivations_Replace.jsont ~dec:(fun x -> Replace x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Pir_selections_motivations" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Inherit -> Jsont.Object.Case.value case_Inherit ()
-           | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Inherit; make case_Replace; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "inherit"; "replace" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Inherit =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
+             (Jsont.Object.map ~kind:"inherit" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Inherit)
+         in
+         let case_Replace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "replace")
+             (object_codec Pir_selections_motivations_Replace.jsont)
+             ~dec:(fun x -> Replace x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Pir_selections_motivations" (fun mode ->
+             { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Inherit -> Jsont.Object.Case.value case_Inherit ()
+                | Replace x -> Jsont.Object.Case.value case_Replace x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Inherit; make case_Replace; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -573,22 +649,26 @@ module Pir_selections_sectors_Replace_value_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_selections_sectors_Replace_value_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_selections_sectors_Replace_value_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Pir_selections_sectors_Replace = struct
   type t = { value : Pir_selections_sectors_Replace_value_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_selections_sectors_Replace" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_selections_sectors_Replace_value_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_selections_sectors_Replace" (fun value ->
+             { value })
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_selections_sectors_Replace_value_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -602,40 +682,50 @@ module Pir_selections_sectors = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "inherit"; "replace" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Inherit =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
-        (Jsont.Object.map ~kind:"inherit" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
-    in
-    let case_Replace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "replace")
-        Pir_selections_sectors_Replace.jsont ~dec:(fun x -> Replace x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Pir_selections_sectors" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Inherit -> Jsont.Object.Case.value case_Inherit ()
-           | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Inherit; make case_Replace; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "inherit"; "replace" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Inherit =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
+             (Jsont.Object.map ~kind:"inherit" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Inherit)
+         in
+         let case_Replace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "replace")
+             (object_codec Pir_selections_sectors_Replace.jsont) ~dec:(fun x ->
+               Replace x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Pir_selections_sectors" (fun mode -> { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Inherit -> Jsont.Object.Case.value case_Inherit ()
+                | Replace x -> Jsont.Object.Case.value case_Replace x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Inherit; make case_Replace; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -672,22 +762,26 @@ module Pir_selections_targets_Replace_value_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_selections_targets_Replace_value_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_selections_targets_Replace_value_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Pir_selections_targets_Replace = struct
   type t = { value : Pir_selections_targets_Replace_value_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_selections_targets_Replace" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_selections_targets_Replace_value_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_selections_targets_Replace" (fun value ->
+             { value })
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_selections_targets_Replace_value_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -701,40 +795,50 @@ module Pir_selections_targets = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "inherit"; "replace" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Inherit =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
-        (Jsont.Object.map ~kind:"inherit" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
-    in
-    let case_Replace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "replace")
-        Pir_selections_targets_Replace.jsont ~dec:(fun x -> Replace x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Pir_selections_targets" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Inherit -> Jsont.Object.Case.value case_Inherit ()
-           | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Inherit; make case_Replace; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "inherit"; "replace" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Inherit =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
+             (Jsont.Object.map ~kind:"inherit" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Inherit)
+         in
+         let case_Replace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "replace")
+             (object_codec Pir_selections_targets_Replace.jsont) ~dec:(fun x ->
+               Replace x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Pir_selections_targets" (fun mode -> { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Inherit -> Jsont.Object.Case.value case_Inherit ()
+                | Replace x -> Jsont.Object.Case.value case_Replace x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Inherit; make case_Replace; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -743,13 +847,15 @@ module Pir_selections_technologies_Replace = struct
   type t = { value : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_selections_technologies_Replace" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_selections_technologies_Replace"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -763,40 +869,51 @@ module Pir_selections_technologies = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "inherit"; "replace" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Inherit =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
-        (Jsont.Object.map ~kind:"inherit" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
-    in
-    let case_Replace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "replace")
-        Pir_selections_technologies_Replace.jsont ~dec:(fun x -> Replace x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Pir_selections_technologies" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Inherit -> Jsont.Object.Case.value case_Inherit ()
-           | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Inherit; make case_Replace; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "inherit"; "replace" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Inherit =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
+             (Jsont.Object.map ~kind:"inherit" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Inherit)
+         in
+         let case_Replace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "replace")
+             (object_codec Pir_selections_technologies_Replace.jsont)
+             ~dec:(fun x -> Replace x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Pir_selections_technologies" (fun mode ->
+             { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Inherit -> Jsont.Object.Case.value case_Inherit ()
+                | Replace x -> Jsont.Object.Case.value case_Replace x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Inherit; make case_Replace; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -821,97 +938,101 @@ module Pir_selections = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_selections"
-      (fun
-        actor_notes
-        actor_types
-        actors
-        attributed_countries
-        countries
-        cves
-        excluded_actors
-        key_suppliers
-        malware_tools
-        motivations
-        peers
-        sectors
-        targets
-        technique_ids
-        technologies
-      ->
-        {
-          actor_notes;
-          actor_types;
-          actors;
-          attributed_countries;
-          countries;
-          cves;
-          excluded_actors;
-          key_suppliers;
-          malware_tools;
-          motivations;
-          peers;
-          sectors;
-          targets;
-          technique_ids;
-          technologies;
-        })
-    |> Jsont.Object.mem "actor_notes" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_notes)
-    |> Jsont.Object.mem "actor_types"
-         (Jsont.option Pir_selections_actor_types.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_types)
-    |> Jsont.Object.mem "actors" (Jsont.option Pir_selections_actors.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actors)
-    |> Jsont.Object.mem "attributed_countries"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attributed_countries)
-    |> Jsont.Object.mem "countries"
-         (Jsont.option Pir_selections_countries.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.countries)
-    |> Jsont.Object.mem "cves"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cves)
-    |> Jsont.Object.mem "excluded_actors"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.excluded_actors)
-    |> Jsont.Object.mem "key_suppliers"
-         (Jsont.option Pir_selections_peers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_suppliers)
-    |> Jsont.Object.mem "malware_tools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.malware_tools)
-    |> Jsont.Object.mem "motivations"
-         (Jsont.option Pir_selections_motivations.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.motivations)
-    |> Jsont.Object.mem "peers" (Jsont.option Pir_selections_peers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.peers)
-    |> Jsont.Object.mem "sectors" (Jsont.option Pir_selections_sectors.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sectors)
-    |> Jsont.Object.mem "targets" (Jsont.option Pir_selections_targets.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.targets)
-    |> Jsont.Object.mem "technique_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technique_ids)
-    |> Jsont.Object.mem "technologies"
-         (Jsont.option Pir_selections_technologies.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technologies)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_selections"
+           (fun
+             actor_notes
+             actor_types
+             actors
+             attributed_countries
+             countries
+             cves
+             excluded_actors
+             key_suppliers
+             malware_tools
+             motivations
+             peers
+             sectors
+             targets
+             technique_ids
+             technologies
+           ->
+             {
+               actor_notes;
+               actor_types;
+               actors;
+               attributed_countries;
+               countries;
+               cves;
+               excluded_actors;
+               key_suppliers;
+               malware_tools;
+               motivations;
+               peers;
+               sectors;
+               targets;
+               technique_ids;
+               technologies;
+             })
+        |> Jsont.Object.mem "actor_notes" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_notes)
+        |> Jsont.Object.mem "actor_types"
+             (Jsont.option Pir_selections_actor_types.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_types)
+        |> Jsont.Object.mem "actors" (Jsont.option Pir_selections_actors.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actors)
+        |> Jsont.Object.mem "attributed_countries"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attributed_countries)
+        |> Jsont.Object.mem "countries"
+             (Jsont.option Pir_selections_countries.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.countries)
+        |> Jsont.Object.mem "cves"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cves)
+        |> Jsont.Object.mem "excluded_actors"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.excluded_actors)
+        |> Jsont.Object.mem "key_suppliers"
+             (Jsont.option Pir_selections_peers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_suppliers)
+        |> Jsont.Object.mem "malware_tools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.malware_tools)
+        |> Jsont.Object.mem "motivations"
+             (Jsont.option Pir_selections_motivations.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.motivations)
+        |> Jsont.Object.mem "peers" (Jsont.option Pir_selections_peers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.peers)
+        |> Jsont.Object.mem "sectors"
+             (Jsont.option Pir_selections_sectors.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sectors)
+        |> Jsont.Object.mem "targets"
+             (Jsont.option Pir_selections_targets.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.targets)
+        |> Jsont.Object.mem "technique_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technique_ids)
+        |> Jsont.Object.mem "technologies"
+             (Jsont.option Pir_selections_technologies.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technologies)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?actor_notes ?actor_types ?actors ?attributed_countries ?countries
       ?cves ?excluded_actors ?key_suppliers ?malware_tools ?motivations ?peers
@@ -951,23 +1072,27 @@ module Pir_relevance_criterion_band = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_relevance_criterion_band" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_relevance_criterion_band" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pir_relevance_criterion = struct
   type t = { band : Pir_relevance_criterion_band.t; id : string; text : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_relevance_criterion" (fun band id text ->
-        { band; id; text })
-    |> Jsont.Object.mem "band" Pir_relevance_criterion_band.jsont
-         ~enc:(fun (r : t) -> r.band)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_relevance_criterion" (fun band id text ->
+             { band; id; text })
+        |> Jsont.Object.mem "band" Pir_relevance_criterion_band.jsont
+             ~enc:(fun (r : t) -> r.band)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~band ~id ~text () = { band; id; text }
 end
@@ -976,17 +1101,19 @@ module Pir_definition_Managed_criterion_selections = struct
   type t = { add : string list option; remove : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_definition_Managed_criterion_selections"
-      (fun add remove -> { add; remove })
-    |> Jsont.Object.mem "add"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.add)
-    |> Jsont.Object.mem "remove"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.remove)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_definition_Managed_criterion_selections"
+           (fun add remove -> { add; remove })
+        |> Jsont.Object.mem "add"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.add)
+        |> Jsont.Object.mem "remove"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.remove)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?add ?remove () = { add; remove }
 end
@@ -995,11 +1122,13 @@ module Pir_definition_Managed_question_Replace = struct
   type t = { value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_definition_Managed_question_Replace"
-      (fun value -> { value })
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_definition_Managed_question_Replace"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -1013,41 +1142,51 @@ module Pir_definition_Managed_question = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "inherit"; "replace" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Inherit =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
-        (Jsont.Object.map ~kind:"inherit" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
-    in
-    let case_Replace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "replace")
-        Pir_definition_Managed_question_Replace.jsont ~dec:(fun x -> Replace x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Pir_definition_Managed_question" (fun mode ->
-        { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Inherit -> Jsont.Object.Case.value case_Inherit ()
-           | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Inherit; make case_Replace; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "inherit"; "replace" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Inherit =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
+             (Jsont.Object.map ~kind:"inherit" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Inherit)
+         in
+         let case_Replace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "replace")
+             (object_codec Pir_definition_Managed_question_Replace.jsont)
+             ~dec:(fun x -> Replace x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Pir_definition_Managed_question" (fun mode ->
+             { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Inherit -> Jsont.Object.Case.value case_Inherit ()
+                | Replace x -> Jsont.Object.Case.value case_Replace x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Inherit; make case_Replace; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -1056,11 +1195,13 @@ module Pir_definition_Managed_title_Replace = struct
   type t = { value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_definition_Managed_title_Replace" (fun value ->
-        { value })
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_definition_Managed_title_Replace"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -1074,40 +1215,51 @@ module Pir_definition_Managed_title = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "inherit"; "replace" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Inherit =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
-        (Jsont.Object.map ~kind:"inherit" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
-    in
-    let case_Replace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "replace")
-        Pir_definition_Managed_title_Replace.jsont ~dec:(fun x -> Replace x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Pir_definition_Managed_title" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Inherit -> Jsont.Object.Case.value case_Inherit ()
-           | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Inherit; make case_Replace; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "inherit"; "replace" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Inherit =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
+             (Jsont.Object.map ~kind:"inherit" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Inherit)
+         in
+         let case_Replace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "replace")
+             (object_codec Pir_definition_Managed_title_Replace.jsont)
+             ~dec:(fun x -> Replace x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Pir_definition_Managed_title" (fun mode ->
+             { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Inherit -> Jsont.Object.Case.value case_Inherit ()
+                | Replace x -> Jsont.Object.Case.value case_Replace x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Inherit; make case_Replace; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -1122,28 +1274,38 @@ module Pir_definition_Managed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_definition_Managed"
-      (fun additional_criteria criterion_selections question title topic_id ->
-        { additional_criteria; criterion_selections; question; title; topic_id })
-    |> Jsont.Object.mem "additional_criteria"
-         (Jsont.option (Jsont.list Pir_relevance_criterion.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.additional_criteria)
-    |> Jsont.Object.mem "criterion_selections"
-         (Jsont.option Pir_definition_Managed_criterion_selections.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.criterion_selections)
-    |> Jsont.Object.mem "question"
-         (Jsont.option Pir_definition_Managed_question.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.question)
-    |> Jsont.Object.mem "title"
-         (Jsont.option Pir_definition_Managed_title.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "topic_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.topic_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_definition_Managed"
+           (fun
+             additional_criteria criterion_selections question title topic_id ->
+             {
+               additional_criteria;
+               criterion_selections;
+               question;
+               title;
+               topic_id;
+             })
+        |> Jsont.Object.mem "additional_criteria"
+             (Jsont.option (Jsont.list Pir_relevance_criterion.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.additional_criteria)
+        |> Jsont.Object.mem "criterion_selections"
+             (Jsont.option Pir_definition_Managed_criterion_selections.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.criterion_selections)
+        |> Jsont.Object.mem "question"
+             (Jsont.option Pir_definition_Managed_question.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.question)
+        |> Jsont.Object.mem "title"
+             (Jsont.option Pir_definition_Managed_title.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "topic_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.topic_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?additional_criteria ?criterion_selections ?question ?title ~topic_id
       () =
@@ -1158,19 +1320,22 @@ module Pir_definition_Custom = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_definition_Custom"
-      (fun question relevance_criteria title ->
-        { question; relevance_criteria; title })
-    |> Jsont.Object.mem "question" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.question)
-    |> Jsont.Object.mem "relevance_criteria"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_relevance_criterion.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.relevance_criteria)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_definition_Custom"
+           (fun question relevance_criteria title ->
+             { question; relevance_criteria; title })
+        |> Jsont.Object.mem "question"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.question)
+        |> Jsont.Object.mem "relevance_criteria"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_relevance_criterion.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.relevance_criteria)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~question ~relevance_criteria ~title () =
     { question; relevance_criteria; title }
@@ -1190,50 +1355,60 @@ module Pir_definition = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "managed"; "custom" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Managed =
-      Jsont.Object.Case.map (Stdlib.Option.Some "managed")
-        Pir_definition_Managed.jsont ~dec:(fun x -> Managed x)
-    in
-    let case_Custom =
-      Jsont.Object.Case.map (Stdlib.Option.Some "custom")
-        Pir_definition_Custom.jsont ~dec:(fun x -> Custom x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Pir_definition"
-      (fun event_source schema_version selections mode ->
-        { event_source; schema_version; selections; mode })
-    |> Jsont.Object.mem "event_source"
-         (Jsont.option Pir_definition_event_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event_source)
-    |> Jsont.Object.mem "schema_version"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.schema_version)
-    |> Jsont.Object.mem "selections" (Jsont.option Pir_selections.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selections)
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Managed x -> Jsont.Object.Case.value case_Managed x
-           | Custom x -> Jsont.Object.Case.value case_Custom x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Managed; make case_Custom; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "managed"; "custom" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Managed =
+           Jsont.Object.Case.map (Stdlib.Option.Some "managed")
+             (object_codec Pir_definition_Managed.jsont) ~dec:(fun x ->
+               Managed x)
+         in
+         let case_Custom =
+           Jsont.Object.Case.map (Stdlib.Option.Some "custom")
+             (object_codec Pir_definition_Custom.jsont) ~dec:(fun x -> Custom x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Pir_definition"
+           (fun event_source schema_version selections mode ->
+             { event_source; schema_version; selections; mode })
+         |> Jsont.Object.mem "event_source"
+              (Jsont.option Pir_definition_event_source.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.event_source)
+         |> Jsont.Object.mem "schema_version"
+              (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+              ~enc:(fun (r : t) -> r.schema_version)
+         |> Jsont.Object.mem "selections" (Jsont.option Pir_selections.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.selections)
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Managed x -> Jsont.Object.Case.value case_Managed x
+                | Custom x -> Jsont.Object.Case.value case_Custom x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Managed; make case_Custom; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ?event_source ~schema_version ?selections ~mode () =
     { event_source; schema_version; selections; mode }
@@ -1252,60 +1427,62 @@ module Create_body_intent_clauses_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_intent_clauses_item"
-      (fun
-        actors
-        attacker_countries
-        categories
-        cves
-        keywords
-        target_countries
-        target_industries
-        techniques
-      ->
-        {
-          actors;
-          attacker_countries;
-          categories;
-          cves;
-          keywords;
-          target_countries;
-          target_industries;
-          techniques;
-        })
-    |> Jsont.Object.mem "actors"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.actors)
-    |> Jsont.Object.mem "attacker_countries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.attacker_countries)
-    |> Jsont.Object.mem "categories"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.categories)
-    |> Jsont.Object.mem "cves"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.cves)
-    |> Jsont.Object.mem "keywords"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.keywords)
-    |> Jsont.Object.mem "target_countries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.target_countries)
-    |> Jsont.Object.mem "target_industries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.target_industries)
-    |> Jsont.Object.mem "techniques"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.techniques)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_intent_clauses_item"
+           (fun
+             actors
+             attacker_countries
+             categories
+             cves
+             keywords
+             target_countries
+             target_industries
+             techniques
+           ->
+             {
+               actors;
+               attacker_countries;
+               categories;
+               cves;
+               keywords;
+               target_countries;
+               target_industries;
+               techniques;
+             })
+        |> Jsont.Object.mem "actors"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.actors)
+        |> Jsont.Object.mem "attacker_countries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.attacker_countries)
+        |> Jsont.Object.mem "categories"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "cves"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.cves)
+        |> Jsont.Object.mem "keywords"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.keywords)
+        |> Jsont.Object.mem "target_countries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.target_countries)
+        |> Jsont.Object.mem "target_industries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.target_industries)
+        |> Jsont.Object.mem "techniques"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.techniques)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actors ~attacker_countries ~categories ~cves ~keywords
       ~target_countries ~target_industries ~techniques () =
@@ -1334,60 +1511,62 @@ module Create_body_intent_exclusions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_intent_exclusions"
-      (fun
-        actors
-        attacker_countries
-        categories
-        cves
-        keywords
-        target_countries
-        target_industries
-        techniques
-      ->
-        {
-          actors;
-          attacker_countries;
-          categories;
-          cves;
-          keywords;
-          target_countries;
-          target_industries;
-          techniques;
-        })
-    |> Jsont.Object.mem "actors"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.actors)
-    |> Jsont.Object.mem "attacker_countries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.attacker_countries)
-    |> Jsont.Object.mem "categories"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.categories)
-    |> Jsont.Object.mem "cves"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.cves)
-    |> Jsont.Object.mem "keywords"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.keywords)
-    |> Jsont.Object.mem "target_countries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.target_countries)
-    |> Jsont.Object.mem "target_industries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.target_industries)
-    |> Jsont.Object.mem "techniques"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.techniques)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_intent_exclusions"
+           (fun
+             actors
+             attacker_countries
+             categories
+             cves
+             keywords
+             target_countries
+             target_industries
+             techniques
+           ->
+             {
+               actors;
+               attacker_countries;
+               categories;
+               cves;
+               keywords;
+               target_countries;
+               target_industries;
+               techniques;
+             })
+        |> Jsont.Object.mem "actors"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.actors)
+        |> Jsont.Object.mem "attacker_countries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.attacker_countries)
+        |> Jsont.Object.mem "categories"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "cves"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.cves)
+        |> Jsont.Object.mem "keywords"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.keywords)
+        |> Jsont.Object.mem "target_countries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.target_countries)
+        |> Jsont.Object.mem "target_industries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.target_industries)
+        |> Jsont.Object.mem "techniques"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.techniques)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actors ~attacker_countries ~categories ~cves ~keywords
       ~target_countries ~target_industries ~techniques () =
@@ -1412,27 +1591,29 @@ module Create_body_intent = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_intent"
-      (fun clauses exclusions indicators unsupported_terms ->
-        { clauses; exclusions; indicators; unsupported_terms })
-    |> Jsont.Object.mem "clauses"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Create_body_intent_clauses_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.clauses)
-    |> Jsont.Object.mem "exclusions"
-         (Jsont.option Create_body_intent_exclusions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclusions)
-    |> Jsont.Object.mem "indicators"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.indicators)
-    |> Jsont.Object.mem "unsupported_terms"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.unsupported_terms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_intent"
+           (fun clauses exclusions indicators unsupported_terms ->
+             { clauses; exclusions; indicators; unsupported_terms })
+        |> Jsont.Object.mem "clauses"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Create_body_intent_clauses_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.clauses)
+        |> Jsont.Object.mem "exclusions"
+             (Jsont.option Create_body_intent_exclusions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclusions)
+        |> Jsont.Object.mem "indicators"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.indicators)
+        |> Jsont.Object.mem "unsupported_terms"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.unsupported_terms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~clauses ?exclusions ~indicators ~unsupported_terms () =
     { clauses; exclusions; indicators; unsupported_terms }
@@ -1454,8 +1635,10 @@ module Create_body_notification_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_notification_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_notification_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_query_branches_item_item_1_field = struct
@@ -1514,8 +1697,10 @@ module Create_body_query_branches_item_item_1_field = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_query_branches_item_item_1_field"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_query_branches_item_item_1_field"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_query_branches_item_item_1_op = struct
@@ -1565,8 +1750,10 @@ module Create_body_query_branches_item_item_1_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_query_branches_item_item_1_op" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_query_branches_item_item_1_op"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_query_branches_item_item_1 = struct
@@ -1577,16 +1764,18 @@ module Create_body_query_branches_item_item_1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_1"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field"
-         Create_body_query_branches_item_item_1_field.jsont ~enc:(fun (r : t) ->
-           r.field)
-    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_1_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_query_branches_item_item_1"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field"
+             Create_body_query_branches_item_item_1_field.jsont
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Create_body_query_branches_item_item_1_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~field ~op ~value () = { field; op; value }
 end
@@ -1598,8 +1787,10 @@ module Create_body_query_branches_item_item_2_op = struct
   let to_string = function In -> "in" | Not_in -> "notIn" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_query_branches_item_item_2_op" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_query_branches_item_item_2_op"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_query_branches_item_item_2 = struct
@@ -1610,18 +1801,20 @@ module Create_body_query_branches_item_item_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_2"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field"
-         Create_body_query_branches_item_item_1_field.jsont ~enc:(fun (r : t) ->
-           r.field)
-    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_2_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_query_branches_item_item_2"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field"
+             Create_body_query_branches_item_item_1_field.jsont
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Create_body_query_branches_item_item_2_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~field ~op ~value () = { field; op; value }
 end
@@ -1676,8 +1869,10 @@ module Create_body_query_branches_item_item_3_field = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_query_branches_item_item_3_field"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_query_branches_item_item_3_field"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_query_branches_item_item_3 = struct
@@ -1688,18 +1883,20 @@ module Create_body_query_branches_item_item_3 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_3"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field"
-         Create_body_query_branches_item_item_3_field.jsont ~enc:(fun (r : t) ->
-           r.field)
-    |> Jsont.Object.mem "op" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_query_branches_item_item_3"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field"
+             Create_body_query_branches_item_item_3_field.jsont
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~field ~value () = { field; op = "containsAny"; value }
 end
@@ -1726,31 +1923,37 @@ module Create_body_query_branches_item_item_4_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_query_branches_item_item_4_op" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_query_branches_item_item_4_op"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_query_branches_item_item_4_value = struct
   type t = Number of float | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_query_branches_item_item_4_value" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body_query_branches_item_item_4_value" ~dec
+           ~enc Jsont.json))
 end
 
 module Create_body_query_branches_item_item_4 = struct
@@ -1761,16 +1964,18 @@ module Create_body_query_branches_item_item_4 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_4"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_4_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         Create_body_query_branches_item_item_4_value.jsont ~enc:(fun (r : t) ->
-           r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_query_branches_item_item_4"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Create_body_query_branches_item_item_4_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             Create_body_query_branches_item_item_4_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~op ~value () = { field = "killChain"; op; value }
 end
@@ -1783,18 +1988,20 @@ module Create_body_query_branches_item_item_5 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_5"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_2_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Create_body_query_branches_item_item_4_value.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_query_branches_item_item_5"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Create_body_query_branches_item_item_2_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Create_body_query_branches_item_item_4_value.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~op ~value () = { field = "killChain"; op; value }
 end
@@ -1811,42 +2018,46 @@ module Create_body_query_branches_item_item_6_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "true" ]) Jsont.string (fun _ ->
-              True);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "false" ]) Jsont.string
-            (fun _ -> False);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number_2 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "1" ]) Jsont.string (fun _ ->
-              M1);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "0" ]) Jsont.string (fun _ ->
-              M0);
-        ]
-    in
-    let enc = function
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | True -> Cloudflare_runtime.Untagged.encode Jsont.string "true"
-      | False -> Cloudflare_runtime.Untagged.encode Jsont.string "false"
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Number_2 x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | M1 -> Cloudflare_runtime.Untagged.encode Jsont.string "1"
-      | M0 -> Cloudflare_runtime.Untagged.encode Jsont.string "0"
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_query_branches_item_item_6_value" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "true" ]) Jsont.string
+                 (fun _ -> True);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "false" ]) Jsont.string
+                 (fun _ -> False);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number_2 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "1" ]) Jsont.string
+                 (fun _ -> M1);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "0" ]) Jsont.string
+                 (fun _ -> M0);
+             ]
+         in
+         let enc = function
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | True -> Cloudflare_runtime.Untagged.encode Jsont.string "true"
+           | False -> Cloudflare_runtime.Untagged.encode Jsont.string "false"
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Number_2 x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | M1 -> Cloudflare_runtime.Untagged.encode Jsont.string "1"
+           | M0 -> Cloudflare_runtime.Untagged.encode Jsont.string "0"
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body_query_branches_item_item_6_value" ~dec
+           ~enc Jsont.json))
 end
 
 module Create_body_query_branches_item_item_6 = struct
@@ -1857,16 +2068,18 @@ module Create_body_query_branches_item_item_6 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_6"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_4_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         Create_body_query_branches_item_item_6_value.jsont ~enc:(fun (r : t) ->
-           r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_query_branches_item_item_6"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Create_body_query_branches_item_item_4_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             Create_body_query_branches_item_item_6_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~op ~value () = { field = "hasChildren"; op; value }
 end
@@ -1879,18 +2092,20 @@ module Create_body_query_branches_item_item_7 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_7"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_2_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Create_body_query_branches_item_item_6_value.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_query_branches_item_item_7"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Create_body_query_branches_item_item_2_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Create_body_query_branches_item_item_6_value.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~op ~value () = { field = "hasChildren"; op; value }
 end
@@ -1914,72 +2129,75 @@ module Create_body_query_branches_item_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Create_body_query_branches_item_item_1.jsont
-            (fun x -> Create_body_query_branches_item_item_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Create_body_query_branches_item_item_2.jsont
-            (fun x -> Create_body_query_branches_item_item_2 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Create_body_query_branches_item_item_3.jsont
-            (fun x -> Create_body_query_branches_item_item_3 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Create_body_query_branches_item_item_4.jsont
-            (fun x -> Create_body_query_branches_item_item_4 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Create_body_query_branches_item_item_5.jsont
-            (fun x -> Create_body_query_branches_item_item_5 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Create_body_query_branches_item_item_6.jsont
-            (fun x -> Create_body_query_branches_item_item_6 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
-            Create_body_query_branches_item_item_7.jsont
-            (fun x -> Create_body_query_branches_item_item_7 x);
-        ]
-    in
-    let enc = function
-      | Create_body_query_branches_item_item_1 x ->
-          Cloudflare_runtime.Untagged.encode
-            Create_body_query_branches_item_item_1.jsont x
-      | Create_body_query_branches_item_item_2 x ->
-          Cloudflare_runtime.Untagged.encode
-            Create_body_query_branches_item_item_2.jsont x
-      | Create_body_query_branches_item_item_3 x ->
-          Cloudflare_runtime.Untagged.encode
-            Create_body_query_branches_item_item_3.jsont x
-      | Create_body_query_branches_item_item_4 x ->
-          Cloudflare_runtime.Untagged.encode
-            Create_body_query_branches_item_item_4.jsont x
-      | Create_body_query_branches_item_item_5 x ->
-          Cloudflare_runtime.Untagged.encode
-            Create_body_query_branches_item_item_5.jsont x
-      | Create_body_query_branches_item_item_6 x ->
-          Cloudflare_runtime.Untagged.encode
-            Create_body_query_branches_item_item_6.jsont x
-      | Create_body_query_branches_item_item_7 x ->
-          Cloudflare_runtime.Untagged.encode
-            Create_body_query_branches_item_item_7.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_query_branches_item_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Create_body_query_branches_item_item_1.jsont
+                 (fun x -> Create_body_query_branches_item_item_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Create_body_query_branches_item_item_2.jsont
+                 (fun x -> Create_body_query_branches_item_item_2 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Create_body_query_branches_item_item_3.jsont
+                 (fun x -> Create_body_query_branches_item_item_3 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Create_body_query_branches_item_item_4.jsont
+                 (fun x -> Create_body_query_branches_item_item_4 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Create_body_query_branches_item_item_5.jsont
+                 (fun x -> Create_body_query_branches_item_item_5 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Create_body_query_branches_item_item_6.jsont
+                 (fun x -> Create_body_query_branches_item_item_6 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+                 Create_body_query_branches_item_item_7.jsont
+                 (fun x -> Create_body_query_branches_item_item_7 x);
+             ]
+         in
+         let enc = function
+           | Create_body_query_branches_item_item_1 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_query_branches_item_item_1.jsont x
+           | Create_body_query_branches_item_item_2 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_query_branches_item_item_2.jsont x
+           | Create_body_query_branches_item_item_3 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_query_branches_item_item_3.jsont x
+           | Create_body_query_branches_item_item_4 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_query_branches_item_item_4.jsont x
+           | Create_body_query_branches_item_item_5 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_query_branches_item_item_5.jsont x
+           | Create_body_query_branches_item_item_6 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_query_branches_item_item_6.jsont x
+           | Create_body_query_branches_item_item_7 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_query_branches_item_item_7.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body_query_branches_item_item" ~dec ~enc
+           Jsont.json))
 end
 
 module Create_body_query = struct
@@ -1989,17 +2207,20 @@ module Create_body_query = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_query" (fun branches version ->
-        { branches; version })
-    |> Jsont.Object.mem "branches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list (Jsont.list Create_body_query_branches_item_item.jsont)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.branches)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_query" (fun branches version ->
+             { branches; version })
+        |> Jsont.Object.mem "branches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   (Jsont.list Create_body_query_branches_item_item.jsont)))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.branches)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~branches ?version () = { branches; version }
 end
@@ -2018,8 +2239,10 @@ module Create_body_query_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_query_source" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_query_source" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_status = struct
@@ -2036,8 +2259,10 @@ module Create_body_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -2060,91 +2285,93 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        based_on
-        dataset_scope
-        definition
-        digest_interval_hours
-        intent
-        labels
-        model
-        notification_mode
-        priority
-        query
-        query_source
-        requirement
-        status
-        title
-        tlp
-      ->
-        {
-          based_on;
-          dataset_scope;
-          definition;
-          digest_interval_hours;
-          intent;
-          labels;
-          model;
-          notification_mode;
-          priority;
-          query;
-          query_source;
-          requirement;
-          status;
-          title;
-          tlp;
-        })
-    |> Jsont.Object.mem "based_on" (Jsont.option Create_body_based_on.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.based_on)
-    |> Jsont.Object.mem "dataset_scope"
-         (Jsont.option Create_body_dataset_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dataset_scope)
-    |> Jsont.Object.mem "definition" (Jsont.option Pir_definition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.definition)
-    |> Jsont.Object.mem "digest_interval_hours" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.digest_interval_hours)
-    |> Jsont.Object.mem "intent" (Jsont.option Create_body_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "notification_mode"
-         (Jsont.option Create_body_notification_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_mode)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "query" (Jsont.option Create_body_query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "query_source"
-         (Jsont.option Create_body_query_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_source)
-    |> Jsont.Object.mem "requirement" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requirement)
-    |> Jsont.Object.mem "status" (Jsont.option Create_body_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             based_on
+             dataset_scope
+             definition
+             digest_interval_hours
+             intent
+             labels
+             model
+             notification_mode
+             priority
+             query
+             query_source
+             requirement
+             status
+             title
+             tlp
+           ->
+             {
+               based_on;
+               dataset_scope;
+               definition;
+               digest_interval_hours;
+               intent;
+               labels;
+               model;
+               notification_mode;
+               priority;
+               query;
+               query_source;
+               requirement;
+               status;
+               title;
+               tlp;
+             })
+        |> Jsont.Object.mem "based_on" (Jsont.option Create_body_based_on.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.based_on)
+        |> Jsont.Object.mem "dataset_scope"
+             (Jsont.option Create_body_dataset_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dataset_scope)
+        |> Jsont.Object.mem "definition" (Jsont.option Pir_definition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.definition)
+        |> Jsont.Object.mem "digest_interval_hours" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.digest_interval_hours)
+        |> Jsont.Object.mem "intent" (Jsont.option Create_body_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "notification_mode"
+             (Jsont.option Create_body_notification_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_mode)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "query" (Jsont.option Create_body_query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "query_source"
+             (Jsont.option Create_body_query_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_source)
+        |> Jsont.Object.mem "requirement" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requirement)
+        |> Jsont.Object.mem "status" (Jsont.option Create_body_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?based_on ?dataset_scope ?definition ?digest_interval_hours ?intent
       ?labels ?model ?notification_mode ?priority ?query ?query_source
@@ -2172,10 +2399,13 @@ module Resolve_body = struct
   type t = { definition : Pir_definition.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resolve_body" (fun definition -> { definition })
-    |> Jsont.Object.mem "definition" Pir_definition.jsont ~enc:(fun (r : t) ->
-        r.definition)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resolve_body" (fun definition ->
+             { definition })
+        |> Jsont.Object.mem "definition" Pir_definition.jsont
+             ~enc:(fun (r : t) -> r.definition)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~definition () = { definition }
 end
@@ -2189,27 +2419,29 @@ module Update_body_intent = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_intent"
-      (fun clauses exclusions indicators unsupported_terms ->
-        { clauses; exclusions; indicators; unsupported_terms })
-    |> Jsont.Object.mem "clauses"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Create_body_intent_clauses_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.clauses)
-    |> Jsont.Object.mem "exclusions"
-         (Jsont.option Create_body_intent_exclusions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclusions)
-    |> Jsont.Object.mem "indicators"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.indicators)
-    |> Jsont.Object.mem "unsupported_terms"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.unsupported_terms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_intent"
+           (fun clauses exclusions indicators unsupported_terms ->
+             { clauses; exclusions; indicators; unsupported_terms })
+        |> Jsont.Object.mem "clauses"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Create_body_intent_clauses_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.clauses)
+        |> Jsont.Object.mem "exclusions"
+             (Jsont.option Create_body_intent_exclusions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclusions)
+        |> Jsont.Object.mem "indicators"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.indicators)
+        |> Jsont.Object.mem "unsupported_terms"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.unsupported_terms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~clauses ?exclusions ~indicators ~unsupported_terms () =
     { clauses; exclusions; indicators; unsupported_terms }
@@ -2231,8 +2463,10 @@ module Update_body_notification_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_notification_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_body_notification_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_body_query = struct
@@ -2242,17 +2476,20 @@ module Update_body_query = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_query" (fun branches version ->
-        { branches; version })
-    |> Jsont.Object.mem "branches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list (Jsont.list Create_body_query_branches_item_item.jsont)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.branches)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_query" (fun branches version ->
+             { branches; version })
+        |> Jsont.Object.mem "branches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   (Jsont.list Create_body_query_branches_item_item.jsont)))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.branches)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~branches ?version () = { branches; version }
 end
@@ -2271,8 +2508,10 @@ module Update_body_query_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_query_source" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_body_query_source" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_body_status = struct
@@ -2289,8 +2528,10 @@ module Update_body_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_body_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Update_body = struct
@@ -2315,103 +2556,105 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun
-        based_on
-        confirm_query
-        dataset_scope
-        definition
-        digest_interval_hours
-        intent
-        labels
-        model
-        notification_mode
-        priority
-        query
-        query_source
-        requirement
-        revision
-        status
-        title
-        tlp
-      ->
-        {
-          based_on;
-          confirm_query;
-          dataset_scope;
-          definition;
-          digest_interval_hours;
-          intent;
-          labels;
-          model;
-          notification_mode;
-          priority;
-          query;
-          query_source;
-          requirement;
-          revision;
-          status;
-          title;
-          tlp;
-        })
-    |> Jsont.Object.mem "based_on" (Jsont.option Create_body_based_on.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.based_on)
-    |> Jsont.Object.mem "confirm_query" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confirm_query)
-    |> Jsont.Object.mem "dataset_scope"
-         (Jsont.option Create_body_dataset_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dataset_scope)
-    |> Jsont.Object.mem "definition" (Jsont.option Pir_definition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.definition)
-    |> Jsont.Object.mem "digest_interval_hours" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.digest_interval_hours)
-    |> Jsont.Object.mem "intent"
-         (Cloudflare_runtime.nullable Update_body_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "model" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "notification_mode"
-         (Jsont.option Update_body_notification_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_mode)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "query"
-         (Cloudflare_runtime.nullable Update_body_query.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "query_source"
-         (Cloudflare_runtime.nullable Update_body_query_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_source)
-    |> Jsont.Object.mem "requirement" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requirement)
-    |> Jsont.Object.mem "revision" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revision)
-    |> Jsont.Object.mem "status" (Jsont.option Update_body_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun
+             based_on
+             confirm_query
+             dataset_scope
+             definition
+             digest_interval_hours
+             intent
+             labels
+             model
+             notification_mode
+             priority
+             query
+             query_source
+             requirement
+             revision
+             status
+             title
+             tlp
+           ->
+             {
+               based_on;
+               confirm_query;
+               dataset_scope;
+               definition;
+               digest_interval_hours;
+               intent;
+               labels;
+               model;
+               notification_mode;
+               priority;
+               query;
+               query_source;
+               requirement;
+               revision;
+               status;
+               title;
+               tlp;
+             })
+        |> Jsont.Object.mem "based_on" (Jsont.option Create_body_based_on.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.based_on)
+        |> Jsont.Object.mem "confirm_query" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confirm_query)
+        |> Jsont.Object.mem "dataset_scope"
+             (Jsont.option Create_body_dataset_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dataset_scope)
+        |> Jsont.Object.mem "definition" (Jsont.option Pir_definition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.definition)
+        |> Jsont.Object.mem "digest_interval_hours" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.digest_interval_hours)
+        |> Jsont.Object.mem "intent"
+             (Cloudflare_runtime.nullable Update_body_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "model" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "notification_mode"
+             (Jsont.option Update_body_notification_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_mode)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "query"
+             (Cloudflare_runtime.nullable Update_body_query.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "query_source"
+             (Cloudflare_runtime.nullable Update_body_query_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_source)
+        |> Jsont.Object.mem "requirement" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requirement)
+        |> Jsont.Object.mem "revision" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.revision)
+        |> Jsont.Object.mem "status" (Jsont.option Update_body_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?based_on ?confirm_query ?dataset_scope ?definition
       ?digest_interval_hours ?intent ?labels ?model ?notification_mode ?priority

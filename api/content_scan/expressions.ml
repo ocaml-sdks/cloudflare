@@ -6,14 +6,17 @@ module Custom_scan = struct
   type t = { id : string option; payload : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_scan" (fun id payload -> { id; payload })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "payload" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_scan" (fun id payload ->
+             { id; payload })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "payload" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?payload () = { id; payload }
 end
@@ -22,10 +25,13 @@ module Create_body_item = struct
   type t = { payload : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_item" (fun payload -> { payload })
-    |> Jsont.Object.mem "payload" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_item" (fun payload -> { payload })
+        |> Jsont.Object.mem "payload"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~payload () = { payload }
 end
@@ -34,10 +40,13 @@ module Update_body = struct
   type t = { payload : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun payload -> { payload })
-    |> Jsont.Object.mem "payload" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun payload -> { payload })
+        |> Jsont.Object.mem "payload"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~payload () = { payload }
 end

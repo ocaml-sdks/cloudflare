@@ -15,47 +15,52 @@ module Get_result_ip = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_ip"
-      (fun
-        asn
-        asn_location
-        asn_name
-        asn_org_name
-        ip
-        ip_version
-        location
-        location_name
-      ->
-        {
-          asn;
-          asn_location;
-          asn_name;
-          asn_org_name;
-          ip;
-          ip_version;
-          location;
-          location_name;
-        })
-    |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "asnLocation"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.asn_location)
-    |> Jsont.Object.mem "asnName" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.asn_name)
-    |> Jsont.Object.mem "asnOrgName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.asn_org_name)
-    |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "ipVersion" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ip_version)
-    |> Jsont.Object.mem "location" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "locationName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.location_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_ip"
+           (fun
+             asn
+             asn_location
+             asn_name
+             asn_org_name
+             ip
+             ip_version
+             location
+             location_name
+           ->
+             {
+               asn;
+               asn_location;
+               asn_name;
+               asn_org_name;
+               ip;
+               ip_version;
+               location;
+               location_name;
+             })
+        |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "asnLocation"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.asn_location)
+        |> Jsont.Object.mem "asnName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.asn_name)
+        |> Jsont.Object.mem "asnOrgName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.asn_org_name)
+        |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "ipVersion"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ip_version)
+        |> Jsont.Object.mem "location"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "locationName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.location_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asn ~asn_location ~asn_name ~asn_org_name ~ip ~ip_version ~location
       ~location_name () =
@@ -75,9 +80,11 @@ module Get_result = struct
   type t = { ip : Get_result_ip.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun ip -> { ip })
-    |> Jsont.Object.mem "ip" Get_result_ip.jsont ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun ip -> { ip })
+        |> Jsont.Object.mem "ip" Get_result_ip.jsont ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ip () = { ip }
 end
@@ -89,7 +96,9 @@ module Get_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let get ~ip ?format () =

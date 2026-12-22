@@ -17,62 +17,64 @@ module Commands_devices_response_devices_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commands_devices_response_devices_item"
-      (fun
-        device_id
-        device_name
-        eligible
-        ineligible_reason
-        person_email
-        platform
-        registration_id
-        status
-        timestamp
-        version
-      ->
-        {
-          device_id;
-          device_name;
-          eligible;
-          ineligible_reason;
-          person_email;
-          platform;
-          registration_id;
-          status;
-          timestamp;
-          version;
-        })
-    |> Jsont.Object.mem "deviceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_id)
-    |> Jsont.Object.mem "deviceName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_name)
-    |> Jsont.Object.mem "eligible" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eligible)
-    |> Jsont.Object.mem "ineligibleReason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ineligible_reason)
-    |> Jsont.Object.mem "personEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.person_email)
-    |> Jsont.Object.mem "platform" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.platform)
-    |> Jsont.Object.mem "registrationId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registration_id)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commands_devices_response_devices_item"
+           (fun
+             device_id
+             device_name
+             eligible
+             ineligible_reason
+             person_email
+             platform
+             registration_id
+             status
+             timestamp
+             version
+           ->
+             {
+               device_id;
+               device_name;
+               eligible;
+               ineligible_reason;
+               person_email;
+               platform;
+               registration_id;
+               status;
+               timestamp;
+               version;
+             })
+        |> Jsont.Object.mem "deviceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_id)
+        |> Jsont.Object.mem "deviceName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_name)
+        |> Jsont.Object.mem "eligible" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eligible)
+        |> Jsont.Object.mem "ineligibleReason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ineligible_reason)
+        |> Jsont.Object.mem "personEmail" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.person_email)
+        |> Jsont.Object.mem "platform" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.platform)
+        |> Jsont.Object.mem "registrationId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registration_id)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?device_id ?device_name ?eligible ?ineligible_reason ?person_email
       ?platform ?registration_id ?status ?timestamp ?version () =
@@ -94,14 +96,16 @@ module Commands_devices_response = struct
   type t = { devices : Commands_devices_response_devices_item.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commands_devices_response" (fun devices ->
-        { devices })
-    |> Jsont.Object.mem "devices"
-         (Jsont.option
-            (Jsont.list Commands_devices_response_devices_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.devices)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commands_devices_response" (fun devices ->
+             { devices })
+        |> Jsont.Object.mem "devices"
+             (Jsont.option
+                (Jsont.list Commands_devices_response_devices_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.devices)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?devices () = { devices }
 end

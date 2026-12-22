@@ -10,18 +10,21 @@ module Settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Settings"
-      (fun china_network client_certificate_forwarding hostname ->
-        { china_network; client_certificate_forwarding; hostname })
-    |> Jsont.Object.mem "china_network"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.china_network)
-    |> Jsont.Object.mem "client_certificate_forwarding"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.client_certificate_forwarding)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Settings"
+           (fun china_network client_certificate_forwarding hostname ->
+             { china_network; client_certificate_forwarding; hostname })
+        |> Jsont.Object.mem "china_network"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.china_network)
+        |> Jsont.Object.mem "client_certificate_forwarding"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.client_certificate_forwarding)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~china_network ~client_certificate_forwarding ~hostname () =
     { china_network; client_certificate_forwarding; hostname }
@@ -41,19 +44,24 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Update_body = struct
   type t = { settings : Settings.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun settings -> { settings })
-    |> Jsont.Object.mem "settings"
-         (Cloudflare_runtime.lenient [] (Jsont.list Settings.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun settings -> { settings })
+        |> Jsont.Object.mem "settings"
+             (Cloudflare_runtime.lenient [] (Jsont.list Settings.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~settings () = { settings }
 end

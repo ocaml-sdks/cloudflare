@@ -34,7 +34,9 @@ module Status_8 = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status_8" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status_8" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Zone_authenticated_origin_pull = struct
@@ -51,59 +53,61 @@ module Zone_authenticated_origin_pull = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_authenticated_origin_pull"
-      (fun
-        certificate
-        enabled
-        id
-        private_key
-        expires_on
-        issuer
-        signature
-        status
-        uploaded_on
-      ->
-        {
-          certificate;
-          enabled;
-          id;
-          private_key;
-          expires_on;
-          issuer;
-          signature;
-          status;
-          uploaded_on;
-        })
-    |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "private_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.private_key)
-    |> Jsont.Object.mem "expires_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_on)
-    |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issuer)
-    |> Jsont.Object.mem "signature" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.signature)
-    |> Jsont.Object.mem "status" (Jsont.option Status_8.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "uploaded_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uploaded_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone_authenticated_origin_pull"
+           (fun
+             certificate
+             enabled
+             id
+             private_key
+             expires_on
+             issuer
+             signature
+             status
+             uploaded_on
+           ->
+             {
+               certificate;
+               enabled;
+               id;
+               private_key;
+               expires_on;
+               issuer;
+               signature;
+               status;
+               uploaded_on;
+             })
+        |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.certificate)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "private_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.private_key)
+        |> Jsont.Object.mem "expires_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_on)
+        |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issuer)
+        |> Jsont.Object.mem "signature" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.signature)
+        |> Jsont.Object.mem "status" (Jsont.option Status_8.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "uploaded_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uploaded_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?certificate ?enabled ?id ?private_key ?expires_on ?issuer ?signature
       ?status ?uploaded_on () =
@@ -124,15 +128,17 @@ module Create_body = struct
   type t = { certificate : string; private_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun certificate private_key ->
-        { certificate; private_key })
-    |> Jsont.Object.mem "certificate"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.mem "private_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.private_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun certificate private_key ->
+             { certificate; private_key })
+        |> Jsont.Object.mem "certificate"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.certificate)
+        |> Jsont.Object.mem "private_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.private_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~certificate ~private_key () = { certificate; private_key }
 end

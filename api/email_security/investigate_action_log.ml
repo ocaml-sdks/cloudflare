@@ -20,8 +20,10 @@ module Action_entry_operation = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Action_entry_operation" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Action_entry_operation" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Action_entry_properties = struct
@@ -35,42 +37,44 @@ module Action_entry_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Action_entry_properties"
-      (fun
-        folder
-        requested_by
-        requested_disposition
-        service
-        submission_id
-        submission_type
-      ->
-        {
-          folder;
-          requested_by;
-          requested_disposition;
-          service;
-          submission_id;
-          submission_type;
-        })
-    |> Jsont.Object.mem "folder" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.folder)
-    |> Jsont.Object.mem "requested_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_by)
-    |> Jsont.Object.mem "requested_disposition" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_disposition)
-    |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service)
-    |> Jsont.Object.mem "submission_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submission_id)
-    |> Jsont.Object.mem "submission_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submission_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Action_entry_properties"
+           (fun
+             folder
+             requested_by
+             requested_disposition
+             service
+             submission_id
+             submission_type
+           ->
+             {
+               folder;
+               requested_by;
+               requested_disposition;
+               service;
+               submission_id;
+               submission_type;
+             })
+        |> Jsont.Object.mem "folder" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.folder)
+        |> Jsont.Object.mem "requested_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_by)
+        |> Jsont.Object.mem "requested_disposition" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_disposition)
+        |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service)
+        |> Jsont.Object.mem "submission_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submission_id)
+        |> Jsont.Object.mem "submission_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submission_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?folder ?requested_by ?requested_disposition ?service ?submission_id
       ?submission_type () =
@@ -95,30 +99,39 @@ module Action_entry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Action_entry"
-      (fun completed_at operation properties started_at status success ->
-        { completed_at; operation; properties; started_at; status; success })
-    |> Jsont.Object.mem "completed_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.mem "operation" Action_entry_operation.jsont
-         ~enc:(fun (r : t) -> r.operation)
-    |> Jsont.Object.mem "properties"
-         (Jsont.option Action_entry_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "started_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.started_at)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Action_entry"
+           (fun completed_at operation properties started_at status success ->
+             {
+               completed_at;
+               operation;
+               properties;
+               started_at;
+               status;
+               success;
+             })
+        |> Jsont.Object.mem "completed_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_at)
+        |> Jsont.Object.mem "operation" Action_entry_operation.jsont
+             ~enc:(fun (r : t) -> r.operation)
+        |> Jsont.Object.mem "properties"
+             (Jsont.option Action_entry_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "started_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.started_at)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?completed_at ~operation ?properties ?started_at ?status ?success ()
       =

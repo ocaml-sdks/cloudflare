@@ -37,8 +37,10 @@ module Email_rule_header_condition_operator = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Email_rule_header_condition_operator" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Email_rule_header_condition_operator" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Email_rule_scalar_condition_value = struct
@@ -49,25 +51,30 @@ module Email_rule_scalar_condition_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Email_rule_scalar_condition_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Email_rule_scalar_condition_value" ~dec ~enc
+           Jsont.json))
 end
 
 module Email_rule_scalar_condition = struct
@@ -78,15 +85,18 @@ module Email_rule_scalar_condition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Email_rule_scalar_condition"
-      (fun field operator value -> { field; operator; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "operator" Email_rule_header_condition_operator.jsont
-         ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "value" Email_rule_scalar_condition_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Email_rule_scalar_condition"
+           (fun field operator value -> { field; operator; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "operator"
+             Email_rule_header_condition_operator.jsont ~enc:(fun (r : t) ->
+               r.operator)
+        |> Jsont.Object.mem "value" Email_rule_scalar_condition_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~field ~operator ~value () = { field; operator; value }
 end
@@ -99,15 +109,19 @@ module Email_rule_array_condition_conditions_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Email_rule_array_condition_conditions_item"
-      (fun operator subfield value -> { operator; subfield; value })
-    |> Jsont.Object.mem "operator" Email_rule_header_condition_operator.jsont
-         ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "subfield" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subfield)
-    |> Jsont.Object.mem "value" Email_rule_scalar_condition_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Email_rule_array_condition_conditions_item"
+           (fun operator subfield value -> { operator; subfield; value })
+        |> Jsont.Object.mem "operator"
+             Email_rule_header_condition_operator.jsont ~enc:(fun (r : t) ->
+               r.operator)
+        |> Jsont.Object.mem "subfield"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subfield)
+        |> Jsont.Object.mem "value" Email_rule_scalar_condition_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~operator ~subfield ~value () = { operator; subfield; value }
 end
@@ -119,8 +133,10 @@ module Email_rule_array_condition_quantifier = struct
   let to_string = function Any -> "any" | All -> "all" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Email_rule_array_condition_quantifier" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Email_rule_array_condition_quantifier" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Email_rule_array_condition = struct
@@ -131,20 +147,23 @@ module Email_rule_array_condition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Email_rule_array_condition"
-      (fun conditions field quantifier -> { conditions; field; quantifier })
-    |> Jsont.Object.mem "conditions"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Email_rule_array_condition_conditions_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "quantifier"
-         (Jsont.option Email_rule_array_condition_quantifier.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quantifier)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Email_rule_array_condition"
+           (fun conditions field quantifier ->
+             { conditions; field; quantifier })
+        |> Jsont.Object.mem "conditions"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Email_rule_array_condition_conditions_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.conditions)
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "quantifier"
+             (Jsont.option Email_rule_array_condition_quantifier.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quantifier)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~conditions ~field ?quantifier () = { conditions; field; quantifier }
 end
@@ -169,30 +188,37 @@ module Email_rule_header_condition_match_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Email_rule_header_condition_match_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Email_rule_header_condition_match_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Email_rule_header_condition_value = struct
   type t = String of string | Number of float | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Email_rule_header_condition_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Email_rule_header_condition_value" ~dec ~enc
+           Jsont.json))
 end
 
 module Email_rule_header_condition = struct
@@ -204,20 +230,23 @@ module Email_rule_header_condition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Email_rule_header_condition"
-      (fun header_name match_type operator value ->
-        { header_name; match_type; operator; value })
-    |> Jsont.Object.mem "header_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.header_name)
-    |> Jsont.Object.mem "match_type"
-         Email_rule_header_condition_match_type.jsont ~enc:(fun (r : t) ->
-           r.match_type)
-    |> Jsont.Object.mem "operator" Email_rule_header_condition_operator.jsont
-         ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "value" Email_rule_header_condition_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Email_rule_header_condition"
+           (fun header_name match_type operator value ->
+             { header_name; match_type; operator; value })
+        |> Jsont.Object.mem "header_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.header_name)
+        |> Jsont.Object.mem "match_type"
+             Email_rule_header_condition_match_type.jsont ~enc:(fun (r : t) ->
+               r.match_type)
+        |> Jsont.Object.mem "operator"
+             Email_rule_header_condition_operator.jsont ~enc:(fun (r : t) ->
+               r.operator)
+        |> Jsont.Object.mem "value" Email_rule_header_condition_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~header_name ~match_type ~operator ~value () =
     { header_name; match_type; operator; value }
@@ -230,8 +259,10 @@ module Email_rule_condition_group_operator = struct
   let to_string = function And -> "and" | Or -> "or" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Email_rule_condition_group_operator" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Email_rule_condition_group_operator" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module rec Email_rule_condition_group_2_rec : sig
@@ -287,17 +318,27 @@ end = struct
       (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
        let known = [ "scalar"; "array"; "header"; "group" ] in
        let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+       let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+        fun t ->
+         match Jsont.Repr.of_t t with
+         | Jsont.Repr.Rec l ->
+             object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+         | _ -> t
+       in
        let case_Scalar =
          Jsont.Object.Case.map (Stdlib.Option.Some "scalar")
-           Email_rule_scalar_condition.jsont ~dec:(fun x -> Scalar x)
+           (object_codec Email_rule_scalar_condition.jsont) ~dec:(fun x ->
+             Scalar x)
        in
        let case_Array =
          Jsont.Object.Case.map (Stdlib.Option.Some "array")
-           Email_rule_array_condition.jsont ~dec:(fun x -> Array x)
+           (object_codec Email_rule_array_condition.jsont) ~dec:(fun x ->
+             Array x)
        in
        let case_Header =
          Jsont.Object.Case.map (Stdlib.Option.Some "header")
-           Email_rule_header_condition.jsont ~dec:(fun x -> Header x)
+           (object_codec Email_rule_header_condition.jsont) ~dec:(fun x ->
+             Header x)
        in
        let case_Group =
          Jsont.Object.Case.map (Stdlib.Option.Some "group")
@@ -338,14 +379,14 @@ end
 module Email_rule_condition_group_2 = struct
   include Email_rule_condition_group_2_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~conditions ~operator () = { conditions; operator }
 end
 
 module Email_rule_condition = struct
   include Email_rule_condition_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~type_ () = { type_ }
 end
 
@@ -357,17 +398,20 @@ module Email_rule_condition_group = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Email_rule_condition_group"
-      (fun conditions operator type_ -> { conditions; operator; type_ })
-    |> Jsont.Object.mem "conditions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Email_rule_condition.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "operator" Email_rule_condition_group_operator.jsont
-         ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Email_rule_condition_group"
+           (fun conditions operator type_ -> { conditions; operator; type_ })
+        |> Jsont.Object.mem "conditions"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Email_rule_condition.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.conditions)
+        |> Jsont.Object.mem "operator" Email_rule_condition_group_operator.jsont
+             ~enc:(fun (r : t) -> r.operator)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~conditions ~operator () = { conditions; operator; type_ = "group" }
 end
@@ -380,37 +424,44 @@ module Meta_input_entry_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Meta_input_entry_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Meta_input_entry_value" ~dec ~enc Jsont.json))
 end
 
 module Meta_input_entry = struct
   type t = { key : string; value : Meta_input_entry_value.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Meta_input_entry" (fun key value -> { key; value })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" Meta_input_entry_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Meta_input_entry" (fun key value ->
+             { key; value })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" Meta_input_entry_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ~value () = { key; value }
 end
@@ -429,8 +480,10 @@ module Replace_body_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Replace_body_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Replace_body_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Replace_body_strings_item_match_type = struct
@@ -449,8 +502,10 @@ module Replace_body_strings_item_match_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Replace_body_strings_item_match_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Replace_body_strings_item_match_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Replace_body_strings_item_modifiers_item = struct
@@ -471,8 +526,10 @@ module Replace_body_strings_item_modifiers_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Replace_body_strings_item_modifiers_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Replace_body_strings_item_modifiers_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Replace_body_strings_item = struct
@@ -485,26 +542,28 @@ module Replace_body_strings_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Replace_body_strings_item"
-      (fun identifier match_type modifiers type_ value ->
-        { identifier; match_type; modifiers; type_; value })
-    |> Jsont.Object.mem "identifier"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.identifier)
-    |> Jsont.Object.mem "match_type"
-         (Jsont.option Replace_body_strings_item_match_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "modifiers"
-         (Jsont.option
-            (Jsont.list Replace_body_strings_item_modifiers_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modifiers)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Replace_body_strings_item"
+           (fun identifier match_type modifiers type_ value ->
+             { identifier; match_type; modifiers; type_; value })
+        |> Jsont.Object.mem "identifier"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.identifier)
+        |> Jsont.Object.mem "match_type"
+             (Jsont.option Replace_body_strings_item_match_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_type)
+        |> Jsont.Object.mem "modifiers"
+             (Jsont.option
+                (Jsont.list Replace_body_strings_item_modifiers_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modifiers)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~identifier ?match_type ?modifiers ~value () =
     { identifier; match_type; modifiers; type_ = "string_match"; value }
@@ -522,31 +581,33 @@ module Replace_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Replace_body"
-      (fun condition description enabled meta name status strings ->
-        { condition; description; enabled; meta; name; status; strings })
-    |> Jsont.Object.mem "condition" Email_rule_condition_group.jsont
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "meta"
-         (Jsont.option (Jsont.list Meta_input_entry.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "status" (Jsont.option Replace_body_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "strings"
-         (Jsont.option (Jsont.list Replace_body_strings_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Replace_body"
+           (fun condition description enabled meta name status strings ->
+             { condition; description; enabled; meta; name; status; strings })
+        |> Jsont.Object.mem "condition" Email_rule_condition_group.jsont
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "meta"
+             (Jsont.option (Jsont.list Meta_input_entry.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "status" (Jsont.option Replace_body_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "strings"
+             (Jsont.option (Jsont.list Replace_body_strings_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~condition ?description ?enabled ?meta ~name ?status ?strings () =
     { condition; description; enabled; meta; name; status; strings }
@@ -570,8 +631,10 @@ module Edit_approval_response_approval_change_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Edit_approval_response_approval_change_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Edit_approval_response_approval_change_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Approval_proposed_changes_Create = struct
@@ -589,60 +652,63 @@ module Approval_proposed_changes_Create = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Approval_proposed_changes_Create"
-      (fun
-        content
-        created_at
-        created_by
-        description
-        enabled
-        id
-        is_public
-        namespaces
-        path
-        structured_source
-      ->
-        {
-          content;
-          created_at;
-          created_by;
-          description;
-          enabled;
-          id;
-          is_public;
-          namespaces;
-          path;
-          structured_source;
-        })
-    |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "created_by"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_public"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_public)
-    |> Jsont.Object.mem "namespaces"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.namespaces)
-    |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "structured_source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.structured_source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Approval_proposed_changes_Create"
+           (fun
+             content
+             created_at
+             created_by
+             description
+             enabled
+             id
+             is_public
+             namespaces
+             path
+             structured_source
+           ->
+             {
+               content;
+               created_at;
+               created_by;
+               description;
+               enabled;
+               id;
+               is_public;
+               namespaces;
+               path;
+               structured_source;
+             })
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "created_by"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_public"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_public)
+        |> Jsont.Object.mem "namespaces"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.namespaces)
+        |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "structured_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.structured_source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content ~created_at ~created_by ~description ~enabled ~id ~is_public
       ~namespaces ~path ?structured_source () =
@@ -672,48 +738,50 @@ module Approval_proposed_changes_Update = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Approval_proposed_changes_Update"
-      (fun
-        content
-        description
-        enabled
-        is_public
-        namespaces
-        path
-        structured_source
-      ->
-        {
-          content;
-          description;
-          enabled;
-          is_public;
-          namespaces;
-          path;
-          structured_source;
-        })
-    |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "is_public" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_public)
-    |> Jsont.Object.mem "namespaces"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.namespaces)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "structured_source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.structured_source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Approval_proposed_changes_Update"
+           (fun
+             content
+             description
+             enabled
+             is_public
+             namespaces
+             path
+             structured_source
+           ->
+             {
+               content;
+               description;
+               enabled;
+               is_public;
+               namespaces;
+               path;
+               structured_source;
+             })
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "is_public" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_public)
+        |> Jsont.Object.mem "namespaces"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.namespaces)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "structured_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.structured_source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content ?description ?enabled ?is_public ?namespaces ?path
       ?structured_source () =
@@ -732,10 +800,13 @@ module Approval_proposed_changes_Delete = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Approval_proposed_changes_Delete" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Approval_proposed_changes_Delete" (fun id ->
+             { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -755,59 +826,71 @@ module Approval_proposed_changes = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "create"; "update"; "delete" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Create =
-      Jsont.Object.Case.map (Stdlib.Option.Some "create")
-        Approval_proposed_changes_Create.jsont ~dec:(fun x -> Create x)
-    in
-    let case_Update =
-      Jsont.Object.Case.map (Stdlib.Option.Some "update")
-        Approval_proposed_changes_Update.jsont ~dec:(fun x -> Update x)
-    in
-    let case_Delete =
-      Jsont.Object.Case.map (Stdlib.Option.Some "delete")
-        Approval_proposed_changes_Delete.jsont ~dec:(fun x -> Delete x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Approval_proposed_changes"
-      (fun name sync_message sync_source type_ ->
-        { name; sync_message; sync_source; type_ })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "sync_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sync_message)
-    |> Jsont.Object.mem "sync_source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sync_source)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Create x -> Jsont.Object.Case.value case_Create x
-           | Update x -> Jsont.Object.Case.value case_Update x
-           | Delete x -> Jsont.Object.Case.value case_Delete x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Create;
-             make case_Update;
-             make case_Delete;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "create"; "update"; "delete" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Create =
+           Jsont.Object.Case.map (Stdlib.Option.Some "create")
+             (object_codec Approval_proposed_changes_Create.jsont)
+             ~dec:(fun x -> Create x)
+         in
+         let case_Update =
+           Jsont.Object.Case.map (Stdlib.Option.Some "update")
+             (object_codec Approval_proposed_changes_Update.jsont)
+             ~dec:(fun x -> Update x)
+         in
+         let case_Delete =
+           Jsont.Object.Case.map (Stdlib.Option.Some "delete")
+             (object_codec Approval_proposed_changes_Delete.jsont)
+             ~dec:(fun x -> Delete x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Approval_proposed_changes"
+           (fun name sync_message sync_source type_ ->
+             { name; sync_message; sync_source; type_ })
+         |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.name)
+         |> Jsont.Object.mem "sync_message" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.sync_message)
+         |> Jsont.Object.mem "sync_source" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.sync_source)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Create x -> Jsont.Object.Case.value case_Create x
+                | Update x -> Jsont.Object.Case.value case_Update x
+                | Delete x -> Jsont.Object.Case.value case_Delete x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Create;
+                  make case_Update;
+                  make case_Delete;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ?name ?sync_message ?sync_source ~type_ () =
     { name; sync_message; sync_source; type_ }
@@ -829,8 +912,10 @@ module Edit_approval_response_approval_reviewer_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Edit_approval_response_approval_reviewer_scope"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Edit_approval_response_approval_reviewer_scope"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Edit_approval_response_approval_status = struct
@@ -851,8 +936,10 @@ module Edit_approval_response_approval_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Edit_approval_response_approval_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Edit_approval_response_approval_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Rule_meta_entry_type = struct
@@ -871,8 +958,10 @@ module Rule_meta_entry_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_meta_entry_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_meta_entry_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Rule_meta_entry_value = struct
@@ -883,25 +972,29 @@ module Rule_meta_entry_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Rule_meta_entry_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Rule_meta_entry_value" ~dec ~enc Jsont.json))
 end
 
 module Rule_meta_entry = struct
@@ -912,15 +1005,17 @@ module Rule_meta_entry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_meta_entry" (fun key type_ value ->
-        { key; type_; value })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "type" Rule_meta_entry_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.mem "value" Rule_meta_entry_value.jsont ~enc:(fun (r : t) ->
-        r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_meta_entry" (fun key type_ value ->
+             { key; type_; value })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "type" Rule_meta_entry_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value" Rule_meta_entry_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ~type_ ~value () = { key; type_; value }
 end
@@ -939,8 +1034,10 @@ module Pending_rule_change_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pending_rule_change_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pending_rule_change_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pending_rule_change = struct
@@ -952,21 +1049,23 @@ module Pending_rule_change = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pending_rule_change"
-      (fun approval_id requested_at requested_by type_ ->
-        { approval_id; requested_at; requested_by; type_ })
-    |> Jsont.Object.mem "approval_id"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.approval_id)
-    |> Jsont.Object.mem "requested_at"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.requested_at)
-    |> Jsont.Object.mem "requested_by"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.requested_by)
-    |> Jsont.Object.mem "type" Pending_rule_change_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pending_rule_change"
+           (fun approval_id requested_at requested_by type_ ->
+             { approval_id; requested_at; requested_by; type_ })
+        |> Jsont.Object.mem "approval_id"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.approval_id)
+        |> Jsont.Object.mem "requested_at"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.requested_at)
+        |> Jsont.Object.mem "requested_by"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.requested_by)
+        |> Jsont.Object.mem "type" Pending_rule_change_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~approval_id ~requested_at ~requested_by ~type_ () =
     { approval_id; requested_at; requested_by; type_ }
@@ -993,90 +1092,94 @@ module Rule_preview = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_preview"
-      (fun
-        content
-        created_at
-        created_by
-        description
-        enabled
-        id
-        is_public
-        meta
-        name
-        namespaces
-        path
-        pending_approval_id
-        pending_change
-        structured_source
-        updated_at
-        updated_by
-      ->
-        {
-          content;
-          created_at;
-          created_by;
-          description;
-          enabled;
-          id;
-          is_public;
-          meta;
-          name;
-          namespaces;
-          path;
-          pending_approval_id;
-          pending_change;
-          structured_source;
-          updated_at;
-          updated_by;
-        })
-    |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "created_by"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_public"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_public)
-    |> Jsont.Object.mem "meta"
-         (Jsont.option (Jsont.list Rule_meta_entry.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "namespaces"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.namespaces)
-    |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "pending_approval_id" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.pending_approval_id)
-    |> Jsont.Object.mem "pending_change"
-         (Jsont.option Pending_rule_change.jsont) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.pending_change)
-    |> Jsont.Object.mem "structured_source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.structured_source)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "updated_by"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.updated_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_preview"
+           (fun
+             content
+             created_at
+             created_by
+             description
+             enabled
+             id
+             is_public
+             meta
+             name
+             namespaces
+             path
+             pending_approval_id
+             pending_change
+             structured_source
+             updated_at
+             updated_by
+           ->
+             {
+               content;
+               created_at;
+               created_by;
+               description;
+               enabled;
+               id;
+               is_public;
+               meta;
+               name;
+               namespaces;
+               path;
+               pending_approval_id;
+               pending_change;
+               structured_source;
+               updated_at;
+               updated_by;
+             })
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "created_by"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_public"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_public)
+        |> Jsont.Object.mem "meta"
+             (Jsont.option (Jsont.list Rule_meta_entry.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "namespaces"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.namespaces)
+        |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "pending_approval_id" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.pending_approval_id)
+        |> Jsont.Object.mem "pending_change"
+             (Jsont.option Pending_rule_change.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.pending_change)
+        |> Jsont.Object.mem "structured_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.structured_source)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "updated_by"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content ~created_at ~created_by ~description ~enabled ~id ~is_public
       ?meta ~name ~namespaces ~path ?pending_approval_id ?pending_change
@@ -1129,117 +1232,125 @@ module Edit_approval_response_approval = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_approval_response_approval"
-      (fun
-        audit_log_id
-        can_review
-        cancelled_at
-        cancelled_by
-        change_description
-        change_type
-        commit_message
-        id
-        proposed_changes
-        rejection_reason
-        requested_at
-        requested_by
-        reviewed_at
-        reviewed_by
-        reviewer_scope
-        revision_number
-        rule_id
-        rule_name
-        source_account_id
-        status
-        superseded_by_approval_id
-        supersedes_approval_id
-        current_rule
-      ->
-        {
-          audit_log_id;
-          can_review;
-          cancelled_at;
-          cancelled_by;
-          change_description;
-          change_type;
-          commit_message;
-          id;
-          proposed_changes;
-          rejection_reason;
-          requested_at;
-          requested_by;
-          reviewed_at;
-          reviewed_by;
-          reviewer_scope;
-          revision_number;
-          rule_id;
-          rule_name;
-          source_account_id;
-          status;
-          superseded_by_approval_id;
-          supersedes_approval_id;
-          current_rule;
-        })
-    |> Jsont.Object.mem "audit_log_id"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.audit_log_id)
-    |> Jsont.Object.mem "can_review"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_review)
-    |> Jsont.Object.mem "cancelled_at" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cancelled_at)
-    |> Jsont.Object.mem "cancelled_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cancelled_by)
-    |> Jsont.Object.mem "change_description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.change_description)
-    |> Jsont.Object.mem "change_type"
-         Edit_approval_response_approval_change_type.jsont ~enc:(fun (r : t) ->
-           r.change_type)
-    |> Jsont.Object.mem "commit_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_message)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "proposed_changes"
-         (Jsont.option Approval_proposed_changes.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.proposed_changes)
-    |> Jsont.Object.mem "rejection_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rejection_reason)
-    |> Jsont.Object.mem "requested_at"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.requested_at)
-    |> Jsont.Object.mem "requested_by"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.requested_by)
-    |> Jsont.Object.mem "reviewed_at" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reviewed_at)
-    |> Jsont.Object.mem "reviewed_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reviewed_by)
-    |> Jsont.Object.mem "reviewer_scope"
-         Edit_approval_response_approval_reviewer_scope.jsont
-         ~enc:(fun (r : t) -> r.reviewer_scope)
-    |> Jsont.Object.mem "revision_number"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.revision_number)
-    |> Jsont.Object.mem "rule_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.rule_id)
-    |> Jsont.Object.mem "rule_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.rule_name)
-    |> Jsont.Object.mem "source_account_id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_account_id)
-    |> Jsont.Object.mem "status" Edit_approval_response_approval_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "superseded_by_approval_id" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.superseded_by_approval_id)
-    |> Jsont.Object.mem "supersedes_approval_id" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.supersedes_approval_id)
-    |> Jsont.Object.mem "current_rule" (Jsont.option Rule_preview.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_rule)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_approval_response_approval"
+           (fun
+             audit_log_id
+             can_review
+             cancelled_at
+             cancelled_by
+             change_description
+             change_type
+             commit_message
+             id
+             proposed_changes
+             rejection_reason
+             requested_at
+             requested_by
+             reviewed_at
+             reviewed_by
+             reviewer_scope
+             revision_number
+             rule_id
+             rule_name
+             source_account_id
+             status
+             superseded_by_approval_id
+             supersedes_approval_id
+             current_rule
+           ->
+             {
+               audit_log_id;
+               can_review;
+               cancelled_at;
+               cancelled_by;
+               change_description;
+               change_type;
+               commit_message;
+               id;
+               proposed_changes;
+               rejection_reason;
+               requested_at;
+               requested_by;
+               reviewed_at;
+               reviewed_by;
+               reviewer_scope;
+               revision_number;
+               rule_id;
+               rule_name;
+               source_account_id;
+               status;
+               superseded_by_approval_id;
+               supersedes_approval_id;
+               current_rule;
+             })
+        |> Jsont.Object.mem "audit_log_id"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.audit_log_id)
+        |> Jsont.Object.mem "can_review"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_review)
+        |> Jsont.Object.mem "cancelled_at" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cancelled_at)
+        |> Jsont.Object.mem "cancelled_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cancelled_by)
+        |> Jsont.Object.mem "change_description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.change_description)
+        |> Jsont.Object.mem "change_type"
+             Edit_approval_response_approval_change_type.jsont
+             ~enc:(fun (r : t) -> r.change_type)
+        |> Jsont.Object.mem "commit_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.commit_message)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "proposed_changes"
+             (Jsont.option Approval_proposed_changes.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.proposed_changes)
+        |> Jsont.Object.mem "rejection_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rejection_reason)
+        |> Jsont.Object.mem "requested_at"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.requested_at)
+        |> Jsont.Object.mem "requested_by"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.requested_by)
+        |> Jsont.Object.mem "reviewed_at" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reviewed_at)
+        |> Jsont.Object.mem "reviewed_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reviewed_by)
+        |> Jsont.Object.mem "reviewer_scope"
+             Edit_approval_response_approval_reviewer_scope.jsont
+             ~enc:(fun (r : t) -> r.reviewer_scope)
+        |> Jsont.Object.mem "revision_number"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.revision_number)
+        |> Jsont.Object.mem "rule_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rule_id)
+        |> Jsont.Object.mem "rule_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rule_name)
+        |> Jsont.Object.mem "source_account_id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_account_id)
+        |> Jsont.Object.mem "status"
+             Edit_approval_response_approval_status.jsont ~enc:(fun (r : t) ->
+               r.status)
+        |> Jsont.Object.mem "superseded_by_approval_id"
+             (Jsont.option Jsont.number) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.superseded_by_approval_id)
+        |> Jsont.Object.mem "supersedes_approval_id" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.supersedes_approval_id)
+        |> Jsont.Object.mem "current_rule" (Jsont.option Rule_preview.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_rule)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~audit_log_id ~can_review ?cancelled_at ?cancelled_by
       ~change_description ~change_type ?commit_message ~id ?proposed_changes
@@ -1278,11 +1389,13 @@ module Edit_approval_response = struct
   type t = { approval : Edit_approval_response_approval.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_approval_response" (fun approval ->
-        { approval })
-    |> Jsont.Object.mem "approval" Edit_approval_response_approval.jsont
-         ~enc:(fun (r : t) -> r.approval)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_approval_response" (fun approval ->
+             { approval })
+        |> Jsont.Object.mem "approval" Edit_approval_response_approval.jsont
+             ~enc:(fun (r : t) -> r.approval)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~approval () = { approval }
 end
@@ -1299,36 +1412,39 @@ module Resubmit_approval_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resubmit_approval_response"
-      (fun
-        approval_id
-        message
-        requires_approval
-        revision_number
-        supersedes_approval_id
-      ->
-        {
-          approval_id;
-          message;
-          requires_approval;
-          revision_number;
-          supersedes_approval_id;
-        })
-    |> Jsont.Object.mem "approval_id"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.approval_id)
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "requires_approval"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.requires_approval)
-    |> Jsont.Object.mem "revision_number"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.revision_number)
-    |> Jsont.Object.mem "supersedes_approval_id"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.supersedes_approval_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resubmit_approval_response"
+           (fun
+             approval_id
+             message
+             requires_approval
+             revision_number
+             supersedes_approval_id
+           ->
+             {
+               approval_id;
+               message;
+               requires_approval;
+               revision_number;
+               supersedes_approval_id;
+             })
+        |> Jsont.Object.mem "approval_id"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.approval_id)
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "requires_approval"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.requires_approval)
+        |> Jsont.Object.mem "revision_number"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.revision_number)
+        |> Jsont.Object.mem "supersedes_approval_id"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.supersedes_approval_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~approval_id ~message ~requires_approval ~revision_number
       ~supersedes_approval_id () =

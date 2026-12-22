@@ -16,8 +16,10 @@ module Oauth_client_grant_types_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Oauth_client_grant_types_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Oauth_client_grant_types_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Oauth_client_response_types_item = struct
@@ -36,8 +38,10 @@ module Oauth_client_response_types_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Oauth_client_response_types_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Oauth_client_response_types_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Oauth_client_token_endpoint_auth_method = struct
@@ -56,8 +60,10 @@ module Oauth_client_token_endpoint_auth_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Oauth_client_token_endpoint_auth_method" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Oauth_client_token_endpoint_auth_method"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Oauth_client_uri_verification_status = struct
@@ -78,8 +84,10 @@ module Oauth_client_uri_verification_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Oauth_client_uri_verification_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Oauth_client_uri_verification_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Oauth_client_uri_verification = struct
@@ -89,16 +97,18 @@ module Oauth_client_uri_verification = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oauth_client_uri_verification" (fun status text ->
-        { status; text })
-    |> Jsont.Object.mem "status"
-         (Jsont.option Oauth_client_uri_verification_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oauth_client_uri_verification"
+           (fun status text -> { status; text })
+        |> Jsont.Object.mem "status"
+             (Jsont.option Oauth_client_uri_verification_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?status ?text () = { status; text }
 end
@@ -117,8 +127,10 @@ module Oauth_client_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Oauth_client_visibility" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Oauth_client_visibility" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Oauth_client = struct
@@ -147,122 +159,125 @@ module Oauth_client = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oauth_client"
-      (fun
-        allowed_cors_origins
-        client_name
-        client_uri
-        grant_types
-        logo_uri
-        optional_scopes
-        policy_uri
-        post_logout_redirect_uris
-        redirect_uris
-        response_types
-        scopes
-        token_endpoint_auth_method
-        tos_uri
-        client_id
-        client_uri_verification
-        created_at
-        has_rotated_secret
-        promoted_at
-        updated_at
-        visibility
-      ->
-        {
-          allowed_cors_origins;
-          client_name;
-          client_uri;
-          grant_types;
-          logo_uri;
-          optional_scopes;
-          policy_uri;
-          post_logout_redirect_uris;
-          redirect_uris;
-          response_types;
-          scopes;
-          token_endpoint_auth_method;
-          tos_uri;
-          client_id;
-          client_uri_verification;
-          created_at;
-          has_rotated_secret;
-          promoted_at;
-          updated_at;
-          visibility;
-        })
-    |> Jsont.Object.mem "allowed_cors_origins"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_cors_origins)
-    |> Jsont.Object.mem "client_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_name)
-    |> Jsont.Object.mem "client_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_uri)
-    |> Jsont.Object.mem "grant_types"
-         (Jsont.option (Jsont.list Oauth_client_grant_types_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.grant_types)
-    |> Jsont.Object.mem "logo_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logo_uri)
-    |> Jsont.Object.mem "optional_scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.optional_scopes)
-    |> Jsont.Object.mem "policy_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_uri)
-    |> Jsont.Object.mem "post_logout_redirect_uris"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.post_logout_redirect_uris)
-    |> Jsont.Object.mem "redirect_uris"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect_uris)
-    |> Jsont.Object.mem "response_types"
-         (Jsont.option (Jsont.list Oauth_client_response_types_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response_types)
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "token_endpoint_auth_method"
-         (Jsont.option Oauth_client_token_endpoint_auth_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_endpoint_auth_method)
-    |> Jsont.Object.mem "tos_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tos_uri)
-    |> Jsont.Object.mem "client_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_uri_verification"
-         (Jsont.option Oauth_client_uri_verification.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_uri_verification)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "has_rotated_secret" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_rotated_secret)
-    |> Jsont.Object.mem "promoted_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.promoted_at)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "visibility" Oauth_client_visibility.jsont
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oauth_client"
+           (fun
+             allowed_cors_origins
+             client_name
+             client_uri
+             grant_types
+             logo_uri
+             optional_scopes
+             policy_uri
+             post_logout_redirect_uris
+             redirect_uris
+             response_types
+             scopes
+             token_endpoint_auth_method
+             tos_uri
+             client_id
+             client_uri_verification
+             created_at
+             has_rotated_secret
+             promoted_at
+             updated_at
+             visibility
+           ->
+             {
+               allowed_cors_origins;
+               client_name;
+               client_uri;
+               grant_types;
+               logo_uri;
+               optional_scopes;
+               policy_uri;
+               post_logout_redirect_uris;
+               redirect_uris;
+               response_types;
+               scopes;
+               token_endpoint_auth_method;
+               tos_uri;
+               client_id;
+               client_uri_verification;
+               created_at;
+               has_rotated_secret;
+               promoted_at;
+               updated_at;
+               visibility;
+             })
+        |> Jsont.Object.mem "allowed_cors_origins"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_cors_origins)
+        |> Jsont.Object.mem "client_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_name)
+        |> Jsont.Object.mem "client_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_uri)
+        |> Jsont.Object.mem "grant_types"
+             (Jsont.option (Jsont.list Oauth_client_grant_types_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.grant_types)
+        |> Jsont.Object.mem "logo_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logo_uri)
+        |> Jsont.Object.mem "optional_scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.optional_scopes)
+        |> Jsont.Object.mem "policy_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_uri)
+        |> Jsont.Object.mem "post_logout_redirect_uris"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.post_logout_redirect_uris)
+        |> Jsont.Object.mem "redirect_uris"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redirect_uris)
+        |> Jsont.Object.mem "response_types"
+             (Jsont.option (Jsont.list Oauth_client_response_types_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response_types)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "token_endpoint_auth_method"
+             (Jsont.option Oauth_client_token_endpoint_auth_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_endpoint_auth_method)
+        |> Jsont.Object.mem "tos_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tos_uri)
+        |> Jsont.Object.mem "client_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_uri_verification"
+             (Jsont.option Oauth_client_uri_verification.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_uri_verification)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "has_rotated_secret" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_rotated_secret)
+        |> Jsont.Object.mem "promoted_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.promoted_at)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "visibility" Oauth_client_visibility.jsont
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_cors_origins ?client_name ?client_uri ?grant_types ?logo_uri
       ?optional_scopes ?policy_uri ?post_logout_redirect_uris ?redirect_uris
@@ -311,86 +326,88 @@ module Oauth_client_create_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oauth_client_create_request"
-      (fun
-        allowed_cors_origins
-        client_name
-        client_uri
-        grant_types
-        logo_uri
-        optional_scopes
-        policy_uri
-        post_logout_redirect_uris
-        redirect_uris
-        response_types
-        scopes
-        token_endpoint_auth_method
-        tos_uri
-      ->
-        {
-          allowed_cors_origins;
-          client_name;
-          client_uri;
-          grant_types;
-          logo_uri;
-          optional_scopes;
-          policy_uri;
-          post_logout_redirect_uris;
-          redirect_uris;
-          response_types;
-          scopes;
-          token_endpoint_auth_method;
-          tos_uri;
-        })
-    |> Jsont.Object.mem "allowed_cors_origins"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_cors_origins)
-    |> Jsont.Object.mem "client_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.client_name)
-    |> Jsont.Object.mem "client_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_uri)
-    |> Jsont.Object.mem "grant_types"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Oauth_client_grant_types_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.grant_types)
-    |> Jsont.Object.mem "logo_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logo_uri)
-    |> Jsont.Object.mem "optional_scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.optional_scopes)
-    |> Jsont.Object.mem "policy_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_uri)
-    |> Jsont.Object.mem "post_logout_redirect_uris"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.post_logout_redirect_uris)
-    |> Jsont.Object.mem "redirect_uris"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.redirect_uris)
-    |> Jsont.Object.mem "response_types"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Oauth_client_response_types_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.response_types)
-    |> Jsont.Object.mem "scopes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "token_endpoint_auth_method"
-         Oauth_client_token_endpoint_auth_method.jsont ~enc:(fun (r : t) ->
-           r.token_endpoint_auth_method)
-    |> Jsont.Object.mem "tos_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tos_uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oauth_client_create_request"
+           (fun
+             allowed_cors_origins
+             client_name
+             client_uri
+             grant_types
+             logo_uri
+             optional_scopes
+             policy_uri
+             post_logout_redirect_uris
+             redirect_uris
+             response_types
+             scopes
+             token_endpoint_auth_method
+             tos_uri
+           ->
+             {
+               allowed_cors_origins;
+               client_name;
+               client_uri;
+               grant_types;
+               logo_uri;
+               optional_scopes;
+               policy_uri;
+               post_logout_redirect_uris;
+               redirect_uris;
+               response_types;
+               scopes;
+               token_endpoint_auth_method;
+               tos_uri;
+             })
+        |> Jsont.Object.mem "allowed_cors_origins"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_cors_origins)
+        |> Jsont.Object.mem "client_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_name)
+        |> Jsont.Object.mem "client_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_uri)
+        |> Jsont.Object.mem "grant_types"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Oauth_client_grant_types_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.grant_types)
+        |> Jsont.Object.mem "logo_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logo_uri)
+        |> Jsont.Object.mem "optional_scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.optional_scopes)
+        |> Jsont.Object.mem "policy_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_uri)
+        |> Jsont.Object.mem "post_logout_redirect_uris"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.post_logout_redirect_uris)
+        |> Jsont.Object.mem "redirect_uris"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.redirect_uris)
+        |> Jsont.Object.mem "response_types"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Oauth_client_response_types_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.response_types)
+        |> Jsont.Object.mem "scopes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "token_endpoint_auth_method"
+             Oauth_client_token_endpoint_auth_method.jsont ~enc:(fun (r : t) ->
+               r.token_endpoint_auth_method)
+        |> Jsont.Object.mem "tos_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tos_uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_cors_origins ~client_name ?client_uri ~grant_types ?logo_uri
       ?optional_scopes ?policy_uri ?post_logout_redirect_uris ~redirect_uris
@@ -439,127 +456,130 @@ module Oauth_client_with_secret = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oauth_client_with_secret"
-      (fun
-        allowed_cors_origins
-        client_name
-        client_uri
-        grant_types
-        logo_uri
-        optional_scopes
-        policy_uri
-        post_logout_redirect_uris
-        redirect_uris
-        response_types
-        scopes
-        token_endpoint_auth_method
-        tos_uri
-        client_id
-        client_uri_verification
-        created_at
-        has_rotated_secret
-        promoted_at
-        updated_at
-        visibility
-        client_secret
-      ->
-        {
-          allowed_cors_origins;
-          client_name;
-          client_uri;
-          grant_types;
-          logo_uri;
-          optional_scopes;
-          policy_uri;
-          post_logout_redirect_uris;
-          redirect_uris;
-          response_types;
-          scopes;
-          token_endpoint_auth_method;
-          tos_uri;
-          client_id;
-          client_uri_verification;
-          created_at;
-          has_rotated_secret;
-          promoted_at;
-          updated_at;
-          visibility;
-          client_secret;
-        })
-    |> Jsont.Object.mem "allowed_cors_origins"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_cors_origins)
-    |> Jsont.Object.mem "client_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_name)
-    |> Jsont.Object.mem "client_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_uri)
-    |> Jsont.Object.mem "grant_types"
-         (Jsont.option (Jsont.list Oauth_client_grant_types_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.grant_types)
-    |> Jsont.Object.mem "logo_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logo_uri)
-    |> Jsont.Object.mem "optional_scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.optional_scopes)
-    |> Jsont.Object.mem "policy_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_uri)
-    |> Jsont.Object.mem "post_logout_redirect_uris"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.post_logout_redirect_uris)
-    |> Jsont.Object.mem "redirect_uris"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect_uris)
-    |> Jsont.Object.mem "response_types"
-         (Jsont.option (Jsont.list Oauth_client_response_types_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response_types)
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "token_endpoint_auth_method"
-         (Jsont.option Oauth_client_token_endpoint_auth_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_endpoint_auth_method)
-    |> Jsont.Object.mem "tos_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tos_uri)
-    |> Jsont.Object.mem "client_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_uri_verification"
-         (Jsont.option Oauth_client_uri_verification.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_uri_verification)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "has_rotated_secret" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_rotated_secret)
-    |> Jsont.Object.mem "promoted_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.promoted_at)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "visibility" Oauth_client_visibility.jsont
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oauth_client_with_secret"
+           (fun
+             allowed_cors_origins
+             client_name
+             client_uri
+             grant_types
+             logo_uri
+             optional_scopes
+             policy_uri
+             post_logout_redirect_uris
+             redirect_uris
+             response_types
+             scopes
+             token_endpoint_auth_method
+             tos_uri
+             client_id
+             client_uri_verification
+             created_at
+             has_rotated_secret
+             promoted_at
+             updated_at
+             visibility
+             client_secret
+           ->
+             {
+               allowed_cors_origins;
+               client_name;
+               client_uri;
+               grant_types;
+               logo_uri;
+               optional_scopes;
+               policy_uri;
+               post_logout_redirect_uris;
+               redirect_uris;
+               response_types;
+               scopes;
+               token_endpoint_auth_method;
+               tos_uri;
+               client_id;
+               client_uri_verification;
+               created_at;
+               has_rotated_secret;
+               promoted_at;
+               updated_at;
+               visibility;
+               client_secret;
+             })
+        |> Jsont.Object.mem "allowed_cors_origins"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_cors_origins)
+        |> Jsont.Object.mem "client_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_name)
+        |> Jsont.Object.mem "client_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_uri)
+        |> Jsont.Object.mem "grant_types"
+             (Jsont.option (Jsont.list Oauth_client_grant_types_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.grant_types)
+        |> Jsont.Object.mem "logo_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logo_uri)
+        |> Jsont.Object.mem "optional_scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.optional_scopes)
+        |> Jsont.Object.mem "policy_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_uri)
+        |> Jsont.Object.mem "post_logout_redirect_uris"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.post_logout_redirect_uris)
+        |> Jsont.Object.mem "redirect_uris"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redirect_uris)
+        |> Jsont.Object.mem "response_types"
+             (Jsont.option (Jsont.list Oauth_client_response_types_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response_types)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "token_endpoint_auth_method"
+             (Jsont.option Oauth_client_token_endpoint_auth_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_endpoint_auth_method)
+        |> Jsont.Object.mem "tos_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tos_uri)
+        |> Jsont.Object.mem "client_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_uri_verification"
+             (Jsont.option Oauth_client_uri_verification.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_uri_verification)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "has_rotated_secret" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_rotated_secret)
+        |> Jsont.Object.mem "promoted_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.promoted_at)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "visibility" Oauth_client_visibility.jsont
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_cors_origins ?client_name ?client_uri ?grant_types ?logo_uri
       ?optional_scopes ?policy_uri ?post_logout_redirect_uris ?redirect_uris
@@ -611,90 +631,92 @@ module Oauth_client_update_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oauth_client_update_request"
-      (fun
-        allowed_cors_origins
-        client_name
-        client_uri
-        grant_types
-        logo_uri
-        optional_scopes
-        policy_uri
-        post_logout_redirect_uris
-        redirect_uris
-        response_types
-        scopes
-        token_endpoint_auth_method
-        tos_uri
-        visibility
-      ->
-        {
-          allowed_cors_origins;
-          client_name;
-          client_uri;
-          grant_types;
-          logo_uri;
-          optional_scopes;
-          policy_uri;
-          post_logout_redirect_uris;
-          redirect_uris;
-          response_types;
-          scopes;
-          token_endpoint_auth_method;
-          tos_uri;
-          visibility;
-        })
-    |> Jsont.Object.mem "allowed_cors_origins"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_cors_origins)
-    |> Jsont.Object.mem "client_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_name)
-    |> Jsont.Object.mem "client_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_uri)
-    |> Jsont.Object.mem "grant_types"
-         (Jsont.option (Jsont.list Oauth_client_grant_types_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.grant_types)
-    |> Jsont.Object.mem "logo_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logo_uri)
-    |> Jsont.Object.mem "optional_scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.optional_scopes)
-    |> Jsont.Object.mem "policy_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_uri)
-    |> Jsont.Object.mem "post_logout_redirect_uris"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.post_logout_redirect_uris)
-    |> Jsont.Object.mem "redirect_uris"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect_uris)
-    |> Jsont.Object.mem "response_types"
-         (Jsont.option (Jsont.list Oauth_client_response_types_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response_types)
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "token_endpoint_auth_method"
-         (Jsont.option Oauth_client_token_endpoint_auth_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_endpoint_auth_method)
-    |> Jsont.Object.mem "tos_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tos_uri)
-    |> Jsont.Object.mem "visibility" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oauth_client_update_request"
+           (fun
+             allowed_cors_origins
+             client_name
+             client_uri
+             grant_types
+             logo_uri
+             optional_scopes
+             policy_uri
+             post_logout_redirect_uris
+             redirect_uris
+             response_types
+             scopes
+             token_endpoint_auth_method
+             tos_uri
+             visibility
+           ->
+             {
+               allowed_cors_origins;
+               client_name;
+               client_uri;
+               grant_types;
+               logo_uri;
+               optional_scopes;
+               policy_uri;
+               post_logout_redirect_uris;
+               redirect_uris;
+               response_types;
+               scopes;
+               token_endpoint_auth_method;
+               tos_uri;
+               visibility;
+             })
+        |> Jsont.Object.mem "allowed_cors_origins"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_cors_origins)
+        |> Jsont.Object.mem "client_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_name)
+        |> Jsont.Object.mem "client_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_uri)
+        |> Jsont.Object.mem "grant_types"
+             (Jsont.option (Jsont.list Oauth_client_grant_types_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.grant_types)
+        |> Jsont.Object.mem "logo_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logo_uri)
+        |> Jsont.Object.mem "optional_scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.optional_scopes)
+        |> Jsont.Object.mem "policy_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_uri)
+        |> Jsont.Object.mem "post_logout_redirect_uris"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.post_logout_redirect_uris)
+        |> Jsont.Object.mem "redirect_uris"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redirect_uris)
+        |> Jsont.Object.mem "response_types"
+             (Jsont.option (Jsont.list Oauth_client_response_types_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response_types)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "token_endpoint_auth_method"
+             (Jsont.option Oauth_client_token_endpoint_auth_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_endpoint_auth_method)
+        |> Jsont.Object.mem "tos_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tos_uri)
+        |> Jsont.Object.mem "visibility" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_cors_origins ?client_name ?client_uri ?grant_types ?logo_uri
       ?optional_scopes ?policy_uri ?post_logout_redirect_uris ?redirect_uris
@@ -722,10 +744,12 @@ module Delete_result = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -734,12 +758,14 @@ module Rotate_secret_result = struct
   type t = { client_secret : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rotate_secret_result" (fun client_secret ->
-        { client_secret })
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rotate_secret_result" (fun client_secret ->
+             { client_secret })
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_secret () = { client_secret }
 end

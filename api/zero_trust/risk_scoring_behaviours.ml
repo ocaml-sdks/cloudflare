@@ -20,7 +20,9 @@ module Risk_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Risk_level" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Risk_level" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Behavior = struct
@@ -33,21 +35,24 @@ module Behavior = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Behavior"
-      (fun description enabled name points risk_level ->
-        { description; enabled; name; points; risk_level })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "points" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.points)
-    |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
-        r.risk_level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Behavior"
+           (fun description enabled name points risk_level ->
+             { description; enabled; name; points; risk_level })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "points" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.points)
+        |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
+            r.risk_level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~enabled ~name ~points ~risk_level () =
     { description; enabled; name; points; risk_level }
@@ -57,13 +62,15 @@ module Behaviors = struct
   type t = { behaviors : Behavior.t Cloudflare_runtime.String_map.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Behaviors" (fun behaviors -> { behaviors })
-    |> Jsont.Object.mem "behaviors"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Behavior.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.behaviors)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Behaviors" (fun behaviors -> { behaviors })
+        |> Jsont.Object.mem "behaviors"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Behavior.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.behaviors)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~behaviors () = { behaviors }
 end
@@ -76,17 +83,20 @@ module Update_behavior = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_behavior" (fun enabled points risk_level ->
-        { enabled; points; risk_level })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "points" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.points)
-    |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.risk_level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_behavior"
+           (fun enabled points risk_level -> { enabled; points; risk_level })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "points" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.points)
+        |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.risk_level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?points ?risk_level () =
     {
@@ -100,13 +110,16 @@ module Update_behaviors = struct
   type t = { behaviors : Update_behavior.t Cloudflare_runtime.String_map.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_behaviors" (fun behaviors -> { behaviors })
-    |> Jsont.Object.mem "behaviors"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Update_behavior.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.behaviors)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_behaviors" (fun behaviors ->
+             { behaviors })
+        |> Jsont.Object.mem "behaviors"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Update_behavior.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.behaviors)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~behaviors () = { behaviors }
 end

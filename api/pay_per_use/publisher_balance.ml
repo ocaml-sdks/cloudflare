@@ -6,16 +6,18 @@ module Ppu_publisher_balance_accumulated = struct
   type t = { amount_usd_microcents : int64; since : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_balance_accumulated"
-      (fun amount_usd_microcents since -> { amount_usd_microcents; since })
-    |> Jsont.Object.mem "amount_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_usd_microcents)
-    |> Jsont.Object.mem "since"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.since)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_balance_accumulated"
+           (fun amount_usd_microcents since -> { amount_usd_microcents; since })
+        |> Jsont.Object.mem "amount_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.amount_usd_microcents)
+        |> Jsont.Object.mem "since"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.since)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_usd_microcents ?since () = { amount_usd_microcents; since }
 end
@@ -24,12 +26,14 @@ module Ppu_publisher_balance_amount = struct
   type t = { amount_usd_microcents : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_balance_amount"
-      (fun amount_usd_microcents -> { amount_usd_microcents })
-    |> Jsont.Object.mem "amount_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_usd_microcents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_balance_amount"
+           (fun amount_usd_microcents -> { amount_usd_microcents })
+        |> Jsont.Object.mem "amount_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.amount_usd_microcents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_usd_microcents () = { amount_usd_microcents }
 end
@@ -48,8 +52,10 @@ module Ppu_publisher_balance_payout_billing_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ppu_publisher_balance_payout_billing_method" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ppu_publisher_balance_payout_billing_method"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Ppu_publisher_balance_payout_state = struct
@@ -78,8 +84,10 @@ module Ppu_publisher_balance_payout_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ppu_publisher_balance_payout_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ppu_publisher_balance_payout_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Ppu_publisher_balance_payout = struct
@@ -92,24 +100,27 @@ module Ppu_publisher_balance_payout = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_balance_payout"
-      (fun amount_usd_cents billing_method id paid_at state ->
-        { amount_usd_cents; billing_method; id; paid_at; state })
-    |> Jsont.Object.mem "amount_usd_cents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_usd_cents)
-    |> Jsont.Object.mem "billing_method"
-         (Jsont.option Ppu_publisher_balance_payout_billing_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.billing_method)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "paid_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paid_at)
-    |> Jsont.Object.mem "state" Ppu_publisher_balance_payout_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_balance_payout"
+           (fun amount_usd_cents billing_method id paid_at state ->
+             { amount_usd_cents; billing_method; id; paid_at; state })
+        |> Jsont.Object.mem "amount_usd_cents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.amount_usd_cents)
+        |> Jsont.Object.mem "billing_method"
+             (Jsont.option Ppu_publisher_balance_payout_billing_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.billing_method)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "paid_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paid_at)
+        |> Jsont.Object.mem "state" Ppu_publisher_balance_payout_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_usd_cents ?billing_method ~id ?paid_at ~state () =
     { amount_usd_cents; billing_method; id; paid_at; state }
@@ -124,20 +135,22 @@ module Ppu_publisher_balance_statement = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_balance_statement"
-      (fun gross_usd_microcents month net_usd_microcents payout_id ->
-        { gross_usd_microcents; month; net_usd_microcents; payout_id })
-    |> Jsont.Object.mem "gross_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.gross_usd_microcents)
-    |> Jsont.Object.mem "month" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.month)
-    |> Jsont.Object.mem "net_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.net_usd_microcents)
-    |> Jsont.Object.mem "payout_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payout_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_balance_statement"
+           (fun gross_usd_microcents month net_usd_microcents payout_id ->
+             { gross_usd_microcents; month; net_usd_microcents; payout_id })
+        |> Jsont.Object.mem "gross_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.gross_usd_microcents)
+        |> Jsont.Object.mem "month" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.month)
+        |> Jsont.Object.mem "net_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.net_usd_microcents)
+        |> Jsont.Object.mem "payout_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payout_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~gross_usd_microcents ~month ~net_usd_microcents ?payout_id () =
     { gross_usd_microcents; month; net_usd_microcents; payout_id }
@@ -154,45 +167,49 @@ module Ppu_publisher_balance = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_balance"
-      (fun
-        accumulated
-        incoming
-        minimum_payout_usd_microcents
-        next_payout_at
-        payouts
-        statements
-      ->
-        {
-          accumulated;
-          incoming;
-          minimum_payout_usd_microcents;
-          next_payout_at;
-          payouts;
-          statements;
-        })
-    |> Jsont.Object.mem "accumulated" Ppu_publisher_balance_accumulated.jsont
-         ~enc:(fun (r : t) -> r.accumulated)
-    |> Jsont.Object.mem "incoming" Ppu_publisher_balance_amount.jsont
-         ~enc:(fun (r : t) -> r.incoming)
-    |> Jsont.Object.mem "minimum_payout_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.minimum_payout_usd_microcents)
-    |> Jsont.Object.mem "next_payout_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_payout_at)
-    |> Jsont.Object.mem "payouts"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ppu_publisher_balance_payout.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.payouts)
-    |> Jsont.Object.mem "statements"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ppu_publisher_balance_statement.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.statements)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_balance"
+           (fun
+             accumulated
+             incoming
+             minimum_payout_usd_microcents
+             next_payout_at
+             payouts
+             statements
+           ->
+             {
+               accumulated;
+               incoming;
+               minimum_payout_usd_microcents;
+               next_payout_at;
+               payouts;
+               statements;
+             })
+        |> Jsont.Object.mem "accumulated"
+             Ppu_publisher_balance_accumulated.jsont ~enc:(fun (r : t) ->
+               r.accumulated)
+        |> Jsont.Object.mem "incoming" Ppu_publisher_balance_amount.jsont
+             ~enc:(fun (r : t) -> r.incoming)
+        |> Jsont.Object.mem "minimum_payout_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) ->
+               r.minimum_payout_usd_microcents)
+        |> Jsont.Object.mem "next_payout_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_payout_at)
+        |> Jsont.Object.mem "payouts"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ppu_publisher_balance_payout.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.payouts)
+        |> Jsont.Object.mem "statements"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ppu_publisher_balance_statement.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.statements)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accumulated ~incoming ~minimum_payout_usd_microcents ?next_payout_at
       ~payouts ~statements () =

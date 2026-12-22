@@ -18,8 +18,10 @@ module Get_result_geolocation_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_geolocation_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_geolocation_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_result_geolocation_parent_parent = struct
@@ -34,26 +36,30 @@ module Get_result_geolocation_parent_parent = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_geolocation_parent_parent"
-      (fun code geo_id latitude locale longitude name type_ ->
-        { code; geo_id; latitude; locale; longitude; name; type_ })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
-    |> Jsont.Object.mem "latitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "locale" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locale)
-    |> Jsont.Object.mem "longitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" Get_result_geolocation_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_geolocation_parent_parent"
+           (fun code geo_id latitude locale longitude name type_ ->
+             { code; geo_id; latitude; locale; longitude; name; type_ })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
+        |> Jsont.Object.mem "latitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "locale" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locale)
+        |> Jsont.Object.mem "longitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" Get_result_geolocation_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ~geo_id ~latitude ?locale ~longitude ~name ~type_ () =
     { code; geo_id; latitude; locale; longitude; name; type_ }
@@ -72,28 +78,32 @@ module Get_result_geolocation_parent = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_geolocation_parent"
-      (fun code geo_id latitude locale longitude name parent type_ ->
-        { code; geo_id; latitude; locale; longitude; name; parent; type_ })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
-    |> Jsont.Object.mem "latitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "locale" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locale)
-    |> Jsont.Object.mem "longitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parent" Get_result_geolocation_parent_parent.jsont
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "type" Get_result_geolocation_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_geolocation_parent"
+           (fun code geo_id latitude locale longitude name parent type_ ->
+             { code; geo_id; latitude; locale; longitude; name; parent; type_ })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
+        |> Jsont.Object.mem "latitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "locale" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locale)
+        |> Jsont.Object.mem "longitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "parent" Get_result_geolocation_parent_parent.jsont
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.mem "type" Get_result_geolocation_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ~geo_id ~latitude ?locale ~longitude ~name ~parent ~type_ () =
     { code; geo_id; latitude; locale; longitude; name; parent; type_ }
@@ -112,28 +122,32 @@ module List_result_geolocations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_geolocations_item"
-      (fun code geo_id latitude locale longitude name parent type_ ->
-        { code; geo_id; latitude; locale; longitude; name; parent; type_ })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
-    |> Jsont.Object.mem "latitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "locale" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locale)
-    |> Jsont.Object.mem "longitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parent" Get_result_geolocation_parent.jsont
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "type" Get_result_geolocation_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_geolocations_item"
+           (fun code geo_id latitude locale longitude name parent type_ ->
+             { code; geo_id; latitude; locale; longitude; name; parent; type_ })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
+        |> Jsont.Object.mem "latitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "locale" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locale)
+        |> Jsont.Object.mem "longitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "parent" Get_result_geolocation_parent.jsont
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.mem "type" Get_result_geolocation_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ~geo_id ~latitude ?locale ~longitude ~name ~parent ~type_ () =
     { code; geo_id; latitude; locale; longitude; name; parent; type_ }
@@ -143,13 +157,16 @@ module List_result = struct
   type t = { geolocations : List_result_geolocations_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun geolocations -> { geolocations })
-    |> Jsont.Object.mem "geolocations"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_geolocations_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.geolocations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun geolocations ->
+             { geolocations })
+        |> Jsont.Object.mem "geolocations"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_geolocations_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.geolocations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~geolocations () = { geolocations }
 end
@@ -161,7 +178,9 @@ module Format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result_geolocation = struct
@@ -177,28 +196,32 @@ module Get_result_geolocation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_geolocation"
-      (fun code geo_id latitude locale longitude name parent type_ ->
-        { code; geo_id; latitude; locale; longitude; name; parent; type_ })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
-    |> Jsont.Object.mem "latitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "locale" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locale)
-    |> Jsont.Object.mem "longitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parent" Get_result_geolocation_parent.jsont
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "type" Get_result_geolocation_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_geolocation"
+           (fun code geo_id latitude locale longitude name parent type_ ->
+             { code; geo_id; latitude; locale; longitude; name; parent; type_ })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
+        |> Jsont.Object.mem "latitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "locale" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locale)
+        |> Jsont.Object.mem "longitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "parent" Get_result_geolocation_parent.jsont
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.mem "type" Get_result_geolocation_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ~geo_id ~latitude ?locale ~longitude ~name ~parent ~type_ () =
     { code; geo_id; latitude; locale; longitude; name; parent; type_ }
@@ -208,10 +231,13 @@ module Get_result = struct
   type t = { geolocation : Get_result_geolocation.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun geolocation -> { geolocation })
-    |> Jsont.Object.mem "geolocation" Get_result_geolocation.jsont
-         ~enc:(fun (r : t) -> r.geolocation)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun geolocation ->
+             { geolocation })
+        |> Jsont.Object.mem "geolocation" Get_result_geolocation.jsont
+             ~enc:(fun (r : t) -> r.geolocation)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~geolocation () = { geolocation }
 end

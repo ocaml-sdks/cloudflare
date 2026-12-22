@@ -9,7 +9,10 @@ module List_sort_order = struct
   let to_string = function ASC -> "ASC" | DESC -> "DESC" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_status_item = struct
@@ -41,8 +44,10 @@ module List_status_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_status_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_status_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Audio_config_channel = struct
@@ -52,8 +57,10 @@ module Audio_config_channel = struct
   let to_string = function Mono -> "mono" | Stereo -> "stereo" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Audio_config_channel" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Audio_config_channel" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Audio_config_codec = struct
@@ -63,8 +70,10 @@ module Audio_config_codec = struct
   let to_string = function MP3 -> "MP3" | AAC -> "AAC" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Audio_config_codec" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Audio_config_codec" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Audio_config = struct
@@ -75,18 +84,20 @@ module Audio_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audio_config" (fun channel codec export_file ->
-        { channel; codec; export_file })
-    |> Jsont.Object.mem "channel" (Jsont.option Audio_config_channel.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.channel)
-    |> Jsont.Object.mem "codec" (Jsont.option Audio_config_codec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.codec)
-    |> Jsont.Object.mem "export_file" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.export_file)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audio_config" (fun channel codec export_file ->
+             { channel; codec; export_file })
+        |> Jsont.Object.mem "channel" (Jsont.option Audio_config_channel.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.channel)
+        |> Jsont.Object.mem "codec" (Jsont.option Audio_config_codec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.codec)
+        |> Jsont.Object.mem "export_file" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.export_file)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?channel ?codec ?export_file () = { channel; codec; export_file }
 end
@@ -95,11 +106,13 @@ module Interactive_config = struct
   type t = { type_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interactive_config" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interactive_config" (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ () = { type_ }
 end
@@ -108,11 +121,14 @@ module Realtimekit_bucket_config = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Realtimekit_bucket_config" (fun enabled ->
-        { enabled })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Realtimekit_bucket_config" (fun enabled ->
+             { enabled })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled () = { enabled }
 end
@@ -121,11 +137,14 @@ module Livestreaming_config = struct
   type t = { rtmp_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Livestreaming_config" (fun rtmp_url -> { rtmp_url })
-    |> Jsont.Object.mem "rtmp_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rtmp_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Livestreaming_config" (fun rtmp_url ->
+             { rtmp_url })
+        |> Jsont.Object.mem "rtmp_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rtmp_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?rtmp_url () = { rtmp_url }
 end
@@ -134,11 +153,13 @@ module Storage_config_1 = struct
   type t = { type_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Storage_config_1" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Storage_config_1" (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ () = { type_ }
 end
@@ -152,20 +173,24 @@ module Storage_config_with_secret = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Storage_config_with_secret"
-      (fun access_key region secret type_ ->
-        { access_key; region; secret; type_ })
-    |> Jsont.Object.mem "access_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_key)
-    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "secret" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Storage_config_with_secret"
+           (fun access_key region secret type_ ->
+             { access_key; region; secret; type_ })
+        |> Jsont.Object.mem "access_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.access_key)
+        |> Jsont.Object.mem "region"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "secret"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~access_key ~region ~secret ?type_ () =
     { access_key; region; secret; type_ }
@@ -185,8 +210,10 @@ module Storage_config_3_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Storage_config_3_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Storage_config_3_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Storage_config_3 = struct
@@ -197,17 +224,20 @@ module Storage_config_3 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Storage_config_3" (fun access_key region type_ ->
-        { access_key; region; type_ })
-    |> Jsont.Object.mem "access_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_key)
-    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "type" (Jsont.option Storage_config_3_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Storage_config_3"
+           (fun access_key region type_ -> { access_key; region; type_ })
+        |> Jsont.Object.mem "access_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.access_key)
+        |> Jsont.Object.mem "region"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "type" (Jsont.option Storage_config_3_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~access_key ~region ?type_ () = { access_key; region; type_ }
 end
@@ -223,52 +253,55 @@ module Storage_config_4 = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"auth_method" in
-    let known = [ "KEY"; "PASSWORD" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_KEY =
-      Jsont.Object.Case.map (Stdlib.Option.Some "KEY")
-        (Jsont.Object.map ~kind:"KEY" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> KEY)
-    in
-    let case_PASSWORD =
-      Jsont.Object.Case.map (Stdlib.Option.Some "PASSWORD")
-        (Jsont.Object.map ~kind:"PASSWORD" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> PASSWORD)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Storage_config_4"
-      (fun access_key region type_ auth_method ->
-        { access_key; region; type_; auth_method })
-    |> Jsont.Object.mem "access_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_key)
-    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.case_mem "auth_method"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.auth_method)
-         ~enc_case:(function
-           | KEY -> Jsont.Object.Case.value case_KEY ()
-           | PASSWORD -> Jsont.Object.Case.value case_PASSWORD ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_KEY; make case_PASSWORD; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"auth_method" in
+         let known = [ "KEY"; "PASSWORD" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_KEY =
+           Jsont.Object.Case.map (Stdlib.Option.Some "KEY")
+             (Jsont.Object.map ~kind:"KEY" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> KEY)
+         in
+         let case_PASSWORD =
+           Jsont.Object.Case.map (Stdlib.Option.Some "PASSWORD")
+             (Jsont.Object.map ~kind:"PASSWORD" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> PASSWORD)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Storage_config_4"
+           (fun access_key region type_ auth_method ->
+             { access_key; region; type_; auth_method })
+         |> Jsont.Object.mem "access_key"
+              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.access_key)
+         |> Jsont.Object.mem "region"
+              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.region)
+         |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.type_)
+         |> Jsont.Object.case_mem "auth_method"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.auth_method)
+              ~enc_case:(function
+                | KEY -> Jsont.Object.Case.value case_KEY ()
+                | PASSWORD -> Jsont.Object.Case.value case_PASSWORD ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_KEY; make case_PASSWORD; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~access_key ~region ?type_ ~auth_method () =
     { access_key; region; type_; auth_method }
@@ -278,11 +311,13 @@ module Storage_config_5 = struct
   type t = { type_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Storage_config_5" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Storage_config_5" (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ () = { type_ }
 end
@@ -297,50 +332,55 @@ module Storage_config = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "type" ], []))
-            Storage_config_1.jsont
-            (fun x -> Storage_config_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "access_key"; "region"; "secret"; "type" ],
-                 [ "access_key"; "secret"; "region" ] ))
-            Storage_config_with_secret.jsont
-            (fun x -> With_secret x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "access_key"; "region"; "type" ], [ "access_key"; "region" ]))
-            Storage_config_3.jsont
-            (fun x -> Storage_config_3 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "access_key"; "region"; "type" ], [ "access_key"; "region" ]))
-            Storage_config_4.jsont
-            (fun x -> Storage_config_4 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "type" ], []))
-            Storage_config_5.jsont
-            (fun x -> Storage_config_5 x);
-        ]
-    in
-    let enc = function
-      | Storage_config_1 x ->
-          Cloudflare_runtime.Untagged.encode Storage_config_1.jsont x
-      | With_secret x ->
-          Cloudflare_runtime.Untagged.encode Storage_config_with_secret.jsont x
-      | Storage_config_3 x ->
-          Cloudflare_runtime.Untagged.encode Storage_config_3.jsont x
-      | Storage_config_4 x ->
-          Cloudflare_runtime.Untagged.encode Storage_config_4.jsont x
-      | Storage_config_5 x ->
-          Cloudflare_runtime.Untagged.encode Storage_config_5.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Storage_config" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "type" ], []))
+                 Storage_config_1.jsont
+                 (fun x -> Storage_config_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "access_key"; "region"; "secret"; "type" ],
+                      [ "access_key"; "secret"; "region" ] ))
+                 Storage_config_with_secret.jsont
+                 (fun x -> With_secret x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "access_key"; "region"; "type" ],
+                      [ "access_key"; "region" ] ))
+                 Storage_config_3.jsont
+                 (fun x -> Storage_config_3 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "access_key"; "region"; "type" ],
+                      [ "access_key"; "region" ] ))
+                 Storage_config_4.jsont
+                 (fun x -> Storage_config_4 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "type" ], []))
+                 Storage_config_5.jsont
+                 (fun x -> Storage_config_5 x);
+             ]
+         in
+         let enc = function
+           | Storage_config_1 x ->
+               Cloudflare_runtime.Untagged.encode Storage_config_1.jsont x
+           | With_secret x ->
+               Cloudflare_runtime.Untagged.encode
+                 Storage_config_with_secret.jsont x
+           | Storage_config_3 x ->
+               Cloudflare_runtime.Untagged.encode Storage_config_3.jsont x
+           | Storage_config_4 x ->
+               Cloudflare_runtime.Untagged.encode Storage_config_4.jsont x
+           | Storage_config_5 x ->
+               Cloudflare_runtime.Untagged.encode Storage_config_5.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Storage_config" ~dec ~enc Jsont.json))
 end
 
 module Video_config_codec = struct
@@ -359,8 +399,10 @@ module Video_config_codec = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Video_config_codec" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Video_config_codec" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Video_config_watermark_position = struct
@@ -381,23 +423,27 @@ module Video_config_watermark_position = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Video_config_watermark_position" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Video_config_watermark_position" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Video_config_watermark_size = struct
   type t = { height : int option; width : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Video_config_watermark_size" (fun height width ->
-        { height; width })
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Video_config_watermark_size"
+           (fun height width -> { height; width })
+        |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?height ?width () = { height; width }
 end
@@ -410,19 +456,22 @@ module Video_config_watermark = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Video_config_watermark" (fun position size url ->
-        { position; size; url })
-    |> Jsont.Object.mem "position"
-         (Jsont.option Video_config_watermark_position.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "size" (Jsont.option Video_config_watermark_size.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Video_config_watermark"
+           (fun position size url -> { position; size; url })
+        |> Jsont.Object.mem "position"
+             (Jsont.option Video_config_watermark_position.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.position)
+        |> Jsont.Object.mem "size"
+             (Jsont.option Video_config_watermark_size.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?position ?size ?url () = { position; size; url }
 end
@@ -437,25 +486,28 @@ module Video_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Video_config"
-      (fun codec export_file height watermark width ->
-        { codec; export_file; height; watermark; width })
-    |> Jsont.Object.mem "codec" (Jsont.option Video_config_codec.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.codec)
-    |> Jsont.Object.mem "export_file" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.export_file)
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "watermark" (Jsont.option Video_config_watermark.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.watermark)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Video_config"
+           (fun codec export_file height watermark width ->
+             { codec; export_file; height; watermark; width })
+        |> Jsont.Object.mem "codec" (Jsont.option Video_config_codec.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.codec)
+        |> Jsont.Object.mem "export_file" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.export_file)
+        |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.mem "watermark"
+             (Jsont.option Video_config_watermark.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.watermark)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?codec ?export_file ?height ?watermark ?width () =
     { codec; export_file; height; watermark; width }
@@ -477,71 +529,74 @@ module Start_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Start_body"
-      (fun
-        allow_multiple_recordings
-        audio_config
-        file_name_prefix
-        interactive_config
-        max_seconds
-        meeting_id
-        realtimekit_bucket_config
-        rtmp_out_config
-        storage_config
-        url
-        video_config
-      ->
-        {
-          allow_multiple_recordings;
-          audio_config;
-          file_name_prefix;
-          interactive_config;
-          max_seconds;
-          meeting_id;
-          realtimekit_bucket_config;
-          rtmp_out_config;
-          storage_config;
-          url;
-          video_config;
-        })
-    |> Jsont.Object.mem "allow_multiple_recordings" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_multiple_recordings)
-    |> Jsont.Object.mem "audio_config" (Jsont.option Audio_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio_config)
-    |> Jsont.Object.mem "file_name_prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_name_prefix)
-    |> Jsont.Object.mem "interactive_config"
-         (Jsont.option Interactive_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interactive_config)
-    |> Jsont.Object.mem "max_seconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_seconds)
-    |> Jsont.Object.mem "meeting_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.meeting_id)
-    |> Jsont.Object.mem "realtimekit_bucket_config"
-         (Jsont.option Realtimekit_bucket_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.realtimekit_bucket_config)
-    |> Jsont.Object.mem "rtmp_out_config"
-         (Jsont.option Livestreaming_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rtmp_out_config)
-    |> Jsont.Object.mem "storage_config"
-         (Cloudflare_runtime.nullable Storage_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage_config)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "video_config" (Jsont.option Video_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.video_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Start_body"
+           (fun
+             allow_multiple_recordings
+             audio_config
+             file_name_prefix
+             interactive_config
+             max_seconds
+             meeting_id
+             realtimekit_bucket_config
+             rtmp_out_config
+             storage_config
+             url
+             video_config
+           ->
+             {
+               allow_multiple_recordings;
+               audio_config;
+               file_name_prefix;
+               interactive_config;
+               max_seconds;
+               meeting_id;
+               realtimekit_bucket_config;
+               rtmp_out_config;
+               storage_config;
+               url;
+               video_config;
+             })
+        |> Jsont.Object.mem "allow_multiple_recordings"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.allow_multiple_recordings)
+        |> Jsont.Object.mem "audio_config" (Jsont.option Audio_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audio_config)
+        |> Jsont.Object.mem "file_name_prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_name_prefix)
+        |> Jsont.Object.mem "interactive_config"
+             (Jsont.option Interactive_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interactive_config)
+        |> Jsont.Object.mem "max_seconds" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_seconds)
+        |> Jsont.Object.mem "meeting_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.meeting_id)
+        |> Jsont.Object.mem "realtimekit_bucket_config"
+             (Jsont.option Realtimekit_bucket_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.realtimekit_bucket_config)
+        |> Jsont.Object.mem "rtmp_out_config"
+             (Jsont.option Livestreaming_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rtmp_out_config)
+        |> Jsont.Object.mem "storage_config"
+             (Cloudflare_runtime.nullable Storage_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.storage_config)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "video_config" (Jsont.option Video_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.video_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_multiple_recordings ?audio_config ?file_name_prefix
       ?interactive_config ?max_seconds ~meeting_id ?realtimekit_bucket_config
@@ -577,18 +632,22 @@ module Control_body_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Control_body_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Control_body_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Control_body = struct
   type t = { action : Control_body_action.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Control_body" (fun action -> { action })
-    |> Jsont.Object.mem "action" Control_body_action.jsont ~enc:(fun (r : t) ->
-        r.action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Control_body" (fun action -> { action })
+        |> Jsont.Object.mem "action" Control_body_action.jsont
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action () = { action }
 end

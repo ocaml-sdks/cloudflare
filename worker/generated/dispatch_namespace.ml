@@ -6,15 +6,17 @@ module Dynamic_dispatch_limits = struct
   type t = { cpu_ms : float option; sub_requests : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dynamic_dispatch_limits" (fun cpu_ms sub_requests ->
-        { cpu_ms; sub_requests })
-    |> Jsont.Object.mem "cpuMs" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cpu_ms)
-    |> Jsont.Object.mem "subRequests" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_requests)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dynamic_dispatch_limits"
+           (fun cpu_ms sub_requests -> { cpu_ms; sub_requests })
+        |> Jsont.Object.mem "cpuMs" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cpu_ms)
+        |> Jsont.Object.mem "subRequests" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_requests)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cpu_ms ?sub_requests () = { cpu_ms; sub_requests }
 end
@@ -26,16 +28,19 @@ module Dynamic_dispatch_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dynamic_dispatch_options" (fun limits outbound ->
-        { limits; outbound })
-    |> Jsont.Object.mem "limits" (Jsont.option Dynamic_dispatch_limits.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limits)
-    |> Jsont.Object.mem "outbound"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.outbound)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dynamic_dispatch_options"
+           (fun limits outbound -> { limits; outbound })
+        |> Jsont.Object.mem "limits"
+             (Jsont.option Dynamic_dispatch_limits.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limits)
+        |> Jsont.Object.mem "outbound"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.outbound)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?limits ?outbound () = { limits; outbound }
 end

@@ -20,8 +20,10 @@ module Add_custom_domain_request_min_tls = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Add_custom_domain_request_min_tls" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Add_custom_domain_request_min_tls" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_custom_domain_response_status_ownership = struct
@@ -53,8 +55,10 @@ module Get_custom_domain_response_status_ownership = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_custom_domain_response_status_ownership" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_custom_domain_response_status_ownership"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_custom_domain_response_status_ssl = struct
@@ -86,8 +90,10 @@ module Get_custom_domain_response_status_ssl = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_custom_domain_response_status_ssl" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_custom_domain_response_status_ssl" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_custom_domain_response_status = struct
@@ -97,14 +103,16 @@ module Get_custom_domain_response_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_custom_domain_response_status"
-      (fun ownership ssl -> { ownership; ssl })
-    |> Jsont.Object.mem "ownership"
-         Get_custom_domain_response_status_ownership.jsont ~enc:(fun (r : t) ->
-           r.ownership)
-    |> Jsont.Object.mem "ssl" Get_custom_domain_response_status_ssl.jsont
-         ~enc:(fun (r : t) -> r.ssl)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_custom_domain_response_status"
+           (fun ownership ssl -> { ownership; ssl })
+        |> Jsont.Object.mem "ownership"
+             Get_custom_domain_response_status_ownership.jsont
+             ~enc:(fun (r : t) -> r.ownership)
+        |> Jsont.Object.mem "ssl" Get_custom_domain_response_status_ssl.jsont
+             ~enc:(fun (r : t) -> r.ssl)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ownership ~ssl () = { ownership; ssl }
 end
@@ -120,28 +128,32 @@ module List_custom_domains_legacy_response_domains_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_custom_domains_legacy_response_domains_item"
-      (fun ciphers domain min_tls status zone_id zone_name ->
-        { ciphers; domain; min_tls; status; zone_id; zone_name })
-    |> Jsont.Object.mem "ciphers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ciphers)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "minTLS"
-         (Jsont.option Add_custom_domain_request_min_tls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_tls)
-    |> Jsont.Object.mem "status" Get_custom_domain_response_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "zoneId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.mem "zoneName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_custom_domains_legacy_response_domains_item"
+           (fun ciphers domain min_tls status zone_id zone_name ->
+             { ciphers; domain; min_tls; status; zone_id; zone_name })
+        |> Jsont.Object.mem "ciphers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ciphers)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "minTLS"
+             (Jsont.option Add_custom_domain_request_min_tls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_tls)
+        |> Jsont.Object.mem "status" Get_custom_domain_response_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "zoneId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.mem "zoneName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ciphers ~domain ?min_tls ~status ?zone_id ?zone_name () =
     { ciphers; domain; min_tls; status; zone_id; zone_name }
@@ -151,14 +163,17 @@ module List_custom_domains_legacy_response = struct
   type t = { domains : List_custom_domains_legacy_response_domains_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_custom_domains_legacy_response" (fun domains ->
-        { domains })
-    |> Jsont.Object.mem "domains"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_custom_domains_legacy_response_domains_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_custom_domains_legacy_response"
+           (fun domains -> { domains })
+        |> Jsont.Object.mem "domains"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   List_custom_domains_legacy_response_domains_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domains () = { domains }
 end
@@ -183,21 +198,27 @@ module Cf_r2_jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Add_custom_domain_legacy_request = struct
   type t = { domain : string; zone_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_custom_domain_legacy_request"
-      (fun domain zone_id -> { domain; zone_id })
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "zoneId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_custom_domain_legacy_request"
+           (fun domain zone_id -> { domain; zone_id })
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "zoneId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain ~zone_id () = { domain; zone_id }
 end
@@ -206,11 +227,14 @@ module Custom_domain_legacy_response = struct
   type t = { domain : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_domain_legacy_response" (fun domain ->
-        { domain })
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_domain_legacy_response" (fun domain ->
+             { domain })
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain () = { domain }
 end
@@ -227,30 +251,34 @@ module List_custom_domains_response_domains_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_custom_domains_response_domains_item"
-      (fun ciphers domain enabled min_tls status zone_id zone_name ->
-        { ciphers; domain; enabled; min_tls; status; zone_id; zone_name })
-    |> Jsont.Object.mem "ciphers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ciphers)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "minTLS"
-         (Jsont.option Add_custom_domain_request_min_tls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_tls)
-    |> Jsont.Object.mem "status" Get_custom_domain_response_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "zoneId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.mem "zoneName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_custom_domains_response_domains_item"
+           (fun ciphers domain enabled min_tls status zone_id zone_name ->
+             { ciphers; domain; enabled; min_tls; status; zone_id; zone_name })
+        |> Jsont.Object.mem "ciphers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ciphers)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "minTLS"
+             (Jsont.option Add_custom_domain_request_min_tls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_tls)
+        |> Jsont.Object.mem "status" Get_custom_domain_response_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "zoneId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.mem "zoneName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ciphers ~domain ~enabled ?min_tls ~status ?zone_id ?zone_name () =
     { ciphers; domain; enabled; min_tls; status; zone_id; zone_name }
@@ -260,14 +288,16 @@ module List_custom_domains_response = struct
   type t = { domains : List_custom_domains_response_domains_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_custom_domains_response" (fun domains ->
-        { domains })
-    |> Jsont.Object.mem "domains"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_custom_domains_response_domains_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_custom_domains_response" (fun domains ->
+             { domains })
+        |> Jsont.Object.mem "domains"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_custom_domains_response_domains_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domains () = { domains }
 end
@@ -282,24 +312,29 @@ module Add_custom_domain_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_custom_domain_request"
-      (fun ciphers domain enabled min_tls zone_id ->
-        { ciphers; domain; enabled; min_tls; zone_id })
-    |> Jsont.Object.mem "ciphers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ciphers)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "minTLS"
-         (Jsont.option Add_custom_domain_request_min_tls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_tls)
-    |> Jsont.Object.mem "zoneId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_custom_domain_request"
+           (fun ciphers domain enabled min_tls zone_id ->
+             { ciphers; domain; enabled; min_tls; zone_id })
+        |> Jsont.Object.mem "ciphers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ciphers)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "minTLS"
+             (Jsont.option Add_custom_domain_request_min_tls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_tls)
+        |> Jsont.Object.mem "zoneId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ciphers ~domain ~enabled ?min_tls ~zone_id () =
     { ciphers; domain; enabled; min_tls; zone_id }
@@ -315,24 +350,29 @@ module Add_custom_domain_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_custom_domain_response"
-      (fun ciphers domain enabled min_tls zone_id ->
-        { ciphers; domain; enabled; min_tls; zone_id })
-    |> Jsont.Object.mem "ciphers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ciphers)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "minTLS"
-         (Jsont.option Add_custom_domain_request_min_tls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_tls)
-    |> Jsont.Object.mem "zoneId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_custom_domain_response"
+           (fun ciphers domain enabled min_tls zone_id ->
+             { ciphers; domain; enabled; min_tls; zone_id })
+        |> Jsont.Object.mem "ciphers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ciphers)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "minTLS"
+             (Jsont.option Add_custom_domain_request_min_tls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_tls)
+        |> Jsont.Object.mem "zoneId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ciphers ~domain ~enabled ?min_tls ~zone_id () =
     { ciphers; domain; enabled; min_tls; zone_id }
@@ -350,30 +390,34 @@ module Get_custom_domain_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_custom_domain_response"
-      (fun ciphers domain enabled min_tls status zone_id zone_name ->
-        { ciphers; domain; enabled; min_tls; status; zone_id; zone_name })
-    |> Jsont.Object.mem "ciphers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ciphers)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "minTLS"
-         (Jsont.option Add_custom_domain_request_min_tls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_tls)
-    |> Jsont.Object.mem "status" Get_custom_domain_response_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "zoneId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.mem "zoneName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_custom_domain_response"
+           (fun ciphers domain enabled min_tls status zone_id zone_name ->
+             { ciphers; domain; enabled; min_tls; status; zone_id; zone_name })
+        |> Jsont.Object.mem "ciphers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ciphers)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "minTLS"
+             (Jsont.option Add_custom_domain_request_min_tls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_tls)
+        |> Jsont.Object.mem "status" Get_custom_domain_response_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "zoneId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.mem "zoneName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ciphers ~domain ~enabled ?min_tls ~status ?zone_id ?zone_name () =
     { ciphers; domain; enabled; min_tls; status; zone_id; zone_name }
@@ -397,8 +441,10 @@ module Edit_custom_domain_request_min_tls = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Edit_custom_domain_request_min_tls" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Edit_custom_domain_request_min_tls" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Edit_custom_domain_request = struct
@@ -409,20 +455,22 @@ module Edit_custom_domain_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_custom_domain_request"
-      (fun ciphers enabled min_tls -> { ciphers; enabled; min_tls })
-    |> Jsont.Object.mem "ciphers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ciphers)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "minTLS"
-         (Jsont.option Edit_custom_domain_request_min_tls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_tls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_custom_domain_request"
+           (fun ciphers enabled min_tls -> { ciphers; enabled; min_tls })
+        |> Jsont.Object.mem "ciphers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ciphers)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "minTLS"
+             (Jsont.option Edit_custom_domain_request_min_tls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_tls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ciphers ?enabled ?min_tls () = { ciphers; enabled; min_tls }
 end
@@ -436,23 +484,26 @@ module Edit_custom_domain_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_custom_domain_response"
-      (fun ciphers domain enabled min_tls ->
-        { ciphers; domain; enabled; min_tls })
-    |> Jsont.Object.mem "ciphers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ciphers)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "minTLS"
-         (Jsont.option Add_custom_domain_request_min_tls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_tls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_custom_domain_response"
+           (fun ciphers domain enabled min_tls ->
+             { ciphers; domain; enabled; min_tls })
+        |> Jsont.Object.mem "ciphers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ciphers)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "minTLS"
+             (Jsont.option Add_custom_domain_request_min_tls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_tls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ciphers ~domain ?enabled ?min_tls () =
     { ciphers; domain; enabled; min_tls }
@@ -462,11 +513,14 @@ module Remove_custom_domain_response = struct
   type t = { domain : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Remove_custom_domain_response" (fun domain ->
-        { domain })
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Remove_custom_domain_response" (fun domain ->
+             { domain })
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain () = { domain }
 end

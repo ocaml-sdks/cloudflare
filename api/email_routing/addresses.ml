@@ -13,31 +13,33 @@ module Addresses = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Addresses"
-      (fun created email id modified tag verified ->
-        { created; email; id; modified; tag; verified })
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.mem "verified"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verified)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Addresses"
+           (fun created email id modified tag verified ->
+             { created; email; id; modified; tag; verified })
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.mem "verified"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verified)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created ?email ?id ?modified ?tag ?verified () =
     { created; email; id; modified; tag; verified }
@@ -50,18 +52,23 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_destination_address_properties = struct
   type t = { email : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_destination_address_properties" (fun email ->
-        { email })
-    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_destination_address_properties"
+           (fun email -> { email })
+        |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~email () = { email }
 end
@@ -80,20 +87,24 @@ module Update_destination_address_properties_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_destination_address_properties_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_destination_address_properties_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_destination_address_properties = struct
   type t = { status : Update_destination_address_properties_status.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_destination_address_properties"
-      (fun status -> { status })
-    |> Jsont.Object.mem "status"
-         Update_destination_address_properties_status.jsont ~enc:(fun (r : t) ->
-           r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_destination_address_properties"
+           (fun status -> { status })
+        |> Jsont.Object.mem "status"
+             Update_destination_address_properties_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status () = { status }
 end

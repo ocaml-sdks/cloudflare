@@ -6,14 +6,16 @@ module Image_keys = struct
   type t = { name : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Image_keys" (fun name value -> { name; value })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_keys" (fun name value -> { name; value })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?value () = { name; value }
 end
@@ -22,12 +24,14 @@ module Image_keys_response = struct
   type t = { keys : Image_keys.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Image_keys_response" (fun keys -> { keys })
-    |> Jsont.Object.mem "keys"
-         (Jsont.option (Jsont.list Image_keys.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_keys_response" (fun keys -> { keys })
+        |> Jsont.Object.mem "keys"
+             (Jsont.option (Jsont.list Image_keys.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?keys () = { keys }
 end

@@ -11,18 +11,22 @@ module Create_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response"
-      (fun content_type md5 sha1 sha256 -> { content_type; md5; sha1; sha256 })
-    |> Jsont.Object.mem "content_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "md5" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.md5)
-    |> Jsont.Object.mem "sha1" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha1)
-    |> Jsont.Object.mem "sha256" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha256)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response"
+           (fun content_type md5 sha1 sha256 ->
+             { content_type; md5; sha1; sha256 })
+        |> Jsont.Object.mem "content_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "md5" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.md5)
+        |> Jsont.Object.mem "sha1" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha1)
+        |> Jsont.Object.mem "sha256"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.sha256)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content_type ~md5 ~sha1 ~sha256 () =
     { content_type; md5; sha1; sha256 }

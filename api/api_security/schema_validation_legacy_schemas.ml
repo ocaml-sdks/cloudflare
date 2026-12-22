@@ -13,26 +13,29 @@ module Old_public_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Old_public_schema"
-      (fun created_at kind name schema_id source validation_enabled ->
-        { created_at; kind; name; schema_id; source; validation_enabled })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "schema_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.schema_id)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "validation_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Old_public_schema"
+           (fun created_at kind name schema_id source validation_enabled ->
+             { created_at; kind; name; schema_id; source; validation_enabled })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "schema_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.schema_id)
+        |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "validation_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~name ~schema_id ?source ?validation_enabled () =
     {
@@ -53,18 +56,20 @@ module Old_schema_upload_log_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Old_schema_upload_log_event"
-      (fun code locations message -> { code; locations; message })
-    |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "locations"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locations)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Old_schema_upload_log_event"
+           (fun code locations message -> { code; locations; message })
+        |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "locations"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locations)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~code ?locations ?message () = { code; locations; message }
 end
@@ -73,13 +78,15 @@ module Old_schema_upload_details_warnings_only = struct
   type t = { warnings : Old_schema_upload_log_event.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Old_schema_upload_details_warnings_only"
-      (fun warnings -> { warnings })
-    |> Jsont.Object.mem "warnings"
-         (Jsont.option (Jsont.list Old_schema_upload_log_event.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warnings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Old_schema_upload_details_warnings_only"
+           (fun warnings -> { warnings })
+        |> Jsont.Object.mem "warnings"
+             (Jsont.option (Jsont.list Old_schema_upload_log_event.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warnings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?warnings () = { warnings }
 end
@@ -91,15 +98,17 @@ module Old_schema_upload_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Old_schema_upload_response"
-      (fun schema upload_details -> { schema; upload_details })
-    |> Jsont.Object.mem "schema" Old_public_schema.jsont ~enc:(fun (r : t) ->
-        r.schema)
-    |> Jsont.Object.mem "upload_details"
-         (Jsont.option Old_schema_upload_details_warnings_only.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.upload_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Old_schema_upload_response"
+           (fun schema upload_details -> { schema; upload_details })
+        |> Jsont.Object.mem "schema" Old_public_schema.jsont
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.mem "upload_details"
+             (Jsont.option Old_schema_upload_details_warnings_only.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.upload_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~schema ?upload_details () = { schema; upload_details }
 end
@@ -108,12 +117,14 @@ module Set_validation_body = struct
   type t = { validation_enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_validation_body" (fun validation_enabled ->
-        { validation_enabled })
-    |> Jsont.Object.mem "validation_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_validation_body" (fun validation_enabled ->
+             { validation_enabled })
+        |> Jsont.Object.mem "validation_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?validation_enabled () = { validation_enabled }
 end
@@ -125,8 +136,10 @@ module Create_body_validation_enabled = struct
   let to_string = function True -> "true" | False -> "false" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_validation_enabled" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_validation_enabled" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body = struct

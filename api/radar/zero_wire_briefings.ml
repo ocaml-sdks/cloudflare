@@ -20,8 +20,10 @@ module Get_result_briefing_main_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_briefing_main_action" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_briefing_main_action" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_result_briefings_item = struct
@@ -41,74 +43,77 @@ module List_result_briefings_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_briefings_item"
-      (fun
-        cves
-        date_modified
-        date_published
-        last_reviewed
-        main_action
-        mitigation_available
-        recommended_action
-        risk
-        slug
-        summary
-        tags
-        title
-      ->
-        {
-          cves;
-          date_modified;
-          date_published;
-          last_reviewed;
-          main_action;
-          mitigation_available;
-          recommended_action;
-          risk;
-          slug;
-          summary;
-          tags;
-          title;
-        })
-    |> Jsont.Object.mem "cves"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.cves)
-    |> Jsont.Object.mem "dateModified"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_modified)
-    |> Jsont.Object.mem "datePublished"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_published)
-    |> Jsont.Object.mem "lastReviewed"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_reviewed)
-    |> Jsont.Object.mem "mainAction"
-         (Jsont.option Get_result_briefing_main_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.main_action)
-    |> Jsont.Object.mem "mitigationAvailable"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.mitigation_available)
-    |> Jsont.Object.mem "recommendedAction"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.recommended_action)
-    |> Jsont.Object.mem "risk" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.risk)
-    |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_briefings_item"
+           (fun
+             cves
+             date_modified
+             date_published
+             last_reviewed
+             main_action
+             mitigation_available
+             recommended_action
+             risk
+             slug
+             summary
+             tags
+             title
+           ->
+             {
+               cves;
+               date_modified;
+               date_published;
+               last_reviewed;
+               main_action;
+               mitigation_available;
+               recommended_action;
+               risk;
+               slug;
+               summary;
+               tags;
+               title;
+             })
+        |> Jsont.Object.mem "cves"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.cves)
+        |> Jsont.Object.mem "dateModified"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_modified)
+        |> Jsont.Object.mem "datePublished"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_published)
+        |> Jsont.Object.mem "lastReviewed"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_reviewed)
+        |> Jsont.Object.mem "mainAction"
+             (Jsont.option Get_result_briefing_main_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.main_action)
+        |> Jsont.Object.mem "mitigationAvailable"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.mitigation_available)
+        |> Jsont.Object.mem "recommendedAction"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.recommended_action)
+        |> Jsont.Object.mem "risk" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.risk)
+        |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "summary"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.summary)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cves ?date_modified ?date_published ?last_reviewed ?main_action
       ~mitigation_available ~recommended_action ~risk ~slug ~summary ~tags
@@ -133,16 +138,19 @@ module List_result = struct
   type t = { briefings : List_result_briefings_item.t list; total_count : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun briefings total_count ->
-        { briefings; total_count })
-    |> Jsont.Object.mem "briefings"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_briefings_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.briefings)
-    |> Jsont.Object.mem "totalCount" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun briefings total_count ->
+             { briefings; total_count })
+        |> Jsont.Object.mem "briefings"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_briefings_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.briefings)
+        |> Jsont.Object.mem "totalCount"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~briefings ~total_count () = { briefings; total_count }
 end
@@ -165,21 +173,25 @@ module List_main_action_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_main_action_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_main_action_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_result_briefing_blog_post = struct
   type t = { label : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing_blog_post" (fun label url ->
-        { label; url })
-    |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_briefing_blog_post"
+           (fun label url -> { label; url })
+        |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~label ~url () = { label; url }
 end
@@ -188,13 +200,15 @@ module Get_result_briefing_sources_item_links_item = struct
   type t = { label : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing_sources_item_links_item"
-      (fun label url -> { label; url })
-    |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_briefing_sources_item_links_item"
+           (fun label url -> { label; url })
+        |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~label ~url () = { label; url }
 end
@@ -206,17 +220,20 @@ module Get_result_briefing_product_coverage_call_to_action = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing_product_coverage_call_to_action"
-      (fun description links -> { description; links })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "links"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_briefing_sources_item_links_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_result_briefing_product_coverage_call_to_action"
+           (fun description links -> { description; links })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "links"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_briefing_sources_item_links_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~links () = { description; links }
 end
@@ -230,10 +247,12 @@ struct
   let to_string = function BLOCK -> "BLOCK" | LOG -> "LOG" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Get_result_briefing_product_coverage_mitigations_waf_rules_item_default_action"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Get_result_briefing_product_coverage_mitigations_waf_rules_item_default_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -245,10 +264,12 @@ struct
   let to_string = function FREE -> "FREE" | PAID -> "PAID" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Get_result_briefing_product_coverage_mitigations_waf_rules_item_plans_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Get_result_briefing_product_coverage_mitigations_waf_rules_item_plans_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result_briefing_product_coverage_mitigations_waf_rules_item = struct
@@ -266,30 +287,33 @@ module Get_result_briefing_product_coverage_mitigations_waf_rules_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_result_briefing_product_coverage_mitigations_waf_rules_item"
-      (fun cves default_action name plans ->
-        { cves; default_action; name; plans })
-    |> Jsont.Object.mem "cves"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.cves)
-    |> Jsont.Object.mem "defaultAction"
-         (Jsont.option
-            Get_result_briefing_product_coverage_mitigations_waf_rules_item_default_action
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_action)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "plans"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Get_result_briefing_product_coverage_mitigations_waf_rules_item_plans_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.plans)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Get_result_briefing_product_coverage_mitigations_waf_rules_item"
+           (fun cves default_action name plans ->
+             { cves; default_action; name; plans })
+        |> Jsont.Object.mem "cves"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.cves)
+        |> Jsont.Object.mem "defaultAction"
+             (Jsont.option
+                Get_result_briefing_product_coverage_mitigations_waf_rules_item_default_action
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_action)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "plans"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Get_result_briefing_product_coverage_mitigations_waf_rules_item_plans_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.plans)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cves ?default_action ~name ~plans () =
     { cves; default_action; name; plans }
@@ -302,17 +326,19 @@ module Get_result_briefing_product_coverage_mitigations_waf = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_result_briefing_product_coverage_mitigations_waf" (fun rules ->
-        { rules })
-    |> Jsont.Object.mem "rules"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Get_result_briefing_product_coverage_mitigations_waf_rules_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_result_briefing_product_coverage_mitigations_waf"
+           (fun rules -> { rules })
+        |> Jsont.Object.mem "rules"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Get_result_briefing_product_coverage_mitigations_waf_rules_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~rules () = { rules }
 end
@@ -323,14 +349,17 @@ module Get_result_briefing_product_coverage_mitigations = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing_product_coverage_mitigations"
-      (fun waf -> { waf })
-    |> Jsont.Object.mem "waf"
-         (Jsont.option
-            Get_result_briefing_product_coverage_mitigations_waf.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.waf)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_result_briefing_product_coverage_mitigations" (fun waf ->
+             { waf })
+        |> Jsont.Object.mem "waf"
+             (Jsont.option
+                Get_result_briefing_product_coverage_mitigations_waf.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.waf)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?waf () = { waf }
 end
@@ -344,20 +373,23 @@ module Get_result_briefing_product_coverage = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing_product_coverage"
-      (fun call_to_action mitigations text ->
-        { call_to_action; mitigations; text })
-    |> Jsont.Object.mem "callToAction"
-         (Jsont.option Get_result_briefing_product_coverage_call_to_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.call_to_action)
-    |> Jsont.Object.mem "mitigations"
-         Get_result_briefing_product_coverage_mitigations.jsont
-         ~enc:(fun (r : t) -> r.mitigations)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_briefing_product_coverage"
+           (fun call_to_action mitigations text ->
+             { call_to_action; mitigations; text })
+        |> Jsont.Object.mem "callToAction"
+             (Jsont.option
+                Get_result_briefing_product_coverage_call_to_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.call_to_action)
+        |> Jsont.Object.mem "mitigations"
+             Get_result_briefing_product_coverage_mitigations.jsont
+             ~enc:(fun (r : t) -> r.mitigations)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?call_to_action ~mitigations ?text () =
     { call_to_action; mitigations; text }
@@ -370,16 +402,19 @@ module Get_result_briefing_recommended_action_steps_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing_recommended_action_steps_item"
-      (fun links text -> { links; text })
-    |> Jsont.Object.mem "links"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_briefing_sources_item_links_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_result_briefing_recommended_action_steps_item"
+           (fun links text -> { links; text })
+        |> Jsont.Object.mem "links"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_briefing_sources_item_links_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~links ~text () = { links; text }
 end
@@ -392,21 +427,24 @@ module Get_result_briefing_recommended_action = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing_recommended_action"
-      (fun assessment_prompt description steps ->
-        { assessment_prompt; description; steps })
-    |> Jsont.Object.mem "assessmentPrompt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assessment_prompt)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "steps"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_briefing_recommended_action_steps_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.steps)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_briefing_recommended_action"
+           (fun assessment_prompt description steps ->
+             { assessment_prompt; description; steps })
+        |> Jsont.Object.mem "assessmentPrompt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assessment_prompt)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "steps"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Get_result_briefing_recommended_action_steps_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.steps)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?assessment_prompt ~description ~steps () =
     { assessment_prompt; description; steps }
@@ -420,19 +458,21 @@ module Get_result_briefing_sources_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing_sources_item"
-      (fun description links title -> { description; links; title })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "links"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_briefing_sources_item_links_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_briefing_sources_item"
+           (fun description links title -> { description; links; title })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "links"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_briefing_sources_item_links_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~links ~title () = { description; links; title }
 end
@@ -441,13 +481,15 @@ module Get_result_briefing_updates_item_links_item = struct
   type t = { text : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing_updates_item_links_item"
-      (fun text url -> { text; url })
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_briefing_updates_item_links_item"
+           (fun text url -> { text; url })
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~text ~url () = { text; url }
 end
@@ -460,20 +502,22 @@ module Get_result_briefing_updates_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing_updates_item"
-      (fun date links text -> { date; links; text })
-    |> Jsont.Object.mem "date"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "links"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_briefing_updates_item_links_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_briefing_updates_item"
+           (fun date links text -> { date; links; text })
+        |> Jsont.Object.mem "date"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "links"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_briefing_updates_item_links_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?date ~links ~text () = { date; links; text }
 end
@@ -502,115 +546,118 @@ module Get_result_briefing = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_briefing"
-      (fun
-        affected_deployments
-        blog_post
-        cves
-        date_modified
-        date_published
-        details
-        last_reviewed
-        main_action
-        mitigation_available
-        product_coverage
-        recommended_action
-        risk
-        service_status
-        slug
-        sources
-        summary
-        tags
-        title
-        updates
-      ->
-        {
-          affected_deployments;
-          blog_post;
-          cves;
-          date_modified;
-          date_published;
-          details;
-          last_reviewed;
-          main_action;
-          mitigation_available;
-          product_coverage;
-          recommended_action;
-          risk;
-          service_status;
-          slug;
-          sources;
-          summary;
-          tags;
-          title;
-          updates;
-        })
-    |> Jsont.Object.mem "affectedDeployments" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.affected_deployments)
-    |> Jsont.Object.mem "blogPost"
-         (Jsont.option Get_result_briefing_blog_post.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blog_post)
-    |> Jsont.Object.mem "cves"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.cves)
-    |> Jsont.Object.mem "dateModified"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_modified)
-    |> Jsont.Object.mem "datePublished"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_published)
-    |> Jsont.Object.mem "details" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.mem "lastReviewed"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_reviewed)
-    |> Jsont.Object.mem "mainAction"
-         (Jsont.option Get_result_briefing_main_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.main_action)
-    |> Jsont.Object.mem "mitigationAvailable"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.mitigation_available)
-    |> Jsont.Object.mem "productCoverage"
-         (Jsont.option Get_result_briefing_product_coverage.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product_coverage)
-    |> Jsont.Object.mem "recommendedAction"
-         Get_result_briefing_recommended_action.jsont ~enc:(fun (r : t) ->
-           r.recommended_action)
-    |> Jsont.Object.mem "risk" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.risk)
-    |> Jsont.Object.mem "serviceStatus" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_status)
-    |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "sources"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_briefing_sources_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.sources)
-    |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "updates"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_briefing_updates_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.updates)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_briefing"
+           (fun
+             affected_deployments
+             blog_post
+             cves
+             date_modified
+             date_published
+             details
+             last_reviewed
+             main_action
+             mitigation_available
+             product_coverage
+             recommended_action
+             risk
+             service_status
+             slug
+             sources
+             summary
+             tags
+             title
+             updates
+           ->
+             {
+               affected_deployments;
+               blog_post;
+               cves;
+               date_modified;
+               date_published;
+               details;
+               last_reviewed;
+               main_action;
+               mitigation_available;
+               product_coverage;
+               recommended_action;
+               risk;
+               service_status;
+               slug;
+               sources;
+               summary;
+               tags;
+               title;
+               updates;
+             })
+        |> Jsont.Object.mem "affectedDeployments" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.affected_deployments)
+        |> Jsont.Object.mem "blogPost"
+             (Jsont.option Get_result_briefing_blog_post.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blog_post)
+        |> Jsont.Object.mem "cves"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.cves)
+        |> Jsont.Object.mem "dateModified"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_modified)
+        |> Jsont.Object.mem "datePublished"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_published)
+        |> Jsont.Object.mem "details" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.details)
+        |> Jsont.Object.mem "lastReviewed"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_reviewed)
+        |> Jsont.Object.mem "mainAction"
+             (Jsont.option Get_result_briefing_main_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.main_action)
+        |> Jsont.Object.mem "mitigationAvailable"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.mitigation_available)
+        |> Jsont.Object.mem "productCoverage"
+             (Jsont.option Get_result_briefing_product_coverage.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product_coverage)
+        |> Jsont.Object.mem "recommendedAction"
+             Get_result_briefing_recommended_action.jsont ~enc:(fun (r : t) ->
+               r.recommended_action)
+        |> Jsont.Object.mem "risk" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.risk)
+        |> Jsont.Object.mem "serviceStatus" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_status)
+        |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "sources"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_briefing_sources_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.sources)
+        |> Jsont.Object.mem "summary"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.summary)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "updates"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_briefing_updates_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.updates)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?affected_deployments ?blog_post ~cves ?date_modified ?date_published
       ?details ?last_reviewed ?main_action ~mitigation_available
@@ -643,10 +690,12 @@ module Get_result = struct
   type t = { briefing : Get_result_briefing.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun briefing -> { briefing })
-    |> Jsont.Object.mem "briefing" Get_result_briefing.jsont
-         ~enc:(fun (r : t) -> r.briefing)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun briefing -> { briefing })
+        |> Jsont.Object.mem "briefing" Get_result_briefing.jsont
+             ~enc:(fun (r : t) -> r.briefing)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~briefing () = { briefing }
 end

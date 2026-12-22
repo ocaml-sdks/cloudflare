@@ -12,24 +12,28 @@ module Client_version = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Client_version"
-      (fun package_size package_url release_date release_notes version ->
-        { package_size; package_url; release_date; release_notes; version })
-    |> Jsont.Object.mem "package_size" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.package_size)
-    |> Jsont.Object.mem "package_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.package_url)
-    |> Jsont.Object.mem "release_date"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.release_date)
-    |> Jsont.Object.mem "release_notes" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.release_notes)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Client_version"
+           (fun package_size package_url release_date release_notes version ->
+             { package_size; package_url; release_date; release_notes; version })
+        |> Jsont.Object.mem "package_size"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.package_size)
+        |> Jsont.Object.mem "package_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.package_url)
+        |> Jsont.Object.mem "release_date"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.release_date)
+        |> Jsont.Object.mem "release_notes" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.release_notes)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?package_size ?package_url ~release_date ?release_notes ~version () =
     { package_size; package_url; release_date; release_notes; version }
@@ -42,8 +46,10 @@ module List_release_track = struct
   let to_string = function Ga -> "ga" | Beta -> "beta" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_release_track" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_release_track" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ~target_environment ~release_track ?page ?per_page () =

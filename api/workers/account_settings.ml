@@ -6,16 +6,18 @@ module Account_settings = struct
   type t = { default_usage_model : string option; green_compute : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_settings"
-      (fun default_usage_model green_compute ->
-        { default_usage_model; green_compute })
-    |> Jsont.Object.mem "default_usage_model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_usage_model)
-    |> Jsont.Object.mem "green_compute" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.green_compute)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_settings"
+           (fun default_usage_model green_compute ->
+             { default_usage_model; green_compute })
+        |> Jsont.Object.mem "default_usage_model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_usage_model)
+        |> Jsont.Object.mem "green_compute" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.green_compute)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_usage_model ?green_compute () =
     { default_usage_model; green_compute }

@@ -9,15 +9,18 @@ module K2_produce_record = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_produce_record" (fun content headers ->
-        { content; headers })
-    |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_produce_record" (fun content headers ->
+             { content; headers })
+        |> Jsont.Object.mem "content"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content ?headers () = { content; headers }
 end
@@ -26,12 +29,16 @@ module K2_produce_request = struct
   type t = { records : K2_produce_record.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_produce_request" (fun records -> { records })
-    |> Jsont.Object.mem "records"
-         (Cloudflare_runtime.lenient [] (Jsont.list K2_produce_record.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.records)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_produce_request" (fun records ->
+             { records })
+        |> Jsont.Object.mem "records"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list K2_produce_record.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.records)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~records () = { records }
 end

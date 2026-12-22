@@ -31,23 +31,27 @@ module Action_log_entry_operation = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Action_log_entry_operation" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Action_log_entry_operation" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Action_log_entry_properties = struct
   type t = { folder : string option; requested_by : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Action_log_entry_properties"
-      (fun folder requested_by -> { folder; requested_by })
-    |> Jsont.Object.mem "folder" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.folder)
-    |> Jsont.Object.mem "requested_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Action_log_entry_properties"
+           (fun folder requested_by -> { folder; requested_by })
+        |> Jsont.Object.mem "folder" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.folder)
+        |> Jsont.Object.mem "requested_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?folder ?requested_by () = { folder; requested_by }
 end
@@ -62,26 +66,34 @@ module Action_log_entry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Action_log_entry"
-      (fun completed_at completed_timestamp operation properties status ->
-        { completed_at; completed_timestamp; operation; properties; status })
-    |> Jsont.Object.mem "completed_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.mem "completed_timestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_timestamp)
-    |> Jsont.Object.mem "operation" Action_log_entry_operation.jsont
-         ~enc:(fun (r : t) -> r.operation)
-    |> Jsont.Object.mem "properties"
-         (Jsont.option Action_log_entry_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Action_log_entry"
+           (fun completed_at completed_timestamp operation properties status ->
+             {
+               completed_at;
+               completed_timestamp;
+               operation;
+               properties;
+               status;
+             })
+        |> Jsont.Object.mem "completed_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_at)
+        |> Jsont.Object.mem "completed_timestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_timestamp)
+        |> Jsont.Object.mem "operation" Action_log_entry_operation.jsont
+             ~enc:(fun (r : t) -> r.operation)
+        |> Jsont.Object.mem "properties"
+             (Jsont.option Action_log_entry_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?completed_at ?completed_timestamp ~operation ?properties ?status ()
       =
@@ -132,8 +144,10 @@ module Message_delivery_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Message_delivery_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Message_delivery_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Message_delivery_status = struct
@@ -171,8 +185,10 @@ module Message_delivery_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Message_delivery_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Message_delivery_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Disposition_label = struct
@@ -216,8 +232,10 @@ module Disposition_label = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Disposition_label" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Disposition_label" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Message_details_findings_item = struct
@@ -234,47 +252,59 @@ module Message_details_findings_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_details_findings_item"
-      (fun attachment detail detection field name portion reason score value ->
-        {
-          attachment;
-          detail;
-          detection;
-          field;
-          name;
-          portion;
-          reason;
-          score;
-          value;
-        })
-    |> Jsont.Object.mem "attachment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attachment)
-    |> Jsont.Object.mem "detail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.detail)
-    |> Jsont.Object.mem "detection" (Jsont.option Disposition_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.detection)
-    |> Jsont.Object.mem "field" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "portion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.portion)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.score)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_details_findings_item"
+           (fun
+             attachment
+             detail
+             detection
+             field
+             name
+             portion
+             reason
+             score
+             value
+           ->
+             {
+               attachment;
+               detail;
+               detection;
+               field;
+               name;
+               portion;
+               reason;
+               score;
+               value;
+             })
+        |> Jsont.Object.mem "attachment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attachment)
+        |> Jsont.Object.mem "detail" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.detail)
+        |> Jsont.Object.mem "detection" (Jsont.option Disposition_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.detection)
+        |> Jsont.Object.mem "field" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "portion" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.portion)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.score)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attachment ?detail ?detection ?field ?name ?portion ?reason ?score
       ?value () =
@@ -309,8 +339,10 @@ module Message_details_post_delivery_operations_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Message_details_post_delivery_operations_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Message_details_post_delivery_operations_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Message_details_properties_allowlisted_pattern_type = struct
@@ -348,8 +380,10 @@ module Message_details_properties_allowlisted_pattern_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Message_details_properties_allowlisted_pattern_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Message_details_properties_allowlisted_pattern_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Message_details_properties_whitelisted_pattern_type = struct
@@ -387,8 +421,10 @@ module Message_details_properties_whitelisted_pattern_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Message_details_properties_whitelisted_pattern_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Message_details_properties_whitelisted_pattern_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Message_details_properties = struct
@@ -403,39 +439,43 @@ module Message_details_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_details_properties"
-      (fun
-        allowlisted_pattern
-        allowlisted_pattern_type
-        blocklisted_message
-        blocklisted_pattern
-        whitelisted_pattern_type
-      ->
-        {
-          allowlisted_pattern;
-          allowlisted_pattern_type;
-          blocklisted_message;
-          blocklisted_pattern;
-          whitelisted_pattern_type;
-        })
-    |> Jsont.Object.mem "allowlisted_pattern" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowlisted_pattern)
-    |> Jsont.Object.mem "allowlisted_pattern_type"
-         (Jsont.option Message_details_properties_allowlisted_pattern_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowlisted_pattern_type)
-    |> Jsont.Object.mem "blocklisted_message" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocklisted_message)
-    |> Jsont.Object.mem "blocklisted_pattern" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocklisted_pattern)
-    |> Jsont.Object.mem "whitelisted_pattern_type"
-         (Jsont.option Message_details_properties_whitelisted_pattern_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.whitelisted_pattern_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_details_properties"
+           (fun
+             allowlisted_pattern
+             allowlisted_pattern_type
+             blocklisted_message
+             blocklisted_pattern
+             whitelisted_pattern_type
+           ->
+             {
+               allowlisted_pattern;
+               allowlisted_pattern_type;
+               blocklisted_message;
+               blocklisted_pattern;
+               whitelisted_pattern_type;
+             })
+        |> Jsont.Object.mem "allowlisted_pattern" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowlisted_pattern)
+        |> Jsont.Object.mem "allowlisted_pattern_type"
+             (Jsont.option
+                Message_details_properties_allowlisted_pattern_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowlisted_pattern_type)
+        |> Jsont.Object.mem "blocklisted_message" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocklisted_message)
+        |> Jsont.Object.mem "blocklisted_pattern" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocklisted_pattern)
+        |> Jsont.Object.mem "whitelisted_pattern_type"
+             (Jsont.option
+                Message_details_properties_whitelisted_pattern_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.whitelisted_pattern_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowlisted_pattern ?allowlisted_pattern_type ?blocklisted_message
       ?blocklisted_pattern ?whitelisted_pattern_type () =
@@ -468,8 +508,10 @@ module Validation_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Validation_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Validation_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Validation = struct
@@ -481,21 +523,23 @@ module Validation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Validation" (fun comment dkim dmarc spf ->
-        { comment; dkim; dmarc; spf })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "dkim" (Jsont.option Validation_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dkim)
-    |> Jsont.Object.mem "dmarc" (Jsont.option Validation_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dmarc)
-    |> Jsont.Object.mem "spf" (Jsont.option Validation_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spf)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Validation" (fun comment dkim dmarc spf ->
+             { comment; dkim; dmarc; spf })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "dkim" (Jsont.option Validation_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dkim)
+        |> Jsont.Object.mem "dmarc" (Jsont.option Validation_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dmarc)
+        |> Jsont.Object.mem "spf" (Jsont.option Validation_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spf)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ?dkim ?dmarc ?spf () = { comment; dkim; dmarc; spf }
 end
@@ -507,25 +551,29 @@ module Message_details_validation = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "comment"; "dkim"; "dmarc"; "spf" ], []))
-            Validation.jsont
-            (fun x -> Validation x);
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-        ]
-    in
-    let enc = function
-      | Validation x -> Cloudflare_runtime.Untagged.encode Validation.jsont x
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Message_details_validation" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "comment"; "dkim"; "dmarc"; "spf" ], []))
+                 Validation.jsont
+                 (fun x -> Validation x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+                   Json x);
+             ]
+         in
+         let enc = function
+           | Validation x ->
+               Cloudflare_runtime.Untagged.encode Validation.jsont x
+           | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Message_details_validation" ~dec ~enc Jsont.json))
 end
 
 module Message_details = struct
@@ -569,200 +617,203 @@ module Message_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_details"
-      (fun
-        action_log
-        alert_id
-        client_recipients
-        delivery_mode
-        delivery_status
-        detection_reasons
-        edf_hash
-        envelope_from
-        envelope_to
-        final_disposition
-        findings
-        from
-        from_name
-        htmltext_structure_hash
-        id
-        is_phish_submission
-        is_quarantined
-        message_id
-        post_delivery_operations
-        postfix_id
-        postfix_id_outbound
-        properties
-        replyto
-        scanned_at
-        sent_at
-        sent_date
-        smtp_helo_server_ip
-        smtp_previous_hop_ip
-        subject
-        threat_categories
-        to_
-        to_name
-        ts
-        validation
-        x_originating_ip
-      ->
-        {
-          action_log;
-          alert_id;
-          client_recipients;
-          delivery_mode;
-          delivery_status;
-          detection_reasons;
-          edf_hash;
-          envelope_from;
-          envelope_to;
-          final_disposition;
-          findings;
-          from;
-          from_name;
-          htmltext_structure_hash;
-          id;
-          is_phish_submission;
-          is_quarantined;
-          message_id;
-          post_delivery_operations;
-          postfix_id;
-          postfix_id_outbound;
-          properties;
-          replyto;
-          scanned_at;
-          sent_at;
-          sent_date;
-          smtp_helo_server_ip;
-          smtp_previous_hop_ip;
-          subject;
-          threat_categories;
-          to_;
-          to_name;
-          ts;
-          validation;
-          x_originating_ip;
-        })
-    |> Jsont.Object.mem "action_log"
-         (Cloudflare_runtime.lenient [] (Jsont.list Action_log_entry.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.action_log)
-    |> Jsont.Object.mem "alert_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alert_id)
-    |> Jsont.Object.mem "client_recipients"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.client_recipients)
-    |> Jsont.Object.mem "delivery_mode"
-         (Jsont.option Message_delivery_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivery_mode)
-    |> Jsont.Object.mem "delivery_status"
-         (Jsont.option (Jsont.list Message_delivery_status.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivery_status)
-    |> Jsont.Object.mem "detection_reasons"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.detection_reasons)
-    |> Jsont.Object.mem "edf_hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.edf_hash)
-    |> Jsont.Object.mem "envelope_from" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.envelope_from)
-    |> Jsont.Object.mem "envelope_to"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.envelope_to)
-    |> Jsont.Object.mem "final_disposition"
-         (Jsont.option Disposition_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.final_disposition)
-    |> Jsont.Object.mem "findings"
-         (Jsont.option (Jsont.list Message_details_findings_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.findings)
-    |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "from_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.from_name)
-    |> Jsont.Object.mem "htmltext_structure_hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.htmltext_structure_hash)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_phish_submission"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_phish_submission)
-    |> Jsont.Object.mem "is_quarantined"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_quarantined)
-    |> Jsont.Object.mem "message_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message_id)
-    |> Jsont.Object.mem "post_delivery_operations"
-         (Jsont.option
-            (Jsont.list Message_details_post_delivery_operations_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.post_delivery_operations)
-    |> Jsont.Object.mem "postfix_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.postfix_id)
-    |> Jsont.Object.mem "postfix_id_outbound" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.postfix_id_outbound)
-    |> Jsont.Object.mem "properties" Message_details_properties.jsont
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "replyto" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replyto)
-    |> Jsont.Object.mem "scanned_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scanned_at)
-    |> Jsont.Object.mem "sent_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sent_at)
-    |> Jsont.Object.mem "sent_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sent_date)
-    |> Jsont.Object.mem "smtp_helo_server_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.smtp_helo_server_ip)
-    |> Jsont.Object.mem "smtp_previous_hop_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.smtp_previous_hop_ip)
-    |> Jsont.Object.mem "subject" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subject)
-    |> Jsont.Object.mem "threat_categories"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.threat_categories)
-    |> Jsont.Object.mem "to"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.mem "to_name"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.to_name)
-    |> Jsont.Object.mem "ts" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ts)
-    |> Jsont.Object.mem "validation"
-         (Jsont.option Message_details_validation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation)
-    |> Jsont.Object.mem "x_originating_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x_originating_ip)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_details"
+           (fun
+             action_log
+             alert_id
+             client_recipients
+             delivery_mode
+             delivery_status
+             detection_reasons
+             edf_hash
+             envelope_from
+             envelope_to
+             final_disposition
+             findings
+             from
+             from_name
+             htmltext_structure_hash
+             id
+             is_phish_submission
+             is_quarantined
+             message_id
+             post_delivery_operations
+             postfix_id
+             postfix_id_outbound
+             properties
+             replyto
+             scanned_at
+             sent_at
+             sent_date
+             smtp_helo_server_ip
+             smtp_previous_hop_ip
+             subject
+             threat_categories
+             to_
+             to_name
+             ts
+             validation
+             x_originating_ip
+           ->
+             {
+               action_log;
+               alert_id;
+               client_recipients;
+               delivery_mode;
+               delivery_status;
+               detection_reasons;
+               edf_hash;
+               envelope_from;
+               envelope_to;
+               final_disposition;
+               findings;
+               from;
+               from_name;
+               htmltext_structure_hash;
+               id;
+               is_phish_submission;
+               is_quarantined;
+               message_id;
+               post_delivery_operations;
+               postfix_id;
+               postfix_id_outbound;
+               properties;
+               replyto;
+               scanned_at;
+               sent_at;
+               sent_date;
+               smtp_helo_server_ip;
+               smtp_previous_hop_ip;
+               subject;
+               threat_categories;
+               to_;
+               to_name;
+               ts;
+               validation;
+               x_originating_ip;
+             })
+        |> Jsont.Object.mem "action_log"
+             (Cloudflare_runtime.lenient [] (Jsont.list Action_log_entry.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.action_log)
+        |> Jsont.Object.mem "alert_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alert_id)
+        |> Jsont.Object.mem "client_recipients"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.client_recipients)
+        |> Jsont.Object.mem "delivery_mode"
+             (Jsont.option Message_delivery_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivery_mode)
+        |> Jsont.Object.mem "delivery_status"
+             (Jsont.option (Jsont.list Message_delivery_status.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivery_status)
+        |> Jsont.Object.mem "detection_reasons"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.detection_reasons)
+        |> Jsont.Object.mem "edf_hash" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.edf_hash)
+        |> Jsont.Object.mem "envelope_from" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.envelope_from)
+        |> Jsont.Object.mem "envelope_to"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.envelope_to)
+        |> Jsont.Object.mem "final_disposition"
+             (Jsont.option Disposition_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.final_disposition)
+        |> Jsont.Object.mem "findings"
+             (Jsont.option (Jsont.list Message_details_findings_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.findings)
+        |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.mem "from_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.from_name)
+        |> Jsont.Object.mem "htmltext_structure_hash"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.htmltext_structure_hash)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_phish_submission"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_phish_submission)
+        |> Jsont.Object.mem "is_quarantined"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_quarantined)
+        |> Jsont.Object.mem "message_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message_id)
+        |> Jsont.Object.mem "post_delivery_operations"
+             (Jsont.option
+                (Jsont.list Message_details_post_delivery_operations_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.post_delivery_operations)
+        |> Jsont.Object.mem "postfix_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.postfix_id)
+        |> Jsont.Object.mem "postfix_id_outbound" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.postfix_id_outbound)
+        |> Jsont.Object.mem "properties" Message_details_properties.jsont
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "replyto" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replyto)
+        |> Jsont.Object.mem "scanned_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scanned_at)
+        |> Jsont.Object.mem "sent_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sent_at)
+        |> Jsont.Object.mem "sent_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sent_date)
+        |> Jsont.Object.mem "smtp_helo_server_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.smtp_helo_server_ip)
+        |> Jsont.Object.mem "smtp_previous_hop_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.smtp_previous_hop_ip)
+        |> Jsont.Object.mem "subject" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subject)
+        |> Jsont.Object.mem "threat_categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.threat_categories)
+        |> Jsont.Object.mem "to"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.to_)
+        |> Jsont.Object.mem "to_name"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.to_name)
+        |> Jsont.Object.mem "ts" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ts)
+        |> Jsont.Object.mem "validation"
+             (Jsont.option Message_details_validation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation)
+        |> Jsont.Object.mem "x_originating_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x_originating_ip)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action_log ?alert_id ~client_recipients ?delivery_mode
       ?delivery_status ~detection_reasons ?edf_hash ?envelope_from ?envelope_to
@@ -840,8 +891,10 @@ module List_final_disposition = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_final_disposition" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_final_disposition" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_message_action = struct
@@ -860,8 +913,10 @@ module List_message_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_message_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_message_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Mailbox_destination = struct
@@ -890,8 +945,10 @@ module Mailbox_destination = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Mailbox_destination" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Mailbox_destination" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Move_body = struct
@@ -903,24 +960,26 @@ module Move_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Move_body"
-      (fun destination expected_disposition ids postfix_ids ->
-        { destination; expected_disposition; ids; postfix_ids })
-    |> Jsont.Object.mem "destination" Mailbox_destination.jsont
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "expected_disposition"
-         (Cloudflare_runtime.nullable Disposition_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expected_disposition)
-    |> Jsont.Object.mem "ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ids)
-    |> Jsont.Object.mem "postfix_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.postfix_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Move_body"
+           (fun destination expected_disposition ids postfix_ids ->
+             { destination; expected_disposition; ids; postfix_ids })
+        |> Jsont.Object.mem "destination" Mailbox_destination.jsont
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "expected_disposition"
+             (Cloudflare_runtime.nullable Disposition_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expected_disposition)
+        |> Jsont.Object.mem "ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ids)
+        |> Jsont.Object.mem "postfix_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.postfix_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination ?expected_disposition ~ids ?postfix_ids () =
     {
@@ -946,58 +1005,61 @@ module Move_response_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Move_response_item"
-      (fun
-        completed_at
-        completed_timestamp
-        destination
-        item_count
-        message_id
-        operation
-        recipient
-        status
-        success
-      ->
-        {
-          completed_at;
-          completed_timestamp;
-          destination;
-          item_count;
-          message_id;
-          operation;
-          recipient;
-          status;
-          success;
-        })
-    |> Jsont.Object.mem "completed_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.mem "completed_timestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_timestamp)
-    |> Jsont.Object.mem "destination" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "item_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.item_count)
-    |> Jsont.Object.mem "message_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message_id)
-    |> Jsont.Object.mem "operation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.operation)
-    |> Jsont.Object.mem "recipient" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recipient)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Move_response_item"
+           (fun
+             completed_at
+             completed_timestamp
+             destination
+             item_count
+             message_id
+             operation
+             recipient
+             status
+             success
+           ->
+             {
+               completed_at;
+               completed_timestamp;
+               destination;
+               item_count;
+               message_id;
+               operation;
+               recipient;
+               status;
+               success;
+             })
+        |> Jsont.Object.mem "completed_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_at)
+        |> Jsont.Object.mem "completed_timestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_timestamp)
+        |> Jsont.Object.mem "destination" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "item_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.item_count)
+        |> Jsont.Object.mem "message_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message_id)
+        |> Jsont.Object.mem "operation" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.operation)
+        |> Jsont.Object.mem "recipient" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recipient)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?completed_at ?completed_timestamp ?destination ?item_count
       ?message_id ?operation ?recipient ?status ~success () =
@@ -1018,12 +1080,14 @@ module Release_body = struct
   type t = { ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Release_body" (fun ids -> { ids })
-    |> Jsont.Object.mem "ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Release_body" (fun ids -> { ids })
+        |> Jsont.Object.mem "ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ids () = { ids }
 end
@@ -1038,27 +1102,29 @@ module Release_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Release_response"
-      (fun delivered failed id postfix_id undelivered ->
-        { delivered; failed; id; postfix_id; undelivered })
-    |> Jsont.Object.mem "delivered"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivered)
-    |> Jsont.Object.mem "failed"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failed)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "postfix_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.postfix_id)
-    |> Jsont.Object.mem "undelivered"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.undelivered)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Release_response"
+           (fun delivered failed id postfix_id undelivered ->
+             { delivered; failed; id; postfix_id; undelivered })
+        |> Jsont.Object.mem "delivered"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivered)
+        |> Jsont.Object.mem "failed"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failed)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "postfix_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.postfix_id)
+        |> Jsont.Object.mem "undelivered"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.undelivered)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?delivered ?failed ~id ?postfix_id ?undelivered () =
     { delivered; failed; id; postfix_id; undelivered }

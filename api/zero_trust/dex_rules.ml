@@ -16,8 +16,10 @@ module Device_dex_test_schemas_data_kind = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Device_dex_test_schemas_data_kind" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Device_dex_test_schemas_data_kind" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Device_dex_test_schemas_data = struct
@@ -28,16 +30,18 @@ module Device_dex_test_schemas_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Device_dex_test_schemas_data"
-      (fun host kind method_ -> { host; kind; method_ })
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "kind" Device_dex_test_schemas_data_kind.jsont
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "method" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Device_dex_test_schemas_data"
+           (fun host kind method_ -> { host; kind; method_ })
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "kind" Device_dex_test_schemas_data_kind.jsont
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "method" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.method_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~host ~kind ?method_ () = { host; kind; method_ }
 end
@@ -51,17 +55,21 @@ module Dex_targeted_test = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dex_targeted_test" (fun data enabled name test_id ->
-        { data; enabled; name; test_id })
-    |> Jsont.Object.mem "data" Device_dex_test_schemas_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "test_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.test_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dex_targeted_test"
+           (fun data enabled name test_id -> { data; enabled; name; test_id })
+        |> Jsont.Object.mem "data" Device_dex_test_schemas_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "test_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.test_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ~enabled ~name ~test_id () = { data; enabled; name; test_id }
 end
@@ -78,37 +86,40 @@ module Dex_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dex_rule"
-      (fun created_at description id match_ name targeted_tests updated_at ->
-        {
-          created_at;
-          description;
-          id;
-          match_;
-          name;
-          targeted_tests;
-          updated_at;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "match" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.match_)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "targeted_tests"
-         (Jsont.option (Jsont.list Dex_targeted_test.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.targeted_tests)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dex_rule"
+           (fun
+             created_at description id match_ name targeted_tests updated_at ->
+             {
+               created_at;
+               description;
+               id;
+               match_;
+               name;
+               targeted_tests;
+               updated_at;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "match" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.match_)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "targeted_tests"
+             (Jsont.option (Jsont.list Dex_targeted_test.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.targeted_tests)
+        |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ?description ~id ~match_ ~name ?targeted_tests
       ?updated_at () =
@@ -119,12 +130,14 @@ module List_rules_response = struct
   type t = { rules : Dex_rule.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_rules_response" (fun rules -> { rules })
-    |> Jsont.Object.mem "rules"
-         (Jsont.option (Jsont.list Dex_rule.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_rules_response" (fun rules -> { rules })
+        |> Jsont.Object.mem "rules"
+             (Jsont.option (Jsont.list Dex_rule.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?rules () = { rules }
 end
@@ -136,7 +149,10 @@ module List_sort_order = struct
   let to_string = function ASC -> "ASC" | DESC -> "DESC" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_sort_by = struct
@@ -155,23 +171,28 @@ module List_sort_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_rule_body = struct
   type t = { description : string option; match_ : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_rule_body" (fun description match_ name ->
-        { description; match_; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "match" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.match_)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_rule_body"
+           (fun description match_ name -> { description; match_; name })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "match" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.match_)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~match_ ~name () = { description; match_; name }
 end
@@ -184,18 +205,20 @@ module Patch_rule_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Patch_rule_body" (fun description match_ name ->
-        { description; match_; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "match" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Patch_rule_body"
+           (fun description match_ name -> { description; match_; name })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "match" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?match_ ?name () = { description; match_; name }
 end

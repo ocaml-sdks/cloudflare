@@ -12,25 +12,27 @@ module Instant_logs_job = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instant_logs_job"
-      (fun destination_conf fields filter sample session_id ->
-        { destination_conf; fields; filter; sample; session_id })
-    |> Jsont.Object.mem "destination_conf" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_conf)
-    |> Jsont.Object.mem "fields" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "sample" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sample)
-    |> Jsont.Object.mem "session_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instant_logs_job"
+           (fun destination_conf fields filter sample session_id ->
+             { destination_conf; fields; filter; sample; session_id })
+        |> Jsont.Object.mem "destination_conf" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_conf)
+        |> Jsont.Object.mem "fields" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "sample" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sample)
+        |> Jsont.Object.mem "session_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?destination_conf ?fields ?filter ?sample ?session_id () =
     { destination_conf; fields; filter; sample; session_id }
@@ -44,18 +46,20 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun fields filter sample ->
-        { fields; filter; sample })
-    |> Jsont.Object.mem "fields" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "sample" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sample)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun fields filter sample ->
+             { fields; filter; sample })
+        |> Jsont.Object.mem "fields" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "sample" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sample)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fields ?filter ?sample () = { fields; filter; sample }
 end

@@ -9,7 +9,10 @@ module List_sort_order = struct
   let to_string = function ASC -> "ASC" | DESC -> "DESC" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_sort_by = struct
@@ -26,7 +29,10 @@ module List_sort_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_view = struct
@@ -43,7 +49,9 @@ module List_view = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_view" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_view" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let list ~account_id ~app_id ~session_id ?search ?page_no ?per_page ?sort_order

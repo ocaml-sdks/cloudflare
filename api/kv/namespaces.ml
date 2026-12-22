@@ -18,7 +18,10 @@ module Jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Jurisdiction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Jurisdiction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Namespace = struct
@@ -31,23 +34,25 @@ module Namespace = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Namespace"
-      (fun id jurisdiction mode supports_url_encoding title ->
-        { id; jurisdiction; mode; supports_url_encoding; title })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "supports_url_encoding" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.supports_url_encoding)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Namespace"
+           (fun id jurisdiction mode supports_url_encoding title ->
+             { id; jurisdiction; mode; supports_url_encoding; title })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "supports_url_encoding" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.supports_url_encoding)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(id = "") ?jurisdiction ?mode ?supports_url_encoding ~title () =
     { id; jurisdiction; mode; supports_url_encoding; title }
@@ -60,7 +65,9 @@ module List_order = struct
   let to_string = function Id -> "id" | Title -> "title" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -70,7 +77,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_namespace_body = struct
@@ -81,17 +91,19 @@ module Create_namespace_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_namespace_body"
-      (fun jurisdiction mode title -> { jurisdiction; mode; title })
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_namespace_body"
+           (fun jurisdiction mode title -> { jurisdiction; mode; title })
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?jurisdiction ?mode ~title () = { jurisdiction; mode; title }
 end
@@ -100,11 +112,13 @@ module Create_rename_namespace_body = struct
   type t = { title : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_rename_namespace_body" (fun title ->
-        { title })
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_rename_namespace_body" (fun title ->
+             { title })
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~title () = { title }
 end

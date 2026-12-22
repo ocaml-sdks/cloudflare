@@ -31,8 +31,10 @@ module Mitigated_entity_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Mitigated_entity_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Mitigated_entity_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Mitigation_status = struct
@@ -61,8 +63,10 @@ module Mitigation_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Mitigation_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Mitigation_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Mitigation_list_item = struct
@@ -77,43 +81,46 @@ module Mitigation_list_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mitigation_list_item"
-      (fun
-        effective_date
-        entity_id
-        entity_type
-        id
-        scheduled_removal_date
-        status
-        type_
-      ->
-        {
-          effective_date;
-          entity_id;
-          entity_type;
-          id;
-          scheduled_removal_date;
-          status;
-          type_;
-        })
-    |> Jsont.Object.mem "effective_date"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.effective_date)
-    |> Jsont.Object.mem "entity_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.entity_id)
-    |> Jsont.Object.mem "entity_type" Mitigated_entity_type.jsont
-         ~enc:(fun (r : t) -> r.entity_type)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "scheduled_removal_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheduled_removal_date)
-    |> Jsont.Object.mem "status" Mitigation_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mitigation_list_item"
+           (fun
+             effective_date
+             entity_id
+             entity_type
+             id
+             scheduled_removal_date
+             status
+             type_
+           ->
+             {
+               effective_date;
+               entity_id;
+               entity_type;
+               id;
+               scheduled_removal_date;
+               status;
+               type_;
+             })
+        |> Jsont.Object.mem "effective_date"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.effective_date)
+        |> Jsont.Object.mem "entity_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.entity_id)
+        |> Jsont.Object.mem "entity_type" Mitigated_entity_type.jsont
+             ~enc:(fun (r : t) -> r.entity_type)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "scheduled_removal_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduled_removal_date)
+        |> Jsont.Object.mem "status" Mitigation_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~effective_date ~entity_id ~entity_type ~id ?scheduled_removal_date
       ~status ~type_ () =
@@ -132,12 +139,16 @@ module List_result = struct
   type t = { mitigations : Mitigation_list_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun mitigations -> { mitigations })
-    |> Jsont.Object.mem "mitigations"
-         (Cloudflare_runtime.lenient [] (Jsont.list Mitigation_list_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.mitigations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun mitigations ->
+             { mitigations })
+        |> Jsont.Object.mem "mitigations"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Mitigation_list_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.mitigations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~mitigations () = { mitigations }
 end
@@ -177,7 +188,9 @@ module List_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Mitigation_appeal_request = struct

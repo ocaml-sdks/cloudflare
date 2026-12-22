@@ -6,13 +6,15 @@ module Deployment_log_data_item = struct
   type t = { line : string; ts : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deployment_log_data_item" (fun line ts ->
-        { line; ts })
-    |> Jsont.Object.mem "line" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.line)
-    |> Jsont.Object.mem "ts" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deployment_log_data_item" (fun line ts ->
+             { line; ts })
+        |> Jsont.Object.mem "line" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.line)
+        |> Jsont.Object.mem "ts" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(line = "") ?(ts = "") () = { line; ts }
 end
@@ -25,20 +27,22 @@ module Deployment_log = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deployment_log"
-      (fun data includes_container_logs total ->
-        { data; includes_container_logs; total })
-    |> Jsont.Object.mem "data"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Deployment_log_data_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "includes_container_logs"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.includes_container_logs)
-    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deployment_log"
+           (fun data includes_container_logs total ->
+             { data; includes_container_logs; total })
+        |> Jsont.Object.mem "data"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Deployment_log_data_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "includes_container_logs"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.includes_container_logs)
+        |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ?(includes_container_logs = false) ?(total = 0) () =
     { data; includes_container_logs; total }

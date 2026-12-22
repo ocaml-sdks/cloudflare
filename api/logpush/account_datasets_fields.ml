@@ -16,8 +16,10 @@ module Get_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Dataset = struct
@@ -147,7 +149,9 @@ module Dataset = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dataset" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dataset" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let get ~account_or_zone ~account_or_zone_id ~dataset_id () =

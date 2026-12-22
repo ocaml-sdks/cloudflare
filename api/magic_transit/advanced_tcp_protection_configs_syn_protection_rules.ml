@@ -16,55 +16,57 @@ module Syn_protection_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Syn_protection_rule"
-      (fun
-        burst_sensitivity
-        created_on
-        id
-        mitigation_type
-        mode
-        modified_on
-        name
-        rate_sensitivity
-        scope
-      ->
-        {
-          burst_sensitivity;
-          created_on;
-          id;
-          mitigation_type;
-          mode;
-          modified_on;
-          name;
-          rate_sensitivity;
-          scope;
-        })
-    |> Jsont.Object.mem "burst_sensitivity"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.burst_sensitivity)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "mitigation_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.mitigation_type)
-    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "rate_sensitivity"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rate_sensitivity)
-    |> Jsont.Object.mem "scope" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Syn_protection_rule"
+           (fun
+             burst_sensitivity
+             created_on
+             id
+             mitigation_type
+             mode
+             modified_on
+             name
+             rate_sensitivity
+             scope
+           ->
+             {
+               burst_sensitivity;
+               created_on;
+               id;
+               mitigation_type;
+               mode;
+               modified_on;
+               name;
+               rate_sensitivity;
+               scope;
+             })
+        |> Jsont.Object.mem "burst_sensitivity"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.burst_sensitivity)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "mitigation_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.mitigation_type)
+        |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "rate_sensitivity"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rate_sensitivity)
+        |> Jsont.Object.mem "scope" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~burst_sensitivity ?created_on ~id ~mitigation_type ~mode
       ?modified_on ~name ~rate_sensitivity ~scope () =
@@ -92,32 +94,41 @@ module New_syn_protection_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"New_syn_protection_rule"
-      (fun burst_sensitivity mitigation_type mode name rate_sensitivity scope ->
-        {
-          burst_sensitivity;
-          mitigation_type;
-          mode;
-          name;
-          rate_sensitivity;
-          scope;
-        })
-    |> Jsont.Object.mem "burst_sensitivity"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.burst_sensitivity)
-    |> Jsont.Object.mem "mitigation_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mitigation_type)
-    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "rate_sensitivity"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rate_sensitivity)
-    |> Jsont.Object.mem "scope" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"New_syn_protection_rule"
+           (fun
+             burst_sensitivity
+             mitigation_type
+             mode
+             name
+             rate_sensitivity
+             scope
+           ->
+             {
+               burst_sensitivity;
+               mitigation_type;
+               mode;
+               name;
+               rate_sensitivity;
+               scope;
+             })
+        |> Jsont.Object.mem "burst_sensitivity"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.burst_sensitivity)
+        |> Jsont.Object.mem "mitigation_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mitigation_type)
+        |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "rate_sensitivity"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rate_sensitivity)
+        |> Jsont.Object.mem "scope" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~burst_sensitivity ?mitigation_type ~mode ~name ~rate_sensitivity
       ~scope () =
@@ -133,22 +144,24 @@ module Syn_protection_rule_update = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Syn_protection_rule_update"
-      (fun burst_sensitivity mitigation_type mode rate_sensitivity ->
-        { burst_sensitivity; mitigation_type; mode; rate_sensitivity })
-    |> Jsont.Object.mem "burst_sensitivity" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.burst_sensitivity)
-    |> Jsont.Object.mem "mitigation_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mitigation_type)
-    |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "rate_sensitivity" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_sensitivity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Syn_protection_rule_update"
+           (fun burst_sensitivity mitigation_type mode rate_sensitivity ->
+             { burst_sensitivity; mitigation_type; mode; rate_sensitivity })
+        |> Jsont.Object.mem "burst_sensitivity" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.burst_sensitivity)
+        |> Jsont.Object.mem "mitigation_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mitigation_type)
+        |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "rate_sensitivity" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_sensitivity)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?burst_sensitivity ?mitigation_type ?mode ?rate_sensitivity () =
     { burst_sensitivity; mitigation_type; mode; rate_sensitivity }

@@ -6,14 +6,17 @@ module Tag_key_summary = struct
   type t = { key : string; values : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tag_key_summary" (fun key values -> { key; values })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "values"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tag_key_summary" (fun key values ->
+             { key; values })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "values"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ~values () = { key; values }
 end

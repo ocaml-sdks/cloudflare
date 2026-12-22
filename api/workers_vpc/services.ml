@@ -6,10 +6,13 @@ module Network = struct
   type t = { tunnel_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network" (fun tunnel_id -> { tunnel_id })
-    |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network" (fun tunnel_id -> { tunnel_id })
+        |> Jsont.Object.mem "tunnel_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tunnel_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tunnel_id () = { tunnel_id }
 end
@@ -18,11 +21,15 @@ module Ipv4_host = struct
   type t = { ipv4 : string; network : Network.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipv4_host" (fun ipv4 network -> { ipv4; network })
-    |> Jsont.Object.mem "ipv4" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv4)
-    |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipv4_host" (fun ipv4 network ->
+             { ipv4; network })
+        |> Jsont.Object.mem "ipv4" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv4)
+        |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) ->
+            r.network)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ipv4 ~network () = { ipv4; network }
 end
@@ -31,11 +38,15 @@ module Ipv6_host = struct
   type t = { ipv6 : string; network : Network.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipv6_host" (fun ipv6 network -> { ipv6; network })
-    |> Jsont.Object.mem "ipv6" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6)
-    |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipv6_host" (fun ipv6 network ->
+             { ipv6; network })
+        |> Jsont.Object.mem "ipv6" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6)
+        |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) ->
+            r.network)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ipv6 ~network () = { ipv6; network }
 end
@@ -44,14 +55,17 @@ module Dual_stack_host = struct
   type t = { ipv4 : string; ipv6 : string; network : Network.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dual_stack_host" (fun ipv4 ipv6 network ->
-        { ipv4; ipv6; network })
-    |> Jsont.Object.mem "ipv4" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv4)
-    |> Jsont.Object.mem "ipv6" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6)
-    |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dual_stack_host" (fun ipv4 ipv6 network ->
+             { ipv4; ipv6; network })
+        |> Jsont.Object.mem "ipv4" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv4)
+        |> Jsont.Object.mem "ipv6" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6)
+        |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) ->
+            r.network)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ipv4 ~ipv6 ~network () = { ipv4; ipv6; network }
 end
@@ -60,15 +74,18 @@ module Resolver_network = struct
   type t = { resolver_ips : string list option option; tunnel_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resolver_network" (fun resolver_ips tunnel_id ->
-        { resolver_ips; tunnel_id })
-    |> Jsont.Object.mem "resolver_ips"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolver_ips)
-    |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resolver_network"
+           (fun resolver_ips tunnel_id -> { resolver_ips; tunnel_id })
+        |> Jsont.Object.mem "resolver_ips"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolver_ips)
+        |> Jsont.Object.mem "tunnel_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tunnel_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?resolver_ips ~tunnel_id () =
     {
@@ -81,13 +98,16 @@ module Hostname_host = struct
   type t = { hostname : string; resolver_network : Resolver_network.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hostname_host" (fun hostname resolver_network ->
-        { hostname; resolver_network })
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "resolver_network" Resolver_network.jsont
-         ~enc:(fun (r : t) -> r.resolver_network)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hostname_host"
+           (fun hostname resolver_network -> { hostname; resolver_network })
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "resolver_network" Resolver_network.jsont
+             ~enc:(fun (r : t) -> r.resolver_network)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hostname ~resolver_network () = { hostname; resolver_network }
 end
@@ -101,43 +121,46 @@ module Service_host = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "ipv4"; "network" ], [ "ipv4"; "network" ]))
-            Ipv4_host.jsont
-            (fun x -> Ipv4_host x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "ipv6"; "network" ], [ "ipv6"; "network" ]))
-            Ipv6_host.jsont
-            (fun x -> Ipv6_host x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "ipv4"; "ipv6"; "network" ], [ "ipv4"; "ipv6"; "network" ]))
-            Dual_stack_host.jsont
-            (fun x -> Dual_stack_host x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "hostname"; "resolver_network" ],
-                 [ "hostname"; "resolver_network" ] ))
-            Hostname_host.jsont
-            (fun x -> Hostname_host x);
-        ]
-    in
-    let enc = function
-      | Ipv4_host x -> Cloudflare_runtime.Untagged.encode Ipv4_host.jsont x
-      | Ipv6_host x -> Cloudflare_runtime.Untagged.encode Ipv6_host.jsont x
-      | Dual_stack_host x ->
-          Cloudflare_runtime.Untagged.encode Dual_stack_host.jsont x
-      | Hostname_host x ->
-          Cloudflare_runtime.Untagged.encode Hostname_host.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Service_host" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "ipv4"; "network" ], [ "ipv4"; "network" ]))
+                 Ipv4_host.jsont
+                 (fun x -> Ipv4_host x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "ipv6"; "network" ], [ "ipv6"; "network" ]))
+                 Ipv6_host.jsont
+                 (fun x -> Ipv6_host x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "ipv4"; "ipv6"; "network" ],
+                      [ "ipv4"; "ipv6"; "network" ] ))
+                 Dual_stack_host.jsont
+                 (fun x -> Dual_stack_host x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "hostname"; "resolver_network" ],
+                      [ "hostname"; "resolver_network" ] ))
+                 Hostname_host.jsont
+                 (fun x -> Hostname_host x);
+             ]
+         in
+         let enc = function
+           | Ipv4_host x -> Cloudflare_runtime.Untagged.encode Ipv4_host.jsont x
+           | Ipv6_host x -> Cloudflare_runtime.Untagged.encode Ipv6_host.jsont x
+           | Dual_stack_host x ->
+               Cloudflare_runtime.Untagged.encode Dual_stack_host.jsont x
+           | Hostname_host x ->
+               Cloudflare_runtime.Untagged.encode Hostname_host.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Service_host" ~dec ~enc Jsont.json))
 end
 
 module Api_tls_settings = struct
@@ -148,21 +171,28 @@ module Api_tls_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Api_tls_settings"
-      (fun cert_verification_mode certificate_authority client_certificate ->
-        { cert_verification_mode; certificate_authority; client_certificate })
-    |> Jsont.Object.mem "cert_verification_mode"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.cert_verification_mode)
-    |> Jsont.Object.mem "certificate_authority"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certificate_authority)
-    |> Jsont.Object.mem "client_certificate"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_certificate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Api_tls_settings"
+           (fun
+             cert_verification_mode certificate_authority client_certificate ->
+             {
+               cert_verification_mode;
+               certificate_authority;
+               client_certificate;
+             })
+        |> Jsont.Object.mem "cert_verification_mode"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cert_verification_mode)
+        |> Jsont.Object.mem "certificate_authority"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.certificate_authority)
+        |> Jsont.Object.mem "client_certificate"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_certificate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cert_verification_mode ?certificate_authority ?client_certificate ()
       =
@@ -182,7 +212,10 @@ module Service_type = struct
   let to_string = function Tcp -> "tcp" | Http -> "http" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Service_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Service_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Http_service_config = struct
@@ -199,55 +232,59 @@ module Http_service_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_service_config"
-      (fun
-        created_at
-        host
-        name
-        service_id
-        tls_settings
-        type_
-        updated_at
-        http_port
-        https_port
-      ->
-        {
-          created_at;
-          host;
-          name;
-          service_id;
-          tls_settings;
-          type_;
-          updated_at;
-          http_port;
-          https_port;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "host" Service_host.jsont ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "service_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_id)
-    |> Jsont.Object.mem "tls_settings"
-         (Cloudflare_runtime.nullable Api_tls_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tls_settings)
-    |> Jsont.Object.mem "type" Service_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "http_port" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_port)
-    |> Jsont.Object.mem "https_port" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.https_port)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Http_service_config"
+           (fun
+             created_at
+             host
+             name
+             service_id
+             tls_settings
+             type_
+             updated_at
+             http_port
+             https_port
+           ->
+             {
+               created_at;
+               host;
+               name;
+               service_id;
+               tls_settings;
+               type_;
+               updated_at;
+               http_port;
+               https_port;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "host" Service_host.jsont ~enc:(fun (r : t) ->
+            r.host)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "service_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_id)
+        |> Jsont.Object.mem "tls_settings"
+             (Cloudflare_runtime.nullable Api_tls_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tls_settings)
+        |> Jsont.Object.mem "type" Service_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "http_port" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_port)
+        |> Jsont.Object.mem "https_port" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.https_port)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~host ~name ?service_id ?tls_settings ~type_ ?updated_at
       ?http_port ?https_port () =
@@ -278,8 +315,10 @@ module Tcp_service_config_app_protocol = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tcp_service_config_app_protocol" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tcp_service_config_app_protocol" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tcp_service_config = struct
@@ -296,56 +335,60 @@ module Tcp_service_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tcp_service_config"
-      (fun
-        created_at
-        host
-        name
-        service_id
-        tls_settings
-        type_
-        updated_at
-        app_protocol
-        tcp_port
-      ->
-        {
-          created_at;
-          host;
-          name;
-          service_id;
-          tls_settings;
-          type_;
-          updated_at;
-          app_protocol;
-          tcp_port;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "host" Service_host.jsont ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "service_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_id)
-    |> Jsont.Object.mem "tls_settings"
-         (Cloudflare_runtime.nullable Api_tls_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tls_settings)
-    |> Jsont.Object.mem "type" Service_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "app_protocol"
-         (Cloudflare_runtime.nullable Tcp_service_config_app_protocol.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_protocol)
-    |> Jsont.Object.mem "tcp_port" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tcp_port)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tcp_service_config"
+           (fun
+             created_at
+             host
+             name
+             service_id
+             tls_settings
+             type_
+             updated_at
+             app_protocol
+             tcp_port
+           ->
+             {
+               created_at;
+               host;
+               name;
+               service_id;
+               tls_settings;
+               type_;
+               updated_at;
+               app_protocol;
+               tcp_port;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "host" Service_host.jsont ~enc:(fun (r : t) ->
+            r.host)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "service_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_id)
+        |> Jsont.Object.mem "tls_settings"
+             (Cloudflare_runtime.nullable Api_tls_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tls_settings)
+        |> Jsont.Object.mem "type" Service_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "app_protocol"
+             (Cloudflare_runtime.nullable Tcp_service_config_app_protocol.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.app_protocol)
+        |> Jsont.Object.mem "tcp_port" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tcp_port)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~host ~name ?service_id ?tls_settings ~type_ ?updated_at
       ?app_protocol ?tcp_port () =
@@ -369,52 +412,54 @@ module Service_config = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "created_at";
-                   "host";
-                   "name";
-                   "service_id";
-                   "tls_settings";
-                   "type";
-                   "updated_at";
-                   "http_port";
-                   "https_port";
-                 ],
-                 [ "name"; "type"; "host" ] ))
-            Http_service_config.jsont
-            (fun x -> Http_service_config x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "created_at";
-                   "host";
-                   "name";
-                   "service_id";
-                   "tls_settings";
-                   "type";
-                   "updated_at";
-                   "app_protocol";
-                   "tcp_port";
-                 ],
-                 [ "name"; "type"; "host" ] ))
-            Tcp_service_config.jsont
-            (fun x -> Tcp_service_config x);
-        ]
-    in
-    let enc = function
-      | Http_service_config x ->
-          Cloudflare_runtime.Untagged.encode Http_service_config.jsont x
-      | Tcp_service_config x ->
-          Cloudflare_runtime.Untagged.encode Tcp_service_config.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Service_config" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "created_at";
+                        "host";
+                        "name";
+                        "service_id";
+                        "tls_settings";
+                        "type";
+                        "updated_at";
+                        "http_port";
+                        "https_port";
+                      ],
+                      [ "name"; "type"; "host" ] ))
+                 Http_service_config.jsont
+                 (fun x -> Http_service_config x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "created_at";
+                        "host";
+                        "name";
+                        "service_id";
+                        "tls_settings";
+                        "type";
+                        "updated_at";
+                        "app_protocol";
+                        "tcp_port";
+                      ],
+                      [ "name"; "type"; "host" ] ))
+                 Tcp_service_config.jsont
+                 (fun x -> Tcp_service_config x);
+             ]
+         in
+         let enc = function
+           | Http_service_config x ->
+               Cloudflare_runtime.Untagged.encode Http_service_config.jsont x
+           | Tcp_service_config x ->
+               Cloudflare_runtime.Untagged.encode Tcp_service_config.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Service_config" ~dec ~enc Jsont.json))
 end
 
 let list ~account_id ?type_ ?page ?per_page () =

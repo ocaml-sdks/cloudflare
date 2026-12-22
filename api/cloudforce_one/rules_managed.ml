@@ -6,15 +6,17 @@ module Get_response_metadata = struct
   type t = { fetched_at : string; total_rules : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_metadata"
-      (fun fetched_at total_rules -> { fetched_at; total_rules })
-    |> Jsont.Object.mem "fetched_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.fetched_at)
-    |> Jsont.Object.mem "total_rules"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.total_rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_metadata"
+           (fun fetched_at total_rules -> { fetched_at; total_rules })
+        |> Jsont.Object.mem "fetched_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.fetched_at)
+        |> Jsont.Object.mem "total_rules"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.total_rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~fetched_at ~total_rules () = { fetched_at; total_rules }
 end
@@ -23,14 +25,16 @@ module Get_response_rules_item = struct
   type t = { description : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_rules_item" (fun description name ->
-        { description; name })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_rules_item"
+           (fun description name -> { description; name })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~name () = { description; name }
 end
@@ -42,16 +46,18 @@ module Get_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response" (fun metadata rules ->
-        { metadata; rules })
-    |> Jsont.Object.mem "metadata" Get_response_metadata.jsont
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "rules"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_response_rules_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response" (fun metadata rules ->
+             { metadata; rules })
+        |> Jsont.Object.mem "metadata" Get_response_metadata.jsont
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "rules"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_response_rules_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~metadata ~rules () = { metadata; rules }
 end

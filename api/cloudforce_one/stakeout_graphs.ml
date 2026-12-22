@@ -15,47 +15,53 @@ module Get_result_edges_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_edges_item"
-      (fun
-        id
-        relationship_type
-        source
-        source_id
-        source_type
-        target
-        target_id
-        target_type
-      ->
-        {
-          id;
-          relationship_type;
-          source;
-          source_id;
-          source_type;
-          target;
-          target_id;
-          target_type;
-        })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "relationshipType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.relationship_type)
-    |> Jsont.Object.mem "source" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "sourceId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.source_id)
-    |> Jsont.Object.mem "sourceType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.source_type)
-    |> Jsont.Object.mem "target" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "targetId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.target_id)
-    |> Jsont.Object.mem "targetType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.target_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_edges_item"
+           (fun
+             id
+             relationship_type
+             source
+             source_id
+             source_type
+             target
+             target_id
+             target_type
+           ->
+             {
+               id;
+               relationship_type;
+               source;
+               source_id;
+               source_type;
+               target;
+               target_id;
+               target_type;
+             })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "relationshipType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.relationship_type)
+        |> Jsont.Object.mem "source"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "sourceId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.source_id)
+        |> Jsont.Object.mem "sourceType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.source_type)
+        |> Jsont.Object.mem "target"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.mem "targetId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_id)
+        |> Jsont.Object.mem "targetType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~relationship_type ~source ~source_id ~source_type ~target
       ~target_id ~target_type () =
@@ -79,20 +85,22 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun edges node nodes ->
-        { edges; node; nodes })
-    |> Jsont.Object.mem "edges"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_edges_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.edges)
-    |> Jsont.Object.mem "node" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.node)
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun edges node nodes ->
+             { edges; node; nodes })
+        |> Jsont.Object.mem "edges"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_edges_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.edges)
+        |> Jsont.Object.mem "node" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.node)
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~edges ?node ~nodes () = { edges; node; nodes }
 end

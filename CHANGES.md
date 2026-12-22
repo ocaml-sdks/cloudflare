@@ -25,8 +25,11 @@ Workers written in OCaml.
 
 - `Cloudflare_lwt`, `Cloudflare_eio` and `Cloudflare_async` send
   requests with Lwt, Eio and Async. Lwt runs natively, with libcurl or
-  cohttp, and in Workers, with `fetch`. They come from
+  cohttp, and in Workers, with `fetch`; Async with libcurl, through
+  `openapi-async-curl`. They come from
   [openapi-gen](https://github.com/ocaml-sdks/openapi-gen).
+- A codec is built when it is first used, so that a Worker links only
+  the codecs that it uses.
 - Lists are followed page by page, whatever the operation's kind of
   pagination: cursor, page token, page number, offset or `Link` header.
 - Failed requests are retried as Cloudflare's SDKs do, rate limits

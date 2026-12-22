@@ -6,15 +6,18 @@ module Aggregate_all_response_combined_fields_tags = struct
   type t = { distinct_values : int option; distinct_values_truncated : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_all_response_combined_fields_tags"
-      (fun distinct_values distinct_values_truncated ->
-        { distinct_values; distinct_values_truncated })
-    |> Jsont.Object.mem "distinct_values" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.distinct_values)
-    |> Jsont.Object.mem "distinct_values_truncated"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.distinct_values_truncated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_all_response_combined_fields_tags"
+           (fun distinct_values distinct_values_truncated ->
+             { distinct_values; distinct_values_truncated })
+        |> Jsont.Object.mem "distinct_values" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.distinct_values)
+        |> Jsont.Object.mem "distinct_values_truncated"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.distinct_values_truncated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?distinct_values ~distinct_values_truncated () =
     { distinct_values; distinct_values_truncated }
@@ -31,48 +34,50 @@ module Aggregate_all_response_combined_fields = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_all_response_combined_fields"
-      (fun
-        attacker
-        attacker_country
-        indicator
-        indicator_type
-        tags
-        target_industry
-      ->
-        {
-          attacker;
-          attacker_country;
-          indicator;
-          indicator_type;
-          tags;
-          target_industry;
-        })
-    |> Jsont.Object.mem "attacker"
-         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attacker)
-    |> Jsont.Object.mem "attacker_country"
-         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attacker_country)
-    |> Jsont.Object.mem "indicator"
-         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.indicator)
-    |> Jsont.Object.mem "indicator_type"
-         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.indicator_type)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "target_industry"
-         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_industry)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_all_response_combined_fields"
+           (fun
+             attacker
+             attacker_country
+             indicator
+             indicator_type
+             tags
+             target_industry
+           ->
+             {
+               attacker;
+               attacker_country;
+               indicator;
+               indicator_type;
+               tags;
+               target_industry;
+             })
+        |> Jsont.Object.mem "attacker"
+             (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attacker)
+        |> Jsont.Object.mem "attacker_country"
+             (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attacker_country)
+        |> Jsont.Object.mem "indicator"
+             (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.indicator)
+        |> Jsont.Object.mem "indicator_type"
+             (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.indicator_type)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "target_industry"
+             (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_industry)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attacker ?attacker_country ?indicator ?indicator_type ?tags
       ?target_industry () =
@@ -90,13 +95,17 @@ module Aggregate_all_response_combined = struct
   type t = { fields : Aggregate_all_response_combined_fields.t; partial : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_all_response_combined"
-      (fun fields partial -> { fields; partial })
-    |> Jsont.Object.mem "fields" Aggregate_all_response_combined_fields.jsont
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "partial" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.partial)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_all_response_combined"
+           (fun fields partial -> { fields; partial })
+        |> Jsont.Object.mem "fields"
+             Aggregate_all_response_combined_fields.jsont ~enc:(fun (r : t) ->
+               r.fields)
+        |> Jsont.Object.mem "partial"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.partial)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~fields ~partial () = { fields; partial }
 end
@@ -105,13 +114,15 @@ module Aggregate_response_fields_tags_buckets_item = struct
   type t = { count : int; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_response_fields_tags_buckets_item"
-      (fun count value -> { count; value })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_response_fields_tags_buckets_item"
+           (fun count value -> { count; value })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ~value () = { count; value }
 end
@@ -124,20 +135,23 @@ module Aggregate_response_fields_tags = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_response_fields_tags"
-      (fun buckets distinct_values without_value ->
-        { buckets; distinct_values; without_value })
-    |> Jsont.Object.mem "buckets"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Aggregate_response_fields_tags_buckets_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.buckets)
-    |> Jsont.Object.mem "distinct_values"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_values)
-    |> Jsont.Object.mem "without_value" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.without_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_response_fields_tags"
+           (fun buckets distinct_values without_value ->
+             { buckets; distinct_values; without_value })
+        |> Jsont.Object.mem "buckets"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Aggregate_response_fields_tags_buckets_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.buckets)
+        |> Jsont.Object.mem "distinct_values"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_values)
+        |> Jsont.Object.mem "without_value"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.without_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~buckets ~distinct_values ~without_value () =
     { buckets; distinct_values; without_value }
@@ -154,48 +168,50 @@ module Aggregate_all_response_priorities_item_fields = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_all_response_priorities_item_fields"
-      (fun
-        attacker
-        attacker_country
-        indicator
-        indicator_type
-        tags
-        target_industry
-      ->
-        {
-          attacker;
-          attacker_country;
-          indicator;
-          indicator_type;
-          tags;
-          target_industry;
-        })
-    |> Jsont.Object.mem "attacker"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attacker)
-    |> Jsont.Object.mem "attacker_country"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attacker_country)
-    |> Jsont.Object.mem "indicator"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.indicator)
-    |> Jsont.Object.mem "indicator_type"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.indicator_type)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "target_industry"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_industry)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_all_response_priorities_item_fields"
+           (fun
+             attacker
+             attacker_country
+             indicator
+             indicator_type
+             tags
+             target_industry
+           ->
+             {
+               attacker;
+               attacker_country;
+               indicator;
+               indicator_type;
+               tags;
+               target_industry;
+             })
+        |> Jsont.Object.mem "attacker"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attacker)
+        |> Jsont.Object.mem "attacker_country"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attacker_country)
+        |> Jsont.Object.mem "indicator"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.indicator)
+        |> Jsont.Object.mem "indicator_type"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.indicator_type)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "target_industry"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_industry)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attacker ?attacker_country ?indicator ?indicator_type ?tags
       ?target_industry () =
@@ -213,18 +229,20 @@ module Aggregate_response_matches = struct
   type t = { counted : int; missing : int; pending : int; total : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_response_matches"
-      (fun counted missing pending total ->
-        { counted; missing; pending; total })
-    |> Jsont.Object.mem "counted" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.counted)
-    |> Jsont.Object.mem "missing" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.missing)
-    |> Jsont.Object.mem "pending" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.pending)
-    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_response_matches"
+           (fun counted missing pending total ->
+             { counted; missing; pending; total })
+        |> Jsont.Object.mem "counted" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.counted)
+        |> Jsont.Object.mem "missing" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.missing)
+        |> Jsont.Object.mem "pending" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.pending)
+        |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~counted ~missing ~pending ~total () =
     { counted; missing; pending; total }
@@ -241,27 +259,29 @@ module Aggregate_all_response_priorities_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_all_response_priorities_item"
-      (fun error fields id matches pause_reason title ->
-        { error; fields; id; matches; pause_reason; title })
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "fields"
-         (Jsont.option Aggregate_all_response_priorities_item_fields.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "matches"
-         (Jsont.option Aggregate_response_matches.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.mem "pause_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pause_reason)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_all_response_priorities_item"
+           (fun error fields id matches pause_reason title ->
+             { error; fields; id; matches; pause_reason; title })
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "fields"
+             (Jsont.option Aggregate_all_response_priorities_item_fields.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "matches"
+             (Jsont.option Aggregate_response_matches.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.matches)
+        |> Jsont.Object.mem "pause_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pause_reason)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error ?fields ~id ?matches ?pause_reason ?title () =
     { error; fields; id; matches; pause_reason; title }
@@ -274,16 +294,18 @@ module Aggregate_all_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_all_response" (fun combined priorities ->
-        { combined; priorities })
-    |> Jsont.Object.mem "combined" Aggregate_all_response_combined.jsont
-         ~enc:(fun (r : t) -> r.combined)
-    |> Jsont.Object.mem "priorities"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Aggregate_all_response_priorities_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.priorities)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_all_response"
+           (fun combined priorities -> { combined; priorities })
+        |> Jsont.Object.mem "combined" Aggregate_all_response_combined.jsont
+             ~enc:(fun (r : t) -> r.combined)
+        |> Jsont.Object.mem "priorities"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Aggregate_all_response_priorities_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.priorities)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~combined ~priorities () = { combined; priorities }
 end
@@ -304,7 +326,10 @@ module Triage_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Triage_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Triage_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Include_backfill = struct
@@ -314,22 +339,27 @@ module Include_backfill = struct
   let to_string = function True -> "true" | False -> "false" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Include_backfill" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Include_backfill" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Triage_body_matches_item = struct
   type t = { dataset_id : string; event_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Triage_body_matches_item"
-      (fun dataset_id event_id -> { dataset_id; event_id })
-    |> Jsont.Object.mem "dataset_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "event_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Triage_body_matches_item"
+           (fun dataset_id event_id -> { dataset_id; event_id })
+        |> Jsont.Object.mem "dataset_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.mem "event_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.event_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset_id ~event_id () = { dataset_id; event_id }
 end
@@ -350,8 +380,10 @@ module Triage_body_triage_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Triage_body_triage_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Triage_body_triage_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Triage_body = struct
@@ -361,16 +393,18 @@ module Triage_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Triage_body" (fun matches triage_state ->
-        { matches; triage_state })
-    |> Jsont.Object.mem "matches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Triage_body_matches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.mem "triage_state" Triage_body_triage_state.jsont
-         ~enc:(fun (r : t) -> r.triage_state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Triage_body" (fun matches triage_state ->
+             { matches; triage_state })
+        |> Jsont.Object.mem "matches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Triage_body_matches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.matches)
+        |> Jsont.Object.mem "triage_state" Triage_body_triage_state.jsont
+             ~enc:(fun (r : t) -> r.triage_state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~matches ~triage_state () = { matches; triage_state }
 end
@@ -386,48 +420,50 @@ module Aggregate_response_fields = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_response_fields"
-      (fun
-        attacker
-        attacker_country
-        indicator
-        indicator_type
-        tags
-        target_industry
-      ->
-        {
-          attacker;
-          attacker_country;
-          indicator;
-          indicator_type;
-          tags;
-          target_industry;
-        })
-    |> Jsont.Object.mem "attacker"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attacker)
-    |> Jsont.Object.mem "attacker_country"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attacker_country)
-    |> Jsont.Object.mem "indicator"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.indicator)
-    |> Jsont.Object.mem "indicator_type"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.indicator_type)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "target_industry"
-         (Jsont.option Aggregate_response_fields_tags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_industry)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_response_fields"
+           (fun
+             attacker
+             attacker_country
+             indicator
+             indicator_type
+             tags
+             target_industry
+           ->
+             {
+               attacker;
+               attacker_country;
+               indicator;
+               indicator_type;
+               tags;
+               target_industry;
+             })
+        |> Jsont.Object.mem "attacker"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attacker)
+        |> Jsont.Object.mem "attacker_country"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attacker_country)
+        |> Jsont.Object.mem "indicator"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.indicator)
+        |> Jsont.Object.mem "indicator_type"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.indicator_type)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "target_industry"
+             (Jsont.option Aggregate_response_fields_tags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_industry)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attacker ?attacker_country ?indicator ?indicator_type ?tags
       ?target_industry () =
@@ -448,13 +484,15 @@ module Aggregate_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_response" (fun fields matches ->
-        { fields; matches })
-    |> Jsont.Object.mem "fields" Aggregate_response_fields.jsont
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "matches" Aggregate_response_matches.jsont
-         ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_response" (fun fields matches ->
+             { fields; matches })
+        |> Jsont.Object.mem "fields" Aggregate_response_fields.jsont
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "matches" Aggregate_response_matches.jsont
+             ~enc:(fun (r : t) -> r.matches)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~fields ~matches () = { fields; matches }
 end
@@ -463,13 +501,15 @@ module Series_response_days_item = struct
   type t = { count : int; date : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Series_response_days_item" (fun count date ->
-        { count; date })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Series_response_days_item" (fun count date ->
+             { count; date })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ~date () = { count; date }
 end
@@ -485,30 +525,33 @@ module Series_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Series_response"
-      (fun days interval since total until without_created_at ->
-        { days; interval; since; total; until; without_created_at })
-    |> Jsont.Object.mem "days"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Series_response_days_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.days)
-    |> Jsont.Object.mem "interval" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "since"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.since)
-    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.mem "until"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.mem "without_created_at"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.without_created_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Series_response"
+           (fun days interval since total until without_created_at ->
+             { days; interval; since; total; until; without_created_at })
+        |> Jsont.Object.mem "days"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Series_response_days_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.days)
+        |> Jsont.Object.mem "interval"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "since"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.since)
+        |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.mem "until"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.until)
+        |> Jsont.Object.mem "without_created_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.without_created_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~days ?since ~total ?until ~without_created_at () =
     { days; interval = "day"; since; total; until; without_created_at }

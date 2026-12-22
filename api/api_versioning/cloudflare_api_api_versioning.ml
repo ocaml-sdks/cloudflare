@@ -10,17 +10,20 @@ module Release_calendar_entry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Release_calendar_entry"
-      (fun train version version_date -> { train; version; version_date })
-    |> Jsont.Object.mem "train" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.train)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "version_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version_date)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Release_calendar_entry"
+           (fun train version version_date -> { train; version; version_date })
+        |> Jsont.Object.mem "train" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.train)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "version_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version_date)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~train ~version ?version_date () = { train; version; version_date }
 end

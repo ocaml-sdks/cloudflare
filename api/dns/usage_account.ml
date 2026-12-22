@@ -11,26 +11,33 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun
-        internal_record_quota internal_record_usage record_quota record_usage ->
-        {
-          internal_record_quota;
-          internal_record_usage;
-          record_quota;
-          record_usage;
-        })
-    |> Jsont.Object.mem "internal_record_quota" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_record_quota)
-    |> Jsont.Object.mem "internal_record_usage" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_record_usage)
-    |> Jsont.Object.mem "record_quota" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.record_quota)
-    |> Jsont.Object.mem "record_usage" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.record_usage)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun
+             internal_record_quota
+             internal_record_usage
+             record_quota
+             record_usage
+           ->
+             {
+               internal_record_quota;
+               internal_record_usage;
+               record_quota;
+               record_usage;
+             })
+        |> Jsont.Object.mem "internal_record_quota" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_record_quota)
+        |> Jsont.Object.mem "internal_record_usage" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_record_usage)
+        |> Jsont.Object.mem "record_quota" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.record_quota)
+        |> Jsont.Object.mem "record_usage"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.record_usage)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?internal_record_quota ?internal_record_usage ?record_quota
       ~record_usage () =
@@ -51,8 +58,10 @@ module Get_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_or_zone ~account_or_zone_id () =

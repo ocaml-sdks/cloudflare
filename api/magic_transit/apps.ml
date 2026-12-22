@@ -13,31 +13,40 @@ module Account_app = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_app"
-      (fun account_app_id hostnames ip_subnets name source_subnets type_ ->
-        { account_app_id; hostnames; ip_subnets; name; source_subnets; type_ })
-    |> Jsont.Object.mem "account_app_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_app_id)
-    |> Jsont.Object.mem "hostnames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hostnames)
-    |> Jsont.Object.mem "ip_subnets"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_subnets)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source_subnets"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_subnets)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_app"
+           (fun account_app_id hostnames ip_subnets name source_subnets type_ ->
+             {
+               account_app_id;
+               hostnames;
+               ip_subnets;
+               name;
+               source_subnets;
+               type_;
+             })
+        |> Jsont.Object.mem "account_app_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_app_id)
+        |> Jsont.Object.mem "hostnames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hostnames)
+        |> Jsont.Object.mem "ip_subnets"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_subnets)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source_subnets"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_subnets)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_app_id ?hostnames ?ip_subnets ?name ?source_subnets ?type_
       () =
@@ -55,31 +64,40 @@ module Managed_app = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Managed_app"
-      (fun hostnames ip_subnets managed_app_id name source_subnets type_ ->
-        { hostnames; ip_subnets; managed_app_id; name; source_subnets; type_ })
-    |> Jsont.Object.mem "hostnames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hostnames)
-    |> Jsont.Object.mem "ip_subnets"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_subnets)
-    |> Jsont.Object.mem "managed_app_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.managed_app_id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source_subnets"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_subnets)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Managed_app"
+           (fun hostnames ip_subnets managed_app_id name source_subnets type_ ->
+             {
+               hostnames;
+               ip_subnets;
+               managed_app_id;
+               name;
+               source_subnets;
+               type_;
+             })
+        |> Jsont.Object.mem "hostnames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hostnames)
+        |> Jsont.Object.mem "ip_subnets"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_subnets)
+        |> Jsont.Object.mem "managed_app_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.managed_app_id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source_subnets"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_subnets)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?hostnames ?ip_subnets ~managed_app_id ?name ?source_subnets ?type_
       () =
@@ -93,44 +111,48 @@ module App = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "account_app_id";
-                   "hostnames";
-                   "ip_subnets";
-                   "name";
-                   "source_subnets";
-                   "type";
-                 ],
-                 [ "account_app_id" ] ))
-            Account_app.jsont
-            (fun x -> Account_app x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "hostnames";
-                   "ip_subnets";
-                   "managed_app_id";
-                   "name";
-                   "source_subnets";
-                   "type";
-                 ],
-                 [ "managed_app_id" ] ))
-            Managed_app.jsont
-            (fun x -> Managed_app x);
-        ]
-    in
-    let enc = function
-      | Account_app x -> Cloudflare_runtime.Untagged.encode Account_app.jsont x
-      | Managed_app x -> Cloudflare_runtime.Untagged.encode Managed_app.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"App" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "account_app_id";
+                        "hostnames";
+                        "ip_subnets";
+                        "name";
+                        "source_subnets";
+                        "type";
+                      ],
+                      [ "account_app_id" ] ))
+                 Account_app.jsont
+                 (fun x -> Account_app x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "hostnames";
+                        "ip_subnets";
+                        "managed_app_id";
+                        "name";
+                        "source_subnets";
+                        "type";
+                      ],
+                      [ "managed_app_id" ] ))
+                 Managed_app.jsont
+                 (fun x -> Managed_app x);
+             ]
+         in
+         let enc = function
+           | Account_app x ->
+               Cloudflare_runtime.Untagged.encode Account_app.jsont x
+           | Managed_app x ->
+               Cloudflare_runtime.Untagged.encode Managed_app.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"App" ~dec ~enc Jsont.json))
 end
 
 module App_add_single_request = struct

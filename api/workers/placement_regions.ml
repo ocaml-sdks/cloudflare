@@ -6,10 +6,12 @@ module Placement_region = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Placement_region" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Placement_region" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -18,15 +20,17 @@ module Placement_provider = struct
   type t = { id : string; regions : Placement_region.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Placement_provider" (fun id regions ->
-        { id; regions })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "regions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Placement_region.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.regions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Placement_provider" (fun id regions ->
+             { id; regions })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "regions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Placement_region.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.regions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~regions () = { id; regions }
 end
@@ -35,13 +39,16 @@ module Placement_regions_response = struct
   type t = { providers : Placement_provider.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Placement_regions_response" (fun providers ->
-        { providers })
-    |> Jsont.Object.mem "providers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Placement_provider.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.providers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Placement_regions_response" (fun providers ->
+             { providers })
+        |> Jsont.Object.mem "providers"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Placement_provider.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.providers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~providers () = { providers }
 end

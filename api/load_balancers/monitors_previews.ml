@@ -23,7 +23,9 @@ module Type = struct
     | Smtp -> "smtp"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"Type" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Monitor_editable = struct
@@ -47,93 +49,96 @@ module Monitor_editable = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Monitor_editable"
-      (fun
-        allow_insecure
-        consecutive_down
-        consecutive_up
-        description
-        expected_body
-        expected_codes
-        follow_redirects
-        header
-        interval
-        method_
-        path
-        port
-        probe_zone
-        retries
-        timeout
-        type_
-      ->
-        {
-          allow_insecure;
-          consecutive_down;
-          consecutive_up;
-          description;
-          expected_body;
-          expected_codes;
-          follow_redirects;
-          header;
-          interval;
-          method_;
-          path;
-          port;
-          probe_zone;
-          retries;
-          timeout;
-          type_;
-        })
-    |> Jsont.Object.mem "allow_insecure" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_insecure)
-    |> Jsont.Object.mem "consecutive_down" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consecutive_down)
-    |> Jsont.Object.mem "consecutive_up" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consecutive_up)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expected_body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expected_body)
-    |> Jsont.Object.mem "expected_codes" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expected_codes)
-    |> Jsont.Object.mem "follow_redirects" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.follow_redirects)
-    |> Jsont.Object.mem "header"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header)
-    |> Jsont.Object.mem "interval" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "method" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "port" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.port)
-    |> Jsont.Object.mem "probe_zone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.probe_zone)
-    |> Jsont.Object.mem "retries" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retries)
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeout)
-    |> Jsont.Object.mem "type" (Jsont.option Type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Monitor_editable"
+           (fun
+             allow_insecure
+             consecutive_down
+             consecutive_up
+             description
+             expected_body
+             expected_codes
+             follow_redirects
+             header
+             interval
+             method_
+             path
+             port
+             probe_zone
+             retries
+             timeout
+             type_
+           ->
+             {
+               allow_insecure;
+               consecutive_down;
+               consecutive_up;
+               description;
+               expected_body;
+               expected_codes;
+               follow_redirects;
+               header;
+               interval;
+               method_;
+               path;
+               port;
+               probe_zone;
+               retries;
+               timeout;
+               type_;
+             })
+        |> Jsont.Object.mem "allow_insecure" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_insecure)
+        |> Jsont.Object.mem "consecutive_down" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consecutive_down)
+        |> Jsont.Object.mem "consecutive_up" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consecutive_up)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "expected_body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expected_body)
+        |> Jsont.Object.mem "expected_codes" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expected_codes)
+        |> Jsont.Object.mem "follow_redirects" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.follow_redirects)
+        |> Jsont.Object.mem "header"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header)
+        |> Jsont.Object.mem "interval" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "method" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.method_)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "port" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.port)
+        |> Jsont.Object.mem "probe_zone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.probe_zone)
+        |> Jsont.Object.mem "retries" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retries)
+        |> Jsont.Object.mem "timeout" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeout)
+        |> Jsont.Object.mem "type" (Jsont.option Type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_insecure ?consecutive_down ?consecutive_up ?description
       ?expected_body ?expected_codes ?follow_redirects ?header ?interval
@@ -165,16 +170,18 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun pools preview_id ->
-        { pools; preview_id })
-    |> Jsont.Object.mem "pools"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pools)
-    |> Jsont.Object.mem "preview_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preview_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun pools preview_id ->
+             { pools; preview_id })
+        |> Jsont.Object.mem "pools"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pools)
+        |> Jsont.Object.mem "preview_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preview_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?pools ?preview_id () = { pools; preview_id }
 end

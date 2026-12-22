@@ -10,22 +10,24 @@ module Account_exemptions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_exemptions"
-      (fun namespace tag_match worker_name ->
-        { namespace; tag_match; worker_name })
-    |> Jsont.Object.mem "namespace"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "tag_match"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tag_match)
-    |> Jsont.Object.mem "worker_name"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.worker_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_exemptions"
+           (fun namespace tag_match worker_name ->
+             { namespace; tag_match; worker_name })
+        |> Jsont.Object.mem "namespace"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "tag_match"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tag_match)
+        |> Jsont.Object.mem "worker_name"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.worker_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~namespace ~tag_match ~worker_name () =
     { namespace; tag_match; worker_name }
@@ -39,22 +41,24 @@ module Partial_account_exemptions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Partial_account_exemptions"
-      (fun namespace tag_match worker_name ->
-        { namespace; tag_match; worker_name })
-    |> Jsont.Object.mem "namespace"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "tag_match"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag_match)
-    |> Jsont.Object.mem "worker_name"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.worker_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Partial_account_exemptions"
+           (fun namespace tag_match worker_name ->
+             { namespace; tag_match; worker_name })
+        |> Jsont.Object.mem "namespace"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "tag_match"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag_match)
+        |> Jsont.Object.mem "worker_name"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.worker_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?namespace ?tag_match ?worker_name () =
     { namespace; tag_match; worker_name }
@@ -64,15 +68,17 @@ module Exemption_update_entry = struct
   type t = { new_pattern : string; old_pattern : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Exemption_update_entry"
-      (fun new_pattern old_pattern -> { new_pattern; old_pattern })
-    |> Jsont.Object.mem "new_pattern"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.new_pattern)
-    |> Jsont.Object.mem "old_pattern"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.old_pattern)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Exemption_update_entry"
+           (fun new_pattern old_pattern -> { new_pattern; old_pattern })
+        |> Jsont.Object.mem "new_pattern"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.new_pattern)
+        |> Jsont.Object.mem "old_pattern"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.old_pattern)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~new_pattern ~old_pattern () = { new_pattern; old_pattern }
 end
@@ -85,22 +91,24 @@ module Update_account_exemptions_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_account_exemptions_body"
-      (fun namespace tag_match worker_name ->
-        { namespace; tag_match; worker_name })
-    |> Jsont.Object.mem "namespace"
-         (Jsont.option (Jsont.list Exemption_update_entry.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "tag_match"
-         (Jsont.option (Jsont.list Exemption_update_entry.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag_match)
-    |> Jsont.Object.mem "worker_name"
-         (Jsont.option (Jsont.list Exemption_update_entry.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.worker_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_account_exemptions_body"
+           (fun namespace tag_match worker_name ->
+             { namespace; tag_match; worker_name })
+        |> Jsont.Object.mem "namespace"
+             (Jsont.option (Jsont.list Exemption_update_entry.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "tag_match"
+             (Jsont.option (Jsont.list Exemption_update_entry.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag_match)
+        |> Jsont.Object.mem "worker_name"
+             (Jsont.option (Jsont.list Exemption_update_entry.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.worker_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?namespace ?tag_match ?worker_name () =
     { namespace; tag_match; worker_name }

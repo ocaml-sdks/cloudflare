@@ -18,8 +18,10 @@ module Certificate_authority_3 = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Certificate_authority_3" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Certificate_authority_3" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_result = struct
@@ -30,20 +32,22 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun certificate_authority enabled validity_period ->
-        { certificate_authority; enabled; validity_period })
-    |> Jsont.Object.mem "certificate_authority"
-         (Jsont.option Certificate_authority_3.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certificate_authority)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "validity_period" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validity_period)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun certificate_authority enabled validity_period ->
+             { certificate_authority; enabled; validity_period })
+        |> Jsont.Object.mem "certificate_authority"
+             (Jsont.option Certificate_authority_3.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.certificate_authority)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "validity_period" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validity_period)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?certificate_authority ?enabled ?validity_period () =
     { certificate_authority; enabled; validity_period }
@@ -56,15 +60,19 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun certificate_authority enabled ->
-        { certificate_authority; enabled })
-    |> Jsont.Object.mem "certificate_authority"
-         (Jsont.option Certificate_authority_3.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certificate_authority)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body"
+           (fun certificate_authority enabled ->
+             { certificate_authority; enabled })
+        |> Jsont.Object.mem "certificate_authority"
+             (Jsont.option Certificate_authority_3.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.certificate_authority)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?certificate_authority ~enabled () =
     { certificate_authority; enabled }

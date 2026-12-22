@@ -6,14 +6,17 @@ module Audit_logs_v2_account = struct
   type t = { id : string option; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_logs_v2_account" (fun id name -> { id; name })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_logs_v2_account" (fun id name ->
+             { id; name })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?name () = { id; name }
 end
@@ -27,23 +30,25 @@ module Audit_log_action = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_log_action"
-      (fun description result time type_ ->
-        { description; result; time; type_ })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "result" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_log_action"
+           (fun description result time type_ ->
+             { description; result; time; type_ })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "result" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.mem "time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?result ?time ?type_ () =
     { description; result; time; type_ }
@@ -78,8 +83,10 @@ module Audit_logs_v2_actor_context = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Audit_logs_v2_actor_context" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Audit_logs_v2_actor_context" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Audit_logs_v2_actor_type = struct
@@ -108,8 +115,10 @@ module Audit_logs_v2_actor_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Audit_logs_v2_actor_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Audit_logs_v2_actor_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Audit_logs_v2_actor = struct
@@ -124,32 +133,34 @@ module Audit_logs_v2_actor = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_logs_v2_actor"
-      (fun context email id ip_address token_id token_name type_ ->
-        { context; email; id; ip_address; token_id; token_name; type_ })
-    |> Jsont.Object.mem "context"
-         (Jsont.option Audit_logs_v2_actor_context.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "token_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_id)
-    |> Jsont.Object.mem "token_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_name)
-    |> Jsont.Object.mem "type" (Jsont.option Audit_logs_v2_actor_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_logs_v2_actor"
+           (fun context email id ip_address token_id token_name type_ ->
+             { context; email; id; ip_address; token_id; token_name; type_ })
+        |> Jsont.Object.mem "context"
+             (Jsont.option Audit_logs_v2_actor_context.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_address)
+        |> Jsont.Object.mem "token_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_id)
+        |> Jsont.Object.mem "token_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_name)
+        |> Jsont.Object.mem "type" (Jsont.option Audit_logs_v2_actor_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?context ?email ?id ?ip_address ?token_id ?token_name ?type_ () =
     { context; email; id; ip_address; token_id; token_name; type_ }
@@ -165,25 +176,27 @@ module Audit_log_raw = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_log_raw"
-      (fun cf_ray_id method_ status_code uri user_agent ->
-        { cf_ray_id; method_; status_code; uri; user_agent })
-    |> Jsont.Object.mem "cf_ray_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cf_ray_id)
-    |> Jsont.Object.mem "method" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "status_code" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_code)
-    |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uri)
-    |> Jsont.Object.mem "user_agent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_agent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_log_raw"
+           (fun cf_ray_id method_ status_code uri user_agent ->
+             { cf_ray_id; method_; status_code; uri; user_agent })
+        |> Jsont.Object.mem "cf_ray_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cf_ray_id)
+        |> Jsont.Object.mem "method" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.method_)
+        |> Jsont.Object.mem "status_code" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_code)
+        |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uri)
+        |> Jsont.Object.mem "user_agent" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_agent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cf_ray_id ?method_ ?status_code ?uri ?user_agent () =
     { cf_ray_id; method_; status_code; uri; user_agent }
@@ -200,28 +213,30 @@ module Audit_logs_v2_resource = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_logs_v2_resource"
-      (fun id product request response scope type_ ->
-        { id; product; request; response; scope; type_ })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "request" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request)
-    |> Jsont.Object.mem "response" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.mem "scope" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_logs_v2_resource"
+           (fun id product request response scope type_ ->
+             { id; product; request; response; scope; type_ })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "request" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request)
+        |> Jsont.Object.mem "response" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response)
+        |> Jsont.Object.mem "scope" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?product ?request ?response ?scope ?type_ () =
     { id; product; request; response; scope; type_ }
@@ -231,14 +246,17 @@ module Audit_logs_v2_zone = struct
   type t = { id : string option; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_logs_v2_zone" (fun id name -> { id; name })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_logs_v2_zone" (fun id name ->
+             { id; name })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?name () = { id; name }
 end
@@ -255,31 +273,34 @@ module Audit_logs_v2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_logs_v2"
-      (fun account action actor id raw resource zone ->
-        { account; action; actor; id; raw; resource; zone })
-    |> Jsont.Object.mem "account" (Jsont.option Audit_logs_v2_account.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "action" (Jsont.option Audit_log_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "actor" (Jsont.option Audit_logs_v2_actor.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "raw" (Jsont.option Audit_log_raw.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.raw)
-    |> Jsont.Object.mem "resource" (Jsont.option Audit_logs_v2_resource.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource)
-    |> Jsont.Object.mem "zone" (Jsont.option Audit_logs_v2_zone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_logs_v2"
+           (fun account action actor id raw resource zone ->
+             { account; action; actor; id; raw; resource; zone })
+        |> Jsont.Object.mem "account" (Jsont.option Audit_logs_v2_account.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "action" (Jsont.option Audit_log_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "actor" (Jsont.option Audit_logs_v2_actor.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "raw" (Jsont.option Audit_log_raw.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.raw)
+        |> Jsont.Object.mem "resource"
+             (Jsont.option Audit_logs_v2_resource.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource)
+        |> Jsont.Object.mem "zone" (Jsont.option Audit_logs_v2_zone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account ?action ?actor ?id ?raw ?resource ?zone () =
     { account; action; actor; id; raw; resource; zone }
@@ -299,8 +320,10 @@ module List_action_result_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_action_result_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_action_result_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_action_type_item = struct
@@ -321,8 +344,10 @@ module List_action_type_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_action_type_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_action_type_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_actor_context_item = struct
@@ -354,8 +379,10 @@ module List_actor_context_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_actor_context_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_actor_context_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_actor_type_item = struct
@@ -384,8 +411,10 @@ module List_actor_type_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_actor_type_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_actor_type_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_resource_scope_item = struct
@@ -406,8 +435,10 @@ module List_resource_scope_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_resource_scope_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_resource_scope_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Direction = struct
@@ -417,22 +448,26 @@ module Direction = struct
   let to_string = function Desc -> "desc" | Asc -> "asc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Audit_logs_v2_product_category_item = struct
   type t = { label : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_logs_v2_product_category_item"
-      (fun label value -> { label; value })
-    |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_logs_v2_product_category_item"
+           (fun label value -> { label; value })
+        |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?label ?value () = { label; value }
 end
@@ -445,19 +480,22 @@ module Audit_logs_v2_product_category = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_logs_v2_product_category"
-      (fun label products value -> { label; products; value })
-    |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "products"
-         (Jsont.option (Jsont.list Audit_logs_v2_product_category_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.products)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_logs_v2_product_category"
+           (fun label products value -> { label; products; value })
+        |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "products"
+             (Jsont.option
+                (Jsont.list Audit_logs_v2_product_category_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.products)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?label ?products ?value () = { label; products; value }
 end

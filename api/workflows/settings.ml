@@ -6,18 +6,20 @@ module Get_result_default_retention = struct
   type t = { error_retention : int64 option; success_retention : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_default_retention"
-      (fun error_retention success_retention ->
-        { error_retention; success_retention })
-    |> Jsont.Object.mem "error_retention"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_retention)
-    |> Jsont.Object.mem "success_retention"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.success_retention)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_default_retention"
+           (fun error_retention success_retention ->
+             { error_retention; success_retention })
+        |> Jsont.Object.mem "error_retention"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_retention)
+        |> Jsont.Object.mem "success_retention"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.success_retention)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error_retention ?success_retention () =
     { error_retention; success_retention }
@@ -27,13 +29,15 @@ module Get_result = struct
   type t = { default_retention : Get_result_default_retention.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun default_retention ->
-        { default_retention })
-    |> Jsont.Object.mem "default_retention"
-         (Jsont.option Get_result_default_retention.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_retention)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun default_retention ->
+             { default_retention })
+        |> Jsont.Object.mem "default_retention"
+             (Jsont.option Get_result_default_retention.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_retention)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_retention () = { default_retention }
 end
@@ -42,23 +46,26 @@ module Edit_body_default_retention_error_retention = struct
   type t = Int of int | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
-            Jsont.int (fun x -> Int x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Edit_body_default_retention_error_retention" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Integer Jsont.int (fun x -> Int x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Edit_body_default_retention_error_retention" ~dec ~enc
+           Jsont.json))
 end
 
 module Edit_body_default_retention = struct
@@ -68,18 +75,20 @@ module Edit_body_default_retention = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body_default_retention"
-      (fun error_retention success_retention ->
-        { error_retention; success_retention })
-    |> Jsont.Object.mem "error_retention"
-         (Jsont.option Edit_body_default_retention_error_retention.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_retention)
-    |> Jsont.Object.mem "success_retention"
-         (Jsont.option Edit_body_default_retention_error_retention.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.success_retention)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body_default_retention"
+           (fun error_retention success_retention ->
+             { error_retention; success_retention })
+        |> Jsont.Object.mem "error_retention"
+             (Jsont.option Edit_body_default_retention_error_retention.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_retention)
+        |> Jsont.Object.mem "success_retention"
+             (Jsont.option Edit_body_default_retention_error_retention.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.success_retention)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error_retention ?success_retention () =
     { error_retention; success_retention }
@@ -89,13 +98,15 @@ module Edit_body = struct
   type t = { default_retention : Edit_body_default_retention.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun default_retention ->
-        { default_retention })
-    |> Jsont.Object.mem "default_retention"
-         (Jsont.option Edit_body_default_retention.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_retention)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun default_retention ->
+             { default_retention })
+        |> Jsont.Object.mem "default_retention"
+             (Jsont.option Edit_body_default_retention.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_retention)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_retention () = { default_retention }
 end

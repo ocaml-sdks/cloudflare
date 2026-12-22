@@ -6,16 +6,18 @@ module Stripe_connection = struct
   type t = { connect_status : string option; stripe_account_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Stripe_connection"
-      (fun connect_status stripe_account_id ->
-        { connect_status; stripe_account_id })
-    |> Jsont.Object.mem "connect_status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connect_status)
-    |> Jsont.Object.mem "stripe_account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stripe_account_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Stripe_connection"
+           (fun connect_status stripe_account_id ->
+             { connect_status; stripe_account_id })
+        |> Jsont.Object.mem "connect_status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connect_status)
+        |> Jsont.Object.mem "stripe_account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stripe_account_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?connect_status ?stripe_account_id () =
     { connect_status; stripe_account_id }
@@ -25,11 +27,13 @@ module Stripe_connect_resp = struct
   type t = { url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Stripe_connect_resp" (fun url -> { url })
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Stripe_connect_resp" (fun url -> { url })
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?url () = { url }
 end

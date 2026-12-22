@@ -6,17 +6,19 @@ module Participant_token_validity = struct
   type t = { expires_on : Ptime.t option; not_before : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Participant_token_validity"
-      (fun expires_on not_before -> { expires_on; not_before })
-    |> Jsont.Object.mem "expires_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_on)
-    |> Jsont.Object.mem "not_before"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.not_before)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Participant_token_validity"
+           (fun expires_on not_before -> { expires_on; not_before })
+        |> Jsont.Object.mem "expires_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_on)
+        |> Jsont.Object.mem "not_before"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.not_before)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expires_on ?not_before () = { expires_on; not_before }
 end
@@ -25,10 +27,12 @@ module Revoke_body = struct
   type t = { token : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Revoke_body" (fun token -> { token })
-    |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Revoke_body" (fun token -> { token })
+        |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~token () = { token }
 end

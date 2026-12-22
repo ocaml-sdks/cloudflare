@@ -6,14 +6,17 @@ module Hyperdrive_mtls_certificate_binding = struct
   type t = { enabled : bool; mtls_certificate_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_mtls_certificate_binding"
-      (fun enabled mtls_certificate_id -> { enabled; mtls_certificate_id })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "mtls_certificate_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.mtls_certificate_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_mtls_certificate_binding"
+           (fun enabled mtls_certificate_id -> { enabled; mtls_certificate_id })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "mtls_certificate_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.mtls_certificate_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~mtls_certificate_id () = { enabled; mtls_certificate_id }
 end
@@ -44,9 +47,11 @@ module Hyperdrive_mtls_certificate_binding_response_binding_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Hyperdrive_mtls_certificate_binding_response_binding_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Hyperdrive_mtls_certificate_binding_response_binding_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Hyperdrive_mtls_certificate_binding_response = struct
@@ -58,18 +63,20 @@ module Hyperdrive_mtls_certificate_binding_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_mtls_certificate_binding_response"
-      (fun binding_status id mtls_certificate_id ->
-        { binding_status; id; mtls_certificate_id })
-    |> Jsont.Object.mem "binding_status"
-         Hyperdrive_mtls_certificate_binding_response_binding_status.jsont
-         ~enc:(fun (r : t) -> r.binding_status)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "mtls_certificate_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.mtls_certificate_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_mtls_certificate_binding_response"
+           (fun binding_status id mtls_certificate_id ->
+             { binding_status; id; mtls_certificate_id })
+        |> Jsont.Object.mem "binding_status"
+             Hyperdrive_mtls_certificate_binding_response_binding_status.jsont
+             ~enc:(fun (r : t) -> r.binding_status)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "mtls_certificate_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.mtls_certificate_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~binding_status ?(id = "") ~mtls_certificate_id () =
     { binding_status; id; mtls_certificate_id }

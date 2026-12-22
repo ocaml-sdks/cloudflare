@@ -15,56 +15,60 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        as_of
-        candidate_limit
-        dataset_ids
-        emerging_min_current_count
-        established_min_absolute_delta
-        established_min_prior_count
-        established_min_relative_delta
-        window_days
-      ->
-        {
-          as_of;
-          candidate_limit;
-          dataset_ids;
-          emerging_min_current_count;
-          established_min_absolute_delta;
-          established_min_prior_count;
-          established_min_relative_delta;
-          window_days;
-        })
-    |> Jsont.Object.mem "as_of"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.as_of)
-    |> Jsont.Object.mem "candidate_limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.candidate_limit)
-    |> Jsont.Object.mem "dataset_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dataset_ids)
-    |> Jsont.Object.mem "emerging_min_current_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.emerging_min_current_count)
-    |> Jsont.Object.mem "established_min_absolute_delta"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.established_min_absolute_delta)
-    |> Jsont.Object.mem "established_min_prior_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.established_min_prior_count)
-    |> Jsont.Object.mem "established_min_relative_delta"
-         (Cloudflare_runtime.nullable Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.established_min_relative_delta)
-    |> Jsont.Object.mem "window_days" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.window_days)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             as_of
+             candidate_limit
+             dataset_ids
+             emerging_min_current_count
+             established_min_absolute_delta
+             established_min_prior_count
+             established_min_relative_delta
+             window_days
+           ->
+             {
+               as_of;
+               candidate_limit;
+               dataset_ids;
+               emerging_min_current_count;
+               established_min_absolute_delta;
+               established_min_prior_count;
+               established_min_relative_delta;
+               window_days;
+             })
+        |> Jsont.Object.mem "as_of"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.as_of)
+        |> Jsont.Object.mem "candidate_limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.candidate_limit)
+        |> Jsont.Object.mem "dataset_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dataset_ids)
+        |> Jsont.Object.mem "emerging_min_current_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.emerging_min_current_count)
+        |> Jsont.Object.mem "established_min_absolute_delta"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.established_min_absolute_delta)
+        |> Jsont.Object.mem "established_min_prior_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.established_min_prior_count)
+        |> Jsont.Object.mem "established_min_relative_delta"
+             (Cloudflare_runtime.nullable Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.established_min_relative_delta)
+        |> Jsont.Object.mem "window_days" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.window_days)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?as_of ?candidate_limit ?dataset_ids ?emerging_min_current_count
       ?established_min_absolute_delta ?established_min_prior_count

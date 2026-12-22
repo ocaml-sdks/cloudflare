@@ -13,30 +13,40 @@ module Live_input_object_without_url = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Live_input_object_without_url"
-      (fun created delete_recording_after_days enabled meta modified uid ->
-        { created; delete_recording_after_days; enabled; meta; modified; uid })
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "deleteRecordingAfterDays" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_recording_after_days)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "modified"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Live_input_object_without_url"
+           (fun created delete_recording_after_days enabled meta modified uid ->
+             {
+               created;
+               delete_recording_after_days;
+               enabled;
+               meta;
+               modified;
+               uid;
+             })
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "deleteRecordingAfterDays"
+             (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_recording_after_days)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "modified"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created ?delete_recording_after_days ?enabled ?meta ?modified ?uid
       () =
@@ -51,19 +61,21 @@ module List_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun live_inputs range total ->
-        { live_inputs; range; total })
-    |> Jsont.Object.mem "liveInputs"
-         (Jsont.option (Jsont.list Live_input_object_without_url.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.live_inputs)
-    |> Jsont.Object.mem "range" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.range)
-    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun live_inputs range total ->
+             { live_inputs; range; total })
+        |> Jsont.Object.mem "liveInputs"
+             (Jsont.option (Jsont.list Live_input_object_without_url.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.live_inputs)
+        |> Jsont.Object.mem "range" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.range)
+        |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?live_inputs ?range ?total () = { live_inputs; range; total }
 end
@@ -82,8 +94,10 @@ module Live_input_recording_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Live_input_recording_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Live_input_recording_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Live_input_recording_settings = struct
@@ -96,38 +110,41 @@ module Live_input_recording_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Live_input_recording_settings"
-      (fun
-        allowed_origins
-        hide_live_viewer_count
-        mode
-        require_signed_urls
-        timeout_seconds
-      ->
-        {
-          allowed_origins;
-          hide_live_viewer_count;
-          mode;
-          require_signed_urls;
-          timeout_seconds;
-        })
-    |> Jsont.Object.mem "allowedOrigins"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_origins)
-    |> Jsont.Object.mem "hideLiveViewerCount" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_live_viewer_count)
-    |> Jsont.Object.mem "mode" (Jsont.option Live_input_recording_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_urls)
-    |> Jsont.Object.mem "timeoutSeconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeout_seconds)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Live_input_recording_settings"
+           (fun
+             allowed_origins
+             hide_live_viewer_count
+             mode
+             require_signed_urls
+             timeout_seconds
+           ->
+             {
+               allowed_origins;
+               hide_live_viewer_count;
+               mode;
+               require_signed_urls;
+               timeout_seconds;
+             })
+        |> Jsont.Object.mem "allowedOrigins"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_origins)
+        |> Jsont.Object.mem "hideLiveViewerCount" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_live_viewer_count)
+        |> Jsont.Object.mem "mode"
+             (Jsont.option Live_input_recording_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_signed_urls)
+        |> Jsont.Object.mem "timeoutSeconds" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeout_seconds)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_origins ?hide_live_viewer_count ?mode ?require_signed_urls
       ?timeout_seconds () =
@@ -151,45 +168,47 @@ module Create_input_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_input_request"
-      (fun
-        default_creator
-        delete_recording_after_days
-        enabled
-        meta
-        prefer_low_latency
-        recording
-      ->
-        {
-          default_creator;
-          delete_recording_after_days;
-          enabled;
-          meta;
-          prefer_low_latency;
-          recording;
-        })
-    |> Jsont.Object.mem "defaultCreator"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_creator)
-    |> Jsont.Object.mem "deleteRecordingAfterDays"
-         (Cloudflare_runtime.nullable Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_recording_after_days)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "preferLowLatency" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prefer_low_latency)
-    |> Jsont.Object.mem "recording"
-         (Jsont.option Live_input_recording_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recording)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_input_request"
+           (fun
+             default_creator
+             delete_recording_after_days
+             enabled
+             meta
+             prefer_low_latency
+             recording
+           ->
+             {
+               default_creator;
+               delete_recording_after_days;
+               enabled;
+               meta;
+               prefer_low_latency;
+               recording;
+             })
+        |> Jsont.Object.mem "defaultCreator"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_creator)
+        |> Jsont.Object.mem "deleteRecordingAfterDays"
+             (Cloudflare_runtime.nullable Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_recording_after_days)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "preferLowLatency" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prefer_low_latency)
+        |> Jsont.Object.mem "recording"
+             (Jsont.option Live_input_recording_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recording)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_creator ?delete_recording_after_days ?enabled ?meta
       ?prefer_low_latency ?recording () =
@@ -208,12 +227,15 @@ module Live_input_playback = struct
   type t = { dash : string; hls : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Live_input_playback" (fun dash hls -> { dash; hls })
-    |> Jsont.Object.mem "dash" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.dash)
-    |> Jsont.Object.mem "hls" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Live_input_playback" (fun dash hls ->
+             { dash; hls })
+        |> Jsont.Object.mem "dash" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.dash)
+        |> Jsont.Object.mem "hls" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.hls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dash ~hls () = { dash; hls }
 end
@@ -222,15 +244,17 @@ module Input_rtmps = struct
   type t = { stream_key : string option; url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Input_rtmps" (fun stream_key url ->
-        { stream_key; url })
-    |> Jsont.Object.mem "streamKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stream_key)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Input_rtmps" (fun stream_key url ->
+             { stream_key; url })
+        |> Jsont.Object.mem "streamKey" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stream_key)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?stream_key ?url () = { stream_key; url }
 end
@@ -239,15 +263,17 @@ module Playback_rtmps = struct
   type t = { stream_key : string option; url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Playback_rtmps" (fun stream_key url ->
-        { stream_key; url })
-    |> Jsont.Object.mem "streamKey" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stream_key)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Playback_rtmps" (fun stream_key url ->
+             { stream_key; url })
+        |> Jsont.Object.mem "streamKey" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stream_key)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?stream_key ?url () = { stream_key; url }
 end
@@ -260,18 +286,20 @@ module Input_srt = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Input_srt" (fun passphrase stream_id url ->
-        { passphrase; stream_id; url })
-    |> Jsont.Object.mem "passphrase" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.passphrase)
-    |> Jsont.Object.mem "streamId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stream_id)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Input_srt" (fun passphrase stream_id url ->
+             { passphrase; stream_id; url })
+        |> Jsont.Object.mem "passphrase" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.passphrase)
+        |> Jsont.Object.mem "streamId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stream_id)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?passphrase ?stream_id ?url () = { passphrase; stream_id; url }
 end
@@ -284,18 +312,20 @@ module Playback_srt = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Playback_srt" (fun passphrase stream_id url ->
-        { passphrase; stream_id; url })
-    |> Jsont.Object.mem "passphrase" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.passphrase)
-    |> Jsont.Object.mem "streamId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stream_id)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Playback_srt" (fun passphrase stream_id url ->
+             { passphrase; stream_id; url })
+        |> Jsont.Object.mem "passphrase" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.passphrase)
+        |> Jsont.Object.mem "streamId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stream_id)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?passphrase ?stream_id ?url () = { passphrase; stream_id; url }
 end
@@ -335,19 +365,23 @@ module Live_input_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Live_input_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Live_input_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Input_webrtc = struct
   type t = { url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Input_webrtc" (fun url -> { url })
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Input_webrtc" (fun url -> { url })
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?url () = { url }
 end
@@ -356,11 +390,13 @@ module Playback_webrtc = struct
   type t = { url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Playback_webrtc" (fun url -> { url })
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Playback_webrtc" (fun url -> { url })
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?url () = { url }
 end
@@ -387,101 +423,105 @@ module Live_input = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Live_input"
-      (fun
-        created
-        delete_recording_after_days
-        enabled
-        keys_rotated_at
-        meta
-        modified
-        playback
-        prefer_low_latency
-        recording
-        rtmps
-        rtmps_playback
-        srt
-        srt_playback
-        status
-        uid
-        web_rtc
-        web_rtc_playback
-      ->
-        {
-          created;
-          delete_recording_after_days;
-          enabled;
-          keys_rotated_at;
-          meta;
-          modified;
-          playback;
-          prefer_low_latency;
-          recording;
-          rtmps;
-          rtmps_playback;
-          srt;
-          srt_playback;
-          status;
-          uid;
-          web_rtc;
-          web_rtc_playback;
-        })
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "deleteRecordingAfterDays" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_recording_after_days)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "keysRotatedAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.keys_rotated_at)
-    |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "modified"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "playback" (Jsont.option Live_input_playback.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.playback)
-    |> Jsont.Object.mem "preferLowLatency" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prefer_low_latency)
-    |> Jsont.Object.mem "recording"
-         (Jsont.option Live_input_recording_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recording)
-    |> Jsont.Object.mem "rtmps" (Jsont.option Input_rtmps.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rtmps)
-    |> Jsont.Object.mem "rtmpsPlayback" (Jsont.option Playback_rtmps.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rtmps_playback)
-    |> Jsont.Object.mem "srt" (Jsont.option Input_srt.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.srt)
-    |> Jsont.Object.mem "srtPlayback" (Jsont.option Playback_srt.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.srt_playback)
-    |> Jsont.Object.mem "status" (Jsont.option Live_input_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "webRTC" (Jsont.option Input_webrtc.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_rtc)
-    |> Jsont.Object.mem "webRTCPlayback" (Jsont.option Playback_webrtc.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_rtc_playback)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Live_input"
+           (fun
+             created
+             delete_recording_after_days
+             enabled
+             keys_rotated_at
+             meta
+             modified
+             playback
+             prefer_low_latency
+             recording
+             rtmps
+             rtmps_playback
+             srt
+             srt_playback
+             status
+             uid
+             web_rtc
+             web_rtc_playback
+           ->
+             {
+               created;
+               delete_recording_after_days;
+               enabled;
+               keys_rotated_at;
+               meta;
+               modified;
+               playback;
+               prefer_low_latency;
+               recording;
+               rtmps;
+               rtmps_playback;
+               srt;
+               srt_playback;
+               status;
+               uid;
+               web_rtc;
+               web_rtc_playback;
+             })
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "deleteRecordingAfterDays"
+             (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_recording_after_days)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "keysRotatedAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.keys_rotated_at)
+        |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "modified"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "playback" (Jsont.option Live_input_playback.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.playback)
+        |> Jsont.Object.mem "preferLowLatency" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prefer_low_latency)
+        |> Jsont.Object.mem "recording"
+             (Jsont.option Live_input_recording_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recording)
+        |> Jsont.Object.mem "rtmps" (Jsont.option Input_rtmps.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rtmps)
+        |> Jsont.Object.mem "rtmpsPlayback" (Jsont.option Playback_rtmps.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rtmps_playback)
+        |> Jsont.Object.mem "srt" (Jsont.option Input_srt.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.srt)
+        |> Jsont.Object.mem "srtPlayback" (Jsont.option Playback_srt.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.srt_playback)
+        |> Jsont.Object.mem "status" (Jsont.option Live_input_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uid)
+        |> Jsont.Object.mem "webRTC" (Jsont.option Input_webrtc.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.web_rtc)
+        |> Jsont.Object.mem "webRTCPlayback"
+             (Jsont.option Playback_webrtc.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.web_rtc_playback)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created ?delete_recording_after_days ?enabled ?keys_rotated_at ?meta
       ?modified ?playback ?prefer_low_latency ?recording ?rtmps ?rtmps_playback
@@ -518,45 +558,47 @@ module Update_input_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_input_request"
-      (fun
-        default_creator
-        delete_recording_after_days
-        enabled
-        meta
-        prefer_low_latency
-        recording
-      ->
-        {
-          default_creator;
-          delete_recording_after_days;
-          enabled;
-          meta;
-          prefer_low_latency;
-          recording;
-        })
-    |> Jsont.Object.mem "defaultCreator"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_creator)
-    |> Jsont.Object.mem "deleteRecordingAfterDays"
-         (Cloudflare_runtime.nullable Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_recording_after_days)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "preferLowLatency" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prefer_low_latency)
-    |> Jsont.Object.mem "recording"
-         (Jsont.option Live_input_recording_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recording)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_input_request"
+           (fun
+             default_creator
+             delete_recording_after_days
+             enabled
+             meta
+             prefer_low_latency
+             recording
+           ->
+             {
+               default_creator;
+               delete_recording_after_days;
+               enabled;
+               meta;
+               prefer_low_latency;
+               recording;
+             })
+        |> Jsont.Object.mem "defaultCreator"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_creator)
+        |> Jsont.Object.mem "deleteRecordingAfterDays"
+             (Cloudflare_runtime.nullable Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_recording_after_days)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "preferLowLatency" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prefer_low_latency)
+        |> Jsont.Object.mem "recording"
+             (Jsont.option Live_input_recording_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recording)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_creator ?delete_recording_after_days ?enabled ?meta
       ?prefer_low_latency ?recording () =

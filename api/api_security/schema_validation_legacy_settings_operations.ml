@@ -18,8 +18,10 @@ module Old_operation_mitigation_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Old_operation_mitigation_action" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Old_operation_mitigation_action" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Old_operation_schema_validation_settings_multiple_request_entry = struct
@@ -28,14 +30,17 @@ module Old_operation_schema_validation_settings_multiple_request_entry = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Old_operation_schema_validation_settings_multiple_request_entry"
-      (fun mitigation_action -> { mitigation_action })
-    |> Jsont.Object.mem "mitigation_action"
-         (Cloudflare_runtime.nullable Old_operation_mitigation_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mitigation_action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Old_operation_schema_validation_settings_multiple_request_entry"
+           (fun mitigation_action -> { mitigation_action })
+        |> Jsont.Object.mem "mitigation_action"
+             (Cloudflare_runtime.nullable Old_operation_mitigation_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mitigation_action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mitigation_action () =
     {
@@ -50,17 +55,19 @@ module Old_operation_schema_validation_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Old_operation_schema_validation_settings"
-      (fun mitigation_action operation_id ->
-        { mitigation_action; operation_id })
-    |> Jsont.Object.mem "mitigation_action"
-         (Jsont.option Old_operation_mitigation_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mitigation_action)
-    |> Jsont.Object.mem "operation_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.operation_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Old_operation_schema_validation_settings"
+           (fun mitigation_action operation_id ->
+             { mitigation_action; operation_id })
+        |> Jsont.Object.mem "mitigation_action"
+             (Jsont.option Old_operation_mitigation_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mitigation_action)
+        |> Jsont.Object.mem "operation_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.operation_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mitigation_action ?operation_id () =
     { mitigation_action; operation_id }
@@ -72,14 +79,16 @@ module Old_operation_schema_validation_settings_modify_request = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Old_operation_schema_validation_settings_modify_request"
-      (fun mitigation_action -> { mitigation_action })
-    |> Jsont.Object.mem "mitigation_action"
-         (Cloudflare_runtime.nullable Old_operation_mitigation_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mitigation_action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Old_operation_schema_validation_settings_modify_request"
+           (fun mitigation_action -> { mitigation_action })
+        |> Jsont.Object.mem "mitigation_action"
+             (Cloudflare_runtime.nullable Old_operation_mitigation_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mitigation_action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mitigation_action () =
     {

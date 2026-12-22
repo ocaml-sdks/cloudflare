@@ -6,17 +6,21 @@ module Usage_report_created = struct
   type t = { entry_count : int; sha256 : string; submission_id : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Usage_report_created"
-      (fun entry_count sha256 submission_id ->
-        { entry_count; sha256; submission_id })
-    |> Jsont.Object.mem "entry_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.entry_count)
-    |> Jsont.Object.mem "sha256" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha256)
-    |> Jsont.Object.mem "submission_id"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.submission_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Usage_report_created"
+           (fun entry_count sha256 submission_id ->
+             { entry_count; sha256; submission_id })
+        |> Jsont.Object.mem "entry_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.entry_count)
+        |> Jsont.Object.mem "sha256"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.sha256)
+        |> Jsont.Object.mem "submission_id"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.submission_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~entry_count ~sha256 ~submission_id () =
     { entry_count; sha256; submission_id }

@@ -16,8 +16,10 @@ module Cache_reserve_clear_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cache_reserve_clear_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cache_reserve_clear_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Status_result = struct
@@ -30,26 +32,28 @@ module Status_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Status_result"
-      (fun id modified_on end_ts start_ts state ->
-        { id; modified_on; end_ts; start_ts; state })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "end_ts"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_ts)
-    |> Jsont.Object.mem "start_ts"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_ts)
-    |> Jsont.Object.mem "state" Cache_reserve_clear_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Status_result"
+           (fun id modified_on end_ts start_ts state ->
+             { id; modified_on; end_ts; start_ts; state })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "end_ts"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_ts)
+        |> Jsont.Object.mem "start_ts"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_ts)
+        |> Jsont.Object.mem "state" Cache_reserve_clear_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?modified_on ?end_ts ?start_ts ~state () =
     { id = "cache_reserve_clear"; modified_on; end_ts; start_ts; state }

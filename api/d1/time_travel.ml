@@ -6,11 +6,14 @@ module Get_bookmark_result = struct
   type t = { bookmark : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_bookmark_result" (fun bookmark -> { bookmark })
-    |> Jsont.Object.mem "bookmark" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bookmark)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_bookmark_result" (fun bookmark ->
+             { bookmark })
+        |> Jsont.Object.mem "bookmark" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bookmark)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bookmark () = { bookmark }
 end
@@ -23,19 +26,21 @@ module Time_travel_restore_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Time_travel_restore_response"
-      (fun bookmark message previous_bookmark ->
-        { bookmark; message; previous_bookmark })
-    |> Jsont.Object.mem "bookmark" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bookmark)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "previous_bookmark" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_bookmark)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Time_travel_restore_response"
+           (fun bookmark message previous_bookmark ->
+             { bookmark; message; previous_bookmark })
+        |> Jsont.Object.mem "bookmark" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bookmark)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "previous_bookmark" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_bookmark)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bookmark ?message ?previous_bookmark () =
     { bookmark; message; previous_bookmark }

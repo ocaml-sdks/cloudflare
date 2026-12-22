@@ -6,13 +6,16 @@ module Get_result_error = struct
   type t = { message : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_error" (fun message name ->
-        { message; name })
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_error" (fun message name ->
+             { message; name })
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ~name () = { message; name }
 end
@@ -55,8 +58,10 @@ module Get_result_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_result = struct
@@ -68,19 +73,22 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun error event_type output status ->
-        { error; event_type; output; status })
-    |> Jsont.Object.mem "error" (Jsont.option Get_result_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "event_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event_type)
-    |> Jsont.Object.mem "output" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.output)
-    |> Jsont.Object.mem "status" Get_result_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun error event_type output status ->
+             { error; event_type; output; status })
+        |> Jsont.Object.mem "error" (Jsont.option Get_result_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "event_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event_type)
+        |> Jsont.Object.mem "output" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.output)
+        |> Jsont.Object.mem "status" Get_result_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error ?event_type ?output ~status () =
     { error; event_type; output; status }
@@ -99,7 +107,9 @@ module Type = struct
     | Wait_for_event -> "waitForEvent"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"Type" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let get ~account_id ~workflow_name ~instance_id ~name ~type_ ?attempt () =

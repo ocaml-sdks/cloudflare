@@ -12,36 +12,44 @@ module Applications_review_status_response_content = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Applications_review_status_response_content"
-      (fun approved_apps created_at in_review_apps unapproved_apps updated_at ->
-        {
-          approved_apps;
-          created_at;
-          in_review_apps;
-          unapproved_apps;
-          updated_at;
-        })
-    |> Jsont.Object.mem "approved_apps"
-         (Jsont.option (Jsont.list Cloudflare_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.approved_apps)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "in_review_apps"
-         (Jsont.option (Jsont.list Cloudflare_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.in_review_apps)
-    |> Jsont.Object.mem "unapproved_apps"
-         (Jsont.option (Jsont.list Cloudflare_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unapproved_apps)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Applications_review_status_response_content"
+           (fun
+             approved_apps
+             created_at
+             in_review_apps
+             unapproved_apps
+             updated_at
+           ->
+             {
+               approved_apps;
+               created_at;
+               in_review_apps;
+               unapproved_apps;
+               updated_at;
+             })
+        |> Jsont.Object.mem "approved_apps"
+             (Jsont.option (Jsont.list Cloudflare_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.approved_apps)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "in_review_apps"
+             (Jsont.option (Jsont.list Cloudflare_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.in_review_apps)
+        |> Jsont.Object.mem "unapproved_apps"
+             (Jsont.option (Jsont.list Cloudflare_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unapproved_apps)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?approved_apps ?created_at ?in_review_apps ?unapproved_apps
       ?updated_at () =
@@ -56,22 +64,27 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun approved_apps in_review_apps unapproved_apps ->
-        { approved_apps; in_review_apps; unapproved_apps })
-    |> Jsont.Object.mem "approved_apps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Cloudflare_runtime.int64))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.approved_apps)
-    |> Jsont.Object.mem "in_review_apps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Cloudflare_runtime.int64))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.in_review_apps)
-    |> Jsont.Object.mem "unapproved_apps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Cloudflare_runtime.int64))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.unapproved_apps)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun approved_apps in_review_apps unapproved_apps ->
+             { approved_apps; in_review_apps; unapproved_apps })
+        |> Jsont.Object.mem "approved_apps"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Cloudflare_runtime.int64))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.approved_apps)
+        |> Jsont.Object.mem "in_review_apps"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Cloudflare_runtime.int64))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.in_review_apps)
+        |> Jsont.Object.mem "unapproved_apps"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Cloudflare_runtime.int64))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.unapproved_apps)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~approved_apps ~in_review_apps ~unapproved_apps () =
     { approved_apps; in_review_apps; unapproved_apps }

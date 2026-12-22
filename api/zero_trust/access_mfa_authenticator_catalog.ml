@@ -6,13 +6,16 @@ module Authenticator_device_aaguid = struct
   type t = { aaguid : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Authenticator_device_aaguid" (fun aaguid name ->
-        { aaguid; name })
-    |> Jsont.Object.mem "aaguid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.aaguid)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Authenticator_device_aaguid"
+           (fun aaguid name -> { aaguid; name })
+        |> Jsont.Object.mem "aaguid"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.aaguid)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~aaguid ~name () = { aaguid; name }
 end

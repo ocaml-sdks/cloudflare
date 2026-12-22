@@ -6,16 +6,19 @@ module List_result_asn_info_item = struct
   type t = { asn : int; country_code : string; org_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_asn_info_item"
-      (fun asn country_code org_name -> { asn; country_code; org_name })
-    |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "country_code"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.country_code)
-    |> Jsont.Object.mem "org_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.org_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_asn_info_item"
+           (fun asn country_code org_name -> { asn; country_code; org_name })
+        |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "country_code"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.country_code)
+        |> Jsont.Object.mem "org_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.org_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asn ~country_code ~org_name () = { asn; country_code; org_name }
 end
@@ -24,13 +27,15 @@ module List_result_events_item_tags_item = struct
   type t = { name : string; score : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_events_item_tags_item"
-      (fun name score -> { name; score })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_events_item_tags_item"
+           (fun name score -> { name; score })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~score () = { name; score }
 end
@@ -58,102 +63,108 @@ module List_result_events_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_events_item"
-      (fun
-        confidence_score
-        duration
-        event_type
-        hijack_msgs_count
-        hijacker_asn
-        hijacker_country
-        id
-        is_stale
-        max_hijack_ts
-        max_msg_ts
-        min_hijack_ts
-        on_going_count
-        peer_asns
-        peer_ip_count
-        prefixes
-        tags
-        victim_asns
-        victim_countries
-      ->
-        {
-          confidence_score;
-          duration;
-          event_type;
-          hijack_msgs_count;
-          hijacker_asn;
-          hijacker_country;
-          id;
-          is_stale;
-          max_hijack_ts;
-          max_msg_ts;
-          min_hijack_ts;
-          on_going_count;
-          peer_asns;
-          peer_ip_count;
-          prefixes;
-          tags;
-          victim_asns;
-          victim_countries;
-        })
-    |> Jsont.Object.mem "confidence_score"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.confidence_score)
-    |> Jsont.Object.mem "duration" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "event_type" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.event_type)
-    |> Jsont.Object.mem "hijack_msgs_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.hijack_msgs_count)
-    |> Jsont.Object.mem "hijacker_asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.hijacker_asn)
-    |> Jsont.Object.mem "hijacker_country"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.hijacker_country)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_stale" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.is_stale)
-    |> Jsont.Object.mem "max_hijack_ts"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.max_hijack_ts)
-    |> Jsont.Object.mem "max_msg_ts"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.max_msg_ts)
-    |> Jsont.Object.mem "min_hijack_ts"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.min_hijack_ts)
-    |> Jsont.Object.mem "on_going_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.on_going_count)
-    |> Jsont.Object.mem "peer_asns"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.peer_asns)
-    |> Jsont.Object.mem "peer_ip_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.peer_ip_count)
-    |> Jsont.Object.mem "prefixes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.prefixes)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_events_item_tags_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "victim_asns"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.victim_asns)
-    |> Jsont.Object.mem "victim_countries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.victim_countries)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_events_item"
+           (fun
+             confidence_score
+             duration
+             event_type
+             hijack_msgs_count
+             hijacker_asn
+             hijacker_country
+             id
+             is_stale
+             max_hijack_ts
+             max_msg_ts
+             min_hijack_ts
+             on_going_count
+             peer_asns
+             peer_ip_count
+             prefixes
+             tags
+             victim_asns
+             victim_countries
+           ->
+             {
+               confidence_score;
+               duration;
+               event_type;
+               hijack_msgs_count;
+               hijacker_asn;
+               hijacker_country;
+               id;
+               is_stale;
+               max_hijack_ts;
+               max_msg_ts;
+               min_hijack_ts;
+               on_going_count;
+               peer_asns;
+               peer_ip_count;
+               prefixes;
+               tags;
+               victim_asns;
+               victim_countries;
+             })
+        |> Jsont.Object.mem "confidence_score"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.confidence_score)
+        |> Jsont.Object.mem "duration" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "event_type"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.event_type)
+        |> Jsont.Object.mem "hijack_msgs_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.hijack_msgs_count)
+        |> Jsont.Object.mem "hijacker_asn"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.hijacker_asn)
+        |> Jsont.Object.mem "hijacker_country"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hijacker_country)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_stale"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_stale)
+        |> Jsont.Object.mem "max_hijack_ts"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.max_hijack_ts)
+        |> Jsont.Object.mem "max_msg_ts"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.max_msg_ts)
+        |> Jsont.Object.mem "min_hijack_ts"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.min_hijack_ts)
+        |> Jsont.Object.mem "on_going_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.on_going_count)
+        |> Jsont.Object.mem "peer_asns"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.peer_asns)
+        |> Jsont.Object.mem "peer_ip_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.peer_ip_count)
+        |> Jsont.Object.mem "prefixes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.prefixes)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_events_item_tags_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "victim_asns"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.victim_asns)
+        |> Jsont.Object.mem "victim_countries"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.victim_countries)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~confidence_score ~duration ~event_type ~hijack_msgs_count
       ~hijacker_asn ~hijacker_country ~id ~is_stale ~max_hijack_ts ~max_msg_ts
@@ -189,22 +200,25 @@ module List_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun asn_info events total_monitors ->
-        { asn_info; events; total_monitors })
-    |> Jsont.Object.mem "asn_info"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_asn_info_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.asn_info)
-    |> Jsont.Object.mem "events"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_events_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "total_monitors"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.total_monitors)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result"
+           (fun asn_info events total_monitors ->
+             { asn_info; events; total_monitors })
+        |> Jsont.Object.mem "asn_info"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_asn_info_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.asn_info)
+        |> Jsont.Object.mem "events"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_events_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "total_monitors"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_monitors)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asn_info ~events ~total_monitors () =
     { asn_info; events; total_monitors }
@@ -226,7 +240,10 @@ module List_sort_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_sort_order = struct
@@ -236,7 +253,10 @@ module List_sort_order = struct
   let to_string = function ASC -> "ASC" | DESC -> "DESC" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_format = struct
@@ -246,7 +266,10 @@ module List_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ?page ?per_page ?event_id ?hijacker_asn ?victim_asn ?involved_asn

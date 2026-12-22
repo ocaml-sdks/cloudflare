@@ -10,25 +10,29 @@ module Evaluation_result_metadata_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-        ]
-    in
-    let enc = function
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Evaluation_result_metadata_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+             ]
+         in
+         let enc = function
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Evaluation_result_metadata_value" ~dec ~enc Jsont.json))
 end
 
 module Evaluation_result_reason = struct
@@ -57,8 +61,10 @@ module Evaluation_result_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Evaluation_result_reason" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Evaluation_result_reason" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Json_value = struct
@@ -78,24 +84,29 @@ module Evaluation_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Evaluation_result"
-      (fun flag_key metadata reason value variant ->
-        { flag_key; metadata; reason; value; variant })
-    |> Jsont.Object.mem "flagKey" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.flag_key)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option
-            (Jsont.Object.as_string_map Evaluation_result_metadata_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "reason" Evaluation_result_reason.jsont
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "value" (Jsont.option Json_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.mem "variant" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.variant)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Evaluation_result"
+           (fun flag_key metadata reason value variant ->
+             { flag_key; metadata; reason; value; variant })
+        |> Jsont.Object.mem "flagKey"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.flag_key)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Evaluation_result_metadata_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "reason" Evaluation_result_reason.jsont
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "value" (Jsont.option Json_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.mem "variant"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.variant)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~flag_key ?metadata ~reason ?value ~variant () =
     { flag_key; metadata; reason; value; variant }

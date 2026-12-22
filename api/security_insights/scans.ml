@@ -6,13 +6,15 @@ module Scan_quota = struct
   type t = { available : int; used : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scan_quota" (fun available used ->
-        { available; used })
-    |> Jsont.Object.mem "available" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.available)
-    |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scan_quota" (fun available used ->
+             { available; used })
+        |> Jsont.Object.mem "available" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.available)
+        |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~available ~used () = { available; used }
 end
@@ -31,8 +33,10 @@ module Scan_status_response_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scan_status_response_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scan_status_response_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Scan_status_response = struct
@@ -43,17 +47,20 @@ module Scan_status_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scan_status_response"
-      (fun scan_id started_at status -> { scan_id; started_at; status })
-    |> Jsont.Object.mem "scan_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.scan_id)
-    |> Jsont.Object.mem "started_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.started_at)
-    |> Jsont.Object.mem "status" Scan_status_response_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scan_status_response"
+           (fun scan_id started_at status -> { scan_id; started_at; status })
+        |> Jsont.Object.mem "scan_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.scan_id)
+        |> Jsont.Object.mem "started_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.started_at)
+        |> Jsont.Object.mem "status" Scan_status_response_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~scan_id ?started_at ~status () = { scan_id; started_at; status }
 end
@@ -62,14 +69,18 @@ module Scans_list_response = struct
   type t = { quota : Scan_quota.t; scans : Scan_status_response.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scans_list_response" (fun quota scans ->
-        { quota; scans })
-    |> Jsont.Object.mem "quota" Scan_quota.jsont ~enc:(fun (r : t) -> r.quota)
-    |> Jsont.Object.mem "scans"
-         (Cloudflare_runtime.lenient [] (Jsont.list Scan_status_response.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.scans)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scans_list_response" (fun quota scans ->
+             { quota; scans })
+        |> Jsont.Object.mem "quota" Scan_quota.jsont ~enc:(fun (r : t) ->
+            r.quota)
+        |> Jsont.Object.mem "scans"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Scan_status_response.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.scans)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~quota ~scans () = { quota; scans }
 end
@@ -88,7 +99,10 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Issue_type = struct
@@ -120,18 +134,22 @@ module Issue_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Issue_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Issue_type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module New_scan_request_with_issue_type = struct
   type t = { issue_type : Issue_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"New_scan_request_with_issue_type" (fun issue_type ->
-        { issue_type })
-    |> Jsont.Object.mem "issue_type" Issue_type.jsont ~enc:(fun (r : t) ->
-        r.issue_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"New_scan_request_with_issue_type"
+           (fun issue_type -> { issue_type })
+        |> Jsont.Object.mem "issue_type" Issue_type.jsont ~enc:(fun (r : t) ->
+            r.issue_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~issue_type () = { issue_type }
 end
@@ -140,12 +158,14 @@ module New_scan_request_with_issue_class = struct
   type t = { issue_class : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"New_scan_request_with_issue_class"
-      (fun issue_class -> { issue_class })
-    |> Jsont.Object.mem "issue_class"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_class)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"New_scan_request_with_issue_class"
+           (fun issue_class -> { issue_class })
+        |> Jsont.Object.mem "issue_class"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_class)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~issue_class () = { issue_class }
 end
@@ -158,46 +178,51 @@ module New_scan_request = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "issue_type" ], [ "issue_type" ]))
-            New_scan_request_with_issue_type.jsont
-            (fun x -> With_issue_type x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "issue_class" ], [ "issue_class" ]))
-            New_scan_request_with_issue_class.jsont
-            (fun x -> With_issue_class x);
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-        ]
-    in
-    let enc = function
-      | With_issue_type x ->
-          Cloudflare_runtime.Untagged.encode
-            New_scan_request_with_issue_type.jsont x
-      | With_issue_class x ->
-          Cloudflare_runtime.Untagged.encode
-            New_scan_request_with_issue_class.jsont x
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"New_scan_request" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "issue_type" ], [ "issue_type" ]))
+                 New_scan_request_with_issue_type.jsont
+                 (fun x -> With_issue_type x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "issue_class" ], [ "issue_class" ]))
+                 New_scan_request_with_issue_class.jsont
+                 (fun x -> With_issue_class x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+                   Json x);
+             ]
+         in
+         let enc = function
+           | With_issue_type x ->
+               Cloudflare_runtime.Untagged.encode
+                 New_scan_request_with_issue_type.jsont x
+           | With_issue_class x ->
+               Cloudflare_runtime.Untagged.encode
+                 New_scan_request_with_issue_class.jsont x
+           | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"New_scan_request" ~dec ~enc Jsont.json))
 end
 
 module New_scan_response = struct
   type t = { scan_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"New_scan_response" (fun scan_id -> { scan_id })
-    |> Jsont.Object.mem "scan_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scan_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"New_scan_response" (fun scan_id -> { scan_id })
+        |> Jsont.Object.mem "scan_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scan_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?scan_id () = { scan_id }
 end

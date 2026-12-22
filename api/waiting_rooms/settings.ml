@@ -6,12 +6,15 @@ module Get_result = struct
   type t = { search_engine_crawler_bypass : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun search_engine_crawler_bypass ->
-        { search_engine_crawler_bypass })
-    |> Jsont.Object.mem "search_engine_crawler_bypass"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.search_engine_crawler_bypass)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun search_engine_crawler_bypass ->
+             { search_engine_crawler_bypass })
+        |> Jsont.Object.mem "search_engine_crawler_bypass"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.search_engine_crawler_bypass)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(search_engine_crawler_bypass = false) () =
     { search_engine_crawler_bypass }
@@ -21,12 +24,16 @@ module Zone_settings = struct
   type t = { search_engine_crawler_bypass : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_settings" (fun search_engine_crawler_bypass ->
-        { search_engine_crawler_bypass })
-    |> Jsont.Object.mem "search_engine_crawler_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_engine_crawler_bypass)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone_settings"
+           (fun search_engine_crawler_bypass ->
+             { search_engine_crawler_bypass })
+        |> Jsont.Object.mem "search_engine_crawler_bypass"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.search_engine_crawler_bypass)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?search_engine_crawler_bypass () = { search_engine_crawler_bypass }
 end

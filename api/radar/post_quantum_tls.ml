@@ -10,19 +10,21 @@ module Support_result_bugs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Support_result_bugs"
-      (fun hrr_failure split_client_hello unknown_keyshare ->
-        { hrr_failure; split_client_hello; unknown_keyshare })
-    |> Jsont.Object.mem "hrrFailure"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.hrr_failure)
-    |> Jsont.Object.mem "splitClientHello"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.split_client_hello)
-    |> Jsont.Object.mem "unknownKeyshare"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.unknown_keyshare)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Support_result_bugs"
+           (fun hrr_failure split_client_hello unknown_keyshare ->
+             { hrr_failure; split_client_hello; unknown_keyshare })
+        |> Jsont.Object.mem "hrrFailure"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.hrr_failure)
+        |> Jsont.Object.mem "splitClientHello"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.split_client_hello)
+        |> Jsont.Object.mem "unknownKeyshare"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.unknown_keyshare)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hrr_failure ~split_client_hello ~unknown_keyshare () =
     { hrr_failure; split_client_hello; unknown_keyshare }
@@ -38,19 +40,22 @@ module Support_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Support_result" (fun bugs host kex kex_name pq ->
-        { bugs; host; kex; kex_name; pq })
-    |> Jsont.Object.mem "bugs" Support_result_bugs.jsont ~enc:(fun (r : t) ->
-        r.bugs)
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "kex" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.kex)
-    |> Jsont.Object.mem "kexName" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kex_name)
-    |> Jsont.Object.mem "pq" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.pq)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Support_result"
+           (fun bugs host kex kex_name pq -> { bugs; host; kex; kex_name; pq })
+        |> Jsont.Object.mem "bugs" Support_result_bugs.jsont
+             ~enc:(fun (r : t) -> r.bugs)
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "kex" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.kex)
+        |> Jsont.Object.mem "kexName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.kex_name)
+        |> Jsont.Object.mem "pq" (Cloudflare_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.pq)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bugs ~host ~kex ~kex_name ~pq () = { bugs; host; kex; kex_name; pq }
 end

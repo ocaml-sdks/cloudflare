@@ -28,18 +28,23 @@ module Schemas_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Schemas_mode" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Schemas_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Ip_configuration = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ip_configuration" (fun value -> { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ip_configuration" (fun value -> { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -48,11 +53,13 @@ module Ipv6_configuration = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipv6_configuration" (fun value -> { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipv6_configuration" (fun value -> { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -61,11 +68,13 @@ module Cidr_configuration = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cidr_configuration" (fun value -> { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cidr_configuration" (fun value -> { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -74,11 +83,13 @@ module Asn_configuration = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Asn_configuration" (fun value -> { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Asn_configuration" (fun value -> { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -87,11 +98,13 @@ module Country_configuration = struct
   type t = { value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Country_configuration" (fun value -> { value })
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Country_configuration" (fun value -> { value })
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -108,60 +121,70 @@ module Configuration = struct
   type t = { target : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"target" in
-    let known = [ "ip"; "ip6"; "ip_range"; "asn"; "country" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Ip =
-      Jsont.Object.Case.map (Stdlib.Option.Some "ip") Ip_configuration.jsont
-        ~dec:(fun x -> Ip x)
-    in
-    let case_Ip6 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "ip6") Ipv6_configuration.jsont
-        ~dec:(fun x -> Ip6 x)
-    in
-    let case_Ip_range =
-      Jsont.Object.Case.map (Stdlib.Option.Some "ip_range")
-        Cidr_configuration.jsont ~dec:(fun x -> Ip_range x)
-    in
-    let case_Asn =
-      Jsont.Object.Case.map (Stdlib.Option.Some "asn") Asn_configuration.jsont
-        ~dec:(fun x -> Asn x)
-    in
-    let case_Country =
-      Jsont.Object.Case.map (Stdlib.Option.Some "country")
-        Country_configuration.jsont ~dec:(fun x -> Country x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Configuration" (fun target -> { target })
-    |> Jsont.Object.case_mem "target"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.target)
-         ~enc_case:(function
-           | Ip x -> Jsont.Object.Case.value case_Ip x
-           | Ip6 x -> Jsont.Object.Case.value case_Ip6 x
-           | Ip_range x -> Jsont.Object.Case.value case_Ip_range x
-           | Asn x -> Jsont.Object.Case.value case_Asn x
-           | Country x -> Jsont.Object.Case.value case_Country x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Ip;
-             make case_Ip6;
-             make case_Ip_range;
-             make case_Asn;
-             make case_Country;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"target" in
+         let known = [ "ip"; "ip6"; "ip_range"; "asn"; "country" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Ip =
+           Jsont.Object.Case.map (Stdlib.Option.Some "ip")
+             (object_codec Ip_configuration.jsont) ~dec:(fun x -> Ip x)
+         in
+         let case_Ip6 =
+           Jsont.Object.Case.map (Stdlib.Option.Some "ip6")
+             (object_codec Ipv6_configuration.jsont) ~dec:(fun x -> Ip6 x)
+         in
+         let case_Ip_range =
+           Jsont.Object.Case.map (Stdlib.Option.Some "ip_range")
+             (object_codec Cidr_configuration.jsont) ~dec:(fun x -> Ip_range x)
+         in
+         let case_Asn =
+           Jsont.Object.Case.map (Stdlib.Option.Some "asn")
+             (object_codec Asn_configuration.jsont) ~dec:(fun x -> Asn x)
+         in
+         let case_Country =
+           Jsont.Object.Case.map (Stdlib.Option.Some "country")
+             (object_codec Country_configuration.jsont) ~dec:(fun x ->
+               Country x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Configuration" (fun target -> { target })
+         |> Jsont.Object.case_mem "target"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.target)
+              ~enc_case:(function
+                | Ip x -> Jsont.Object.Case.value case_Ip x
+                | Ip6 x -> Jsont.Object.Case.value case_Ip6 x
+                | Ip_range x -> Jsont.Object.Case.value case_Ip_range x
+                | Asn x -> Jsont.Object.Case.value case_Asn x
+                | Country x -> Jsont.Object.Case.value case_Country x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Ip;
+                  make case_Ip6;
+                  make case_Ip_range;
+                  make case_Asn;
+                  make case_Country;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~target () = { target }
 end
@@ -178,38 +201,42 @@ module Rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule"
-      (fun allowed_modes configuration created_on id mode modified_on notes ->
-        {
-          allowed_modes;
-          configuration;
-          created_on;
-          id;
-          mode;
-          modified_on;
-          notes;
-        })
-    |> Jsont.Object.mem "allowed_modes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Schemas_mode.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allowed_modes)
-    |> Jsont.Object.mem "configuration" Configuration.jsont ~enc:(fun (r : t) ->
-        r.configuration)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "mode" Schemas_mode.jsont ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule"
+           (fun
+             allowed_modes configuration created_on id mode modified_on notes ->
+             {
+               allowed_modes;
+               configuration;
+               created_on;
+               id;
+               mode;
+               modified_on;
+               notes;
+             })
+        |> Jsont.Object.mem "allowed_modes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Schemas_mode.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allowed_modes)
+        |> Jsont.Object.mem "configuration" Configuration.jsont
+             ~enc:(fun (r : t) -> r.configuration)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "mode" Schemas_mode.jsont ~enc:(fun (r : t) ->
+            r.mode)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(allowed_modes = []) ~configuration ?created_on ?(id = "") ~mode
       ?modified_on ?notes () =
@@ -234,8 +261,10 @@ module List_configuration_target = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_configuration_target" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_configuration_target" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_match = struct
@@ -245,7 +274,9 @@ module List_match = struct
   let to_string = function Any -> "any" | All -> "all" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_match" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_match" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_order = struct
@@ -264,7 +295,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -274,7 +307,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -285,15 +321,18 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun configuration mode notes ->
-        { configuration; mode; notes })
-    |> Jsont.Object.mem "configuration" Configuration.jsont ~enc:(fun (r : t) ->
-        r.configuration)
-    |> Jsont.Object.mem "mode" Schemas_mode.jsont ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun configuration mode notes ->
+             { configuration; mode; notes })
+        |> Jsont.Object.mem "configuration" Configuration.jsont
+             ~enc:(fun (r : t) -> r.configuration)
+        |> Jsont.Object.mem "mode" Schemas_mode.jsont ~enc:(fun (r : t) ->
+            r.mode)
+        |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~configuration ~mode ?notes () = { configuration; mode; notes }
 end
@@ -302,14 +341,16 @@ module Edit_body = struct
   type t = { mode : Schemas_mode.t option; notes : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun mode notes -> { mode; notes })
-    |> Jsont.Object.mem "mode" (Jsont.option Schemas_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun mode notes -> { mode; notes })
+        |> Jsont.Object.mem "mode" (Jsont.option Schemas_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode ?notes () = { mode; notes }
 end
@@ -318,11 +359,13 @@ module Delete_result = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end

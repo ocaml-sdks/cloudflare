@@ -16,19 +16,24 @@ module Handle_organization_invite_request_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Handle_organization_invite_request_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Handle_organization_invite_request_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Handle_organization_invite_request = struct
   type t = { status : Handle_organization_invite_request_status.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Handle_organization_invite_request" (fun status ->
-        { status })
-    |> Jsont.Object.mem "status" Handle_organization_invite_request_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Handle_organization_invite_request"
+           (fun status -> { status })
+        |> Jsont.Object.mem "status"
+             Handle_organization_invite_request_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status () = { status }
 end
@@ -51,8 +56,10 @@ module Organization_invite_member_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Organization_invite_member_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Organization_invite_member_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Member_subject_user = struct
@@ -64,19 +71,21 @@ module Member_subject_user = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Member_subject_user"
-      (fun email id name two_factor_authentication_enabled ->
-        { email; id; name; two_factor_authentication_enabled })
-    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "two_factor_authentication_enabled"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.two_factor_authentication_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Member_subject_user"
+           (fun email id name two_factor_authentication_enabled ->
+             { email; id; name; two_factor_authentication_enabled })
+        |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "two_factor_authentication_enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.two_factor_authentication_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~email ~id ~name ~two_factor_authentication_enabled () =
     { email; id; name; two_factor_authentication_enabled }
@@ -93,28 +102,30 @@ module Organization_invite_member = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Organization_invite_member"
-      (fun create_time id meta status update_time user ->
-        { create_time; id; meta; status; update_time; user })
-    |> Jsont.Object.mem "create_time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_time)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "meta"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "status" Organization_invite_member_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "update_time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.update_time)
-    |> Jsont.Object.mem "user" Member_subject_user.jsont ~enc:(fun (r : t) ->
-        r.user)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Organization_invite_member"
+           (fun create_time id meta status update_time user ->
+             { create_time; id; meta; status; update_time; user })
+        |> Jsont.Object.mem "create_time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_time)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "meta"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "status" Organization_invite_member_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "update_time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.update_time)
+        |> Jsont.Object.mem "user" Member_subject_user.jsont
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?create_time ~id ?meta ~status ?update_time ~user () =
     { create_time; id; meta; status; update_time; user }

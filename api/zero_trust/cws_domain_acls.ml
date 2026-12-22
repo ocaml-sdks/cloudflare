@@ -9,8 +9,10 @@ module Domain_acl_default_action = struct
   let to_string = function ALLOW -> "ALLOW" | BLOCK -> "BLOCK" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Domain_acl_default_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Domain_acl_default_action" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Domain_acl_entry_action = struct
@@ -20,21 +22,26 @@ module Domain_acl_entry_action = struct
   let to_string = function ALLOW -> "ALLOW" | BLOCK -> "BLOCK" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Domain_acl_entry_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Domain_acl_entry_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Domain_acl_entry = struct
   type t = { action : Domain_acl_entry_action.t; domain : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain_acl_entry" (fun action domain ->
-        { action; domain })
-    |> Jsont.Object.mem "action" Domain_acl_entry_action.jsont
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Domain_acl_entry" (fun action domain ->
+             { action; domain })
+        |> Jsont.Object.mem "action" Domain_acl_entry_action.jsont
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ~domain () = { action; domain }
 end
@@ -50,28 +57,30 @@ module Domain_acl = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain_acl"
-      (fun created_at default_action entries id name updated_at ->
-        { created_at; default_action; entries; id; name; updated_at })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "default_action" Domain_acl_default_action.jsont
-         ~enc:(fun (r : t) -> r.default_action)
-    |> Jsont.Object.mem "entries"
-         (Jsont.option (Jsont.list Domain_acl_entry.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.entries)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Domain_acl"
+           (fun created_at default_action entries id name updated_at ->
+             { created_at; default_action; entries; id; name; updated_at })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "default_action" Domain_acl_default_action.jsont
+             ~enc:(fun (r : t) -> r.default_action)
+        |> Jsont.Object.mem "entries"
+             (Jsont.option (Jsont.list Domain_acl_entry.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.entries)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~default_action ?entries ?(id = "") ~name ?updated_at ()
       =
@@ -94,7 +103,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -104,7 +115,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_domain_acl_input_body_default_action = struct
@@ -114,8 +128,10 @@ module Create_domain_acl_input_body_default_action = struct
   let to_string = function ALLOW -> "ALLOW" | BLOCK -> "BLOCK" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_domain_acl_input_body_default_action" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_domain_acl_input_body_default_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_domain_acl_input_body = struct
@@ -126,18 +142,21 @@ module Create_domain_acl_input_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_domain_acl_input_body"
-      (fun default_action entries name -> { default_action; entries; name })
-    |> Jsont.Object.mem "default_action"
-         Create_domain_acl_input_body_default_action.jsont ~enc:(fun (r : t) ->
-           r.default_action)
-    |> Jsont.Object.mem "entries"
-         (Jsont.option (Jsont.list Domain_acl_entry.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.entries)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_domain_acl_input_body"
+           (fun default_action entries name ->
+             { default_action; entries; name })
+        |> Jsont.Object.mem "default_action"
+             Create_domain_acl_input_body_default_action.jsont
+             ~enc:(fun (r : t) -> r.default_action)
+        |> Jsont.Object.mem "entries"
+             (Jsont.option (Jsont.list Domain_acl_entry.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.entries)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~default_action ?entries ~name () = { default_action; entries; name }
 end
@@ -150,18 +169,21 @@ module Update_domain_acl_input_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_domain_acl_input_body"
-      (fun default_action entries name -> { default_action; entries; name })
-    |> Jsont.Object.mem "default_action"
-         Create_domain_acl_input_body_default_action.jsont ~enc:(fun (r : t) ->
-           r.default_action)
-    |> Jsont.Object.mem "entries"
-         (Jsont.option (Jsont.list Domain_acl_entry.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.entries)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_domain_acl_input_body"
+           (fun default_action entries name ->
+             { default_action; entries; name })
+        |> Jsont.Object.mem "default_action"
+             Create_domain_acl_input_body_default_action.jsont
+             ~enc:(fun (r : t) -> r.default_action)
+        |> Jsont.Object.mem "entries"
+             (Jsont.option (Jsont.list Domain_acl_entry.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.entries)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~default_action ?entries ~name () = { default_action; entries; name }
 end
@@ -170,10 +192,12 @@ module Deleted_result = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end

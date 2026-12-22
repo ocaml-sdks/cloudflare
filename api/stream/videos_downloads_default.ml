@@ -18,7 +18,10 @@ module Download_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Download_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Download_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Downloads = struct
@@ -29,17 +32,19 @@ module Downloads = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Downloads" (fun percent_complete status url ->
-        { percent_complete; status; url })
-    |> Jsont.Object.mem "percentComplete"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.percent_complete)
-    |> Jsont.Object.mem "status" Download_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Downloads" (fun percent_complete status url ->
+             { percent_complete; status; url })
+        |> Jsont.Object.mem "percentComplete"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.percent_complete)
+        |> Jsont.Object.mem "status" Download_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~percent_complete ~status ?url () = { percent_complete; status; url }
 end
@@ -48,15 +53,17 @@ module List_result = struct
   type t = { audio : Downloads.t option; default : Downloads.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun audio default ->
-        { audio; default })
-    |> Jsont.Object.mem "audio" (Jsont.option Downloads.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio)
-    |> Jsont.Object.mem "default" (Jsont.option Downloads.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun audio default ->
+             { audio; default })
+        |> Jsont.Object.mem "audio" (Jsont.option Downloads.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audio)
+        |> Jsont.Object.mem "default" (Jsont.option Downloads.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audio ?default () = { audio; default }
 end

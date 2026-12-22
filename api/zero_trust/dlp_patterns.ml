@@ -6,15 +6,17 @@ module Regex_validation_query = struct
   type t = { max_match_bytes : int option option; regex : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Regex_validation_query"
-      (fun max_match_bytes regex -> { max_match_bytes; regex })
-    |> Jsont.Object.mem "max_match_bytes"
-         (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_match_bytes)
-    |> Jsont.Object.mem "regex" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.regex)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Regex_validation_query"
+           (fun max_match_bytes regex -> { max_match_bytes; regex })
+        |> Jsont.Object.mem "max_match_bytes"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_match_bytes)
+        |> Jsont.Object.mem "regex" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.regex)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_match_bytes ~regex () =
     {
@@ -27,10 +29,14 @@ module Regex_validation_result = struct
   type t = { valid : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Regex_validation_result" (fun valid -> { valid })
-    |> Jsont.Object.mem "valid" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.valid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Regex_validation_result" (fun valid ->
+             { valid })
+        |> Jsont.Object.mem "valid"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.valid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~valid () = { valid }
 end

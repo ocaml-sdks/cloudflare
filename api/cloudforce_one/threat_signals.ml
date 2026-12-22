@@ -13,23 +13,26 @@ module Search_result_results_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_result_results_item"
-      (fun article_id dataset_id event_id feed_id score text ->
-        { article_id; dataset_id; event_id; feed_id; score; text })
-    |> Jsont.Object.mem "article_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.article_id)
-    |> Jsont.Object.mem "dataset_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event_id)
-    |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
-    |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_result_results_item"
+           (fun article_id dataset_id event_id feed_id score text ->
+             { article_id; dataset_id; event_id; feed_id; score; text })
+        |> Jsont.Object.mem "article_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.article_id)
+        |> Jsont.Object.mem "dataset_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event_id)
+        |> Jsont.Object.mem "feed_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.feed_id)
+        |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~article_id ?dataset_id ?event_id ~feed_id ~score ~text () =
     { article_id; dataset_id; event_id; feed_id; score; text }
@@ -39,16 +42,18 @@ module Search_result = struct
   type t = { count : int; results : Search_result_results_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_result" (fun count results ->
-        { count; results })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "results"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Search_result_results_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.results)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_result" (fun count results ->
+             { count; results })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "results"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Search_result_results_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.results)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ~results () = { count; results }
 end

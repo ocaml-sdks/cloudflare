@@ -6,13 +6,16 @@ module Attribute = struct
   type t = { data_type : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Attribute" (fun data_type name ->
-        { data_type; name })
-    |> Jsont.Object.mem "data_type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_type)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Attribute" (fun data_type name ->
+             { data_type; name })
+        |> Jsont.Object.mem "data_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.data_type)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data_type ~name () = { data_type; name }
 end
@@ -26,19 +29,23 @@ module Introspection_column = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Introspection_column"
-      (fun data_type description hidden name ->
-        { data_type; description; hidden; name })
-    |> Jsont.Object.mem "data_type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_type)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "hidden" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.hidden)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Introspection_column"
+           (fun data_type description hidden name ->
+             { data_type; description; hidden; name })
+        |> Jsont.Object.mem "data_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.data_type)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "hidden"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.hidden)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data_type ~description ~hidden ~name () =
     { data_type; description; hidden; name }
@@ -48,13 +55,16 @@ module Custom_attribute = struct
   type t = { data_type : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_attribute" (fun data_type name ->
-        { data_type; name })
-    |> Jsont.Object.mem "data_type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_type)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_attribute" (fun data_type name ->
+             { data_type; name })
+        |> Jsont.Object.mem "data_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.data_type)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data_type ~name () = { data_type; name }
 end
@@ -73,22 +83,26 @@ module Dataset_availability_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dataset_availability_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dataset_availability_scope" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Dataset_availability = struct
   type t = { scope : Dataset_availability_scope.t; zone : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dataset_availability" (fun scope zone ->
-        { scope; zone })
-    |> Jsont.Object.mem "scope" Dataset_availability_scope.jsont
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dataset_availability" (fun scope zone ->
+             { scope; zone })
+        |> Jsont.Object.mem "scope" Dataset_availability_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~scope ?zone () = { scope; zone }
 end
@@ -107,19 +121,23 @@ module Introspection_sampling = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Introspection_sampling" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Introspection_sampling" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Introspection_dataset_kind_events = struct
   type t = { sampling : Introspection_sampling.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Introspection_dataset_kind_events" (fun sampling ->
-        { sampling })
-    |> Jsont.Object.mem "sampling" Introspection_sampling.jsont
-         ~enc:(fun (r : t) -> r.sampling)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Introspection_dataset_kind_events"
+           (fun sampling -> { sampling })
+        |> Jsont.Object.mem "sampling" Introspection_sampling.jsont
+             ~enc:(fun (r : t) -> r.sampling)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sampling () = { sampling }
 end
@@ -128,11 +146,13 @@ module Introspection_dataset_kind_logs = struct
   type t = { sampling : Introspection_sampling.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Introspection_dataset_kind_logs" (fun sampling ->
-        { sampling })
-    |> Jsont.Object.mem "sampling" Introspection_sampling.jsont
-         ~enc:(fun (r : t) -> r.sampling)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Introspection_dataset_kind_logs"
+           (fun sampling -> { sampling })
+        |> Jsont.Object.mem "sampling" Introspection_sampling.jsont
+             ~enc:(fun (r : t) -> r.sampling)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sampling () = { sampling }
 end
@@ -144,15 +164,17 @@ module Introspection_dataset_kind_states = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Introspection_dataset_kind_states"
-      (fun sampling valid_aggregations -> { sampling; valid_aggregations })
-    |> Jsont.Object.mem "sampling" Introspection_sampling.jsont
-         ~enc:(fun (r : t) -> r.sampling)
-    |> Jsont.Object.mem "valid_aggregations"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.valid_aggregations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Introspection_dataset_kind_states"
+           (fun sampling valid_aggregations -> { sampling; valid_aggregations })
+        |> Jsont.Object.mem "sampling" Introspection_sampling.jsont
+             ~enc:(fun (r : t) -> r.sampling)
+        |> Jsont.Object.mem "valid_aggregations"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.valid_aggregations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sampling ~valid_aggregations () = { sampling; valid_aggregations }
 end
@@ -166,26 +188,28 @@ module Introspection_dataset_kind = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Introspection_dataset_kind"
-      (fun availability events logs states ->
-        { availability; events; logs; states })
-    |> Jsont.Object.mem "availability"
-         (Jsont.option (Jsont.list Dataset_availability.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.availability)
-    |> Jsont.Object.mem "events"
-         (Jsont.option Introspection_dataset_kind_events.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "logs"
-         (Jsont.option Introspection_dataset_kind_logs.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logs)
-    |> Jsont.Object.mem "states"
-         (Jsont.option Introspection_dataset_kind_states.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.states)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Introspection_dataset_kind"
+           (fun availability events logs states ->
+             { availability; events; logs; states })
+        |> Jsont.Object.mem "availability"
+             (Jsont.option (Jsont.list Dataset_availability.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.availability)
+        |> Jsont.Object.mem "events"
+             (Jsont.option Introspection_dataset_kind_events.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "logs"
+             (Jsont.option Introspection_dataset_kind_logs.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logs)
+        |> Jsont.Object.mem "states"
+             (Jsont.option Introspection_dataset_kind_states.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.states)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?availability ?events ?logs ?states () =
     { availability; events; logs; states }
@@ -205,55 +229,59 @@ module Introspection_dataset = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Introspection_dataset"
-      (fun
-        attributes
-        category
-        columns
-        custom_attributes
-        description
-        hidden
-        kind
-        name
-        title
-      ->
-        {
-          attributes;
-          category;
-          columns;
-          custom_attributes;
-          description;
-          hidden;
-          kind;
-          name;
-          title;
-        })
-    |> Jsont.Object.mem "attributes"
-         (Jsont.option (Jsont.list Attribute.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attributes)
-    |> Jsont.Object.mem "category" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "columns"
-         (Jsont.option (Jsont.list Introspection_column.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.columns)
-    |> Jsont.Object.mem "custom_attributes"
-         (Jsont.option (Jsont.list Custom_attribute.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_attributes)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "hidden" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.hidden)
-    |> Jsont.Object.mem "kind" Introspection_dataset_kind.jsont
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Introspection_dataset"
+           (fun
+             attributes
+             category
+             columns
+             custom_attributes
+             description
+             hidden
+             kind
+             name
+             title
+           ->
+             {
+               attributes;
+               category;
+               columns;
+               custom_attributes;
+               description;
+               hidden;
+               kind;
+               name;
+               title;
+             })
+        |> Jsont.Object.mem "attributes"
+             (Jsont.option (Jsont.list Attribute.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attributes)
+        |> Jsont.Object.mem "category"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.category)
+        |> Jsont.Object.mem "columns"
+             (Jsont.option (Jsont.list Introspection_column.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.columns)
+        |> Jsont.Object.mem "custom_attributes"
+             (Jsont.option (Jsont.list Custom_attribute.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_attributes)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "hidden"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.hidden)
+        |> Jsont.Object.mem "kind" Introspection_dataset_kind.jsont
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attributes ~category ?columns ?custom_attributes ~description
       ~hidden ~kind ~name ~title () =
@@ -274,14 +302,16 @@ module Introspection_response = struct
   type t = { datasets : Introspection_dataset.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Introspection_response" (fun datasets ->
-        { datasets })
-    |> Jsont.Object.mem "datasets"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Introspection_dataset.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.datasets)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Introspection_response" (fun datasets ->
+             { datasets })
+        |> Jsont.Object.mem "datasets"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Introspection_dataset.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.datasets)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~datasets () = { datasets }
 end

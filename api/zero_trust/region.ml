@@ -6,11 +6,13 @@ module Active_account_region = struct
   type t = { region_key : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Active_account_region" (fun region_key ->
-        { region_key })
-    |> Jsont.Object.mem "region_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.region_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Active_account_region" (fun region_key ->
+             { region_key })
+        |> Jsont.Object.mem "region_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.region_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?region_key () = { region_key }
 end
@@ -19,12 +21,14 @@ module Put_account_region_body = struct
   type t = { region_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Put_account_region_body" (fun region_key ->
-        { region_key })
-    |> Jsont.Object.mem "region_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.region_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Put_account_region_body" (fun region_key ->
+             { region_key })
+        |> Jsont.Object.mem "region_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~region_key () = { region_key }
 end

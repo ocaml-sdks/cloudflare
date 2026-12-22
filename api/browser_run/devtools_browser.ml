@@ -9,18 +9,20 @@ module Create_body_guardrails = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_guardrails"
-      (fun allowed_domain_sets allowed_domains ->
-        { allowed_domain_sets; allowed_domains })
-    |> Jsont.Object.mem "allowedDomainSets"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_domain_sets)
-    |> Jsont.Object.mem "allowedDomains"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_domains)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_guardrails"
+           (fun allowed_domain_sets allowed_domains ->
+             { allowed_domain_sets; allowed_domains })
+        |> Jsont.Object.mem "allowedDomainSets"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_domain_sets)
+        |> Jsont.Object.mem "allowedDomains"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_domains)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_domain_sets ?allowed_domains () =
     { allowed_domain_sets; allowed_domains }
@@ -30,11 +32,14 @@ module Create_body = struct
   type t = { guardrails : Create_body_guardrails.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun guardrails -> { guardrails })
-    |> Jsont.Object.mem "guardrails" (Jsont.option Create_body_guardrails.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.guardrails)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun guardrails -> { guardrails })
+        |> Jsont.Object.mem "guardrails"
+             (Jsont.option Create_body_guardrails.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.guardrails)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?guardrails () = { guardrails }
 end
@@ -43,15 +48,18 @@ module Create_response = struct
   type t = { session_id : string; web_socket_debugger_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response"
-      (fun session_id web_socket_debugger_url ->
-        { session_id; web_socket_debugger_url })
-    |> Jsont.Object.mem "sessionId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.mem "webSocketDebuggerUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_socket_debugger_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response"
+           (fun session_id web_socket_debugger_url ->
+             { session_id; web_socket_debugger_url })
+        |> Jsont.Object.mem "sessionId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.mem "webSocketDebuggerUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.web_socket_debugger_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~session_id ?web_socket_debugger_url () =
     { session_id; web_socket_debugger_url }
@@ -71,18 +79,22 @@ module Delete_response_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Delete_response_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Delete_response_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Delete_response = struct
   type t = { status : Delete_response_status.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_response" (fun status -> { status })
-    |> Jsont.Object.mem "status" Delete_response_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_response" (fun status -> { status })
+        |> Jsont.Object.mem "status" Delete_response_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status () = { status }
 end
@@ -98,34 +110,40 @@ module Protocol_response_domains_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Protocol_response_domains_item"
-      (fun commands dependencies domain events experimental types ->
-        { commands; dependencies; domain; events; experimental; types })
-    |> Jsont.Object.mem "commands"
-         (Jsont.option
-            (Jsont.list (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commands)
-    |> Jsont.Object.mem "dependencies"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependencies)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "events"
-         (Jsont.option
-            (Jsont.list (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "experimental" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.experimental)
-    |> Jsont.Object.mem "types"
-         (Jsont.option
-            (Jsont.list (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.types)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Protocol_response_domains_item"
+           (fun commands dependencies domain events experimental types ->
+             { commands; dependencies; domain; events; experimental; types })
+        |> Jsont.Object.mem "commands"
+             (Jsont.option
+                (Jsont.list
+                   (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commands)
+        |> Jsont.Object.mem "dependencies"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependencies)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "events"
+             (Jsont.option
+                (Jsont.list
+                   (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "experimental" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.experimental)
+        |> Jsont.Object.mem "types"
+             (Jsont.option
+                (Jsont.list
+                   (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.types)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?commands ?dependencies ~domain ?events ?experimental ?types () =
     { commands; dependencies; domain; events; experimental; types }
@@ -135,13 +153,15 @@ module Protocol_response_version = struct
   type t = { major : string; minor : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Protocol_response_version" (fun major minor ->
-        { major; minor })
-    |> Jsont.Object.mem "major" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.major)
-    |> Jsont.Object.mem "minor" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.minor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Protocol_response_version" (fun major minor ->
+             { major; minor })
+        |> Jsont.Object.mem "major" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.major)
+        |> Jsont.Object.mem "minor" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.minor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~major ~minor () = { major; minor }
 end
@@ -153,17 +173,20 @@ module Protocol_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Protocol_response" (fun domains version ->
-        { domains; version })
-    |> Jsont.Object.mem "domains"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Protocol_response_domains_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.mem "version" (Jsont.option Protocol_response_version.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Protocol_response" (fun domains version ->
+             { domains; version })
+        |> Jsont.Object.mem "domains"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Protocol_response_domains_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.mem "version"
+             (Jsont.option Protocol_response_version.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domains ?version () = { domains; version }
 end
@@ -179,41 +202,44 @@ module Version_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Version_response"
-      (fun
-        browser
-        protocol_version
-        user_agent
-        v8_version
-        web_kit_version
-        web_socket_debugger_url
-      ->
-        {
-          browser;
-          protocol_version;
-          user_agent;
-          v8_version;
-          web_kit_version;
-          web_socket_debugger_url;
-        })
-    |> Jsont.Object.mem "Browser" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.browser)
-    |> Jsont.Object.mem "Protocol-Version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.protocol_version)
-    |> Jsont.Object.mem "User-Agent"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.user_agent)
-    |> Jsont.Object.mem "V8-Version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.v8_version)
-    |> Jsont.Object.mem "WebKit-Version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.web_kit_version)
-    |> Jsont.Object.mem "webSocketDebuggerUrl"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.web_socket_debugger_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Version_response"
+           (fun
+             browser
+             protocol_version
+             user_agent
+             v8_version
+             web_kit_version
+             web_socket_debugger_url
+           ->
+             {
+               browser;
+               protocol_version;
+               user_agent;
+               v8_version;
+               web_kit_version;
+               web_socket_debugger_url;
+             })
+        |> Jsont.Object.mem "Browser"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.browser)
+        |> Jsont.Object.mem "Protocol-Version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.protocol_version)
+        |> Jsont.Object.mem "User-Agent"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_agent)
+        |> Jsont.Object.mem "V8-Version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.v8_version)
+        |> Jsont.Object.mem "WebKit-Version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.web_kit_version)
+        |> Jsont.Object.mem "webSocketDebuggerUrl"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.web_socket_debugger_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~browser ~protocol_version ~user_agent ~v8_version ~web_kit_version
       ~web_socket_debugger_url () =

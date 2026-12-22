@@ -10,18 +10,20 @@ module Port = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Port" (fun number proto status ->
-        { number; proto; status })
-    |> Jsont.Object.mem "number" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "proto" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.proto)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Port" (fun number proto status ->
+             { number; proto; status })
+        |> Jsont.Object.mem "number" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "proto" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proto)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?number ?proto ?status () = { number; proto; status }
 end
@@ -30,12 +32,15 @@ module Get_banners_result = struct
   type t = { v1_1_1_1 : Port.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_banners_result" (fun v1_1_1_1 -> { v1_1_1_1 })
-    |> Jsont.Object.mem "1.1.1.1"
-         (Cloudflare_runtime.lenient [] (Jsont.list Port.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.v1_1_1_1)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_banners_result" (fun v1_1_1_1 ->
+             { v1_1_1_1 })
+        |> Jsont.Object.mem "1.1.1.1"
+             (Cloudflare_runtime.lenient [] (Jsont.list Port.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.v1_1_1_1)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~v1_1_1_1 () = { v1_1_1_1 }
 end

@@ -28,23 +28,27 @@ module Webhook_authentication_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_authentication_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_authentication_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Webhook_headers_item = struct
   type t = { key : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_headers_item" (fun key value ->
-        { key; value })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_headers_item" (fun key value ->
+             { key; value })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?value () = { key; value }
 end
@@ -63,7 +67,10 @@ module Webhook_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Webhook = struct
@@ -80,57 +87,61 @@ module Webhook = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook"
-      (fun
-        authentication_type
-        created_at
-        destination_url
-        headers
-        id
-        label
-        status
-        updated_at
-        version
-      ->
-        {
-          authentication_type;
-          created_at;
-          destination_url;
-          headers;
-          id;
-          label;
-          status;
-          updated_at;
-          version;
-        })
-    |> Jsont.Object.mem "authentication_type" Webhook_authentication_type.jsont
-         ~enc:(fun (r : t) -> r.authentication_type)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "destination_url"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_url)
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.list Webhook_headers_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "status" Webhook_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "version"
-         (Cloudflare_runtime.lenient Openapi_runtime.Uint32.zero
-            Openapi_runtime.Uint32.jsont)
-         ~dec_absent:Openapi_runtime.Uint32.zero ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook"
+           (fun
+             authentication_type
+             created_at
+             destination_url
+             headers
+             id
+             label
+             status
+             updated_at
+             version
+           ->
+             {
+               authentication_type;
+               created_at;
+               destination_url;
+               headers;
+               id;
+               label;
+               status;
+               updated_at;
+               version;
+             })
+        |> Jsont.Object.mem "authentication_type"
+             Webhook_authentication_type.jsont ~enc:(fun (r : t) ->
+               r.authentication_type)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "destination_url"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_url)
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.list Webhook_headers_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "status" Webhook_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient Openapi_runtime.Uint32.zero
+                Openapi_runtime.Uint32.jsont)
+             ~dec_absent:Openapi_runtime.Uint32.zero ~enc:(fun (r : t) ->
+               r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~authentication_type ?created_at ~destination_url ?headers ?(id = "")
       ~label ~status ?updated_at ?(version = Openapi_runtime.Uint32.zero) () =
@@ -151,14 +162,16 @@ module Webhook_header_input = struct
   type t = { key : string; value : string option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_header_input" (fun key value ->
-        { key; value })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_header_input" (fun key value ->
+             { key; value })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ?value () =
     { key; value = Stdlib.Option.map Stdlib.Option.some value }
@@ -178,8 +191,10 @@ module Create_webhook_request_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_webhook_request_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_webhook_request_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_webhook_request = struct
@@ -193,42 +208,45 @@ module Create_webhook_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_webhook_request"
-      (fun
-        authentication_type
-        destination_url
-        headers
-        label
-        signing_secret
-        status
-      ->
-        {
-          authentication_type;
-          destination_url;
-          headers;
-          label;
-          signing_secret;
-          status;
-        })
-    |> Jsont.Object.mem "authentication_type" Webhook_authentication_type.jsont
-         ~enc:(fun (r : t) -> r.authentication_type)
-    |> Jsont.Object.mem "destination_url"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_url)
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.list Webhook_header_input.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "signing_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.signing_secret)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Create_webhook_request_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_webhook_request"
+           (fun
+             authentication_type
+             destination_url
+             headers
+             label
+             signing_secret
+             status
+           ->
+             {
+               authentication_type;
+               destination_url;
+               headers;
+               label;
+               signing_secret;
+               status;
+             })
+        |> Jsont.Object.mem "authentication_type"
+             Webhook_authentication_type.jsont ~enc:(fun (r : t) ->
+               r.authentication_type)
+        |> Jsont.Object.mem "destination_url"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_url)
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.list Webhook_header_input.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "signing_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.signing_secret)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Create_webhook_request_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~authentication_type ~destination_url ?headers ~label ?signing_secret
       ?status () =
@@ -268,8 +286,10 @@ module Evaluate_new_webhook_request_authentication_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Evaluate_new_webhook_request_authentication_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Evaluate_new_webhook_request_authentication_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Evaluate_new_webhook_request = struct
@@ -281,23 +301,25 @@ module Evaluate_new_webhook_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Evaluate_new_webhook_request"
-      (fun authentication_type destination_url headers signing_secret ->
-        { authentication_type; destination_url; headers; signing_secret })
-    |> Jsont.Object.mem "authentication_type"
-         Evaluate_new_webhook_request_authentication_type.jsont
-         ~enc:(fun (r : t) -> r.authentication_type)
-    |> Jsont.Object.mem "destination_url"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_url)
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.list Webhook_header_input.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "signing_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.signing_secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Evaluate_new_webhook_request"
+           (fun authentication_type destination_url headers signing_secret ->
+             { authentication_type; destination_url; headers; signing_secret })
+        |> Jsont.Object.mem "authentication_type"
+             Evaluate_new_webhook_request_authentication_type.jsont
+             ~enc:(fun (r : t) -> r.authentication_type)
+        |> Jsont.Object.mem "destination_url"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_url)
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.list Webhook_header_input.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "signing_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.signing_secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~authentication_type ~destination_url ?headers ?signing_secret () =
     { authentication_type; destination_url; headers; signing_secret }
@@ -307,15 +329,21 @@ module Evaluate_new_webhook_response = struct
   type t = { message : string; status_code : int; success : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Evaluate_new_webhook_response"
-      (fun message status_code success -> { message; status_code; success })
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "status_code" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.status_code)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Evaluate_new_webhook_response"
+           (fun message status_code success ->
+             { message; status_code; success })
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "status_code"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.status_code)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ~status_code ~success () = { message; status_code; success }
 end
@@ -334,8 +362,10 @@ module Update_webhook_request_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_webhook_request_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_webhook_request_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_webhook_request = struct
@@ -349,40 +379,43 @@ module Update_webhook_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_webhook_request"
-      (fun
-        authentication_type
-        destination_url
-        headers
-        label
-        signing_secret
-        status
-      ->
-        {
-          authentication_type;
-          destination_url;
-          headers;
-          label;
-          signing_secret;
-          status;
-        })
-    |> Jsont.Object.mem "authentication_type" Webhook_authentication_type.jsont
-         ~enc:(fun (r : t) -> r.authentication_type)
-    |> Jsont.Object.mem "destination_url"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_url)
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.list Webhook_header_input.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "signing_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.signing_secret)
-    |> Jsont.Object.mem "status" Update_webhook_request_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_webhook_request"
+           (fun
+             authentication_type
+             destination_url
+             headers
+             label
+             signing_secret
+             status
+           ->
+             {
+               authentication_type;
+               destination_url;
+               headers;
+               label;
+               signing_secret;
+               status;
+             })
+        |> Jsont.Object.mem "authentication_type"
+             Webhook_authentication_type.jsont ~enc:(fun (r : t) ->
+               r.authentication_type)
+        |> Jsont.Object.mem "destination_url"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_url)
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.list Webhook_header_input.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "signing_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.signing_secret)
+        |> Jsont.Object.mem "status" Update_webhook_request_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~authentication_type ~destination_url ?headers ~label ?signing_secret
       ~status () =

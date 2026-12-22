@@ -10,18 +10,20 @@ module Account_legacy_flags_enterprise_zone_quota = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_legacy_flags_enterprise_zone_quota"
-      (fun available current maximum -> { available; current; maximum })
-    |> Jsont.Object.mem "available" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.available)
-    |> Jsont.Object.mem "current" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current)
-    |> Jsont.Object.mem "maximum" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maximum)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_legacy_flags_enterprise_zone_quota"
+           (fun available current maximum -> { available; current; maximum })
+        |> Jsont.Object.mem "available" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.available)
+        |> Jsont.Object.mem "current" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current)
+        |> Jsont.Object.mem "maximum" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maximum)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?available ?current ?maximum () = { available; current; maximum }
 end
@@ -32,13 +34,15 @@ module Account_legacy_flags = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_legacy_flags" (fun enterprise_zone_quota ->
-        { enterprise_zone_quota })
-    |> Jsont.Object.mem "enterprise_zone_quota"
-         (Jsont.option Account_legacy_flags_enterprise_zone_quota.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise_zone_quota)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_legacy_flags"
+           (fun enterprise_zone_quota -> { enterprise_zone_quota })
+        |> Jsont.Object.mem "enterprise_zone_quota"
+             (Jsont.option Account_legacy_flags_enterprise_zone_quota.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise_zone_quota)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise_zone_quota () = { enterprise_zone_quota }
 end
@@ -52,28 +56,35 @@ module Account_managed_by = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_managed_by"
-      (fun
-        parent_org_id parent_org_name root_org_id should_display_parent_orgs ->
-        {
-          parent_org_id;
-          parent_org_name;
-          root_org_id;
-          should_display_parent_orgs;
-        })
-    |> Jsont.Object.mem "parent_org_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_org_id)
-    |> Jsont.Object.mem "parent_org_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_org_name)
-    |> Jsont.Object.mem "root_org_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.root_org_id)
-    |> Jsont.Object.mem "should_display_parent_orgs" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.should_display_parent_orgs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_managed_by"
+           (fun
+             parent_org_id
+             parent_org_name
+             root_org_id
+             should_display_parent_orgs
+           ->
+             {
+               parent_org_id;
+               parent_org_name;
+               root_org_id;
+               should_display_parent_orgs;
+             })
+        |> Jsont.Object.mem "parent_org_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_org_id)
+        |> Jsont.Object.mem "parent_org_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_org_name)
+        |> Jsont.Object.mem "root_org_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.root_org_id)
+        |> Jsont.Object.mem "should_display_parent_orgs"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.should_display_parent_orgs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?parent_org_id ?parent_org_name ?root_org_id
       ?should_display_parent_orgs () =
@@ -87,16 +98,18 @@ module Account_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_settings"
-      (fun abuse_contact_email enforce_twofactor ->
-        { abuse_contact_email; enforce_twofactor })
-    |> Jsont.Object.mem "abuse_contact_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.abuse_contact_email)
-    |> Jsont.Object.mem "enforce_twofactor" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enforce_twofactor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_settings"
+           (fun abuse_contact_email enforce_twofactor ->
+             { abuse_contact_email; enforce_twofactor })
+        |> Jsont.Object.mem "abuse_contact_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.abuse_contact_email)
+        |> Jsont.Object.mem "enforce_twofactor" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enforce_twofactor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?abuse_contact_email ?enforce_twofactor () =
     { abuse_contact_email; enforce_twofactor }
@@ -116,7 +129,10 @@ module Account_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Account = struct
@@ -131,28 +147,32 @@ module Account = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account"
-      (fun created_on id legacy_flags managed_by name settings type_ ->
-        { created_on; id; legacy_flags; managed_by; name; settings; type_ })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "legacy_flags" (Jsont.option Account_legacy_flags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.legacy_flags)
-    |> Jsont.Object.mem "managed_by" (Jsont.option Account_managed_by.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.managed_by)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "settings" (Jsont.option Account_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account"
+           (fun created_on id legacy_flags managed_by name settings type_ ->
+             { created_on; id; legacy_flags; managed_by; name; settings; type_ })
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "legacy_flags"
+             (Jsont.option Account_legacy_flags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.legacy_flags)
+        |> Jsont.Object.mem "managed_by" (Jsont.option Account_managed_by.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.managed_by)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "settings" (Jsont.option Account_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_on ~id ?legacy_flags ?managed_by ~name ?settings ~type_ () =
     { created_on; id; legacy_flags; managed_by; name; settings; type_ }
@@ -165,18 +185,23 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_account_unit = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_account_unit" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_account_unit" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -190,20 +215,22 @@ module Create_account = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_account" (fun name standalone type_ unit ->
-        { name; standalone; type_; unit })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "standalone" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.standalone)
-    |> Jsont.Object.mem "type" (Jsont.option Account_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "unit" (Jsont.option Create_account_unit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_account"
+           (fun name standalone type_ unit -> { name; standalone; type_; unit })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "standalone" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.standalone)
+        |> Jsont.Object.mem "type" (Jsont.option Account_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "unit" (Jsont.option Create_account_unit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?standalone ?type_ ?unit () = { name; standalone; type_; unit }
 end
@@ -220,28 +247,32 @@ module Components_schemas_account = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Components_schemas_account"
-      (fun created_on id legacy_flags managed_by name settings type_ ->
-        { created_on; id; legacy_flags; managed_by; name; settings; type_ })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "legacy_flags" (Jsont.option Account_legacy_flags.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.legacy_flags)
-    |> Jsont.Object.mem "managed_by" (Jsont.option Account_managed_by.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.managed_by)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "settings" (Jsont.option Account_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Components_schemas_account"
+           (fun created_on id legacy_flags managed_by name settings type_ ->
+             { created_on; id; legacy_flags; managed_by; name; settings; type_ })
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "legacy_flags"
+             (Jsont.option Account_legacy_flags.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.legacy_flags)
+        |> Jsont.Object.mem "managed_by" (Jsont.option Account_managed_by.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.managed_by)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "settings" (Jsont.option Account_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_on ~id ?legacy_flags ?managed_by ~name ?settings ~type_ () =
     { created_on; id; legacy_flags; managed_by; name; settings; type_ }
@@ -251,10 +282,12 @@ module Delete_result = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -263,12 +296,14 @@ module Move_body = struct
   type t = { destination_organization_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Move_body" (fun destination_organization_id ->
-        { destination_organization_id })
-    |> Jsont.Object.mem "destination_organization_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_organization_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Move_body" (fun destination_organization_id ->
+             { destination_organization_id })
+        |> Jsont.Object.mem "destination_organization_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_organization_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination_organization_id () = { destination_organization_id }
 end
@@ -281,19 +316,21 @@ module Move_account_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Move_account_result"
-      (fun account_id destination_organization_id source_organization_id ->
-        { account_id; destination_organization_id; source_organization_id })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "destination_organization_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_organization_id)
-    |> Jsont.Object.mem "source_organization_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.source_organization_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Move_account_result"
+           (fun account_id destination_organization_id source_organization_id ->
+             { account_id; destination_organization_id; source_organization_id })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "destination_organization_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_organization_id)
+        |> Jsont.Object.mem "source_organization_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.source_organization_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~destination_organization_id ~source_organization_id () =
     { account_id; destination_organization_id; source_organization_id }

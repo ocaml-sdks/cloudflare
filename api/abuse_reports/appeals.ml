@@ -18,7 +18,10 @@ module Appeal_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Appeal_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Appeal_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Appeal_eligibility = struct
@@ -34,52 +37,56 @@ module Appeal_eligibility = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Appeal_eligibility"
-      (fun
-        allowed_types
-        appeal_count
-        appealable
-        has_appealable_mitigations
-        has_open_appeal
-        has_pending_notice
-        max_appeals
-        notice_deadline
-      ->
-        {
-          allowed_types;
-          appeal_count;
-          appealable;
-          has_appealable_mitigations;
-          has_open_appeal;
-          has_pending_notice;
-          max_appeals;
-          notice_deadline;
-        })
-    |> Jsont.Object.mem "allowed_types"
-         (Cloudflare_runtime.lenient [] (Jsont.list Appeal_type.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allowed_types)
-    |> Jsont.Object.mem "appeal_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.appeal_count)
-    |> Jsont.Object.mem "appealable"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.appealable)
-    |> Jsont.Object.mem "has_appealable_mitigations"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_appealable_mitigations)
-    |> Jsont.Object.mem "has_open_appeal"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_open_appeal)
-    |> Jsont.Object.mem "has_pending_notice"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_pending_notice)
-    |> Jsont.Object.mem "max_appeals" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.max_appeals)
-    |> Jsont.Object.mem "notice_deadline"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notice_deadline)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Appeal_eligibility"
+           (fun
+             allowed_types
+             appeal_count
+             appealable
+             has_appealable_mitigations
+             has_open_appeal
+             has_pending_notice
+             max_appeals
+             notice_deadline
+           ->
+             {
+               allowed_types;
+               appeal_count;
+               appealable;
+               has_appealable_mitigations;
+               has_open_appeal;
+               has_pending_notice;
+               max_appeals;
+               notice_deadline;
+             })
+        |> Jsont.Object.mem "allowed_types"
+             (Cloudflare_runtime.lenient [] (Jsont.list Appeal_type.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allowed_types)
+        |> Jsont.Object.mem "appeal_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.appeal_count)
+        |> Jsont.Object.mem "appealable"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.appealable)
+        |> Jsont.Object.mem "has_appealable_mitigations"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_appealable_mitigations)
+        |> Jsont.Object.mem "has_open_appeal"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_open_appeal)
+        |> Jsont.Object.mem "has_pending_notice"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_pending_notice)
+        |> Jsont.Object.mem "max_appeals"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.max_appeals)
+        |> Jsont.Object.mem "notice_deadline"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notice_deadline)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed_types ~appeal_count ~appealable ~has_appealable_mitigations
       ~has_open_appeal ~has_pending_notice ~max_appeals ?notice_deadline () =

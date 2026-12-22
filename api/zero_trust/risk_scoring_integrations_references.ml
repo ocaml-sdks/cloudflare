@@ -15,51 +15,54 @@ module Risk_score_integration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Risk_score_integration"
-      (fun
-        account_tag
-        active
-        created_at
-        id
-        integration_type
-        reference_id
-        tenant_url
-        well_known_url
-      ->
-        {
-          account_tag;
-          active;
-          created_at;
-          id;
-          integration_type;
-          reference_id;
-          tenant_url;
-          well_known_url;
-        })
-    |> Jsont.Object.mem "account_tag"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_tag)
-    |> Jsont.Object.mem "active" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.active)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "integration_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.integration_type)
-    |> Jsont.Object.mem "reference_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.reference_id)
-    |> Jsont.Object.mem "tenant_url"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.tenant_url)
-    |> Jsont.Object.mem "well_known_url"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.well_known_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Risk_score_integration"
+           (fun
+             account_tag
+             active
+             created_at
+             id
+             integration_type
+             reference_id
+             tenant_url
+             well_known_url
+           ->
+             {
+               account_tag;
+               active;
+               created_at;
+               id;
+               integration_type;
+               reference_id;
+               tenant_url;
+               well_known_url;
+             })
+        |> Jsont.Object.mem "account_tag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_tag)
+        |> Jsont.Object.mem "active"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.active)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "integration_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.integration_type)
+        |> Jsont.Object.mem "reference_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reference_id)
+        |> Jsont.Object.mem "tenant_url"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tenant_url)
+        |> Jsont.Object.mem "well_known_url"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.well_known_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_tag ~active ?created_at ~id ~reference_id ~tenant_url
       ~well_known_url () =

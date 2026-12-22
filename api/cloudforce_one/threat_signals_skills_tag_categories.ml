@@ -6,15 +6,18 @@ module Get_result = struct
   type t = { category_uuids : string list; skill_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun category_uuids skill_id ->
-        { category_uuids; skill_id })
-    |> Jsont.Object.mem "category_uuids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.category_uuids)
-    |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun category_uuids skill_id ->
+             { category_uuids; skill_id })
+        |> Jsont.Object.mem "category_uuids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.category_uuids)
+        |> Jsont.Object.mem "skill_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~category_uuids () =
     { category_uuids; skill_id = "default-tagging-skill" }
@@ -24,13 +27,15 @@ module Update_body = struct
   type t = { category_uuids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun category_uuids ->
-        { category_uuids })
-    |> Jsont.Object.mem "category_uuids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.category_uuids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun category_uuids ->
+             { category_uuids })
+        |> Jsont.Object.mem "category_uuids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.category_uuids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~category_uuids () = { category_uuids }
 end

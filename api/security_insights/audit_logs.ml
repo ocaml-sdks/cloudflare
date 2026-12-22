@@ -16,8 +16,10 @@ module Audit_log_field_changed = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Audit_log_field_changed" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Audit_log_field_changed" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Audit_log = struct
@@ -34,59 +36,61 @@ module Audit_log = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_log"
-      (fun
-        changed_at
-        changed_by
-        current_value
-        field_changed
-        id
-        issue_id
-        previous_value
-        rationale
-        zone_id
-      ->
-        {
-          changed_at;
-          changed_by;
-          current_value;
-          field_changed;
-          id;
-          issue_id;
-          previous_value;
-          rationale;
-          zone_id;
-        })
-    |> Jsont.Object.mem "changed_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.changed_at)
-    |> Jsont.Object.mem "changed_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.changed_by)
-    |> Jsont.Object.mem "current_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_value)
-    |> Jsont.Object.mem "field_changed"
-         (Jsont.option Audit_log_field_changed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.field_changed)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "issue_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_id)
-    |> Jsont.Object.mem "previous_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_value)
-    |> Jsont.Object.mem "rationale" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rationale)
-    |> Jsont.Object.mem "zone_id" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Audit_log"
+           (fun
+             changed_at
+             changed_by
+             current_value
+             field_changed
+             id
+             issue_id
+             previous_value
+             rationale
+             zone_id
+           ->
+             {
+               changed_at;
+               changed_by;
+               current_value;
+               field_changed;
+               id;
+               issue_id;
+               previous_value;
+               rationale;
+               zone_id;
+             })
+        |> Jsont.Object.mem "changed_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.changed_at)
+        |> Jsont.Object.mem "changed_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.changed_by)
+        |> Jsont.Object.mem "current_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_value)
+        |> Jsont.Object.mem "field_changed"
+             (Jsont.option Audit_log_field_changed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.field_changed)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "issue_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_id)
+        |> Jsont.Object.mem "previous_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_value)
+        |> Jsont.Object.mem "rationale" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rationale)
+        |> Jsont.Object.mem "zone_id" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changed_at ?changed_by ?current_value ?field_changed ?id ?issue_id
       ?previous_value ?rationale ?zone_id () =
@@ -117,7 +121,10 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Field_changed = struct
@@ -134,7 +141,10 @@ module Field_changed = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Field_changed" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Field_changed" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Order = struct
@@ -142,7 +152,11 @@ module Order = struct
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
-  let jsont = Jsont.map ~kind:"Order" ~dec:of_string ~enc:to_string Jsont.string
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let list ~account_or_zone ~account_or_zone_id ?per_page ?cursor ?field_changed

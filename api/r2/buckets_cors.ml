@@ -22,8 +22,10 @@ module Cors_rule_allowed_methods_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cors_rule_allowed_methods_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cors_rule_allowed_methods_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Cors_rule_allowed = struct
@@ -34,22 +36,24 @@ module Cors_rule_allowed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cors_rule_allowed" (fun headers methods origins ->
-        { headers; methods; origins })
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "methods"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Cors_rule_allowed_methods_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.methods)
-    |> Jsont.Object.mem "origins"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cors_rule_allowed"
+           (fun headers methods origins -> { headers; methods; origins })
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "methods"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Cors_rule_allowed_methods_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.methods)
+        |> Jsont.Object.mem "origins"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.origins)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?headers ~methods ~origins () = { headers; methods; origins }
 end
@@ -63,22 +67,24 @@ module Cors_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cors_rule"
-      (fun allowed expose_headers id max_age_seconds ->
-        { allowed; expose_headers; id; max_age_seconds })
-    |> Jsont.Object.mem "allowed" Cors_rule_allowed.jsont ~enc:(fun (r : t) ->
-        r.allowed)
-    |> Jsont.Object.mem "exposeHeaders"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expose_headers)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "maxAgeSeconds" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_age_seconds)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cors_rule"
+           (fun allowed expose_headers id max_age_seconds ->
+             { allowed; expose_headers; id; max_age_seconds })
+        |> Jsont.Object.mem "allowed" Cors_rule_allowed.jsont
+             ~enc:(fun (r : t) -> r.allowed)
+        |> Jsont.Object.mem "exposeHeaders"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expose_headers)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "maxAgeSeconds" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_age_seconds)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed ?expose_headers ?id ?max_age_seconds () =
     { allowed; expose_headers; id; max_age_seconds }
@@ -88,12 +94,14 @@ module Get_result = struct
   type t = { rules : Cors_rule.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun rules -> { rules })
-    |> Jsont.Object.mem "rules"
-         (Jsont.option (Jsont.list Cors_rule.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun rules -> { rules })
+        |> Jsont.Object.mem "rules"
+             (Jsont.option (Jsont.list Cors_rule.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?rules () = { rules }
 end
@@ -118,8 +126,10 @@ module Cf_r2_jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Replace_body = Get_result

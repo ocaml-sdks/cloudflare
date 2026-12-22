@@ -28,8 +28,10 @@ module Next_eligible_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Next_eligible_reason" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Next_eligible_reason" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Catalog_maintenance_state = struct
@@ -46,8 +48,10 @@ module Catalog_maintenance_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Catalog_maintenance_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Catalog_maintenance_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Catalog_target_file_size = struct
@@ -68,8 +72,10 @@ module Catalog_target_file_size = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Catalog_target_file_size" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Catalog_target_file_size" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Table_compaction_config = struct
@@ -81,22 +87,24 @@ module Table_compaction_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_compaction_config"
-      (fun next_eligible_at next_eligible_reason state target_size_mb ->
-        { next_eligible_at; next_eligible_reason; state; target_size_mb })
-    |> Jsont.Object.mem "next_eligible_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_eligible_at)
-    |> Jsont.Object.mem "next_eligible_reason"
-         (Jsont.option Next_eligible_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_eligible_reason)
-    |> Jsont.Object.mem "state" Catalog_maintenance_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "target_size_mb" Catalog_target_file_size.jsont
-         ~enc:(fun (r : t) -> r.target_size_mb)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_compaction_config"
+           (fun next_eligible_at next_eligible_reason state target_size_mb ->
+             { next_eligible_at; next_eligible_reason; state; target_size_mb })
+        |> Jsont.Object.mem "next_eligible_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_eligible_at)
+        |> Jsont.Object.mem "next_eligible_reason"
+             (Jsont.option Next_eligible_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_eligible_reason)
+        |> Jsont.Object.mem "state" Catalog_maintenance_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "target_size_mb" Catalog_target_file_size.jsont
+             ~enc:(fun (r : t) -> r.target_size_mb)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?next_eligible_at ?next_eligible_reason ~state ~target_size_mb () =
     { next_eligible_at; next_eligible_reason; state; target_size_mb }
@@ -112,38 +120,40 @@ module Table_snapshot_expiration_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_snapshot_expiration_config"
-      (fun
-        max_snapshot_age
-        min_snapshots_to_keep
-        next_eligible_at
-        next_eligible_reason
-        state
-      ->
-        {
-          max_snapshot_age;
-          min_snapshots_to_keep;
-          next_eligible_at;
-          next_eligible_reason;
-          state;
-        })
-    |> Jsont.Object.mem "max_snapshot_age"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.max_snapshot_age)
-    |> Jsont.Object.mem "min_snapshots_to_keep"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.min_snapshots_to_keep)
-    |> Jsont.Object.mem "next_eligible_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_eligible_at)
-    |> Jsont.Object.mem "next_eligible_reason"
-         (Jsont.option Next_eligible_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_eligible_reason)
-    |> Jsont.Object.mem "state" Catalog_maintenance_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_snapshot_expiration_config"
+           (fun
+             max_snapshot_age
+             min_snapshots_to_keep
+             next_eligible_at
+             next_eligible_reason
+             state
+           ->
+             {
+               max_snapshot_age;
+               min_snapshots_to_keep;
+               next_eligible_at;
+               next_eligible_reason;
+               state;
+             })
+        |> Jsont.Object.mem "max_snapshot_age"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.max_snapshot_age)
+        |> Jsont.Object.mem "min_snapshots_to_keep"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.min_snapshots_to_keep)
+        |> Jsont.Object.mem "next_eligible_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_eligible_at)
+        |> Jsont.Object.mem "next_eligible_reason"
+             (Jsont.option Next_eligible_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_eligible_reason)
+        |> Jsont.Object.mem "state" Catalog_maintenance_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~max_snapshot_age ~min_snapshots_to_keep ?next_eligible_at
       ?next_eligible_reason ~state () =
@@ -164,21 +174,23 @@ module Table_maintenance_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_maintenance_config"
-      (fun compaction interval snapshot_expiration ->
-        { compaction; interval; snapshot_expiration })
-    |> Jsont.Object.mem "compaction"
-         (Jsont.option Table_compaction_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compaction)
-    |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "snapshot_expiration"
-         (Jsont.option Table_snapshot_expiration_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_expiration)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_maintenance_config"
+           (fun compaction interval snapshot_expiration ->
+             { compaction; interval; snapshot_expiration })
+        |> Jsont.Object.mem "compaction"
+             (Jsont.option Table_compaction_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.compaction)
+        |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "snapshot_expiration"
+             (Jsont.option Table_snapshot_expiration_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_expiration)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?compaction ?interval ?snapshot_expiration () =
     { compaction; interval; snapshot_expiration }
@@ -188,11 +200,13 @@ module Table_maintenance_config_response = struct
   type t = { maintenance_config : Table_maintenance_config.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_maintenance_config_response"
-      (fun maintenance_config -> { maintenance_config })
-    |> Jsont.Object.mem "maintenance_config" Table_maintenance_config.jsont
-         ~enc:(fun (r : t) -> r.maintenance_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_maintenance_config_response"
+           (fun maintenance_config -> { maintenance_config })
+        |> Jsont.Object.mem "maintenance_config" Table_maintenance_config.jsont
+             ~enc:(fun (r : t) -> r.maintenance_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~maintenance_config () = { maintenance_config }
 end
@@ -204,16 +218,19 @@ module Table_compaction_update_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_compaction_update_params"
-      (fun state target_size_mb -> { state; target_size_mb })
-    |> Jsont.Object.mem "state" (Jsont.option Catalog_maintenance_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "target_size_mb"
-         (Jsont.option Catalog_target_file_size.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_size_mb)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_compaction_update_params"
+           (fun state target_size_mb -> { state; target_size_mb })
+        |> Jsont.Object.mem "state"
+             (Jsont.option Catalog_maintenance_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "target_size_mb"
+             (Jsont.option Catalog_target_file_size.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_size_mb)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state ?target_size_mb () = { state; target_size_mb }
 end
@@ -226,20 +243,23 @@ module Snapshot_expiration_update_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_expiration_update_params"
-      (fun max_snapshot_age min_snapshots_to_keep state ->
-        { max_snapshot_age; min_snapshots_to_keep; state })
-    |> Jsont.Object.mem "max_snapshot_age" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_snapshot_age)
-    |> Jsont.Object.mem "min_snapshots_to_keep"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_snapshots_to_keep)
-    |> Jsont.Object.mem "state" (Jsont.option Catalog_maintenance_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot_expiration_update_params"
+           (fun max_snapshot_age min_snapshots_to_keep state ->
+             { max_snapshot_age; min_snapshots_to_keep; state })
+        |> Jsont.Object.mem "max_snapshot_age" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_snapshot_age)
+        |> Jsont.Object.mem "min_snapshots_to_keep"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_snapshots_to_keep)
+        |> Jsont.Object.mem "state"
+             (Jsont.option Catalog_maintenance_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_snapshot_age ?min_snapshots_to_keep ?state () =
     { max_snapshot_age; min_snapshots_to_keep; state }
@@ -252,18 +272,20 @@ module Table_maintenance_update_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_maintenance_update_request"
-      (fun compaction snapshot_expiration ->
-        { compaction; snapshot_expiration })
-    |> Jsont.Object.mem "compaction"
-         (Jsont.option Table_compaction_update_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compaction)
-    |> Jsont.Object.mem "snapshot_expiration"
-         (Jsont.option Snapshot_expiration_update_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot_expiration)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_maintenance_update_request"
+           (fun compaction snapshot_expiration ->
+             { compaction; snapshot_expiration })
+        |> Jsont.Object.mem "compaction"
+             (Jsont.option Table_compaction_update_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.compaction)
+        |> Jsont.Object.mem "snapshot_expiration"
+             (Jsont.option Snapshot_expiration_update_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot_expiration)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?compaction ?snapshot_expiration () =
     { compaction; snapshot_expiration }
@@ -273,12 +295,15 @@ module Queue_maintenance_request = struct
   type t = { request_id : string option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Queue_maintenance_request" (fun request_id ->
-        { request_id })
-    |> Jsont.Object.mem "request_id" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Queue_maintenance_request" (fun request_id ->
+             { request_id })
+        |> Jsont.Object.mem "request_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?request_id () =
     { request_id = Stdlib.Option.map Stdlib.Option.some request_id }
@@ -288,16 +313,20 @@ module Queue_maintenance_response = struct
   type t = { message : string; queued : bool; request_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Queue_maintenance_response"
-      (fun message queued request_id -> { message; queued; request_id })
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "queued" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.queued)
-    |> Jsont.Object.mem "request_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Queue_maintenance_response"
+           (fun message queued request_id -> { message; queued; request_id })
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "queued"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.queued)
+        |> Jsont.Object.mem "request_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ~queued ?request_id () = { message; queued; request_id }
 end
@@ -316,8 +345,10 @@ module Queue_configuration_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Queue_configuration_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Queue_configuration_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 let get ~account_id ~bucket_name ~namespace ~table_name () =

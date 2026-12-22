@@ -6,11 +6,13 @@ module List_item_concurrency = struct
   type t = { limit : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_concurrency" (fun limit -> { limit })
-    |> Jsont.Object.mem "limit" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item_concurrency" (fun limit -> { limit })
+        |> Jsont.Object.mem "limit" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?limit () = { limit }
 end
@@ -19,18 +21,20 @@ module List_item_default_retention = struct
   type t = { error_retention : int64 option; success_retention : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_default_retention"
-      (fun error_retention success_retention ->
-        { error_retention; success_retention })
-    |> Jsont.Object.mem "error_retention"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_retention)
-    |> Jsont.Object.mem "success_retention"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.success_retention)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item_default_retention"
+           (fun error_retention success_retention ->
+             { error_retention; success_retention })
+        |> Jsont.Object.mem "error_retention"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_retention)
+        |> Jsont.Object.mem "success_retention"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.success_retention)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error_retention ?success_retention () =
     { error_retention; success_retention }
@@ -50,19 +54,23 @@ module List_item_language = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_language" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_item_language" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_item_limits = struct
   type t = { steps : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_limits" (fun steps -> { steps })
-    |> Jsont.Object.mem "steps" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.steps)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item_limits" (fun steps -> { steps })
+        |> Jsont.Object.mem "steps" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.steps)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?steps () = { steps }
 end
@@ -82,62 +90,66 @@ module List_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item"
-      (fun
-        class_name
-        concurrency
-        created_on
-        default_retention
-        has_dag
-        id
-        language
-        limits
-        modified_on
-        workflow_id
-      ->
-        {
-          class_name;
-          concurrency;
-          created_on;
-          default_retention;
-          has_dag;
-          id;
-          language;
-          limits;
-          modified_on;
-          workflow_id;
-        })
-    |> Jsont.Object.mem "class_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.class_name)
-    |> Jsont.Object.mem "concurrency" (Jsont.option List_item_concurrency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.concurrency)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "default_retention"
-         (Jsont.option List_item_default_retention.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_retention)
-    |> Jsont.Object.mem "has_dag" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_dag)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "language" List_item_language.jsont ~enc:(fun (r : t) ->
-        r.language)
-    |> Jsont.Object.mem "limits" (Jsont.option List_item_limits.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limits)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "workflow_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.workflow_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item"
+           (fun
+             class_name
+             concurrency
+             created_on
+             default_retention
+             has_dag
+             id
+             language
+             limits
+             modified_on
+             workflow_id
+           ->
+             {
+               class_name;
+               concurrency;
+               created_on;
+               default_retention;
+               has_dag;
+               id;
+               language;
+               limits;
+               modified_on;
+               workflow_id;
+             })
+        |> Jsont.Object.mem "class_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.class_name)
+        |> Jsont.Object.mem "concurrency"
+             (Jsont.option List_item_concurrency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.concurrency)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "default_retention"
+             (Jsont.option List_item_default_retention.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_retention)
+        |> Jsont.Object.mem "has_dag"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_dag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "language" List_item_language.jsont
+             ~enc:(fun (r : t) -> r.language)
+        |> Jsont.Object.mem "limits" (Jsont.option List_item_limits.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limits)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "workflow_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.workflow_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~class_name ?concurrency ?created_on ?default_retention ~has_dag ~id
       ~language ?limits ?modified_on ~workflow_id () =
@@ -170,62 +182,66 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun
-        class_name
-        concurrency
-        created_on
-        default_retention
-        has_dag
-        id
-        language
-        limits
-        modified_on
-        workflow_id
-      ->
-        {
-          class_name;
-          concurrency;
-          created_on;
-          default_retention;
-          has_dag;
-          id;
-          language;
-          limits;
-          modified_on;
-          workflow_id;
-        })
-    |> Jsont.Object.mem "class_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.class_name)
-    |> Jsont.Object.mem "concurrency" (Jsont.option List_item_concurrency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.concurrency)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "default_retention"
-         (Jsont.option List_item_default_retention.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_retention)
-    |> Jsont.Object.mem "has_dag" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_dag)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "language" List_item_language.jsont ~enc:(fun (r : t) ->
-        r.language)
-    |> Jsont.Object.mem "limits" (Jsont.option List_item_limits.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limits)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "workflow_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.workflow_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun
+             class_name
+             concurrency
+             created_on
+             default_retention
+             has_dag
+             id
+             language
+             limits
+             modified_on
+             workflow_id
+           ->
+             {
+               class_name;
+               concurrency;
+               created_on;
+               default_retention;
+               has_dag;
+               id;
+               language;
+               limits;
+               modified_on;
+               workflow_id;
+             })
+        |> Jsont.Object.mem "class_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.class_name)
+        |> Jsont.Object.mem "concurrency"
+             (Jsont.option List_item_concurrency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.concurrency)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "default_retention"
+             (Jsont.option List_item_default_retention.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_retention)
+        |> Jsont.Object.mem "has_dag"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_dag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "language" List_item_language.jsont
+             ~enc:(fun (r : t) -> r.language)
+        |> Jsont.Object.mem "limits" (Jsont.option List_item_limits.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limits)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "workflow_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.workflow_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~class_name ?concurrency ?created_on ?default_retention ~has_dag ~id
       ~language ?limits ?modified_on ~workflow_id () =
@@ -254,28 +270,30 @@ module Dag_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dag_result"
-      (fun class_name created_on dag id modified_on workflow_id ->
-        { class_name; created_on; dag; id; modified_on; workflow_id })
-    |> Jsont.Object.mem "class_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.class_name)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "dag" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dag)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "workflow_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.workflow_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dag_result"
+           (fun class_name created_on dag id modified_on workflow_id ->
+             { class_name; created_on; dag; id; modified_on; workflow_id })
+        |> Jsont.Object.mem "class_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.class_name)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "dag" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "workflow_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.workflow_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~class_name ?created_on ?dag ~id ?modified_on ~workflow_id () =
     { class_name; created_on; dag; id; modified_on; workflow_id }
@@ -285,17 +303,19 @@ module Graph_result_graph_workflow_functions_value = struct
   type t = { name : string; nodes : Jsont.json list; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_functions_value"
-      (fun name nodes type_ -> { name; nodes; type_ })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow_functions_value"
+           (fun name nodes type_ -> { name; nodes; type_ })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~nodes () = { name; nodes; type_ = "function_def" }
 end
@@ -304,23 +324,28 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep_duration = struct
   type t = Number of float | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Graph_result_graph_workflow_nodes_item_Step_sleep_duration"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Step_sleep_duration"
+           ~dec ~enc Jsont.json))
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_sleep = struct
@@ -332,21 +357,24 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Step_sleep"
-      (fun duration name resolves starts ->
-        { duration; name; resolves; starts })
-    |> Jsont.Object.mem "duration"
-         Graph_result_graph_workflow_nodes_item_Step_sleep_duration.jsont
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolves)
-    |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Step_sleep"
+           (fun duration name resolves starts ->
+             { duration; name; resolves; starts })
+        |> Jsont.Object.mem "duration"
+             Graph_result_graph_workflow_nodes_item_Step_sleep_duration.jsont
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolves)
+        |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~duration ~name ?resolves ?starts () =
     { duration; name; resolves; starts }
@@ -369,10 +397,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_do_config_retries = struct
@@ -384,18 +414,20 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config_retries = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Graph_result_graph_workflow_nodes_item_Step_do_config_retries"
-      (fun backoff delay limit -> { backoff; delay; limit })
-    |> Jsont.Object.mem "backoff"
-         Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff
-         .jsont ~enc:(fun (r : t) -> r.backoff)
-    |> Jsont.Object.mem "delay"
-         Graph_result_graph_workflow_nodes_item_Step_sleep_duration.jsont
-         ~enc:(fun (r : t) -> r.delay)
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Step_do_config_retries"
+           (fun backoff delay limit -> { backoff; delay; limit })
+        |> Jsont.Object.mem "backoff"
+             Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff
+             .jsont ~enc:(fun (r : t) -> r.backoff)
+        |> Jsont.Object.mem "delay"
+             Graph_result_graph_workflow_nodes_item_Step_sleep_duration.jsont
+             ~enc:(fun (r : t) -> r.delay)
+        |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~backoff ~delay ~limit () = { backoff; delay; limit }
 end
@@ -407,16 +439,18 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Graph_result_graph_workflow_nodes_item_Step_do_config"
-      (fun retries timeout -> { retries; timeout })
-    |> Jsont.Object.mem "retries"
-         Graph_result_graph_workflow_nodes_item_Step_do_config_retries.jsont
-         ~enc:(fun (r : t) -> r.retries)
-    |> Jsont.Object.mem "timeout"
-         Graph_result_graph_workflow_nodes_item_Step_sleep_duration.jsont
-         ~enc:(fun (r : t) -> r.timeout)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Step_do_config"
+           (fun retries timeout -> { retries; timeout })
+        |> Jsont.Object.mem "retries"
+             Graph_result_graph_workflow_nodes_item_Step_do_config_retries.jsont
+             ~enc:(fun (r : t) -> r.retries)
+        |> Jsont.Object.mem "timeout"
+             Graph_result_graph_workflow_nodes_item_Step_sleep_duration.jsont
+             ~enc:(fun (r : t) -> r.timeout)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~retries ~timeout () = { retries; timeout }
 end
@@ -431,25 +465,27 @@ module Graph_result_graph_workflow_nodes_item_Step_do = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Step_do"
-      (fun config name nodes resolves starts ->
-        { config; name; nodes; resolves; starts })
-    |> Jsont.Object.mem "config"
-         Graph_result_graph_workflow_nodes_item_Step_do_config.jsont
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolves)
-    |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Step_do"
+           (fun config name nodes resolves starts ->
+             { config; name; nodes; resolves; starts })
+        |> Jsont.Object.mem "config"
+             Graph_result_graph_workflow_nodes_item_Step_do_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolves)
+        |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ~name ~nodes ?resolves ?starts () =
     { config; name; nodes; resolves; starts }
@@ -463,16 +499,19 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options"
-      (fun event_type timeout -> { event_type; timeout })
-    |> Jsont.Object.mem "event_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.event_type)
-    |> Jsont.Object.mem "timeout"
-         Graph_result_graph_workflow_nodes_item_Step_sleep_duration.jsont
-         ~enc:(fun (r : t) -> r.timeout)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options"
+           (fun event_type timeout -> { event_type; timeout })
+        |> Jsont.Object.mem "event_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.event_type)
+        |> Jsont.Object.mem "timeout"
+             Graph_result_graph_workflow_nodes_item_Step_sleep_duration.jsont
+             ~enc:(fun (r : t) -> r.timeout)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~event_type ~timeout () = { event_type; timeout }
 end
@@ -481,14 +520,16 @@ module Graph_result_graph_workflow_payload_Object = struct
   type t = { fields : Jsont.json Cloudflare_runtime.String_map.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_payload_Object"
-      (fun fields -> { fields })
-    |> Jsont.Object.mem "fields"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow_payload_Object"
+           (fun fields -> { fields })
+        |> Jsont.Object.mem "fields"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~fields () = { fields }
 end
@@ -502,42 +543,51 @@ module Graph_result_graph_workflow_payload = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "unknown"; "object" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Unknown =
-      Jsont.Object.Case.map (Stdlib.Option.Some "unknown")
-        (Jsont.Object.map ~kind:"unknown" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Unknown)
-    in
-    let case_Object =
-      Jsont.Object.Case.map (Stdlib.Option.Some "object")
-        Graph_result_graph_workflow_payload_Object.jsont ~dec:(fun x ->
-          Object x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_payload" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Unknown -> Jsont.Object.Case.value case_Unknown ()
-           | Object x -> Jsont.Object.Case.value case_Object x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Unknown; make case_Object; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "unknown"; "object" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Unknown =
+           Jsont.Object.Case.map (Stdlib.Option.Some "unknown")
+             (Jsont.Object.map ~kind:"unknown" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Unknown)
+         in
+         let case_Object =
+           Jsont.Object.Case.map (Stdlib.Option.Some "object")
+             (object_codec Graph_result_graph_workflow_payload_Object.jsont)
+             ~dec:(fun x -> Object x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Graph_result_graph_workflow_payload"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Unknown -> Jsont.Object.Case.value case_Unknown ()
+                | Object x -> Jsont.Object.Case.value case_Object x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Unknown; make case_Object; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -554,28 +604,30 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Graph_result_graph_workflow_nodes_item_Step_wait_for_event"
-      (fun name options payload resolves starts ->
-        { name; options; payload; resolves; starts })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "options"
-         (Jsont.option
-            Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.options)
-    |> Jsont.Object.mem "payload"
-         (Jsont.option Graph_result_graph_workflow_payload.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolves)
-    |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Step_wait_for_event"
+           (fun name options payload resolves starts ->
+             { name; options; payload; resolves; starts })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "options"
+             (Jsont.option
+                Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.options)
+        |> Jsont.Object.mem "payload"
+             (Jsont.option Graph_result_graph_workflow_payload.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolves)
+        |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?options ?payload ?resolves ?starts () =
     { name; options; payload; resolves; starts }
@@ -590,21 +642,24 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep_until = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Graph_result_graph_workflow_nodes_item_Step_sleep_until"
-      (fun name resolves starts timestamp ->
-        { name; resolves; starts; timestamp })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolves)
-    |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starts)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Step_sleep_until"
+           (fun name resolves starts timestamp ->
+             { name; resolves; starts; timestamp })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolves)
+        |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starts)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?resolves ?starts ~timestamp () =
     { name; resolves; starts; timestamp }
@@ -615,13 +670,15 @@ struct
   type t = { key : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual"
-      (fun key -> { key })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual"
+           (fun key -> { key })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key () = { key }
 end
@@ -638,50 +695,66 @@ module Graph_result_graph_workflow_nodes_item_Step_runner_options_cache = struct
   type t = { mode : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-    let known = [ "off"; "manual"; "auto" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Off =
-      Jsont.Object.Case.map (Stdlib.Option.Some "off")
-        (Jsont.Object.map ~kind:"off" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Off)
-    in
-    let case_Manual =
-      Jsont.Object.Case.map (Stdlib.Option.Some "manual")
-        Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual
-        .jsont ~dec:(fun x -> Manual x)
-    in
-    let case_Auto =
-      Jsont.Object.Case.map (Stdlib.Option.Some "auto")
-        (Jsont.Object.map ~kind:"auto" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Auto)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map
-      ~kind:"Graph_result_graph_workflow_nodes_item_Step_runner_options_cache"
-      (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.mode)
-         ~enc_case:(function
-           | Off -> Jsont.Object.Case.value case_Off ()
-           | Manual x -> Jsont.Object.Case.value case_Manual x
-           | Auto -> Jsont.Object.Case.value case_Auto ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Off; make case_Manual; make case_Auto; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+         let known = [ "off"; "manual"; "auto" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Off =
+           Jsont.Object.Case.map (Stdlib.Option.Some "off")
+             (Jsont.Object.map ~kind:"off" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Off)
+         in
+         let case_Manual =
+           Jsont.Object.Case.map (Stdlib.Option.Some "manual")
+             (object_codec
+                Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual
+                .jsont) ~dec:(fun x -> Manual x)
+         in
+         let case_Auto =
+           Jsont.Object.Case.map (Stdlib.Option.Some "auto")
+             (Jsont.Object.map ~kind:"auto" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Auto)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:
+             "Graph_result_graph_workflow_nodes_item_Step_runner_options_cache"
+           (fun mode -> { mode })
+         |> Jsont.Object.case_mem "mode"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.mode)
+              ~enc_case:(function
+                | Off -> Jsont.Object.Case.value case_Off ()
+                | Manual x -> Jsont.Object.Case.value case_Manual x
+                | Auto -> Jsont.Object.Case.value case_Auto ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Off;
+                  make case_Manual;
+                  make case_Auto;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~mode () = { mode }
 end
@@ -698,29 +771,33 @@ module Graph_result_graph_workflow_nodes_item_Step_runner_options = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Graph_result_graph_workflow_nodes_item_Step_runner_options"
-      (fun allow_failure cache command image instance_size outputs ->
-        { allow_failure; cache; command; image; instance_size; outputs })
-    |> Jsont.Object.mem "allow_failure" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.allow_failure)
-    |> Jsont.Object.mem "cache"
-         (Jsont.option
-            Graph_result_graph_workflow_nodes_item_Step_runner_options_cache
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache)
-    |> Jsont.Object.mem "command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.command)
-    |> Jsont.Object.mem "image" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "instance_size" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.instance_size)
-    |> Jsont.Object.mem "outputs"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.outputs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Step_runner_options"
+           (fun allow_failure cache command image instance_size outputs ->
+             { allow_failure; cache; command; image; instance_size; outputs })
+        |> Jsont.Object.mem "allow_failure" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.allow_failure)
+        |> Jsont.Object.mem "cache"
+             (Jsont.option
+                Graph_result_graph_workflow_nodes_item_Step_runner_options_cache
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache)
+        |> Jsont.Object.mem "command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.command)
+        |> Jsont.Object.mem "image" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.image)
+        |> Jsont.Object.mem "instance_size" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.instance_size)
+        |> Jsont.Object.mem "outputs"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.outputs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_failure ?cache ?command ?image ?instance_size ~outputs () =
     { allow_failure; cache; command; image; instance_size; outputs }
@@ -736,24 +813,27 @@ module Graph_result_graph_workflow_nodes_item_Step_runner = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Step_runner"
-      (fun config name options resolves starts ->
-        { config; name; options; resolves; starts })
-    |> Jsont.Object.mem "config"
-         Graph_result_graph_workflow_nodes_item_Step_do_config.jsont
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "options"
-         Graph_result_graph_workflow_nodes_item_Step_runner_options.jsont
-         ~enc:(fun (r : t) -> r.options)
-    |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolves)
-    |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Step_runner"
+           (fun config name options resolves starts ->
+             { config; name; options; resolves; starts })
+        |> Jsont.Object.mem "config"
+             Graph_result_graph_workflow_nodes_item_Step_do_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "options"
+             Graph_result_graph_workflow_nodes_item_Step_runner_options.jsont
+             ~enc:(fun (r : t) -> r.options)
+        |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolves)
+        |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ~name ~options ?resolves ?starts () =
     { config; name; options; resolves; starts }
@@ -770,26 +850,30 @@ module Graph_result_graph_workflow_nodes_item_Step_dynamic = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Step_dynamic"
-      (fun entrypoint isolation_key name nodes resolves starts ->
-        { entrypoint; isolation_key; name; nodes; resolves; starts })
-    |> Jsont.Object.mem "entrypoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.entrypoint)
-    |> Jsont.Object.mem "isolation_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.isolation_key)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolves)
-    |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Step_dynamic"
+           (fun entrypoint isolation_key name nodes resolves starts ->
+             { entrypoint; isolation_key; name; nodes; resolves; starts })
+        |> Jsont.Object.mem "entrypoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.entrypoint)
+        |> Jsont.Object.mem "isolation_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.isolation_key)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolves)
+        |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?entrypoint ?isolation_key ~name ~nodes ?resolves ?starts () =
     { entrypoint; isolation_key; name; nodes; resolves; starts }
@@ -799,13 +883,15 @@ module Graph_result_graph_workflow_nodes_item_Loop = struct
   type t = { nodes : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Loop"
-      (fun nodes -> { nodes })
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Loop"
+           (fun nodes -> { nodes })
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~nodes () = { nodes }
 end
@@ -828,8 +914,10 @@ module Graph_result_graph_workflow_nodes_item_Parallel_kind = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Graph_result_graph_workflow_nodes_item_Parallel_kind"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Graph_result_graph_workflow_nodes_item_Parallel_kind"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Graph_result_graph_workflow_nodes_item_Parallel = struct
@@ -839,16 +927,19 @@ module Graph_result_graph_workflow_nodes_item_Parallel = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Parallel"
-      (fun kind nodes -> { kind; nodes })
-    |> Jsont.Object.mem "kind"
-         Graph_result_graph_workflow_nodes_item_Parallel_kind.jsont
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Parallel"
+           (fun kind nodes -> { kind; nodes })
+        |> Jsont.Object.mem "kind"
+             Graph_result_graph_workflow_nodes_item_Parallel_kind.jsont
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~kind ~nodes () = { kind; nodes }
 end
@@ -857,16 +948,18 @@ module Graph_result_graph_workflow_nodes_item_Try_try_block = struct
   type t = { nodes : Jsont.json list; type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Graph_result_graph_workflow_nodes_item_Try_try_block"
-      (fun nodes type_ -> { nodes; type_ })
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Try_try_block"
+           (fun nodes type_ -> { nodes; type_ })
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~nodes () = { nodes; type_ = "block" }
 end
@@ -880,22 +973,25 @@ module Graph_result_graph_workflow_nodes_item_Try = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Try"
-      (fun catch_block finally_block try_block ->
-        { catch_block; finally_block; try_block })
-    |> Jsont.Object.mem "catch_block"
-         (Jsont.option
-            Graph_result_graph_workflow_nodes_item_Try_try_block.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.catch_block)
-    |> Jsont.Object.mem "finally_block"
-         (Jsont.option
-            Graph_result_graph_workflow_nodes_item_Try_try_block.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.finally_block)
-    |> Jsont.Object.mem "try_block"
-         (Jsont.option
-            Graph_result_graph_workflow_nodes_item_Try_try_block.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.try_block)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Try"
+           (fun catch_block finally_block try_block ->
+             { catch_block; finally_block; try_block })
+        |> Jsont.Object.mem "catch_block"
+             (Jsont.option
+                Graph_result_graph_workflow_nodes_item_Try_try_block.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.catch_block)
+        |> Jsont.Object.mem "finally_block"
+             (Jsont.option
+                Graph_result_graph_workflow_nodes_item_Try_try_block.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.finally_block)
+        |> Jsont.Object.mem "try_block"
+             (Jsont.option
+                Graph_result_graph_workflow_nodes_item_Try_try_block.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.try_block)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?catch_block ?finally_block ?try_block () =
     { catch_block; finally_block; try_block }
@@ -905,13 +1001,15 @@ module Graph_result_graph_workflow_nodes_item_Block = struct
   type t = { nodes : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Block"
-      (fun nodes -> { nodes })
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Block"
+           (fun nodes -> { nodes })
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~nodes () = { nodes }
 end
@@ -920,16 +1018,18 @@ module Graph_result_graph_workflow_nodes_item_If_branches_item = struct
   type t = { condition : string option; nodes : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Graph_result_graph_workflow_nodes_item_If_branches_item"
-      (fun condition nodes -> { condition; nodes })
-    |> Jsont.Object.mem "condition" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_If_branches_item"
+           (fun condition nodes -> { condition; nodes })
+        |> Jsont.Object.mem "condition" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?condition ~nodes () = { condition; nodes }
 end
@@ -940,15 +1040,17 @@ module Graph_result_graph_workflow_nodes_item_If = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_If"
-      (fun branches -> { branches })
-    |> Jsont.Object.mem "branches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Graph_result_graph_workflow_nodes_item_If_branches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.branches)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_If"
+           (fun branches -> { branches })
+        |> Jsont.Object.mem "branches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Graph_result_graph_workflow_nodes_item_If_branches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.branches)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~branches () = { branches }
 end
@@ -960,18 +1062,20 @@ module Graph_result_graph_workflow_nodes_item_Switch = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Switch"
-      (fun branches discriminant -> { branches; discriminant })
-    |> Jsont.Object.mem "branches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Graph_result_graph_workflow_nodes_item_If_branches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.branches)
-    |> Jsont.Object.mem "discriminant"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.discriminant)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Switch"
+           (fun branches discriminant -> { branches; discriminant })
+        |> Jsont.Object.mem "branches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Graph_result_graph_workflow_nodes_item_If_branches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.branches)
+        |> Jsont.Object.mem "discriminant"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.discriminant)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~branches ~discriminant () = { branches; discriminant }
 end
@@ -987,27 +1091,29 @@ module Graph_result_graph_workflow_nodes_item_Start = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Start"
-      (fun class_name functions nodes payload ->
-        { class_name; functions; nodes; payload })
-    |> Jsont.Object.mem "class_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.class_name)
-    |> Jsont.Object.mem "functions"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               Graph_result_graph_workflow_functions_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.functions)
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.mem "payload"
-         (Jsont.option Graph_result_graph_workflow_payload.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Start"
+           (fun class_name functions nodes payload ->
+             { class_name; functions; nodes; payload })
+        |> Jsont.Object.mem "class_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.class_name)
+        |> Jsont.Object.mem "functions"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Graph_result_graph_workflow_functions_value.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.functions)
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.mem "payload"
+             (Jsont.option Graph_result_graph_workflow_payload.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~class_name ~functions ~nodes ?payload () =
     { class_name; functions; nodes; payload }
@@ -1017,18 +1123,20 @@ module Graph_result_graph_workflow_nodes_item_Function_call = struct
   type t = { name : string; resolves : float option; starts : float option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Graph_result_graph_workflow_nodes_item_Function_call"
-      (fun name resolves starts -> { name; resolves; starts })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolves)
-    |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Function_call"
+           (fun name resolves starts -> { name; resolves; starts })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "resolves" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolves)
+        |> Jsont.Object.mem "starts" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?resolves ?starts () = { name; resolves; starts }
 end
@@ -1037,15 +1145,18 @@ module Graph_result_graph_workflow_nodes_item_Function_def = struct
   type t = { name : string; nodes : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Function_def"
-      (fun name nodes -> { name; nodes })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Graph_result_graph_workflow_nodes_item_Function_def"
+           (fun name nodes -> { name; nodes })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~nodes () = { name; nodes }
 end
@@ -1064,20 +1175,24 @@ module Graph_result_graph_workflow_nodes_item_Break_kind = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Graph_result_graph_workflow_nodes_item_Break_kind"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Graph_result_graph_workflow_nodes_item_Break_kind"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Graph_result_graph_workflow_nodes_item_Break = struct
   type t = { kind : Graph_result_graph_workflow_nodes_item_Break_kind.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Break"
-      (fun kind -> { kind })
-    |> Jsont.Object.mem "kind"
-         Graph_result_graph_workflow_nodes_item_Break_kind.jsont
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item_Break"
+           (fun kind -> { kind })
+        |> Jsont.Object.mem "kind"
+             Graph_result_graph_workflow_nodes_item_Break_kind.jsont
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~kind () = { kind }
 end
@@ -1107,161 +1222,181 @@ module Graph_result_graph_workflow_nodes_item = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "step_sleep";
-        "step_do";
-        "step_wait_for_event";
-        "step_sleep_until";
-        "step_runner";
-        "step_dynamic";
-        "loop";
-        "parallel";
-        "try";
-        "block";
-        "if";
-        "switch";
-        "start";
-        "function_call";
-        "function_def";
-        "break";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Step_sleep =
-      Jsont.Object.Case.map (Stdlib.Option.Some "step_sleep")
-        Graph_result_graph_workflow_nodes_item_Step_sleep.jsont ~dec:(fun x ->
-          Step_sleep x)
-    in
-    let case_Step_do =
-      Jsont.Object.Case.map (Stdlib.Option.Some "step_do")
-        Graph_result_graph_workflow_nodes_item_Step_do.jsont ~dec:(fun x ->
-          Step_do x)
-    in
-    let case_Step_wait_for_event =
-      Jsont.Object.Case.map (Stdlib.Option.Some "step_wait_for_event")
-        Graph_result_graph_workflow_nodes_item_Step_wait_for_event.jsont
-        ~dec:(fun x -> Step_wait_for_event x)
-    in
-    let case_Step_sleep_until =
-      Jsont.Object.Case.map (Stdlib.Option.Some "step_sleep_until")
-        Graph_result_graph_workflow_nodes_item_Step_sleep_until.jsont
-        ~dec:(fun x -> Step_sleep_until x)
-    in
-    let case_Step_runner =
-      Jsont.Object.Case.map (Stdlib.Option.Some "step_runner")
-        Graph_result_graph_workflow_nodes_item_Step_runner.jsont ~dec:(fun x ->
-          Step_runner x)
-    in
-    let case_Step_dynamic =
-      Jsont.Object.Case.map (Stdlib.Option.Some "step_dynamic")
-        Graph_result_graph_workflow_nodes_item_Step_dynamic.jsont ~dec:(fun x ->
-          Step_dynamic x)
-    in
-    let case_Loop =
-      Jsont.Object.Case.map (Stdlib.Option.Some "loop")
-        Graph_result_graph_workflow_nodes_item_Loop.jsont ~dec:(fun x -> Loop x)
-    in
-    let case_Parallel =
-      Jsont.Object.Case.map (Stdlib.Option.Some "parallel")
-        Graph_result_graph_workflow_nodes_item_Parallel.jsont ~dec:(fun x ->
-          Parallel x)
-    in
-    let case_Try =
-      Jsont.Object.Case.map (Stdlib.Option.Some "try")
-        Graph_result_graph_workflow_nodes_item_Try.jsont ~dec:(fun x -> Try x)
-    in
-    let case_Block =
-      Jsont.Object.Case.map (Stdlib.Option.Some "block")
-        Graph_result_graph_workflow_nodes_item_Block.jsont ~dec:(fun x ->
-          Block x)
-    in
-    let case_If =
-      Jsont.Object.Case.map (Stdlib.Option.Some "if")
-        Graph_result_graph_workflow_nodes_item_If.jsont ~dec:(fun x -> If x)
-    in
-    let case_Switch =
-      Jsont.Object.Case.map (Stdlib.Option.Some "switch")
-        Graph_result_graph_workflow_nodes_item_Switch.jsont ~dec:(fun x ->
-          Switch x)
-    in
-    let case_Start =
-      Jsont.Object.Case.map (Stdlib.Option.Some "start")
-        Graph_result_graph_workflow_nodes_item_Start.jsont ~dec:(fun x ->
-          Start x)
-    in
-    let case_Function_call =
-      Jsont.Object.Case.map (Stdlib.Option.Some "function_call")
-        Graph_result_graph_workflow_nodes_item_Function_call.jsont
-        ~dec:(fun x -> Function_call x)
-    in
-    let case_Function_def =
-      Jsont.Object.Case.map (Stdlib.Option.Some "function_def")
-        Graph_result_graph_workflow_nodes_item_Function_def.jsont ~dec:(fun x ->
-          Function_def x)
-    in
-    let case_Break =
-      Jsont.Object.Case.map (Stdlib.Option.Some "break")
-        Graph_result_graph_workflow_nodes_item_Break.jsont ~dec:(fun x ->
-          Break x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Step_sleep x -> Jsont.Object.Case.value case_Step_sleep x
-           | Step_do x -> Jsont.Object.Case.value case_Step_do x
-           | Step_wait_for_event x ->
-               Jsont.Object.Case.value case_Step_wait_for_event x
-           | Step_sleep_until x ->
-               Jsont.Object.Case.value case_Step_sleep_until x
-           | Step_runner x -> Jsont.Object.Case.value case_Step_runner x
-           | Step_dynamic x -> Jsont.Object.Case.value case_Step_dynamic x
-           | Loop x -> Jsont.Object.Case.value case_Loop x
-           | Parallel x -> Jsont.Object.Case.value case_Parallel x
-           | Try x -> Jsont.Object.Case.value case_Try x
-           | Block x -> Jsont.Object.Case.value case_Block x
-           | If x -> Jsont.Object.Case.value case_If x
-           | Switch x -> Jsont.Object.Case.value case_Switch x
-           | Start x -> Jsont.Object.Case.value case_Start x
-           | Function_call x -> Jsont.Object.Case.value case_Function_call x
-           | Function_def x -> Jsont.Object.Case.value case_Function_def x
-           | Break x -> Jsont.Object.Case.value case_Break x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known =
            [
-             make case_Step_sleep;
-             make case_Step_do;
-             make case_Step_wait_for_event;
-             make case_Step_sleep_until;
-             make case_Step_runner;
-             make case_Step_dynamic;
-             make case_Loop;
-             make case_Parallel;
-             make case_Try;
-             make case_Block;
-             make case_If;
-             make case_Switch;
-             make case_Start;
-             make case_Function_call;
-             make case_Function_def;
-             make case_Break;
-             make case_other;
+             "step_sleep";
+             "step_do";
+             "step_wait_for_event";
+             "step_sleep_until";
+             "step_runner";
+             "step_dynamic";
+             "loop";
+             "parallel";
+             "try";
+             "block";
+             "if";
+             "switch";
+             "start";
+             "function_call";
+             "function_def";
+             "break";
            ]
-    |> Jsont.Object.finish
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Step_sleep =
+           Jsont.Object.Case.map (Stdlib.Option.Some "step_sleep")
+             (object_codec
+                Graph_result_graph_workflow_nodes_item_Step_sleep.jsont)
+             ~dec:(fun x -> Step_sleep x)
+         in
+         let case_Step_do =
+           Jsont.Object.Case.map (Stdlib.Option.Some "step_do")
+             (object_codec Graph_result_graph_workflow_nodes_item_Step_do.jsont)
+             ~dec:(fun x -> Step_do x)
+         in
+         let case_Step_wait_for_event =
+           Jsont.Object.Case.map (Stdlib.Option.Some "step_wait_for_event")
+             (object_codec
+                Graph_result_graph_workflow_nodes_item_Step_wait_for_event.jsont)
+             ~dec:(fun x -> Step_wait_for_event x)
+         in
+         let case_Step_sleep_until =
+           Jsont.Object.Case.map (Stdlib.Option.Some "step_sleep_until")
+             (object_codec
+                Graph_result_graph_workflow_nodes_item_Step_sleep_until.jsont)
+             ~dec:(fun x -> Step_sleep_until x)
+         in
+         let case_Step_runner =
+           Jsont.Object.Case.map (Stdlib.Option.Some "step_runner")
+             (object_codec
+                Graph_result_graph_workflow_nodes_item_Step_runner.jsont)
+             ~dec:(fun x -> Step_runner x)
+         in
+         let case_Step_dynamic =
+           Jsont.Object.Case.map (Stdlib.Option.Some "step_dynamic")
+             (object_codec
+                Graph_result_graph_workflow_nodes_item_Step_dynamic.jsont)
+             ~dec:(fun x -> Step_dynamic x)
+         in
+         let case_Loop =
+           Jsont.Object.Case.map (Stdlib.Option.Some "loop")
+             (object_codec Graph_result_graph_workflow_nodes_item_Loop.jsont)
+             ~dec:(fun x -> Loop x)
+         in
+         let case_Parallel =
+           Jsont.Object.Case.map (Stdlib.Option.Some "parallel")
+             (object_codec Graph_result_graph_workflow_nodes_item_Parallel.jsont)
+             ~dec:(fun x -> Parallel x)
+         in
+         let case_Try =
+           Jsont.Object.Case.map (Stdlib.Option.Some "try")
+             (object_codec Graph_result_graph_workflow_nodes_item_Try.jsont)
+             ~dec:(fun x -> Try x)
+         in
+         let case_Block =
+           Jsont.Object.Case.map (Stdlib.Option.Some "block")
+             (object_codec Graph_result_graph_workflow_nodes_item_Block.jsont)
+             ~dec:(fun x -> Block x)
+         in
+         let case_If =
+           Jsont.Object.Case.map (Stdlib.Option.Some "if")
+             (object_codec Graph_result_graph_workflow_nodes_item_If.jsont)
+             ~dec:(fun x -> If x)
+         in
+         let case_Switch =
+           Jsont.Object.Case.map (Stdlib.Option.Some "switch")
+             (object_codec Graph_result_graph_workflow_nodes_item_Switch.jsont)
+             ~dec:(fun x -> Switch x)
+         in
+         let case_Start =
+           Jsont.Object.Case.map (Stdlib.Option.Some "start")
+             (object_codec Graph_result_graph_workflow_nodes_item_Start.jsont)
+             ~dec:(fun x -> Start x)
+         in
+         let case_Function_call =
+           Jsont.Object.Case.map (Stdlib.Option.Some "function_call")
+             (object_codec
+                Graph_result_graph_workflow_nodes_item_Function_call.jsont)
+             ~dec:(fun x -> Function_call x)
+         in
+         let case_Function_def =
+           Jsont.Object.Case.map (Stdlib.Option.Some "function_def")
+             (object_codec
+                Graph_result_graph_workflow_nodes_item_Function_def.jsont)
+             ~dec:(fun x -> Function_def x)
+         in
+         let case_Break =
+           Jsont.Object.Case.map (Stdlib.Option.Some "break")
+             (object_codec Graph_result_graph_workflow_nodes_item_Break.jsont)
+             ~dec:(fun x -> Break x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Step_sleep x -> Jsont.Object.Case.value case_Step_sleep x
+                | Step_do x -> Jsont.Object.Case.value case_Step_do x
+                | Step_wait_for_event x ->
+                    Jsont.Object.Case.value case_Step_wait_for_event x
+                | Step_sleep_until x ->
+                    Jsont.Object.Case.value case_Step_sleep_until x
+                | Step_runner x -> Jsont.Object.Case.value case_Step_runner x
+                | Step_dynamic x -> Jsont.Object.Case.value case_Step_dynamic x
+                | Loop x -> Jsont.Object.Case.value case_Loop x
+                | Parallel x -> Jsont.Object.Case.value case_Parallel x
+                | Try x -> Jsont.Object.Case.value case_Try x
+                | Block x -> Jsont.Object.Case.value case_Block x
+                | If x -> Jsont.Object.Case.value case_If x
+                | Switch x -> Jsont.Object.Case.value case_Switch x
+                | Start x -> Jsont.Object.Case.value case_Start x
+                | Function_call x ->
+                    Jsont.Object.Case.value case_Function_call x
+                | Function_def x -> Jsont.Object.Case.value case_Function_def x
+                | Break x -> Jsont.Object.Case.value case_Break x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Step_sleep;
+                  make case_Step_do;
+                  make case_Step_wait_for_event;
+                  make case_Step_sleep_until;
+                  make case_Step_runner;
+                  make case_Step_dynamic;
+                  make case_Loop;
+                  make case_Parallel;
+                  make case_Try;
+                  make case_Block;
+                  make case_If;
+                  make case_Switch;
+                  make case_Start;
+                  make case_Function_call;
+                  make case_Function_def;
+                  make case_Break;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1277,28 +1412,30 @@ module Graph_result_graph_workflow = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph_workflow"
-      (fun class_name functions nodes payload ->
-        { class_name; functions; nodes; payload })
-    |> Jsont.Object.mem "class_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.class_name)
-    |> Jsont.Object.mem "functions"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               Graph_result_graph_workflow_functions_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.functions)
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Graph_result_graph_workflow_nodes_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.mem "payload"
-         (Jsont.option Graph_result_graph_workflow_payload.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph_workflow"
+           (fun class_name functions nodes payload ->
+             { class_name; functions; nodes; payload })
+        |> Jsont.Object.mem "class_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.class_name)
+        |> Jsont.Object.mem "functions"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Graph_result_graph_workflow_functions_value.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.functions)
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Graph_result_graph_workflow_nodes_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.mem "payload"
+             (Jsont.option Graph_result_graph_workflow_payload.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~class_name ~functions ~nodes ?payload () =
     { class_name; functions; nodes; payload }
@@ -1308,13 +1445,16 @@ module Graph_result_graph = struct
   type t = { version : float; workflow : Graph_result_graph_workflow.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result_graph" (fun version workflow ->
-        { version; workflow })
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "workflow" Graph_result_graph_workflow.jsont
-         ~enc:(fun (r : t) -> r.workflow)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result_graph" (fun version workflow ->
+             { version; workflow })
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "workflow" Graph_result_graph_workflow.jsont
+             ~enc:(fun (r : t) -> r.workflow)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~version ~workflow () = { version; workflow }
 end
@@ -1330,28 +1470,30 @@ module Graph_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Graph_result"
-      (fun class_name created_on graph id modified_on workflow_id ->
-        { class_name; created_on; graph; id; modified_on; workflow_id })
-    |> Jsont.Object.mem "class_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.class_name)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "graph" (Jsont.option Graph_result_graph.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.graph)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "workflow_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.workflow_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Graph_result"
+           (fun class_name created_on graph id modified_on workflow_id ->
+             { class_name; created_on; graph; id; modified_on; workflow_id })
+        |> Jsont.Object.mem "class_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.class_name)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "graph" (Jsont.option Graph_result_graph.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.graph)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "workflow_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.workflow_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~class_name ?created_on ?graph ~id ?modified_on ~workflow_id () =
     { class_name; created_on; graph; id; modified_on; workflow_id }

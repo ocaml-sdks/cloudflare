@@ -28,7 +28,10 @@ module Status_enum = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status_enum" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status_enum" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Export_job_type_enum = struct
@@ -54,8 +57,10 @@ module Export_job_type_enum = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Export_job_type_enum" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Export_job_type_enum" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Export_job = struct
@@ -71,39 +76,43 @@ module Export_job = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Export_job"
-      (fun download_url errors file_name file_path id status type_ user_id ->
-        {
-          download_url;
-          errors;
-          file_name;
-          file_path;
-          id;
-          status;
-          type_;
-          user_id;
-        })
-    |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "errors" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "file_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_name)
-    |> Jsont.Object.mem "file_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_path)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "status" Status_enum.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "type" Export_job_type_enum.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.mem "user_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Export_job"
+           (fun
+             download_url errors file_name file_path id status type_ user_id ->
+             {
+               download_url;
+               errors;
+               file_name;
+               file_path;
+               id;
+               status;
+               type_;
+               user_id;
+             })
+        |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.download_url)
+        |> Jsont.Object.mem "errors" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "file_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_name)
+        |> Jsont.Object.mem "file_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_path)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "status" Status_enum.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.mem "type" Export_job_type_enum.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "user_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?download_url ?errors ?file_name ?file_path ~id ~status ~type_
       ~user_id () =

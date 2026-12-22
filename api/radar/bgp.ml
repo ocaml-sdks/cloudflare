@@ -20,8 +20,10 @@ module Timeseries_result_meta_agg_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timeseries_result_meta_agg_interval" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Timeseries_result_meta_agg_interval" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Timeseries_result_meta_confidence_info_annotations_item_data_source =
@@ -111,10 +113,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Timeseries_result_meta_confidence_info_annotations_item_data_source"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Timeseries_result_meta_confidence_info_annotations_item_data_source"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Timeseries_result_meta_confidence_info_annotations_item_event_type =
@@ -144,9 +148,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Timeseries_result_meta_confidence_info_annotations_item_event_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Timeseries_result_meta_confidence_info_annotations_item_event_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Timeseries_result_meta_confidence_info_annotations_item = struct
@@ -164,55 +171,58 @@ module Timeseries_result_meta_confidence_info_annotations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Timeseries_result_meta_confidence_info_annotations_item"
-      (fun
-        data_source
-        description
-        end_date
-        event_type
-        is_instantaneous
-        linked_url
-        start_date
-        tags
-      ->
-        {
-          data_source;
-          description;
-          end_date;
-          event_type;
-          is_instantaneous;
-          linked_url;
-          start_date;
-          tags;
-        })
-    |> Jsont.Object.mem "dataSource"
-         Timeseries_result_meta_confidence_info_annotations_item_data_source
-         .jsont ~enc:(fun (r : t) -> r.data_source)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "endDate"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_date)
-    |> Jsont.Object.mem "eventType"
-         Timeseries_result_meta_confidence_info_annotations_item_event_type
-         .jsont ~enc:(fun (r : t) -> r.event_type)
-    |> Jsont.Object.mem "isInstantaneous"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_instantaneous)
-    |> Jsont.Object.mem "linkedUrl" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.linked_url)
-    |> Jsont.Object.mem "startDate"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_date)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Timeseries_result_meta_confidence_info_annotations_item"
+           (fun
+             data_source
+             description
+             end_date
+             event_type
+             is_instantaneous
+             linked_url
+             start_date
+             tags
+           ->
+             {
+               data_source;
+               description;
+               end_date;
+               event_type;
+               is_instantaneous;
+               linked_url;
+               start_date;
+               tags;
+             })
+        |> Jsont.Object.mem "dataSource"
+             Timeseries_result_meta_confidence_info_annotations_item_data_source
+             .jsont ~enc:(fun (r : t) -> r.data_source)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "endDate"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_date)
+        |> Jsont.Object.mem "eventType"
+             Timeseries_result_meta_confidence_info_annotations_item_event_type
+             .jsont ~enc:(fun (r : t) -> r.event_type)
+        |> Jsont.Object.mem "isInstantaneous"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_instantaneous)
+        |> Jsont.Object.mem "linkedUrl"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.linked_url)
+        |> Jsont.Object.mem "startDate"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_date)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data_source ~description ?end_date ~event_type ~is_instantaneous
       ~linked_url ?start_date ?tags () =
@@ -236,17 +246,19 @@ module Timeseries_result_meta_confidence_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_result_meta_confidence_info"
-      (fun annotations level -> { annotations; level })
-    |> Jsont.Object.mem "annotations"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Timeseries_result_meta_confidence_info_annotations_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.annotations)
-    |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeseries_result_meta_confidence_info"
+           (fun annotations level -> { annotations; level })
+        |> Jsont.Object.mem "annotations"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Timeseries_result_meta_confidence_info_annotations_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.annotations)
+        |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~annotations ~level () = { annotations; level }
 end
@@ -255,17 +267,19 @@ module Timeseries_result_meta_date_range_item = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_result_meta_date_range_item"
-      (fun end_time start_time -> { end_time; start_time })
-    |> Jsont.Object.mem "endTime"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeseries_result_meta_date_range_item"
+           (fun end_time start_time -> { end_time; start_time })
+        |> Jsont.Object.mem "endTime"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "startTime"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_time ?start_time () = { end_time; start_time }
 end
@@ -279,24 +293,27 @@ module Timeseries_result_meta = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_result_meta"
-      (fun agg_interval confidence_info date_range last_updated ->
-        { agg_interval; confidence_info; date_range; last_updated })
-    |> Jsont.Object.mem "aggInterval" Timeseries_result_meta_agg_interval.jsont
-         ~enc:(fun (r : t) -> r.agg_interval)
-    |> Jsont.Object.mem "confidenceInfo"
-         Timeseries_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
-           r.confidence_info)
-    |> Jsont.Object.mem "dateRange"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Timeseries_result_meta_date_range_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.date_range)
-    |> Jsont.Object.mem "lastUpdated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeseries_result_meta"
+           (fun agg_interval confidence_info date_range last_updated ->
+             { agg_interval; confidence_info; date_range; last_updated })
+        |> Jsont.Object.mem "aggInterval"
+             Timeseries_result_meta_agg_interval.jsont ~enc:(fun (r : t) ->
+               r.agg_interval)
+        |> Jsont.Object.mem "confidenceInfo"
+             Timeseries_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
+               r.confidence_info)
+        |> Jsont.Object.mem "dateRange"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Timeseries_result_meta_date_range_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.date_range)
+        |> Jsont.Object.mem "lastUpdated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~agg_interval ~confidence_info ~date_range ?last_updated () =
     { agg_interval; confidence_info; date_range; last_updated }
@@ -306,17 +323,20 @@ module Timeseries_result_serie_0 = struct
   type t = { timestamps : Ptime.t list; values : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_result_serie_0" (fun timestamps values ->
-        { timestamps; values })
-    |> Jsont.Object.mem "timestamps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Openapi_runtime.date_time))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.timestamps)
-    |> Jsont.Object.mem "values"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeseries_result_serie_0"
+           (fun timestamps values -> { timestamps; values })
+        |> Jsont.Object.mem "timestamps"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Openapi_runtime.date_time))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.timestamps)
+        |> Jsont.Object.mem "values"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~timestamps ~values () = { timestamps; values }
 end
@@ -328,13 +348,15 @@ module Timeseries_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_result" (fun meta serie_0 ->
-        { meta; serie_0 })
-    |> Jsont.Object.mem "meta" Timeseries_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
-    |> Jsont.Object.mem "serie_0" Timeseries_result_serie_0.jsont
-         ~enc:(fun (r : t) -> r.serie_0)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeseries_result" (fun meta serie_0 ->
+             { meta; serie_0 })
+        |> Jsont.Object.mem "meta" Timeseries_result_meta.jsont
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "serie_0" Timeseries_result_serie_0.jsont
+             ~enc:(fun (r : t) -> r.serie_0)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~meta ~serie_0 () = { meta; serie_0 }
 end
@@ -357,8 +379,10 @@ module Timeseries_agg_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timeseries_agg_interval" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Timeseries_agg_interval" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Timeseries_update_type_item = struct
@@ -375,8 +399,10 @@ module Timeseries_update_type_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timeseries_update_type_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Timeseries_update_type_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Timeseries_format = struct
@@ -386,8 +412,10 @@ module Timeseries_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timeseries_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Timeseries_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let timeseries ?agg_interval ?name ?date_range ?date_start ?date_end ?prefix

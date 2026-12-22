@@ -6,15 +6,17 @@ module Communication_preferences_email = struct
   type t = { hard_bounce : bool option; verified : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Communication_preferences_email"
-      (fun hard_bounce verified -> { hard_bounce; verified })
-    |> Jsont.Object.mem "hard_bounce" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hard_bounce)
-    |> Jsont.Object.mem "verified" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verified)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Communication_preferences_email"
+           (fun hard_bounce verified -> { hard_bounce; verified })
+        |> Jsont.Object.mem "hard_bounce" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hard_bounce)
+        |> Jsont.Object.mem "verified" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verified)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?hard_bounce ?verified () = { hard_bounce; verified }
 end
@@ -60,8 +62,10 @@ module Communication_preferences_language_locale = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Communication_preferences_language_locale" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Communication_preferences_language_locale"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Customer_preference = struct
@@ -72,21 +76,23 @@ module Customer_preference = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Customer_preference"
-      (fun created_on subscribed updated_on ->
-        { created_on; subscribed; updated_on })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "subscribed"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.subscribed)
-    |> Jsont.Object.mem "updated_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Customer_preference"
+           (fun created_on subscribed updated_on ->
+             { created_on; subscribed; updated_on })
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "subscribed"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.subscribed)
+        |> Jsont.Object.mem "updated_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_on ~subscribed ?updated_on () =
     { created_on; subscribed; updated_on }
@@ -102,28 +108,30 @@ module Communication_preferences = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Communication_preferences"
-      (fun created_on email language_locale preferences updated_on ->
-        { created_on; email; language_locale; preferences; updated_on })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "email" Communication_preferences_email.jsont
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "language-locale"
-         Communication_preferences_language_locale.jsont ~enc:(fun (r : t) ->
-           r.language_locale)
-    |> Jsont.Object.mem "preferences"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Customer_preference.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.preferences)
-    |> Jsont.Object.mem "updated_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Communication_preferences"
+           (fun created_on email language_locale preferences updated_on ->
+             { created_on; email; language_locale; preferences; updated_on })
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "email" Communication_preferences_email.jsont
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "language-locale"
+             Communication_preferences_language_locale.jsont
+             ~enc:(fun (r : t) -> r.language_locale)
+        |> Jsont.Object.mem "preferences"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Customer_preference.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.preferences)
+        |> Jsont.Object.mem "updated_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_on ~email ~language_locale ~preferences ?updated_on () =
     { created_on; email; language_locale; preferences; updated_on }
@@ -170,21 +178,26 @@ module Update_communication_preferences_request_language_locale = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_communication_preferences_request_language_locale"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Update_communication_preferences_request_language_locale"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_communication_preferences_request_preferences_value = struct
   type t = { subscribed : bool }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Update_communication_preferences_request_preferences_value"
-      (fun subscribed -> { subscribed })
-    |> Jsont.Object.mem "subscribed"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.subscribed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Update_communication_preferences_request_preferences_value"
+           (fun subscribed -> { subscribed })
+        |> Jsont.Object.mem "subscribed"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.subscribed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~subscribed () = { subscribed }
 end
@@ -200,20 +213,23 @@ module Update_communication_preferences_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_communication_preferences_request"
-      (fun language_locale preferences -> { language_locale; preferences })
-    |> Jsont.Object.mem "language-locale"
-         (Jsont.option
-            Update_communication_preferences_request_language_locale.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.language_locale)
-    |> Jsont.Object.mem "preferences"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Update_communication_preferences_request_preferences_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preferences)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_communication_preferences_request"
+           (fun language_locale preferences -> { language_locale; preferences })
+        |> Jsont.Object.mem "language-locale"
+             (Jsont.option
+                Update_communication_preferences_request_language_locale.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.language_locale)
+        |> Jsont.Object.mem "preferences"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Update_communication_preferences_request_preferences_value
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preferences)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?language_locale ?preferences () = { language_locale; preferences }
 end

@@ -6,17 +6,19 @@ module Get_result = struct
   type t = { advertised : bool option; advertised_modified_at : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun advertised advertised_modified_at ->
-        { advertised; advertised_modified_at })
-    |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advertised)
-    |> Jsont.Object.mem "advertised_modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advertised_modified_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun advertised advertised_modified_at ->
+             { advertised; advertised_modified_at })
+        |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advertised)
+        |> Jsont.Object.mem "advertised_modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advertised_modified_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?advertised ?advertised_modified_at () =
     { advertised; advertised_modified_at }
@@ -26,11 +28,13 @@ module Edit_body = struct
   type t = { advertised : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun advertised -> { advertised })
-    |> Jsont.Object.mem "advertised"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.advertised)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun advertised -> { advertised })
+        |> Jsont.Object.mem "advertised"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.advertised)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~advertised () = { advertised }
 end

@@ -16,62 +16,65 @@ module Zero_trust_account_device_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zero_trust_account_device_settings"
-      (fun
-        disable_for_time
-        external_emergency_signal_enabled
-        external_emergency_signal_fingerprint
-        external_emergency_signal_interval
-        external_emergency_signal_url
-        gateway_proxy_enabled
-        gateway_udp_proxy_enabled
-        root_certificate_installation_enabled
-        use_zt_virtual_ip
-      ->
-        {
-          disable_for_time;
-          external_emergency_signal_enabled;
-          external_emergency_signal_fingerprint;
-          external_emergency_signal_interval;
-          external_emergency_signal_url;
-          gateway_proxy_enabled;
-          gateway_udp_proxy_enabled;
-          root_certificate_installation_enabled;
-          use_zt_virtual_ip;
-        })
-    |> Jsont.Object.mem "disable_for_time" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable_for_time)
-    |> Jsont.Object.mem "external_emergency_signal_enabled"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.external_emergency_signal_enabled)
-    |> Jsont.Object.mem "external_emergency_signal_fingerprint"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_emergency_signal_fingerprint)
-    |> Jsont.Object.mem "external_emergency_signal_interval"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_emergency_signal_interval)
-    |> Jsont.Object.mem "external_emergency_signal_url"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_emergency_signal_url)
-    |> Jsont.Object.mem "gateway_proxy_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gateway_proxy_enabled)
-    |> Jsont.Object.mem "gateway_udp_proxy_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gateway_udp_proxy_enabled)
-    |> Jsont.Object.mem "root_certificate_installation_enabled"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.root_certificate_installation_enabled)
-    |> Jsont.Object.mem "use_zt_virtual_ip" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_zt_virtual_ip)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zero_trust_account_device_settings"
+           (fun
+             disable_for_time
+             external_emergency_signal_enabled
+             external_emergency_signal_fingerprint
+             external_emergency_signal_interval
+             external_emergency_signal_url
+             gateway_proxy_enabled
+             gateway_udp_proxy_enabled
+             root_certificate_installation_enabled
+             use_zt_virtual_ip
+           ->
+             {
+               disable_for_time;
+               external_emergency_signal_enabled;
+               external_emergency_signal_fingerprint;
+               external_emergency_signal_interval;
+               external_emergency_signal_url;
+               gateway_proxy_enabled;
+               gateway_udp_proxy_enabled;
+               root_certificate_installation_enabled;
+               use_zt_virtual_ip;
+             })
+        |> Jsont.Object.mem "disable_for_time" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disable_for_time)
+        |> Jsont.Object.mem "external_emergency_signal_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.external_emergency_signal_enabled)
+        |> Jsont.Object.mem "external_emergency_signal_fingerprint"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_emergency_signal_fingerprint)
+        |> Jsont.Object.mem "external_emergency_signal_interval"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_emergency_signal_interval)
+        |> Jsont.Object.mem "external_emergency_signal_url"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_emergency_signal_url)
+        |> Jsont.Object.mem "gateway_proxy_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gateway_proxy_enabled)
+        |> Jsont.Object.mem "gateway_udp_proxy_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.gateway_udp_proxy_enabled)
+        |> Jsont.Object.mem "root_certificate_installation_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.root_certificate_installation_enabled)
+        |> Jsont.Object.mem "use_zt_virtual_ip" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_zt_virtual_ip)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disable_for_time ?external_emergency_signal_enabled
       ?external_emergency_signal_fingerprint ?external_emergency_signal_interval

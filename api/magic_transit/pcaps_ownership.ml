@@ -18,8 +18,10 @@ module Pcaps_ownership_response_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pcaps_ownership_response_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pcaps_ownership_response_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pcaps_ownership_response = struct
@@ -33,24 +35,28 @@ module Pcaps_ownership_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pcaps_ownership_response"
-      (fun destination_conf filename id status submitted validated ->
-        { destination_conf; filename; id; status; submitted; validated })
-    |> Jsont.Object.mem "destination_conf"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_conf)
-    |> Jsont.Object.mem "filename" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "status" Pcaps_ownership_response_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "submitted" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.submitted)
-    |> Jsont.Object.mem "validated" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pcaps_ownership_response"
+           (fun destination_conf filename id status submitted validated ->
+             { destination_conf; filename; id; status; submitted; validated })
+        |> Jsont.Object.mem "destination_conf"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_conf)
+        |> Jsont.Object.mem "filename"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "status" Pcaps_ownership_response_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "submitted"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.submitted)
+        |> Jsont.Object.mem "validated" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination_conf ~filename ~id ~status ~submitted ?validated () =
     { destination_conf; filename; id; status; submitted; validated }
@@ -60,12 +66,14 @@ module Pcaps_ownership_request = struct
   type t = { destination_conf : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pcaps_ownership_request" (fun destination_conf ->
-        { destination_conf })
-    |> Jsont.Object.mem "destination_conf"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_conf)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pcaps_ownership_request"
+           (fun destination_conf -> { destination_conf })
+        |> Jsont.Object.mem "destination_conf"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_conf)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination_conf () = { destination_conf }
 end
@@ -74,16 +82,18 @@ module Pcaps_ownership_validate_request = struct
   type t = { destination_conf : string; ownership_challenge : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pcaps_ownership_validate_request"
-      (fun destination_conf ownership_challenge ->
-        { destination_conf; ownership_challenge })
-    |> Jsont.Object.mem "destination_conf"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_conf)
-    |> Jsont.Object.mem "ownership_challenge"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.ownership_challenge)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pcaps_ownership_validate_request"
+           (fun destination_conf ownership_challenge ->
+             { destination_conf; ownership_challenge })
+        |> Jsont.Object.mem "destination_conf"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_conf)
+        |> Jsont.Object.mem "ownership_challenge"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ownership_challenge)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination_conf ~ownership_challenge () =
     { destination_conf; ownership_challenge }

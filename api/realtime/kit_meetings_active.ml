@@ -6,13 +6,15 @@ module Kick_body = struct
   type t = { participant_ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Kick_body" (fun participant_ids ->
-        { participant_ids })
-    |> Jsont.Object.mem "participant_ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.participant_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Kick_body" (fun participant_ids ->
+             { participant_ids })
+        |> Jsont.Object.mem "participant_ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.participant_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~participant_ids () = { participant_ids }
 end
@@ -21,13 +23,15 @@ module Mute_body = struct
   type t = { participant_ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mute_body" (fun participant_ids ->
-        { participant_ids })
-    |> Jsont.Object.mem "participant_ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.participant_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mute_body" (fun participant_ids ->
+             { participant_ids })
+        |> Jsont.Object.mem "participant_ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.participant_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~participant_ids () = { participant_ids }
 end
@@ -36,12 +40,14 @@ module Mute_all_body = struct
   type t = { allow_unmute : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mute_all_body" (fun allow_unmute ->
-        { allow_unmute })
-    |> Jsont.Object.mem "allow_unmute" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_unmute)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mute_all_body" (fun allow_unmute ->
+             { allow_unmute })
+        |> Jsont.Object.mem "allow_unmute" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_unmute)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_unmute () = { allow_unmute }
 end

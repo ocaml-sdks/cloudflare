@@ -10,15 +10,17 @@ module Get_spending_limit_result_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_spending_limit_result_config"
-      (fun amount duration strategy -> { amount; duration; strategy })
-    |> Jsont.Object.mem "amount" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "strategy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.strategy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_spending_limit_result_config"
+           (fun amount duration strategy -> { amount; duration; strategy })
+        |> Jsont.Object.mem "amount" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "strategy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.strategy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?amount ?duration ?strategy () = { amount; duration; strategy }
 end
@@ -27,13 +29,16 @@ module Get_spending_limit_result = struct
   type t = { config : Get_spending_limit_result_config.t; enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_spending_limit_result" (fun config enabled ->
-        { config; enabled })
-    |> Jsont.Object.mem "config" Get_spending_limit_result_config.jsont
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_spending_limit_result"
+           (fun config enabled -> { config; enabled })
+        |> Jsont.Object.mem "config" Get_spending_limit_result_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ~enabled () = { config; enabled }
 end
@@ -54,8 +59,10 @@ module Create_body_duration = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_duration" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_duration" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_strategy = struct
@@ -72,8 +79,10 @@ module Create_body_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_strategy" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_strategy" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -84,15 +93,17 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun amount duration strategy ->
-        { amount; duration; strategy })
-    |> Jsont.Object.mem "amount" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "duration" Create_body_duration.jsont
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "strategy" Create_body_strategy.jsont
-         ~enc:(fun (r : t) -> r.strategy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun amount duration strategy ->
+             { amount; duration; strategy })
+        |> Jsont.Object.mem "amount" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "duration" Create_body_duration.jsont
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "strategy" Create_body_strategy.jsont
+             ~enc:(fun (r : t) -> r.strategy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~duration ~strategy () = { amount; duration; strategy }
 end

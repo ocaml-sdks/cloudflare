@@ -20,8 +20,10 @@ module Asn_ownership_validation_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Asn_ownership_validation_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Asn_ownership_validation_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Aspa_validation_state = struct
@@ -40,8 +42,10 @@ module Aspa_validation_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Aspa_validation_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Aspa_validation_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Ipam_prefixes = struct
@@ -69,117 +73,121 @@ module Ipam_prefixes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipam_prefixes"
-      (fun
-        account_id
-        advertised
-        advertised_modified_at
-        approved
-        asn
-        asn_ownership_validation_state
-        aspa_validation_state
-        cidr
-        created_at
-        delegate_loa_creation
-        description
-        id
-        irr_validation_state
-        loa_document_id
-        modified_at
-        on_demand_enabled
-        on_demand_locked
-        ownership_validation_state
-        ownership_validation_token
-        rpki_validation_state
-      ->
-        {
-          account_id;
-          advertised;
-          advertised_modified_at;
-          approved;
-          asn;
-          asn_ownership_validation_state;
-          aspa_validation_state;
-          cidr;
-          created_at;
-          delegate_loa_creation;
-          description;
-          id;
-          irr_validation_state;
-          loa_document_id;
-          modified_at;
-          on_demand_enabled;
-          on_demand_locked;
-          ownership_validation_state;
-          ownership_validation_token;
-          rpki_validation_state;
-        })
-    |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advertised)
-    |> Jsont.Object.mem "advertised_modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advertised_modified_at)
-    |> Jsont.Object.mem "approved" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.approved)
-    |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "asn_ownership_validation_state"
-         (Jsont.option Asn_ownership_validation_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.asn_ownership_validation_state)
-    |> Jsont.Object.mem "aspa_validation_state"
-         (Jsont.option Aspa_validation_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aspa_validation_state)
-    |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "delegate_loa_creation" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delegate_loa_creation)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "irr_validation_state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.irr_validation_state)
-    |> Jsont.Object.mem "loa_document_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.loa_document_id)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "on_demand_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_demand_enabled)
-    |> Jsont.Object.mem "on_demand_locked" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_demand_locked)
-    |> Jsont.Object.mem "ownership_validation_state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ownership_validation_state)
-    |> Jsont.Object.mem "ownership_validation_token" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ownership_validation_token)
-    |> Jsont.Object.mem "rpki_validation_state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rpki_validation_state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipam_prefixes"
+           (fun
+             account_id
+             advertised
+             advertised_modified_at
+             approved
+             asn
+             asn_ownership_validation_state
+             aspa_validation_state
+             cidr
+             created_at
+             delegate_loa_creation
+             description
+             id
+             irr_validation_state
+             loa_document_id
+             modified_at
+             on_demand_enabled
+             on_demand_locked
+             ownership_validation_state
+             ownership_validation_token
+             rpki_validation_state
+           ->
+             {
+               account_id;
+               advertised;
+               advertised_modified_at;
+               approved;
+               asn;
+               asn_ownership_validation_state;
+               aspa_validation_state;
+               cidr;
+               created_at;
+               delegate_loa_creation;
+               description;
+               id;
+               irr_validation_state;
+               loa_document_id;
+               modified_at;
+               on_demand_enabled;
+               on_demand_locked;
+               ownership_validation_state;
+               ownership_validation_token;
+               rpki_validation_state;
+             })
+        |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advertised)
+        |> Jsont.Object.mem "advertised_modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advertised_modified_at)
+        |> Jsont.Object.mem "approved" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.approved)
+        |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "asn_ownership_validation_state"
+             (Jsont.option Asn_ownership_validation_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.asn_ownership_validation_state)
+        |> Jsont.Object.mem "aspa_validation_state"
+             (Jsont.option Aspa_validation_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aspa_validation_state)
+        |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "delegate_loa_creation" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delegate_loa_creation)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "irr_validation_state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.irr_validation_state)
+        |> Jsont.Object.mem "loa_document_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.loa_document_id)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "on_demand_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_demand_enabled)
+        |> Jsont.Object.mem "on_demand_locked" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_demand_locked)
+        |> Jsont.Object.mem "ownership_validation_state"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ownership_validation_state)
+        |> Jsont.Object.mem "ownership_validation_token"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ownership_validation_token)
+        |> Jsont.Object.mem "rpki_validation_state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rpki_validation_state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account_id ?advertised ?advertised_modified_at ?approved ?asn
       ?asn_ownership_validation_state ?aspa_validation_state ?cidr ?created_at
@@ -221,24 +229,26 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun asn cidr delegate_loa_creation description loa_document_id ->
-        { asn; cidr; delegate_loa_creation; description; loa_document_id })
-    |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "delegate_loa_creation" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delegate_loa_creation)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "loa_document_id"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.loa_document_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun asn cidr delegate_loa_creation description loa_document_id ->
+             { asn; cidr; delegate_loa_creation; description; loa_document_id })
+        |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.mem "delegate_loa_creation" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delegate_loa_creation)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "loa_document_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.loa_document_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asn ~cidr ?delegate_loa_creation ?description ?loa_document_id () =
     {
@@ -254,11 +264,13 @@ module Edit_body = struct
   type t = { description : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun description -> { description })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun description -> { description })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description () = { description }
 end

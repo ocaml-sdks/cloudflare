@@ -22,20 +22,25 @@ module Allocation_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Allocation_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Allocation_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Allocation_value_with_max = struct
   type t = { max : int; min : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Allocation_value_with_max" (fun max min ->
-        { max; min })
-    |> Jsont.Object.mem "max" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.max)
-    |> Jsont.Object.mem "min" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.min)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Allocation_value_with_max" (fun max min ->
+             { max; min })
+        |> Jsont.Object.mem "max" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.max)
+        |> Jsont.Object.mem "min" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.min)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~max ~min () = { max; min }
 end
@@ -50,12 +55,15 @@ module Allocation = struct
   type t = { type_ : Allocation_type.t; value : Allocation_value.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Allocation" (fun type_ value -> { type_; value })
-    |> Jsont.Object.mem "type" Allocation_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.mem "value" Allocation_value.jsont ~enc:(fun (r : t) ->
-        r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Allocation" (fun type_ value ->
+             { type_; value })
+        |> Jsont.Object.mem "type" Allocation_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.mem "value" Allocation_value.jsont ~enc:(fun (r : t) ->
+            r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ ~value () = { type_; value }
 end
@@ -64,19 +72,21 @@ module Feature = struct
   type t = { feature_set : string; id : int64; key : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feature" (fun feature_set id key name ->
-        { feature_set; id; key; name })
-    |> Jsont.Object.mem "feature_set"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.feature_set)
-    |> Jsont.Object.mem "id"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feature" (fun feature_set id key name ->
+             { feature_set; id; key; name })
+        |> Jsont.Object.mem "feature_set"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.feature_set)
+        |> Jsont.Object.mem "id"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~feature_set ~id ~key ~name () = { feature_set; id; key; name }
 end
@@ -92,24 +102,34 @@ module Entitlement = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Entitlement"
-      (fun allocation created_date deleted_date edited_date feature id ->
-        { allocation; created_date; deleted_date; edited_date; feature; id })
-    |> Jsont.Object.mem "allocation" Allocation.jsont ~enc:(fun (r : t) ->
-        r.allocation)
-    |> Jsont.Object.mem "created_date"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_date)
-    |> Jsont.Object.mem "deleted_date"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.deleted_date)
-    |> Jsont.Object.mem "edited_date"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.edited_date)
-    |> Jsont.Object.mem "feature" Feature.jsont ~enc:(fun (r : t) -> r.feature)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Entitlement"
+           (fun allocation created_date deleted_date edited_date feature id ->
+             {
+               allocation;
+               created_date;
+               deleted_date;
+               edited_date;
+               feature;
+               id;
+             })
+        |> Jsont.Object.mem "allocation" Allocation.jsont ~enc:(fun (r : t) ->
+            r.allocation)
+        |> Jsont.Object.mem "created_date"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_date)
+        |> Jsont.Object.mem "deleted_date"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.deleted_date)
+        |> Jsont.Object.mem "edited_date"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.edited_date)
+        |> Jsont.Object.mem "feature" Feature.jsont ~enc:(fun (r : t) ->
+            r.feature)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allocation ~created_date ~deleted_date ~edited_date ~feature ~id ()
       =
@@ -130,8 +150,10 @@ module Get_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_or_zone ~account_or_zone_id () =

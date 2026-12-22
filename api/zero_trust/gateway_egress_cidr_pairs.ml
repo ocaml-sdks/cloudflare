@@ -6,15 +6,17 @@ module Gateway_account_egress_cidr_geolocation = struct
   type t = { city : string option; country : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gateway_account_egress_cidr_geolocation"
-      (fun city country -> { city; country })
-    |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gateway_account_egress_cidr_geolocation"
+           (fun city country -> { city; country })
+        |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ?country () = { city; country }
 end
@@ -28,20 +30,23 @@ module Gateway_account_egress_cidr = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gateway_account_egress_cidr"
-      (fun geolocation ipv4 ipv4_colo_name ipv6_cidr ->
-        { geolocation; ipv4; ipv4_colo_name; ipv6_cidr })
-    |> Jsont.Object.mem "geolocation"
-         Gateway_account_egress_cidr_geolocation.jsont ~enc:(fun (r : t) ->
-           r.geolocation)
-    |> Jsont.Object.mem "ipv4" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv4)
-    |> Jsont.Object.mem "ipv4_colo_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.ipv4_colo_name)
-    |> Jsont.Object.mem "ipv6_cidr" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6_cidr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gateway_account_egress_cidr"
+           (fun geolocation ipv4 ipv4_colo_name ipv6_cidr ->
+             { geolocation; ipv4; ipv4_colo_name; ipv6_cidr })
+        |> Jsont.Object.mem "geolocation"
+             Gateway_account_egress_cidr_geolocation.jsont ~enc:(fun (r : t) ->
+               r.geolocation)
+        |> Jsont.Object.mem "ipv4" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv4)
+        |> Jsont.Object.mem "ipv4_colo_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ipv4_colo_name)
+        |> Jsont.Object.mem "ipv6_cidr"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ipv6_cidr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~geolocation ~ipv4 ~ipv4_colo_name ~ipv6_cidr () =
     { geolocation; ipv4; ipv4_colo_name; ipv6_cidr }

@@ -6,15 +6,17 @@ module Get_result_by_month_value_item = struct
   type t = { disposition : string option; total : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_by_month_value_item"
-      (fun disposition total -> { disposition; total })
-    |> Jsont.Object.mem "disposition" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disposition)
-    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_by_month_value_item"
+           (fun disposition total -> { disposition; total })
+        |> Jsont.Object.mem "disposition" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disposition)
+        |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disposition ?total () = { disposition; total }
 end
@@ -27,14 +29,16 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun by_month -> { by_month })
-    |> Jsont.Object.mem "by_month"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               (Jsont.list Get_result_by_month_value_item.jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.by_month)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun by_month -> { by_month })
+        |> Jsont.Object.mem "by_month"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   (Jsont.list Get_result_by_month_value_item.jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.by_month)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?by_month () = { by_month }
 end

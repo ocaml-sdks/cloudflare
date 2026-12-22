@@ -6,15 +6,17 @@ module Table_identifier = struct
   type t = { name : string; namespace : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_identifier" (fun name namespace ->
-        { name; namespace })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "namespace"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_identifier" (fun name namespace ->
+             { name; namespace })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "namespace"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~namespace () = { name; namespace }
 end
@@ -30,43 +32,45 @@ module Table_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_details"
-      (fun
-        created_at
-        identifier
-        location
-        metadata_location
-        table_uuid
-        updated_at
-      ->
-        {
-          created_at;
-          identifier;
-          location;
-          metadata_location;
-          table_uuid;
-          updated_at;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "identifier" Table_identifier.jsont ~enc:(fun (r : t) ->
-        r.identifier)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "metadata_location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata_location)
-    |> Jsont.Object.mem "table_uuid"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.table_uuid)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_details"
+           (fun
+             created_at
+             identifier
+             location
+             metadata_location
+             table_uuid
+             updated_at
+           ->
+             {
+               created_at;
+               identifier;
+               location;
+               metadata_location;
+               table_uuid;
+               updated_at;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "identifier" Table_identifier.jsont
+             ~enc:(fun (r : t) -> r.identifier)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "metadata_location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata_location)
+        |> Jsont.Object.mem "table_uuid"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.table_uuid)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~identifier ?location ?metadata_location ~table_uuid
       ?updated_at () =
@@ -89,25 +93,27 @@ module Table_list_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Table_list_response"
-      (fun details identifiers next_page_token table_uuids ->
-        { details; identifiers; next_page_token; table_uuids })
-    |> Jsont.Object.mem "details"
-         (Jsont.option (Jsont.list Table_details.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.mem "identifiers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Table_identifier.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.identifiers)
-    |> Jsont.Object.mem "next_page_token" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_page_token)
-    |> Jsont.Object.mem "table_uuids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.table_uuids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Table_list_response"
+           (fun details identifiers next_page_token table_uuids ->
+             { details; identifiers; next_page_token; table_uuids })
+        |> Jsont.Object.mem "details"
+             (Jsont.option (Jsont.list Table_details.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.details)
+        |> Jsont.Object.mem "identifiers"
+             (Cloudflare_runtime.lenient [] (Jsont.list Table_identifier.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.identifiers)
+        |> Jsont.Object.mem "next_page_token" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_page_token)
+        |> Jsont.Object.mem "table_uuids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.table_uuids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?details ~identifiers ?next_page_token ?table_uuids () =
     { details; identifiers; next_page_token; table_uuids }
@@ -124,39 +130,42 @@ module Get_table_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_table_response"
-      (fun
-        identifier
-        metadata
-        metadata_location
-        returned_snapshots
-        table_uuid
-        total_snapshots
-      ->
-        {
-          identifier;
-          metadata;
-          metadata_location;
-          returned_snapshots;
-          table_uuid;
-          total_snapshots;
-        })
-    |> Jsont.Object.mem "identifier" Table_identifier.jsont ~enc:(fun (r : t) ->
-        r.identifier)
-    |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "metadata_location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata_location)
-    |> Jsont.Object.mem "returned_snapshots"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.returned_snapshots)
-    |> Jsont.Object.mem "table_uuid"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.table_uuid)
-    |> Jsont.Object.mem "total_snapshots"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.total_snapshots)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_table_response"
+           (fun
+             identifier
+             metadata
+             metadata_location
+             returned_snapshots
+             table_uuid
+             total_snapshots
+           ->
+             {
+               identifier;
+               metadata;
+               metadata_location;
+               returned_snapshots;
+               table_uuid;
+               total_snapshots;
+             })
+        |> Jsont.Object.mem "identifier" Table_identifier.jsont
+             ~enc:(fun (r : t) -> r.identifier)
+        |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) ->
+            r.metadata)
+        |> Jsont.Object.mem "metadata_location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata_location)
+        |> Jsont.Object.mem "returned_snapshots"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.returned_snapshots)
+        |> Jsont.Object.mem "table_uuid"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.table_uuid)
+        |> Jsont.Object.mem "total_snapshots"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_snapshots)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~identifier ~metadata ?metadata_location ~returned_snapshots
       ~table_uuid ~total_snapshots () =

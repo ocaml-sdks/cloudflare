@@ -6,10 +6,14 @@ module K2_batch_request = struct
   type t = { worker_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_batch_request" (fun worker_id -> { worker_id })
-    |> Jsont.Object.mem "worker_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_batch_request" (fun worker_id ->
+             { worker_id })
+        |> Jsont.Object.mem "worker_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.worker_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~worker_id () = { worker_id }
 end
@@ -18,12 +22,14 @@ module Extend_result = struct
   type t = { leased_until_ms : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Extend_result" (fun leased_until_ms ->
-        { leased_until_ms })
-    |> Jsont.Object.mem "leased_until_ms"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.leased_until_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Extend_result" (fun leased_until_ms ->
+             { leased_until_ms })
+        |> Jsont.Object.mem "leased_until_ms"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.leased_until_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~leased_until_ms () = { leased_until_ms }
 end

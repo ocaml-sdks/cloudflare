@@ -6,15 +6,17 @@ module Get_result_usage_by_dimension_value_item = struct
   type t = { cost : float; requests : int; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_usage_by_dimension_value_item"
-      (fun cost requests value -> { cost; requests; value })
-    |> Jsont.Object.mem "cost" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.cost)
-    |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.requests)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_usage_by_dimension_value_item"
+           (fun cost requests value -> { cost; requests; value })
+        |> Jsont.Object.mem "cost" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.cost)
+        |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.requests)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cost ~requests ~value () = { cost; requests; value }
 end
@@ -31,30 +33,32 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun end_ start total_cost total_requests usage_by_dimension ->
-        { end_; start; total_cost; total_requests; usage_by_dimension })
-    |> Jsont.Object.mem "end"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "start"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.mem "total_cost"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.total_cost)
-    |> Jsont.Object.mem "total_requests"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.total_requests)
-    |> Jsont.Object.mem "usage_by_dimension"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               (Jsont.list Get_result_usage_by_dimension_value_item.jsont)))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.usage_by_dimension)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun end_ start total_cost total_requests usage_by_dimension ->
+             { end_; start; total_cost; total_requests; usage_by_dimension })
+        |> Jsont.Object.mem "end"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_)
+        |> Jsont.Object.mem "start"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start)
+        |> Jsont.Object.mem "total_cost"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.total_cost)
+        |> Jsont.Object.mem "total_requests"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_requests)
+        |> Jsont.Object.mem "usage_by_dimension"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   (Jsont.list Get_result_usage_by_dimension_value_item.jsont)))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.usage_by_dimension)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_ ?start ~total_cost ~total_requests ~usage_by_dimension () =
     { end_; start; total_cost; total_requests; usage_by_dimension }

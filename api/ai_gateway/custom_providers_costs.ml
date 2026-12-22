@@ -18,7 +18,10 @@ module List_model_rule = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_model_rule" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_model_rule" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_result_item = struct
@@ -39,77 +42,79 @@ module List_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item"
-      (fun
-        account_provider_id
-        changed_by
-        cost_in
-        cost_out
-        cost_type
-        created_at
-        enable
-        id
-        model
-        model_rule
-        modified_at
-        token_pricing
-        weight
-      ->
-        {
-          account_provider_id;
-          changed_by;
-          cost_in;
-          cost_out;
-          cost_type;
-          created_at;
-          enable;
-          id;
-          model;
-          model_rule;
-          modified_at;
-          token_pricing;
-          weight;
-        })
-    |> Jsont.Object.mem "account_provider_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_provider_id)
-    |> Jsont.Object.mem "changed_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.changed_by)
-    |> Jsont.Object.mem "cost_in" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_in)
-    |> Jsont.Object.mem "cost_out" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_out)
-    |> Jsont.Object.mem "cost_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_type)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_rule)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "token_pricing" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_pricing)
-    |> Jsont.Object.mem "weight" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.weight)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_item"
+           (fun
+             account_provider_id
+             changed_by
+             cost_in
+             cost_out
+             cost_type
+             created_at
+             enable
+             id
+             model
+             model_rule
+             modified_at
+             token_pricing
+             weight
+           ->
+             {
+               account_provider_id;
+               changed_by;
+               cost_in;
+               cost_out;
+               cost_type;
+               created_at;
+               enable;
+               id;
+               model;
+               model_rule;
+               modified_at;
+               token_pricing;
+               weight;
+             })
+        |> Jsont.Object.mem "account_provider_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_provider_id)
+        |> Jsont.Object.mem "changed_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.changed_by)
+        |> Jsont.Object.mem "cost_in" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_in)
+        |> Jsont.Object.mem "cost_out" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_out)
+        |> Jsont.Object.mem "cost_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_type)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_rule)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "token_pricing" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_pricing)
+        |> Jsont.Object.mem "weight" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.weight)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_provider_id ?changed_by ?cost_in ?cost_out ?cost_type
       ?created_at ?enable ~id ~model ?model_rule ?modified_at ?token_pricing
@@ -148,73 +153,76 @@ module Create_body_token_pricing = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_token_pricing"
-      (fun
-        input_audio_tokens
-        input_cache_creation_tokens
-        input_cached_tokens
-        input_image_count
-        input_image_tokens
-        input_text_tokens
-        input_tokens
-        input_video_tokens
-        output_image_count
-        output_reasoning_tokens
-        output_tokens
-        total_tokens
-      ->
-        {
-          input_audio_tokens;
-          input_cache_creation_tokens;
-          input_cached_tokens;
-          input_image_count;
-          input_image_tokens;
-          input_text_tokens;
-          input_tokens;
-          input_video_tokens;
-          output_image_count;
-          output_reasoning_tokens;
-          output_tokens;
-          total_tokens;
-        })
-    |> Jsont.Object.mem "input_audio_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_audio_tokens)
-    |> Jsont.Object.mem "input_cache_creation_tokens"
-         (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_cache_creation_tokens)
-    |> Jsont.Object.mem "input_cached_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_cached_tokens)
-    |> Jsont.Object.mem "input_image_count" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_image_count)
-    |> Jsont.Object.mem "input_image_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_image_tokens)
-    |> Jsont.Object.mem "input_text_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_text_tokens)
-    |> Jsont.Object.mem "input_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_tokens)
-    |> Jsont.Object.mem "input_video_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_video_tokens)
-    |> Jsont.Object.mem "output_image_count" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.output_image_count)
-    |> Jsont.Object.mem "output_reasoning_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.output_reasoning_tokens)
-    |> Jsont.Object.mem "output_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.output_tokens)
-    |> Jsont.Object.mem "total_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_token_pricing"
+           (fun
+             input_audio_tokens
+             input_cache_creation_tokens
+             input_cached_tokens
+             input_image_count
+             input_image_tokens
+             input_text_tokens
+             input_tokens
+             input_video_tokens
+             output_image_count
+             output_reasoning_tokens
+             output_tokens
+             total_tokens
+           ->
+             {
+               input_audio_tokens;
+               input_cache_creation_tokens;
+               input_cached_tokens;
+               input_image_count;
+               input_image_tokens;
+               input_text_tokens;
+               input_tokens;
+               input_video_tokens;
+               output_image_count;
+               output_reasoning_tokens;
+               output_tokens;
+               total_tokens;
+             })
+        |> Jsont.Object.mem "input_audio_tokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_audio_tokens)
+        |> Jsont.Object.mem "input_cache_creation_tokens"
+             (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_cache_creation_tokens)
+        |> Jsont.Object.mem "input_cached_tokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_cached_tokens)
+        |> Jsont.Object.mem "input_image_count" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_image_count)
+        |> Jsont.Object.mem "input_image_tokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_image_tokens)
+        |> Jsont.Object.mem "input_text_tokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_text_tokens)
+        |> Jsont.Object.mem "input_tokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_tokens)
+        |> Jsont.Object.mem "input_video_tokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_video_tokens)
+        |> Jsont.Object.mem "output_image_count" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.output_image_count)
+        |> Jsont.Object.mem "output_reasoning_tokens"
+             (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.output_reasoning_tokens)
+        |> Jsont.Object.mem "output_tokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.output_tokens)
+        |> Jsont.Object.mem "total_tokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_tokens)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?input_audio_tokens ?input_cache_creation_tokens ?input_cached_tokens
       ?input_image_count ?input_image_tokens ?input_text_tokens ?input_tokens
@@ -249,52 +257,54 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        account_provider_id
-        cost_in
-        cost_out
-        cost_type
-        enable
-        model
-        model_rule
-        token_pricing
-      ->
-        {
-          account_provider_id;
-          cost_in;
-          cost_out;
-          cost_type;
-          enable;
-          model;
-          model_rule;
-          token_pricing;
-        })
-    |> Jsont.Object.mem "account_provider_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_provider_id)
-    |> Jsont.Object.mem "cost_in" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_in)
-    |> Jsont.Object.mem "cost_out" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_out)
-    |> Jsont.Object.mem "cost_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_type)
-    |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable)
-    |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_rule)
-    |> Jsont.Object.mem "token_pricing"
-         (Jsont.option Create_body_token_pricing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_pricing)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             account_provider_id
+             cost_in
+             cost_out
+             cost_type
+             enable
+             model
+             model_rule
+             token_pricing
+           ->
+             {
+               account_provider_id;
+               cost_in;
+               cost_out;
+               cost_type;
+               enable;
+               model;
+               model_rule;
+               token_pricing;
+             })
+        |> Jsont.Object.mem "account_provider_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_provider_id)
+        |> Jsont.Object.mem "cost_in" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_in)
+        |> Jsont.Object.mem "cost_out" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_out)
+        |> Jsont.Object.mem "cost_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_type)
+        |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable)
+        |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_rule)
+        |> Jsont.Object.mem "token_pricing"
+             (Jsont.option Create_body_token_pricing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_pricing)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_provider_id ?cost_in ?cost_out ?cost_type ?enable ~model
       ?model_rule ?token_pricing () =
@@ -328,77 +338,79 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
-      (fun
-        account_provider_id
-        changed_by
-        cost_in
-        cost_out
-        cost_type
-        created_at
-        enable
-        id
-        model
-        model_rule
-        modified_at
-        token_pricing
-        weight
-      ->
-        {
-          account_provider_id;
-          changed_by;
-          cost_in;
-          cost_out;
-          cost_type;
-          created_at;
-          enable;
-          id;
-          model;
-          model_rule;
-          modified_at;
-          token_pricing;
-          weight;
-        })
-    |> Jsont.Object.mem "account_provider_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_provider_id)
-    |> Jsont.Object.mem "changed_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.changed_by)
-    |> Jsont.Object.mem "cost_in" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_in)
-    |> Jsont.Object.mem "cost_out" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_out)
-    |> Jsont.Object.mem "cost_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_type)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_rule)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "token_pricing" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_pricing)
-    |> Jsont.Object.mem "weight" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.weight)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result"
+           (fun
+             account_provider_id
+             changed_by
+             cost_in
+             cost_out
+             cost_type
+             created_at
+             enable
+             id
+             model
+             model_rule
+             modified_at
+             token_pricing
+             weight
+           ->
+             {
+               account_provider_id;
+               changed_by;
+               cost_in;
+               cost_out;
+               cost_type;
+               created_at;
+               enable;
+               id;
+               model;
+               model_rule;
+               modified_at;
+               token_pricing;
+               weight;
+             })
+        |> Jsont.Object.mem "account_provider_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_provider_id)
+        |> Jsont.Object.mem "changed_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.changed_by)
+        |> Jsont.Object.mem "cost_in" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_in)
+        |> Jsont.Object.mem "cost_out" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_out)
+        |> Jsont.Object.mem "cost_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_type)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_rule)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "token_pricing" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_pricing)
+        |> Jsont.Object.mem "weight" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.weight)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_provider_id ?changed_by ?cost_in ?cost_out ?cost_type
       ?created_at ?enable ~id ~model ?model_rule ?modified_at ?token_pricing
@@ -434,40 +446,43 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun cost_in cost_out cost_type enable model model_rule token_pricing ->
-        {
-          cost_in;
-          cost_out;
-          cost_type;
-          enable;
-          model;
-          model_rule;
-          token_pricing;
-        })
-    |> Jsont.Object.mem "cost_in" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_in)
-    |> Jsont.Object.mem "cost_out" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_out)
-    |> Jsont.Object.mem "cost_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost_type)
-    |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_rule)
-    |> Jsont.Object.mem "token_pricing"
-         (Jsont.option Create_body_token_pricing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_pricing)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun
+             cost_in cost_out cost_type enable model model_rule token_pricing ->
+             {
+               cost_in;
+               cost_out;
+               cost_type;
+               enable;
+               model;
+               model_rule;
+               token_pricing;
+             })
+        |> Jsont.Object.mem "cost_in" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_in)
+        |> Jsont.Object.mem "cost_out" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_out)
+        |> Jsont.Object.mem "cost_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost_type)
+        |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_rule)
+        |> Jsont.Object.mem "token_pricing"
+             (Jsont.option Create_body_token_pricing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_pricing)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cost_in ?cost_out ?cost_type ?enable ?model ?model_rule
       ?token_pricing () =

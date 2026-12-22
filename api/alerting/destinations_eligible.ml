@@ -18,7 +18,10 @@ module Schemas_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Schemas_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Schemas_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Eligibility = struct
@@ -29,18 +32,20 @@ module Eligibility = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Eligibility" (fun eligible ready type_ ->
-        { eligible; ready; type_ })
-    |> Jsont.Object.mem "eligible" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eligible)
-    |> Jsont.Object.mem "ready" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ready)
-    |> Jsont.Object.mem "type" (Jsont.option Schemas_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Eligibility" (fun eligible ready type_ ->
+             { eligible; ready; type_ })
+        |> Jsont.Object.mem "eligible" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eligible)
+        |> Jsont.Object.mem "ready" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ready)
+        |> Jsont.Object.mem "type" (Jsont.option Schemas_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?eligible ?ready ?type_ () = { eligible; ready; type_ }
 end

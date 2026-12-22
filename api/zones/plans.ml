@@ -20,8 +20,10 @@ module Schemas_frequency = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Schemas_frequency" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Schemas_frequency" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Available_rate_plan = struct
@@ -38,57 +40,59 @@ module Available_rate_plan = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Available_rate_plan"
-      (fun
-        can_subscribe
-        currency
-        externally_managed
-        frequency
-        id
-        is_subscribed
-        legacy_id
-        name
-        price
-      ->
-        {
-          can_subscribe;
-          currency;
-          externally_managed;
-          frequency;
-          id;
-          is_subscribed;
-          legacy_id;
-          name;
-          price;
-        })
-    |> Jsont.Object.mem "can_subscribe" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_subscribe)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "externally_managed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.externally_managed)
-    |> Jsont.Object.mem "frequency" (Jsont.option Schemas_frequency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frequency)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_subscribed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_subscribed)
-    |> Jsont.Object.mem "legacy_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.legacy_id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "price" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.price)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Available_rate_plan"
+           (fun
+             can_subscribe
+             currency
+             externally_managed
+             frequency
+             id
+             is_subscribed
+             legacy_id
+             name
+             price
+           ->
+             {
+               can_subscribe;
+               currency;
+               externally_managed;
+               frequency;
+               id;
+               is_subscribed;
+               legacy_id;
+               name;
+               price;
+             })
+        |> Jsont.Object.mem "can_subscribe" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_subscribe)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "externally_managed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.externally_managed)
+        |> Jsont.Object.mem "frequency" (Jsont.option Schemas_frequency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frequency)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_subscribed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_subscribed)
+        |> Jsont.Object.mem "legacy_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.legacy_id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "price" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.price)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_subscribe ?currency ?externally_managed ?frequency ?id
       ?is_subscribed ?legacy_id ?name ?price () =

@@ -6,15 +6,17 @@ module Track_config_layer = struct
   type t = { file_name_prefix : string option; media_kind : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Track_config_layer"
-      (fun file_name_prefix media_kind -> { file_name_prefix; media_kind })
-    |> Jsont.Object.mem "file_name_prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_name_prefix)
-    |> Jsont.Object.mem "media_kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.media_kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Track_config_layer"
+           (fun file_name_prefix media_kind -> { file_name_prefix; media_kind })
+        |> Jsont.Object.mem "file_name_prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_name_prefix)
+        |> Jsont.Object.mem "media_kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.media_kind)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?file_name_prefix ?media_kind () = { file_name_prefix; media_kind }
 end
@@ -27,20 +29,23 @@ module Start_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Start_body" (fun layers meeting_id user_ids ->
-        { layers; meeting_id; user_ids })
-    |> Jsont.Object.mem "layers"
-         (Jsont.option (Jsont.Object.as_string_map Track_config_layer.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.layers)
-    |> Jsont.Object.mem "meeting_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.meeting_id)
-    |> Jsont.Object.mem "user_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Start_body" (fun layers meeting_id user_ids ->
+             { layers; meeting_id; user_ids })
+        |> Jsont.Object.mem "layers"
+             (Jsont.option
+                (Jsont.Object.as_string_map Track_config_layer.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.layers)
+        |> Jsont.Object.mem "meeting_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.meeting_id)
+        |> Jsont.Object.mem "user_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?layers ~meeting_id ?user_ids () = { layers; meeting_id; user_ids }
 end

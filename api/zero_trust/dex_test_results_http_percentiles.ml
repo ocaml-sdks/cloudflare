@@ -11,21 +11,23 @@ module Percentiles = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Percentiles" (fun p50 p90 p95 p99 ->
-        { p50; p90; p95; p99 })
-    |> Jsont.Object.mem "p50" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.p50)
-    |> Jsont.Object.mem "p90" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.p90)
-    |> Jsont.Object.mem "p95" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.p95)
-    |> Jsont.Object.mem "p99" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.p99)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Percentiles" (fun p50 p90 p95 p99 ->
+             { p50; p90; p95; p99 })
+        |> Jsont.Object.mem "p50" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.p50)
+        |> Jsont.Object.mem "p90" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.p90)
+        |> Jsont.Object.mem "p95" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.p95)
+        |> Jsont.Object.mem "p99" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.p99)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?p50 ?p90 ?p95 ?p99 () = { p50; p90; p95; p99 }
 end
@@ -38,24 +40,31 @@ module Http_details_percentiles_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_details_percentiles_response"
-      (fun
-        dns_response_time_ms resource_fetch_time_ms server_response_time_ms ->
-        {
-          dns_response_time_ms;
-          resource_fetch_time_ms;
-          server_response_time_ms;
-        })
-    |> Jsont.Object.mem "dnsResponseTimeMs" (Jsont.option Percentiles.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns_response_time_ms)
-    |> Jsont.Object.mem "resourceFetchTimeMs" (Jsont.option Percentiles.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_fetch_time_ms)
-    |> Jsont.Object.mem "serverResponseTimeMs" (Jsont.option Percentiles.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.server_response_time_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Http_details_percentiles_response"
+           (fun
+             dns_response_time_ms
+             resource_fetch_time_ms
+             server_response_time_ms
+           ->
+             {
+               dns_response_time_ms;
+               resource_fetch_time_ms;
+               server_response_time_ms;
+             })
+        |> Jsont.Object.mem "dnsResponseTimeMs" (Jsont.option Percentiles.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns_response_time_ms)
+        |> Jsont.Object.mem "resourceFetchTimeMs"
+             (Jsont.option Percentiles.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_fetch_time_ms)
+        |> Jsont.Object.mem "serverResponseTimeMs"
+             (Jsont.option Percentiles.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.server_response_time_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dns_response_time_ms ?resource_fetch_time_ms
       ?server_response_time_ms () =

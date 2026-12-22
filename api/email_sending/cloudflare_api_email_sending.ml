@@ -18,36 +18,43 @@ module Email_send_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Email_send_response"
-      (fun
-        delivered message_id permanent_bounces queued suppressed_recipients ->
-        {
-          delivered;
-          message_id;
-          permanent_bounces;
-          queued;
-          suppressed_recipients;
-        })
-    |> Jsont.Object.mem "delivered"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.delivered)
-    |> Jsont.Object.mem "message_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.message_id)
-    |> Jsont.Object.mem "permanent_bounces"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.permanent_bounces)
-    |> Jsont.Object.mem "queued"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.queued)
-    |> Jsont.Object.mem "suppressed_recipients"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.suppressed_recipients)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Email_send_response"
+           (fun
+             delivered
+             message_id
+             permanent_bounces
+             queued
+             suppressed_recipients
+           ->
+             {
+               delivered;
+               message_id;
+               permanent_bounces;
+               queued;
+               suppressed_recipients;
+             })
+        |> Jsont.Object.mem "delivered"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.delivered)
+        |> Jsont.Object.mem "message_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message_id)
+        |> Jsont.Object.mem "permanent_bounces"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.permanent_bounces)
+        |> Jsont.Object.mem "queued"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.queued)
+        |> Jsont.Object.mem "suppressed_recipients"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.suppressed_recipients)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~delivered ~message_id ~permanent_bounces ~queued
       ~suppressed_recipients () =
@@ -58,18 +65,21 @@ module Send_raw_request = struct
   type t = { from : string; mime_message : string; recipients : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Send_raw_request"
-      (fun from mime_message recipients -> { from; mime_message; recipients })
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "mime_message"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.mime_message)
-    |> Jsont.Object.mem "recipients"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.recipients)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Send_raw_request"
+           (fun from mime_message recipients ->
+             { from; mime_message; recipients })
+        |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.mem "mime_message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.mime_message)
+        |> Jsont.Object.mem "recipients"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.recipients)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from ~mime_message ~recipients () =
     { from; mime_message; recipients }

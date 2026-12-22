@@ -6,14 +6,16 @@ module Field_output = struct
   type t = { expression : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Field_output" (fun expression name ->
-        { expression; name })
-    |> Jsont.Object.mem "expression"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Field_output" (fun expression name ->
+             { expression; name })
+        |> Jsont.Object.mem "expression"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~expression ~name () = { expression; name }
 end
@@ -26,18 +28,20 @@ module Rule_output = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_output" (fun description fields ref ->
-        { description; fields; ref })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "fields"
-         (Cloudflare_runtime.lenient [] (Jsont.list Field_output.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_output" (fun description fields ref ->
+             { description; fields; ref })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "fields"
+             (Cloudflare_runtime.lenient [] (Jsont.list Field_output.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~fields ~ref () = { description; fields; ref }
 end
@@ -46,15 +50,18 @@ module Extractor_result = struct
   type t = { extractor : string; rules : Rule_output.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Extractor_result" (fun extractor rules ->
-        { extractor; rules })
-    |> Jsont.Object.mem "extractor" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.extractor)
-    |> Jsont.Object.mem "rules"
-         (Cloudflare_runtime.lenient [] (Jsont.list Rule_output.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Extractor_result" (fun extractor rules ->
+             { extractor; rules })
+        |> Jsont.Object.mem "extractor"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.extractor)
+        |> Jsont.Object.mem "rules"
+             (Cloudflare_runtime.lenient [] (Jsont.list Rule_output.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(extractor = "") ~rules () = { extractor; rules }
 end
@@ -63,14 +70,16 @@ module Update_body_rules_item_fields_item = struct
   type t = { expression : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_rules_item_fields_item"
-      (fun expression name -> { expression; name })
-    |> Jsont.Object.mem "expression"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_rules_item_fields_item"
+           (fun expression name -> { expression; name })
+        |> Jsont.Object.mem "expression"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~expression ~name () = { expression; name }
 end
@@ -83,19 +92,21 @@ module Update_body_rules_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_rules_item"
-      (fun description fields ref -> { description; fields; ref })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "fields"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Update_body_rules_item_fields_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_rules_item"
+           (fun description fields ref -> { description; fields; ref })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "fields"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Update_body_rules_item_fields_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~fields ~ref () = { description; fields; ref }
 end
@@ -104,13 +115,15 @@ module Update_body = struct
   type t = { rules : Update_body_rules_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun rules -> { rules })
-    |> Jsont.Object.mem "rules"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Update_body_rules_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun rules -> { rules })
+        |> Jsont.Object.mem "rules"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Update_body_rules_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~rules () = { rules }
 end

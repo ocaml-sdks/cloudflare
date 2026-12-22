@@ -18,21 +18,25 @@ module K2_consumer_lag_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"K2_consumer_lag_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"K2_consumer_lag_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module K2_consumer_lag = struct
   type t = { records : string option; status : K2_consumer_lag_status.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_consumer_lag" (fun records status ->
-        { records; status })
-    |> Jsont.Object.mem "records" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.records)
-    |> Jsont.Object.mem "status" K2_consumer_lag_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_consumer_lag" (fun records status ->
+             { records; status })
+        |> Jsont.Object.mem "records" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.records)
+        |> Jsont.Object.mem "status" K2_consumer_lag_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?records ~status () = { records; status }
 end
@@ -51,19 +55,23 @@ module K2_monitored_subscription_start_at_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"K2_monitored_subscription_start_at_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"K2_monitored_subscription_start_at_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module K2_monitored_subscription_start_at = struct
   type t = { type_ : K2_monitored_subscription_start_at_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_monitored_subscription_start_at" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.mem "type" K2_monitored_subscription_start_at_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_monitored_subscription_start_at"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" K2_monitored_subscription_start_at_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -79,25 +87,28 @@ module K2_monitored_subscription = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_monitored_subscription"
-      (fun created_at id lag modified_at name start_at ->
-        { created_at; id; lag; modified_at; name; start_at })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "lag" K2_consumer_lag.jsont ~enc:(fun (r : t) -> r.lag)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "start_at" K2_monitored_subscription_start_at.jsont
-         ~enc:(fun (r : t) -> r.start_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_monitored_subscription"
+           (fun created_at id lag modified_at name start_at ->
+             { created_at; id; lag; modified_at; name; start_at })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "lag" K2_consumer_lag.jsont ~enc:(fun (r : t) ->
+            r.lag)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "start_at" K2_monitored_subscription_start_at.jsont
+             ~enc:(fun (r : t) -> r.start_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~id ~lag ?modified_at ~name ~start_at () =
     { created_at; id; lag; modified_at; name; start_at }

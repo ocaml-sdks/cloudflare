@@ -9,17 +9,19 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun grant_trust_to_all_accounts_in_org trusting_accounts ->
-        { grant_trust_to_all_accounts_in_org; trusting_accounts })
-    |> Jsont.Object.mem "grant_trust_to_all_accounts_in_org"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.grant_trust_to_all_accounts_in_org)
-    |> Jsont.Object.mem "trusting_accounts"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trusting_accounts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun grant_trust_to_all_accounts_in_org trusting_accounts ->
+             { grant_trust_to_all_accounts_in_org; trusting_accounts })
+        |> Jsont.Object.mem "grant_trust_to_all_accounts_in_org"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.grant_trust_to_all_accounts_in_org)
+        |> Jsont.Object.mem "trusting_accounts"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trusting_accounts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~grant_trust_to_all_accounts_in_org ?trusting_accounts () =
     { grant_trust_to_all_accounts_in_org; trusting_accounts }
@@ -35,18 +37,20 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun grant_trust_to_all_accounts_in_org trusting_accounts ->
-        { grant_trust_to_all_accounts_in_org; trusting_accounts })
-    |> Jsont.Object.mem "grant_trust_to_all_accounts_in_org"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.grant_trust_to_all_accounts_in_org)
-    |> Jsont.Object.mem "trusting_accounts"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trusting_accounts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun grant_trust_to_all_accounts_in_org trusting_accounts ->
+             { grant_trust_to_all_accounts_in_org; trusting_accounts })
+        |> Jsont.Object.mem "grant_trust_to_all_accounts_in_org"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.grant_trust_to_all_accounts_in_org)
+        |> Jsont.Object.mem "trusting_accounts"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trusting_accounts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?grant_trust_to_all_accounts_in_org ?trusting_accounts () =
     { grant_trust_to_all_accounts_in_org; trusting_accounts }

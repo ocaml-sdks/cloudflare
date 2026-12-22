@@ -22,7 +22,10 @@ module Delivery_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Delivery_mode" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Delivery_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Domain_authorization = struct
@@ -33,20 +36,22 @@ module Domain_authorization = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain_authorization"
-      (fun authorized status_message timestamp ->
-        { authorized; status_message; timestamp })
-    |> Jsont.Object.mem "authorized"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.authorized)
-    |> Jsont.Object.mem "status_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_message)
-    |> Jsont.Object.mem "timestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Domain_authorization"
+           (fun authorized status_message timestamp ->
+             { authorized; status_message; timestamp })
+        |> Jsont.Object.mem "authorized"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.authorized)
+        |> Jsont.Object.mem "status_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_message)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~authorized ?status_message ?timestamp () =
     { authorized; status_message; timestamp }
@@ -68,7 +73,10 @@ module Dmarc_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dmarc_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dmarc_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Disposition_label = struct
@@ -112,8 +120,10 @@ module Disposition_label = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Disposition_label" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Disposition_label" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Emails_processed = struct
@@ -124,20 +134,27 @@ module Emails_processed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Emails_processed"
-      (fun timestamp total_emails_processed total_emails_processed_previous ->
-        { timestamp; total_emails_processed; total_emails_processed_previous })
-    |> Jsont.Object.mem "timestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "total_emails_processed"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.total_emails_processed)
-    |> Jsont.Object.mem "total_emails_processed_previous"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.total_emails_processed_previous)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Emails_processed"
+           (fun
+             timestamp total_emails_processed total_emails_processed_previous ->
+             {
+               timestamp;
+               total_emails_processed;
+               total_emails_processed_previous;
+             })
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "total_emails_processed"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_emails_processed)
+        |> Jsont.Object.mem "total_emails_processed_previous"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_emails_processed_previous)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?timestamp ~total_emails_processed ~total_emails_processed_previous
       () =
@@ -158,8 +175,10 @@ module Scannable_folder = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scannable_folder" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scannable_folder" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Domain_inbox_provider = struct
@@ -176,8 +195,10 @@ module Domain_inbox_provider = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Domain_inbox_provider" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Domain_inbox_provider" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Region = struct
@@ -200,7 +221,9 @@ module Region = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Region" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Region" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Spf_status = struct
@@ -223,7 +246,9 @@ module Spf_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Spf_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Spf_status" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Domain_status = struct
@@ -244,7 +269,10 @@ module Domain_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Domain_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Domain_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Domain = struct
@@ -274,131 +302,134 @@ module Domain = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain"
-      (fun
-        allowed_delivery_modes
-        authorization
-        created_at
-        dmarc_status
-        domain
-        drop_dispositions
-        emails_processed
-        folder
-        id
-        inbox_provider
-        integration_id
-        ip_restrictions
-        last_modified
-        lookback_hops
-        modified_at
-        o365_tenant_id
-        regions
-        require_tls_inbound
-        require_tls_outbound
-        spf_status
-        status
-        transport
-      ->
-        {
-          allowed_delivery_modes;
-          authorization;
-          created_at;
-          dmarc_status;
-          domain;
-          drop_dispositions;
-          emails_processed;
-          folder;
-          id;
-          inbox_provider;
-          integration_id;
-          ip_restrictions;
-          last_modified;
-          lookback_hops;
-          modified_at;
-          o365_tenant_id;
-          regions;
-          require_tls_inbound;
-          require_tls_outbound;
-          spf_status;
-          status;
-          transport;
-        })
-    |> Jsont.Object.mem "allowed_delivery_modes"
-         (Jsont.option (Jsont.list Delivery_mode.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_delivery_modes)
-    |> Jsont.Object.mem "authorization"
-         (Jsont.option Domain_authorization.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authorization)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dmarc_status" (Jsont.option Dmarc_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dmarc_status)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "drop_dispositions"
-         (Jsont.option (Jsont.list Disposition_label.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.drop_dispositions)
-    |> Jsont.Object.mem "emails_processed" (Jsont.option Emails_processed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.emails_processed)
-    |> Jsont.Object.mem "folder" (Jsont.option Scannable_folder.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.folder)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "inbox_provider"
-         (Jsont.option Domain_inbox_provider.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inbox_provider)
-    |> Jsont.Object.mem "integration_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "ip_restrictions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_restrictions)
-    |> Jsont.Object.mem "last_modified"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "lookback_hops" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lookback_hops)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "o365_tenant_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.o365_tenant_id)
-    |> Jsont.Object.mem "regions"
-         (Jsont.option (Jsont.list Region.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.regions)
-    |> Jsont.Object.mem "require_tls_inbound" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_inbound)
-    |> Jsont.Object.mem "require_tls_outbound" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_outbound)
-    |> Jsont.Object.mem "spf_status" (Jsont.option Spf_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spf_status)
-    |> Jsont.Object.mem "status" (Jsont.option Domain_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "transport" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transport)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Domain"
+           (fun
+             allowed_delivery_modes
+             authorization
+             created_at
+             dmarc_status
+             domain
+             drop_dispositions
+             emails_processed
+             folder
+             id
+             inbox_provider
+             integration_id
+             ip_restrictions
+             last_modified
+             lookback_hops
+             modified_at
+             o365_tenant_id
+             regions
+             require_tls_inbound
+             require_tls_outbound
+             spf_status
+             status
+             transport
+           ->
+             {
+               allowed_delivery_modes;
+               authorization;
+               created_at;
+               dmarc_status;
+               domain;
+               drop_dispositions;
+               emails_processed;
+               folder;
+               id;
+               inbox_provider;
+               integration_id;
+               ip_restrictions;
+               last_modified;
+               lookback_hops;
+               modified_at;
+               o365_tenant_id;
+               regions;
+               require_tls_inbound;
+               require_tls_outbound;
+               spf_status;
+               status;
+               transport;
+             })
+        |> Jsont.Object.mem "allowed_delivery_modes"
+             (Jsont.option (Jsont.list Delivery_mode.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_delivery_modes)
+        |> Jsont.Object.mem "authorization"
+             (Jsont.option Domain_authorization.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authorization)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "dmarc_status" (Jsont.option Dmarc_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dmarc_status)
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "drop_dispositions"
+             (Jsont.option (Jsont.list Disposition_label.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.drop_dispositions)
+        |> Jsont.Object.mem "emails_processed"
+             (Jsont.option Emails_processed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.emails_processed)
+        |> Jsont.Object.mem "folder" (Jsont.option Scannable_folder.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.folder)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "inbox_provider"
+             (Jsont.option Domain_inbox_provider.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inbox_provider)
+        |> Jsont.Object.mem "integration_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integration_id)
+        |> Jsont.Object.mem "ip_restrictions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_restrictions)
+        |> Jsont.Object.mem "last_modified"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_modified)
+        |> Jsont.Object.mem "lookback_hops" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lookback_hops)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "o365_tenant_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.o365_tenant_id)
+        |> Jsont.Object.mem "regions"
+             (Jsont.option (Jsont.list Region.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.regions)
+        |> Jsont.Object.mem "require_tls_inbound" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_inbound)
+        |> Jsont.Object.mem "require_tls_outbound" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_outbound)
+        |> Jsont.Object.mem "spf_status" (Jsont.option Spf_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spf_status)
+        |> Jsont.Object.mem "status" (Jsont.option Domain_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "transport" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transport)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_delivery_modes ?authorization ?created_at ?dmarc_status
       ?domain ?drop_dispositions ?emails_processed ?folder ?id ?inbox_provider
@@ -445,7 +476,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -455,7 +488,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_domain = struct
@@ -474,74 +510,80 @@ module Create_domain = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_domain"
-      (fun
-        allowed_delivery_modes
-        domain
-        drop_dispositions
-        folder
-        integration_id
-        ip_restrictions
-        lookback_hops
-        regions
-        require_tls_inbound
-        require_tls_outbound
-        transport
-      ->
-        {
-          allowed_delivery_modes;
-          domain;
-          drop_dispositions;
-          folder;
-          integration_id;
-          ip_restrictions;
-          lookback_hops;
-          regions;
-          require_tls_inbound;
-          require_tls_outbound;
-          transport;
-        })
-    |> Jsont.Object.mem "allowed_delivery_modes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Delivery_mode.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allowed_delivery_modes)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "drop_dispositions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Disposition_label.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.drop_dispositions)
-    |> Jsont.Object.mem "folder"
-         (Cloudflare_runtime.nullable Scannable_folder.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.folder)
-    |> Jsont.Object.mem "integration_id"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "ip_restrictions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ip_restrictions)
-    |> Jsont.Object.mem "lookback_hops" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lookback_hops)
-    |> Jsont.Object.mem "regions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Region.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.regions)
-    |> Jsont.Object.mem "require_tls_inbound"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_inbound)
-    |> Jsont.Object.mem "require_tls_outbound"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_outbound)
-    |> Jsont.Object.mem "transport" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transport)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_domain"
+           (fun
+             allowed_delivery_modes
+             domain
+             drop_dispositions
+             folder
+             integration_id
+             ip_restrictions
+             lookback_hops
+             regions
+             require_tls_inbound
+             require_tls_outbound
+             transport
+           ->
+             {
+               allowed_delivery_modes;
+               domain;
+               drop_dispositions;
+               folder;
+               integration_id;
+               ip_restrictions;
+               lookback_hops;
+               regions;
+               require_tls_inbound;
+               require_tls_outbound;
+               transport;
+             })
+        |> Jsont.Object.mem "allowed_delivery_modes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Delivery_mode.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allowed_delivery_modes)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "drop_dispositions"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Disposition_label.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.drop_dispositions)
+        |> Jsont.Object.mem "folder"
+             (Cloudflare_runtime.nullable Scannable_folder.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.folder)
+        |> Jsont.Object.mem "integration_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integration_id)
+        |> Jsont.Object.mem "ip_restrictions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ip_restrictions)
+        |> Jsont.Object.mem "lookback_hops"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lookback_hops)
+        |> Jsont.Object.mem "regions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Region.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.regions)
+        |> Jsont.Object.mem "require_tls_inbound"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_inbound)
+        |> Jsont.Object.mem "require_tls_outbound"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_outbound)
+        |> Jsont.Object.mem "transport"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transport)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed_delivery_modes ~domain ~drop_dispositions ?folder
       ?integration_id ~ip_restrictions ?lookback_hops ~regions
@@ -567,10 +609,12 @@ module Bulk_delete_body_item = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_delete_body_item" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_delete_body_item" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -579,10 +623,12 @@ module Deleted_domain = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_domain" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_domain" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -603,72 +649,74 @@ module Bulk_apply_body_patches_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_apply_body_patches_item"
-      (fun
-        allowed_delivery_modes
-        drop_dispositions
-        folder
-        integration_id
-        ip_restrictions
-        lookback_hops
-        regions
-        require_tls_inbound
-        require_tls_outbound
-        transport
-        id
-      ->
-        {
-          allowed_delivery_modes;
-          drop_dispositions;
-          folder;
-          integration_id;
-          ip_restrictions;
-          lookback_hops;
-          regions;
-          require_tls_inbound;
-          require_tls_outbound;
-          transport;
-          id;
-        })
-    |> Jsont.Object.mem "allowed_delivery_modes"
-         (Jsont.option (Jsont.list Delivery_mode.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_delivery_modes)
-    |> Jsont.Object.mem "drop_dispositions"
-         (Jsont.option (Jsont.list Disposition_label.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.drop_dispositions)
-    |> Jsont.Object.mem "folder"
-         (Cloudflare_runtime.nullable Scannable_folder.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.folder)
-    |> Jsont.Object.mem "integration_id"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "ip_restrictions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_restrictions)
-    |> Jsont.Object.mem "lookback_hops" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lookback_hops)
-    |> Jsont.Object.mem "regions"
-         (Jsont.option (Jsont.list Region.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.regions)
-    |> Jsont.Object.mem "require_tls_inbound" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_inbound)
-    |> Jsont.Object.mem "require_tls_outbound" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_outbound)
-    |> Jsont.Object.mem "transport" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transport)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_apply_body_patches_item"
+           (fun
+             allowed_delivery_modes
+             drop_dispositions
+             folder
+             integration_id
+             ip_restrictions
+             lookback_hops
+             regions
+             require_tls_inbound
+             require_tls_outbound
+             transport
+             id
+           ->
+             {
+               allowed_delivery_modes;
+               drop_dispositions;
+               folder;
+               integration_id;
+               ip_restrictions;
+               lookback_hops;
+               regions;
+               require_tls_inbound;
+               require_tls_outbound;
+               transport;
+               id;
+             })
+        |> Jsont.Object.mem "allowed_delivery_modes"
+             (Jsont.option (Jsont.list Delivery_mode.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_delivery_modes)
+        |> Jsont.Object.mem "drop_dispositions"
+             (Jsont.option (Jsont.list Disposition_label.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.drop_dispositions)
+        |> Jsont.Object.mem "folder"
+             (Cloudflare_runtime.nullable Scannable_folder.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.folder)
+        |> Jsont.Object.mem "integration_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integration_id)
+        |> Jsont.Object.mem "ip_restrictions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_restrictions)
+        |> Jsont.Object.mem "lookback_hops" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lookback_hops)
+        |> Jsont.Object.mem "regions"
+             (Jsont.option (Jsont.list Region.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.regions)
+        |> Jsont.Object.mem "require_tls_inbound" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_inbound)
+        |> Jsont.Object.mem "require_tls_outbound" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_outbound)
+        |> Jsont.Object.mem "transport" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transport)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_delivery_modes ?drop_dispositions ?folder ?integration_id
       ?ip_restrictions ?lookback_hops ?regions ?require_tls_inbound
@@ -704,74 +752,79 @@ module Bulk_apply_body_puts_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_apply_body_puts_item"
-      (fun
-        allowed_delivery_modes
-        drop_dispositions
-        folder
-        integration_id
-        ip_restrictions
-        lookback_hops
-        regions
-        require_tls_inbound
-        require_tls_outbound
-        transport
-        id
-      ->
-        {
-          allowed_delivery_modes;
-          drop_dispositions;
-          folder;
-          integration_id;
-          ip_restrictions;
-          lookback_hops;
-          regions;
-          require_tls_inbound;
-          require_tls_outbound;
-          transport;
-          id;
-        })
-    |> Jsont.Object.mem "allowed_delivery_modes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Delivery_mode.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allowed_delivery_modes)
-    |> Jsont.Object.mem "drop_dispositions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Disposition_label.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.drop_dispositions)
-    |> Jsont.Object.mem "folder"
-         (Cloudflare_runtime.nullable Scannable_folder.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.folder)
-    |> Jsont.Object.mem "integration_id"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "ip_restrictions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ip_restrictions)
-    |> Jsont.Object.mem "lookback_hops" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lookback_hops)
-    |> Jsont.Object.mem "regions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Region.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.regions)
-    |> Jsont.Object.mem "require_tls_inbound"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_inbound)
-    |> Jsont.Object.mem "require_tls_outbound"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_outbound)
-    |> Jsont.Object.mem "transport" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transport)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_apply_body_puts_item"
+           (fun
+             allowed_delivery_modes
+             drop_dispositions
+             folder
+             integration_id
+             ip_restrictions
+             lookback_hops
+             regions
+             require_tls_inbound
+             require_tls_outbound
+             transport
+             id
+           ->
+             {
+               allowed_delivery_modes;
+               drop_dispositions;
+               folder;
+               integration_id;
+               ip_restrictions;
+               lookback_hops;
+               regions;
+               require_tls_inbound;
+               require_tls_outbound;
+               transport;
+               id;
+             })
+        |> Jsont.Object.mem "allowed_delivery_modes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Delivery_mode.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allowed_delivery_modes)
+        |> Jsont.Object.mem "drop_dispositions"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Disposition_label.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.drop_dispositions)
+        |> Jsont.Object.mem "folder"
+             (Cloudflare_runtime.nullable Scannable_folder.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.folder)
+        |> Jsont.Object.mem "integration_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integration_id)
+        |> Jsont.Object.mem "ip_restrictions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ip_restrictions)
+        |> Jsont.Object.mem "lookback_hops"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lookback_hops)
+        |> Jsont.Object.mem "regions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Region.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.regions)
+        |> Jsont.Object.mem "require_tls_inbound"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_inbound)
+        |> Jsont.Object.mem "require_tls_outbound"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_outbound)
+        |> Jsont.Object.mem "transport"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transport)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed_delivery_modes ~drop_dispositions ?folder ?integration_id
       ~ip_restrictions ?lookback_hops ~regions ?require_tls_inbound
@@ -802,28 +855,30 @@ module Bulk_apply_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_apply_body" (fun deletes patches posts puts ->
-        { deletes; patches; posts; puts })
-    |> Jsont.Object.mem "deletes"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Bulk_delete_body_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.deletes)
-    |> Jsont.Object.mem "patches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Bulk_apply_body_patches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.patches)
-    |> Jsont.Object.mem "posts"
-         (Cloudflare_runtime.lenient [] (Jsont.list Create_domain.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.posts)
-    |> Jsont.Object.mem "puts"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Bulk_apply_body_puts_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.puts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_apply_body"
+           (fun deletes patches posts puts -> { deletes; patches; posts; puts })
+        |> Jsont.Object.mem "deletes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Bulk_delete_body_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.deletes)
+        |> Jsont.Object.mem "patches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Bulk_apply_body_patches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.patches)
+        |> Jsont.Object.mem "posts"
+             (Cloudflare_runtime.lenient [] (Jsont.list Create_domain.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.posts)
+        |> Jsont.Object.mem "puts"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Bulk_apply_body_puts_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.puts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~deletes ~patches ~posts ~puts () = { deletes; patches; posts; puts }
 end
@@ -837,25 +892,27 @@ module Bulk_apply_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_apply_result"
-      (fun deletes patches posts puts -> { deletes; patches; posts; puts })
-    |> Jsont.Object.mem "deletes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Deleted_domain.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.deletes)
-    |> Jsont.Object.mem "patches"
-         (Cloudflare_runtime.lenient [] (Jsont.list Domain.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.patches)
-    |> Jsont.Object.mem "posts"
-         (Cloudflare_runtime.lenient [] (Jsont.list Domain.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.posts)
-    |> Jsont.Object.mem "puts"
-         (Cloudflare_runtime.lenient [] (Jsont.list Domain.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.puts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_apply_result"
+           (fun deletes patches posts puts -> { deletes; patches; posts; puts })
+        |> Jsont.Object.mem "deletes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Deleted_domain.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.deletes)
+        |> Jsont.Object.mem "patches"
+             (Cloudflare_runtime.lenient [] (Jsont.list Domain.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.patches)
+        |> Jsont.Object.mem "posts"
+             (Cloudflare_runtime.lenient [] (Jsont.list Domain.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.posts)
+        |> Jsont.Object.mem "puts"
+             (Cloudflare_runtime.lenient [] (Jsont.list Domain.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.puts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~deletes ~patches ~posts ~puts () = { deletes; patches; posts; puts }
 end
@@ -875,70 +932,75 @@ module Replace_domain = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Replace_domain"
-      (fun
-        allowed_delivery_modes
-        drop_dispositions
-        folder
-        integration_id
-        ip_restrictions
-        lookback_hops
-        regions
-        require_tls_inbound
-        require_tls_outbound
-        transport
-      ->
-        {
-          allowed_delivery_modes;
-          drop_dispositions;
-          folder;
-          integration_id;
-          ip_restrictions;
-          lookback_hops;
-          regions;
-          require_tls_inbound;
-          require_tls_outbound;
-          transport;
-        })
-    |> Jsont.Object.mem "allowed_delivery_modes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Delivery_mode.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allowed_delivery_modes)
-    |> Jsont.Object.mem "drop_dispositions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Disposition_label.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.drop_dispositions)
-    |> Jsont.Object.mem "folder"
-         (Cloudflare_runtime.nullable Scannable_folder.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.folder)
-    |> Jsont.Object.mem "integration_id"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "ip_restrictions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ip_restrictions)
-    |> Jsont.Object.mem "lookback_hops" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lookback_hops)
-    |> Jsont.Object.mem "regions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Region.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.regions)
-    |> Jsont.Object.mem "require_tls_inbound"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_inbound)
-    |> Jsont.Object.mem "require_tls_outbound"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_outbound)
-    |> Jsont.Object.mem "transport" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transport)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Replace_domain"
+           (fun
+             allowed_delivery_modes
+             drop_dispositions
+             folder
+             integration_id
+             ip_restrictions
+             lookback_hops
+             regions
+             require_tls_inbound
+             require_tls_outbound
+             transport
+           ->
+             {
+               allowed_delivery_modes;
+               drop_dispositions;
+               folder;
+               integration_id;
+               ip_restrictions;
+               lookback_hops;
+               regions;
+               require_tls_inbound;
+               require_tls_outbound;
+               transport;
+             })
+        |> Jsont.Object.mem "allowed_delivery_modes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Delivery_mode.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allowed_delivery_modes)
+        |> Jsont.Object.mem "drop_dispositions"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Disposition_label.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.drop_dispositions)
+        |> Jsont.Object.mem "folder"
+             (Cloudflare_runtime.nullable Scannable_folder.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.folder)
+        |> Jsont.Object.mem "integration_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integration_id)
+        |> Jsont.Object.mem "ip_restrictions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ip_restrictions)
+        |> Jsont.Object.mem "lookback_hops"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lookback_hops)
+        |> Jsont.Object.mem "regions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Region.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.regions)
+        |> Jsont.Object.mem "require_tls_inbound"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_inbound)
+        |> Jsont.Object.mem "require_tls_outbound"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_outbound)
+        |> Jsont.Object.mem "transport"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transport)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed_delivery_modes ~drop_dispositions ?folder ?integration_id
       ~ip_restrictions ?lookback_hops ~regions ?require_tls_inbound
@@ -974,68 +1036,70 @@ module Update_domain = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_domain"
-      (fun
-        allowed_delivery_modes
-        drop_dispositions
-        folder
-        integration_id
-        ip_restrictions
-        lookback_hops
-        regions
-        require_tls_inbound
-        require_tls_outbound
-        transport
-      ->
-        {
-          allowed_delivery_modes;
-          drop_dispositions;
-          folder;
-          integration_id;
-          ip_restrictions;
-          lookback_hops;
-          regions;
-          require_tls_inbound;
-          require_tls_outbound;
-          transport;
-        })
-    |> Jsont.Object.mem "allowed_delivery_modes"
-         (Jsont.option (Jsont.list Delivery_mode.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_delivery_modes)
-    |> Jsont.Object.mem "drop_dispositions"
-         (Jsont.option (Jsont.list Disposition_label.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.drop_dispositions)
-    |> Jsont.Object.mem "folder"
-         (Cloudflare_runtime.nullable Scannable_folder.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.folder)
-    |> Jsont.Object.mem "integration_id"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "ip_restrictions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_restrictions)
-    |> Jsont.Object.mem "lookback_hops" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lookback_hops)
-    |> Jsont.Object.mem "regions"
-         (Jsont.option (Jsont.list Region.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.regions)
-    |> Jsont.Object.mem "require_tls_inbound" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_inbound)
-    |> Jsont.Object.mem "require_tls_outbound" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_tls_outbound)
-    |> Jsont.Object.mem "transport" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transport)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_domain"
+           (fun
+             allowed_delivery_modes
+             drop_dispositions
+             folder
+             integration_id
+             ip_restrictions
+             lookback_hops
+             regions
+             require_tls_inbound
+             require_tls_outbound
+             transport
+           ->
+             {
+               allowed_delivery_modes;
+               drop_dispositions;
+               folder;
+               integration_id;
+               ip_restrictions;
+               lookback_hops;
+               regions;
+               require_tls_inbound;
+               require_tls_outbound;
+               transport;
+             })
+        |> Jsont.Object.mem "allowed_delivery_modes"
+             (Jsont.option (Jsont.list Delivery_mode.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_delivery_modes)
+        |> Jsont.Object.mem "drop_dispositions"
+             (Jsont.option (Jsont.list Disposition_label.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.drop_dispositions)
+        |> Jsont.Object.mem "folder"
+             (Cloudflare_runtime.nullable Scannable_folder.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.folder)
+        |> Jsont.Object.mem "integration_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integration_id)
+        |> Jsont.Object.mem "ip_restrictions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_restrictions)
+        |> Jsont.Object.mem "lookback_hops" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lookback_hops)
+        |> Jsont.Object.mem "regions"
+             (Jsont.option (Jsont.list Region.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.regions)
+        |> Jsont.Object.mem "require_tls_inbound" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_inbound)
+        |> Jsont.Object.mem "require_tls_outbound" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_tls_outbound)
+        |> Jsont.Object.mem "transport" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transport)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_delivery_modes ?drop_dispositions ?folder ?integration_id
       ?ip_restrictions ?lookback_hops ?regions ?require_tls_inbound

@@ -9,8 +9,10 @@ module Custom_ns_2_dns_records_item_type = struct
   let to_string = function A -> "A" | AAAA -> "AAAA" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Custom_ns_2_dns_records_item_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Custom_ns_2_dns_records_item_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Custom_ns_2_dns_records_item = struct
@@ -20,16 +22,18 @@ module Custom_ns_2_dns_records_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_ns_2_dns_records_item" (fun type_ value ->
-        { type_; value })
-    |> Jsont.Object.mem "type"
-         (Jsont.option Custom_ns_2_dns_records_item_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_ns_2_dns_records_item"
+           (fun type_ value -> { type_; value })
+        |> Jsont.Object.mem "type"
+             (Jsont.option Custom_ns_2_dns_records_item_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ ?value () = { type_; value }
 end
@@ -50,8 +54,10 @@ module Custom_ns_2_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Custom_ns_2_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Custom_ns_2_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Custom_ns_2 = struct
@@ -64,24 +70,28 @@ module Custom_ns_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_ns_2"
-      (fun dns_records ns_name ns_set status zone_tag ->
-        { dns_records; ns_name; ns_set; status; zone_tag })
-    |> Jsont.Object.mem "dns_records"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Custom_ns_2_dns_records_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.dns_records)
-    |> Jsont.Object.mem "ns_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ns_name)
-    |> Jsont.Object.mem "ns_set" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ns_set)
-    |> Jsont.Object.mem "status" Custom_ns_2_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "zone_tag" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_ns_2"
+           (fun dns_records ns_name ns_set status zone_tag ->
+             { dns_records; ns_name; ns_set; status; zone_tag })
+        |> Jsont.Object.mem "dns_records"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Custom_ns_2_dns_records_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.dns_records)
+        |> Jsont.Object.mem "ns_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ns_name)
+        |> Jsont.Object.mem "ns_set" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ns_set)
+        |> Jsont.Object.mem "status" Custom_ns_2_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "zone_tag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.zone_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dns_records ~ns_name ?ns_set ~status ~zone_tag () =
     { dns_records; ns_name; ns_set; status; zone_tag }
@@ -91,14 +101,17 @@ module Custom_ns_input = struct
   type t = { ns_name : string; ns_set : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_ns_input" (fun ns_name ns_set ->
-        { ns_name; ns_set })
-    |> Jsont.Object.mem "ns_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ns_name)
-    |> Jsont.Object.mem "ns_set" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ns_set)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_ns_input" (fun ns_name ns_set ->
+             { ns_name; ns_set })
+        |> Jsont.Object.mem "ns_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ns_name)
+        |> Jsont.Object.mem "ns_set" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ns_set)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ns_name ?ns_set () = { ns_name; ns_set }
 end

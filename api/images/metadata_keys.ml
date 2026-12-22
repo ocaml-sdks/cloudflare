@@ -6,16 +6,18 @@ module List_result = struct
   type t = { keys : string list; truncated : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun keys truncated ->
-        { keys; truncated })
-    |> Jsont.Object.mem "keys"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.mem "truncated"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.truncated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun keys truncated ->
+             { keys; truncated })
+        |> Jsont.Object.mem "keys"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.mem "truncated"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.truncated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~keys ~truncated () = { keys; truncated }
 end

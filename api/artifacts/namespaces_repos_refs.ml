@@ -6,13 +6,16 @@ module List_result_head = struct
   type t = { hash : string option; target : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_head" (fun hash target ->
-        { hash; target })
-    |> Jsont.Object.mem "hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.hash)
-    |> Jsont.Object.mem "target" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_head" (fun hash target ->
+             { hash; target })
+        |> Jsont.Object.mem "hash" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.hash)
+        |> Jsont.Object.mem "target"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?hash ~target () = { hash; target }
 end
@@ -33,8 +36,10 @@ module List_result_refs_item_kind = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_refs_item_kind" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_result_refs_item_kind" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_result_refs_item = struct
@@ -47,22 +52,24 @@ module List_result_refs_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_refs_item"
-      (fun hash kind name peeled_hash short_name ->
-        { hash; kind; name; peeled_hash; short_name })
-    |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
-    |> Jsont.Object.mem "kind" List_result_refs_item_kind.jsont
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "peeled_hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.peeled_hash)
-    |> Jsont.Object.mem "short_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.short_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_refs_item"
+           (fun hash kind name peeled_hash short_name ->
+             { hash; kind; name; peeled_hash; short_name })
+        |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
+        |> Jsont.Object.mem "kind" List_result_refs_item_kind.jsont
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "peeled_hash" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.peeled_hash)
+        |> Jsont.Object.mem "short_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.short_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hash ~kind ~name ?peeled_hash ~short_name () =
     { hash; kind; name; peeled_hash; short_name }
@@ -72,15 +79,17 @@ module List_result = struct
   type t = { head : List_result_head.t; refs : List_result_refs_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun head refs -> { head; refs })
-    |> Jsont.Object.mem "head" List_result_head.jsont ~enc:(fun (r : t) ->
-        r.head)
-    |> Jsont.Object.mem "refs"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_refs_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.refs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun head refs -> { head; refs })
+        |> Jsont.Object.mem "head" List_result_head.jsont ~enc:(fun (r : t) ->
+            r.head)
+        |> Jsont.Object.mem "refs"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_refs_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.refs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~head ~refs () = { head; refs }
 end

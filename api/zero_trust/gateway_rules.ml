@@ -64,7 +64,9 @@ module Action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Action" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Action" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Expiration = struct
@@ -75,19 +77,21 @@ module Expiration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Expiration" (fun duration expired expires_at ->
-        { duration; expired; expires_at })
-    |> Jsont.Object.mem "duration" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "expired" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expired)
-    |> Jsont.Object.mem "expires_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Expiration" (fun duration expired expires_at ->
+             { duration; expired; expires_at })
+        |> Jsont.Object.mem "duration" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "expired" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expired)
+        |> Jsont.Object.mem "expires_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?duration ?expired ?expires_at () = { duration; expired; expires_at }
 end
@@ -112,7 +116,10 @@ module Filters_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Filters_item" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Filters_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Rule_settings_biso_admin_controls_copy = struct
@@ -131,8 +138,10 @@ module Rule_settings_biso_admin_controls_copy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_settings_biso_admin_controls_copy" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_settings_biso_admin_controls_copy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Rule_settings_biso_admin_controls_download = struct
@@ -151,8 +160,10 @@ module Rule_settings_biso_admin_controls_download = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_settings_biso_admin_controls_download" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_settings_biso_admin_controls_download"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Rule_settings_biso_admin_controls_keyboard = struct
@@ -171,8 +182,10 @@ module Rule_settings_biso_admin_controls_keyboard = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_settings_biso_admin_controls_keyboard" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_settings_biso_admin_controls_keyboard"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Rule_settings_biso_admin_controls_paste = struct
@@ -191,8 +204,10 @@ module Rule_settings_biso_admin_controls_paste = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_settings_biso_admin_controls_paste" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_settings_biso_admin_controls_paste"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Rule_settings_biso_admin_controls_printing = struct
@@ -209,8 +224,10 @@ module Rule_settings_biso_admin_controls_printing = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_settings_biso_admin_controls_printing" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_settings_biso_admin_controls_printing"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Rule_settings_biso_admin_controls_upload = struct
@@ -227,8 +244,10 @@ module Rule_settings_biso_admin_controls_upload = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_settings_biso_admin_controls_upload" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_settings_biso_admin_controls_upload"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Rule_settings_biso_admin_controls_version = struct
@@ -238,8 +257,10 @@ module Rule_settings_biso_admin_controls_version = struct
   let to_string = function V1 -> "v1" | V2 -> "v2" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_settings_biso_admin_controls_version" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_settings_biso_admin_controls_version"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Rule_settings_biso_admin_controls = struct
@@ -260,84 +281,86 @@ module Rule_settings_biso_admin_controls = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_biso_admin_controls"
-      (fun
-        copy
-        dcp
-        dd
-        dk
-        download
-        dp
-        du
-        keyboard
-        paste
-        printing
-        upload
-        version
-        wm_id
-      ->
-        {
-          copy;
-          dcp;
-          dd;
-          dk;
-          download;
-          dp;
-          du;
-          keyboard;
-          paste;
-          printing;
-          upload;
-          version;
-          wm_id;
-        })
-    |> Jsont.Object.mem "copy"
-         (Jsont.option Rule_settings_biso_admin_controls_copy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copy)
-    |> Jsont.Object.mem "dcp" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dcp)
-    |> Jsont.Object.mem "dd" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dd)
-    |> Jsont.Object.mem "dk" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dk)
-    |> Jsont.Object.mem "download"
-         (Jsont.option Rule_settings_biso_admin_controls_download.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.download)
-    |> Jsont.Object.mem "dp" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dp)
-    |> Jsont.Object.mem "du" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.du)
-    |> Jsont.Object.mem "keyboard"
-         (Jsont.option Rule_settings_biso_admin_controls_keyboard.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.keyboard)
-    |> Jsont.Object.mem "paste"
-         (Jsont.option Rule_settings_biso_admin_controls_paste.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paste)
-    |> Jsont.Object.mem "printing"
-         (Jsont.option Rule_settings_biso_admin_controls_printing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.printing)
-    |> Jsont.Object.mem "upload"
-         (Jsont.option Rule_settings_biso_admin_controls_upload.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.upload)
-    |> Jsont.Object.mem "version"
-         (Jsont.option Rule_settings_biso_admin_controls_version.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "wm_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wm_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_biso_admin_controls"
+           (fun
+             copy
+             dcp
+             dd
+             dk
+             download
+             dp
+             du
+             keyboard
+             paste
+             printing
+             upload
+             version
+             wm_id
+           ->
+             {
+               copy;
+               dcp;
+               dd;
+               dk;
+               download;
+               dp;
+               du;
+               keyboard;
+               paste;
+               printing;
+               upload;
+               version;
+               wm_id;
+             })
+        |> Jsont.Object.mem "copy"
+             (Jsont.option Rule_settings_biso_admin_controls_copy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copy)
+        |> Jsont.Object.mem "dcp" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dcp)
+        |> Jsont.Object.mem "dd" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dd)
+        |> Jsont.Object.mem "dk" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dk)
+        |> Jsont.Object.mem "download"
+             (Jsont.option Rule_settings_biso_admin_controls_download.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.download)
+        |> Jsont.Object.mem "dp" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dp)
+        |> Jsont.Object.mem "du" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.du)
+        |> Jsont.Object.mem "keyboard"
+             (Jsont.option Rule_settings_biso_admin_controls_keyboard.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.keyboard)
+        |> Jsont.Object.mem "paste"
+             (Jsont.option Rule_settings_biso_admin_controls_paste.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paste)
+        |> Jsont.Object.mem "printing"
+             (Jsont.option Rule_settings_biso_admin_controls_printing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.printing)
+        |> Jsont.Object.mem "upload"
+             (Jsont.option Rule_settings_biso_admin_controls_upload.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.upload)
+        |> Jsont.Object.mem "version"
+             (Jsont.option Rule_settings_biso_admin_controls_version.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "wm_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wm_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?copy ?dcp ?dd ?dk ?download ?dp ?du ?keyboard ?paste ?printing
       ?upload ?version ?wm_id () =
@@ -362,15 +385,17 @@ module Rule_settings_block_page = struct
   type t = { include_context : bool option; target_uri : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_block_page"
-      (fun include_context target_uri -> { include_context; target_uri })
-    |> Jsont.Object.mem "include_context" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_context)
-    |> Jsont.Object.mem "target_uri"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.target_uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_block_page"
+           (fun include_context target_uri -> { include_context; target_uri })
+        |> Jsont.Object.mem "include_context" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_context)
+        |> Jsont.Object.mem "target_uri"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?include_context ~target_uri () = { include_context; target_uri }
 end
@@ -379,15 +404,17 @@ module Rule_settings_check_session = struct
   type t = { duration : string option; enforce : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_check_session"
-      (fun duration enforce -> { duration; enforce })
-    |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "enforce" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enforce)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_check_session"
+           (fun duration enforce -> { duration; enforce })
+        |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "enforce" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enforce)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?duration ?enforce () = { duration; enforce }
 end
@@ -401,22 +428,24 @@ module Dns_resolver_settings_v4 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dns_resolver_settings_v4"
-      (fun ip port route_through_private_network vnet_id ->
-        { ip; port; route_through_private_network; vnet_id })
-    |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "port" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.port)
-    |> Jsont.Object.mem "route_through_private_network"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.route_through_private_network)
-    |> Jsont.Object.mem "vnet_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vnet_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dns_resolver_settings_v4"
+           (fun ip port route_through_private_network vnet_id ->
+             { ip; port; route_through_private_network; vnet_id })
+        |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "port" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.port)
+        |> Jsont.Object.mem "route_through_private_network"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.route_through_private_network)
+        |> Jsont.Object.mem "vnet_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vnet_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ip ?port ?route_through_private_network ?vnet_id () =
     { ip; port; route_through_private_network; vnet_id }
@@ -431,22 +460,24 @@ module Dns_resolver_settings_v6 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dns_resolver_settings_v6"
-      (fun ip port route_through_private_network vnet_id ->
-        { ip; port; route_through_private_network; vnet_id })
-    |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "port" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.port)
-    |> Jsont.Object.mem "route_through_private_network"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.route_through_private_network)
-    |> Jsont.Object.mem "vnet_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vnet_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dns_resolver_settings_v6"
+           (fun ip port route_through_private_network vnet_id ->
+             { ip; port; route_through_private_network; vnet_id })
+        |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "port" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.port)
+        |> Jsont.Object.mem "route_through_private_network"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.route_through_private_network)
+        |> Jsont.Object.mem "vnet_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vnet_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ip ?port ?route_through_private_network ?vnet_id () =
     { ip; port; route_through_private_network; vnet_id }
@@ -459,17 +490,19 @@ module Rule_settings_dns_resolvers = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_dns_resolvers" (fun ipv4 ipv6 ->
-        { ipv4; ipv6 })
-    |> Jsont.Object.mem "ipv4"
-         (Jsont.option (Jsont.list Dns_resolver_settings_v4.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv4)
-    |> Jsont.Object.mem "ipv6"
-         (Jsont.option (Jsont.list Dns_resolver_settings_v6.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv6)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_dns_resolvers" (fun ipv4 ipv6 ->
+             { ipv4; ipv6 })
+        |> Jsont.Object.mem "ipv4"
+             (Jsont.option (Jsont.list Dns_resolver_settings_v4.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv4)
+        |> Jsont.Object.mem "ipv6"
+             (Jsont.option (Jsont.list Dns_resolver_settings_v6.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv6)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ipv4 ?ipv6 () = { ipv4; ipv6 }
 end
@@ -482,18 +515,20 @@ module Rule_settings_egress = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_egress"
-      (fun ipv4 ipv4_fallback ipv6 -> { ipv4; ipv4_fallback; ipv6 })
-    |> Jsont.Object.mem "ipv4" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv4)
-    |> Jsont.Object.mem "ipv4_fallback" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv4_fallback)
-    |> Jsont.Object.mem "ipv6" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv6)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_egress"
+           (fun ipv4 ipv4_fallback ipv6 -> { ipv4; ipv4_fallback; ipv6 })
+        |> Jsont.Object.mem "ipv4" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv4)
+        |> Jsont.Object.mem "ipv4_fallback" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv4_fallback)
+        |> Jsont.Object.mem "ipv6" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv6)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ipv4 ?ipv4_fallback ?ipv6 () = { ipv4; ipv4_fallback; ipv6 }
 end
@@ -502,12 +537,14 @@ module Rule_settings_forensic_copy = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_forensic_copy" (fun enabled ->
-        { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_forensic_copy" (fun enabled ->
+             { enabled })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () = { enabled }
 end
@@ -516,11 +553,14 @@ module Rule_settings_forward = struct
   type t = { worker_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_forward" (fun worker_id ->
-        { worker_id })
-    |> Jsont.Object.mem "worker_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_forward" (fun worker_id ->
+             { worker_id })
+        |> Jsont.Object.mem "worker_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.worker_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~worker_id () = { worker_id }
 end
@@ -529,15 +569,17 @@ module Rule_settings_l4override = struct
   type t = { ip : string option; port : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_l4override" (fun ip port ->
-        { ip; port })
-    |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "port" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.port)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_l4override" (fun ip port ->
+             { ip; port })
+        |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "port" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.port)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ip ?port () = { ip; port }
 end
@@ -551,22 +593,24 @@ module Rule_settings_notification_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_notification_settings"
-      (fun enabled include_context msg support_url ->
-        { enabled; include_context; msg; support_url })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "include_context" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_context)
-    |> Jsont.Object.mem "msg" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.msg)
-    |> Jsont.Object.mem "support_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.support_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_notification_settings"
+           (fun enabled include_context msg support_url ->
+             { enabled; include_context; msg; support_url })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "include_context" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_context)
+        |> Jsont.Object.mem "msg" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.msg)
+        |> Jsont.Object.mem "support_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.support_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?include_context ?msg ?support_url () =
     { enabled; include_context; msg; support_url }
@@ -576,12 +620,14 @@ module Rule_settings_payload_log = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_payload_log" (fun enabled ->
-        { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_payload_log" (fun enabled ->
+             { enabled })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () = { enabled }
 end
@@ -636,8 +682,10 @@ module Rule_settings_quarantine_file_types_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_settings_quarantine_file_types_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_settings_quarantine_file_types_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Rule_settings_quarantine = struct
@@ -646,14 +694,16 @@ module Rule_settings_quarantine = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_quarantine" (fun file_types ->
-        { file_types })
-    |> Jsont.Object.mem "file_types"
-         (Jsont.option
-            (Jsont.list Rule_settings_quarantine_file_types_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_types)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_quarantine" (fun file_types ->
+             { file_types })
+        |> Jsont.Object.mem "file_types"
+             (Jsont.option
+                (Jsont.list Rule_settings_quarantine_file_types_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_types)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?file_types () = { file_types }
 end
@@ -666,19 +716,21 @@ module Rule_settings_redirect = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_redirect"
-      (fun include_context preserve_path_and_query target_uri ->
-        { include_context; preserve_path_and_query; target_uri })
-    |> Jsont.Object.mem "include_context" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_context)
-    |> Jsont.Object.mem "preserve_path_and_query" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preserve_path_and_query)
-    |> Jsont.Object.mem "target_uri"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.target_uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_redirect"
+           (fun include_context preserve_path_and_query target_uri ->
+             { include_context; preserve_path_and_query; target_uri })
+        |> Jsont.Object.mem "include_context" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_context)
+        |> Jsont.Object.mem "preserve_path_and_query" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preserve_path_and_query)
+        |> Jsont.Object.mem "target_uri"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?include_context ?preserve_path_and_query ~target_uri () =
     { include_context; preserve_path_and_query; target_uri }
@@ -698,8 +750,10 @@ module Rule_settings_resolve_dns_internally_fallback = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_settings_resolve_dns_internally_fallback"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_settings_resolve_dns_internally_fallback"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Rule_settings_resolve_dns_internally = struct
@@ -709,16 +763,18 @@ module Rule_settings_resolve_dns_internally = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_resolve_dns_internally"
-      (fun fallback view_id -> { fallback; view_id })
-    |> Jsont.Object.mem "fallback"
-         (Jsont.option Rule_settings_resolve_dns_internally_fallback.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fallback)
-    |> Jsont.Object.mem "view_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.view_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_resolve_dns_internally"
+           (fun fallback view_id -> { fallback; view_id })
+        |> Jsont.Object.mem "fallback"
+             (Jsont.option Rule_settings_resolve_dns_internally_fallback.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fallback)
+        |> Jsont.Object.mem "view_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.view_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fallback ?view_id () = { fallback; view_id }
 end
@@ -739,21 +795,25 @@ module Rule_settings_untrusted_cert_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_settings_untrusted_cert_action" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rule_settings_untrusted_cert_action" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Rule_settings_untrusted_cert = struct
   type t = { action : Rule_settings_untrusted_cert_action.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings_untrusted_cert" (fun action ->
-        { action })
-    |> Jsont.Object.mem "action"
-         (Jsont.option Rule_settings_untrusted_cert_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings_untrusted_cert" (fun action ->
+             { action })
+        |> Jsont.Object.mem "action"
+             (Jsont.option Rule_settings_untrusted_cert_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?action () = { action }
 end
@@ -792,178 +852,182 @@ module Rule_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_settings"
-      (fun
-        add_headers
-        allow_child_bypass
-        biso_admin_controls
-        block_page
-        block_page_enabled
-        block_reason
-        bypass_parent_rule
-        check_session
-        delete_headers
-        dns_resolvers
-        egress
-        forensic_copy
-        forward
-        ignore_cname_category_matches
-        insecure_disable_dnssec_validation
-        ip_categories
-        ip_indicator_feeds
-        l4override
-        notification_settings
-        override_host
-        override_ips
-        payload_log
-        quarantine
-        redirect
-        resolve_dns_internally
-        resolve_dns_through_cloudflare
-        set_headers
-        untrusted_cert
-      ->
-        {
-          add_headers;
-          allow_child_bypass;
-          biso_admin_controls;
-          block_page;
-          block_page_enabled;
-          block_reason;
-          bypass_parent_rule;
-          check_session;
-          delete_headers;
-          dns_resolvers;
-          egress;
-          forensic_copy;
-          forward;
-          ignore_cname_category_matches;
-          insecure_disable_dnssec_validation;
-          ip_categories;
-          ip_indicator_feeds;
-          l4override;
-          notification_settings;
-          override_host;
-          override_ips;
-          payload_log;
-          quarantine;
-          redirect;
-          resolve_dns_internally;
-          resolve_dns_through_cloudflare;
-          set_headers;
-          untrusted_cert;
-        })
-    |> Jsont.Object.mem "add_headers"
-         (Cloudflare_runtime.nullable
-            (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.add_headers)
-    |> Jsont.Object.mem "allow_child_bypass"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_child_bypass)
-    |> Jsont.Object.mem "biso_admin_controls"
-         (Jsont.option Rule_settings_biso_admin_controls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.biso_admin_controls)
-    |> Jsont.Object.mem "block_page"
-         (Cloudflare_runtime.nullable Rule_settings_block_page.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.block_page)
-    |> Jsont.Object.mem "block_page_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.block_page_enabled)
-    |> Jsont.Object.mem "block_reason"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.block_reason)
-    |> Jsont.Object.mem "bypass_parent_rule"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bypass_parent_rule)
-    |> Jsont.Object.mem "check_session"
-         (Cloudflare_runtime.nullable Rule_settings_check_session.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.check_session)
-    |> Jsont.Object.mem "delete_headers"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_headers)
-    |> Jsont.Object.mem "dns_resolvers"
-         (Cloudflare_runtime.nullable Rule_settings_dns_resolvers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns_resolvers)
-    |> Jsont.Object.mem "egress"
-         (Cloudflare_runtime.nullable Rule_settings_egress.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.egress)
-    |> Jsont.Object.mem "forensic_copy"
-         (Cloudflare_runtime.nullable Rule_settings_forensic_copy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.forensic_copy)
-    |> Jsont.Object.mem "forward"
-         (Cloudflare_runtime.nullable Rule_settings_forward.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.forward)
-    |> Jsont.Object.mem "ignore_cname_category_matches"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ignore_cname_category_matches)
-    |> Jsont.Object.mem "insecure_disable_dnssec_validation"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.insecure_disable_dnssec_validation)
-    |> Jsont.Object.mem "ip_categories" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_categories)
-    |> Jsont.Object.mem "ip_indicator_feeds" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_indicator_feeds)
-    |> Jsont.Object.mem "l4override"
-         (Cloudflare_runtime.nullable Rule_settings_l4override.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.l4override)
-    |> Jsont.Object.mem "notification_settings"
-         (Cloudflare_runtime.nullable Rule_settings_notification_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_settings)
-    |> Jsont.Object.mem "override_host" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.override_host)
-    |> Jsont.Object.mem "override_ips"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.override_ips)
-    |> Jsont.Object.mem "payload_log"
-         (Cloudflare_runtime.nullable Rule_settings_payload_log.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payload_log)
-    |> Jsont.Object.mem "quarantine"
-         (Cloudflare_runtime.nullable Rule_settings_quarantine.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quarantine)
-    |> Jsont.Object.mem "redirect"
-         (Cloudflare_runtime.nullable Rule_settings_redirect.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect)
-    |> Jsont.Object.mem "resolve_dns_internally"
-         (Cloudflare_runtime.nullable Rule_settings_resolve_dns_internally.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolve_dns_internally)
-    |> Jsont.Object.mem "resolve_dns_through_cloudflare"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolve_dns_through_cloudflare)
-    |> Jsont.Object.mem "set_headers"
-         (Cloudflare_runtime.nullable
-            (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.set_headers)
-    |> Jsont.Object.mem "untrusted_cert"
-         (Cloudflare_runtime.nullable Rule_settings_untrusted_cert.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.untrusted_cert)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_settings"
+           (fun
+             add_headers
+             allow_child_bypass
+             biso_admin_controls
+             block_page
+             block_page_enabled
+             block_reason
+             bypass_parent_rule
+             check_session
+             delete_headers
+             dns_resolvers
+             egress
+             forensic_copy
+             forward
+             ignore_cname_category_matches
+             insecure_disable_dnssec_validation
+             ip_categories
+             ip_indicator_feeds
+             l4override
+             notification_settings
+             override_host
+             override_ips
+             payload_log
+             quarantine
+             redirect
+             resolve_dns_internally
+             resolve_dns_through_cloudflare
+             set_headers
+             untrusted_cert
+           ->
+             {
+               add_headers;
+               allow_child_bypass;
+               biso_admin_controls;
+               block_page;
+               block_page_enabled;
+               block_reason;
+               bypass_parent_rule;
+               check_session;
+               delete_headers;
+               dns_resolvers;
+               egress;
+               forensic_copy;
+               forward;
+               ignore_cname_category_matches;
+               insecure_disable_dnssec_validation;
+               ip_categories;
+               ip_indicator_feeds;
+               l4override;
+               notification_settings;
+               override_host;
+               override_ips;
+               payload_log;
+               quarantine;
+               redirect;
+               resolve_dns_internally;
+               resolve_dns_through_cloudflare;
+               set_headers;
+               untrusted_cert;
+             })
+        |> Jsont.Object.mem "add_headers"
+             (Cloudflare_runtime.nullable
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.add_headers)
+        |> Jsont.Object.mem "allow_child_bypass"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_child_bypass)
+        |> Jsont.Object.mem "biso_admin_controls"
+             (Jsont.option Rule_settings_biso_admin_controls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.biso_admin_controls)
+        |> Jsont.Object.mem "block_page"
+             (Cloudflare_runtime.nullable Rule_settings_block_page.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.block_page)
+        |> Jsont.Object.mem "block_page_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.block_page_enabled)
+        |> Jsont.Object.mem "block_reason"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.block_reason)
+        |> Jsont.Object.mem "bypass_parent_rule"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bypass_parent_rule)
+        |> Jsont.Object.mem "check_session"
+             (Cloudflare_runtime.nullable Rule_settings_check_session.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.check_session)
+        |> Jsont.Object.mem "delete_headers"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_headers)
+        |> Jsont.Object.mem "dns_resolvers"
+             (Cloudflare_runtime.nullable Rule_settings_dns_resolvers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns_resolvers)
+        |> Jsont.Object.mem "egress"
+             (Cloudflare_runtime.nullable Rule_settings_egress.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.egress)
+        |> Jsont.Object.mem "forensic_copy"
+             (Cloudflare_runtime.nullable Rule_settings_forensic_copy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.forensic_copy)
+        |> Jsont.Object.mem "forward"
+             (Cloudflare_runtime.nullable Rule_settings_forward.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.forward)
+        |> Jsont.Object.mem "ignore_cname_category_matches"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.ignore_cname_category_matches)
+        |> Jsont.Object.mem "insecure_disable_dnssec_validation"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.insecure_disable_dnssec_validation)
+        |> Jsont.Object.mem "ip_categories" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_categories)
+        |> Jsont.Object.mem "ip_indicator_feeds" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_indicator_feeds)
+        |> Jsont.Object.mem "l4override"
+             (Cloudflare_runtime.nullable Rule_settings_l4override.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.l4override)
+        |> Jsont.Object.mem "notification_settings"
+             (Cloudflare_runtime.nullable
+                Rule_settings_notification_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_settings)
+        |> Jsont.Object.mem "override_host" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.override_host)
+        |> Jsont.Object.mem "override_ips"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.override_ips)
+        |> Jsont.Object.mem "payload_log"
+             (Cloudflare_runtime.nullable Rule_settings_payload_log.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payload_log)
+        |> Jsont.Object.mem "quarantine"
+             (Cloudflare_runtime.nullable Rule_settings_quarantine.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quarantine)
+        |> Jsont.Object.mem "redirect"
+             (Cloudflare_runtime.nullable Rule_settings_redirect.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redirect)
+        |> Jsont.Object.mem "resolve_dns_internally"
+             (Cloudflare_runtime.nullable
+                Rule_settings_resolve_dns_internally.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolve_dns_internally)
+        |> Jsont.Object.mem "resolve_dns_through_cloudflare"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolve_dns_through_cloudflare)
+        |> Jsont.Object.mem "set_headers"
+             (Cloudflare_runtime.nullable
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.set_headers)
+        |> Jsont.Object.mem "untrusted_cert"
+             (Cloudflare_runtime.nullable Rule_settings_untrusted_cert.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.untrusted_cert)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?add_headers ?allow_child_bypass ?biso_admin_controls ?block_page
       ?block_page_enabled ?block_reason ?bypass_parent_rule ?check_session
@@ -1023,34 +1087,36 @@ module Schedule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schedule"
-      (fun fri mon sat sun thu time_zone tue wed ->
-        { fri; mon; sat; sun; thu; time_zone; tue; wed })
-    |> Jsont.Object.mem "fri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fri)
-    |> Jsont.Object.mem "mon" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mon)
-    |> Jsont.Object.mem "sat" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sat)
-    |> Jsont.Object.mem "sun" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sun)
-    |> Jsont.Object.mem "thu" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.thu)
-    |> Jsont.Object.mem "time_zone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_zone)
-    |> Jsont.Object.mem "tue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tue)
-    |> Jsont.Object.mem "wed" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schedule"
+           (fun fri mon sat sun thu time_zone tue wed ->
+             { fri; mon; sat; sun; thu; time_zone; tue; wed })
+        |> Jsont.Object.mem "fri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fri)
+        |> Jsont.Object.mem "mon" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mon)
+        |> Jsont.Object.mem "sat" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sat)
+        |> Jsont.Object.mem "sun" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sun)
+        |> Jsont.Object.mem "thu" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.thu)
+        |> Jsont.Object.mem "time_zone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_zone)
+        |> Jsont.Object.mem "tue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tue)
+        |> Jsont.Object.mem "wed" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fri ?mon ?sat ?sun ?thu ?time_zone ?tue ?wed () =
     { fri; mon; sat; sun; thu; time_zone; tue; wed }
@@ -1082,115 +1148,120 @@ module Rules = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rules"
-      (fun
-        action
-        created_at
-        deleted_at
-        description
-        device_posture
-        enabled
-        expiration
-        filters
-        id
-        identity
-        name
-        precedence
-        read_only
-        rule_settings
-        schedule
-        sharable
-        source_account
-        traffic
-        updated_at
-        version
-        warning_status
-      ->
-        {
-          action;
-          created_at;
-          deleted_at;
-          description;
-          device_posture;
-          enabled;
-          expiration;
-          filters;
-          id;
-          identity;
-          name;
-          precedence;
-          read_only;
-          rule_settings;
-          schedule;
-          sharable;
-          source_account;
-          traffic;
-          updated_at;
-          version;
-          warning_status;
-        })
-    |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_at)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "device_posture" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_posture)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expiration" (Jsont.option Expiration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration)
-    |> Jsont.Object.mem "filters"
-         (Cloudflare_runtime.lenient [] (Jsont.list Filters_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "identity" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.identity)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "precedence" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.precedence)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "rule_settings" (Jsont.option Rule_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rule_settings)
-    |> Jsont.Object.mem "schedule" (Jsont.option Schedule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schedule)
-    |> Jsont.Object.mem "sharable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sharable)
-    |> Jsont.Object.mem "source_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_account)
-    |> Jsont.Object.mem "traffic" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.traffic)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "warning_status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warning_status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rules"
+           (fun
+             action
+             created_at
+             deleted_at
+             description
+             device_posture
+             enabled
+             expiration
+             filters
+             id
+             identity
+             name
+             precedence
+             read_only
+             rule_settings
+             schedule
+             sharable
+             source_account
+             traffic
+             updated_at
+             version
+             warning_status
+           ->
+             {
+               action;
+               created_at;
+               deleted_at;
+               description;
+               device_posture;
+               enabled;
+               expiration;
+               filters;
+               id;
+               identity;
+               name;
+               precedence;
+               read_only;
+               rule_settings;
+               schedule;
+               sharable;
+               source_account;
+               traffic;
+               updated_at;
+               version;
+               warning_status;
+             })
+        |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "deleted_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_at)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "device_posture" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_posture)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "expiration" (Jsont.option Expiration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration)
+        |> Jsont.Object.mem "filters"
+             (Cloudflare_runtime.lenient [] (Jsont.list Filters_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.filters)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "identity" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.identity)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "precedence"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.precedence)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "rule_settings" (Jsont.option Rule_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rule_settings)
+        |> Jsont.Object.mem "schedule" (Jsont.option Schedule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schedule)
+        |> Jsont.Object.mem "sharable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sharable)
+        |> Jsont.Object.mem "source_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_account)
+        |> Jsont.Object.mem "traffic"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.traffic)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "warning_status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warning_status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ?created_at ?deleted_at ?description ?device_posture
       ?(enabled = false) ?expiration ~filters ?id ?identity ~name ~precedence
@@ -1239,7 +1310,10 @@ module List_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_direction = struct
@@ -1249,7 +1323,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -1269,71 +1346,74 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        action
-        description
-        device_posture
-        enabled
-        expiration
-        filters
-        identity
-        name
-        precedence
-        rule_settings
-        schedule
-        traffic
-      ->
-        {
-          action;
-          description;
-          device_posture;
-          enabled;
-          expiration;
-          filters;
-          identity;
-          name;
-          precedence;
-          rule_settings;
-          schedule;
-          traffic;
-        })
-    |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "device_posture" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_posture)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expiration"
-         (Cloudflare_runtime.nullable Expiration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration)
-    |> Jsont.Object.mem "filters"
-         (Jsont.option (Jsont.list Filters_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "identity" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.identity)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.precedence)
-    |> Jsont.Object.mem "rule_settings" (Jsont.option Rule_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rule_settings)
-    |> Jsont.Object.mem "schedule" (Cloudflare_runtime.nullable Schedule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schedule)
-    |> Jsont.Object.mem "traffic" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.traffic)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             action
+             description
+             device_posture
+             enabled
+             expiration
+             filters
+             identity
+             name
+             precedence
+             rule_settings
+             schedule
+             traffic
+           ->
+             {
+               action;
+               description;
+               device_posture;
+               enabled;
+               expiration;
+               filters;
+               identity;
+               name;
+               precedence;
+               rule_settings;
+               schedule;
+               traffic;
+             })
+        |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "device_posture" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_posture)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "expiration"
+             (Cloudflare_runtime.nullable Expiration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration)
+        |> Jsont.Object.mem "filters"
+             (Jsont.option (Jsont.list Filters_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filters)
+        |> Jsont.Object.mem "identity" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.identity)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.precedence)
+        |> Jsont.Object.mem "rule_settings" (Jsont.option Rule_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rule_settings)
+        |> Jsont.Object.mem "schedule"
+             (Cloudflare_runtime.nullable Schedule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schedule)
+        |> Jsont.Object.mem "traffic" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.traffic)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ?description ?device_posture ?enabled ?expiration ?filters
       ?identity ~name ?precedence ?rule_settings ?schedule ?traffic () =
@@ -1363,24 +1443,26 @@ module Bulk_edit_body_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_edit_body_item"
-      (fun description enabled id name precedence ->
-        { description; enabled; id; name; precedence })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.precedence)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_edit_body_item"
+           (fun description enabled id name precedence ->
+             { description; enabled; id; name; precedence })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.precedence)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?enabled ~id ?name ?precedence () =
     { description; enabled; id; name; precedence }
@@ -1397,22 +1479,24 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body"
-      (fun description enabled name precedence ->
-        { description; enabled; name; precedence })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.precedence)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body"
+           (fun description enabled name precedence ->
+             { description; enabled; name; precedence })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.precedence)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?enabled ?name ?precedence () =
     { description; enabled; name; precedence }

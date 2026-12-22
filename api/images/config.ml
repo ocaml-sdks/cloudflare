@@ -9,16 +9,19 @@ module Images_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Images_config"
-      (fun flexible_variants preserve_content_credentials ->
-        { flexible_variants; preserve_content_credentials })
-    |> Jsont.Object.mem "flexible_variants" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flexible_variants)
-    |> Jsont.Object.mem "preserve_content_credentials" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preserve_content_credentials)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Images_config"
+           (fun flexible_variants preserve_content_credentials ->
+             { flexible_variants; preserve_content_credentials })
+        |> Jsont.Object.mem "flexible_variants" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flexible_variants)
+        |> Jsont.Object.mem "preserve_content_credentials"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.preserve_content_credentials)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?flexible_variants ?preserve_content_credentials () =
     { flexible_variants; preserve_content_credentials }
@@ -31,16 +34,19 @@ module Images_config_edit_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Images_config_edit_request"
-      (fun flexible_variants preserve_content_credentials ->
-        { flexible_variants; preserve_content_credentials })
-    |> Jsont.Object.mem "flexible_variants" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flexible_variants)
-    |> Jsont.Object.mem "preserve_content_credentials" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preserve_content_credentials)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Images_config_edit_request"
+           (fun flexible_variants preserve_content_credentials ->
+             { flexible_variants; preserve_content_credentials })
+        |> Jsont.Object.mem "flexible_variants" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flexible_variants)
+        |> Jsont.Object.mem "preserve_content_credentials"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.preserve_content_credentials)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?flexible_variants ?preserve_content_credentials () =
     { flexible_variants; preserve_content_credentials }

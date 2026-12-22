@@ -20,7 +20,10 @@ module Export_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Export_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Export_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let export ~account_id ~app_id ~session_id ?format () =

@@ -34,8 +34,10 @@ module Certificate_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Certificate_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Certificate_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Signature_2 = struct
@@ -58,7 +60,10 @@ module Signature_2 = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Signature_2" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Signature_2" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Validation_method_2 = struct
@@ -77,8 +82,10 @@ module Validation_method_2 = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Validation_method_2" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Validation_method_2" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Verification_info_record_name = struct
@@ -99,8 +106,10 @@ module Verification_info_record_name = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Verification_info_record_name" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Verification_info_record_name" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Verification_info_record_target = struct
@@ -126,8 +135,10 @@ module Verification_info_record_target = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Verification_info_record_target" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Verification_info_record_target" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Verification_info = struct
@@ -137,17 +148,19 @@ module Verification_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Verification_info" (fun record_name record_target ->
-        { record_name; record_target })
-    |> Jsont.Object.mem "record_name"
-         (Jsont.option Verification_info_record_name.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.record_name)
-    |> Jsont.Object.mem "record_target"
-         (Jsont.option Verification_info_record_target.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.record_target)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Verification_info"
+           (fun record_name record_target -> { record_name; record_target })
+        |> Jsont.Object.mem "record_name"
+             (Jsont.option Verification_info_record_name.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.record_name)
+        |> Jsont.Object.mem "record_target"
+             (Jsont.option Verification_info_record_target.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.record_target)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?record_name ?record_target () = { record_name; record_target }
 end
@@ -166,8 +179,10 @@ module Verification_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Verification_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Verification_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Verification = struct
@@ -183,54 +198,56 @@ module Verification = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Verification"
-      (fun
-        brand_check
-        cert_pack_uuid
-        certificate_status
-        signature
-        validation_method
-        verification_info
-        verification_status
-        verification_type
-      ->
-        {
-          brand_check;
-          cert_pack_uuid;
-          certificate_status;
-          signature;
-          validation_method;
-          verification_info;
-          verification_status;
-          verification_type;
-        })
-    |> Jsont.Object.mem "brand_check" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.brand_check)
-    |> Jsont.Object.mem "cert_pack_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cert_pack_uuid)
-    |> Jsont.Object.mem "certificate_status" Certificate_status.jsont
-         ~enc:(fun (r : t) -> r.certificate_status)
-    |> Jsont.Object.mem "signature" (Jsont.option Signature_2.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.signature)
-    |> Jsont.Object.mem "validation_method"
-         (Jsont.option Validation_method_2.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_method)
-    |> Jsont.Object.mem "verification_info"
-         (Jsont.option Verification_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verification_info)
-    |> Jsont.Object.mem "verification_status" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verification_status)
-    |> Jsont.Object.mem "verification_type"
-         (Jsont.option Verification_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verification_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Verification"
+           (fun
+             brand_check
+             cert_pack_uuid
+             certificate_status
+             signature
+             validation_method
+             verification_info
+             verification_status
+             verification_type
+           ->
+             {
+               brand_check;
+               cert_pack_uuid;
+               certificate_status;
+               signature;
+               validation_method;
+               verification_info;
+               verification_status;
+               verification_type;
+             })
+        |> Jsont.Object.mem "brand_check" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.brand_check)
+        |> Jsont.Object.mem "cert_pack_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cert_pack_uuid)
+        |> Jsont.Object.mem "certificate_status" Certificate_status.jsont
+             ~enc:(fun (r : t) -> r.certificate_status)
+        |> Jsont.Object.mem "signature" (Jsont.option Signature_2.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.signature)
+        |> Jsont.Object.mem "validation_method"
+             (Jsont.option Validation_method_2.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation_method)
+        |> Jsont.Object.mem "verification_info"
+             (Jsont.option Verification_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verification_info)
+        |> Jsont.Object.mem "verification_status" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verification_status)
+        |> Jsont.Object.mem "verification_type"
+             (Jsont.option Verification_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verification_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?brand_check ?cert_pack_uuid ~certificate_status ?signature
       ?validation_method ?verification_info ?verification_status
@@ -251,13 +268,15 @@ module Ssl_verification_response_collection = struct
   type t = { result : Verification.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ssl_verification_response_collection" (fun result ->
-        { result })
-    |> Jsont.Object.mem "result"
-         (Jsont.option (Jsont.list Verification.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ssl_verification_response_collection"
+           (fun result -> { result })
+        |> Jsont.Object.mem "result"
+             (Jsont.option (Jsont.list Verification.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?result () = { result }
 end
@@ -280,21 +299,25 @@ module Validation_method_definition = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Validation_method_definition" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Validation_method_definition" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Validation_method_3 = struct
   type t = { validation_method : Validation_method_definition.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Validation_method_3" (fun validation_method ->
-        { validation_method })
-    |> Jsont.Object.mem "validation_method"
-         (Jsont.option Validation_method_definition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_method)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Validation_method_3" (fun validation_method ->
+             { validation_method })
+        |> Jsont.Object.mem "validation_method"
+             (Jsont.option Validation_method_definition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation_method)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?validation_method () = { validation_method }
 end
@@ -306,16 +329,18 @@ module Edit_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_result" (fun status validation_method ->
-        { status; validation_method })
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "validation_method"
-         (Jsont.option Validation_method_definition.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_method)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_result" (fun status validation_method ->
+             { status; validation_method })
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "validation_method"
+             (Jsont.option Validation_method_definition.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation_method)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?status ?validation_method () = { status; validation_method }
 end

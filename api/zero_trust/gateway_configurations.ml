@@ -6,11 +6,14 @@ module Activity_log_settings = struct
   type t = { enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Activity_log_settings" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Activity_log_settings" (fun enabled ->
+             { enabled })
+        |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () =
     { enabled = Stdlib.Option.map Stdlib.Option.some enabled }
@@ -25,22 +28,24 @@ module Notification_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Notification_settings"
-      (fun enabled include_context msg support_url ->
-        { enabled; include_context; msg; support_url })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "include_context" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_context)
-    |> Jsont.Object.mem "msg" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.msg)
-    |> Jsont.Object.mem "support_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.support_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Notification_settings"
+           (fun enabled include_context msg support_url ->
+             { enabled; include_context; msg; support_url })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "include_context" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_context)
+        |> Jsont.Object.mem "msg" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.msg)
+        |> Jsont.Object.mem "support_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.support_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?include_context ?msg ?support_url () =
     { enabled; include_context; msg; support_url }
@@ -55,35 +60,38 @@ module Anti_virus_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Anti_virus_settings"
-      (fun
-        enabled_download_phase
-        enabled_upload_phase
-        fail_closed
-        notification_settings
-      ->
-        {
-          enabled_download_phase;
-          enabled_upload_phase;
-          fail_closed;
-          notification_settings;
-        })
-    |> Jsont.Object.mem "enabled_download_phase"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled_download_phase)
-    |> Jsont.Object.mem "enabled_upload_phase"
-         (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled_upload_phase)
-    |> Jsont.Object.mem "fail_closed" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fail_closed)
-    |> Jsont.Object.mem "notification_settings"
-         (Cloudflare_runtime.nullable Notification_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Anti_virus_settings"
+           (fun
+             enabled_download_phase
+             enabled_upload_phase
+             fail_closed
+             notification_settings
+           ->
+             {
+               enabled_download_phase;
+               enabled_upload_phase;
+               fail_closed;
+               notification_settings;
+             })
+        |> Jsont.Object.mem "enabled_download_phase"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled_download_phase)
+        |> Jsont.Object.mem "enabled_upload_phase"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled_upload_phase)
+        |> Jsont.Object.mem "fail_closed"
+             (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fail_closed)
+        |> Jsont.Object.mem "notification_settings"
+             (Cloudflare_runtime.nullable Notification_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled_download_phase ?enabled_upload_phase ?fail_closed
       ?notification_settings () =
@@ -114,8 +122,10 @@ module Block_page_settings_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Block_page_settings_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Block_page_settings_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Block_page_settings = struct
@@ -138,87 +148,89 @@ module Block_page_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Block_page_settings"
-      (fun
-        background_color
-        enabled
-        footer_text
-        header_text
-        include_context
-        logo_path
-        mailto_address
-        mailto_subject
-        mode
-        name
-        read_only
-        source_account
-        suppress_footer
-        target_uri
-        version
-      ->
-        {
-          background_color;
-          enabled;
-          footer_text;
-          header_text;
-          include_context;
-          logo_path;
-          mailto_address;
-          mailto_subject;
-          mode;
-          name;
-          read_only;
-          source_account;
-          suppress_footer;
-          target_uri;
-          version;
-        })
-    |> Jsont.Object.mem "background_color" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background_color)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "footer_text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.footer_text)
-    |> Jsont.Object.mem "header_text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header_text)
-    |> Jsont.Object.mem "include_context" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_context)
-    |> Jsont.Object.mem "logo_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logo_path)
-    |> Jsont.Object.mem "mailto_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mailto_address)
-    |> Jsont.Object.mem "mailto_subject" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mailto_subject)
-    |> Jsont.Object.mem "mode" (Jsont.option Block_page_settings_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "source_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_account)
-    |> Jsont.Object.mem "suppress_footer" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suppress_footer)
-    |> Jsont.Object.mem "target_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_uri)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Block_page_settings"
+           (fun
+             background_color
+             enabled
+             footer_text
+             header_text
+             include_context
+             logo_path
+             mailto_address
+             mailto_subject
+             mode
+             name
+             read_only
+             source_account
+             suppress_footer
+             target_uri
+             version
+           ->
+             {
+               background_color;
+               enabled;
+               footer_text;
+               header_text;
+               include_context;
+               logo_path;
+               mailto_address;
+               mailto_subject;
+               mode;
+               name;
+               read_only;
+               source_account;
+               suppress_footer;
+               target_uri;
+               version;
+             })
+        |> Jsont.Object.mem "background_color" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background_color)
+        |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "footer_text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.footer_text)
+        |> Jsont.Object.mem "header_text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header_text)
+        |> Jsont.Object.mem "include_context" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_context)
+        |> Jsont.Object.mem "logo_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logo_path)
+        |> Jsont.Object.mem "mailto_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mailto_address)
+        |> Jsont.Object.mem "mailto_subject" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mailto_subject)
+        |> Jsont.Object.mem "mode" (Jsont.option Block_page_settings_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "source_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_account)
+        |> Jsont.Object.mem "suppress_footer" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suppress_footer)
+        |> Jsont.Object.mem "target_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_uri)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?background_color ?enabled ?footer_text ?header_text ?include_context
       ?logo_path ?mailto_address ?mailto_subject ?mode ?name ?read_only
@@ -256,21 +268,25 @@ module Body_scanning_settings_inspection_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Body_scanning_settings_inspection_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Body_scanning_settings_inspection_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Body_scanning_settings = struct
   type t = { inspection_mode : Body_scanning_settings_inspection_mode.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Body_scanning_settings" (fun inspection_mode ->
-        { inspection_mode })
-    |> Jsont.Object.mem "inspection_mode"
-         (Jsont.option Body_scanning_settings_inspection_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inspection_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Body_scanning_settings" (fun inspection_mode ->
+             { inspection_mode })
+        |> Jsont.Object.mem "inspection_mode"
+             (Jsont.option Body_scanning_settings_inspection_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inspection_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?inspection_mode () = { inspection_mode }
 end
@@ -282,17 +298,19 @@ module Browser_isolation_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_isolation_settings"
-      (fun non_identity_enabled url_browser_isolation_enabled ->
-        { non_identity_enabled; url_browser_isolation_enabled })
-    |> Jsont.Object.mem "non_identity_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.non_identity_enabled)
-    |> Jsont.Object.mem "url_browser_isolation_enabled"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url_browser_isolation_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_isolation_settings"
+           (fun non_identity_enabled url_browser_isolation_enabled ->
+             { non_identity_enabled; url_browser_isolation_enabled })
+        |> Jsont.Object.mem "non_identity_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.non_identity_enabled)
+        |> Jsont.Object.mem "url_browser_isolation_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.url_browser_isolation_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?non_identity_enabled ?url_browser_isolation_enabled () =
     { non_identity_enabled; url_browser_isolation_enabled }
@@ -302,10 +320,12 @@ module Certificate_settings = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Certificate_settings" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Certificate_settings" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -319,22 +339,24 @@ module Custom_certificate_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_certificate_settings"
-      (fun binding_status enabled id updated_at ->
-        { binding_status; enabled; id; updated_at })
-    |> Jsont.Object.mem "binding_status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.binding_status)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_certificate_settings"
+           (fun binding_status enabled id updated_at ->
+             { binding_status; enabled; id; updated_at })
+        |> Jsont.Object.mem "binding_status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.binding_status)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?binding_status ?enabled ?id ?updated_at () =
     { binding_status; enabled; id; updated_at }
@@ -349,22 +371,24 @@ module Extended_email_matching = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Extended_email_matching"
-      (fun enabled read_only source_account version ->
-        { enabled; read_only; source_account; version })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "source_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_account)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Extended_email_matching"
+           (fun enabled read_only source_account version ->
+             { enabled; read_only; source_account; version })
+        |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "read_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "source_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_account)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?read_only ?source_account ?version () =
     {
@@ -379,11 +403,13 @@ module Fips_settings = struct
   type t = { tls : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Fips_settings" (fun tls -> { tls })
-    |> Jsont.Object.mem "tls" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Fips_settings" (fun tls -> { tls })
+        |> Jsont.Object.mem "tls" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?tls () = { tls }
 end
@@ -392,11 +418,14 @@ module Host_selector_settings = struct
   type t = { enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Host_selector_settings" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Host_selector_settings" (fun enabled ->
+             { enabled })
+        |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () =
     { enabled = Stdlib.Option.map Stdlib.Option.some enabled }
@@ -416,19 +445,23 @@ module Inspection_settings_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Inspection_settings_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Inspection_settings_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Inspection_settings = struct
   type t = { mode : Inspection_settings_mode.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Inspection_settings" (fun mode -> { mode })
-    |> Jsont.Object.mem "mode" (Jsont.option Inspection_settings_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Inspection_settings" (fun mode -> { mode })
+        |> Jsont.Object.mem "mode" (Jsont.option Inspection_settings_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode () = { mode }
 end
@@ -437,11 +470,14 @@ module Protocol_detection = struct
   type t = { enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Protocol_detection" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Protocol_detection" (fun enabled ->
+             { enabled })
+        |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () =
     { enabled = Stdlib.Option.map Stdlib.Option.some enabled }
@@ -451,11 +487,13 @@ module Tls_settings = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tls_settings" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tls_settings" (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () = { enabled }
 end
@@ -467,15 +505,17 @@ module Region_setting = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Region_setting" (fun certificate tls_decrypt ->
-        { certificate; tls_decrypt })
-    |> Jsont.Object.mem "certificate"
-         (Cloudflare_runtime.nullable Certificate_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.mem "tls_decrypt" (Jsont.option Tls_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tls_decrypt)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Region_setting" (fun certificate tls_decrypt ->
+             { certificate; tls_decrypt })
+        |> Jsont.Object.mem "certificate"
+             (Cloudflare_runtime.nullable Certificate_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.certificate)
+        |> Jsont.Object.mem "tls_decrypt" (Jsont.option Tls_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tls_decrypt)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?certificate ?tls_decrypt () =
     {
@@ -491,8 +531,10 @@ module Sandbox_fallback_action = struct
   let to_string = function Allow -> "allow" | Block -> "block" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sandbox_fallback_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sandbox_fallback_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sandbox = struct
@@ -502,16 +544,18 @@ module Sandbox = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sandbox" (fun enabled fallback_action ->
-        { enabled; fallback_action })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "fallback_action"
-         (Jsont.option Sandbox_fallback_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fallback_action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sandbox" (fun enabled fallback_action ->
+             { enabled; fallback_action })
+        |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "fallback_action"
+             (Jsont.option Sandbox_fallback_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fallback_action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?fallback_action () =
     { enabled = Stdlib.Option.map Stdlib.Option.some enabled; fallback_action }
@@ -538,106 +582,111 @@ module Get_result_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_settings"
-      (fun
-        activity_log
-        antivirus
-        block_page
-        body_scanning
-        browser_isolation
-        certificate
-        custom_certificate
-        extended_email_matching
-        fips
-        host_selector
-        inspection
-        max_ttl_secs
-        protocol_detection
-        regions
-        sandbox
-        tls_decrypt
-      ->
-        {
-          activity_log;
-          antivirus;
-          block_page;
-          body_scanning;
-          browser_isolation;
-          certificate;
-          custom_certificate;
-          extended_email_matching;
-          fips;
-          host_selector;
-          inspection;
-          max_ttl_secs;
-          protocol_detection;
-          regions;
-          sandbox;
-          tls_decrypt;
-        })
-    |> Jsont.Object.mem "activity_log"
-         (Cloudflare_runtime.nullable Activity_log_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.activity_log)
-    |> Jsont.Object.mem "antivirus"
-         (Cloudflare_runtime.nullable Anti_virus_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.antivirus)
-    |> Jsont.Object.mem "block_page"
-         (Cloudflare_runtime.nullable Block_page_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.block_page)
-    |> Jsont.Object.mem "body_scanning"
-         (Cloudflare_runtime.nullable Body_scanning_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_scanning)
-    |> Jsont.Object.mem "browser_isolation"
-         (Cloudflare_runtime.nullable Browser_isolation_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.browser_isolation)
-    |> Jsont.Object.mem "certificate"
-         (Cloudflare_runtime.nullable Certificate_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.mem "custom_certificate"
-         (Cloudflare_runtime.nullable Custom_certificate_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_certificate)
-    |> Jsont.Object.mem "extended_email_matching"
-         (Cloudflare_runtime.nullable Extended_email_matching.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.extended_email_matching)
-    |> Jsont.Object.mem "fips" (Cloudflare_runtime.nullable Fips_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fips)
-    |> Jsont.Object.mem "host_selector"
-         (Cloudflare_runtime.nullable Host_selector_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.host_selector)
-    |> Jsont.Object.mem "inspection"
-         (Cloudflare_runtime.nullable Inspection_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inspection)
-    |> Jsont.Object.mem "max_ttl_secs" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_ttl_secs)
-    |> Jsont.Object.mem "protocol_detection"
-         (Cloudflare_runtime.nullable Protocol_detection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protocol_detection)
-    |> Jsont.Object.mem "regions"
-         (Cloudflare_runtime.nullable
-            (Jsont.Object.as_string_map Region_setting.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.regions)
-    |> Jsont.Object.mem "sandbox" (Cloudflare_runtime.nullable Sandbox.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sandbox)
-    |> Jsont.Object.mem "tls_decrypt"
-         (Cloudflare_runtime.nullable Tls_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tls_decrypt)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_settings"
+           (fun
+             activity_log
+             antivirus
+             block_page
+             body_scanning
+             browser_isolation
+             certificate
+             custom_certificate
+             extended_email_matching
+             fips
+             host_selector
+             inspection
+             max_ttl_secs
+             protocol_detection
+             regions
+             sandbox
+             tls_decrypt
+           ->
+             {
+               activity_log;
+               antivirus;
+               block_page;
+               body_scanning;
+               browser_isolation;
+               certificate;
+               custom_certificate;
+               extended_email_matching;
+               fips;
+               host_selector;
+               inspection;
+               max_ttl_secs;
+               protocol_detection;
+               regions;
+               sandbox;
+               tls_decrypt;
+             })
+        |> Jsont.Object.mem "activity_log"
+             (Cloudflare_runtime.nullable Activity_log_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.activity_log)
+        |> Jsont.Object.mem "antivirus"
+             (Cloudflare_runtime.nullable Anti_virus_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.antivirus)
+        |> Jsont.Object.mem "block_page"
+             (Cloudflare_runtime.nullable Block_page_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.block_page)
+        |> Jsont.Object.mem "body_scanning"
+             (Cloudflare_runtime.nullable Body_scanning_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_scanning)
+        |> Jsont.Object.mem "browser_isolation"
+             (Cloudflare_runtime.nullable Browser_isolation_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.browser_isolation)
+        |> Jsont.Object.mem "certificate"
+             (Cloudflare_runtime.nullable Certificate_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.certificate)
+        |> Jsont.Object.mem "custom_certificate"
+             (Cloudflare_runtime.nullable Custom_certificate_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_certificate)
+        |> Jsont.Object.mem "extended_email_matching"
+             (Cloudflare_runtime.nullable Extended_email_matching.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.extended_email_matching)
+        |> Jsont.Object.mem "fips"
+             (Cloudflare_runtime.nullable Fips_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fips)
+        |> Jsont.Object.mem "host_selector"
+             (Cloudflare_runtime.nullable Host_selector_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.host_selector)
+        |> Jsont.Object.mem "inspection"
+             (Cloudflare_runtime.nullable Inspection_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inspection)
+        |> Jsont.Object.mem "max_ttl_secs"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_ttl_secs)
+        |> Jsont.Object.mem "protocol_detection"
+             (Cloudflare_runtime.nullable Protocol_detection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protocol_detection)
+        |> Jsont.Object.mem "regions"
+             (Cloudflare_runtime.nullable
+                (Jsont.Object.as_string_map Region_setting.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.regions)
+        |> Jsont.Object.mem "sandbox"
+             (Cloudflare_runtime.nullable Sandbox.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sandbox)
+        |> Jsont.Object.mem "tls_decrypt"
+             (Cloudflare_runtime.nullable Tls_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tls_decrypt)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?activity_log ?antivirus ?block_page ?body_scanning
       ?browser_isolation ?certificate ?custom_certificate
@@ -674,20 +723,23 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun settings created_at updated_at ->
-        { settings; created_at; updated_at })
-    |> Jsont.Object.mem "settings" (Jsont.option Get_result_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun settings created_at updated_at ->
+             { settings; created_at; updated_at })
+        |> Jsont.Object.mem "settings" (Jsont.option Get_result_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?settings ?created_at ?updated_at () =
     { settings; created_at; updated_at }
@@ -697,12 +749,14 @@ module Gateway_account_settings = struct
   type t = { settings : Get_result_settings.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gateway_account_settings" (fun settings ->
-        { settings })
-    |> Jsont.Object.mem "settings" (Jsont.option Get_result_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gateway_account_settings" (fun settings ->
+             { settings })
+        |> Jsont.Object.mem "settings" (Jsont.option Get_result_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?settings () = { settings }
 end

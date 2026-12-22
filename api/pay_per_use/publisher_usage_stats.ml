@@ -6,16 +6,18 @@ module Ppu_publisher_balance_accumulated = struct
   type t = { amount_usd_microcents : int64; since : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_balance_accumulated"
-      (fun amount_usd_microcents since -> { amount_usd_microcents; since })
-    |> Jsont.Object.mem "amount_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_usd_microcents)
-    |> Jsont.Object.mem "since"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.since)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_balance_accumulated"
+           (fun amount_usd_microcents since -> { amount_usd_microcents; since })
+        |> Jsont.Object.mem "amount_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.amount_usd_microcents)
+        |> Jsont.Object.mem "since"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.since)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_usd_microcents ?since () = { amount_usd_microcents; since }
 end
@@ -31,42 +33,45 @@ module Ppu_publisher_usage_stats_price = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_usage_stats_price"
-      (fun
-        total_price_usd_microcents
-        unit_count
-        usage_count
-        agreement_id
-        deal_id
-        labels
-      ->
-        {
-          total_price_usd_microcents;
-          unit_count;
-          usage_count;
-          agreement_id;
-          deal_id;
-          labels;
-        })
-    |> Jsont.Object.mem "total_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_price_usd_microcents)
-    |> Jsont.Object.mem "unit_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.mem "usage_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.usage_count)
-    |> Jsont.Object.mem "agreement_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.agreement_id)
-    |> Jsont.Object.mem "deal_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.deal_id)
-    |> Jsont.Object.mem "labels"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_usage_stats_price"
+           (fun
+             total_price_usd_microcents
+             unit_count
+             usage_count
+             agreement_id
+             deal_id
+             labels
+           ->
+             {
+               total_price_usd_microcents;
+               unit_count;
+               usage_count;
+               agreement_id;
+               deal_id;
+               labels;
+             })
+        |> Jsont.Object.mem "total_price_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.total_price_usd_microcents)
+        |> Jsont.Object.mem "unit_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.mem "usage_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.usage_count)
+        |> Jsont.Object.mem "agreement_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.agreement_id)
+        |> Jsont.Object.mem "deal_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.deal_id)
+        |> Jsont.Object.mem "labels"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_price_usd_microcents ~unit_count ~usage_count ~agreement_id
       ~deal_id ~labels () =
@@ -91,43 +96,46 @@ module Ppu_publisher_usage_stats_buyer = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_usage_stats_buyer"
-      (fun
-        total_price_usd_microcents
-        unit_count
-        usage_count
-        buyer_id
-        buyer_name
-        prices
-      ->
-        {
-          total_price_usd_microcents;
-          unit_count;
-          usage_count;
-          buyer_id;
-          buyer_name;
-          prices;
-        })
-    |> Jsont.Object.mem "total_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_price_usd_microcents)
-    |> Jsont.Object.mem "unit_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.mem "usage_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.usage_count)
-    |> Jsont.Object.mem "buyer_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.buyer_id)
-    |> Jsont.Object.mem "buyer_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.buyer_name)
-    |> Jsont.Object.mem "prices"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ppu_publisher_usage_stats_price.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.prices)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_usage_stats_buyer"
+           (fun
+             total_price_usd_microcents
+             unit_count
+             usage_count
+             buyer_id
+             buyer_name
+             prices
+           ->
+             {
+               total_price_usd_microcents;
+               unit_count;
+               usage_count;
+               buyer_id;
+               buyer_name;
+               prices;
+             })
+        |> Jsont.Object.mem "total_price_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.total_price_usd_microcents)
+        |> Jsont.Object.mem "unit_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.mem "usage_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.usage_count)
+        |> Jsont.Object.mem "buyer_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.buyer_id)
+        |> Jsont.Object.mem "buyer_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.buyer_name)
+        |> Jsont.Object.mem "prices"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ppu_publisher_usage_stats_price.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.prices)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_price_usd_microcents ~unit_count ~usage_count ~buyer_id
       ~buyer_name ~prices () =
@@ -152,42 +160,45 @@ module Ppu_publisher_usage_stats_data_point = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_usage_stats_data_point"
-      (fun
-        total_price_usd_microcents
-        unit_count
-        usage_count
-        agreement_id
-        buyer_id
-        period_start
-      ->
-        {
-          total_price_usd_microcents;
-          unit_count;
-          usage_count;
-          agreement_id;
-          buyer_id;
-          period_start;
-        })
-    |> Jsont.Object.mem "total_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_price_usd_microcents)
-    |> Jsont.Object.mem "unit_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.mem "usage_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.usage_count)
-    |> Jsont.Object.mem "agreement_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.agreement_id)
-    |> Jsont.Object.mem "buyer_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.buyer_id)
-    |> Jsont.Object.mem "period_start"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.period_start)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_usage_stats_data_point"
+           (fun
+             total_price_usd_microcents
+             unit_count
+             usage_count
+             agreement_id
+             buyer_id
+             period_start
+           ->
+             {
+               total_price_usd_microcents;
+               unit_count;
+               usage_count;
+               agreement_id;
+               buyer_id;
+               period_start;
+             })
+        |> Jsont.Object.mem "total_price_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.total_price_usd_microcents)
+        |> Jsont.Object.mem "unit_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.mem "usage_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.usage_count)
+        |> Jsont.Object.mem "agreement_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.agreement_id)
+        |> Jsont.Object.mem "buyer_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.buyer_id)
+        |> Jsont.Object.mem "period_start"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.period_start)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_price_usd_microcents ~unit_count ~usage_count ~agreement_id
       ~buyer_id ?period_start () =
@@ -205,12 +216,14 @@ module Ppu_publisher_balance_amount = struct
   type t = { amount_usd_microcents : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_balance_amount"
-      (fun amount_usd_microcents -> { amount_usd_microcents })
-    |> Jsont.Object.mem "amount_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.amount_usd_microcents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_balance_amount"
+           (fun amount_usd_microcents -> { amount_usd_microcents })
+        |> Jsont.Object.mem "amount_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.amount_usd_microcents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount_usd_microcents () = { amount_usd_microcents }
 end
@@ -222,8 +235,10 @@ module Ppu_publisher_usage_stats_interval = struct
   let to_string = function Hour -> "hour" | Day -> "day" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ppu_publisher_usage_stats_interval" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ppu_publisher_usage_stats_interval" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Ppu_operator_usage_stats_totals = struct
@@ -234,19 +249,21 @@ module Ppu_operator_usage_stats_totals = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_operator_usage_stats_totals"
-      (fun total_price_usd_microcents unit_count usage_count ->
-        { total_price_usd_microcents; unit_count; usage_count })
-    |> Jsont.Object.mem "total_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_price_usd_microcents)
-    |> Jsont.Object.mem "unit_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.mem "usage_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.usage_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_operator_usage_stats_totals"
+           (fun total_price_usd_microcents unit_count usage_count ->
+             { total_price_usd_microcents; unit_count; usage_count })
+        |> Jsont.Object.mem "total_price_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.total_price_usd_microcents)
+        |> Jsont.Object.mem "unit_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.mem "usage_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.usage_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_price_usd_microcents ~unit_count ~usage_count () =
     { total_price_usd_microcents; unit_count; usage_count }
@@ -266,60 +283,63 @@ module Ppu_publisher_usage_stats = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_usage_stats"
-      (fun
-        accumulated
-        buyers
-        data
-        incoming
-        interval
-        last_updated_at
-        since
-        totals
-        until
-      ->
-        {
-          accumulated;
-          buyers;
-          data;
-          incoming;
-          interval;
-          last_updated_at;
-          since;
-          totals;
-          until;
-        })
-    |> Jsont.Object.mem "accumulated" Ppu_publisher_balance_accumulated.jsont
-         ~enc:(fun (r : t) -> r.accumulated)
-    |> Jsont.Object.mem "buyers"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ppu_publisher_usage_stats_buyer.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.buyers)
-    |> Jsont.Object.mem "data"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ppu_publisher_usage_stats_data_point.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "incoming" Ppu_publisher_balance_amount.jsont
-         ~enc:(fun (r : t) -> r.incoming)
-    |> Jsont.Object.mem "interval" Ppu_publisher_usage_stats_interval.jsont
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "last_updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_updated_at)
-    |> Jsont.Object.mem "since"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.since)
-    |> Jsont.Object.mem "totals" Ppu_operator_usage_stats_totals.jsont
-         ~enc:(fun (r : t) -> r.totals)
-    |> Jsont.Object.mem "until"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_usage_stats"
+           (fun
+             accumulated
+             buyers
+             data
+             incoming
+             interval
+             last_updated_at
+             since
+             totals
+             until
+           ->
+             {
+               accumulated;
+               buyers;
+               data;
+               incoming;
+               interval;
+               last_updated_at;
+               since;
+               totals;
+               until;
+             })
+        |> Jsont.Object.mem "accumulated"
+             Ppu_publisher_balance_accumulated.jsont ~enc:(fun (r : t) ->
+               r.accumulated)
+        |> Jsont.Object.mem "buyers"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ppu_publisher_usage_stats_buyer.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.buyers)
+        |> Jsont.Object.mem "data"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ppu_publisher_usage_stats_data_point.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "incoming" Ppu_publisher_balance_amount.jsont
+             ~enc:(fun (r : t) -> r.incoming)
+        |> Jsont.Object.mem "interval" Ppu_publisher_usage_stats_interval.jsont
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "last_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated_at)
+        |> Jsont.Object.mem "since"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.since)
+        |> Jsont.Object.mem "totals" Ppu_operator_usage_stats_totals.jsont
+             ~enc:(fun (r : t) -> r.totals)
+        |> Jsont.Object.mem "until"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.until)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accumulated ~buyers ~data ~incoming ~interval ?last_updated_at
       ?since ~totals ?until () =

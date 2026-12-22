@@ -12,13 +12,15 @@ module Ofrep_evaluation_request = struct
   type t = { context : Json_value.t Cloudflare_runtime.String_map.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ofrep_evaluation_request" (fun context ->
-        { context })
-    |> Jsont.Object.mem "context"
-         (Jsont.option (Jsont.Object.as_string_map Json_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ofrep_evaluation_request" (fun context ->
+             { context })
+        |> Jsont.Object.mem "context"
+             (Jsont.option (Jsont.Object.as_string_map Json_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?context () = { context }
 end
@@ -27,17 +29,20 @@ module Ofrep_bulk_evaluation_response_event_streams_item = struct
   type t = { inactivity_delay_sec : int; type_ : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ofrep_bulk_evaluation_response_event_streams_item"
-      (fun inactivity_delay_sec type_ url ->
-        { inactivity_delay_sec; type_; url })
-    |> Jsont.Object.mem "inactivityDelaySec"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.inactivity_delay_sec)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Ofrep_bulk_evaluation_response_event_streams_item"
+           (fun inactivity_delay_sec type_ url ->
+             { inactivity_delay_sec; type_; url })
+        |> Jsont.Object.mem "inactivityDelaySec"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.inactivity_delay_sec)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~inactivity_delay_sec ~url () =
     { inactivity_delay_sec; type_ = "sse"; url }
@@ -51,26 +56,30 @@ module Ofrep_evaluation_success_metadata_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-        ]
-    in
-    let enc = function
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Ofrep_evaluation_success_metadata_value" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+             ]
+         in
+         let enc = function
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Ofrep_evaluation_success_metadata_value" ~dec ~enc
+           Jsont.json))
 end
 
 module Ofrep_evaluation_success_reason = struct
@@ -99,8 +108,10 @@ module Ofrep_evaluation_success_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ofrep_evaluation_success_reason" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ofrep_evaluation_success_reason" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Ofrep_evaluation_success = struct
@@ -115,26 +126,28 @@ module Ofrep_evaluation_success = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ofrep_evaluation_success"
-      (fun key metadata reason value variant ->
-        { key; metadata; reason; value; variant })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Ofrep_evaluation_success_metadata_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "reason" Ofrep_evaluation_success_reason.jsont
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "value" (Jsont.option Json_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.mem "variant" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.variant)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ofrep_evaluation_success"
+           (fun key metadata reason value variant ->
+             { key; metadata; reason; value; variant })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Ofrep_evaluation_success_metadata_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "reason" Ofrep_evaluation_success_reason.jsont
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "value" (Jsont.option Json_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.mem "variant" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.variant)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ?metadata ~reason ?value ?variant () =
     { key; metadata; reason; value; variant }
@@ -172,8 +185,10 @@ module Ofrep_evaluation_failure_error_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ofrep_evaluation_failure_error_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ofrep_evaluation_failure_error_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Ofrep_evaluation_failure = struct
@@ -184,17 +199,21 @@ module Ofrep_evaluation_failure = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ofrep_evaluation_failure"
-      (fun error_code error_details key -> { error_code; error_details; key })
-    |> Jsont.Object.mem "errorCode" Ofrep_evaluation_failure_error_code.jsont
-         ~enc:(fun (r : t) -> r.error_code)
-    |> Jsont.Object.mem "errorDetails" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_details)
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ofrep_evaluation_failure"
+           (fun error_code error_details key ->
+             { error_code; error_details; key })
+        |> Jsont.Object.mem "errorCode"
+             Ofrep_evaluation_failure_error_code.jsont ~enc:(fun (r : t) ->
+               r.error_code)
+        |> Jsont.Object.mem "errorDetails" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_details)
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error_code ?error_details ?key () =
     { error_code; error_details; key }
@@ -207,43 +226,50 @@ module Ofrep_bulk_evaluation_response_flags_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "key"; "metadata"; "reason"; "value"; "variant" ],
-                 [ "key"; "reason" ] ))
-            Ofrep_evaluation_success.jsont
-            (fun x -> Ofrep_evaluation_success x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "errorCode"; "errorDetails"; "key" ], [ "errorCode" ]))
-            Ofrep_evaluation_failure.jsont
-            (fun x -> Ofrep_evaluation_failure x);
-        ]
-    in
-    let enc = function
-      | Ofrep_evaluation_success x ->
-          Cloudflare_runtime.Untagged.encode Ofrep_evaluation_success.jsont x
-      | Ofrep_evaluation_failure x ->
-          Cloudflare_runtime.Untagged.encode Ofrep_evaluation_failure.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Ofrep_bulk_evaluation_response_flags_item" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "key"; "metadata"; "reason"; "value"; "variant" ],
+                      [ "key"; "reason" ] ))
+                 Ofrep_evaluation_success.jsont
+                 (fun x -> Ofrep_evaluation_success x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "errorCode"; "errorDetails"; "key" ], [ "errorCode" ]))
+                 Ofrep_evaluation_failure.jsont
+                 (fun x -> Ofrep_evaluation_failure x);
+             ]
+         in
+         let enc = function
+           | Ofrep_evaluation_success x ->
+               Cloudflare_runtime.Untagged.encode Ofrep_evaluation_success.jsont
+                 x
+           | Ofrep_evaluation_failure x ->
+               Cloudflare_runtime.Untagged.encode Ofrep_evaluation_failure.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Ofrep_bulk_evaluation_response_flags_item" ~dec ~enc
+           Jsont.json))
 end
 
 module Ofrep_bulk_evaluation_response_metadata = struct
   type t = { version : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ofrep_bulk_evaluation_response_metadata"
-      (fun version -> { version })
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ofrep_bulk_evaluation_response_metadata"
+           (fun version -> { version })
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~version () = { version }
 end
@@ -257,21 +283,26 @@ module Ofrep_bulk_evaluation_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ofrep_bulk_evaluation_response"
-      (fun event_streams flags metadata -> { event_streams; flags; metadata })
-    |> Jsont.Object.mem "eventStreams"
-         (Jsont.option
-            (Jsont.list Ofrep_bulk_evaluation_response_event_streams_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event_streams)
-    |> Jsont.Object.mem "flags"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ofrep_bulk_evaluation_response_flags_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.flags)
-    |> Jsont.Object.mem "metadata" Ofrep_bulk_evaluation_response_metadata.jsont
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ofrep_bulk_evaluation_response"
+           (fun event_streams flags metadata ->
+             { event_streams; flags; metadata })
+        |> Jsont.Object.mem "eventStreams"
+             (Jsont.option
+                (Jsont.list
+                   Ofrep_bulk_evaluation_response_event_streams_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event_streams)
+        |> Jsont.Object.mem "flags"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ofrep_bulk_evaluation_response_flags_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.flags)
+        |> Jsont.Object.mem "metadata"
+             Ofrep_bulk_evaluation_response_metadata.jsont ~enc:(fun (r : t) ->
+               r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?event_streams ~flags ~metadata () =
     { event_streams; flags; metadata }

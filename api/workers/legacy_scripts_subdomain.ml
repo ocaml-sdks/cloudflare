@@ -6,14 +6,17 @@ module Subdomain = struct
   type t = { enabled : bool; previews_enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subdomain" (fun enabled previews_enabled ->
-        { enabled; previews_enabled })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "previews_enabled"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.previews_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subdomain" (fun enabled previews_enabled ->
+             { enabled; previews_enabled })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "previews_enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.previews_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(enabled = false) ~previews_enabled () =
     { enabled; previews_enabled }
@@ -23,14 +26,17 @@ module Create_body = struct
   type t = { enabled : bool; previews_enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun enabled previews_enabled ->
-        { enabled; previews_enabled })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "previews_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previews_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun enabled previews_enabled ->
+             { enabled; previews_enabled })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "previews_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previews_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?previews_enabled () = { enabled; previews_enabled }
 end

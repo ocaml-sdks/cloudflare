@@ -6,10 +6,13 @@ module Mesh_aws_config = struct
   type t = { fnr_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mesh_aws_config" (fun fnr_id -> { fnr_id })
-    |> Jsont.Object.mem "fnr_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.fnr_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mesh_aws_config" (fun fnr_id -> { fnr_id })
+        |> Jsont.Object.mem "fnr_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.fnr_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~fnr_id () = { fnr_id }
 end
@@ -18,10 +21,13 @@ module Mesh_vip_entry = struct
   type t = { address : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mesh_vip_entry" (fun address -> { address })
-    |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mesh_vip_entry" (fun address -> { address })
+        |> Jsont.Object.mem "address"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~address () = { address }
 end
@@ -33,17 +39,19 @@ module Mesh_local_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mesh_local_config" (fun vips vips_previous ->
-        { vips; vips_previous })
-    |> Jsont.Object.mem "vips"
-         (Cloudflare_runtime.lenient [] (Jsont.list Mesh_vip_entry.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.vips)
-    |> Jsont.Object.mem "vips_previous"
-         (Jsont.option (Jsont.list Mesh_vip_entry.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vips_previous)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mesh_local_config" (fun vips vips_previous ->
+             { vips; vips_previous })
+        |> Jsont.Object.mem "vips"
+             (Cloudflare_runtime.lenient [] (Jsont.list Mesh_vip_entry.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.vips)
+        |> Jsont.Object.mem "vips_previous"
+             (Jsont.option (Jsont.list Mesh_vip_entry.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vips_previous)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~vips ?vips_previous () = { vips; vips_previous }
 end
@@ -55,29 +63,32 @@ module Mesh_configuration_response_config = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "fnr_id" ], [ "fnr_id" ]))
-            Mesh_aws_config.jsont
-            (fun x -> Mesh_aws_config x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "vips"; "vips_previous" ], [ "vips" ]))
-            Mesh_local_config.jsont
-            (fun x -> Mesh_local_config x);
-        ]
-    in
-    let enc = function
-      | Mesh_aws_config x ->
-          Cloudflare_runtime.Untagged.encode Mesh_aws_config.jsont x
-      | Mesh_local_config x ->
-          Cloudflare_runtime.Untagged.encode Mesh_local_config.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Mesh_configuration_response_config" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "fnr_id" ], [ "fnr_id" ]))
+                 Mesh_aws_config.jsont
+                 (fun x -> Mesh_aws_config x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "vips"; "vips_previous" ], [ "vips" ]))
+                 Mesh_local_config.jsont
+                 (fun x -> Mesh_local_config x);
+             ]
+         in
+         let enc = function
+           | Mesh_aws_config x ->
+               Cloudflare_runtime.Untagged.encode Mesh_aws_config.jsont x
+           | Mesh_local_config x ->
+               Cloudflare_runtime.Untagged.encode Mesh_local_config.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Mesh_configuration_response_config" ~dec ~enc
+           Jsont.json))
 end
 
 module Mesh_ha_mode = struct
@@ -98,7 +109,10 @@ module Mesh_ha_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Mesh_ha_mode" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Mesh_ha_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Mesh_configuration_response = struct
@@ -113,47 +127,51 @@ module Mesh_configuration_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mesh_configuration_response"
-      (fun
-        config
-        configuration_version
-        created_at
-        ha_mode
-        nat_mode
-        tunnel_id
-        updated_at
-      ->
-        {
-          config;
-          configuration_version;
-          created_at;
-          ha_mode;
-          nat_mode;
-          tunnel_id;
-          updated_at;
-        })
-    |> Jsont.Object.mem "config"
-         (Jsont.option Mesh_configuration_response_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "configuration_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.configuration_version)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "ha_mode" Mesh_ha_mode.jsont ~enc:(fun (r : t) ->
-        r.ha_mode)
-    |> Jsont.Object.mem "nat_mode" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.nat_mode)
-    |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mesh_configuration_response"
+           (fun
+             config
+             configuration_version
+             created_at
+             ha_mode
+             nat_mode
+             tunnel_id
+             updated_at
+           ->
+             {
+               config;
+               configuration_version;
+               created_at;
+               ha_mode;
+               nat_mode;
+               tunnel_id;
+               updated_at;
+             })
+        |> Jsont.Object.mem "config"
+             (Jsont.option Mesh_configuration_response_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "configuration_version"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.configuration_version)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "ha_mode" Mesh_ha_mode.jsont ~enc:(fun (r : t) ->
+            r.ha_mode)
+        |> Jsont.Object.mem "nat_mode"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.nat_mode)
+        |> Jsont.Object.mem "tunnel_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tunnel_id)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ~configuration_version ?created_at ~ha_mode ~nat_mode
       ?(tunnel_id = "") ?updated_at () =
@@ -176,33 +194,36 @@ module Mesh_configuration_request_body_config = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "fnr_id" ], [ "fnr_id" ]))
-            Mesh_aws_config.jsont
-            (fun x -> Mesh_aws_config x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "vips"; "vips_previous" ], [ "vips" ]))
-            Mesh_local_config.jsont
-            (fun x -> Mesh_local_config x);
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-        ]
-    in
-    let enc = function
-      | Mesh_aws_config x ->
-          Cloudflare_runtime.Untagged.encode Mesh_aws_config.jsont x
-      | Mesh_local_config x ->
-          Cloudflare_runtime.Untagged.encode Mesh_local_config.jsont x
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Mesh_configuration_request_body_config" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "fnr_id" ], [ "fnr_id" ]))
+                 Mesh_aws_config.jsont
+                 (fun x -> Mesh_aws_config x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "vips"; "vips_previous" ], [ "vips" ]))
+                 Mesh_local_config.jsont
+                 (fun x -> Mesh_local_config x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+                   Json x);
+             ]
+         in
+         let enc = function
+           | Mesh_aws_config x ->
+               Cloudflare_runtime.Untagged.encode Mesh_aws_config.jsont x
+           | Mesh_local_config x ->
+               Cloudflare_runtime.Untagged.encode Mesh_local_config.jsont x
+           | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Mesh_configuration_request_body_config" ~dec ~enc
+           Jsont.json))
 end
 
 module Mesh_configuration_request_body = struct
@@ -213,19 +234,21 @@ module Mesh_configuration_request_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mesh_configuration_request_body"
-      (fun config ha_mode nat_mode -> { config; ha_mode; nat_mode })
-    |> Jsont.Object.mem "config"
-         (Cloudflare_runtime.nullable
-            Mesh_configuration_request_body_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "ha_mode" Mesh_ha_mode.jsont ~enc:(fun (r : t) ->
-        r.ha_mode)
-    |> Jsont.Object.mem "nat_mode" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nat_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mesh_configuration_request_body"
+           (fun config ha_mode nat_mode -> { config; ha_mode; nat_mode })
+        |> Jsont.Object.mem "config"
+             (Cloudflare_runtime.nullable
+                Mesh_configuration_request_body_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "ha_mode" Mesh_ha_mode.jsont ~enc:(fun (r : t) ->
+            r.ha_mode)
+        |> Jsont.Object.mem "nat_mode" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.nat_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ~ha_mode ?nat_mode () =
     { config = Stdlib.Option.map Stdlib.Option.some config; ha_mode; nat_mode }

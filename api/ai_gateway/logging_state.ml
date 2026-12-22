@@ -16,8 +16,10 @@ module Get_result_platform = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_platform" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_platform" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_result = struct
@@ -28,17 +30,19 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun migrated_at migration_available platform ->
-        { migrated_at; migration_available; platform })
-    |> Jsont.Object.mem "migrated_at" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.migrated_at)
-    |> Jsont.Object.mem "migration_available"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.migration_available)
-    |> Jsont.Object.mem "platform" Get_result_platform.jsont
-         ~enc:(fun (r : t) -> r.platform)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun migrated_at migration_available platform ->
+             { migrated_at; migration_available; platform })
+        |> Jsont.Object.mem "migrated_at" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.migrated_at)
+        |> Jsont.Object.mem "migration_available"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.migration_available)
+        |> Jsont.Object.mem "platform" Get_result_platform.jsont
+             ~enc:(fun (r : t) -> r.platform)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?migrated_at ~migration_available ~platform () =
     { migrated_at; migration_available; platform }

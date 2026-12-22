@@ -58,8 +58,10 @@ module Check_regions_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Check_regions_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Check_regions_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Health_sources_item = struct
@@ -78,8 +80,10 @@ module Health_sources_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Health_sources_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Health_sources_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Load_shedding_default_policy = struct
@@ -89,8 +93,10 @@ module Load_shedding_default_policy = struct
   let to_string = function Random -> "random" | Hash -> "hash" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Load_shedding_default_policy" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Load_shedding_default_policy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Load_shedding = struct
@@ -105,48 +111,50 @@ module Load_shedding = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Load_shedding"
-      (fun
-        default_percent
-        default_policy
-        mode
-        scaling_factor
-        session_percent
-        session_policy
-        target_load
-      ->
-        {
-          default_percent;
-          default_policy;
-          mode;
-          scaling_factor;
-          session_percent;
-          session_policy;
-          target_load;
-        })
-    |> Jsont.Object.mem "default_percent" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_percent)
-    |> Jsont.Object.mem "default_policy"
-         (Jsont.option Load_shedding_default_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_policy)
-    |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "scaling_factor" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scaling_factor)
-    |> Jsont.Object.mem "session_percent" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_percent)
-    |> Jsont.Object.mem "session_policy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_policy)
-    |> Jsont.Object.mem "target_load" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_load)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Load_shedding"
+           (fun
+             default_percent
+             default_policy
+             mode
+             scaling_factor
+             session_percent
+             session_policy
+             target_load
+           ->
+             {
+               default_percent;
+               default_policy;
+               mode;
+               scaling_factor;
+               session_percent;
+               session_policy;
+               target_load;
+             })
+        |> Jsont.Object.mem "default_percent" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_percent)
+        |> Jsont.Object.mem "default_policy"
+             (Jsont.option Load_shedding_default_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_policy)
+        |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "scaling_factor" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scaling_factor)
+        |> Jsont.Object.mem "session_percent" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_percent)
+        |> Jsont.Object.mem "session_policy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_policy)
+        |> Jsont.Object.mem "target_load" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_load)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_percent ?default_policy ?mode ?scaling_factor
       ?session_percent ?session_policy ?target_load () =
@@ -165,15 +173,17 @@ module Filter_options = struct
   type t = { disable : bool option option; healthy : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Filter_options" (fun disable healthy ->
-        { disable; healthy })
-    |> Jsont.Object.mem "disable" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable)
-    |> Jsont.Object.mem "healthy" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.healthy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Filter_options" (fun disable healthy ->
+             { disable; healthy })
+        |> Jsont.Object.mem "disable" (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disable)
+        |> Jsont.Object.mem "healthy" (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.healthy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disable ?healthy () =
     {
@@ -189,17 +199,19 @@ module Notification_filter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Notification_filter" (fun origin pool ->
-        { origin; pool })
-    |> Jsont.Object.mem "origin"
-         (Cloudflare_runtime.nullable Filter_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "pool"
-         (Cloudflare_runtime.nullable Filter_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Notification_filter" (fun origin pool ->
+             { origin; pool })
+        |> Jsont.Object.mem "origin"
+             (Cloudflare_runtime.nullable Filter_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "pool"
+             (Cloudflare_runtime.nullable Filter_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?origin ?pool () =
     {
@@ -231,19 +243,23 @@ module Origin_steering_policy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Origin_steering_policy" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Origin_steering_policy" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Origin_steering = struct
   type t = { policy : Origin_steering_policy.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Origin_steering" (fun policy -> { policy })
-    |> Jsont.Object.mem "policy" (Jsont.option Origin_steering_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Origin_steering" (fun policy -> { policy })
+        |> Jsont.Object.mem "policy" (Jsont.option Origin_steering_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?policy () = { policy }
 end
@@ -252,12 +268,14 @@ module Schemas_header = struct
   type t = { host : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schemas_header" (fun host -> { host })
-    |> Jsont.Object.mem "Host"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schemas_header" (fun host -> { host })
+        |> Jsont.Object.mem "Host"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?host () = { host }
 end
@@ -276,58 +294,60 @@ module Origin = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Origin"
-      (fun
-        address
-        disabled_at
-        enabled
-        flatten_cname
-        header
-        name
-        port
-        virtual_network_id
-        weight
-      ->
-        {
-          address;
-          disabled_at;
-          enabled;
-          flatten_cname;
-          header;
-          name;
-          port;
-          virtual_network_id;
-          weight;
-        })
-    |> Jsont.Object.mem "address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "disabled_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled_at)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "flatten_cname" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flatten_cname)
-    |> Jsont.Object.mem "header" (Jsont.option Schemas_header.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.header)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "port" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.port)
-    |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_network_id)
-    |> Jsont.Object.mem "weight" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.weight)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Origin"
+           (fun
+             address
+             disabled_at
+             enabled
+             flatten_cname
+             header
+             name
+             port
+             virtual_network_id
+             weight
+           ->
+             {
+               address;
+               disabled_at;
+               enabled;
+               flatten_cname;
+               header;
+               name;
+               port;
+               virtual_network_id;
+               weight;
+             })
+        |> Jsont.Object.mem "address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.address)
+        |> Jsont.Object.mem "disabled_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled_at)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "flatten_cname" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flatten_cname)
+        |> Jsont.Object.mem "header" (Jsont.option Schemas_header.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.header)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "port" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.port)
+        |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.virtual_network_id)
+        |> Jsont.Object.mem "weight" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.weight)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?address ?disabled_at ?enabled ?flatten_cname ?header ?name ?port
       ?virtual_network_id ?weight () =
@@ -369,120 +389,123 @@ module Pool = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pool"
-      (fun
-        check_regions
-        created_on
-        description
-        disabled_at
-        enabled
-        health_sources
-        id
-        latitude
-        load_shedding
-        longitude
-        minimum_origins
-        modified_on
-        monitor
-        monitor_group
-        name
-        networks
-        notification_email
-        notification_filter
-        origin_steering
-        origins
-      ->
-        {
-          check_regions;
-          created_on;
-          description;
-          disabled_at;
-          enabled;
-          health_sources;
-          id;
-          latitude;
-          load_shedding;
-          longitude;
-          minimum_origins;
-          modified_on;
-          monitor;
-          monitor_group;
-          name;
-          networks;
-          notification_email;
-          notification_filter;
-          origin_steering;
-          origins;
-        })
-    |> Jsont.Object.mem "check_regions"
-         (Jsont.option (Jsont.list Check_regions_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.check_regions)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled_at)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "health_sources"
-         (Jsont.option (Jsont.list Health_sources_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_sources)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "load_shedding" (Jsont.option Load_shedding.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.load_shedding)
-    |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "minimum_origins" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minimum_origins)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "monitor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monitor)
-    |> Jsont.Object.mem "monitor_group" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monitor_group)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.mem "notification_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_email)
-    |> Jsont.Object.mem "notification_filter"
-         (Jsont.option Notification_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_filter)
-    |> Jsont.Object.mem "origin_steering" (Jsont.option Origin_steering.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_steering)
-    |> Jsont.Object.mem "origins"
-         (Jsont.option (Jsont.list Origin.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pool"
+           (fun
+             check_regions
+             created_on
+             description
+             disabled_at
+             enabled
+             health_sources
+             id
+             latitude
+             load_shedding
+             longitude
+             minimum_origins
+             modified_on
+             monitor
+             monitor_group
+             name
+             networks
+             notification_email
+             notification_filter
+             origin_steering
+             origins
+           ->
+             {
+               check_regions;
+               created_on;
+               description;
+               disabled_at;
+               enabled;
+               health_sources;
+               id;
+               latitude;
+               load_shedding;
+               longitude;
+               minimum_origins;
+               modified_on;
+               monitor;
+               monitor_group;
+               name;
+               networks;
+               notification_email;
+               notification_filter;
+               origin_steering;
+               origins;
+             })
+        |> Jsont.Object.mem "check_regions"
+             (Jsont.option (Jsont.list Check_regions_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.check_regions)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "disabled_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled_at)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "health_sources"
+             (Jsont.option (Jsont.list Health_sources_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_sources)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "load_shedding" (Jsont.option Load_shedding.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.load_shedding)
+        |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "minimum_origins" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minimum_origins)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "monitor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monitor)
+        |> Jsont.Object.mem "monitor_group" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monitor_group)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "notification_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_email)
+        |> Jsont.Object.mem "notification_filter"
+             (Jsont.option Notification_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_filter)
+        |> Jsont.Object.mem "origin_steering"
+             (Jsont.option Origin_steering.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_steering)
+        |> Jsont.Object.mem "origins"
+             (Jsont.option (Jsont.list Origin.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origins)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?check_regions ?created_on ?description ?disabled_at ?enabled
       ?health_sources ?id ?latitude ?load_shedding ?longitude ?minimum_origins
@@ -533,98 +556,101 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        check_regions
-        description
-        enabled
-        health_sources
-        latitude
-        load_shedding
-        longitude
-        minimum_origins
-        monitor
-        monitor_group
-        name
-        networks
-        notification_email
-        notification_filter
-        origin_steering
-        origins
-      ->
-        {
-          check_regions;
-          description;
-          enabled;
-          health_sources;
-          latitude;
-          load_shedding;
-          longitude;
-          minimum_origins;
-          monitor;
-          monitor_group;
-          name;
-          networks;
-          notification_email;
-          notification_filter;
-          origin_steering;
-          origins;
-        })
-    |> Jsont.Object.mem "check_regions"
-         (Cloudflare_runtime.nullable (Jsont.list Check_regions_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.check_regions)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "health_sources"
-         (Cloudflare_runtime.nullable (Jsont.list Health_sources_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_sources)
-    |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "load_shedding"
-         (Cloudflare_runtime.nullable Load_shedding.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.load_shedding)
-    |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "minimum_origins" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minimum_origins)
-    |> Jsont.Object.mem "monitor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monitor)
-    |> Jsont.Object.mem "monitor_group" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monitor_group)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.mem "notification_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_email)
-    |> Jsont.Object.mem "notification_filter"
-         (Cloudflare_runtime.nullable Notification_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_filter)
-    |> Jsont.Object.mem "origin_steering"
-         (Cloudflare_runtime.nullable Origin_steering.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_steering)
-    |> Jsont.Object.mem "origins"
-         (Cloudflare_runtime.lenient [] (Jsont.list Origin.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             check_regions
+             description
+             enabled
+             health_sources
+             latitude
+             load_shedding
+             longitude
+             minimum_origins
+             monitor
+             monitor_group
+             name
+             networks
+             notification_email
+             notification_filter
+             origin_steering
+             origins
+           ->
+             {
+               check_regions;
+               description;
+               enabled;
+               health_sources;
+               latitude;
+               load_shedding;
+               longitude;
+               minimum_origins;
+               monitor;
+               monitor_group;
+               name;
+               networks;
+               notification_email;
+               notification_filter;
+               origin_steering;
+               origins;
+             })
+        |> Jsont.Object.mem "check_regions"
+             (Cloudflare_runtime.nullable (Jsont.list Check_regions_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.check_regions)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "health_sources"
+             (Cloudflare_runtime.nullable
+                (Jsont.list Health_sources_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_sources)
+        |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "load_shedding"
+             (Cloudflare_runtime.nullable Load_shedding.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.load_shedding)
+        |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "minimum_origins" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minimum_origins)
+        |> Jsont.Object.mem "monitor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monitor)
+        |> Jsont.Object.mem "monitor_group" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monitor_group)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "notification_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_email)
+        |> Jsont.Object.mem "notification_filter"
+             (Cloudflare_runtime.nullable Notification_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_filter)
+        |> Jsont.Object.mem "origin_steering"
+             (Cloudflare_runtime.nullable Origin_steering.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_steering)
+        |> Jsont.Object.mem "origins"
+             (Cloudflare_runtime.lenient [] (Jsont.list Origin.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.origins)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?check_regions ?description ?enabled ?health_sources ?latitude
       ?load_shedding ?longitude ?minimum_origins ?monitor ?monitor_group ~name
@@ -655,12 +681,14 @@ module Bulk_edit_body = struct
   type t = { notification_email : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_edit_body" (fun notification_email ->
-        { notification_email })
-    |> Jsont.Object.mem "notification_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_edit_body" (fun notification_email ->
+             { notification_email })
+        |> Jsont.Object.mem "notification_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?notification_email () = { notification_email }
 end
@@ -687,104 +715,107 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun
-        check_regions
-        description
-        disabled_at
-        enabled
-        health_sources
-        latitude
-        load_shedding
-        longitude
-        minimum_origins
-        monitor
-        monitor_group
-        name
-        networks
-        notification_email
-        notification_filter
-        origin_steering
-        origins
-      ->
-        {
-          check_regions;
-          description;
-          disabled_at;
-          enabled;
-          health_sources;
-          latitude;
-          load_shedding;
-          longitude;
-          minimum_origins;
-          monitor;
-          monitor_group;
-          name;
-          networks;
-          notification_email;
-          notification_filter;
-          origin_steering;
-          origins;
-        })
-    |> Jsont.Object.mem "check_regions"
-         (Cloudflare_runtime.nullable (Jsont.list Check_regions_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.check_regions)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled_at)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "health_sources"
-         (Cloudflare_runtime.nullable (Jsont.list Health_sources_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_sources)
-    |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "load_shedding"
-         (Cloudflare_runtime.nullable Load_shedding.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.load_shedding)
-    |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "minimum_origins" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minimum_origins)
-    |> Jsont.Object.mem "monitor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monitor)
-    |> Jsont.Object.mem "monitor_group" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monitor_group)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.mem "notification_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_email)
-    |> Jsont.Object.mem "notification_filter"
-         (Cloudflare_runtime.nullable Notification_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_filter)
-    |> Jsont.Object.mem "origin_steering"
-         (Cloudflare_runtime.nullable Origin_steering.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_steering)
-    |> Jsont.Object.mem "origins"
-         (Cloudflare_runtime.lenient [] (Jsont.list Origin.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun
+             check_regions
+             description
+             disabled_at
+             enabled
+             health_sources
+             latitude
+             load_shedding
+             longitude
+             minimum_origins
+             monitor
+             monitor_group
+             name
+             networks
+             notification_email
+             notification_filter
+             origin_steering
+             origins
+           ->
+             {
+               check_regions;
+               description;
+               disabled_at;
+               enabled;
+               health_sources;
+               latitude;
+               load_shedding;
+               longitude;
+               minimum_origins;
+               monitor;
+               monitor_group;
+               name;
+               networks;
+               notification_email;
+               notification_filter;
+               origin_steering;
+               origins;
+             })
+        |> Jsont.Object.mem "check_regions"
+             (Cloudflare_runtime.nullable (Jsont.list Check_regions_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.check_regions)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "disabled_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled_at)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "health_sources"
+             (Cloudflare_runtime.nullable
+                (Jsont.list Health_sources_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_sources)
+        |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "load_shedding"
+             (Cloudflare_runtime.nullable Load_shedding.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.load_shedding)
+        |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "minimum_origins" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minimum_origins)
+        |> Jsont.Object.mem "monitor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monitor)
+        |> Jsont.Object.mem "monitor_group" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monitor_group)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "notification_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_email)
+        |> Jsont.Object.mem "notification_filter"
+             (Cloudflare_runtime.nullable Notification_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_filter)
+        |> Jsont.Object.mem "origin_steering"
+             (Cloudflare_runtime.nullable Origin_steering.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_steering)
+        |> Jsont.Object.mem "origins"
+             (Cloudflare_runtime.lenient [] (Jsont.list Origin.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.origins)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?check_regions ?description ?disabled_at ?enabled ?health_sources
       ?latitude ?load_shedding ?longitude ?minimum_origins ?monitor
@@ -834,105 +865,108 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body"
-      (fun
-        check_regions
-        description
-        disabled_at
-        enabled
-        health_sources
-        latitude
-        load_shedding
-        longitude
-        minimum_origins
-        monitor
-        monitor_group
-        name
-        networks
-        notification_email
-        notification_filter
-        origin_steering
-        origins
-      ->
-        {
-          check_regions;
-          description;
-          disabled_at;
-          enabled;
-          health_sources;
-          latitude;
-          load_shedding;
-          longitude;
-          minimum_origins;
-          monitor;
-          monitor_group;
-          name;
-          networks;
-          notification_email;
-          notification_filter;
-          origin_steering;
-          origins;
-        })
-    |> Jsont.Object.mem "check_regions"
-         (Cloudflare_runtime.nullable (Jsont.list Check_regions_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.check_regions)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled_at)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "health_sources"
-         (Cloudflare_runtime.nullable (Jsont.list Health_sources_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_sources)
-    |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "load_shedding"
-         (Cloudflare_runtime.nullable Load_shedding.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.load_shedding)
-    |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "minimum_origins" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minimum_origins)
-    |> Jsont.Object.mem "monitor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monitor)
-    |> Jsont.Object.mem "monitor_group" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.monitor_group)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.mem "notification_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_email)
-    |> Jsont.Object.mem "notification_filter"
-         (Cloudflare_runtime.nullable Notification_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_filter)
-    |> Jsont.Object.mem "origin_steering"
-         (Cloudflare_runtime.nullable Origin_steering.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_steering)
-    |> Jsont.Object.mem "origins"
-         (Jsont.option (Jsont.list Origin.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body"
+           (fun
+             check_regions
+             description
+             disabled_at
+             enabled
+             health_sources
+             latitude
+             load_shedding
+             longitude
+             minimum_origins
+             monitor
+             monitor_group
+             name
+             networks
+             notification_email
+             notification_filter
+             origin_steering
+             origins
+           ->
+             {
+               check_regions;
+               description;
+               disabled_at;
+               enabled;
+               health_sources;
+               latitude;
+               load_shedding;
+               longitude;
+               minimum_origins;
+               monitor;
+               monitor_group;
+               name;
+               networks;
+               notification_email;
+               notification_filter;
+               origin_steering;
+               origins;
+             })
+        |> Jsont.Object.mem "check_regions"
+             (Cloudflare_runtime.nullable (Jsont.list Check_regions_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.check_regions)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "disabled_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled_at)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "health_sources"
+             (Cloudflare_runtime.nullable
+                (Jsont.list Health_sources_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_sources)
+        |> Jsont.Object.mem "latitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "load_shedding"
+             (Cloudflare_runtime.nullable Load_shedding.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.load_shedding)
+        |> Jsont.Object.mem "longitude" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "minimum_origins" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minimum_origins)
+        |> Jsont.Object.mem "monitor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monitor)
+        |> Jsont.Object.mem "monitor_group" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.monitor_group)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "notification_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_email)
+        |> Jsont.Object.mem "notification_filter"
+             (Cloudflare_runtime.nullable Notification_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_filter)
+        |> Jsont.Object.mem "origin_steering"
+             (Cloudflare_runtime.nullable Origin_steering.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_steering)
+        |> Jsont.Object.mem "origins"
+             (Jsont.option (Jsont.list Origin.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origins)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?check_regions ?description ?disabled_at ?enabled ?health_sources
       ?latitude ?load_shedding ?longitude ?minimum_origins ?monitor
@@ -964,11 +998,13 @@ module Delete_result = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end

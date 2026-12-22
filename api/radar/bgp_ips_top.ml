@@ -6,15 +6,17 @@ module Ases_result_asns_item = struct
   type t = { asn : int; v4_24s : int; v6_48s : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ases_result_asns_item" (fun asn v4_24s v6_48s ->
-        { asn; v4_24s; v6_48s })
-    |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "v4_24s" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.v4_24s)
-    |> Jsont.Object.mem "v6_48s" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.v6_48s)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ases_result_asns_item"
+           (fun asn v4_24s v6_48s -> { asn; v4_24s; v6_48s })
+        |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "v4_24s" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.v4_24s)
+        |> Jsont.Object.mem "v6_48s" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.v6_48s)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asn ~v4_24s ~v6_48s () = { asn; v4_24s; v6_48s }
 end
@@ -28,22 +30,26 @@ module Ases_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ases_result" (fun anchor_ts asns country metric ->
-        { anchor_ts; asns; country; metric })
-    |> Jsont.Object.mem "anchorTs"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.anchor_ts)
-    |> Jsont.Object.mem "asns"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ases_result_asns_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.asns)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "metric" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.metric)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ases_result"
+           (fun anchor_ts asns country metric ->
+             { anchor_ts; asns; country; metric })
+        |> Jsont.Object.mem "anchorTs"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.anchor_ts)
+        |> Jsont.Object.mem "asns"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ases_result_asns_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.asns)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "metric"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.metric)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?anchor_ts ~asns ?country ~metric () =
     { anchor_ts; asns; country; metric }
@@ -63,7 +69,10 @@ module Ases_metric = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ases_metric" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ases_metric" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Ases_format = struct
@@ -73,7 +82,10 @@ module Ases_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ases_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ases_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let ases ?date ?limit ?metric ?country ?format () =

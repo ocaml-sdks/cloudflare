@@ -18,7 +18,10 @@ module Caption_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Caption_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Caption_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Captions = struct
@@ -30,21 +33,24 @@ module Captions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Captions" (fun generated label language status ->
-        { generated; label; language; status })
-    |> Jsont.Object.mem "generated" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.generated)
-    |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "status" (Jsont.option Caption_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Captions"
+           (fun generated label language status ->
+             { generated; label; language; status })
+        |> Jsont.Object.mem "generated" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.generated)
+        |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.language)
+        |> Jsont.Object.mem "status" (Jsont.option Caption_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?generated ?label ?language ?status () =
     { generated; label; language; status }

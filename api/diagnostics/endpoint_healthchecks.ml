@@ -11,19 +11,23 @@ module Endpoint_health_check_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Endpoint_health_check_response"
-      (fun check_type endpoint name id -> { check_type; endpoint; name; id })
-    |> Jsont.Object.mem "check_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.check_type)
-    |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Endpoint_health_check_response"
+           (fun check_type endpoint name id ->
+             { check_type; endpoint; name; id })
+        |> Jsont.Object.mem "check_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.check_type)
+        |> Jsont.Object.mem "endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~endpoint ?name ~id () = { check_type = "icmp"; endpoint; name; id }
 end
@@ -32,17 +36,20 @@ module Endpoint_health_check = struct
   type t = { check_type : string; endpoint : string; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Endpoint_health_check"
-      (fun check_type endpoint name -> { check_type; endpoint; name })
-    |> Jsont.Object.mem "check_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.check_type)
-    |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Endpoint_health_check"
+           (fun check_type endpoint name -> { check_type; endpoint; name })
+        |> Jsont.Object.mem "check_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.check_type)
+        |> Jsont.Object.mem "endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~endpoint ?name () = { check_type = "icmp"; endpoint; name }
 end

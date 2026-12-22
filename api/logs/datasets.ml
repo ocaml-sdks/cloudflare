@@ -16,8 +16,10 @@ module Dataset_summary_object_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dataset_summary_object_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dataset_summary_object_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Dataset_summary = struct
@@ -33,50 +35,55 @@ module Dataset_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dataset_summary"
-      (fun
-        created_at
-        dataset
-        dataset_id
-        deletion_protection
-        enabled
-        object_id
-        object_type
-        updated_at
-      ->
-        {
-          created_at;
-          dataset;
-          dataset_id;
-          deletion_protection;
-          enabled;
-          object_id;
-          object_type;
-          updated_at;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dataset" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset)
-    |> Jsont.Object.mem "dataset_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "deletion_protection"
-         (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
-         ~enc:(fun (r : t) -> r.deletion_protection)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "object_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_id)
-    |> Jsont.Object.mem "object_type" Dataset_summary_object_type.jsont
-         ~enc:(fun (r : t) -> r.object_type)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dataset_summary"
+           (fun
+             created_at
+             dataset
+             dataset_id
+             deletion_protection
+             enabled
+             object_id
+             object_type
+             updated_at
+           ->
+             {
+               created_at;
+               dataset;
+               dataset_id;
+               deletion_protection;
+               enabled;
+               object_id;
+               object_type;
+               updated_at;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "dataset"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.dataset)
+        |> Jsont.Object.mem "dataset_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.mem "deletion_protection"
+             (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.deletion_protection)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "object_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.object_id)
+        |> Jsont.Object.mem "object_type" Dataset_summary_object_type.jsont
+             ~enc:(fun (r : t) -> r.object_type)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~dataset ?(dataset_id = "") ?(deletion_protection = true)
       ?(enabled = true) ?(object_id = "") ~object_type ?updated_at () =
@@ -106,19 +113,26 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Log_field = struct
   type t = { enabled : bool; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Log_field" (fun enabled name -> { enabled; name })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Log_field" (fun enabled name ->
+             { enabled; name })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~name () = { enabled; name }
 end
@@ -132,22 +146,25 @@ module Create_dataset_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_dataset_request"
-      (fun dataset fields filter filter_attack_traffic ->
-        { dataset; fields; filter; filter_attack_traffic })
-    |> Jsont.Object.mem "dataset" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset)
-    |> Jsont.Object.mem "fields"
-         (Jsont.option (Jsont.list Log_field.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_attack_traffic)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_dataset_request"
+           (fun dataset fields filter filter_attack_traffic ->
+             { dataset; fields; filter; filter_attack_traffic })
+        |> Jsont.Object.mem "dataset"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.dataset)
+        |> Jsont.Object.mem "fields"
+             (Jsont.option (Jsont.list Log_field.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_attack_traffic)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset ?fields ?filter ?filter_attack_traffic () =
     { dataset; fields; filter; filter_attack_traffic }
@@ -169,66 +186,71 @@ module Dataset_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dataset_response"
-      (fun
-        created_at
-        dataset
-        dataset_id
-        deletion_protection
-        enabled
-        object_id
-        object_type
-        updated_at
-        fields
-        filter
-        filter_attack_traffic
-      ->
-        {
-          created_at;
-          dataset;
-          dataset_id;
-          deletion_protection;
-          enabled;
-          object_id;
-          object_type;
-          updated_at;
-          fields;
-          filter;
-          filter_attack_traffic;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dataset" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset)
-    |> Jsont.Object.mem "dataset_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "deletion_protection"
-         (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
-         ~enc:(fun (r : t) -> r.deletion_protection)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "object_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_id)
-    |> Jsont.Object.mem "object_type" Dataset_summary_object_type.jsont
-         ~enc:(fun (r : t) -> r.object_type)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "fields"
-         (Cloudflare_runtime.lenient [] (Jsont.list Log_field.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_attack_traffic)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dataset_response"
+           (fun
+             created_at
+             dataset
+             dataset_id
+             deletion_protection
+             enabled
+             object_id
+             object_type
+             updated_at
+             fields
+             filter
+             filter_attack_traffic
+           ->
+             {
+               created_at;
+               dataset;
+               dataset_id;
+               deletion_protection;
+               enabled;
+               object_id;
+               object_type;
+               updated_at;
+               fields;
+               filter;
+               filter_attack_traffic;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "dataset"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.dataset)
+        |> Jsont.Object.mem "dataset_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.mem "deletion_protection"
+             (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.deletion_protection)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "object_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.object_id)
+        |> Jsont.Object.mem "object_type" Dataset_summary_object_type.jsont
+             ~enc:(fun (r : t) -> r.object_type)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "fields"
+             (Cloudflare_runtime.lenient [] (Jsont.list Log_field.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_attack_traffic)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~dataset ?(dataset_id = "") ?(deletion_protection = true)
       ?(enabled = true) ?(object_id = "") ~object_type ?updated_at ~fields
@@ -262,8 +284,10 @@ module Available_destination_object_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Available_destination_object_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Available_destination_object_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Available_destination_schema = struct
@@ -274,19 +298,21 @@ module Available_destination_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Available_destination_schema"
-      (fun properties required type_ -> { properties; required; type_ })
-    |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "required"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Available_destination_schema"
+           (fun properties required type_ -> { properties; required; type_ })
+        |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "required"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.required)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?properties ?required ?type_ () = { properties; required; type_ }
 end
@@ -300,19 +326,23 @@ module Available_destination = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Available_destination"
-      (fun dataset object_type schema timestamp_field ->
-        { dataset; object_type; schema; timestamp_field })
-    |> Jsont.Object.mem "dataset" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset)
-    |> Jsont.Object.mem "object_type" Available_destination_object_type.jsont
-         ~enc:(fun (r : t) -> r.object_type)
-    |> Jsont.Object.mem "schema" Available_destination_schema.jsont
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "timestamp_field"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.timestamp_field)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Available_destination"
+           (fun dataset object_type schema timestamp_field ->
+             { dataset; object_type; schema; timestamp_field })
+        |> Jsont.Object.mem "dataset"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.dataset)
+        |> Jsont.Object.mem "object_type"
+             Available_destination_object_type.jsont ~enc:(fun (r : t) ->
+               r.object_type)
+        |> Jsont.Object.mem "schema" Available_destination_schema.jsont
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.mem "timestamp_field"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.timestamp_field)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset ~object_type ~schema ~timestamp_field () =
     { dataset; object_type; schema; timestamp_field }
@@ -328,25 +358,35 @@ module Update_dataset_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_dataset_request"
-      (fun deletion_protection enabled fields filter filter_attack_traffic ->
-        { deletion_protection; enabled; fields; filter; filter_attack_traffic })
-    |> Jsont.Object.mem "deletion_protection" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deletion_protection)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "fields"
-         (Jsont.option (Jsont.list Log_field.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "filter" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_attack_traffic)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_dataset_request"
+           (fun
+             deletion_protection enabled fields filter filter_attack_traffic ->
+             {
+               deletion_protection;
+               enabled;
+               fields;
+               filter;
+               filter_attack_traffic;
+             })
+        |> Jsont.Object.mem "deletion_protection" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deletion_protection)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "fields"
+             (Jsont.option (Jsont.list Log_field.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "filter" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_attack_traffic)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?deletion_protection ~enabled ?fields ?filter ?filter_attack_traffic
       () =

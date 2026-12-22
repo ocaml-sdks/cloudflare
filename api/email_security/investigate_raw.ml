@@ -6,10 +6,12 @@ module Message_raw = struct
   type t = { raw : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_raw" (fun raw -> { raw })
-    |> Jsont.Object.mem "raw" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.raw)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_raw" (fun raw -> { raw })
+        |> Jsont.Object.mem "raw" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.raw)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~raw () = { raw }
 end

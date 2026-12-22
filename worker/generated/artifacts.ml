@@ -9,8 +9,10 @@ module Create_token_scope = struct
   let to_string = function Write -> "write" | Read -> "read" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_token_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_token_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_token_result_scope = struct
@@ -20,8 +22,10 @@ module Create_token_result_scope = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_token_result_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_token_result_scope" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_token_result = struct
@@ -33,18 +37,22 @@ module Create_token_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_token_result"
-      (fun id plaintext scope expires_at ->
-        { id; plaintext; scope; expires_at })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "plaintext" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.plaintext)
-    |> Jsont.Object.mem "scope" Create_token_result_scope.jsont
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "expiresAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_token_result"
+           (fun id plaintext scope expires_at ->
+             { id; plaintext; scope; expires_at })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "plaintext"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.plaintext)
+        |> Jsont.Object.mem "scope" Create_token_result_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "expiresAt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~plaintext ~scope ~expires_at () =
     { id; plaintext; scope; expires_at }
@@ -66,8 +74,10 @@ module Token_info_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Token_info_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Token_info_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Token_info = struct
@@ -80,20 +90,24 @@ module Token_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Token_info"
-      (fun id scope state created_at expires_at ->
-        { id; scope; state; created_at; expires_at })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "scope" Create_token_result_scope.jsont
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "state" Token_info_state.jsont ~enc:(fun (r : t) ->
-        r.state)
-    |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expiresAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Token_info"
+           (fun id scope state created_at expires_at ->
+             { id; scope; state; created_at; expires_at })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "scope" Create_token_result_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "state" Token_info_state.jsont ~enc:(fun (r : t) ->
+            r.state)
+        |> Jsont.Object.mem "createdAt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "expiresAt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~scope ~state ~created_at ~expires_at () =
     { id; scope; state; created_at; expires_at }
@@ -103,15 +117,17 @@ module Token_list_result = struct
   type t = { tokens : Token_info.t list; total : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Token_list_result" (fun tokens total ->
-        { tokens; total })
-    |> Jsont.Object.mem "tokens"
-         (Cloudflare_runtime.lenient [] (Jsont.list Token_info.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tokens)
-    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Token_list_result" (fun tokens total ->
+             { tokens; total })
+        |> Jsont.Object.mem "tokens"
+             (Cloudflare_runtime.lenient [] (Jsont.list Token_info.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tokens)
+        |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tokens ~total () = { tokens; total }
 end
@@ -131,53 +147,59 @@ module Repo_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repo_info"
-      (fun
-        id
-        name
-        description
-        default_branch
-        created_at
-        updated_at
-        last_push_at
-        source
-        read_only
-        remote
-      ->
-        {
-          id;
-          name;
-          description;
-          default_branch;
-          created_at;
-          updated_at;
-          last_push_at;
-          source;
-          read_only;
-          remote;
-        })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "defaultBranch"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.default_branch)
-    |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "lastPushAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_push_at)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "readOnly" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "remote" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.remote)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repo_info"
+           (fun
+             id
+             name
+             description
+             default_branch
+             created_at
+             updated_at
+             last_push_at
+             source
+             read_only
+             remote
+           ->
+             {
+               id;
+               name;
+               description;
+               default_branch;
+               created_at;
+               updated_at;
+               last_push_at;
+               source;
+               read_only;
+               remote;
+             })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "defaultBranch"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.default_branch)
+        |> Jsont.Object.mem "createdAt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updatedAt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "lastPushAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_push_at)
+        |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "readOnly"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "remote"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.remote)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ?description ~default_branch ~created_at ~updated_at
       ?last_push_at ?source ~read_only ~remote () =
@@ -215,7 +237,10 @@ module Tree_entry_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tree_entry_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tree_entry_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Tree_entry = struct
@@ -227,17 +252,19 @@ module Tree_entry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tree_entry" (fun name mode hash type_ ->
-        { name; mode; hash; type_ })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
-    |> Jsont.Object.mem "type" Tree_entry_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tree_entry" (fun name mode hash type_ ->
+             { name; mode; hash; type_ })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
+        |> Jsont.Object.mem "type" Tree_entry_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~mode ~hash ~type_ () = { name; mode; hash; type_ }
 end
@@ -246,13 +273,15 @@ module Commit_metadata_author = struct
   type t = { name : string; email : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit_metadata_author" (fun name email ->
-        { name; email })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit_metadata_author" (fun name email ->
+             { name; email })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~email () = { name; email }
 end
@@ -261,13 +290,15 @@ module Commit_metadata_committer = struct
   type t = { name : string; email : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit_metadata_committer" (fun name email ->
-        { name; email })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit_metadata_committer" (fun name email ->
+             { name; email })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~email () = { name; email }
 end
@@ -285,48 +316,52 @@ module Commit_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit_metadata"
-      (fun
-        hash
-        tree_hash
-        message
-        author
-        committer
-        parents
-        authored_at
-        committed_at
-      ->
-        {
-          hash;
-          tree_hash;
-          message;
-          author;
-          committer;
-          parents;
-          authored_at;
-          committed_at;
-        })
-    |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
-    |> Jsont.Object.mem "treeHash" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tree_hash)
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "author" Commit_metadata_author.jsont
-         ~enc:(fun (r : t) -> r.author)
-    |> Jsont.Object.mem "committer" Commit_metadata_committer.jsont
-         ~enc:(fun (r : t) -> r.committer)
-    |> Jsont.Object.mem "parents"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.parents)
-    |> Jsont.Object.mem "authoredAt"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.authored_at)
-    |> Jsont.Object.mem "committedAt"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.committed_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit_metadata"
+           (fun
+             hash
+             tree_hash
+             message
+             author
+             committer
+             parents
+             authored_at
+             committed_at
+           ->
+             {
+               hash;
+               tree_hash;
+               message;
+               author;
+               committer;
+               parents;
+               authored_at;
+               committed_at;
+             })
+        |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
+        |> Jsont.Object.mem "treeHash"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tree_hash)
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "author" Commit_metadata_author.jsont
+             ~enc:(fun (r : t) -> r.author)
+        |> Jsont.Object.mem "committer" Commit_metadata_committer.jsont
+             ~enc:(fun (r : t) -> r.committer)
+        |> Jsont.Object.mem "parents"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.parents)
+        |> Jsont.Object.mem "authoredAt"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.authored_at)
+        |> Jsont.Object.mem "committedAt"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.committed_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hash ~tree_hash ~message ~author ~committer ~parents ~authored_at
       ~committed_at () =
@@ -346,12 +381,14 @@ module Read_file_args = struct
   type t = { ref : string; path : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Read_file_args" (fun ref path -> { ref; path })
-    |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Read_file_args" (fun ref path -> { ref; path })
+        |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ref ~path () = { ref; path }
 end
@@ -360,18 +397,20 @@ module Log_opts = struct
   type t = { ref : string option; limit : float option; offset : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Log_opts" (fun ref limit offset ->
-        { ref; limit; offset })
-    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "offset" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.offset)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Log_opts" (fun ref limit offset ->
+             { ref; limit; offset })
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "offset" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.offset)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ref ?limit ?offset () = { ref; limit; offset }
 end
@@ -384,19 +423,21 @@ module Fork_opts = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Fork_opts"
-      (fun description read_only default_branch_only ->
-        { description; read_only; default_branch_only })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "readOnly" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "defaultBranchOnly" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_branch_only)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Fork_opts"
+           (fun description read_only default_branch_only ->
+             { description; read_only; default_branch_only })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "readOnly" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "defaultBranchOnly" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_branch_only)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?read_only ?default_branch_only () =
     { description; read_only; default_branch_only }
@@ -413,23 +454,26 @@ module Create_repo_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_repo_result"
-      (fun id name description default_branch remote token ->
-        { id; name; description; default_branch; remote; token })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "defaultBranch"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.default_branch)
-    |> Jsont.Object.mem "remote" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.remote)
-    |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_repo_result"
+           (fun id name description default_branch remote token ->
+             { id; name; description; default_branch; remote; token })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "defaultBranch"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.default_branch)
+        |> Jsont.Object.mem "remote"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.remote)
+        |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ?description ~default_branch ~remote ~token () =
     { id; name; description; default_branch; remote; token }
@@ -443,19 +487,21 @@ module Create_opts = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_opts"
-      (fun read_only description set_default_branch ->
-        { read_only; description; set_default_branch })
-    |> Jsont.Object.mem "readOnly" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "setDefaultBranch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.set_default_branch)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_opts"
+           (fun read_only description set_default_branch ->
+             { read_only; description; set_default_branch })
+        |> Jsont.Object.mem "readOnly" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "setDefaultBranch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.set_default_branch)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?read_only ?description ?set_default_branch () =
     { read_only; description; set_default_branch }
@@ -465,17 +511,19 @@ module Import_params_source = struct
   type t = { url : string; branch : string option; depth : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Import_params_source" (fun url branch depth ->
-        { url; branch; depth })
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "depth" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.depth)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Import_params_source" (fun url branch depth ->
+             { url; branch; depth })
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "depth" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.depth)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ?branch ?depth () = { url; branch; depth }
 end
@@ -484,15 +532,17 @@ module Import_params_target_opts = struct
   type t = { description : string option; read_only : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Import_params_target_opts"
-      (fun description read_only -> { description; read_only })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "readOnly" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Import_params_target_opts"
+           (fun description read_only -> { description; read_only })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "readOnly" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?read_only () = { description; read_only }
 end
@@ -501,14 +551,17 @@ module Import_params_target = struct
   type t = { name : string; opts : Import_params_target_opts.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Import_params_target" (fun name opts ->
-        { name; opts })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "opts" (Jsont.option Import_params_target_opts.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.opts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Import_params_target" (fun name opts ->
+             { name; opts })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "opts"
+             (Jsont.option Import_params_target_opts.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.opts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?opts () = { name; opts }
 end
@@ -517,13 +570,15 @@ module Import_params = struct
   type t = { source : Import_params_source.t; target : Import_params_target.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Import_params" (fun source target ->
-        { source; target })
-    |> Jsont.Object.mem "source" Import_params_source.jsont ~enc:(fun (r : t) ->
-        r.source)
-    |> Jsont.Object.mem "target" Import_params_target.jsont ~enc:(fun (r : t) ->
-        r.target)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Import_params" (fun source target ->
+             { source; target })
+        |> Jsont.Object.mem "source" Import_params_source.jsont
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "target" Import_params_target.jsont
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~source ~target () = { source; target }
 end
@@ -532,14 +587,17 @@ module List_opts = struct
   type t = { limit : float option; cursor : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_opts" (fun limit cursor -> { limit; cursor })
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_opts" (fun limit cursor ->
+             { limit; cursor })
+        |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?limit ?cursor () = { limit; cursor }
 end
@@ -558,49 +616,54 @@ module Repo_list_result_repos_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repo_list_result_repos_item"
-      (fun
-        id
-        name
-        description
-        default_branch
-        created_at
-        updated_at
-        last_push_at
-        source
-        read_only
-      ->
-        {
-          id;
-          name;
-          description;
-          default_branch;
-          created_at;
-          updated_at;
-          last_push_at;
-          source;
-          read_only;
-        })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "defaultBranch"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.default_branch)
-    |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "lastPushAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_push_at)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "readOnly" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.read_only)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repo_list_result_repos_item"
+           (fun
+             id
+             name
+             description
+             default_branch
+             created_at
+             updated_at
+             last_push_at
+             source
+             read_only
+           ->
+             {
+               id;
+               name;
+               description;
+               default_branch;
+               created_at;
+               updated_at;
+               last_push_at;
+               source;
+               read_only;
+             })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "defaultBranch"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.default_branch)
+        |> Jsont.Object.mem "createdAt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updatedAt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "lastPushAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_push_at)
+        |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "readOnly"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.read_only)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ?description ~default_branch ~created_at ~updated_at
       ?last_push_at ?source ~read_only () =
@@ -625,19 +688,21 @@ module Repo_list_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repo_list_result" (fun repos total cursor ->
-        { repos; total; cursor })
-    |> Jsont.Object.mem "repos"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Repo_list_result_repos_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.repos)
-    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repo_list_result" (fun repos total cursor ->
+             { repos; total; cursor })
+        |> Jsont.Object.mem "repos"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Repo_list_result_repos_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.repos)
+        |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~repos ~total ?cursor () = { repos; total; cursor }
 end

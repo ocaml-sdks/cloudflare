@@ -28,8 +28,10 @@ module Mailbox_destination = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Mailbox_destination" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Mailbox_destination" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Disposition_label = struct
@@ -73,8 +75,10 @@ module Disposition_label = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Disposition_label" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Disposition_label" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -84,16 +88,18 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun destination expected_disposition ->
-        { destination; expected_disposition })
-    |> Jsont.Object.mem "destination" Mailbox_destination.jsont
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "expected_disposition"
-         (Cloudflare_runtime.nullable Disposition_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expected_disposition)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun destination expected_disposition ->
+             { destination; expected_disposition })
+        |> Jsont.Object.mem "destination" Mailbox_destination.jsont
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "expected_disposition"
+             (Cloudflare_runtime.nullable Disposition_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expected_disposition)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination ?expected_disposition () =
     {
@@ -117,58 +123,61 @@ module Move_response_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Move_response_item"
-      (fun
-        completed_at
-        completed_timestamp
-        destination
-        item_count
-        message_id
-        operation
-        recipient
-        status
-        success
-      ->
-        {
-          completed_at;
-          completed_timestamp;
-          destination;
-          item_count;
-          message_id;
-          operation;
-          recipient;
-          status;
-          success;
-        })
-    |> Jsont.Object.mem "completed_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.mem "completed_timestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_timestamp)
-    |> Jsont.Object.mem "destination" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "item_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.item_count)
-    |> Jsont.Object.mem "message_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message_id)
-    |> Jsont.Object.mem "operation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.operation)
-    |> Jsont.Object.mem "recipient" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recipient)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Move_response_item"
+           (fun
+             completed_at
+             completed_timestamp
+             destination
+             item_count
+             message_id
+             operation
+             recipient
+             status
+             success
+           ->
+             {
+               completed_at;
+               completed_timestamp;
+               destination;
+               item_count;
+               message_id;
+               operation;
+               recipient;
+               status;
+               success;
+             })
+        |> Jsont.Object.mem "completed_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_at)
+        |> Jsont.Object.mem "completed_timestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_timestamp)
+        |> Jsont.Object.mem "destination" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "item_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.item_count)
+        |> Jsont.Object.mem "message_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message_id)
+        |> Jsont.Object.mem "operation" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.operation)
+        |> Jsont.Object.mem "recipient" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recipient)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?completed_at ?completed_timestamp ?destination ?item_count
       ?message_id ?operation ?recipient ?status ~success () =

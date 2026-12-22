@@ -103,8 +103,10 @@ module Pir_organization_type_sectors_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_organization_type_sectors_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_organization_type_sectors_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pir_organization_type_suggested_protected_targets_item = struct
@@ -139,8 +141,11 @@ module Pir_organization_type_suggested_protected_targets_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_organization_type_suggested_protected_targets_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Pir_organization_type_suggested_protected_targets_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Pir_organization_type = struct
@@ -154,28 +159,30 @@ module Pir_organization_type = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_organization_type"
-      (fun description id label sectors suggested_protected_targets ->
-        { description; id; label; sectors; suggested_protected_targets })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "sectors"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_organization_type_sectors_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.sectors)
-    |> Jsont.Object.mem "suggested_protected_targets"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Pir_organization_type_suggested_protected_targets_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.suggested_protected_targets)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_organization_type"
+           (fun description id label sectors suggested_protected_targets ->
+             { description; id; label; sectors; suggested_protected_targets })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "sectors"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_organization_type_sectors_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.sectors)
+        |> Jsont.Object.mem "suggested_protected_targets"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Pir_organization_type_suggested_protected_targets_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.suggested_protected_targets)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~id ~label ~sectors ~suggested_protected_targets () =
     { description; id; label; sectors; suggested_protected_targets }
@@ -185,12 +192,15 @@ module Pir_topic_family = struct
   type t = { id : string; label : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_topic_family" (fun id label -> { id; label })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_topic_family" (fun id label ->
+             { id; label })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~label () = { id; label }
 end
@@ -239,8 +249,10 @@ module Pir_topic_actor_types_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_topic_actor_types_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_topic_actor_types_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pir_topic_coverage_notes_item_source = struct
@@ -257,21 +269,26 @@ module Pir_topic_coverage_notes_item_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_topic_coverage_notes_item_source" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_topic_coverage_notes_item_source" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pir_topic_coverage_notes_item = struct
   type t = { message : string; source : Pir_topic_coverage_notes_item_source.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_topic_coverage_notes_item"
-      (fun message source -> { message; source })
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "source" Pir_topic_coverage_notes_item_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_topic_coverage_notes_item"
+           (fun message source -> { message; source })
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "source" Pir_topic_coverage_notes_item_source.jsont
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ~source () = { message; source }
 end
@@ -280,14 +297,16 @@ module Pir_topic_event_rules_item = struct
   type t = { explanation : string; id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_topic_event_rules_item" (fun explanation id ->
-        { explanation; id })
-    |> Jsont.Object.mem "explanation"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.explanation)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_topic_event_rules_item"
+           (fun explanation id -> { explanation; id })
+        |> Jsont.Object.mem "explanation"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.explanation)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~explanation ~id () = { explanation; id }
 end
@@ -324,8 +343,10 @@ module Pir_topic_motivations_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_topic_motivations_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_topic_motivations_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pir_topic_profile_context_item = struct
@@ -342,8 +363,10 @@ module Pir_topic_profile_context_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_topic_profile_context_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_topic_profile_context_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pir_topic_recommended_event_source = struct
@@ -360,8 +383,10 @@ module Pir_topic_recommended_event_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_topic_recommended_event_source" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_topic_recommended_event_source" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pir_topic_relevance_criteria_item_band = struct
@@ -380,8 +405,10 @@ module Pir_topic_relevance_criteria_item_band = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_topic_relevance_criteria_item_band" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_topic_relevance_criteria_item_band" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pir_topic_relevance_criteria_item = struct
@@ -393,19 +420,21 @@ module Pir_topic_relevance_criteria_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_topic_relevance_criteria_item"
-      (fun band default_selected id text ->
-        { band; default_selected; id; text })
-    |> Jsont.Object.mem "band" Pir_topic_relevance_criteria_item_band.jsont
-         ~enc:(fun (r : t) -> r.band)
-    |> Jsont.Object.mem "default_selected"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.default_selected)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_topic_relevance_criteria_item"
+           (fun band default_selected id text ->
+             { band; default_selected; id; text })
+        |> Jsont.Object.mem "band" Pir_topic_relevance_criteria_item_band.jsont
+             ~enc:(fun (r : t) -> r.band)
+        |> Jsont.Object.mem "default_selected"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.default_selected)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~band ~default_selected ~id ~text () =
     { band; default_selected; id; text }
@@ -420,19 +449,21 @@ module Pir_topic_suggested_actors_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_topic_suggested_actors_item"
-      (fun alias default_selected id name ->
-        { alias; default_selected; id; name })
-    |> Jsont.Object.mem "alias" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.alias)
-    |> Jsont.Object.mem "default_selected"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.default_selected)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_topic_suggested_actors_item"
+           (fun alias default_selected id name ->
+             { alias; default_selected; id; name })
+        |> Jsont.Object.mem "alias" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.alias)
+        |> Jsont.Object.mem "default_selected"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.default_selected)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?alias ~default_selected ~id ~name () =
     { alias; default_selected; id; name }
@@ -459,105 +490,109 @@ module Pir_topic = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_topic"
-      (fun
-        actor_types
-        coverage_notes
-        event_rules
-        family
-        filter_revision
-        intent_revision
-        motivations
-        presentation_revision
-        profile_context
-        question_template
-        recommended_event_source
-        recommended_sectors
-        relevance_criteria
-        suggested_actors
-        title
-        topic_id
-      ->
-        {
-          actor_types;
-          coverage_notes;
-          event_rules;
-          family;
-          filter_revision;
-          intent_revision;
-          motivations;
-          presentation_revision;
-          profile_context;
-          question_template;
-          recommended_event_source;
-          recommended_sectors;
-          relevance_criteria;
-          suggested_actors;
-          title;
-          topic_id;
-        })
-    |> Jsont.Object.mem "actor_types"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_topic_actor_types_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.actor_types)
-    |> Jsont.Object.mem "coverage_notes"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_topic_coverage_notes_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.coverage_notes)
-    |> Jsont.Object.mem "event_rules"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_topic_event_rules_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.event_rules)
-    |> Jsont.Object.mem "family" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.family)
-    |> Jsont.Object.mem "filter_revision"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.filter_revision)
-    |> Jsont.Object.mem "intent_revision"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.intent_revision)
-    |> Jsont.Object.mem "motivations"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_topic_motivations_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.motivations)
-    |> Jsont.Object.mem "presentation_revision"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.presentation_revision)
-    |> Jsont.Object.mem "profile_context"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_topic_profile_context_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.profile_context)
-    |> Jsont.Object.mem "question_template"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.question_template)
-    |> Jsont.Object.mem "recommended_event_source"
-         Pir_topic_recommended_event_source.jsont ~enc:(fun (r : t) ->
-           r.recommended_event_source)
-    |> Jsont.Object.mem "recommended_sectors"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_organization_type_sectors_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.recommended_sectors)
-    |> Jsont.Object.mem "relevance_criteria"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_topic_relevance_criteria_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.relevance_criteria)
-    |> Jsont.Object.mem "suggested_actors"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_topic_suggested_actors_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.suggested_actors)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "topic_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.topic_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_topic"
+           (fun
+             actor_types
+             coverage_notes
+             event_rules
+             family
+             filter_revision
+             intent_revision
+             motivations
+             presentation_revision
+             profile_context
+             question_template
+             recommended_event_source
+             recommended_sectors
+             relevance_criteria
+             suggested_actors
+             title
+             topic_id
+           ->
+             {
+               actor_types;
+               coverage_notes;
+               event_rules;
+               family;
+               filter_revision;
+               intent_revision;
+               motivations;
+               presentation_revision;
+               profile_context;
+               question_template;
+               recommended_event_source;
+               recommended_sectors;
+               relevance_criteria;
+               suggested_actors;
+               title;
+               topic_id;
+             })
+        |> Jsont.Object.mem "actor_types"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_topic_actor_types_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.actor_types)
+        |> Jsont.Object.mem "coverage_notes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_topic_coverage_notes_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.coverage_notes)
+        |> Jsont.Object.mem "event_rules"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_topic_event_rules_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.event_rules)
+        |> Jsont.Object.mem "family"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.family)
+        |> Jsont.Object.mem "filter_revision"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.filter_revision)
+        |> Jsont.Object.mem "intent_revision"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.intent_revision)
+        |> Jsont.Object.mem "motivations"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_topic_motivations_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.motivations)
+        |> Jsont.Object.mem "presentation_revision"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.presentation_revision)
+        |> Jsont.Object.mem "profile_context"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_topic_profile_context_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.profile_context)
+        |> Jsont.Object.mem "question_template"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.question_template)
+        |> Jsont.Object.mem "recommended_event_source"
+             Pir_topic_recommended_event_source.jsont ~enc:(fun (r : t) ->
+               r.recommended_event_source)
+        |> Jsont.Object.mem "recommended_sectors"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_organization_type_sectors_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.recommended_sectors)
+        |> Jsont.Object.mem "relevance_criteria"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_topic_relevance_criteria_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.relevance_criteria)
+        |> Jsont.Object.mem "suggested_actors"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_topic_suggested_actors_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.suggested_actors)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "topic_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.topic_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actor_types ~coverage_notes ~event_rules ~family ~filter_revision
       ~intent_revision ~motivations ~presentation_revision ~profile_context
@@ -591,23 +626,25 @@ module List_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result"
-      (fun organization_types topic_families topics ->
-        { organization_types; topic_families; topics })
-    |> Jsont.Object.mem "organization_types"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pir_organization_type.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.organization_types)
-    |> Jsont.Object.mem "topic_families"
-         (Cloudflare_runtime.lenient [] (Jsont.list Pir_topic_family.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.topic_families)
-    |> Jsont.Object.mem "topics"
-         (Cloudflare_runtime.lenient [] (Jsont.list Pir_topic.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.topics)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result"
+           (fun organization_types topic_families topics ->
+             { organization_types; topic_families; topics })
+        |> Jsont.Object.mem "organization_types"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pir_organization_type.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.organization_types)
+        |> Jsont.Object.mem "topic_families"
+             (Cloudflare_runtime.lenient [] (Jsont.list Pir_topic_family.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.topic_families)
+        |> Jsont.Object.mem "topics"
+             (Cloudflare_runtime.lenient [] (Jsont.list Pir_topic.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.topics)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~organization_types ~topic_families ~topics () =
     { organization_types; topic_families; topics }

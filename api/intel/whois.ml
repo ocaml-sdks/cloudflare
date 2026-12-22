@@ -94,447 +94,459 @@ module Whois = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Whois"
-      (fun
-        administrative_city
-        administrative_country
-        administrative_email
-        administrative_fax
-        administrative_fax_ext
-        administrative_id
-        administrative_name
-        administrative_org
-        administrative_phone
-        administrative_phone_ext
-        administrative_postal_code
-        administrative_province
-        administrative_referral_url
-        administrative_street
-        billing_city
-        billing_country
-        billing_email
-        billing_fax
-        billing_fax_ext
-        billing_id
-        billing_name
-        billing_org
-        billing_phone
-        billing_phone_ext
-        billing_postal_code
-        billing_province
-        billing_referral_url
-        billing_street
-        created_date
-        created_date_raw
-        dnssec
-        domain
-        expiration_date
-        expiration_date_raw
-        extension
-        found
-        id
-        nameservers
-        punycode
-        registrant
-        registrant_city
-        registrant_country
-        registrant_email
-        registrant_fax
-        registrant_fax_ext
-        registrant_id
-        registrant_name
-        registrant_org
-        registrant_phone
-        registrant_phone_ext
-        registrant_postal_code
-        registrant_province
-        registrant_referral_url
-        registrant_street
-        registrar
-        registrar_city
-        registrar_country
-        registrar_email
-        registrar_fax
-        registrar_fax_ext
-        registrar_id
-        registrar_name
-        registrar_org
-        registrar_phone
-        registrar_phone_ext
-        registrar_postal_code
-        registrar_province
-        registrar_referral_url
-        registrar_street
-        status
-        technical_city
-        technical_country
-        technical_email
-        technical_fax
-        technical_fax_ext
-        technical_id
-        technical_name
-        technical_org
-        technical_phone
-        technical_phone_ext
-        technical_postal_code
-        technical_province
-        technical_referral_url
-        technical_street
-        updated_date
-        updated_date_raw
-        whois_server
-      ->
-        {
-          administrative_city;
-          administrative_country;
-          administrative_email;
-          administrative_fax;
-          administrative_fax_ext;
-          administrative_id;
-          administrative_name;
-          administrative_org;
-          administrative_phone;
-          administrative_phone_ext;
-          administrative_postal_code;
-          administrative_province;
-          administrative_referral_url;
-          administrative_street;
-          billing_city;
-          billing_country;
-          billing_email;
-          billing_fax;
-          billing_fax_ext;
-          billing_id;
-          billing_name;
-          billing_org;
-          billing_phone;
-          billing_phone_ext;
-          billing_postal_code;
-          billing_province;
-          billing_referral_url;
-          billing_street;
-          created_date;
-          created_date_raw;
-          dnssec;
-          domain;
-          expiration_date;
-          expiration_date_raw;
-          extension;
-          found;
-          id;
-          nameservers;
-          punycode;
-          registrant;
-          registrant_city;
-          registrant_country;
-          registrant_email;
-          registrant_fax;
-          registrant_fax_ext;
-          registrant_id;
-          registrant_name;
-          registrant_org;
-          registrant_phone;
-          registrant_phone_ext;
-          registrant_postal_code;
-          registrant_province;
-          registrant_referral_url;
-          registrant_street;
-          registrar;
-          registrar_city;
-          registrar_country;
-          registrar_email;
-          registrar_fax;
-          registrar_fax_ext;
-          registrar_id;
-          registrar_name;
-          registrar_org;
-          registrar_phone;
-          registrar_phone_ext;
-          registrar_postal_code;
-          registrar_province;
-          registrar_referral_url;
-          registrar_street;
-          status;
-          technical_city;
-          technical_country;
-          technical_email;
-          technical_fax;
-          technical_fax_ext;
-          technical_id;
-          technical_name;
-          technical_org;
-          technical_phone;
-          technical_phone_ext;
-          technical_postal_code;
-          technical_province;
-          technical_referral_url;
-          technical_street;
-          updated_date;
-          updated_date_raw;
-          whois_server;
-        })
-    |> Jsont.Object.mem "administrative_city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_city)
-    |> Jsont.Object.mem "administrative_country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_country)
-    |> Jsont.Object.mem "administrative_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_email)
-    |> Jsont.Object.mem "administrative_fax" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_fax)
-    |> Jsont.Object.mem "administrative_fax_ext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_fax_ext)
-    |> Jsont.Object.mem "administrative_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_id)
-    |> Jsont.Object.mem "administrative_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_name)
-    |> Jsont.Object.mem "administrative_org" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_org)
-    |> Jsont.Object.mem "administrative_phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_phone)
-    |> Jsont.Object.mem "administrative_phone_ext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_phone_ext)
-    |> Jsont.Object.mem "administrative_postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_postal_code)
-    |> Jsont.Object.mem "administrative_province" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_province)
-    |> Jsont.Object.mem "administrative_referral_url"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_referral_url)
-    |> Jsont.Object.mem "administrative_street" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administrative_street)
-    |> Jsont.Object.mem "billing_city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_city)
-    |> Jsont.Object.mem "billing_country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_country)
-    |> Jsont.Object.mem "billing_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_email)
-    |> Jsont.Object.mem "billing_fax" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_fax)
-    |> Jsont.Object.mem "billing_fax_ext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_fax_ext)
-    |> Jsont.Object.mem "billing_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_id)
-    |> Jsont.Object.mem "billing_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_name)
-    |> Jsont.Object.mem "billing_org" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_org)
-    |> Jsont.Object.mem "billing_phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_phone)
-    |> Jsont.Object.mem "billing_phone_ext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_phone_ext)
-    |> Jsont.Object.mem "billing_postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_postal_code)
-    |> Jsont.Object.mem "billing_province" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_province)
-    |> Jsont.Object.mem "billing_referral_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_referral_url)
-    |> Jsont.Object.mem "billing_street" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_street)
-    |> Jsont.Object.mem "created_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_date)
-    |> Jsont.Object.mem "created_date_raw" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_date_raw)
-    |> Jsont.Object.mem "dnssec" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.dnssec)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "expiration_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration_date)
-    |> Jsont.Object.mem "expiration_date_raw" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration_date_raw)
-    |> Jsont.Object.mem "extension" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.extension)
-    |> Jsont.Object.mem "found" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.found)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "nameservers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nameservers)
-    |> Jsont.Object.mem "punycode" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.punycode)
-    |> Jsont.Object.mem "registrant"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.registrant)
-    |> Jsont.Object.mem "registrant_city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_city)
-    |> Jsont.Object.mem "registrant_country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_country)
-    |> Jsont.Object.mem "registrant_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_email)
-    |> Jsont.Object.mem "registrant_fax" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_fax)
-    |> Jsont.Object.mem "registrant_fax_ext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_fax_ext)
-    |> Jsont.Object.mem "registrant_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_id)
-    |> Jsont.Object.mem "registrant_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_name)
-    |> Jsont.Object.mem "registrant_org" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_org)
-    |> Jsont.Object.mem "registrant_phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_phone)
-    |> Jsont.Object.mem "registrant_phone_ext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_phone_ext)
-    |> Jsont.Object.mem "registrant_postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_postal_code)
-    |> Jsont.Object.mem "registrant_province" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_province)
-    |> Jsont.Object.mem "registrant_referral_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_referral_url)
-    |> Jsont.Object.mem "registrant_street" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_street)
-    |> Jsont.Object.mem "registrar" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.registrar)
-    |> Jsont.Object.mem "registrar_city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_city)
-    |> Jsont.Object.mem "registrar_country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_country)
-    |> Jsont.Object.mem "registrar_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_email)
-    |> Jsont.Object.mem "registrar_fax" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_fax)
-    |> Jsont.Object.mem "registrar_fax_ext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_fax_ext)
-    |> Jsont.Object.mem "registrar_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_id)
-    |> Jsont.Object.mem "registrar_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_name)
-    |> Jsont.Object.mem "registrar_org" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_org)
-    |> Jsont.Object.mem "registrar_phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_phone)
-    |> Jsont.Object.mem "registrar_phone_ext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_phone_ext)
-    |> Jsont.Object.mem "registrar_postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_postal_code)
-    |> Jsont.Object.mem "registrar_province" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_province)
-    |> Jsont.Object.mem "registrar_referral_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_referral_url)
-    |> Jsont.Object.mem "registrar_street" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_street)
-    |> Jsont.Object.mem "status"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "technical_city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_city)
-    |> Jsont.Object.mem "technical_country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_country)
-    |> Jsont.Object.mem "technical_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_email)
-    |> Jsont.Object.mem "technical_fax" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_fax)
-    |> Jsont.Object.mem "technical_fax_ext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_fax_ext)
-    |> Jsont.Object.mem "technical_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_id)
-    |> Jsont.Object.mem "technical_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_name)
-    |> Jsont.Object.mem "technical_org" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_org)
-    |> Jsont.Object.mem "technical_phone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_phone)
-    |> Jsont.Object.mem "technical_phone_ext" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_phone_ext)
-    |> Jsont.Object.mem "technical_postal_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_postal_code)
-    |> Jsont.Object.mem "technical_province" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_province)
-    |> Jsont.Object.mem "technical_referral_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_referral_url)
-    |> Jsont.Object.mem "technical_street" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technical_street)
-    |> Jsont.Object.mem "updated_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_date)
-    |> Jsont.Object.mem "updated_date_raw" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_date_raw)
-    |> Jsont.Object.mem "whois_server" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.whois_server)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Whois"
+           (fun
+             administrative_city
+             administrative_country
+             administrative_email
+             administrative_fax
+             administrative_fax_ext
+             administrative_id
+             administrative_name
+             administrative_org
+             administrative_phone
+             administrative_phone_ext
+             administrative_postal_code
+             administrative_province
+             administrative_referral_url
+             administrative_street
+             billing_city
+             billing_country
+             billing_email
+             billing_fax
+             billing_fax_ext
+             billing_id
+             billing_name
+             billing_org
+             billing_phone
+             billing_phone_ext
+             billing_postal_code
+             billing_province
+             billing_referral_url
+             billing_street
+             created_date
+             created_date_raw
+             dnssec
+             domain
+             expiration_date
+             expiration_date_raw
+             extension
+             found
+             id
+             nameservers
+             punycode
+             registrant
+             registrant_city
+             registrant_country
+             registrant_email
+             registrant_fax
+             registrant_fax_ext
+             registrant_id
+             registrant_name
+             registrant_org
+             registrant_phone
+             registrant_phone_ext
+             registrant_postal_code
+             registrant_province
+             registrant_referral_url
+             registrant_street
+             registrar
+             registrar_city
+             registrar_country
+             registrar_email
+             registrar_fax
+             registrar_fax_ext
+             registrar_id
+             registrar_name
+             registrar_org
+             registrar_phone
+             registrar_phone_ext
+             registrar_postal_code
+             registrar_province
+             registrar_referral_url
+             registrar_street
+             status
+             technical_city
+             technical_country
+             technical_email
+             technical_fax
+             technical_fax_ext
+             technical_id
+             technical_name
+             technical_org
+             technical_phone
+             technical_phone_ext
+             technical_postal_code
+             technical_province
+             technical_referral_url
+             technical_street
+             updated_date
+             updated_date_raw
+             whois_server
+           ->
+             {
+               administrative_city;
+               administrative_country;
+               administrative_email;
+               administrative_fax;
+               administrative_fax_ext;
+               administrative_id;
+               administrative_name;
+               administrative_org;
+               administrative_phone;
+               administrative_phone_ext;
+               administrative_postal_code;
+               administrative_province;
+               administrative_referral_url;
+               administrative_street;
+               billing_city;
+               billing_country;
+               billing_email;
+               billing_fax;
+               billing_fax_ext;
+               billing_id;
+               billing_name;
+               billing_org;
+               billing_phone;
+               billing_phone_ext;
+               billing_postal_code;
+               billing_province;
+               billing_referral_url;
+               billing_street;
+               created_date;
+               created_date_raw;
+               dnssec;
+               domain;
+               expiration_date;
+               expiration_date_raw;
+               extension;
+               found;
+               id;
+               nameservers;
+               punycode;
+               registrant;
+               registrant_city;
+               registrant_country;
+               registrant_email;
+               registrant_fax;
+               registrant_fax_ext;
+               registrant_id;
+               registrant_name;
+               registrant_org;
+               registrant_phone;
+               registrant_phone_ext;
+               registrant_postal_code;
+               registrant_province;
+               registrant_referral_url;
+               registrant_street;
+               registrar;
+               registrar_city;
+               registrar_country;
+               registrar_email;
+               registrar_fax;
+               registrar_fax_ext;
+               registrar_id;
+               registrar_name;
+               registrar_org;
+               registrar_phone;
+               registrar_phone_ext;
+               registrar_postal_code;
+               registrar_province;
+               registrar_referral_url;
+               registrar_street;
+               status;
+               technical_city;
+               technical_country;
+               technical_email;
+               technical_fax;
+               technical_fax_ext;
+               technical_id;
+               technical_name;
+               technical_org;
+               technical_phone;
+               technical_phone_ext;
+               technical_postal_code;
+               technical_province;
+               technical_referral_url;
+               technical_street;
+               updated_date;
+               updated_date_raw;
+               whois_server;
+             })
+        |> Jsont.Object.mem "administrative_city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_city)
+        |> Jsont.Object.mem "administrative_country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_country)
+        |> Jsont.Object.mem "administrative_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_email)
+        |> Jsont.Object.mem "administrative_fax" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_fax)
+        |> Jsont.Object.mem "administrative_fax_ext" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_fax_ext)
+        |> Jsont.Object.mem "administrative_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_id)
+        |> Jsont.Object.mem "administrative_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_name)
+        |> Jsont.Object.mem "administrative_org" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_org)
+        |> Jsont.Object.mem "administrative_phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_phone)
+        |> Jsont.Object.mem "administrative_phone_ext"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_phone_ext)
+        |> Jsont.Object.mem "administrative_postal_code"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_postal_code)
+        |> Jsont.Object.mem "administrative_province"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_province)
+        |> Jsont.Object.mem "administrative_referral_url"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_referral_url)
+        |> Jsont.Object.mem "administrative_street" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administrative_street)
+        |> Jsont.Object.mem "billing_city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_city)
+        |> Jsont.Object.mem "billing_country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_country)
+        |> Jsont.Object.mem "billing_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_email)
+        |> Jsont.Object.mem "billing_fax" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_fax)
+        |> Jsont.Object.mem "billing_fax_ext" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_fax_ext)
+        |> Jsont.Object.mem "billing_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_id)
+        |> Jsont.Object.mem "billing_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_name)
+        |> Jsont.Object.mem "billing_org" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_org)
+        |> Jsont.Object.mem "billing_phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_phone)
+        |> Jsont.Object.mem "billing_phone_ext" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_phone_ext)
+        |> Jsont.Object.mem "billing_postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_postal_code)
+        |> Jsont.Object.mem "billing_province" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_province)
+        |> Jsont.Object.mem "billing_referral_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_referral_url)
+        |> Jsont.Object.mem "billing_street" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_street)
+        |> Jsont.Object.mem "created_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_date)
+        |> Jsont.Object.mem "created_date_raw" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_date_raw)
+        |> Jsont.Object.mem "dnssec"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.dnssec)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "expiration_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration_date)
+        |> Jsont.Object.mem "expiration_date_raw" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration_date_raw)
+        |> Jsont.Object.mem "extension"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.extension)
+        |> Jsont.Object.mem "found"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.found)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "nameservers"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nameservers)
+        |> Jsont.Object.mem "punycode"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.punycode)
+        |> Jsont.Object.mem "registrant"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.registrant)
+        |> Jsont.Object.mem "registrant_city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_city)
+        |> Jsont.Object.mem "registrant_country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_country)
+        |> Jsont.Object.mem "registrant_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_email)
+        |> Jsont.Object.mem "registrant_fax" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_fax)
+        |> Jsont.Object.mem "registrant_fax_ext" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_fax_ext)
+        |> Jsont.Object.mem "registrant_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_id)
+        |> Jsont.Object.mem "registrant_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_name)
+        |> Jsont.Object.mem "registrant_org" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_org)
+        |> Jsont.Object.mem "registrant_phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_phone)
+        |> Jsont.Object.mem "registrant_phone_ext" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_phone_ext)
+        |> Jsont.Object.mem "registrant_postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_postal_code)
+        |> Jsont.Object.mem "registrant_province" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_province)
+        |> Jsont.Object.mem "registrant_referral_url"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_referral_url)
+        |> Jsont.Object.mem "registrant_street" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_street)
+        |> Jsont.Object.mem "registrar"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.registrar)
+        |> Jsont.Object.mem "registrar_city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_city)
+        |> Jsont.Object.mem "registrar_country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_country)
+        |> Jsont.Object.mem "registrar_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_email)
+        |> Jsont.Object.mem "registrar_fax" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_fax)
+        |> Jsont.Object.mem "registrar_fax_ext" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_fax_ext)
+        |> Jsont.Object.mem "registrar_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_id)
+        |> Jsont.Object.mem "registrar_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_name)
+        |> Jsont.Object.mem "registrar_org" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_org)
+        |> Jsont.Object.mem "registrar_phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_phone)
+        |> Jsont.Object.mem "registrar_phone_ext" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_phone_ext)
+        |> Jsont.Object.mem "registrar_postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_postal_code)
+        |> Jsont.Object.mem "registrar_province" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_province)
+        |> Jsont.Object.mem "registrar_referral_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_referral_url)
+        |> Jsont.Object.mem "registrar_street" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_street)
+        |> Jsont.Object.mem "status"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "technical_city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_city)
+        |> Jsont.Object.mem "technical_country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_country)
+        |> Jsont.Object.mem "technical_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_email)
+        |> Jsont.Object.mem "technical_fax" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_fax)
+        |> Jsont.Object.mem "technical_fax_ext" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_fax_ext)
+        |> Jsont.Object.mem "technical_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_id)
+        |> Jsont.Object.mem "technical_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_name)
+        |> Jsont.Object.mem "technical_org" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_org)
+        |> Jsont.Object.mem "technical_phone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_phone)
+        |> Jsont.Object.mem "technical_phone_ext" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_phone_ext)
+        |> Jsont.Object.mem "technical_postal_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_postal_code)
+        |> Jsont.Object.mem "technical_province" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_province)
+        |> Jsont.Object.mem "technical_referral_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_referral_url)
+        |> Jsont.Object.mem "technical_street" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technical_street)
+        |> Jsont.Object.mem "updated_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_date)
+        |> Jsont.Object.mem "updated_date_raw" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_date_raw)
+        |> Jsont.Object.mem "whois_server" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.whois_server)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?administrative_city ?administrative_country ?administrative_email
       ?administrative_fax ?administrative_fax_ext ?administrative_id

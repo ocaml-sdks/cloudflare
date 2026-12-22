@@ -12,37 +12,39 @@ module Pcaps_filter_v1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pcaps_filter_v1"
-      (fun
-        destination_address
-        destination_port
-        protocol
-        source_address
-        source_port
-      ->
-        {
-          destination_address;
-          destination_port;
-          protocol;
-          source_address;
-          source_port;
-        })
-    |> Jsont.Object.mem "destination_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_address)
-    |> Jsont.Object.mem "destination_port" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_port)
-    |> Jsont.Object.mem "protocol" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protocol)
-    |> Jsont.Object.mem "source_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_address)
-    |> Jsont.Object.mem "source_port" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_port)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pcaps_filter_v1"
+           (fun
+             destination_address
+             destination_port
+             protocol
+             source_address
+             source_port
+           ->
+             {
+               destination_address;
+               destination_port;
+               protocol;
+               source_address;
+               source_port;
+             })
+        |> Jsont.Object.mem "destination_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_address)
+        |> Jsont.Object.mem "destination_port" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_port)
+        |> Jsont.Object.mem "protocol" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protocol)
+        |> Jsont.Object.mem "source_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_address)
+        |> Jsont.Object.mem "source_port" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_port)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?destination_address ?destination_port ?protocol ?source_address
       ?source_port () =
@@ -90,7 +92,10 @@ module Pcaps_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pcaps_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pcaps_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Pcaps_type = struct
@@ -100,7 +105,9 @@ module Pcaps_type = struct
   let to_string = function Simple -> "simple" | Full -> "full" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pcaps_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pcaps_type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Pcaps_response_simple = struct
@@ -116,44 +123,55 @@ module Pcaps_response_simple = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pcaps_response_simple"
-      (fun filter_v1 id offset_time status submitted system time_limit type_ ->
-        {
-          filter_v1;
-          id;
-          offset_time;
-          status;
-          submitted;
-          system;
-          time_limit;
-          type_;
-        })
-    |> Jsont.Object.mem "filter_v1" (Jsont.option Pcaps_filter_v1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_v1)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "offset_time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.offset_time)
-    |> Jsont.Object.mem "status" (Jsont.option Pcaps_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "submitted" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submitted)
-    |> Jsont.Object.mem "system" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.system)
-    |> Jsont.Object.mem "time_limit" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_limit)
-    |> Jsont.Object.mem "type" (Jsont.option Pcaps_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pcaps_response_simple"
+           (fun
+             filter_v1
+             id
+             offset_time
+             status
+             submitted
+             system
+             time_limit
+             type_
+           ->
+             {
+               filter_v1;
+               id;
+               offset_time;
+               status;
+               submitted;
+               system;
+               time_limit;
+               type_;
+             })
+        |> Jsont.Object.mem "filter_v1" (Jsont.option Pcaps_filter_v1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_v1)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "offset_time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.offset_time)
+        |> Jsont.Object.mem "status" (Jsont.option Pcaps_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "submitted" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submitted)
+        |> Jsont.Object.mem "system" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.system)
+        |> Jsont.Object.mem "time_limit" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_limit)
+        |> Jsont.Object.mem "type" (Jsont.option Pcaps_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?filter_v1 ?id ?offset_time ?status ?submitted ?system ?time_limit
       ?type_ () =
@@ -178,78 +196,80 @@ module Pcaps_response_full = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pcaps_response_full"
-      (fun
-        byte_limit
-        colo_name
-        destination_conf
-        error_message
-        filter_v1
-        id
-        packets_captured
-        status
-        stop_requested
-        submitted
-        system
-        time_limit
-        type_
-      ->
-        {
-          byte_limit;
-          colo_name;
-          destination_conf;
-          error_message;
-          filter_v1;
-          id;
-          packets_captured;
-          status;
-          stop_requested;
-          submitted;
-          system;
-          time_limit;
-          type_;
-        })
-    |> Jsont.Object.mem "byte_limit" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.byte_limit)
-    |> Jsont.Object.mem "colo_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.colo_name)
-    |> Jsont.Object.mem "destination_conf" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_conf)
-    |> Jsont.Object.mem "error_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_message)
-    |> Jsont.Object.mem "filter_v1" (Jsont.option Pcaps_filter_v1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_v1)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "packets_captured" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.packets_captured)
-    |> Jsont.Object.mem "status" (Jsont.option Pcaps_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "stop_requested"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stop_requested)
-    |> Jsont.Object.mem "submitted" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submitted)
-    |> Jsont.Object.mem "system" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.system)
-    |> Jsont.Object.mem "time_limit" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_limit)
-    |> Jsont.Object.mem "type" (Jsont.option Pcaps_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pcaps_response_full"
+           (fun
+             byte_limit
+             colo_name
+             destination_conf
+             error_message
+             filter_v1
+             id
+             packets_captured
+             status
+             stop_requested
+             submitted
+             system
+             time_limit
+             type_
+           ->
+             {
+               byte_limit;
+               colo_name;
+               destination_conf;
+               error_message;
+               filter_v1;
+               id;
+               packets_captured;
+               status;
+               stop_requested;
+               submitted;
+               system;
+               time_limit;
+               type_;
+             })
+        |> Jsont.Object.mem "byte_limit" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.byte_limit)
+        |> Jsont.Object.mem "colo_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.colo_name)
+        |> Jsont.Object.mem "destination_conf" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_conf)
+        |> Jsont.Object.mem "error_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_message)
+        |> Jsont.Object.mem "filter_v1" (Jsont.option Pcaps_filter_v1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_v1)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "packets_captured" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.packets_captured)
+        |> Jsont.Object.mem "status" (Jsont.option Pcaps_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "stop_requested"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stop_requested)
+        |> Jsont.Object.mem "submitted" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submitted)
+        |> Jsont.Object.mem "system" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.system)
+        |> Jsont.Object.mem "time_limit" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_limit)
+        |> Jsont.Object.mem "type" (Jsont.option Pcaps_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?byte_limit ?colo_name ?destination_conf ?error_message ?filter_v1
       ?id ?packets_captured ?status ?stop_requested ?submitted ?system
@@ -278,55 +298,57 @@ module List_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "filter_v1";
-                   "id";
-                   "offset_time";
-                   "status";
-                   "submitted";
-                   "system";
-                   "time_limit";
-                   "type";
-                 ],
-                 [] ))
-            Pcaps_response_simple.jsont
-            (fun x -> Pcaps_response_simple x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "byte_limit";
-                   "colo_name";
-                   "destination_conf";
-                   "error_message";
-                   "filter_v1";
-                   "id";
-                   "packets_captured";
-                   "status";
-                   "stop_requested";
-                   "submitted";
-                   "system";
-                   "time_limit";
-                   "type";
-                 ],
-                 [] ))
-            Pcaps_response_full.jsont
-            (fun x -> Pcaps_response_full x);
-        ]
-    in
-    let enc = function
-      | Pcaps_response_simple x ->
-          Cloudflare_runtime.Untagged.encode Pcaps_response_simple.jsont x
-      | Pcaps_response_full x ->
-          Cloudflare_runtime.Untagged.encode Pcaps_response_full.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "filter_v1";
+                        "id";
+                        "offset_time";
+                        "status";
+                        "submitted";
+                        "system";
+                        "time_limit";
+                        "type";
+                      ],
+                      [] ))
+                 Pcaps_response_simple.jsont
+                 (fun x -> Pcaps_response_simple x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "byte_limit";
+                        "colo_name";
+                        "destination_conf";
+                        "error_message";
+                        "filter_v1";
+                        "id";
+                        "packets_captured";
+                        "status";
+                        "stop_requested";
+                        "submitted";
+                        "system";
+                        "time_limit";
+                        "type";
+                      ],
+                      [] ))
+                 Pcaps_response_full.jsont
+                 (fun x -> Pcaps_response_full x);
+             ]
+         in
+         let enc = function
+           | Pcaps_response_simple x ->
+               Cloudflare_runtime.Untagged.encode Pcaps_response_simple.jsont x
+           | Pcaps_response_full x ->
+               Cloudflare_runtime.Untagged.encode Pcaps_response_full.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_item" ~dec ~enc Jsont.json))
 end
 
 module Pcaps_request_simple = struct
@@ -340,26 +362,30 @@ module Pcaps_request_simple = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pcaps_request_simple"
-      (fun filter_v1 offset_time packet_limit system time_limit type_ ->
-        { filter_v1; offset_time; packet_limit; system; time_limit; type_ })
-    |> Jsont.Object.mem "filter_v1" (Jsont.option Pcaps_filter_v1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_v1)
-    |> Jsont.Object.mem "offset_time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.offset_time)
-    |> Jsont.Object.mem "packet_limit"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.packet_limit)
-    |> Jsont.Object.mem "system" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.system)
-    |> Jsont.Object.mem "time_limit"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.time_limit)
-    |> Jsont.Object.mem "type" Pcaps_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pcaps_request_simple"
+           (fun filter_v1 offset_time packet_limit system time_limit type_ ->
+             { filter_v1; offset_time; packet_limit; system; time_limit; type_ })
+        |> Jsont.Object.mem "filter_v1" (Jsont.option Pcaps_filter_v1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_v1)
+        |> Jsont.Object.mem "offset_time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.offset_time)
+        |> Jsont.Object.mem "packet_limit"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.packet_limit)
+        |> Jsont.Object.mem "system"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.system)
+        |> Jsont.Object.mem "time_limit"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.time_limit)
+        |> Jsont.Object.mem "type" Pcaps_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?filter_v1 ?offset_time ~packet_limit ~time_limit ~type_ () =
     {
@@ -385,48 +411,53 @@ module Pcaps_request_full = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pcaps_request_full"
-      (fun
-        byte_limit
-        colo_name
-        destination_conf
-        filter_v1
-        packet_limit
-        system
-        time_limit
-        type_
-      ->
-        {
-          byte_limit;
-          colo_name;
-          destination_conf;
-          filter_v1;
-          packet_limit;
-          system;
-          time_limit;
-          type_;
-        })
-    |> Jsont.Object.mem "byte_limit" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.byte_limit)
-    |> Jsont.Object.mem "colo_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.colo_name)
-    |> Jsont.Object.mem "destination_conf"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_conf)
-    |> Jsont.Object.mem "filter_v1" (Jsont.option Pcaps_filter_v1.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter_v1)
-    |> Jsont.Object.mem "packet_limit" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.packet_limit)
-    |> Jsont.Object.mem "system" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.system)
-    |> Jsont.Object.mem "time_limit"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.time_limit)
-    |> Jsont.Object.mem "type" Pcaps_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pcaps_request_full"
+           (fun
+             byte_limit
+             colo_name
+             destination_conf
+             filter_v1
+             packet_limit
+             system
+             time_limit
+             type_
+           ->
+             {
+               byte_limit;
+               colo_name;
+               destination_conf;
+               filter_v1;
+               packet_limit;
+               system;
+               time_limit;
+               type_;
+             })
+        |> Jsont.Object.mem "byte_limit" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.byte_limit)
+        |> Jsont.Object.mem "colo_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.colo_name)
+        |> Jsont.Object.mem "destination_conf"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_conf)
+        |> Jsont.Object.mem "filter_v1" (Jsont.option Pcaps_filter_v1.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter_v1)
+        |> Jsont.Object.mem "packet_limit" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.packet_limit)
+        |> Jsont.Object.mem "system"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.system)
+        |> Jsont.Object.mem "time_limit"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.time_limit)
+        |> Jsont.Object.mem "type" Pcaps_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?byte_limit ~colo_name ~destination_conf ?filter_v1 ?packet_limit
       ~time_limit ~type_ () =
@@ -449,54 +480,56 @@ module Pcaps_request_pcap = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "filter_v1";
-                   "offset_time";
-                   "packet_limit";
-                   "system";
-                   "time_limit";
-                   "type";
-                 ],
-                 [ "time_limit"; "packet_limit"; "type"; "system" ] ))
-            Pcaps_request_simple.jsont
-            (fun x -> Pcaps_request_simple x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "byte_limit";
-                   "colo_name";
-                   "destination_conf";
-                   "filter_v1";
-                   "packet_limit";
-                   "system";
-                   "time_limit";
-                   "type";
-                 ],
-                 [
-                   "time_limit";
-                   "type";
-                   "system";
-                   "colo_name";
-                   "destination_conf";
-                 ] ))
-            Pcaps_request_full.jsont
-            (fun x -> Pcaps_request_full x);
-        ]
-    in
-    let enc = function
-      | Pcaps_request_simple x ->
-          Cloudflare_runtime.Untagged.encode Pcaps_request_simple.jsont x
-      | Pcaps_request_full x ->
-          Cloudflare_runtime.Untagged.encode Pcaps_request_full.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Pcaps_request_pcap" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "filter_v1";
+                        "offset_time";
+                        "packet_limit";
+                        "system";
+                        "time_limit";
+                        "type";
+                      ],
+                      [ "time_limit"; "packet_limit"; "type"; "system" ] ))
+                 Pcaps_request_simple.jsont
+                 (fun x -> Pcaps_request_simple x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "byte_limit";
+                        "colo_name";
+                        "destination_conf";
+                        "filter_v1";
+                        "packet_limit";
+                        "system";
+                        "time_limit";
+                        "type";
+                      ],
+                      [
+                        "time_limit";
+                        "type";
+                        "system";
+                        "colo_name";
+                        "destination_conf";
+                      ] ))
+                 Pcaps_request_full.jsont
+                 (fun x -> Pcaps_request_full x);
+             ]
+         in
+         let enc = function
+           | Pcaps_request_simple x ->
+               Cloudflare_runtime.Untagged.encode Pcaps_request_simple.jsont x
+           | Pcaps_request_full x ->
+               Cloudflare_runtime.Untagged.encode Pcaps_request_full.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Pcaps_request_pcap" ~dec ~enc Jsont.json))
 end
 
 module Create_result = List_item

@@ -16,8 +16,10 @@ module Get_result_skills_item_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_skills_item_source" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_skills_item_source" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_result_skills_item = struct
@@ -35,54 +37,58 @@ module Get_result_skills_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_skills_item"
-      (fun
-        config
-        created_at
-        id
-        is_active
-        name
-        output_schema
-        prompt
-        source
-        type_
-        updated_at
-      ->
-        {
-          config;
-          created_at;
-          id;
-          is_active;
-          name;
-          output_schema;
-          prompt;
-          source;
-          type_;
-          updated_at;
-        })
-    |> Jsont.Object.mem "config" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_active" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.is_active)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "output_schema" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_schema)
-    |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "source" Get_result_skills_item_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_skills_item"
+           (fun
+             config
+             created_at
+             id
+             is_active
+             name
+             output_schema
+             prompt
+             source
+             type_
+             updated_at
+           ->
+             {
+               config;
+               created_at;
+               id;
+               is_active;
+               name;
+               output_schema;
+               prompt;
+               source;
+               type_;
+               updated_at;
+             })
+        |> Jsont.Object.mem "config" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_active" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.is_active)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "output_schema" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.output_schema)
+        |> Jsont.Object.mem "prompt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prompt)
+        |> Jsont.Object.mem "source" Get_result_skills_item_source.jsont
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ~created_at ~id ~is_active ~name ?output_schema ~prompt
       ~source ~type_ ~updated_at () =
@@ -104,16 +110,19 @@ module Get_result = struct
   type t = { feed_id : string; skills : Get_result_skills_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun feed_id skills ->
-        { feed_id; skills })
-    |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
-    |> Jsont.Object.mem "skills"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_skills_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.skills)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun feed_id skills ->
+             { feed_id; skills })
+        |> Jsont.Object.mem "feed_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.feed_id)
+        |> Jsont.Object.mem "skills"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_skills_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.skills)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~feed_id ~skills () = { feed_id; skills }
 end
@@ -122,12 +131,14 @@ module Update_body = struct
   type t = { skill_ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun skill_ids -> { skill_ids })
-    |> Jsont.Object.mem "skill_ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.skill_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun skill_ids -> { skill_ids })
+        |> Jsont.Object.mem "skill_ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.skill_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~skill_ids () = { skill_ids }
 end
@@ -136,13 +147,16 @@ module Update_result_skills_item = struct
   type t = { position : int; skill_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_result_skills_item" (fun position skill_id ->
-        { position; skill_id })
-    |> Jsont.Object.mem "position" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_result_skills_item"
+           (fun position skill_id -> { position; skill_id })
+        |> Jsont.Object.mem "position" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.position)
+        |> Jsont.Object.mem "skill_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~position ~skill_id () = { position; skill_id }
 end
@@ -151,16 +165,19 @@ module Update_result = struct
   type t = { feed_id : string; skills : Update_result_skills_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_result" (fun feed_id skills ->
-        { feed_id; skills })
-    |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
-    |> Jsont.Object.mem "skills"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Update_result_skills_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.skills)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_result" (fun feed_id skills ->
+             { feed_id; skills })
+        |> Jsont.Object.mem "feed_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.feed_id)
+        |> Jsont.Object.mem "skills"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Update_result_skills_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.skills)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~feed_id ~skills () = { feed_id; skills }
 end

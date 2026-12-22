@@ -31,8 +31,10 @@ module Upload_status_stage = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Upload_status_stage" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Upload_status_stage" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Upload_status = struct
@@ -50,60 +52,64 @@ module Upload_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Upload_status"
-      (fun
-        attempts
-        created_at
-        error
-        feed_id
-        filename
-        poll_after_seconds
-        stage
-        status
-        updated_at
-        upload_id
-      ->
-        {
-          attempts;
-          created_at;
-          error;
-          feed_id;
-          filename;
-          poll_after_seconds;
-          stage;
-          status;
-          updated_at;
-          upload_id;
-        })
-    |> Jsont.Object.mem "attempts" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.attempts)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.feed_id)
-    |> Jsont.Object.mem "filename" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "poll_after_seconds"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.poll_after_seconds)
-    |> Jsont.Object.mem "stage" (Jsont.option Upload_status_stage.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stage)
-    |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "upload_id"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.upload_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Upload_status"
+           (fun
+             attempts
+             created_at
+             error
+             feed_id
+             filename
+             poll_after_seconds
+             stage
+             status
+             updated_at
+             upload_id
+           ->
+             {
+               attempts;
+               created_at;
+               error;
+               feed_id;
+               filename;
+               poll_after_seconds;
+               stage;
+               status;
+               updated_at;
+               upload_id;
+             })
+        |> Jsont.Object.mem "attempts" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.attempts)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.feed_id)
+        |> Jsont.Object.mem "filename"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "poll_after_seconds"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.poll_after_seconds)
+        |> Jsont.Object.mem "stage" (Jsont.option Upload_status_stage.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stage)
+        |> Jsont.Object.mem "status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "upload_id"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.upload_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~attempts ?created_at ?error ~feed_id ~filename ~poll_after_seconds
       ?stage ~status ?updated_at ~upload_id () =

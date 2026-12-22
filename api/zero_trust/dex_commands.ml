@@ -16,59 +16,61 @@ module Get_commands_response_commands_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_commands_response_commands_item"
-      (fun
-        completed_date
-        created_date
-        device_id
-        filename
-        id
-        registration_id
-        status
-        type_
-        user_email
-      ->
-        {
-          completed_date;
-          created_date;
-          device_id;
-          filename;
-          id;
-          registration_id;
-          status;
-          type_;
-          user_email;
-        })
-    |> Jsont.Object.mem "completed_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_date)
-    |> Jsont.Object.mem "created_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_date)
-    |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_id)
-    |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "registration_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registration_id)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_commands_response_commands_item"
+           (fun
+             completed_date
+             created_date
+             device_id
+             filename
+             id
+             registration_id
+             status
+             type_
+             user_email
+           ->
+             {
+               completed_date;
+               created_date;
+               device_id;
+               filename;
+               id;
+               registration_id;
+               status;
+               type_;
+               user_email;
+             })
+        |> Jsont.Object.mem "completed_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_date)
+        |> Jsont.Object.mem "created_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_date)
+        |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_id)
+        |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "registration_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registration_id)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?completed_date ?created_date ?device_id ?filename ?id
       ?registration_id ?status ?type_ ?user_email () =
@@ -89,13 +91,16 @@ module Get_commands_response = struct
   type t = { commands : Get_commands_response_commands_item.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_commands_response" (fun commands ->
-        { commands })
-    |> Jsont.Object.mem "commands"
-         (Jsont.option (Jsont.list Get_commands_response_commands_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commands)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_commands_response" (fun commands ->
+             { commands })
+        |> Jsont.Object.mem "commands"
+             (Jsont.option
+                (Jsont.list Get_commands_response_commands_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commands)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?commands () = { commands }
 end
@@ -116,8 +121,10 @@ module List_command_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_command_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_command_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_status = struct
@@ -138,19 +145,24 @@ module List_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_commands_item_args_warp_diag_args = struct
   type t = { test_all_routes : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_commands_item_args_warp_diag_args"
-      (fun test_all_routes -> { test_all_routes })
-    |> Jsont.Object.mem "test-all-routes" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.test_all_routes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_commands_item_args_warp_diag_args"
+           (fun test_all_routes -> { test_all_routes })
+        |> Jsont.Object.mem "test-all-routes" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.test_all_routes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?test_all_routes () = { test_all_routes }
 end
@@ -163,19 +175,21 @@ module Create_body_commands_item_args_pcap_args = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_commands_item_args_pcap_args"
-      (fun max_file_size_mb packet_size_bytes time_limit_min ->
-        { max_file_size_mb; packet_size_bytes; time_limit_min })
-    |> Jsont.Object.mem "max-file-size-mb" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_file_size_mb)
-    |> Jsont.Object.mem "packet-size-bytes" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.packet_size_bytes)
-    |> Jsont.Object.mem "time-limit-min" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_limit_min)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_commands_item_args_pcap_args"
+           (fun max_file_size_mb packet_size_bytes time_limit_min ->
+             { max_file_size_mb; packet_size_bytes; time_limit_min })
+        |> Jsont.Object.mem "max-file-size-mb" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_file_size_mb)
+        |> Jsont.Object.mem "packet-size-bytes" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.packet_size_bytes)
+        |> Jsont.Object.mem "time-limit-min" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_limit_min)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_file_size_mb ?packet_size_bytes ?time_limit_min () =
     { max_file_size_mb; packet_size_bytes; time_limit_min }
@@ -195,9 +209,12 @@ module Create_body_commands_item_args_speed_test_args_interfaces_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Create_body_commands_item_args_speed_test_args_interfaces_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Create_body_commands_item_args_speed_test_args_interfaces_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_commands_item_args_speed_test_args = struct
@@ -208,16 +225,18 @@ module Create_body_commands_item_args_speed_test_args = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_commands_item_args_speed_test_args"
-      (fun interfaces -> { interfaces })
-    |> Jsont.Object.mem "interfaces"
-         (Jsont.option
-            (Jsont.list
-               Create_body_commands_item_args_speed_test_args_interfaces_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interfaces)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_commands_item_args_speed_test_args"
+           (fun interfaces -> { interfaces })
+        |> Jsont.Object.mem "interfaces"
+             (Jsont.option
+                (Jsont.list
+                   Create_body_commands_item_args_speed_test_args_interfaces_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interfaces)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?interfaces () = { interfaces }
 end
@@ -230,39 +249,43 @@ module Create_body_commands_item_args = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "test-all-routes" ], []))
-            Create_body_commands_item_args_warp_diag_args.jsont
-            (fun x -> Warp_diag_args x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "max-file-size-mb"; "packet-size-bytes"; "time-limit-min" ],
-                 [] ))
-            Create_body_commands_item_args_pcap_args.jsont
-            (fun x -> Pcap_args x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "interfaces" ], []))
-            Create_body_commands_item_args_speed_test_args.jsont
-            (fun x -> Speed_test_args x);
-        ]
-    in
-    let enc = function
-      | Warp_diag_args x ->
-          Cloudflare_runtime.Untagged.encode
-            Create_body_commands_item_args_warp_diag_args.jsont x
-      | Pcap_args x ->
-          Cloudflare_runtime.Untagged.encode
-            Create_body_commands_item_args_pcap_args.jsont x
-      | Speed_test_args x ->
-          Cloudflare_runtime.Untagged.encode
-            Create_body_commands_item_args_speed_test_args.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_commands_item_args" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "test-all-routes" ], []))
+                 Create_body_commands_item_args_warp_diag_args.jsont
+                 (fun x -> Warp_diag_args x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "max-file-size-mb"; "packet-size-bytes"; "time-limit-min";
+                      ],
+                      [] ))
+                 Create_body_commands_item_args_pcap_args.jsont
+                 (fun x -> Pcap_args x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "interfaces" ], []))
+                 Create_body_commands_item_args_speed_test_args.jsont
+                 (fun x -> Speed_test_args x);
+             ]
+         in
+         let enc = function
+           | Warp_diag_args x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_commands_item_args_warp_diag_args.jsont x
+           | Pcap_args x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_commands_item_args_pcap_args.jsont x
+           | Speed_test_args x ->
+               Cloudflare_runtime.Untagged.encode
+                 Create_body_commands_item_args_speed_test_args.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body_commands_item_args" ~dec ~enc Jsont.json))
 end
 
 module Create_body_commands_item_type = struct
@@ -281,8 +304,10 @@ module Create_body_commands_item_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_commands_item_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_commands_item_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body_commands_item = struct
@@ -295,24 +320,27 @@ module Create_body_commands_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_commands_item"
-      (fun args device_id registration_id type_ user_email ->
-        { args; device_id; registration_id; type_; user_email })
-    |> Jsont.Object.mem "args"
-         (Jsont.option Create_body_commands_item_args.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.args)
-    |> Jsont.Object.mem "device_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.device_id)
-    |> Jsont.Object.mem "registration_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registration_id)
-    |> Jsont.Object.mem "type" Create_body_commands_item_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "user_email"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.user_email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_commands_item"
+           (fun args device_id registration_id type_ user_email ->
+             { args; device_id; registration_id; type_; user_email })
+        |> Jsont.Object.mem "args"
+             (Jsont.option Create_body_commands_item_args.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.args)
+        |> Jsont.Object.mem "device_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.device_id)
+        |> Jsont.Object.mem "registration_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registration_id)
+        |> Jsont.Object.mem "type" Create_body_commands_item_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "user_email"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?args ~device_id ?registration_id ~type_ ~user_email () =
     { args; device_id; registration_id; type_; user_email }
@@ -322,13 +350,15 @@ module Create_body = struct
   type t = { commands : Create_body_commands_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun commands -> { commands })
-    |> Jsont.Object.mem "commands"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Create_body_commands_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.commands)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun commands -> { commands })
+        |> Jsont.Object.mem "commands"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Create_body_commands_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.commands)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~commands () = { commands }
 end
@@ -351,8 +381,10 @@ module Post_commands_response_commands_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Post_commands_response_commands_item_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Post_commands_response_commands_item_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Post_commands_response_commands_item = struct
@@ -366,30 +398,32 @@ module Post_commands_response_commands_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Post_commands_response_commands_item"
-      (fun args device_id id registration_id status type_ ->
-        { args; device_id; id; registration_id; status; type_ })
-    |> Jsont.Object.mem "args"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.args)
-    |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_id)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "registration_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registration_id)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Post_commands_response_commands_item_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Post_commands_response_commands_item"
+           (fun args device_id id registration_id status type_ ->
+             { args; device_id; id; registration_id; status; type_ })
+        |> Jsont.Object.mem "args"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.args)
+        |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_id)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "registration_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registration_id)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Post_commands_response_commands_item_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?args ?device_id ?id ?registration_id ?status ?type_ () =
     { args; device_id; id; registration_id; status; type_ }
@@ -399,13 +433,16 @@ module Post_commands_response = struct
   type t = { commands : Post_commands_response_commands_item.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Post_commands_response" (fun commands ->
-        { commands })
-    |> Jsont.Object.mem "commands"
-         (Jsont.option (Jsont.list Post_commands_response_commands_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commands)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Post_commands_response" (fun commands ->
+             { commands })
+        |> Jsont.Object.mem "commands"
+             (Jsont.option
+                (Jsont.list Post_commands_response_commands_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commands)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?commands () = { commands }
 end

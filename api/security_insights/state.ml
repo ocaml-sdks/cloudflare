@@ -6,16 +6,18 @@ module Account_state_response = struct
   type t = { recent_dormant_reactivation : bool; scans_enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_state_response"
-      (fun recent_dormant_reactivation scans_enabled ->
-        { recent_dormant_reactivation; scans_enabled })
-    |> Jsont.Object.mem "recent_dormant_reactivation"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.recent_dormant_reactivation)
-    |> Jsont.Object.mem "scans_enabled"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.scans_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_state_response"
+           (fun recent_dormant_reactivation scans_enabled ->
+             { recent_dormant_reactivation; scans_enabled })
+        |> Jsont.Object.mem "recent_dormant_reactivation"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.recent_dormant_reactivation)
+        |> Jsont.Object.mem "scans_enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.scans_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~recent_dormant_reactivation ~scans_enabled () =
     { recent_dormant_reactivation; scans_enabled }
@@ -25,12 +27,14 @@ module Update_account_state_request = struct
   type t = { scans_enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_account_state_request" (fun scans_enabled ->
-        { scans_enabled })
-    |> Jsont.Object.mem "scans_enabled"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.scans_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_account_state_request"
+           (fun scans_enabled -> { scans_enabled })
+        |> Jsont.Object.mem "scans_enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.scans_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~scans_enabled () = { scans_enabled }
 end

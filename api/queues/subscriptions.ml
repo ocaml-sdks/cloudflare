@@ -7,37 +7,40 @@ module Event_destination = struct
   type t = { queue_id : string; type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "queues.queue" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Queues_queue =
-      Jsont.Object.Case.map (Stdlib.Option.Some "queues.queue")
-        (Jsont.Object.map ~kind:"queues.queue" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Queues_queue)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Event_destination" (fun queue_id type_ ->
-        { queue_id; type_ })
-    |> Jsont.Object.mem "queue_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.queue_id)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Queues_queue -> Jsont.Object.Case.value case_Queues_queue ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Queues_queue; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "queues.queue" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Queues_queue =
+           Jsont.Object.Case.map (Stdlib.Option.Some "queues.queue")
+             (Jsont.Object.map ~kind:"queues.queue" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Queues_queue)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Event_destination" (fun queue_id type_ ->
+             { queue_id; type_ })
+         |> Jsont.Object.mem "queue_id"
+              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.queue_id)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Queues_queue -> Jsont.Object.Case.value case_Queues_queue ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Queues_queue; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~queue_id ~type_ () = { queue_id; type_ }
 end
@@ -46,12 +49,14 @@ module Event_source_workers_ai_model = struct
   type t = { model_name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Event_source_workers_ai_model" (fun model_name ->
-        { model_name })
-    |> Jsont.Object.mem "model_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Event_source_workers_ai_model"
+           (fun model_name -> { model_name })
+        |> Jsont.Object.mem "model_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?model_name () = { model_name }
 end
@@ -60,12 +65,14 @@ module Event_source_workers_builds_worker = struct
   type t = { worker_name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Event_source_workers_builds_worker"
-      (fun worker_name -> { worker_name })
-    |> Jsont.Object.mem "worker_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.worker_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Event_source_workers_builds_worker"
+           (fun worker_name -> { worker_name })
+        |> Jsont.Object.mem "worker_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.worker_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?worker_name () = { worker_name }
 end
@@ -74,12 +81,14 @@ module Event_source_workers_script = struct
   type t = { script_tag : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Event_source_workers_script" (fun script_tag ->
-        { script_tag })
-    |> Jsont.Object.mem "script_tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.script_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Event_source_workers_script" (fun script_tag ->
+             { script_tag })
+        |> Jsont.Object.mem "script_tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.script_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?script_tag () = { script_tag }
 end
@@ -88,12 +97,14 @@ module Event_source_workflows_workflow = struct
   type t = { workflow_name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Event_source_workflows_workflow"
-      (fun workflow_name -> { workflow_name })
-    |> Jsont.Object.mem "workflow_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Event_source_workflows_workflow"
+           (fun workflow_name -> { workflow_name })
+        |> Jsont.Object.mem "workflow_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?workflow_name () = { workflow_name }
 end
@@ -114,111 +125,123 @@ module Event_source = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "images";
-        "kv";
-        "r2";
-        "superSlurper";
-        "vectorize";
-        "workersAi.model";
-        "workersBuilds.worker";
-        "workers.script";
-        "workflows.workflow";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Images =
-      Jsont.Object.Case.map (Stdlib.Option.Some "images")
-        (Jsont.Object.map ~kind:"images" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Images)
-    in
-    let case_Kv =
-      Jsont.Object.Case.map (Stdlib.Option.Some "kv")
-        (Jsont.Object.map ~kind:"kv" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Kv)
-    in
-    let case_R2 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "r2")
-        (Jsont.Object.map ~kind:"r2" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> R2)
-    in
-    let case_Super_slurper =
-      Jsont.Object.Case.map (Stdlib.Option.Some "superSlurper")
-        (Jsont.Object.map ~kind:"superSlurper" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Super_slurper)
-    in
-    let case_Vectorize =
-      Jsont.Object.Case.map (Stdlib.Option.Some "vectorize")
-        (Jsont.Object.map ~kind:"vectorize" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Vectorize)
-    in
-    let case_Workers_ai_model =
-      Jsont.Object.Case.map (Stdlib.Option.Some "workersAi.model")
-        Event_source_workers_ai_model.jsont ~dec:(fun x -> Workers_ai_model x)
-    in
-    let case_Workers_builds_worker =
-      Jsont.Object.Case.map (Stdlib.Option.Some "workersBuilds.worker")
-        Event_source_workers_builds_worker.jsont ~dec:(fun x ->
-          Workers_builds_worker x)
-    in
-    let case_Workers_script =
-      Jsont.Object.Case.map (Stdlib.Option.Some "workers.script")
-        Event_source_workers_script.jsont ~dec:(fun x -> Workers_script x)
-    in
-    let case_Workflows_workflow =
-      Jsont.Object.Case.map (Stdlib.Option.Some "workflows.workflow")
-        Event_source_workflows_workflow.jsont ~dec:(fun x ->
-          Workflows_workflow x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Event_source" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Images -> Jsont.Object.Case.value case_Images ()
-           | Kv -> Jsont.Object.Case.value case_Kv ()
-           | R2 -> Jsont.Object.Case.value case_R2 ()
-           | Super_slurper -> Jsont.Object.Case.value case_Super_slurper ()
-           | Vectorize -> Jsont.Object.Case.value case_Vectorize ()
-           | Workers_ai_model x ->
-               Jsont.Object.Case.value case_Workers_ai_model x
-           | Workers_builds_worker x ->
-               Jsont.Object.Case.value case_Workers_builds_worker x
-           | Workers_script x -> Jsont.Object.Case.value case_Workers_script x
-           | Workflows_workflow x ->
-               Jsont.Object.Case.value case_Workflows_workflow x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known =
            [
-             make case_Images;
-             make case_Kv;
-             make case_R2;
-             make case_Super_slurper;
-             make case_Vectorize;
-             make case_Workers_ai_model;
-             make case_Workers_builds_worker;
-             make case_Workers_script;
-             make case_Workflows_workflow;
-             make case_other;
+             "images";
+             "kv";
+             "r2";
+             "superSlurper";
+             "vectorize";
+             "workersAi.model";
+             "workersBuilds.worker";
+             "workers.script";
+             "workflows.workflow";
            ]
-    |> Jsont.Object.finish
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Images =
+           Jsont.Object.Case.map (Stdlib.Option.Some "images")
+             (Jsont.Object.map ~kind:"images" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Images)
+         in
+         let case_Kv =
+           Jsont.Object.Case.map (Stdlib.Option.Some "kv")
+             (Jsont.Object.map ~kind:"kv" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Kv)
+         in
+         let case_R2 =
+           Jsont.Object.Case.map (Stdlib.Option.Some "r2")
+             (Jsont.Object.map ~kind:"r2" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> R2)
+         in
+         let case_Super_slurper =
+           Jsont.Object.Case.map (Stdlib.Option.Some "superSlurper")
+             (Jsont.Object.map ~kind:"superSlurper" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Super_slurper)
+         in
+         let case_Vectorize =
+           Jsont.Object.Case.map (Stdlib.Option.Some "vectorize")
+             (Jsont.Object.map ~kind:"vectorize" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Vectorize)
+         in
+         let case_Workers_ai_model =
+           Jsont.Object.Case.map (Stdlib.Option.Some "workersAi.model")
+             (object_codec Event_source_workers_ai_model.jsont) ~dec:(fun x ->
+               Workers_ai_model x)
+         in
+         let case_Workers_builds_worker =
+           Jsont.Object.Case.map (Stdlib.Option.Some "workersBuilds.worker")
+             (object_codec Event_source_workers_builds_worker.jsont)
+             ~dec:(fun x -> Workers_builds_worker x)
+         in
+         let case_Workers_script =
+           Jsont.Object.Case.map (Stdlib.Option.Some "workers.script")
+             (object_codec Event_source_workers_script.jsont) ~dec:(fun x ->
+               Workers_script x)
+         in
+         let case_Workflows_workflow =
+           Jsont.Object.Case.map (Stdlib.Option.Some "workflows.workflow")
+             (object_codec Event_source_workflows_workflow.jsont) ~dec:(fun x ->
+               Workflows_workflow x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Event_source" (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Images -> Jsont.Object.Case.value case_Images ()
+                | Kv -> Jsont.Object.Case.value case_Kv ()
+                | R2 -> Jsont.Object.Case.value case_R2 ()
+                | Super_slurper -> Jsont.Object.Case.value case_Super_slurper ()
+                | Vectorize -> Jsont.Object.Case.value case_Vectorize ()
+                | Workers_ai_model x ->
+                    Jsont.Object.Case.value case_Workers_ai_model x
+                | Workers_builds_worker x ->
+                    Jsont.Object.Case.value case_Workers_builds_worker x
+                | Workers_script x ->
+                    Jsont.Object.Case.value case_Workers_script x
+                | Workflows_workflow x ->
+                    Jsont.Object.Case.value case_Workflows_workflow x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Images;
+                  make case_Kv;
+                  make case_R2;
+                  make case_Super_slurper;
+                  make case_Vectorize;
+                  make case_Workers_ai_model;
+                  make case_Workers_builds_worker;
+                  make case_Workers_script;
+                  make case_Workflows_workflow;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -236,41 +259,45 @@ module Event_subscription = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Event_subscription"
-      (fun created_at destination enabled events id modified_at name source ->
-        {
-          created_at;
-          destination;
-          enabled;
-          events;
-          id;
-          modified_at;
-          name;
-          source;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "destination" Event_destination.jsont
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "events"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source" Event_source.jsont ~enc:(fun (r : t) ->
-        r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Event_subscription"
+           (fun
+             created_at destination enabled events id modified_at name source ->
+             {
+               created_at;
+               destination;
+               enabled;
+               events;
+               id;
+               modified_at;
+               name;
+               source;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "destination" Event_destination.jsont
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "events"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source" Event_source.jsont ~enc:(fun (r : t) ->
+            r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~destination ~enabled ~events ~id ?modified_at ~name
       ~source () =
@@ -295,7 +322,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -305,7 +334,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -318,26 +350,28 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun destination enabled events name source ->
-        { destination; enabled; events; name; source })
-    |> Jsont.Object.mem "destination" (Jsont.option Event_destination.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "events"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source" (Jsont.option Event_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun destination enabled events name source ->
+             { destination; enabled; events; name; source })
+        |> Jsont.Object.mem "destination" (Jsont.option Event_destination.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "events"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source" (Jsont.option Event_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?destination ?enabled ?events ?name ?source () =
     { destination; enabled; events; name; source }
@@ -352,22 +386,25 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun destination enabled events name ->
-        { destination; enabled; events; name })
-    |> Jsont.Object.mem "destination" (Jsont.option Event_destination.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "events"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body"
+           (fun destination enabled events name ->
+             { destination; enabled; events; name })
+        |> Jsont.Object.mem "destination" (Jsont.option Event_destination.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "events"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?destination ?enabled ?events ?name () =
     { destination; enabled; events; name }

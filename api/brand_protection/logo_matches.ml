@@ -9,16 +9,18 @@ module Logo_match = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logo_match" (fun matches total ->
-        { matches; total })
-    |> Jsont.Object.mem "matches"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logo_match" (fun matches total ->
+             { matches; total })
+        |> Jsont.Object.mem "matches"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.matches)
+        |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?matches ?total () = { matches; total }
 end
@@ -37,51 +39,53 @@ module Get_response_matches_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_matches_item"
-      (fun
-        content_type
-        domain
-        id
-        image_data
-        matched_at
-        query_id
-        registrar
-        similarity_score
-        url_scan_id
-      ->
-        {
-          content_type;
-          domain;
-          id;
-          image_data;
-          matched_at;
-          query_id;
-          registrar;
-          similarity_score;
-          url_scan_id;
-        })
-    |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "image_data" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_data)
-    |> Jsont.Object.mem "matched_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.matched_at)
-    |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "registrar" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.registrar)
-    |> Jsont.Object.mem "similarity_score"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.similarity_score)
-    |> Jsont.Object.mem "url_scan_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url_scan_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_matches_item"
+           (fun
+             content_type
+             domain
+             id
+             image_data
+             matched_at
+             query_id
+             registrar
+             similarity_score
+             url_scan_id
+           ->
+             {
+               content_type;
+               domain;
+               id;
+               image_data;
+               matched_at;
+               query_id;
+               registrar;
+               similarity_score;
+               url_scan_id;
+             })
+        |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "image_data" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_data)
+        |> Jsont.Object.mem "matched_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.matched_at)
+        |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "registrar" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.registrar)
+        |> Jsont.Object.mem "similarity_score"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.similarity_score)
+        |> Jsont.Object.mem "url_scan_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url_scan_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content_type ?domain ~id ?image_data ?matched_at ~query_id
       ?registrar ~similarity_score ?url_scan_id () =
@@ -102,16 +106,18 @@ module Get_response = struct
   type t = { matches : Get_response_matches_item.t list; total : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response" (fun matches total ->
-        { matches; total })
-    |> Jsont.Object.mem "matches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_response_matches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response" (fun matches total ->
+             { matches; total })
+        |> Jsont.Object.mem "matches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_response_matches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.matches)
+        |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~matches ~total () = { matches; total }
 end
@@ -139,7 +145,10 @@ module Get_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_order = struct
@@ -149,7 +158,9 @@ module Get_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let get_account ~account_id ?logo_id ?offset ?limit () =

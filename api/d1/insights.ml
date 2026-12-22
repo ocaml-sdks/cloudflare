@@ -12,25 +12,27 @@ module Insights_database_usage = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Insights_database_usage"
-      (fun database_id database_name queries rows_read rows_written ->
-        { database_id; database_name; queries; rows_read; rows_written })
-    |> Jsont.Object.mem "database_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "database_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.database_name)
-    |> Jsont.Object.mem "queries" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queries)
-    |> Jsont.Object.mem "rows_read" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows_read)
-    |> Jsont.Object.mem "rows_written" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows_written)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Insights_database_usage"
+           (fun database_id database_name queries rows_read rows_written ->
+             { database_id; database_name; queries; rows_read; rows_written })
+        |> Jsont.Object.mem "database_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "database_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.database_name)
+        |> Jsont.Object.mem "queries" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queries)
+        |> Jsont.Object.mem "rows_read" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows_read)
+        |> Jsont.Object.mem "rows_written" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows_written)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?database_id ?database_name ?queries ?rows_read ?rows_written () =
     { database_id; database_name; queries; rows_read; rows_written }
@@ -52,8 +54,10 @@ module Databases_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Databases_order_by" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Databases_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Insights_query_usage = struct
@@ -69,52 +73,54 @@ module Insights_query_usage = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Insights_query_usage"
-      (fun
-        avg_duration_ms
-        database_id
-        executions
-        query
-        rows_read
-        rows_returned
-        rows_written
-        total_duration_ms
-      ->
-        {
-          avg_duration_ms;
-          database_id;
-          executions;
-          query;
-          rows_read;
-          rows_returned;
-          rows_written;
-          total_duration_ms;
-        })
-    |> Jsont.Object.mem "avg_duration_ms" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.avg_duration_ms)
-    |> Jsont.Object.mem "database_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "executions" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.executions)
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "rows_read" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows_read)
-    |> Jsont.Object.mem "rows_returned" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows_returned)
-    |> Jsont.Object.mem "rows_written" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows_written)
-    |> Jsont.Object.mem "total_duration_ms" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_duration_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Insights_query_usage"
+           (fun
+             avg_duration_ms
+             database_id
+             executions
+             query
+             rows_read
+             rows_returned
+             rows_written
+             total_duration_ms
+           ->
+             {
+               avg_duration_ms;
+               database_id;
+               executions;
+               query;
+               rows_read;
+               rows_returned;
+               rows_written;
+               total_duration_ms;
+             })
+        |> Jsont.Object.mem "avg_duration_ms" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.avg_duration_ms)
+        |> Jsont.Object.mem "database_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "executions" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.executions)
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "rows_read" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows_read)
+        |> Jsont.Object.mem "rows_returned" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows_returned)
+        |> Jsont.Object.mem "rows_written" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows_written)
+        |> Jsont.Object.mem "total_duration_ms" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_duration_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?avg_duration_ms ?database_id ?executions ?query ?rows_read
       ?rows_returned ?rows_written ?total_duration_ms () =
@@ -146,8 +152,10 @@ module Queries_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Queries_order_by" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Queries_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Insights_recommendation_impacted_queries_item_metrics = struct
@@ -159,33 +167,35 @@ module Insights_recommendation_impacted_queries_item_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Insights_recommendation_impacted_queries_item_metrics"
-      (fun
-        execution_count
-        p95_query_duration_ms
-        total_rows_read
-        total_rows_written
-      ->
-        {
-          execution_count;
-          p95_query_duration_ms;
-          total_rows_read;
-          total_rows_written;
-        })
-    |> Jsont.Object.mem "execution_count"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.execution_count)
-    |> Jsont.Object.mem "p95_query_duration_ms"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.p95_query_duration_ms)
-    |> Jsont.Object.mem "total_rows_read"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.total_rows_read)
-    |> Jsont.Object.mem "total_rows_written"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.total_rows_written)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Insights_recommendation_impacted_queries_item_metrics"
+           (fun
+             execution_count
+             p95_query_duration_ms
+             total_rows_read
+             total_rows_written
+           ->
+             {
+               execution_count;
+               p95_query_duration_ms;
+               total_rows_read;
+               total_rows_written;
+             })
+        |> Jsont.Object.mem "execution_count"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.execution_count)
+        |> Jsont.Object.mem "p95_query_duration_ms"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.p95_query_duration_ms)
+        |> Jsont.Object.mem "total_rows_read"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.total_rows_read)
+        |> Jsont.Object.mem "total_rows_written"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.total_rows_written)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~execution_count ~p95_query_duration_ms ~total_rows_read
       ~total_rows_written () =
@@ -204,14 +214,16 @@ module Insights_recommendation_impacted_queries_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Insights_recommendation_impacted_queries_item"
-      (fun metrics query -> { metrics; query })
-    |> Jsont.Object.mem "metrics"
-         Insights_recommendation_impacted_queries_item_metrics.jsont
-         ~enc:(fun (r : t) -> r.metrics)
-    |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Insights_recommendation_impacted_queries_item"
+           (fun metrics query -> { metrics; query })
+        |> Jsont.Object.mem "metrics"
+             Insights_recommendation_impacted_queries_item_metrics.jsont
+             ~enc:(fun (r : t) -> r.metrics)
+        |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~metrics ~query () = { metrics; query }
 end
@@ -223,25 +235,29 @@ module Insights_recommendation_priority = struct
   let to_string = function High -> "high" | Low -> "low" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Insights_recommendation_priority" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Insights_recommendation_priority" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Insights_recommendation_query_window = struct
   type t = { from : Ptime.t option; to_ : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Insights_recommendation_query_window"
-      (fun from to_ -> { from; to_ })
-    |> Jsont.Object.mem "from"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "to"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Insights_recommendation_query_window"
+           (fun from to_ -> { from; to_ })
+        |> Jsont.Object.mem "from"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.mem "to"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.to_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?from ?to_ () = { from; to_ }
 end
@@ -250,13 +266,15 @@ module Insights_recommendation_suggestions_item = struct
   type t = { kind : string; sql : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Insights_recommendation_suggestions_item"
-      (fun kind sql -> { kind; sql })
-    |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Insights_recommendation_suggestions_item"
+           (fun kind sql -> { kind; sql })
+        |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sql () = { kind = "index_creation"; sql }
 end
@@ -277,67 +295,71 @@ module Insights_recommendation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Insights_recommendation"
-      (fun
-        database_id
-        database_name
-        generated_at
-        id
-        impacted_queries
-        priority
-        query_window
-        reasoning
-        suggestions
-        summary
-        type_
-      ->
-        {
-          database_id;
-          database_name;
-          generated_at;
-          id;
-          impacted_queries;
-          priority;
-          query_window;
-          reasoning;
-          suggestions;
-          summary;
-          type_;
-        })
-    |> Jsont.Object.mem "database_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.database_id)
-    |> Jsont.Object.mem "database_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.database_name)
-    |> Jsont.Object.mem "generated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.generated_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "impacted_queries"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Insights_recommendation_impacted_queries_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.impacted_queries)
-    |> Jsont.Object.mem "priority" Insights_recommendation_priority.jsont
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "query_window"
-         Insights_recommendation_query_window.jsont ~enc:(fun (r : t) ->
-           r.query_window)
-    |> Jsont.Object.mem "reasoning" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.reasoning)
-    |> Jsont.Object.mem "suggestions"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Insights_recommendation_suggestions_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.suggestions)
-    |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Insights_recommendation"
+           (fun
+             database_id
+             database_name
+             generated_at
+             id
+             impacted_queries
+             priority
+             query_window
+             reasoning
+             suggestions
+             summary
+             type_
+           ->
+             {
+               database_id;
+               database_name;
+               generated_at;
+               id;
+               impacted_queries;
+               priority;
+               query_window;
+               reasoning;
+               suggestions;
+               summary;
+               type_;
+             })
+        |> Jsont.Object.mem "database_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.database_id)
+        |> Jsont.Object.mem "database_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.database_name)
+        |> Jsont.Object.mem "generated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.generated_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "impacted_queries"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Insights_recommendation_impacted_queries_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.impacted_queries)
+        |> Jsont.Object.mem "priority" Insights_recommendation_priority.jsont
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "query_window"
+             Insights_recommendation_query_window.jsont ~enc:(fun (r : t) ->
+               r.query_window)
+        |> Jsont.Object.mem "reasoning"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reasoning)
+        |> Jsont.Object.mem "suggestions"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Insights_recommendation_suggestions_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.suggestions)
+        |> Jsont.Object.mem "summary"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.summary)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(database_id = "") ~database_name ?generated_at ~id
       ~impacted_queries ~priority ~query_window ~reasoning ~suggestions ~summary
@@ -361,13 +383,15 @@ module Recommendations_result_recommendations = struct
   type t = { items : Insights_recommendation.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Recommendations_result_recommendations"
-      (fun items -> { items })
-    |> Jsont.Object.mem "items"
-         (Jsont.option (Jsont.list Insights_recommendation.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Recommendations_result_recommendations"
+           (fun items -> { items })
+        |> Jsont.Object.mem "items"
+             (Jsont.option (Jsont.list Insights_recommendation.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?items () = { items }
 end
@@ -376,13 +400,15 @@ module Recommendations_result = struct
   type t = { recommendations : Recommendations_result_recommendations.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Recommendations_result" (fun recommendations ->
-        { recommendations })
-    |> Jsont.Object.mem "recommendations"
-         (Jsont.option Recommendations_result_recommendations.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recommendations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Recommendations_result" (fun recommendations ->
+             { recommendations })
+        |> Jsont.Object.mem "recommendations"
+             (Jsont.option Recommendations_result_recommendations.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recommendations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?recommendations () = { recommendations }
 end

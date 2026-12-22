@@ -6,13 +6,16 @@ module Account_industry_single_response = struct
   type t = { industry : string; unlock_time : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_industry_single_response"
-      (fun industry unlock_time -> { industry; unlock_time })
-    |> Jsont.Object.mem "industry" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.industry)
-    |> Jsont.Object.mem "unlock_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unlock_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_industry_single_response"
+           (fun industry unlock_time -> { industry; unlock_time })
+        |> Jsont.Object.mem "industry"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.industry)
+        |> Jsont.Object.mem "unlock_time" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unlock_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~industry ?unlock_time () = { industry; unlock_time }
 end
@@ -21,11 +24,14 @@ module Patch_account_industry_body = struct
   type t = { industry : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Patch_account_industry_body" (fun industry ->
-        { industry })
-    |> Jsont.Object.mem "industry" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.industry)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Patch_account_industry_body" (fun industry ->
+             { industry })
+        |> Jsont.Object.mem "industry"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.industry)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~industry () = { industry }
 end
@@ -39,18 +45,21 @@ module Account_industry_patch_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_industry_patch_response"
-      (fun industry unlock_time valid_from version ->
-        { industry; unlock_time; valid_from; version })
-    |> Jsont.Object.mem "industry" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.industry)
-    |> Jsont.Object.mem "unlock_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unlock_time)
-    |> Jsont.Object.mem "valid_from" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.valid_from)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_industry_patch_response"
+           (fun industry unlock_time valid_from version ->
+             { industry; unlock_time; valid_from; version })
+        |> Jsont.Object.mem "industry"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.industry)
+        |> Jsont.Object.mem "unlock_time" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unlock_time)
+        |> Jsont.Object.mem "valid_from" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.valid_from)
+        |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~industry ?unlock_time ?valid_from ~version () =
     { industry; unlock_time; valid_from; version }

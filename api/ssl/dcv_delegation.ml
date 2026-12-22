@@ -6,11 +6,13 @@ module Uuid_object = struct
   type t = { uuid : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Uuid_object" (fun uuid -> { uuid })
-    |> Jsont.Object.mem "uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Uuid_object" (fun uuid -> { uuid })
+        |> Jsont.Object.mem "uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?uuid () = { uuid }
 end

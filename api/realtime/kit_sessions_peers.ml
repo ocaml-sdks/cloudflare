@@ -28,7 +28,10 @@ module Get_filters = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_filters" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_filters" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_id ~app_id ~peer_id ?filters ?include_peer_events () =

@@ -6,17 +6,20 @@ module Exec_output = struct
   type t = { stdout : string; stderr : string; exit_code : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Exec_output" (fun stdout stderr exit_code ->
-        { stdout; stderr; exit_code })
-    |> Jsont.Object.mem "stdout"
-         (Cloudflare_runtime.lenient "" Cloudflare_js.bytes_jsont)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.stdout)
-    |> Jsont.Object.mem "stderr"
-         (Cloudflare_runtime.lenient "" Cloudflare_js.bytes_jsont)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.stderr)
-    |> Jsont.Object.mem "exitCode" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.exit_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Exec_output" (fun stdout stderr exit_code ->
+             { stdout; stderr; exit_code })
+        |> Jsont.Object.mem "stdout"
+             (Cloudflare_runtime.lenient "" Cloudflare_js.bytes_jsont)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.stdout)
+        |> Jsont.Object.mem "stderr"
+             (Cloudflare_runtime.lenient "" Cloudflare_js.bytes_jsont)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.stderr)
+        |> Jsont.Object.mem "exitCode"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.exit_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~stdout ~stderr ~exit_code () = { stdout; stderr; exit_code }
 end
@@ -25,15 +28,19 @@ module Start_resources = struct
   type t = { vcpu : float; memory_mib : float; disk_mb : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Start_resources" (fun vcpu memory_mib disk_mb ->
-        { vcpu; memory_mib; disk_mb })
-    |> Jsont.Object.mem "vcpu" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.vcpu)
-    |> Jsont.Object.mem "memoryMib" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.memory_mib)
-    |> Jsont.Object.mem "diskMb" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.disk_mb)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Start_resources"
+           (fun vcpu memory_mib disk_mb -> { vcpu; memory_mib; disk_mb })
+        |> Jsont.Object.mem "vcpu" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.vcpu)
+        |> Jsont.Object.mem "memoryMib"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.memory_mib)
+        |> Jsont.Object.mem "diskMb"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.disk_mb)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~vcpu ~memory_mib ~disk_mb () = { vcpu; memory_mib; disk_mb }
 end
@@ -67,8 +74,10 @@ module Startup_options_instance_2 = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Startup_options_instance_2" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Startup_options_instance_2" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Startup_options_instance = struct
@@ -78,53 +87,58 @@ module Startup_options_instance = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "vcpu"; "memoryMib"; "diskMb" ],
-                 [ "vcpu"; "memoryMib"; "diskMb" ] ))
-            Start_resources.jsont
-            (fun x -> Start_resources x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum
-               [
-                 "basic";
-                 "lite";
-                 "standard-1";
-                 "standard-2";
-                 "standard-3";
-                 "standard-4";
-               ])
-            Startup_options_instance_2.jsont
-            (fun x -> Startup_options_instance_2 x);
-        ]
-    in
-    let enc = function
-      | Start_resources x ->
-          Cloudflare_runtime.Untagged.encode Start_resources.jsont x
-      | Startup_options_instance_2 x ->
-          Cloudflare_runtime.Untagged.encode Startup_options_instance_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Startup_options_instance" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "vcpu"; "memoryMib"; "diskMb" ],
+                      [ "vcpu"; "memoryMib"; "diskMb" ] ))
+                 Start_resources.jsont
+                 (fun x -> Start_resources x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum
+                    [
+                      "basic";
+                      "lite";
+                      "standard-1";
+                      "standard-2";
+                      "standard-3";
+                      "standard-4";
+                    ])
+                 Startup_options_instance_2.jsont
+                 (fun x -> Startup_options_instance_2 x);
+             ]
+         in
+         let enc = function
+           | Start_resources x ->
+               Cloudflare_runtime.Untagged.encode Start_resources.jsont x
+           | Startup_options_instance_2 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Startup_options_instance_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Startup_options_instance" ~dec ~enc Jsont.json))
 end
 
 module Directory_snapshot_restore_params_1 = struct
   type t = { snapshot : Jsont.json option; mount_point : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Directory_snapshot_restore_params_1"
-      (fun snapshot mount_point -> { snapshot; mount_point })
-    |> Jsont.Object.mem "snapshot" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot)
-    |> Jsont.Object.mem "mountPoint"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.mount_point)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Directory_snapshot_restore_params_1"
+           (fun snapshot mount_point -> { snapshot; mount_point })
+        |> Jsont.Object.mem "snapshot" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot)
+        |> Jsont.Object.mem "mountPoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.mount_point)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?snapshot ~mount_point () = { snapshot; mount_point }
 end
@@ -133,18 +147,20 @@ module Directory_snapshot = struct
   type t = { id : string; size : float; dir : string; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Directory_snapshot" (fun id size dir name ->
-        { id; size; dir; name })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "dir" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.dir)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Directory_snapshot" (fun id size dir name ->
+             { id; size; dir; name })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "dir" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.dir)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~size ~dir ?name () = { id; size; dir; name }
 end
@@ -153,14 +169,16 @@ module Directory_snapshot_restore_params_2 = struct
   type t = { snapshot : Directory_snapshot.t; mount_point : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Directory_snapshot_restore_params_2"
-      (fun snapshot mount_point -> { snapshot; mount_point })
-    |> Jsont.Object.mem "snapshot" Directory_snapshot.jsont ~enc:(fun (r : t) ->
-        r.snapshot)
-    |> Jsont.Object.mem "mountPoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mount_point)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Directory_snapshot_restore_params_2"
+           (fun snapshot mount_point -> { snapshot; mount_point })
+        |> Jsont.Object.mem "snapshot" Directory_snapshot.jsont
+             ~enc:(fun (r : t) -> r.snapshot)
+        |> Jsont.Object.mem "mountPoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mount_point)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~snapshot ?mount_point () = { snapshot; mount_point }
 end
@@ -174,32 +192,35 @@ module Directory_snapshot_restore_params = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "snapshot"; "mountPoint" ], [ "mountPoint" ]))
-            Directory_snapshot_restore_params_1.jsont
-            (fun x -> Directory_snapshot_restore_params_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "snapshot"; "mountPoint" ], [ "snapshot" ]))
-            Directory_snapshot_restore_params_2.jsont
-            (fun x -> Directory_snapshot_restore_params_2 x);
-        ]
-    in
-    let enc = function
-      | Directory_snapshot_restore_params_1 x ->
-          Cloudflare_runtime.Untagged.encode
-            Directory_snapshot_restore_params_1.jsont x
-      | Directory_snapshot_restore_params_2 x ->
-          Cloudflare_runtime.Untagged.encode
-            Directory_snapshot_restore_params_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Directory_snapshot_restore_params" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "snapshot"; "mountPoint" ], [ "mountPoint" ]))
+                 Directory_snapshot_restore_params_1.jsont
+                 (fun x -> Directory_snapshot_restore_params_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "snapshot"; "mountPoint" ], [ "snapshot" ]))
+                 Directory_snapshot_restore_params_2.jsont
+                 (fun x -> Directory_snapshot_restore_params_2 x);
+             ]
+         in
+         let enc = function
+           | Directory_snapshot_restore_params_1 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Directory_snapshot_restore_params_1.jsont x
+           | Directory_snapshot_restore_params_2 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Directory_snapshot_restore_params_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Directory_snapshot_restore_params" ~dec ~enc
+           Jsont.json))
 end
 
 module Startup_options = struct
@@ -215,56 +236,59 @@ module Startup_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Startup_options"
-      (fun
-        entrypoint
-        enable_internet
-        env
-        instance
-        labels
-        directory_snapshots
-        image
-        container_snapshot
-      ->
-        {
-          entrypoint;
-          enable_internet;
-          env;
-          instance;
-          labels;
-          directory_snapshots;
-          image;
-          container_snapshot;
-        })
-    |> Jsont.Object.mem "entrypoint"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entrypoint)
-    |> Jsont.Object.mem "enableInternet" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_internet)
-    |> Jsont.Object.mem "env"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.env)
-    |> Jsont.Object.mem "instance" (Jsont.option Startup_options_instance.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instance)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "directorySnapshots"
-         (Jsont.option (Jsont.list Directory_snapshot_restore_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.directory_snapshots)
-    |> Jsont.Object.mem "image" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "containerSnapshot" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.container_snapshot)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Startup_options"
+           (fun
+             entrypoint
+             enable_internet
+             env
+             instance
+             labels
+             directory_snapshots
+             image
+             container_snapshot
+           ->
+             {
+               entrypoint;
+               enable_internet;
+               env;
+               instance;
+               labels;
+               directory_snapshots;
+               image;
+               container_snapshot;
+             })
+        |> Jsont.Object.mem "entrypoint"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entrypoint)
+        |> Jsont.Object.mem "enableInternet" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_internet)
+        |> Jsont.Object.mem "env"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.env)
+        |> Jsont.Object.mem "instance"
+             (Jsont.option Startup_options_instance.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instance)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "directorySnapshots"
+             (Jsont.option (Jsont.list Directory_snapshot_restore_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.directory_snapshots)
+        |> Jsont.Object.mem "image" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image)
+        |> Jsont.Object.mem "containerSnapshot" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.container_snapshot)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?entrypoint ?enable_internet ?env ?instance ?labels
       ?directory_snapshots ?image ?container_snapshot () =
@@ -284,11 +308,13 @@ module Snapshot_options = struct
   type t = { name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_options" (fun name -> { name })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot_options" (fun name -> { name })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name () = { name }
 end
@@ -297,15 +323,18 @@ module Snapshot = struct
   type t = { id : string; size : float; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot" (fun id size name -> { id; size; name })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot" (fun id size name ->
+             { id; size; name })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~size ?name () = { id; size; name }
 end
@@ -314,14 +343,17 @@ module Exec_pty_options = struct
   type t = { cols : float option; rows : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Exec_pty_options" (fun cols rows -> { cols; rows })
-    |> Jsont.Object.mem "cols" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cols)
-    |> Jsont.Object.mem "rows" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Exec_pty_options" (fun cols rows ->
+             { cols; rows })
+        |> Jsont.Object.mem "cols" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cols)
+        |> Jsont.Object.mem "rows" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cols ?rows () = { cols; rows }
 end
@@ -333,25 +365,27 @@ module Exec_options_pty = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "cols"; "rows" ], []))
-            Exec_pty_options.jsont
-            (fun x -> Exec_pty_options x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-        ]
-    in
-    let enc = function
-      | Exec_pty_options x ->
-          Cloudflare_runtime.Untagged.encode Exec_pty_options.jsont x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Exec_options_pty" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "cols"; "rows" ], []))
+                 Exec_pty_options.jsont
+                 (fun x -> Exec_pty_options x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+             ]
+         in
+         let enc = function
+           | Exec_pty_options x ->
+               Cloudflare_runtime.Untagged.encode Exec_pty_options.jsont x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Exec_options_pty" ~dec ~enc Jsont.json))
 end
 
 module Exec_options_stdout = struct
@@ -361,8 +395,10 @@ module Exec_options_stdout = struct
   let to_string = function Pipe -> "pipe" | Ignore -> "ignore" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Exec_options_stdout" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Exec_options_stdout" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Exec_options_stderr = struct
@@ -381,8 +417,10 @@ module Exec_options_stderr = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Exec_options_stderr" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Exec_options_stderr" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Exec_options = struct
@@ -398,35 +436,37 @@ module Exec_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Exec_options"
-      (fun cwd env user signal pty stdin stdout stderr ->
-        { cwd; env; user; signal; pty; stdin; stdout; stderr })
-    |> Jsont.Object.mem "cwd" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cwd)
-    |> Jsont.Object.mem "env"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.env)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "signal" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.signal)
-    |> Jsont.Object.mem "pty" (Jsont.option Exec_options_pty.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pty)
-    |> Jsont.Object.mem "stdin" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stdin)
-    |> Jsont.Object.mem "stdout" (Jsont.option Exec_options_stdout.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stdout)
-    |> Jsont.Object.mem "stderr" (Jsont.option Exec_options_stderr.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stderr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Exec_options"
+           (fun cwd env user signal pty stdin stdout stderr ->
+             { cwd; env; user; signal; pty; stdin; stdout; stderr })
+        |> Jsont.Object.mem "cwd" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cwd)
+        |> Jsont.Object.mem "env"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.env)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "signal" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.signal)
+        |> Jsont.Object.mem "pty" (Jsont.option Exec_options_pty.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pty)
+        |> Jsont.Object.mem "stdin" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stdin)
+        |> Jsont.Object.mem "stdout" (Jsont.option Exec_options_stdout.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stdout)
+        |> Jsont.Object.mem "stderr" (Jsont.option Exec_options_stderr.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stderr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cwd ?env ?user ?signal ?pty ?stdin ?stdout ?stderr () =
     { cwd; env; user; signal; pty; stdin; stdout; stderr }
@@ -436,15 +476,17 @@ module Info = struct
   type t = { labels : string Cloudflare_runtime.String_map.t; image : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Info" (fun labels image -> { labels; image })
-    |> Jsont.Object.mem "labels"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Info" (fun labels image -> { labels; image })
+        |> Jsont.Object.mem "labels"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~labels ~image () = { labels; image }
 end

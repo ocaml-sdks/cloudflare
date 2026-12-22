@@ -6,10 +6,13 @@ module Catalog_credential_request = struct
   type t = { token : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Catalog_credential_request" (fun token -> { token })
-    |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Catalog_credential_request" (fun token ->
+             { token })
+        |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~token () = { token }
 end
@@ -30,18 +33,22 @@ module Credential_probe_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Credential_probe_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Credential_probe_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Status_result = struct
   type t = { status : Credential_probe_status.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Status_result" (fun status -> { status })
-    |> Jsont.Object.mem "status" Credential_probe_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Status_result" (fun status -> { status })
+        |> Jsont.Object.mem "status" Credential_probe_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status () = { status }
 end

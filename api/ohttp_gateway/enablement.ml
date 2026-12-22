@@ -9,7 +9,9 @@ module Get_result = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let get ~zone_id () =

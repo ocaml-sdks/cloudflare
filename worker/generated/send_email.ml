@@ -6,10 +6,13 @@ module Send_result = struct
   type t = { message_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Send_result" (fun message_id -> { message_id })
-    |> Jsont.Object.mem "messageId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Send_result" (fun message_id -> { message_id })
+        |> Jsont.Object.mem "messageId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message_id () = { message_id }
 end
@@ -18,12 +21,14 @@ module Address = struct
   type t = { name : string; email : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Address" (fun name email -> { name; email })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Address" (fun name email -> { name; email })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~email () = { name; email }
 end
@@ -32,60 +37,69 @@ module Message_builder_from = struct
   type t = Address of Address.t | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "name"; "email" ], [ "name"; "email" ]))
-            Address.jsont
-            (fun x -> Address x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Address x -> Cloudflare_runtime.Untagged.encode Address.jsont x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Message_builder_from" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "name"; "email" ], [ "name"; "email" ]))
+                 Address.jsont
+                 (fun x -> Address x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Address x -> Cloudflare_runtime.Untagged.encode Address.jsont x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Message_builder_from" ~dec ~enc Jsont.json))
 end
 
 module Attachment_content = struct
   type t = Bytes of string | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            Cloudflare_js.bytes_jsont (fun x -> Bytes x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Bytes x ->
-          Cloudflare_runtime.Untagged.encode Cloudflare_js.bytes_jsont x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Attachment_content" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array Cloudflare_js.bytes_jsont
+                 (fun x -> Bytes x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Bytes x ->
+               Cloudflare_runtime.Untagged.encode Cloudflare_js.bytes_jsont x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Attachment_content" ~dec ~enc Jsont.json))
 end
 
 module Attachment_Attachment = struct
   type t = { content_id : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Attachment_Attachment" (fun content_id ->
-        { content_id })
-    |> Jsont.Object.mem "contentId" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Attachment_Attachment" (fun content_id ->
+             { content_id })
+        |> Jsont.Object.mem "contentId" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content_id () = { content_id }
 end
@@ -94,11 +108,14 @@ module Attachment_Inline = struct
   type t = { content_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Attachment_Inline" (fun content_id ->
-        { content_id })
-    |> Jsont.Object.mem "contentId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Attachment_Inline" (fun content_id ->
+             { content_id })
+        |> Jsont.Object.mem "contentId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content_id () = { content_id }
 end
@@ -117,46 +134,57 @@ module Attachment = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"disposition" in
-    let known = [ "attachment"; "inline" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Attachment =
-      Jsont.Object.Case.map (Stdlib.Option.Some "attachment")
-        Attachment_Attachment.jsont ~dec:(fun x -> Attachment x)
-    in
-    let case_Inline =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inline")
-        Attachment_Inline.jsont ~dec:(fun x -> Inline x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Attachment"
-      (fun filename type_ content disposition ->
-        { filename; type_; content; disposition })
-    |> Jsont.Object.mem "filename" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "content" Attachment_content.jsont ~enc:(fun (r : t) ->
-        r.content)
-    |> Jsont.Object.case_mem "disposition"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.disposition)
-         ~enc_case:(function
-           | Attachment x -> Jsont.Object.Case.value case_Attachment x
-           | Inline x -> Jsont.Object.Case.value case_Inline x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Attachment; make case_Inline; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"disposition" in
+         let known = [ "attachment"; "inline" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Attachment =
+           Jsont.Object.Case.map (Stdlib.Option.Some "attachment")
+             (object_codec Attachment_Attachment.jsont) ~dec:(fun x ->
+               Attachment x)
+         in
+         let case_Inline =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inline")
+             (object_codec Attachment_Inline.jsont) ~dec:(fun x -> Inline x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Attachment"
+           (fun filename type_ content disposition ->
+             { filename; type_; content; disposition })
+         |> Jsont.Object.mem "filename"
+              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.filename)
+         |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+              ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+         |> Jsont.Object.mem "content" Attachment_content.jsont
+              ~enc:(fun (r : t) -> r.content)
+         |> Jsont.Object.case_mem "disposition"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.disposition)
+              ~enc_case:(function
+                | Attachment x -> Jsont.Object.Case.value case_Attachment x
+                | Inline x -> Jsont.Object.Case.value case_Inline x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Attachment; make case_Inline; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~filename ~type_ ~content ~disposition () =
     { filename; type_; content; disposition }
@@ -170,31 +198,35 @@ module Message_builder_to = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "name"; "email" ], [ "name"; "email" ]))
-            Address.jsont
-            (fun x -> Address x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Message_builder_from.jsont) (fun x -> List x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Address x -> Cloudflare_runtime.Untagged.encode Address.jsont x
-      | List x ->
-          Cloudflare_runtime.Untagged.encode
-            (Jsont.list Message_builder_from.jsont)
-            x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Message_builder_to" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "name"; "email" ], [ "name"; "email" ]))
+                 Address.jsont
+                 (fun x -> Address x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array
+                 (Jsont.list Message_builder_from.jsont) (fun x -> List x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Address x -> Cloudflare_runtime.Untagged.encode Address.jsont x
+           | List x ->
+               Cloudflare_runtime.Untagged.encode
+                 (Jsont.list Message_builder_from.jsont)
+                 x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Message_builder_to" ~dec ~enc Jsont.json))
 end
 
 module Message_builder = struct
@@ -212,51 +244,55 @@ module Message_builder = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_builder"
-      (fun from subject reply_to headers text html attachments to_ cc bcc ->
-        {
-          from;
-          subject;
-          reply_to;
-          headers;
-          text;
-          html;
-          attachments;
-          to_;
-          cc;
-          bcc;
-        })
-    |> Jsont.Object.mem "from" Message_builder_from.jsont ~enc:(fun (r : t) ->
-        r.from)
-    |> Jsont.Object.mem "subject" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subject)
-    |> Jsont.Object.mem "replyTo" (Jsont.option Message_builder_from.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reply_to)
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.mem "attachments"
-         (Jsont.option (Jsont.list Attachment.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attachments)
-    |> Jsont.Object.mem "to" (Jsont.option Message_builder_to.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.mem "cc" (Jsont.option Message_builder_to.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cc)
-    |> Jsont.Object.mem "bcc" (Jsont.option Message_builder_to.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bcc)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_builder"
+           (fun
+             from subject reply_to headers text html attachments to_ cc bcc ->
+             {
+               from;
+               subject;
+               reply_to;
+               headers;
+               text;
+               html;
+               attachments;
+               to_;
+               cc;
+               bcc;
+             })
+        |> Jsont.Object.mem "from" Message_builder_from.jsont
+             ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.mem "subject"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subject)
+        |> Jsont.Object.mem "replyTo" (Jsont.option Message_builder_from.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reply_to)
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html)
+        |> Jsont.Object.mem "attachments"
+             (Jsont.option (Jsont.list Attachment.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attachments)
+        |> Jsont.Object.mem "to" (Jsont.option Message_builder_to.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.to_)
+        |> Jsont.Object.mem "cc" (Jsont.option Message_builder_to.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cc)
+        |> Jsont.Object.mem "bcc" (Jsont.option Message_builder_to.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bcc)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from ~subject ?reply_to ?headers ?text ?html ?attachments ?to_ ?cc
       ?bcc () =

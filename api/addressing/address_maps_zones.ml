@@ -6,12 +6,14 @@ module Bulk_create_body = struct
   type t = { zones : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_create_body" (fun zones -> { zones })
-    |> Jsont.Object.mem "zones"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.zones)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_create_body" (fun zones -> { zones })
+        |> Jsont.Object.mem "zones"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.zones)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~zones () = { zones }
 end
@@ -20,12 +22,14 @@ module Bulk_delete_body = struct
   type t = { zones : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_delete_body" (fun zones -> { zones })
-    |> Jsont.Object.mem "zones"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.zones)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_delete_body" (fun zones -> { zones })
+        |> Jsont.Object.mem "zones"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.zones)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~zones () = { zones }
 end

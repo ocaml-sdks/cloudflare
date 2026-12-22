@@ -6,12 +6,14 @@ module Report_data_item = struct
   type t = { metrics : float list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Report_data_item" (fun metrics -> { metrics })
-    |> Jsont.Object.mem "metrics"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.number))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.metrics)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Report_data_item" (fun metrics -> { metrics })
+        |> Jsont.Object.mem "metrics"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.number))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.metrics)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~metrics () = { metrics }
 end
@@ -28,35 +30,38 @@ module Query = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query"
-      (fun dimensions filters limit metrics since sort until ->
-        { dimensions; filters; limit; metrics; since; sort; until })
-    |> Jsont.Object.mem "dimensions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.dimensions)
-    |> Jsont.Object.mem "filters" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 100000 Jsont.int)
-         ~dec_absent:100000 ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "metrics"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.metrics)
-    |> Jsont.Object.mem "since"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.since)
-    |> Jsont.Object.mem "sort"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort)
-    |> Jsont.Object.mem "until"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query"
+           (fun dimensions filters limit metrics since sort until ->
+             { dimensions; filters; limit; metrics; since; sort; until })
+        |> Jsont.Object.mem "dimensions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.dimensions)
+        |> Jsont.Object.mem "filters" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filters)
+        |> Jsont.Object.mem "limit"
+             (Cloudflare_runtime.lenient 100000 Jsont.int) ~dec_absent:100000
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "metrics"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.metrics)
+        |> Jsont.Object.mem "since"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.since)
+        |> Jsont.Object.mem "sort"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort)
+        |> Jsont.Object.mem "until"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.until)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dimensions ?filters ?(limit = 100000) ~metrics ?since ?sort ?until
       () =
@@ -75,22 +80,25 @@ module Report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Report"
-      (fun data data_lag max min query rows totals ->
-        { data; data_lag; max; min; query; rows; totals })
-    |> Jsont.Object.mem "data"
-         (Cloudflare_runtime.lenient [] (Jsont.list Report_data_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "data_lag" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.data_lag)
-    |> Jsont.Object.mem "max" Jsont.json ~enc:(fun (r : t) -> r.max)
-    |> Jsont.Object.mem "min" Jsont.json ~enc:(fun (r : t) -> r.min)
-    |> Jsont.Object.mem "query" Query.jsont ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.rows)
-    |> Jsont.Object.mem "totals" Jsont.json ~enc:(fun (r : t) -> r.totals)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Report"
+           (fun data data_lag max min query rows totals ->
+             { data; data_lag; max; min; query; rows; totals })
+        |> Jsont.Object.mem "data"
+             (Cloudflare_runtime.lenient [] (Jsont.list Report_data_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "data_lag"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.data_lag)
+        |> Jsont.Object.mem "max" Jsont.json ~enc:(fun (r : t) -> r.max)
+        |> Jsont.Object.mem "min" Jsont.json ~enc:(fun (r : t) -> r.min)
+        |> Jsont.Object.mem "query" Query.jsont ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.rows)
+        |> Jsont.Object.mem "totals" Jsont.json ~enc:(fun (r : t) -> r.totals)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ~data_lag ~max ~min ~query ~rows ~totals () =
     { data; data_lag; max; min; query; rows; totals }

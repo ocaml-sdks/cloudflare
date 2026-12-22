@@ -6,13 +6,15 @@ module Category_name_ancestor = struct
   type t = { kind : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Category_name_ancestor" (fun kind name ->
-        { kind; name })
-    |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Category_name_ancestor" (fun kind name ->
+             { kind; name })
+        |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~kind ~name () = { kind; name }
 end
@@ -21,16 +23,18 @@ module Category_name_variant = struct
   type t = { id : string; key : string; parent_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Category_name_variant" (fun id key parent_id ->
-        { id; key; parent_id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "parent_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Category_name_variant" (fun id key parent_id ->
+             { id; key; parent_id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "parent_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(id = "") ~key ?parent_id () = { id; key; parent_id }
 end
@@ -43,20 +47,22 @@ module Category_name = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Category_name" (fun ancestors name variants ->
-        { ancestors; name; variants })
-    |> Jsont.Object.mem "ancestors"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Category_name_ancestor.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.ancestors)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "variants"
-         (Jsont.option (Jsont.list Category_name_variant.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.variants)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Category_name" (fun ancestors name variants ->
+             { ancestors; name; variants })
+        |> Jsont.Object.mem "ancestors"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Category_name_ancestor.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.ancestors)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "variants"
+             (Jsont.option (Jsont.list Category_name_variant.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.variants)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ancestors ~name ?variants () = { ancestors; name; variants }
 end
@@ -65,13 +71,15 @@ module Category_application = struct
   type t = { key : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Category_application" (fun key name ->
-        { key; name })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Category_application" (fun key name ->
+             { key; name })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ~name () = { key; name }
 end

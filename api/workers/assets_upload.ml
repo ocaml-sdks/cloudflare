@@ -6,11 +6,13 @@ module Create_result = struct
   type t = { jwt : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun jwt -> { jwt })
-    |> Jsont.Object.mem "jwt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jwt)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun jwt -> { jwt })
+        |> Jsont.Object.mem "jwt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jwt)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?jwt () = { jwt }
 end
@@ -19,12 +21,15 @@ module Manifest_value = struct
   type t = { hash : string; size : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Manifest_value" (fun hash size -> { hash; size })
-    |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
-    |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Manifest_value" (fun hash size ->
+             { hash; size })
+        |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
+        |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hash ~size () = { hash; size }
 end
@@ -33,14 +38,16 @@ module Create_assets_upload_session_object = struct
   type t = { manifest : Manifest_value.t Cloudflare_runtime.String_map.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_assets_upload_session_object"
-      (fun manifest -> { manifest })
-    |> Jsont.Object.mem "manifest"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Manifest_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.manifest)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_assets_upload_session_object"
+           (fun manifest -> { manifest })
+        |> Jsont.Object.mem "manifest"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Manifest_value.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.manifest)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~manifest () = { manifest }
 end
@@ -49,16 +56,18 @@ module Create_session_result = struct
   type t = { buckets : string list list option; jwt : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_session_result" (fun buckets jwt ->
-        { buckets; jwt })
-    |> Jsont.Object.mem "buckets"
-         (Jsont.option (Jsont.list (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.buckets)
-    |> Jsont.Object.mem "jwt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jwt)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_session_result" (fun buckets jwt ->
+             { buckets; jwt })
+        |> Jsont.Object.mem "buckets"
+             (Jsont.option (Jsont.list (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.buckets)
+        |> Jsont.Object.mem "jwt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jwt)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?buckets ?jwt () = { buckets; jwt }
 end

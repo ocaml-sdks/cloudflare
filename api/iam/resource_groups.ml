@@ -6,15 +6,17 @@ module Resource_group_meta = struct
   type t = { key : string option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resource_group_meta" (fun key value ->
-        { key; value })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resource_group_meta" (fun key value ->
+             { key; value })
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?key ?value () = { key; value }
 end
@@ -23,10 +25,12 @@ module Scope_object = struct
   type t = { key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scope_object" (fun key -> { key })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scope_object" (fun key -> { key })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(key = "") () = { key }
 end
@@ -35,14 +39,16 @@ module Scope = struct
   type t = { key : string; objects : Scope_object.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scope" (fun key objects -> { key; objects })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "objects"
-         (Cloudflare_runtime.lenient [] (Jsont.list Scope_object.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.objects)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scope" (fun key objects -> { key; objects })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "objects"
+             (Cloudflare_runtime.lenient [] (Jsont.list Scope_object.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.objects)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(key = "") ~objects () = { key; objects }
 end
@@ -56,18 +62,20 @@ module Resource_group = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Resource_group" (fun id meta name scope ->
-        { id; meta; name; scope })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "meta" (Jsont.option Resource_group_meta.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "scope" Scope.jsont ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Resource_group" (fun id meta name scope ->
+             { id; meta; name; scope })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "meta" (Jsont.option Resource_group_meta.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "scope" Scope.jsont ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(id = "") ?meta ?name ~scope () = { id; meta; name; scope }
 end
@@ -76,11 +84,13 @@ module Create_resource_group_scope_scope_object = struct
   type t = { key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_resource_group_scope_scope_object"
-      (fun key -> { key })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_resource_group_scope_scope_object"
+           (fun key -> { key })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key () = { key }
 end
@@ -92,15 +102,18 @@ module Create_scope = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_scope" (fun key objects -> { key; objects })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "objects"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Create_resource_group_scope_scope_object.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.objects)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_scope" (fun key objects ->
+             { key; objects })
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "objects"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Create_resource_group_scope_scope_object.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.objects)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ~objects () = { key; objects }
 end
@@ -109,12 +122,15 @@ module Request_create_resource_group = struct
   type t = { name : string; scope : Create_scope.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Request_create_resource_group" (fun name scope ->
-        { name; scope })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "scope" Create_scope.jsont ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Request_create_resource_group"
+           (fun name scope -> { name; scope })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "scope" Create_scope.jsont ~enc:(fun (r : t) ->
+            r.scope)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~scope () = { name; scope }
 end
@@ -123,15 +139,17 @@ module Request_update_resource_group = struct
   type t = { name : string option; scope : Create_scope.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Request_update_resource_group" (fun name scope ->
-        { name; scope })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "scope" (Jsont.option Create_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Request_update_resource_group"
+           (fun name scope -> { name; scope })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "scope" (Jsont.option Create_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?scope () = { name; scope }
 end
@@ -140,10 +158,12 @@ module Delete_result = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end

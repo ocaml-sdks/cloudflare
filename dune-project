@@ -31,7 +31,7 @@
 (package
  (name cloudflare-api-async)
  (synopsis "Run Cloudflare API operations with Async")
- (description "openapi-async (libcurl) with Cloudflare's base URL, credentials and settings.")
+ (description "openapi-async with Cloudflare's base URL, credentials and settings. A program links openapi-async's backend too: openapi-async-curl, with libcurl.")
  (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-async (>= 0.1.0))))
 
 (package

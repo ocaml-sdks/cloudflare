@@ -12,20 +12,25 @@ module Email_list_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Email_list_item"
-      (fun body id recipient sent_at subject ->
-        { body; id; recipient; sent_at; subject })
-    |> Jsont.Object.mem "body" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "recipient" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.recipient)
-    |> Jsont.Object.mem "sent_at" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sent_at)
-    |> Jsont.Object.mem "subject" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subject)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Email_list_item"
+           (fun body id recipient sent_at subject ->
+             { body; id; recipient; sent_at; subject })
+        |> Jsont.Object.mem "body" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "recipient"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.recipient)
+        |> Jsont.Object.mem "sent_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.sent_at)
+        |> Jsont.Object.mem "subject"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subject)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~body ~id ~recipient ~sent_at ~subject () =
     { body; id; recipient; sent_at; subject }
@@ -35,12 +40,15 @@ module List_submitted_result = struct
   type t = { emails : Email_list_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_submitted_result" (fun emails -> { emails })
-    |> Jsont.Object.mem "emails"
-         (Cloudflare_runtime.lenient [] (Jsont.list Email_list_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.emails)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_submitted_result" (fun emails ->
+             { emails })
+        |> Jsont.Object.mem "emails"
+             (Cloudflare_runtime.lenient [] (Jsont.list Email_list_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.emails)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~emails () = { emails }
 end

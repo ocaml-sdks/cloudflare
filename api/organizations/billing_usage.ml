@@ -6,22 +6,25 @@ module Cost_and_usage_data_tags_value = struct
   type t = String of string | Bool of bool | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Cost_and_usage_data_tags_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Cost_and_usage_data_tags_value" ~dec ~enc Jsont.json))
 end
 
 module Cost_and_usage_data = struct
@@ -66,198 +69,200 @@ module Cost_and_usage_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cost_and_usage_data"
-      (fun
-        billed_cost
-        billing_account_id
-        billing_account_name
-        billing_currency
-        billing_period_end
-        billing_period_start
-        charge_category
-        charge_class
-        charge_description
-        charge_frequency
-        charge_period_end
-        charge_period_start
-        consumed_quantity
-        consumed_unit
-        contracted_cost
-        contracted_unit_price
-        effective_cost
-        host_provider_name
-        invoice_issuer_name
-        list_cost
-        list_unit_price
-        pricing_quantity
-        pricing_unit
-        region_id
-        region_name
-        service_provider_name
-        sub_account_id
-        sub_account_name
-        tags
-        x_billable_metric_id
-        x_billable_metric_name
-        x_product_category_name
-        x_product_family_id
-        x_product_family_name
-        x_zone_id
-        x_zone_name
-      ->
-        {
-          billed_cost;
-          billing_account_id;
-          billing_account_name;
-          billing_currency;
-          billing_period_end;
-          billing_period_start;
-          charge_category;
-          charge_class;
-          charge_description;
-          charge_frequency;
-          charge_period_end;
-          charge_period_start;
-          consumed_quantity;
-          consumed_unit;
-          contracted_cost;
-          contracted_unit_price;
-          effective_cost;
-          host_provider_name;
-          invoice_issuer_name;
-          list_cost;
-          list_unit_price;
-          pricing_quantity;
-          pricing_unit;
-          region_id;
-          region_name;
-          service_provider_name;
-          sub_account_id;
-          sub_account_name;
-          tags;
-          x_billable_metric_id;
-          x_billable_metric_name;
-          x_product_category_name;
-          x_product_family_id;
-          x_product_family_name;
-          x_zone_id;
-          x_zone_name;
-        })
-    |> Jsont.Object.mem "BilledCost" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billed_cost)
-    |> Jsont.Object.mem "BillingAccountId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_account_id)
-    |> Jsont.Object.mem "BillingAccountName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_account_name)
-    |> Jsont.Object.mem "BillingCurrency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_currency)
-    |> Jsont.Object.mem "BillingPeriodEnd"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_period_end)
-    |> Jsont.Object.mem "BillingPeriodStart"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_period_start)
-    |> Jsont.Object.mem "ChargeCategory"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.charge_category)
-    |> Jsont.Object.mem "ChargeClass" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.charge_class)
-    |> Jsont.Object.mem "ChargeDescription"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.charge_description)
-    |> Jsont.Object.mem "ChargeFrequency"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.charge_frequency)
-    |> Jsont.Object.mem "ChargePeriodEnd"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.charge_period_end)
-    |> Jsont.Object.mem "ChargePeriodStart"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.charge_period_start)
-    |> Jsont.Object.mem "ConsumedQuantity" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumed_quantity)
-    |> Jsont.Object.mem "ConsumedUnit"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.consumed_unit)
-    |> Jsont.Object.mem "ContractedCost" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.contracted_cost)
-    |> Jsont.Object.mem "ContractedUnitPrice" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.contracted_unit_price)
-    |> Jsont.Object.mem "EffectiveCost" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_cost)
-    |> Jsont.Object.mem "HostProviderName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.host_provider_name)
-    |> Jsont.Object.mem "InvoiceIssuerName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.invoice_issuer_name)
-    |> Jsont.Object.mem "ListCost" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.list_cost)
-    |> Jsont.Object.mem "ListUnitPrice" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.list_unit_price)
-    |> Jsont.Object.mem "PricingQuantity" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pricing_quantity)
-    |> Jsont.Object.mem "PricingUnit" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pricing_unit)
-    |> Jsont.Object.mem "RegionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region_id)
-    |> Jsont.Object.mem "RegionName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region_name)
-    |> Jsont.Object.mem "ServiceProviderName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.service_provider_name)
-    |> Jsont.Object.mem "SubAccountId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_account_id)
-    |> Jsont.Object.mem "SubAccountName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_account_name)
-    |> Jsont.Object.mem "Tags"
-         (Jsont.option
-            (Jsont.Object.as_string_map Cost_and_usage_data_tags_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "x_BillableMetricId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.x_billable_metric_id)
-    |> Jsont.Object.mem "x_BillableMetricName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x_billable_metric_name)
-    |> Jsont.Object.mem "x_ProductCategoryName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x_product_category_name)
-    |> Jsont.Object.mem "x_ProductFamilyId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x_product_family_id)
-    |> Jsont.Object.mem "x_ProductFamilyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x_product_family_name)
-    |> Jsont.Object.mem "x_ZoneId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x_zone_id)
-    |> Jsont.Object.mem "x_ZoneName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x_zone_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cost_and_usage_data"
+           (fun
+             billed_cost
+             billing_account_id
+             billing_account_name
+             billing_currency
+             billing_period_end
+             billing_period_start
+             charge_category
+             charge_class
+             charge_description
+             charge_frequency
+             charge_period_end
+             charge_period_start
+             consumed_quantity
+             consumed_unit
+             contracted_cost
+             contracted_unit_price
+             effective_cost
+             host_provider_name
+             invoice_issuer_name
+             list_cost
+             list_unit_price
+             pricing_quantity
+             pricing_unit
+             region_id
+             region_name
+             service_provider_name
+             sub_account_id
+             sub_account_name
+             tags
+             x_billable_metric_id
+             x_billable_metric_name
+             x_product_category_name
+             x_product_family_id
+             x_product_family_name
+             x_zone_id
+             x_zone_name
+           ->
+             {
+               billed_cost;
+               billing_account_id;
+               billing_account_name;
+               billing_currency;
+               billing_period_end;
+               billing_period_start;
+               charge_category;
+               charge_class;
+               charge_description;
+               charge_frequency;
+               charge_period_end;
+               charge_period_start;
+               consumed_quantity;
+               consumed_unit;
+               contracted_cost;
+               contracted_unit_price;
+               effective_cost;
+               host_provider_name;
+               invoice_issuer_name;
+               list_cost;
+               list_unit_price;
+               pricing_quantity;
+               pricing_unit;
+               region_id;
+               region_name;
+               service_provider_name;
+               sub_account_id;
+               sub_account_name;
+               tags;
+               x_billable_metric_id;
+               x_billable_metric_name;
+               x_product_category_name;
+               x_product_family_id;
+               x_product_family_name;
+               x_zone_id;
+               x_zone_name;
+             })
+        |> Jsont.Object.mem "BilledCost" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billed_cost)
+        |> Jsont.Object.mem "BillingAccountId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_account_id)
+        |> Jsont.Object.mem "BillingAccountName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_account_name)
+        |> Jsont.Object.mem "BillingCurrency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_currency)
+        |> Jsont.Object.mem "BillingPeriodEnd"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_period_end)
+        |> Jsont.Object.mem "BillingPeriodStart"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_period_start)
+        |> Jsont.Object.mem "ChargeCategory"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.charge_category)
+        |> Jsont.Object.mem "ChargeClass" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.charge_class)
+        |> Jsont.Object.mem "ChargeDescription"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.charge_description)
+        |> Jsont.Object.mem "ChargeFrequency"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.charge_frequency)
+        |> Jsont.Object.mem "ChargePeriodEnd"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.charge_period_end)
+        |> Jsont.Object.mem "ChargePeriodStart"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.charge_period_start)
+        |> Jsont.Object.mem "ConsumedQuantity" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumed_quantity)
+        |> Jsont.Object.mem "ConsumedUnit"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.consumed_unit)
+        |> Jsont.Object.mem "ContractedCost" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.contracted_cost)
+        |> Jsont.Object.mem "ContractedUnitPrice" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.contracted_unit_price)
+        |> Jsont.Object.mem "EffectiveCost" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_cost)
+        |> Jsont.Object.mem "HostProviderName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.host_provider_name)
+        |> Jsont.Object.mem "InvoiceIssuerName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.invoice_issuer_name)
+        |> Jsont.Object.mem "ListCost" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.list_cost)
+        |> Jsont.Object.mem "ListUnitPrice" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.list_unit_price)
+        |> Jsont.Object.mem "PricingQuantity" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pricing_quantity)
+        |> Jsont.Object.mem "PricingUnit" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pricing_unit)
+        |> Jsont.Object.mem "RegionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region_id)
+        |> Jsont.Object.mem "RegionName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region_name)
+        |> Jsont.Object.mem "ServiceProviderName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.service_provider_name)
+        |> Jsont.Object.mem "SubAccountId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_account_id)
+        |> Jsont.Object.mem "SubAccountName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_account_name)
+        |> Jsont.Object.mem "Tags"
+             (Jsont.option
+                (Jsont.Object.as_string_map Cost_and_usage_data_tags_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "x_BillableMetricId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.x_billable_metric_id)
+        |> Jsont.Object.mem "x_BillableMetricName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x_billable_metric_name)
+        |> Jsont.Object.mem "x_ProductCategoryName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x_product_category_name)
+        |> Jsont.Object.mem "x_ProductFamilyId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x_product_family_id)
+        |> Jsont.Object.mem "x_ProductFamilyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x_product_family_name)
+        |> Jsont.Object.mem "x_ZoneId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x_zone_id)
+        |> Jsont.Object.mem "x_ZoneName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x_zone_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?billed_cost ?billing_account_id ?billing_account_name
       ?billing_currency ?billing_period_end ?billing_period_start ?charge_class

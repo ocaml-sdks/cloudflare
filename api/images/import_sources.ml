@@ -9,8 +9,10 @@ module Sourcingkit_vendor = struct
   let to_string = function S3 -> "s3" | R2 -> "r2" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sourcingkit_vendor" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sourcingkit_vendor" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sourcingkit_source = struct
@@ -25,33 +27,35 @@ module Sourcingkit_source = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sourcingkit_source"
-      (fun bucket created_at id name region updated_at vendor ->
-        { bucket; created_at; id; name; region; updated_at; vendor })
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "createdAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "updatedAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "vendor" (Jsont.option Sourcingkit_vendor.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vendor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sourcingkit_source"
+           (fun bucket created_at id name region updated_at vendor ->
+             { bucket; created_at; id; name; region; updated_at; vendor })
+        |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "createdAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "updatedAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "vendor" (Jsont.option Sourcingkit_vendor.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vendor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket ?created_at ?id ?name ?region ?updated_at ?vendor () =
     { bucket; created_at; id; name; region; updated_at; vendor }
@@ -61,12 +65,14 @@ module List_result = struct
   type t = { sources : Sourcingkit_source.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun sources -> { sources })
-    |> Jsont.Object.mem "sources"
-         (Jsont.option (Jsont.list Sourcingkit_source.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun sources -> { sources })
+        |> Jsont.Object.mem "sources"
+             (Jsont.option (Jsont.list Sourcingkit_source.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?sources () = { sources }
 end
@@ -81,20 +87,23 @@ module Sourcingkit_source_create_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sourcingkit_source_create_request"
-      (fun account bucket name secret vendor ->
-        { account; bucket; name; secret; vendor })
-    |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "secret" Jsont.json ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.mem "vendor" Sourcingkit_vendor.jsont ~enc:(fun (r : t) ->
-        r.vendor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sourcingkit_source_create_request"
+           (fun account bucket name secret vendor ->
+             { account; bucket; name; secret; vendor })
+        |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "secret" Jsont.json ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "vendor" Sourcingkit_vendor.jsont
+             ~enc:(fun (r : t) -> r.vendor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account ~bucket ~name ~secret ~vendor () =
     { account; bucket; name; secret; vendor }
@@ -110,21 +119,24 @@ module Sourcingkit_connectivity_precheck_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sourcingkit_connectivity_precheck_request"
-      (fun account bucket region secret vendor ->
-        { account; bucket; region; secret; vendor })
-    |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "region" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "secret" Jsont.json ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.mem "vendor" Sourcingkit_vendor.jsont ~enc:(fun (r : t) ->
-        r.vendor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sourcingkit_connectivity_precheck_request"
+           (fun account bucket region secret vendor ->
+             { account; bucket; region; secret; vendor })
+        |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "region" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "secret" Jsont.json ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "vendor" Sourcingkit_vendor.jsont
+             ~enc:(fun (r : t) -> r.vendor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account ~bucket ?region ~secret ~vendor () =
     {
@@ -143,8 +155,10 @@ module Pre_check_result_connectivity_status = struct
   let to_string = function Ok -> "ok" | Error -> "error" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pre_check_result_connectivity_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pre_check_result_connectivity_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pre_check_result = struct
@@ -155,20 +169,22 @@ module Pre_check_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pre_check_result"
-      (fun code connectivity_status reason ->
-        { code; connectivity_status; reason })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "connectivityStatus"
-         (Jsont.option Pre_check_result_connectivity_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connectivity_status)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pre_check_result"
+           (fun code connectivity_status reason ->
+             { code; connectivity_status; reason })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "connectivityStatus"
+             (Jsont.option Pre_check_result_connectivity_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connectivity_status)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?connectivity_status ?reason () =
     { code; connectivity_status; reason }
@@ -178,11 +194,13 @@ module Sourcingkit_source_update_request = struct
   type t = { name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sourcingkit_source_update_request" (fun name ->
-        { name })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sourcingkit_source_update_request" (fun name ->
+             { name })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name () = { name }
 end

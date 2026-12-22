@@ -10,19 +10,21 @@ module Day_report_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Day_report_result" (fun cidr date offense_count ->
-        { cidr; date; offense_count })
-    |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "offense_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.offense_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Day_report_result"
+           (fun cidr date offense_count -> { cidr; date; offense_count })
+        |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.mem "date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "offense_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.offense_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cidr ?date ?offense_count () = { cidr; date; offense_count }
 end

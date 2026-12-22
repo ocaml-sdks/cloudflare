@@ -6,15 +6,19 @@ module List_response_item_result_item = struct
   type t = { alpha2 : string; alpha3 : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_item_result_item"
-      (fun alpha2 alpha3 name -> { alpha2; alpha3; name })
-    |> Jsont.Object.mem "alpha2" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.alpha2)
-    |> Jsont.Object.mem "alpha3" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.alpha3)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response_item_result_item"
+           (fun alpha2 alpha3 name -> { alpha2; alpha3; name })
+        |> Jsont.Object.mem "alpha2"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.alpha2)
+        |> Jsont.Object.mem "alpha3"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.alpha3)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~alpha2 ~alpha3 ~name () = { alpha2; alpha3; name }
 end
@@ -23,16 +27,19 @@ module List_response_item = struct
   type t = { result : List_response_item_result_item.t list; success : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_item" (fun result success ->
-        { result; success })
-    |> Jsont.Object.mem "result"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_response_item_result_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response_item" (fun result success ->
+             { result; success })
+        |> Jsont.Object.mem "result"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_response_item_result_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~result ~success () = { result; success }
 end

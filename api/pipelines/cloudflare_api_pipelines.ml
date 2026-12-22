@@ -10,19 +10,21 @@ module Legacy_create_body_destination_batch = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_create_body_destination_batch"
-      (fun max_bytes max_duration_s max_rows ->
-        { max_bytes; max_duration_s; max_rows })
-    |> Jsont.Object.mem "max_bytes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_bytes)
-    |> Jsont.Object.mem "max_duration_s" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_duration_s)
-    |> Jsont.Object.mem "max_rows" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_rows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_create_body_destination_batch"
+           (fun max_bytes max_duration_s max_rows ->
+             { max_bytes; max_duration_s; max_rows })
+        |> Jsont.Object.mem "max_bytes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_bytes)
+        |> Jsont.Object.mem "max_duration_s" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_duration_s)
+        |> Jsont.Object.mem "max_rows" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_rows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_bytes ?max_duration_s ?max_rows () =
     { max_bytes; max_duration_s; max_rows }
@@ -44,21 +46,25 @@ module Legacy_create_body_destination_compression_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Legacy_create_body_destination_compression_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Legacy_create_body_destination_compression_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Legacy_create_body_destination_compression = struct
   type t = { type_ : Legacy_create_body_destination_compression_type.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_create_body_destination_compression"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         (Jsont.option Legacy_create_body_destination_compression_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_create_body_destination_compression"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             (Jsont.option Legacy_create_body_destination_compression_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ () = { type_ }
 end
@@ -71,18 +77,21 @@ module Legacy_create_body_destination_credentials = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_create_body_destination_credentials"
-      (fun access_key_id endpoint secret_access_key ->
-        { access_key_id; endpoint; secret_access_key })
-    |> Jsont.Object.mem "access_key_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_key_id)
-    |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "secret_access_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.secret_access_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_create_body_destination_credentials"
+           (fun access_key_id endpoint secret_access_key ->
+             { access_key_id; endpoint; secret_access_key })
+        |> Jsont.Object.mem "access_key_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.access_key_id)
+        |> Jsont.Object.mem "endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "secret_access_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.secret_access_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~access_key_id ~endpoint ~secret_access_key () =
     { access_key_id; endpoint; secret_access_key }
@@ -97,21 +106,24 @@ module Legacy_create_body_destination_path = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_create_body_destination_path"
-      (fun bucket filename filepath prefix ->
-        { bucket; filename; filepath; prefix })
-    |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "filepath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filepath)
-    |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_create_body_destination_path"
+           (fun bucket filename filepath prefix ->
+             { bucket; filename; filepath; prefix })
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "filepath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filepath)
+        |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bucket ?filename ?filepath ?prefix () =
     { bucket; filename; filepath; prefix }
@@ -128,24 +140,27 @@ module Legacy_create_body_destination = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_create_body_destination"
-      (fun batch compression credentials format path type_ ->
-        { batch; compression; credentials; format; path; type_ })
-    |> Jsont.Object.mem "batch" Legacy_create_body_destination_batch.jsont
-         ~enc:(fun (r : t) -> r.batch)
-    |> Jsont.Object.mem "compression"
-         Legacy_create_body_destination_compression.jsont ~enc:(fun (r : t) ->
-           r.compression)
-    |> Jsont.Object.mem "credentials"
-         Legacy_create_body_destination_credentials.jsont ~enc:(fun (r : t) ->
-           r.credentials)
-    |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "path" Legacy_create_body_destination_path.jsont
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_create_body_destination"
+           (fun batch compression credentials format path type_ ->
+             { batch; compression; credentials; format; path; type_ })
+        |> Jsont.Object.mem "batch" Legacy_create_body_destination_batch.jsont
+             ~enc:(fun (r : t) -> r.batch)
+        |> Jsont.Object.mem "compression"
+             Legacy_create_body_destination_compression.jsont
+             ~enc:(fun (r : t) -> r.compression)
+        |> Jsont.Object.mem "credentials"
+             Legacy_create_body_destination_credentials.jsont
+             ~enc:(fun (r : t) -> r.credentials)
+        |> Jsont.Object.mem "format"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "path" Legacy_create_body_destination_path.jsont
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~batch ~compression ~credentials ~path () =
     { batch; compression; credentials; format = "json"; path; type_ = "r2" }
@@ -155,13 +170,15 @@ module Workers_pipelines_http_source_cors = struct
   type t = { origins : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workers_pipelines_http_source_cors" (fun origins ->
-        { origins })
-    |> Jsont.Object.mem "origins"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workers_pipelines_http_source_cors"
+           (fun origins -> { origins })
+        |> Jsont.Object.mem "origins"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origins)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?origins () = { origins }
 end
@@ -175,21 +192,24 @@ module Workers_pipelines_http_source = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workers_pipelines_http_source"
-      (fun authentication cors format type_ ->
-        { authentication; cors; format; type_ })
-    |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authentication)
-    |> Jsont.Object.mem "cors"
-         (Jsont.option Workers_pipelines_http_source_cors.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cors)
-    |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workers_pipelines_http_source"
+           (fun authentication cors format type_ ->
+             { authentication; cors; format; type_ })
+        |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authentication)
+        |> Jsont.Object.mem "cors"
+             (Jsont.option Workers_pipelines_http_source_cors.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cors)
+        |> Jsont.Object.mem "format"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authentication ?cors ~type_ () =
     { authentication; cors; format = "json"; type_ }
@@ -199,13 +219,16 @@ module Workers_pipelines_binding_source = struct
   type t = { format : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workers_pipelines_binding_source"
-      (fun format type_ -> { format; type_ })
-    |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workers_pipelines_binding_source"
+           (fun format type_ -> { format; type_ })
+        |> Jsont.Object.mem "format"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { format = "json"; type_ }
 end
@@ -217,33 +240,35 @@ module Legacy_create_body_source_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "authentication"; "cors"; "format"; "type" ],
-                 [ "type"; "format" ] ))
-            Workers_pipelines_http_source.jsont
-            (fun x -> Workers_pipelines_http_source x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "format"; "type" ], [ "type"; "format" ]))
-            Workers_pipelines_binding_source.jsont
-            (fun x -> Workers_pipelines_binding_source x);
-        ]
-    in
-    let enc = function
-      | Workers_pipelines_http_source x ->
-          Cloudflare_runtime.Untagged.encode Workers_pipelines_http_source.jsont
-            x
-      | Workers_pipelines_binding_source x ->
-          Cloudflare_runtime.Untagged.encode
-            Workers_pipelines_binding_source.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Legacy_create_body_source_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "authentication"; "cors"; "format"; "type" ],
+                      [ "type"; "format" ] ))
+                 Workers_pipelines_http_source.jsont
+                 (fun x -> Workers_pipelines_http_source x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "format"; "type" ], [ "type"; "format" ]))
+                 Workers_pipelines_binding_source.jsont
+                 (fun x -> Workers_pipelines_binding_source x);
+             ]
+         in
+         let enc = function
+           | Workers_pipelines_http_source x ->
+               Cloudflare_runtime.Untagged.encode
+                 Workers_pipelines_http_source.jsont x
+           | Workers_pipelines_binding_source x ->
+               Cloudflare_runtime.Untagged.encode
+                 Workers_pipelines_binding_source.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Legacy_create_body_source_item" ~dec ~enc Jsont.json))
 end
 
 module Legacy_create_body = struct
@@ -254,18 +279,20 @@ module Legacy_create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_create_body" (fun destination name source ->
-        { destination; name; source })
-    |> Jsont.Object.mem "destination" Legacy_create_body_destination.jsont
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Legacy_create_body_source_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_create_body"
+           (fun destination name source -> { destination; name; source })
+        |> Jsont.Object.mem "destination" Legacy_create_body_destination.jsont
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Legacy_create_body_source_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination ~name ~source () = { destination; name; source }
 end
@@ -274,19 +301,21 @@ module Workers_pipelines_pipeline_destination_batch = struct
   type t = { max_bytes : int; max_duration_s : float; max_rows : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workers_pipelines_pipeline_destination_batch"
-      (fun max_bytes max_duration_s max_rows ->
-        { max_bytes; max_duration_s; max_rows })
-    |> Jsont.Object.mem "max_bytes"
-         (Cloudflare_runtime.lenient 100000000 Jsont.int) ~dec_absent:100000000
-         ~enc:(fun (r : t) -> r.max_bytes)
-    |> Jsont.Object.mem "max_duration_s"
-         (Cloudflare_runtime.lenient 300. Jsont.number) ~dec_absent:300.
-         ~enc:(fun (r : t) -> r.max_duration_s)
-    |> Jsont.Object.mem "max_rows"
-         (Cloudflare_runtime.lenient 10000000 Jsont.int) ~dec_absent:10000000
-         ~enc:(fun (r : t) -> r.max_rows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workers_pipelines_pipeline_destination_batch"
+           (fun max_bytes max_duration_s max_rows ->
+             { max_bytes; max_duration_s; max_rows })
+        |> Jsont.Object.mem "max_bytes"
+             (Cloudflare_runtime.lenient 100000000 Jsont.int)
+             ~dec_absent:100000000 ~enc:(fun (r : t) -> r.max_bytes)
+        |> Jsont.Object.mem "max_duration_s"
+             (Cloudflare_runtime.lenient 300. Jsont.number) ~dec_absent:300.
+             ~enc:(fun (r : t) -> r.max_duration_s)
+        |> Jsont.Object.mem "max_rows"
+             (Cloudflare_runtime.lenient 10000000 Jsont.int)
+             ~dec_absent:10000000 ~enc:(fun (r : t) -> r.max_rows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(max_bytes = 100000000) ?(max_duration_s = 300.)
       ?(max_rows = 10000000) () =
@@ -297,13 +326,16 @@ module Workers_pipelines_pipeline_destination_compression = struct
   type t = { type_ : Legacy_create_body_destination_compression_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workers_pipelines_pipeline_destination_compression"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Legacy_create_body_destination_compression_type.jsont
-         ~dec_absent:Legacy_create_body_destination_compression_type.Gzip
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Workers_pipelines_pipeline_destination_compression"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Legacy_create_body_destination_compression_type.jsont
+             ~dec_absent:Legacy_create_body_destination_compression_type.Gzip
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(type_ = Legacy_create_body_destination_compression_type.Gzip) () =
     { type_ }
@@ -319,22 +351,25 @@ module Workers_pipelines_pipeline_destination = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workers_pipelines_pipeline_destination"
-      (fun batch compression format path type_ ->
-        { batch; compression; format; path; type_ })
-    |> Jsont.Object.mem "batch"
-         Workers_pipelines_pipeline_destination_batch.jsont ~enc:(fun (r : t) ->
-           r.batch)
-    |> Jsont.Object.mem "compression"
-         Workers_pipelines_pipeline_destination_compression.jsont
-         ~enc:(fun (r : t) -> r.compression)
-    |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "path" Legacy_create_body_destination_path.jsont
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workers_pipelines_pipeline_destination"
+           (fun batch compression format path type_ ->
+             { batch; compression; format; path; type_ })
+        |> Jsont.Object.mem "batch"
+             Workers_pipelines_pipeline_destination_batch.jsont
+             ~enc:(fun (r : t) -> r.batch)
+        |> Jsont.Object.mem "compression"
+             Workers_pipelines_pipeline_destination_compression.jsont
+             ~enc:(fun (r : t) -> r.compression)
+        |> Jsont.Object.mem "format"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "path" Legacy_create_body_destination_path.jsont
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~batch ~compression ~path () =
     { batch; compression; format = "json"; path; type_ = "r2" }
@@ -351,26 +386,30 @@ module Workers_pipelines_pipeline = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workers_pipelines_pipeline"
-      (fun destination endpoint id name source version ->
-        { destination; endpoint; id; name; source; version })
-    |> Jsont.Object.mem "destination"
-         Workers_pipelines_pipeline_destination.jsont ~enc:(fun (r : t) ->
-           r.destination)
-    |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Legacy_create_body_source_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workers_pipelines_pipeline"
+           (fun destination endpoint id name source version ->
+             { destination; endpoint; id; name; source; version })
+        |> Jsont.Object.mem "destination"
+             Workers_pipelines_pipeline_destination.jsont ~enc:(fun (r : t) ->
+               r.destination)
+        |> Jsont.Object.mem "endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Legacy_create_body_source_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination ~endpoint ~id ~name ~source ~version () =
     { destination; endpoint; id; name; source; version }
@@ -387,24 +426,27 @@ module List_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item"
-      (fun created_at id modified_at name sql status ->
-        { created_at; id; modified_at; name; sql; status })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
-    |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item"
+           (fun created_at id modified_at name sql status ->
+             { created_at; id; modified_at; name; sql; status })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
+        |> Jsont.Object.mem "status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~id ~modified_at ~name ~sql ~status () =
     { created_at; id; modified_at; name; sql; status }
@@ -414,12 +456,14 @@ module Create_body = struct
   type t = { name : string; sql : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun name sql -> { name; sql })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun name sql -> { name; sql })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~sql () = { name; sql }
 end
@@ -435,24 +479,27 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
-      (fun created_at id modified_at name sql status ->
-        { created_at; id; modified_at; name; sql; status })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
-    |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result"
+           (fun created_at id modified_at name sql status ->
+             { created_at; id; modified_at; name; sql; status })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
+        |> Jsont.Object.mem "status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~id ~modified_at ~name ~sql ~status () =
     { created_at; id; modified_at; name; sql; status }
@@ -465,8 +512,10 @@ module Pipeline_extended_tables_item_type = struct
   let to_string = function Stream -> "stream" | Sink -> "sink" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pipeline_extended_tables_item_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pipeline_extended_tables_item_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pipeline_extended_tables_item = struct
@@ -479,19 +528,22 @@ module Pipeline_extended_tables_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pipeline_extended_tables_item"
-      (fun id latest name type_ version -> { id; latest; name; type_; version })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "latest" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.latest)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" Pipeline_extended_tables_item_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pipeline_extended_tables_item"
+           (fun id latest name type_ version ->
+             { id; latest; name; type_; version })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "latest" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.latest)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" Pipeline_extended_tables_item_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~latest ~name ~type_ ~version () =
     { id; latest; name; type_; version }
@@ -511,54 +563,58 @@ module Pipeline_extended = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pipeline_extended"
-      (fun
-        created_at
-        failure_reason
-        id
-        modified_at
-        name
-        outdated
-        sql
-        status
-        tables
-      ->
-        {
-          created_at;
-          failure_reason;
-          id;
-          modified_at;
-          name;
-          outdated;
-          sql;
-          status;
-          tables;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "failure_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failure_reason)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "outdated" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.outdated)
-    |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
-    |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "tables"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pipeline_extended_tables_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tables)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pipeline_extended"
+           (fun
+             created_at
+             failure_reason
+             id
+             modified_at
+             name
+             outdated
+             sql
+             status
+             tables
+           ->
+             {
+               created_at;
+               failure_reason;
+               id;
+               modified_at;
+               name;
+               outdated;
+               sql;
+               status;
+               tables;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "failure_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failure_reason)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "outdated"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.outdated)
+        |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
+        |> Jsont.Object.mem "status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "tables"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pipeline_extended_tables_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tables)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ?failure_reason ~id ~modified_at ~name ~outdated ~sql
       ~status ~tables () =
@@ -579,10 +635,12 @@ module Validate_sql_body = struct
   type t = { sql : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Validate_sql_body" (fun sql -> { sql })
-    |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Validate_sql_body" (fun sql -> { sql })
+        |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sql () = { sql }
 end
@@ -597,21 +655,25 @@ module Pipeline_edge = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pipeline_edge"
-      (fun dest_id edge_type key_type src_id value_type ->
-        { dest_id; edge_type; key_type; src_id; value_type })
-    |> Jsont.Object.mem "dest_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.dest_id)
-    |> Jsont.Object.mem "edge_type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.edge_type)
-    |> Jsont.Object.mem "key_type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_type)
-    |> Jsont.Object.mem "src_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.src_id)
-    |> Jsont.Object.mem "value_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.value_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pipeline_edge"
+           (fun dest_id edge_type key_type src_id value_type ->
+             { dest_id; edge_type; key_type; src_id; value_type })
+        |> Jsont.Object.mem "dest_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.dest_id)
+        |> Jsont.Object.mem "edge_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.edge_type)
+        |> Jsont.Object.mem "key_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.key_type)
+        |> Jsont.Object.mem "src_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.src_id)
+        |> Jsont.Object.mem "value_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.value_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dest_id ~edge_type ~key_type ~src_id ~value_type () =
     { dest_id; edge_type; key_type; src_id; value_type }
@@ -626,19 +688,23 @@ module Pipeline_node = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pipeline_node"
-      (fun description node_id operator parallelism ->
-        { description; node_id; operator; parallelism })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "node_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "operator" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "parallelism" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.parallelism)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pipeline_node"
+           (fun description node_id operator parallelism ->
+             { description; node_id; operator; parallelism })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "node_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "operator"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.operator)
+        |> Jsont.Object.mem "parallelism"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.parallelism)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~node_id ~operator ~parallelism () =
     { description; node_id; operator; parallelism }
@@ -648,17 +714,19 @@ module Pipeline_graph = struct
   type t = { edges : Pipeline_edge.t list; nodes : Pipeline_node.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pipeline_graph" (fun edges nodes ->
-        { edges; nodes })
-    |> Jsont.Object.mem "edges"
-         (Cloudflare_runtime.lenient [] (Jsont.list Pipeline_edge.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.edges)
-    |> Jsont.Object.mem "nodes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Pipeline_node.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.nodes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pipeline_graph" (fun edges nodes ->
+             { edges; nodes })
+        |> Jsont.Object.mem "edges"
+             (Cloudflare_runtime.lenient [] (Jsont.list Pipeline_edge.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.edges)
+        |> Jsont.Object.mem "nodes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Pipeline_node.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.nodes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~edges ~nodes () = { edges; nodes }
 end
@@ -667,17 +735,20 @@ module Validate_sql_result_tables_value = struct
   type t = { id : string; name : string; type_ : string; version : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Validate_sql_result_tables_value"
-      (fun id name type_ version -> { id; name; type_; version })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Validate_sql_result_tables_value"
+           (fun id name type_ version -> { id; name; type_; version })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ~type_ ~version () = { id; name; type_; version }
 end
@@ -689,17 +760,20 @@ module Validate_sql_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Validate_sql_result" (fun graph tables ->
-        { graph; tables })
-    |> Jsont.Object.mem "graph" (Jsont.option Pipeline_graph.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.graph)
-    |> Jsont.Object.mem "tables"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Validate_sql_result_tables_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.tables)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Validate_sql_result" (fun graph tables ->
+             { graph; tables })
+        |> Jsont.Object.mem "graph" (Jsont.option Pipeline_graph.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.graph)
+        |> Jsont.Object.mem "tables"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Validate_sql_result_tables_value.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tables)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?graph ~tables () = { graph; tables }
 end
@@ -715,25 +789,28 @@ module Legacy_update_body_destination = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_update_body_destination"
-      (fun batch compression credentials format path type_ ->
-        { batch; compression; credentials; format; path; type_ })
-    |> Jsont.Object.mem "batch" Legacy_create_body_destination_batch.jsont
-         ~enc:(fun (r : t) -> r.batch)
-    |> Jsont.Object.mem "compression"
-         Legacy_create_body_destination_compression.jsont ~enc:(fun (r : t) ->
-           r.compression)
-    |> Jsont.Object.mem "credentials"
-         (Jsont.option Legacy_create_body_destination_credentials.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.credentials)
-    |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "path" Legacy_create_body_destination_path.jsont
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_update_body_destination"
+           (fun batch compression credentials format path type_ ->
+             { batch; compression; credentials; format; path; type_ })
+        |> Jsont.Object.mem "batch" Legacy_create_body_destination_batch.jsont
+             ~enc:(fun (r : t) -> r.batch)
+        |> Jsont.Object.mem "compression"
+             Legacy_create_body_destination_compression.jsont
+             ~enc:(fun (r : t) -> r.compression)
+        |> Jsont.Object.mem "credentials"
+             (Jsont.option Legacy_create_body_destination_credentials.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.credentials)
+        |> Jsont.Object.mem "format"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "path" Legacy_create_body_destination_path.jsont
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~batch ~compression ?credentials ~path () =
     { batch; compression; credentials; format = "json"; path; type_ = "r2" }
@@ -747,18 +824,20 @@ module Legacy_update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_update_body" (fun destination name source ->
-        { destination; name; source })
-    |> Jsont.Object.mem "destination" Legacy_update_body_destination.jsont
-         ~enc:(fun (r : t) -> r.destination)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Legacy_create_body_source_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_update_body"
+           (fun destination name source -> { destination; name; source })
+        |> Jsont.Object.mem "destination" Legacy_update_body_destination.jsont
+             ~enc:(fun (r : t) -> r.destination)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Legacy_create_body_source_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination ~name ~source () = { destination; name; source }
 end

@@ -6,14 +6,17 @@ module Metric_requests = struct
   type t = { metric : string; requests : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Metric_requests" (fun metric requests ->
-        { metric; requests })
-    |> Jsont.Object.mem "metric" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.metric)
-    |> Jsont.Object.mem "requests"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.requests)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Metric_requests" (fun metric requests ->
+             { metric; requests })
+        |> Jsont.Object.mem "metric"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.metric)
+        |> Jsont.Object.mem "requests"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.requests)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~metric ~requests () = { metric; requests }
 end
@@ -32,7 +35,10 @@ module Feedback_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Feedback_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Feedback_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Feedback_report = struct
@@ -52,74 +58,77 @@ module Feedback_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_report"
-      (fun
-        created_at
-        description
-        expression
-        first_request_seen_at
-        last_request_seen_at
-        requests
-        requests_by_attribute
-        requests_by_score
-        requests_by_score_src
-        subtype
-        type_
-      ->
-        {
-          created_at;
-          description;
-          expression;
-          first_request_seen_at;
-          last_request_seen_at;
-          requests;
-          requests_by_attribute;
-          requests_by_score;
-          requests_by_score_src;
-          subtype;
-          type_;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "first_request_seen_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_request_seen_at)
-    |> Jsont.Object.mem "last_request_seen_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_request_seen_at)
-    |> Jsont.Object.mem "requests"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.requests)
-    |> Jsont.Object.mem "requests_by_attribute"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map (Jsont.list Metric_requests.jsont)))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.requests_by_attribute)
-    |> Jsont.Object.mem "requests_by_score"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Cloudflare_runtime.int64))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.requests_by_score)
-    |> Jsont.Object.mem "requests_by_score_src"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Cloudflare_runtime.int64))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.requests_by_score_src)
-    |> Jsont.Object.mem "subtype" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subtype)
-    |> Jsont.Object.mem "type" Feedback_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_report"
+           (fun
+             created_at
+             description
+             expression
+             first_request_seen_at
+             last_request_seen_at
+             requests
+             requests_by_attribute
+             requests_by_score
+             requests_by_score_src
+             subtype
+             type_
+           ->
+             {
+               created_at;
+               description;
+               expression;
+               first_request_seen_at;
+               last_request_seen_at;
+               requests;
+               requests_by_attribute;
+               requests_by_score;
+               requests_by_score_src;
+               subtype;
+               type_;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "expression"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "first_request_seen_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_request_seen_at)
+        |> Jsont.Object.mem "last_request_seen_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_request_seen_at)
+        |> Jsont.Object.mem "requests"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.requests)
+        |> Jsont.Object.mem "requests_by_attribute"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map (Jsont.list Metric_requests.jsont)))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.requests_by_attribute)
+        |> Jsont.Object.mem "requests_by_score"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Cloudflare_runtime.int64))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.requests_by_score)
+        |> Jsont.Object.mem "requests_by_score_src"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Cloudflare_runtime.int64))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.requests_by_score_src)
+        |> Jsont.Object.mem "subtype" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subtype)
+        |> Jsont.Object.mem "type" Feedback_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~description ~expression ?first_request_seen_at
       ?last_request_seen_at ~requests ~requests_by_attribute ~requests_by_score

@@ -31,7 +31,9 @@ module Status_7 = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status_7" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status_7" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Custom_trust_store = struct
@@ -47,50 +49,55 @@ module Custom_trust_store = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_trust_store"
-      (fun
-        certificate
-        expires_on
-        id
-        issuer
-        signature
-        status
-        updated_at
-        uploaded_on
-      ->
-        {
-          certificate;
-          expires_on;
-          id;
-          issuer;
-          signature;
-          status;
-          updated_at;
-          uploaded_on;
-        })
-    |> Jsont.Object.mem "certificate"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.mem "expires_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_on)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "issuer" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issuer)
-    |> Jsont.Object.mem "signature" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.signature)
-    |> Jsont.Object.mem "status" Status_7.jsont ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "uploaded_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uploaded_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_trust_store"
+           (fun
+             certificate
+             expires_on
+             id
+             issuer
+             signature
+             status
+             updated_at
+             uploaded_on
+           ->
+             {
+               certificate;
+               expires_on;
+               id;
+               issuer;
+               signature;
+               status;
+               updated_at;
+               uploaded_on;
+             })
+        |> Jsont.Object.mem "certificate"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.certificate)
+        |> Jsont.Object.mem "expires_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_on)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "issuer"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issuer)
+        |> Jsont.Object.mem "signature"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.signature)
+        |> Jsont.Object.mem "status" Status_7.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "uploaded_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uploaded_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~certificate ?expires_on ?(id = "") ?(issuer = "") ?(signature = "")
       ~status ?updated_at ?uploaded_on () =
@@ -110,11 +117,14 @@ module Create_body = struct
   type t = { certificate : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun certificate -> { certificate })
-    |> Jsont.Object.mem "certificate"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun certificate ->
+             { certificate })
+        |> Jsont.Object.mem "certificate"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.certificate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~certificate () = { certificate }
 end
@@ -123,11 +133,13 @@ module Delete_result = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end

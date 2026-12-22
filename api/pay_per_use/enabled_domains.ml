@@ -16,8 +16,10 @@ module Enabled_domain_license_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Enabled_domain_license_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Enabled_domain_license_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Enabled_domain = struct
@@ -29,21 +31,29 @@ module Enabled_domain = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Enabled_domain"
-      (fun domain license_expires_at license_status price_usd_microcents ->
-        { domain; license_expires_at; license_status; price_usd_microcents })
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "license_expires_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.license_expires_at)
-    |> Jsont.Object.mem "license_status" Enabled_domain_license_status.jsont
-         ~enc:(fun (r : t) -> r.license_status)
-    |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.price_usd_microcents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Enabled_domain"
+           (fun domain license_expires_at license_status price_usd_microcents ->
+             {
+               domain;
+               license_expires_at;
+               license_status;
+               price_usd_microcents;
+             })
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "license_expires_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.license_expires_at)
+        |> Jsont.Object.mem "license_status" Enabled_domain_license_status.jsont
+             ~enc:(fun (r : t) -> r.license_status)
+        |> Jsont.Object.mem "price_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.price_usd_microcents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain ?license_expires_at ~license_status ~price_usd_microcents ()
       =
@@ -54,15 +64,17 @@ module Enabled_domains_result = struct
   type t = { cursor : string option; domains : Enabled_domain.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Enabled_domains_result" (fun cursor domains ->
-        { cursor; domains })
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.mem "domains"
-         (Cloudflare_runtime.lenient [] (Jsont.list Enabled_domain.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Enabled_domains_result" (fun cursor domains ->
+             { cursor; domains })
+        |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.mem "domains"
+             (Cloudflare_runtime.lenient [] (Jsont.list Enabled_domain.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cursor ~domains () = { cursor; domains }
 end

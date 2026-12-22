@@ -18,8 +18,10 @@ module Cookie_same_site_attribute = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cookie_same_site_attribute" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cookie_same_site_attribute" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Cookie_type = struct
@@ -36,7 +38,10 @@ module Cookie_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cookie_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cookie_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Cookie = struct
@@ -58,82 +63,85 @@ module Cookie = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cookie"
-      (fun
-        domain_attribute
-        expires_attribute
-        first_seen_at
-        host
-        http_only_attribute
-        id
-        last_seen_at
-        max_age_attribute
-        name
-        page_urls
-        path_attribute
-        same_site_attribute
-        secure_attribute
-        type_
-      ->
-        {
-          domain_attribute;
-          expires_attribute;
-          first_seen_at;
-          host;
-          http_only_attribute;
-          id;
-          last_seen_at;
-          max_age_attribute;
-          name;
-          page_urls;
-          path_attribute;
-          same_site_attribute;
-          secure_attribute;
-          type_;
-        })
-    |> Jsont.Object.mem "domain_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain_attribute)
-    |> Jsont.Object.mem "expires_attribute"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_attribute)
-    |> Jsont.Object.mem "first_seen_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_seen_at)
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "http_only_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_only_attribute)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_seen_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_seen_at)
-    |> Jsont.Object.mem "max_age_attribute" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_age_attribute)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "page_urls"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.page_urls)
-    |> Jsont.Object.mem "path_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path_attribute)
-    |> Jsont.Object.mem "same_site_attribute"
-         (Jsont.option Cookie_same_site_attribute.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.same_site_attribute)
-    |> Jsont.Object.mem "secure_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secure_attribute)
-    |> Jsont.Object.mem "type" Cookie_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cookie"
+           (fun
+             domain_attribute
+             expires_attribute
+             first_seen_at
+             host
+             http_only_attribute
+             id
+             last_seen_at
+             max_age_attribute
+             name
+             page_urls
+             path_attribute
+             same_site_attribute
+             secure_attribute
+             type_
+           ->
+             {
+               domain_attribute;
+               expires_attribute;
+               first_seen_at;
+               host;
+               http_only_attribute;
+               id;
+               last_seen_at;
+               max_age_attribute;
+               name;
+               page_urls;
+               path_attribute;
+               same_site_attribute;
+               secure_attribute;
+               type_;
+             })
+        |> Jsont.Object.mem "domain_attribute" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain_attribute)
+        |> Jsont.Object.mem "expires_attribute"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_attribute)
+        |> Jsont.Object.mem "first_seen_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_seen_at)
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "http_only_attribute" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_only_attribute)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_seen_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_seen_at)
+        |> Jsont.Object.mem "max_age_attribute" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_age_attribute)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "page_urls"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.page_urls)
+        |> Jsont.Object.mem "path_attribute" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path_attribute)
+        |> Jsont.Object.mem "same_site_attribute"
+             (Jsont.option Cookie_same_site_attribute.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.same_site_attribute)
+        |> Jsont.Object.mem "secure_attribute" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secure_attribute)
+        |> Jsont.Object.mem "type" Cookie_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?domain_attribute ?expires_attribute ?first_seen_at ~host
       ?http_only_attribute ?(id = "") ?last_seen_at ?max_age_attribute ~name
@@ -171,7 +179,10 @@ module List_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_direction = struct
@@ -181,7 +192,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_same_site = struct
@@ -200,7 +214,10 @@ module List_same_site = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_same_site" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_same_site" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_type = struct
@@ -217,7 +234,9 @@ module List_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let list ~zone_id ?hosts ?page ?per_page ?order_by ?direction ?page_url ?export

@@ -9,8 +9,10 @@ module Transformations_config_value_c2pa = struct
   let to_string = function Off -> "off" | On -> "on" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transformations_config_value_c2pa" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Transformations_config_value_c2pa" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Transformations_config_value_transformations = struct
@@ -31,8 +33,10 @@ module Transformations_config_value_transformations = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transformations_config_value_transformations"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Transformations_config_value_transformations"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Transformations_config_value = struct
@@ -43,21 +47,23 @@ module Transformations_config_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transformations_config_value"
-      (fun allowed_origins c2pa transformations ->
-        { allowed_origins; c2pa; transformations })
-    |> Jsont.Object.mem "allowed_origins" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_origins)
-    |> Jsont.Object.mem "c2pa"
-         (Jsont.option Transformations_config_value_c2pa.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.c2pa)
-    |> Jsont.Object.mem "transformations"
-         (Jsont.option Transformations_config_value_transformations.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transformations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transformations_config_value"
+           (fun allowed_origins c2pa transformations ->
+             { allowed_origins; c2pa; transformations })
+        |> Jsont.Object.mem "allowed_origins" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_origins)
+        |> Jsont.Object.mem "c2pa"
+             (Jsont.option Transformations_config_value_c2pa.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.c2pa)
+        |> Jsont.Object.mem "transformations"
+             (Jsont.option Transformations_config_value_transformations.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transformations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_origins ?c2pa ?transformations () =
     { allowed_origins; c2pa; transformations }
@@ -72,24 +78,26 @@ module Transformations_config_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transformations_config_response"
-      (fun editable id modified_on value ->
-        { editable; id; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "value"
-         (Jsont.option Transformations_config_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transformations_config_response"
+           (fun editable id modified_on value ->
+             { editable; id; modified_on; value })
+        |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.editable)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "value"
+             (Jsont.option Transformations_config_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?editable ?id ?modified_on ?value () =
     { editable; id; modified_on; value }
@@ -99,10 +107,12 @@ module Edit_body = struct
   type t = { value : Transformations_config_value.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun value -> { value })
-    |> Jsont.Object.mem "value" Transformations_config_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun value -> { value })
+        |> Jsont.Object.mem "value" Transformations_config_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end

@@ -6,13 +6,17 @@ module K2_consume_request = struct
   type t = { max_records : int; worker_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_consume_request" (fun max_records worker_id ->
-        { max_records; worker_id })
-    |> Jsont.Object.mem "max_records" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.max_records)
-    |> Jsont.Object.mem "worker_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_consume_request"
+           (fun max_records worker_id -> { max_records; worker_id })
+        |> Jsont.Object.mem "max_records"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.max_records)
+        |> Jsont.Object.mem "worker_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.worker_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~max_records ~worker_id () = { max_records; worker_id }
 end
@@ -25,17 +29,22 @@ module K2_consumed_record = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_consumed_record"
-      (fun content headers timestamp_ms -> { content; headers; timestamp_ms })
-    |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "timestamp_ms" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.timestamp_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_consumed_record"
+           (fun content headers timestamp_ms ->
+             { content; headers; timestamp_ms })
+        |> Jsont.Object.mem "content"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "timestamp_ms"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.timestamp_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content ?headers ~timestamp_ms () =
     { content; headers; timestamp_ms }
@@ -49,18 +58,22 @@ module Records_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Records_result"
-      (fun batch_id leased_until_ms records ->
-        { batch_id; leased_until_ms; records })
-    |> Jsont.Object.mem "batch_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.batch_id)
-    |> Jsont.Object.mem "leased_until_ms" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.leased_until_ms)
-    |> Jsont.Object.mem "records"
-         (Cloudflare_runtime.lenient [] (Jsont.list K2_consumed_record.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.records)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Records_result"
+           (fun batch_id leased_until_ms records ->
+             { batch_id; leased_until_ms; records })
+        |> Jsont.Object.mem "batch_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.batch_id)
+        |> Jsont.Object.mem "leased_until_ms" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.leased_until_ms)
+        |> Jsont.Object.mem "records"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list K2_consumed_record.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.records)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?batch_id ?leased_until_ms ~records () =
     { batch_id; leased_until_ms; records }

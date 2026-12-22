@@ -14,24 +14,35 @@ module Get_result_counts = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_counts"
-      (fun failed not_recorded pending running skipped succeeded total ->
-        { failed; not_recorded; pending; running; skipped; succeeded; total })
-    |> Jsont.Object.mem "failed" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.failed)
-    |> Jsont.Object.mem "not_recorded" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.not_recorded)
-    |> Jsont.Object.mem "pending" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.pending)
-    |> Jsont.Object.mem "running" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.running)
-    |> Jsont.Object.mem "skipped" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.skipped)
-    |> Jsont.Object.mem "succeeded" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.succeeded)
-    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_counts"
+           (fun failed not_recorded pending running skipped succeeded total ->
+             {
+               failed;
+               not_recorded;
+               pending;
+               running;
+               skipped;
+               succeeded;
+               total;
+             })
+        |> Jsont.Object.mem "failed" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.failed)
+        |> Jsont.Object.mem "not_recorded"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.not_recorded)
+        |> Jsont.Object.mem "pending" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.pending)
+        |> Jsont.Object.mem "running" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.running)
+        |> Jsont.Object.mem "skipped" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.skipped)
+        |> Jsont.Object.mem "succeeded" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.succeeded)
+        |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~failed ~not_recorded ~pending ~running ~skipped ~succeeded ~total ()
       =
@@ -54,8 +65,10 @@ module Get_result_stages_item_stage = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_stages_item_stage" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_stages_item_stage" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_result_stages_item_status = struct
@@ -78,8 +91,10 @@ module Get_result_stages_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_stages_item_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_stages_item_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_result_stages_item_steps_item_status = struct
@@ -111,8 +126,10 @@ module Get_result_stages_item_steps_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_stages_item_steps_item_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_stages_item_steps_item_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result_stages_item_steps_item = struct
@@ -125,20 +142,23 @@ module Get_result_stages_item_steps_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_stages_item_steps_item"
-      (fun finished_at key started_at status step ->
-        { finished_at; key; started_at; status; step })
-    |> Jsont.Object.mem "finished_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.finished_at)
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.started_at)
-    |> Jsont.Object.mem "status" Get_result_stages_item_steps_item_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "step" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.step)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_stages_item_steps_item"
+           (fun finished_at key started_at status step ->
+             { finished_at; key; started_at; status; step })
+        |> Jsont.Object.mem "finished_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.finished_at)
+        |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.started_at)
+        |> Jsont.Object.mem "status"
+             Get_result_stages_item_steps_item_status.jsont ~enc:(fun (r : t) ->
+               r.status)
+        |> Jsont.Object.mem "step" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.step)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?finished_at ~key ?started_at ~status ~step () =
     { finished_at; key; started_at; status; step }
@@ -155,25 +175,27 @@ module Get_result_stages_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_stages_item"
-      (fun counts finished_at stage started_at status steps ->
-        { counts; finished_at; stage; started_at; status; steps })
-    |> Jsont.Object.mem "counts" Get_result_counts.jsont ~enc:(fun (r : t) ->
-        r.counts)
-    |> Jsont.Object.mem "finished_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.finished_at)
-    |> Jsont.Object.mem "stage" Get_result_stages_item_stage.jsont
-         ~enc:(fun (r : t) -> r.stage)
-    |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.started_at)
-    |> Jsont.Object.mem "status" Get_result_stages_item_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "steps"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_stages_item_steps_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.steps)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_stages_item"
+           (fun counts finished_at stage started_at status steps ->
+             { counts; finished_at; stage; started_at; status; steps })
+        |> Jsont.Object.mem "counts" Get_result_counts.jsont
+             ~enc:(fun (r : t) -> r.counts)
+        |> Jsont.Object.mem "finished_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.finished_at)
+        |> Jsont.Object.mem "stage" Get_result_stages_item_stage.jsont
+             ~enc:(fun (r : t) -> r.stage)
+        |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.started_at)
+        |> Jsont.Object.mem "status" Get_result_stages_item_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "steps"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_stages_item_steps_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.steps)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~counts ?finished_at ~stage ?started_at ~status ~steps () =
     { counts; finished_at; stage; started_at; status; steps }
@@ -188,21 +210,24 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun counts done_ stages updated_at ->
-        { counts; done_; stages; updated_at })
-    |> Jsont.Object.mem "counts" Get_result_counts.jsont ~enc:(fun (r : t) ->
-        r.counts)
-    |> Jsont.Object.mem "done" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.done_)
-    |> Jsont.Object.mem "stages"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_stages_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.stages)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun counts done_ stages updated_at ->
+             { counts; done_; stages; updated_at })
+        |> Jsont.Object.mem "counts" Get_result_counts.jsont
+             ~enc:(fun (r : t) -> r.counts)
+        |> Jsont.Object.mem "done" (Cloudflare_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.done_)
+        |> Jsont.Object.mem "stages"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_stages_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.stages)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~counts ~done_ ~stages ~updated_at () =
     { counts; done_; stages; updated_at }

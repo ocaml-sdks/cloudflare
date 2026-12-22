@@ -6,14 +6,17 @@ module Subnet_capacity = struct
   type t = { total : int option; used : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subnet_capacity" (fun total used -> { total; used })
-    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.mem "used" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.used)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subnet_capacity" (fun total used ->
+             { total; used })
+        |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.mem "used" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.used)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?total ?used () = { total; used }
 end
@@ -34,7 +37,10 @@ module Subnet_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Subnet_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Subnet_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Subnet = struct
@@ -51,59 +57,61 @@ module Subnet = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subnet"
-      (fun
-        capacity
-        comment
-        created_at
-        deleted_at
-        id
-        is_default_network
-        name
-        network
-        subnet_type
-      ->
-        {
-          capacity;
-          comment;
-          created_at;
-          deleted_at;
-          id;
-          is_default_network;
-          name;
-          network;
-          subnet_type;
-        })
-    |> Jsont.Object.mem "capacity" (Jsont.option Subnet_capacity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.capacity)
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_at)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_default_network" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_default_network)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.mem "subnet_type" (Jsont.option Subnet_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subnet_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subnet"
+           (fun
+             capacity
+             comment
+             created_at
+             deleted_at
+             id
+             is_default_network
+             name
+             network
+             subnet_type
+           ->
+             {
+               capacity;
+               comment;
+               created_at;
+               deleted_at;
+               id;
+               is_default_network;
+               name;
+               network;
+               subnet_type;
+             })
+        |> Jsont.Object.mem "capacity" (Jsont.option Subnet_capacity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.capacity)
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "deleted_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_at)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_default_network" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_default_network)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "network" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.mem "subnet_type" (Jsont.option Subnet_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subnet_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?capacity ?comment ?created_at ?deleted_at ?id ?is_default_network
       ?name ?network ?subnet_type () =
@@ -127,7 +135,10 @@ module Address_family = struct
   let to_string = function V4 -> "v4" | V6 -> "v6" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Address_family" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Address_family" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_sort_order = struct
@@ -137,7 +148,10 @@ module List_sort_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_subnet_types = struct
@@ -156,8 +170,10 @@ module List_subnet_types = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_subnet_types" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_subnet_types" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ?name ?comment ?network ?existed_at ?address_family

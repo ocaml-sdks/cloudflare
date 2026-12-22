@@ -6,11 +6,14 @@ module Subscription_app = struct
   type t = { install_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subscription_app" (fun install_id -> { install_id })
-    |> Jsont.Object.mem "install_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.install_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subscription_app" (fun install_id ->
+             { install_id })
+        |> Jsont.Object.mem "install_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.install_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?install_id () = { install_id }
 end
@@ -31,8 +34,10 @@ module Component_value_kind = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Component_value_kind" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Component_value_kind" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Component_value = struct
@@ -46,28 +51,30 @@ module Component_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Component_value"
-      (fun default display_name kind name price value ->
-        { default; display_name; kind; name; price; value })
-    |> Jsont.Object.mem "default" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "kind" (Jsont.option Component_value_kind.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "price" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.price)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Component_value"
+           (fun default display_name kind name price value ->
+             { default; display_name; kind; name; price; value })
+        |> Jsont.Object.mem "default" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "kind" (Jsont.option Component_value_kind.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "price" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.price)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default ?display_name ?kind ?name ?price ?value () =
     { default; display_name; kind; name; price; value }
@@ -91,7 +98,9 @@ module Frequency = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Frequency" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Frequency" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Rate_plan = struct
@@ -106,40 +115,50 @@ module Rate_plan = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rate_plan"
-      (fun currency externally_managed id is_contract public_name scope sets ->
-        {
-          currency;
-          externally_managed;
-          id;
-          is_contract;
-          public_name;
-          scope;
-          sets;
-        })
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "externally_managed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.externally_managed)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_contract" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_contract)
-    |> Jsont.Object.mem "public_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_name)
-    |> Jsont.Object.mem "scope" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "sets"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sets)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rate_plan"
+           (fun
+             currency
+             externally_managed
+             id
+             is_contract
+             public_name
+             scope
+             sets
+           ->
+             {
+               currency;
+               externally_managed;
+               id;
+               is_contract;
+               public_name;
+               scope;
+               sets;
+             })
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "externally_managed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.externally_managed)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_contract" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_contract)
+        |> Jsont.Object.mem "public_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_name)
+        |> Jsont.Object.mem "scope" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "sets"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sets)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?currency ?externally_managed ?id ?is_contract ?public_name ?scope
       ?sets () =
@@ -177,21 +196,26 @@ module State = struct
     | Expired -> "Expired"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"State" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"State" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Zone = struct
   type t = { id : string option; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone" (fun id name -> { id; name })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zone" (fun id name -> { id; name })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?name () = { id; name }
 end
@@ -212,70 +236,72 @@ module Subscription_v2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subscription_v2"
-      (fun
-        app
-        component_values
-        currency
-        current_period_end
-        current_period_start
-        frequency
-        id
-        price
-        rate_plan
-        state
-        zone
-      ->
-        {
-          app;
-          component_values;
-          currency;
-          current_period_end;
-          current_period_start;
-          frequency;
-          id;
-          price;
-          rate_plan;
-          state;
-          zone;
-        })
-    |> Jsont.Object.mem "app" (Jsont.option Subscription_app.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app)
-    |> Jsont.Object.mem "component_values"
-         (Jsont.option (Jsont.list Component_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.component_values)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "current_period_end"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_period_end)
-    |> Jsont.Object.mem "current_period_start"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_period_start)
-    |> Jsont.Object.mem "frequency" (Jsont.option Frequency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frequency)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "price" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.price)
-    |> Jsont.Object.mem "rate_plan" (Jsont.option Rate_plan.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_plan)
-    |> Jsont.Object.mem "state" (Jsont.option State.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "zone" (Jsont.option Zone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subscription_v2"
+           (fun
+             app
+             component_values
+             currency
+             current_period_end
+             current_period_start
+             frequency
+             id
+             price
+             rate_plan
+             state
+             zone
+           ->
+             {
+               app;
+               component_values;
+               currency;
+               current_period_end;
+               current_period_start;
+               frequency;
+               id;
+               price;
+               rate_plan;
+               state;
+               zone;
+             })
+        |> Jsont.Object.mem "app" (Jsont.option Subscription_app.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.app)
+        |> Jsont.Object.mem "component_values"
+             (Jsont.option (Jsont.list Component_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.component_values)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "current_period_end"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_period_end)
+        |> Jsont.Object.mem "current_period_start"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_period_start)
+        |> Jsont.Object.mem "frequency" (Jsont.option Frequency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frequency)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "price" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.price)
+        |> Jsont.Object.mem "rate_plan" (Jsont.option Rate_plan.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_plan)
+        |> Jsont.Object.mem "state" (Jsont.option State.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "zone" (Jsont.option Zone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?app ?component_values ?currency ?current_period_end
       ?current_period_start ?frequency ?id ?price ?rate_plan ?state ?zone () =
@@ -303,24 +329,26 @@ module Create_bulk_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_bulk_body"
-      (fun coupon_code payment_hold_id subscriptions user_is_on_session ->
-        { coupon_code; payment_hold_id; subscriptions; user_is_on_session })
-    |> Jsont.Object.mem "coupon_code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.coupon_code)
-    |> Jsont.Object.mem "payment_hold_id"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_hold_id)
-    |> Jsont.Object.mem "subscriptions"
-         (Jsont.option (Jsont.list Subscription_v2.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscriptions)
-    |> Jsont.Object.mem "user_is_on_session" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_is_on_session)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_bulk_body"
+           (fun coupon_code payment_hold_id subscriptions user_is_on_session ->
+             { coupon_code; payment_hold_id; subscriptions; user_is_on_session })
+        |> Jsont.Object.mem "coupon_code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.coupon_code)
+        |> Jsont.Object.mem "payment_hold_id"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_hold_id)
+        |> Jsont.Object.mem "subscriptions"
+             (Jsont.option (Jsont.list Subscription_v2.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subscriptions)
+        |> Jsont.Object.mem "user_is_on_session" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_is_on_session)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?coupon_code ?payment_hold_id ?subscriptions ?user_is_on_session () =
     { coupon_code; payment_hold_id; subscriptions; user_is_on_session }
@@ -342,70 +370,72 @@ module Subscription = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subscription"
-      (fun
-        app
-        component_values
-        currency
-        current_period_end
-        current_period_start
-        frequency
-        id
-        price
-        rate_plan
-        state
-        zone
-      ->
-        {
-          app;
-          component_values;
-          currency;
-          current_period_end;
-          current_period_start;
-          frequency;
-          id;
-          price;
-          rate_plan;
-          state;
-          zone;
-        })
-    |> Jsont.Object.mem "app" (Jsont.option Subscription_app.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app)
-    |> Jsont.Object.mem "component_values"
-         (Jsont.option (Jsont.list Component_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.component_values)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "current_period_end"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_period_end)
-    |> Jsont.Object.mem "current_period_start"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_period_start)
-    |> Jsont.Object.mem "frequency" (Jsont.option Frequency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frequency)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "price" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.price)
-    |> Jsont.Object.mem "rate_plan" (Jsont.option Rate_plan.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_plan)
-    |> Jsont.Object.mem "state" (Jsont.option State.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "zone" (Jsont.option Zone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subscription"
+           (fun
+             app
+             component_values
+             currency
+             current_period_end
+             current_period_start
+             frequency
+             id
+             price
+             rate_plan
+             state
+             zone
+           ->
+             {
+               app;
+               component_values;
+               currency;
+               current_period_end;
+               current_period_start;
+               frequency;
+               id;
+               price;
+               rate_plan;
+               state;
+               zone;
+             })
+        |> Jsont.Object.mem "app" (Jsont.option Subscription_app.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.app)
+        |> Jsont.Object.mem "component_values"
+             (Jsont.option (Jsont.list Component_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.component_values)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "current_period_end"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_period_end)
+        |> Jsont.Object.mem "current_period_start"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_period_start)
+        |> Jsont.Object.mem "frequency" (Jsont.option Frequency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frequency)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "price" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.price)
+        |> Jsont.Object.mem "rate_plan" (Jsont.option Rate_plan.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_plan)
+        |> Jsont.Object.mem "state" (Jsont.option State.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "zone" (Jsont.option Zone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?app ?component_values ?currency ?current_period_end
       ?current_period_start ?frequency ?id ?price ?rate_plan ?state ?zone () =
@@ -431,17 +461,20 @@ module Create_bulk_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_bulk_result"
-      (fun client_secrets subscriptions -> { client_secrets; subscriptions })
-    |> Jsont.Object.mem "client_secrets"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secrets)
-    |> Jsont.Object.mem "subscriptions"
-         (Jsont.option (Jsont.list Subscription.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscriptions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_bulk_result"
+           (fun client_secrets subscriptions ->
+             { client_secrets; subscriptions })
+        |> Jsont.Object.mem "client_secrets"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secrets)
+        |> Jsont.Object.mem "subscriptions"
+             (Jsont.option (Jsont.list Subscription.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subscriptions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_secrets ?subscriptions () = { client_secrets; subscriptions }
 end
@@ -450,13 +483,15 @@ module Cancel_delayed_downgrade_body = struct
   type t = { subscription_ids : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cancel_delayed_downgrade_body"
-      (fun subscription_ids -> { subscription_ids })
-    |> Jsont.Object.mem "subscription_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscription_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cancel_delayed_downgrade_body"
+           (fun subscription_ids -> { subscription_ids })
+        |> Jsont.Object.mem "subscription_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subscription_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?subscription_ids () = { subscription_ids }
 end
@@ -465,34 +500,40 @@ module Cancel_delayed_downgrade_result = struct
   type t = Json of Jsont.json | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Cancel_delayed_downgrade_result" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+                   Json x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Cancel_delayed_downgrade_result" ~dec ~enc Jsont.json))
 end
 
 module Delete_result = struct
   type t = { subscription_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun subscription_id ->
-        { subscription_id })
-    |> Jsont.Object.mem "subscription_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscription_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun subscription_id ->
+             { subscription_id })
+        |> Jsont.Object.mem "subscription_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subscription_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?subscription_id () = { subscription_id }
 end
@@ -507,27 +548,29 @@ module Cancel_reason = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cancel_reason"
-      (fun id other reason_code submitted subscription_id ->
-        { id; other; reason_code; submitted; subscription_id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "other" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.other)
-    |> Jsont.Object.mem "reason_code"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason_code)
-    |> Jsont.Object.mem "submitted"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submitted)
-    |> Jsont.Object.mem "subscription_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscription_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cancel_reason"
+           (fun id other reason_code submitted subscription_id ->
+             { id; other; reason_code; submitted; subscription_id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "other" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.other)
+        |> Jsont.Object.mem "reason_code"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason_code)
+        |> Jsont.Object.mem "submitted"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submitted)
+        |> Jsont.Object.mem "subscription_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subscription_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?other ?reason_code ?submitted ?subscription_id () =
     { id; other; reason_code; submitted; subscription_id }
@@ -537,16 +580,18 @@ module Cancel_reason_request = struct
   type t = { other : string option; reason_code : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cancel_reason_request" (fun other reason_code ->
-        { other; reason_code })
-    |> Jsont.Object.mem "other" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.other)
-    |> Jsont.Object.mem "reason_code"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cancel_reason_request"
+           (fun other reason_code -> { other; reason_code })
+        |> Jsont.Object.mem "other" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.other)
+        |> Jsont.Object.mem "reason_code"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?other ?reason_code () = { other; reason_code }
 end
@@ -565,7 +610,10 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let create_bulk ~account_id ?idemp_key ~body () =

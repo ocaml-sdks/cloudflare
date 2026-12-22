@@ -16,8 +16,10 @@ module Domain_certificate_authority = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Domain_certificate_authority" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Domain_certificate_authority" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Domain_status = struct
@@ -49,7 +51,10 @@ module Domain_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Domain_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Domain_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Domain_validation_data_method = struct
@@ -59,8 +64,10 @@ module Domain_validation_data_method = struct
   let to_string = function Http -> "http" | Txt -> "txt" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Domain_validation_data_method" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Domain_validation_data_method" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Domain_validation_data_status = struct
@@ -89,8 +96,10 @@ module Domain_validation_data_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Domain_validation_data_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Domain_validation_data_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Domain_validation_data = struct
@@ -103,23 +112,25 @@ module Domain_validation_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain_validation_data"
-      (fun error_message method_ status txt_name txt_value ->
-        { error_message; method_; status; txt_name; txt_value })
-    |> Jsont.Object.mem "error_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_message)
-    |> Jsont.Object.mem "method" Domain_validation_data_method.jsont
-         ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "status" Domain_validation_data_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "txt_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.txt_name)
-    |> Jsont.Object.mem "txt_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.txt_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Domain_validation_data"
+           (fun error_message method_ status txt_name txt_value ->
+             { error_message; method_; status; txt_name; txt_value })
+        |> Jsont.Object.mem "error_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_message)
+        |> Jsont.Object.mem "method" Domain_validation_data_method.jsont
+             ~enc:(fun (r : t) -> r.method_)
+        |> Jsont.Object.mem "status" Domain_validation_data_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "txt_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.txt_name)
+        |> Jsont.Object.mem "txt_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.txt_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error_message ~method_ ~status ?txt_name ?txt_value () =
     { error_message; method_; status; txt_name; txt_value }
@@ -145,8 +156,10 @@ module Domain_verification_data_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Domain_verification_data_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Domain_verification_data_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Domain_verification_data = struct
@@ -156,14 +169,16 @@ module Domain_verification_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain_verification_data"
-      (fun error_message status -> { error_message; status })
-    |> Jsont.Object.mem "error_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_message)
-    |> Jsont.Object.mem "status" Domain_verification_data_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Domain_verification_data"
+           (fun error_message status -> { error_message; status })
+        |> Jsont.Object.mem "error_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_message)
+        |> Jsont.Object.mem "status" Domain_verification_data_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error_message ~status () = { error_message; status }
 end
@@ -182,50 +197,54 @@ module Domain = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain"
-      (fun
-        certificate_authority
-        created_on
-        domain_id
-        id
-        name
-        status
-        validation_data
-        verification_data
-        zone_tag
-      ->
-        {
-          certificate_authority;
-          created_on;
-          domain_id;
-          id;
-          name;
-          status;
-          validation_data;
-          verification_data;
-          zone_tag;
-        })
-    |> Jsont.Object.mem "certificate_authority"
-         Domain_certificate_authority.jsont ~enc:(fun (r : t) ->
-           r.certificate_authority)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain_id)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "status" Domain_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "validation_data" Domain_validation_data.jsont
-         ~enc:(fun (r : t) -> r.validation_data)
-    |> Jsont.Object.mem "verification_data" Domain_verification_data.jsont
-         ~enc:(fun (r : t) -> r.verification_data)
-    |> Jsont.Object.mem "zone_tag" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Domain"
+           (fun
+             certificate_authority
+             created_on
+             domain_id
+             id
+             name
+             status
+             validation_data
+             verification_data
+             zone_tag
+           ->
+             {
+               certificate_authority;
+               created_on;
+               domain_id;
+               id;
+               name;
+               status;
+               validation_data;
+               verification_data;
+               zone_tag;
+             })
+        |> Jsont.Object.mem "certificate_authority"
+             Domain_certificate_authority.jsont ~enc:(fun (r : t) ->
+               r.certificate_authority)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "domain_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain_id)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "status" Domain_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.mem "validation_data" Domain_validation_data.jsont
+             ~enc:(fun (r : t) -> r.validation_data)
+        |> Jsont.Object.mem "verification_data" Domain_verification_data.jsont
+             ~enc:(fun (r : t) -> r.verification_data)
+        |> Jsont.Object.mem "zone_tag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.zone_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~certificate_authority ?(created_on = "") ?(domain_id = "")
       ?(id = "") ~name ~status ~validation_data ~verification_data

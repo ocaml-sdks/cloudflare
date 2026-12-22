@@ -6,12 +6,14 @@ module Wallets_activation_input = struct
   type t = { accepted_terms_of_service : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Wallets_activation_input"
-      (fun accepted_terms_of_service -> { accepted_terms_of_service })
-    |> Jsont.Object.mem "accepted_terms_of_service"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.accepted_terms_of_service)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Wallets_activation_input"
+           (fun accepted_terms_of_service -> { accepted_terms_of_service })
+        |> Jsont.Object.mem "accepted_terms_of_service"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.accepted_terms_of_service)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accepted_terms_of_service () = { accepted_terms_of_service }
 end
@@ -20,10 +22,13 @@ module Create_result = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled () = { enabled }
 end

@@ -6,15 +6,17 @@ module List_item_models_item = struct
   type t = { model : string; providers : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_models_item" (fun model providers ->
-        { model; providers })
-    |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "providers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.providers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item_models_item" (fun model providers ->
+             { model; providers })
+        |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "providers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.providers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~model ?providers () = { model; providers }
 end
@@ -33,8 +35,10 @@ module List_item_routing_algorithm = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_routing_algorithm" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_item_routing_algorithm" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_item_routing_mode = struct
@@ -44,8 +48,10 @@ module List_item_routing_mode = struct
   let to_string = function Cost -> "cost" | Best -> "best" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_routing_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_item_routing_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_item_routing = struct
@@ -55,16 +61,18 @@ module List_item_routing = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_routing" (fun algorithm mode ->
-        { algorithm; mode })
-    |> Jsont.Object.mem "algorithm"
-         (Jsont.option List_item_routing_algorithm.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.algorithm)
-    |> Jsont.Object.mem "mode" (Jsont.option List_item_routing_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item_routing" (fun algorithm mode ->
+             { algorithm; mode })
+        |> Jsont.Object.mem "algorithm"
+             (Jsont.option List_item_routing_algorithm.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.algorithm)
+        |> Jsont.Object.mem "mode" (Jsont.option List_item_routing_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?algorithm ?mode () = { algorithm; mode }
 end
@@ -81,29 +89,33 @@ module List_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item"
-      (fun created_at gateway_id id models name routing updated_at ->
-        { created_at; gateway_id; id; models; name; routing; updated_at })
-    |> Jsont.Object.mem "created_at" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "gateway_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.gateway_id)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "models"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_item_models_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.models)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "routing" (Jsont.option List_item_routing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.routing)
-    |> Jsont.Object.mem "updated_at" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item"
+           (fun created_at gateway_id id models name routing updated_at ->
+             { created_at; gateway_id; id; models; name; routing; updated_at })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "gateway_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gateway_id)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "models"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_item_models_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.models)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "routing" (Jsont.option List_item_routing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.routing)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~gateway_id ~id ~models ~name ?routing ~updated_at () =
     { created_at; gateway_id; id; models; name; routing; updated_at }
@@ -117,20 +129,22 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun models name routing ->
-        { models; name; routing })
-    |> Jsont.Object.mem "models"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_item_models_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.models)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "routing"
-         (Cloudflare_runtime.nullable List_item_routing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.routing)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun models name routing ->
+             { models; name; routing })
+        |> Jsont.Object.mem "models"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_item_models_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.models)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "routing"
+             (Cloudflare_runtime.nullable List_item_routing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.routing)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~models ~name ?routing () =
     { models; name; routing = Stdlib.Option.map Stdlib.Option.some routing }
@@ -148,29 +162,33 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
-      (fun created_at gateway_id id models name routing updated_at ->
-        { created_at; gateway_id; id; models; name; routing; updated_at })
-    |> Jsont.Object.mem "created_at" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "gateway_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.gateway_id)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "models"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_item_models_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.models)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "routing" (Jsont.option List_item_routing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.routing)
-    |> Jsont.Object.mem "updated_at" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result"
+           (fun created_at gateway_id id models name routing updated_at ->
+             { created_at; gateway_id; id; models; name; routing; updated_at })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "gateway_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gateway_id)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "models"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_item_models_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.models)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "routing" (Jsont.option List_item_routing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.routing)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~gateway_id ~id ~models ~name ?routing ~updated_at () =
     { created_at; gateway_id; id; models; name; routing; updated_at }

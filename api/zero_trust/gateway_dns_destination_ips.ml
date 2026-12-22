@@ -18,8 +18,10 @@ module Dns_destination_ip_pair_pair_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dns_destination_ip_pair_pair_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dns_destination_ip_pair_pair_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Dns_destination_ip_pair = struct
@@ -31,19 +33,22 @@ module Dns_destination_ip_pair = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dns_destination_ip_pair"
-      (fun backup_ip id pair_type primary_ip ->
-        { backup_ip; id; pair_type; primary_ip })
-    |> Jsont.Object.mem "backup_ip" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.backup_ip)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "pair_type" Dns_destination_ip_pair_pair_type.jsont
-         ~enc:(fun (r : t) -> r.pair_type)
-    |> Jsont.Object.mem "primary_ip"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.primary_ip)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dns_destination_ip_pair"
+           (fun backup_ip id pair_type primary_ip ->
+             { backup_ip; id; pair_type; primary_ip })
+        |> Jsont.Object.mem "backup_ip"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.backup_ip)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "pair_type" Dns_destination_ip_pair_pair_type.jsont
+             ~enc:(fun (r : t) -> r.pair_type)
+        |> Jsont.Object.mem "primary_ip"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.primary_ip)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~backup_ip ~id ~pair_type ~primary_ip () =
     { backup_ip; id; pair_type; primary_ip }

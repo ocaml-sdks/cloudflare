@@ -6,14 +6,16 @@ module Get_result_capec_alternate_terms_item = struct
   type t = { description : string option; term : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_capec_alternate_terms_item"
-      (fun description term -> { description; term })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "term" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.term)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_capec_alternate_terms_item"
+           (fun description term -> { description; term })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "term" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.term)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~term () = { description; term }
 end
@@ -22,14 +24,16 @@ module Get_result_capec_attack_techniques_item = struct
   type t = { id : string; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_capec_attack_techniques_item"
-      (fun id name -> { id; name })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_capec_attack_techniques_item"
+           (fun id name -> { id; name })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?name () = { id; name }
 end
@@ -43,24 +47,26 @@ module Get_result_capec_consequences_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_capec_consequences_item"
-      (fun impacts likelihood note scopes ->
-        { impacts; likelihood; note; scopes })
-    |> Jsont.Object.mem "impacts"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.impacts)
-    |> Jsont.Object.mem "likelihood" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.likelihood)
-    |> Jsont.Object.mem "note" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.note)
-    |> Jsont.Object.mem "scopes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_capec_consequences_item"
+           (fun impacts likelihood note scopes ->
+             { impacts; likelihood; note; scopes })
+        |> Jsont.Object.mem "impacts"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.impacts)
+        |> Jsont.Object.mem "likelihood" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.likelihood)
+        |> Jsont.Object.mem "note" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.note)
+        |> Jsont.Object.mem "scopes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~impacts ?likelihood ?note ~scopes () =
     { impacts; likelihood; note; scopes }
@@ -75,23 +81,25 @@ module Get_result_capec_execution_flow_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_capec_execution_flow_item"
-      (fun description phase step techniques ->
-        { description; phase; step; techniques })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "phase" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.phase)
-    |> Jsont.Object.mem "step" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.step)
-    |> Jsont.Object.mem "techniques"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.techniques)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_capec_execution_flow_item"
+           (fun description phase step techniques ->
+             { description; phase; step; techniques })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "phase" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.phase)
+        |> Jsont.Object.mem "step" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.step)
+        |> Jsont.Object.mem "techniques"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.techniques)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?phase ?step ?techniques () =
     { description; phase; step; techniques }
@@ -101,14 +109,16 @@ module Get_result_capec_notes_item = struct
   type t = { text : string; type_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_capec_notes_item" (fun text type_ ->
-        { text; type_ })
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_capec_notes_item" (fun text type_ ->
+             { text; type_ })
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~text ?type_ () = { text; type_ }
 end
@@ -126,33 +136,35 @@ module Get_result_capec_references_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_capec_references_item"
-      (fun authors id publication publisher section title url year ->
-        { authors; id; publication; publisher; section; title; url; year })
-    |> Jsont.Object.mem "authors"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authors)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "publication" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.publication)
-    |> Jsont.Object.mem "publisher" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.publisher)
-    |> Jsont.Object.mem "section" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.section)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "year" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.year)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_capec_references_item"
+           (fun authors id publication publisher section title url year ->
+             { authors; id; publication; publisher; section; title; url; year })
+        |> Jsont.Object.mem "authors"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authors)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "publication" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.publication)
+        |> Jsont.Object.mem "publisher" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.publisher)
+        |> Jsont.Object.mem "section" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.section)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "year" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.year)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authors ~id ?publication ?publisher ?section ~title ?url ?year () =
     { authors; id; publication; publisher; section; title; url; year }
@@ -162,13 +174,16 @@ module Get_result_capec_related_patterns_item = struct
   type t = { id : string; nature : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_capec_related_patterns_item"
-      (fun id nature -> { id; nature })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "nature" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.nature)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_capec_related_patterns_item"
+           (fun id nature -> { id; nature })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "nature"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.nature)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~nature () = { id; nature }
 end
@@ -177,15 +192,17 @@ module Get_result_capec_skills_item = struct
   type t = { description : string option; level : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_capec_skills_item"
-      (fun description level -> { description; level })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "level" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_capec_skills_item"
+           (fun description level -> { description; level })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "level" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?level () = { description; level }
 end
@@ -199,20 +216,23 @@ module Get_result_capec_taxonomy_mappings_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_capec_taxonomy_mappings_item"
-      (fun fit id name taxonomy -> { fit; id; name; taxonomy })
-    |> Jsont.Object.mem "fit" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fit)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "taxonomy" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.taxonomy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_capec_taxonomy_mappings_item"
+           (fun fit id name taxonomy -> { fit; id; name; taxonomy })
+        |> Jsont.Object.mem "fit" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fit)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "taxonomy"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.taxonomy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fit ?id ?name ~taxonomy () = { fit; id; name; taxonomy }
 end
@@ -246,147 +266,153 @@ module Get_result_capec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_capec"
-      (fun
-        alternate_terms
-        attack_techniques
-        consequences
-        description
-        examples
-        execution_flow
-        extended_description
-        id
-        indicators
-        likelihood
-        mitigations
-        modified
-        name
-        notes
-        prerequisites
-        references
-        related_patterns
-        related_weaknesses
-        resources
-        severity
-        skills
-        status
-        submitted
-        taxonomy_mappings
-      ->
-        {
-          alternate_terms;
-          attack_techniques;
-          consequences;
-          description;
-          examples;
-          execution_flow;
-          extended_description;
-          id;
-          indicators;
-          likelihood;
-          mitigations;
-          modified;
-          name;
-          notes;
-          prerequisites;
-          references;
-          related_patterns;
-          related_weaknesses;
-          resources;
-          severity;
-          skills;
-          status;
-          submitted;
-          taxonomy_mappings;
-        })
-    |> Jsont.Object.mem "alternateTerms"
-         (Jsont.option (Jsont.list Get_result_capec_alternate_terms_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alternate_terms)
-    |> Jsont.Object.mem "attackTechniques"
-         (Jsont.option
-            (Jsont.list Get_result_capec_attack_techniques_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attack_techniques)
-    |> Jsont.Object.mem "consequences"
-         (Jsont.option (Jsont.list Get_result_capec_consequences_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consequences)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "examples"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.examples)
-    |> Jsont.Object.mem "executionFlow"
-         (Jsont.option (Jsont.list Get_result_capec_execution_flow_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.execution_flow)
-    |> Jsont.Object.mem "extendedDescription" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.extended_description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "indicators"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.indicators)
-    |> Jsont.Object.mem "likelihood" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.likelihood)
-    |> Jsont.Object.mem "mitigations"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mitigations)
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "notes"
-         (Jsont.option (Jsont.list Get_result_capec_notes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notes)
-    |> Jsont.Object.mem "prerequisites"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prerequisites)
-    |> Jsont.Object.mem "references"
-         (Jsont.option (Jsont.list Get_result_capec_references_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.references)
-    |> Jsont.Object.mem "relatedPatterns"
-         (Jsont.option
-            (Jsont.list Get_result_capec_related_patterns_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.related_patterns)
-    |> Jsont.Object.mem "relatedWeaknesses"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.related_weaknesses)
-    |> Jsont.Object.mem "resources"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.mem "severity" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "skills"
-         (Jsont.option (Jsont.list Get_result_capec_skills_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skills)
-    |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "submitted" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submitted)
-    |> Jsont.Object.mem "taxonomyMappings"
-         (Jsont.option
-            (Jsont.list Get_result_capec_taxonomy_mappings_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.taxonomy_mappings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_capec"
+           (fun
+             alternate_terms
+             attack_techniques
+             consequences
+             description
+             examples
+             execution_flow
+             extended_description
+             id
+             indicators
+             likelihood
+             mitigations
+             modified
+             name
+             notes
+             prerequisites
+             references
+             related_patterns
+             related_weaknesses
+             resources
+             severity
+             skills
+             status
+             submitted
+             taxonomy_mappings
+           ->
+             {
+               alternate_terms;
+               attack_techniques;
+               consequences;
+               description;
+               examples;
+               execution_flow;
+               extended_description;
+               id;
+               indicators;
+               likelihood;
+               mitigations;
+               modified;
+               name;
+               notes;
+               prerequisites;
+               references;
+               related_patterns;
+               related_weaknesses;
+               resources;
+               severity;
+               skills;
+               status;
+               submitted;
+               taxonomy_mappings;
+             })
+        |> Jsont.Object.mem "alternateTerms"
+             (Jsont.option
+                (Jsont.list Get_result_capec_alternate_terms_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alternate_terms)
+        |> Jsont.Object.mem "attackTechniques"
+             (Jsont.option
+                (Jsont.list Get_result_capec_attack_techniques_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attack_techniques)
+        |> Jsont.Object.mem "consequences"
+             (Jsont.option
+                (Jsont.list Get_result_capec_consequences_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consequences)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "examples"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.examples)
+        |> Jsont.Object.mem "executionFlow"
+             (Jsont.option
+                (Jsont.list Get_result_capec_execution_flow_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.execution_flow)
+        |> Jsont.Object.mem "extendedDescription" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.extended_description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "indicators"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.indicators)
+        |> Jsont.Object.mem "likelihood" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.likelihood)
+        |> Jsont.Object.mem "mitigations"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mitigations)
+        |> Jsont.Object.mem "modified" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "notes"
+             (Jsont.option (Jsont.list Get_result_capec_notes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notes)
+        |> Jsont.Object.mem "prerequisites"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prerequisites)
+        |> Jsont.Object.mem "references"
+             (Jsont.option (Jsont.list Get_result_capec_references_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.references)
+        |> Jsont.Object.mem "relatedPatterns"
+             (Jsont.option
+                (Jsont.list Get_result_capec_related_patterns_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.related_patterns)
+        |> Jsont.Object.mem "relatedWeaknesses"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.related_weaknesses)
+        |> Jsont.Object.mem "resources"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.mem "severity" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.severity)
+        |> Jsont.Object.mem "skills"
+             (Jsont.option (Jsont.list Get_result_capec_skills_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skills)
+        |> Jsont.Object.mem "status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "submitted" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submitted)
+        |> Jsont.Object.mem "taxonomyMappings"
+             (Jsont.option
+                (Jsont.list Get_result_capec_taxonomy_mappings_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.taxonomy_mappings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?alternate_terms ?attack_techniques ?consequences ?description
       ?examples ?execution_flow ?extended_description ~id ?indicators
@@ -425,10 +451,12 @@ module Get_result = struct
   type t = { capec : Get_result_capec.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun capec -> { capec })
-    |> Jsont.Object.mem "capec" Get_result_capec.jsont ~enc:(fun (r : t) ->
-        r.capec)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun capec -> { capec })
+        |> Jsont.Object.mem "capec" Get_result_capec.jsont ~enc:(fun (r : t) ->
+            r.capec)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~capec () = { capec }
 end
@@ -440,7 +468,9 @@ module Get_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let get ~capec_id ?format () =

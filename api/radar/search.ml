@@ -18,8 +18,10 @@ module Global_result_search_item_entity_with_aka_category = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Global_result_search_item_entity_with_aka_category"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Global_result_search_item_entity_with_aka_category"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Global_result_search_item_entity_with_aka = struct
@@ -32,21 +34,24 @@ module Global_result_search_item_entity_with_aka = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Global_result_search_item_entity_with_aka"
-      (fun aka asn category country name ->
-        { aka; asn; category; country; name })
-    |> Jsont.Object.mem "aka" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.aka)
-    |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "category"
-         (Jsont.option Global_result_search_item_entity_with_aka_category.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Global_result_search_item_entity_with_aka"
+           (fun aka asn category country name ->
+             { aka; asn; category; country; name })
+        |> Jsont.Object.mem "aka" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.aka)
+        |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "category"
+             (Jsont.option
+                Global_result_search_item_entity_with_aka_category.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?aka ~asn ?category ?country ?name () =
     { aka; asn; category; country; name }
@@ -56,15 +61,18 @@ module Global_result_search_item_entity_with_geo_id_parent = struct
   type t = { code : string option; name : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Global_result_search_item_entity_with_geo_id_parent"
-      (fun code name type_ -> { code; name; type_ })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Global_result_search_item_entity_with_geo_id_parent"
+           (fun code name type_ -> { code; name; type_ })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ~name ~type_ () = { code; name; type_ }
 end
@@ -77,16 +85,19 @@ module Global_result_search_item_entity_with_geo_id = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Global_result_search_item_entity_with_geo_id"
-      (fun geo_id name parent -> { geo_id; name; parent })
-    |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parent"
-         (Jsont.option Global_result_search_item_entity_with_geo_id_parent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Global_result_search_item_entity_with_geo_id"
+           (fun geo_id name parent -> { geo_id; name; parent })
+        |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "parent"
+             (Jsont.option
+                Global_result_search_item_entity_with_geo_id_parent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~geo_id ~name ?parent () = { geo_id; name; parent }
 end
@@ -98,33 +109,36 @@ module Global_result_search_item_entity = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "aka"; "asn"; "category"; "country"; "name" ],
-                 [ "category"; "asn"; "name"; "aka"; "country" ] ))
-            Global_result_search_item_entity_with_aka.jsont
-            (fun x -> With_aka x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "geoId"; "name"; "parent" ], [ "geoId"; "name"; "parent" ]))
-            Global_result_search_item_entity_with_geo_id.jsont
-            (fun x -> With_geo_id x);
-        ]
-    in
-    let enc = function
-      | With_aka x ->
-          Cloudflare_runtime.Untagged.encode
-            Global_result_search_item_entity_with_aka.jsont x
-      | With_geo_id x ->
-          Cloudflare_runtime.Untagged.encode
-            Global_result_search_item_entity_with_geo_id.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Global_result_search_item_entity" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "aka"; "asn"; "category"; "country"; "name" ],
+                      [ "category"; "asn"; "name"; "aka"; "country" ] ))
+                 Global_result_search_item_entity_with_aka.jsont
+                 (fun x -> With_aka x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "geoId"; "name"; "parent" ],
+                      [ "geoId"; "name"; "parent" ] ))
+                 Global_result_search_item_entity_with_geo_id.jsont
+                 (fun x -> With_geo_id x);
+             ]
+         in
+         let enc = function
+           | With_aka x ->
+               Cloudflare_runtime.Untagged.encode
+                 Global_result_search_item_entity_with_aka.jsont x
+           | With_geo_id x ->
+               Cloudflare_runtime.Untagged.encode
+                 Global_result_search_item_entity_with_geo_id.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Global_result_search_item_entity" ~dec ~enc Jsont.json))
 end
 
 module Global_result_search_item = struct
@@ -136,19 +150,21 @@ module Global_result_search_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Global_result_search_item"
-      (fun code entity name type_ -> { code; entity; name; type_ })
-    |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "entity"
-         (Jsont.option Global_result_search_item_entity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Global_result_search_item"
+           (fun code entity name type_ -> { code; entity; name; type_ })
+        |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "entity"
+             (Jsont.option Global_result_search_item_entity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~code ?entity ~name ~type_ () = { code; entity; name; type_ }
 end
@@ -157,13 +173,15 @@ module Global_result = struct
   type t = { search : Global_result_search_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Global_result" (fun search -> { search })
-    |> Jsont.Object.mem "search"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Global_result_search_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.search)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Global_result" (fun search -> { search })
+        |> Jsont.Object.mem "search"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Global_result_search_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.search)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~search () = { search }
 end
@@ -224,8 +242,10 @@ module Global_exclude_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Global_exclude_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Global_exclude_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Global_format = struct
@@ -235,7 +255,10 @@ module Global_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Global_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Global_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let global ?limit ?limit_per_group ~query ?include_ ?exclude ?format () =

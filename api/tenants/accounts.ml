@@ -16,8 +16,10 @@ module Legacy_account_account_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Legacy_account_account_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Legacy_account_account_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Legacy_account_settings = struct
@@ -29,33 +31,35 @@ module Legacy_account_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_account_settings"
-      (fun
-        access_approval_expiry
-        api_access_enabled
-        enforce_two_factor
-        use_account_custom_ns_by_default
-      ->
-        {
-          access_approval_expiry;
-          api_access_enabled;
-          enforce_two_factor;
-          use_account_custom_ns_by_default;
-        })
-    |> Jsont.Object.mem "access_approval_expiry"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access_approval_expiry)
-    |> Jsont.Object.mem "api_access_enabled"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.api_access_enabled)
-    |> Jsont.Object.mem "enforce_two_factor"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.enforce_two_factor)
-    |> Jsont.Object.mem "use_account_custom_ns_by_default"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.use_account_custom_ns_by_default)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_account_settings"
+           (fun
+             access_approval_expiry
+             api_access_enabled
+             enforce_two_factor
+             use_account_custom_ns_by_default
+           ->
+             {
+               access_approval_expiry;
+               api_access_enabled;
+               enforce_two_factor;
+               use_account_custom_ns_by_default;
+             })
+        |> Jsont.Object.mem "access_approval_expiry"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access_approval_expiry)
+        |> Jsont.Object.mem "api_access_enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.api_access_enabled)
+        |> Jsont.Object.mem "enforce_two_factor"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enforce_two_factor)
+        |> Jsont.Object.mem "use_account_custom_ns_by_default"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.use_account_custom_ns_by_default)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?access_approval_expiry ~api_access_enabled ~enforce_two_factor
       ~use_account_custom_ns_by_default () =
@@ -77,23 +81,32 @@ module Legacy_account = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Legacy_account"
-      (fun account_pubname account_tag account_type created_on settings ->
-        { account_pubname; account_tag; account_type; created_on; settings })
-    |> Jsont.Object.mem "account_pubname" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account_pubname)
-    |> Jsont.Object.mem "account_tag"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_tag)
-    |> Jsont.Object.mem "account_type" Legacy_account_account_type.jsont
-         ~enc:(fun (r : t) -> r.account_type)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "settings" Legacy_account_settings.jsont
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Legacy_account"
+           (fun account_pubname account_tag account_type created_on settings ->
+             {
+               account_pubname;
+               account_tag;
+               account_type;
+               created_on;
+               settings;
+             })
+        |> Jsont.Object.mem "account_pubname" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.account_pubname)
+        |> Jsont.Object.mem "account_tag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_tag)
+        |> Jsont.Object.mem "account_type" Legacy_account_account_type.jsont
+             ~enc:(fun (r : t) -> r.account_type)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "settings" Legacy_account_settings.jsont
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account_pubname ~account_tag ~account_type ?created_on ~settings ()
       =
@@ -114,7 +127,10 @@ module List_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_direction = struct
@@ -124,7 +140,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~tenant_id ?account_pubname ?account_pubname_starts_with

@@ -10,19 +10,21 @@ module Create_result_configuration_job_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result_configuration_job_status"
-      (fun error_message last_complete last_error ->
-        { error_message; last_complete; last_error })
-    |> Jsont.Object.mem "error_message"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.error_message)
-    |> Jsont.Object.mem "last_complete"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.last_complete)
-    |> Jsont.Object.mem "last_error"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.last_error)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result_configuration_job_status"
+           (fun error_message last_complete last_error ->
+             { error_message; last_complete; last_error })
+        |> Jsont.Object.mem "error_message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.error_message)
+        |> Jsont.Object.mem "last_complete"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.last_complete)
+        |> Jsont.Object.mem "last_error"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.last_error)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error_message ~last_complete ~last_error () =
     { error_message; last_complete; last_error }
@@ -38,24 +40,27 @@ module Create_result_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result_configuration"
-      (fun headers job_status logpush_dataset type_ url ->
-        { headers; job_status; logpush_dataset; type_; url })
-    |> Jsont.Object.mem "headers"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "jobStatus" Create_result_configuration_job_status.jsont
-         ~enc:(fun (r : t) -> r.job_status)
-    |> Jsont.Object.mem "logpushDataset"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.logpush_dataset)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result_configuration"
+           (fun headers job_status logpush_dataset type_ url ->
+             { headers; job_status; logpush_dataset; type_; url })
+        |> Jsont.Object.mem "headers"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "jobStatus"
+             Create_result_configuration_job_status.jsont ~enc:(fun (r : t) ->
+               r.job_status)
+        |> Jsont.Object.mem "logpushDataset"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.logpush_dataset)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~headers ~job_status ~logpush_dataset ~url () =
     { headers; job_status; logpush_dataset; type_ = "logpush"; url }
@@ -71,22 +76,25 @@ module List_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item"
-      (fun configuration enabled name scripts slug ->
-        { configuration; enabled; name; scripts; slug })
-    |> Jsont.Object.mem "configuration" Create_result_configuration.jsont
-         ~enc:(fun (r : t) -> r.configuration)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "scripts"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.scripts)
-    |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_item"
+           (fun configuration enabled name scripts slug ->
+             { configuration; enabled; name; scripts; slug })
+        |> Jsont.Object.mem "configuration" Create_result_configuration.jsont
+             ~enc:(fun (r : t) -> r.configuration)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "scripts"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.scripts)
+        |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~configuration ~enabled ~name ~scripts ~slug () =
     { configuration; enabled; name; scripts; slug }
@@ -99,7 +107,9 @@ module List_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_order_by = struct
@@ -116,7 +126,10 @@ module List_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_configuration = struct
@@ -128,22 +141,24 @@ module Create_body_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_configuration"
-      (fun headers logpush_dataset type_ url ->
-        { headers; logpush_dataset; type_; url })
-    |> Jsont.Object.mem "headers"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "logpushDataset"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.logpush_dataset)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_configuration"
+           (fun headers logpush_dataset type_ url ->
+             { headers; logpush_dataset; type_; url })
+        |> Jsont.Object.mem "headers"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "logpushDataset"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.logpush_dataset)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~headers ~logpush_dataset ~url () =
     { headers; logpush_dataset; type_ = "logpush"; url }
@@ -158,19 +173,22 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun configuration enabled name skip_preflight_check ->
-        { configuration; enabled; name; skip_preflight_check })
-    |> Jsont.Object.mem "configuration" Create_body_configuration.jsont
-         ~enc:(fun (r : t) -> r.configuration)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "skipPreflightCheck" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skip_preflight_check)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun configuration enabled name skip_preflight_check ->
+             { configuration; enabled; name; skip_preflight_check })
+        |> Jsont.Object.mem "configuration" Create_body_configuration.jsont
+             ~enc:(fun (r : t) -> r.configuration)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "skipPreflightCheck" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skip_preflight_check)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~configuration ~enabled ~name ?skip_preflight_check () =
     { configuration; enabled; name; skip_preflight_check }
@@ -186,22 +204,25 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
-      (fun configuration enabled name scripts slug ->
-        { configuration; enabled; name; scripts; slug })
-    |> Jsont.Object.mem "configuration" Create_result_configuration.jsont
-         ~enc:(fun (r : t) -> r.configuration)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "scripts"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.scripts)
-    |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result"
+           (fun configuration enabled name scripts slug ->
+             { configuration; enabled; name; scripts; slug })
+        |> Jsont.Object.mem "configuration" Create_result_configuration.jsont
+             ~enc:(fun (r : t) -> r.configuration)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "scripts"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.scripts)
+        |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~configuration ~enabled ~name ~scripts ~slug () =
     { configuration; enabled; name; scripts; slug }
@@ -218,22 +239,24 @@ module Update_body_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_configuration"
-      (fun headers replace_headers type_ url ->
-        { headers; replace_headers; type_; url })
-    |> Jsont.Object.mem "headers"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "replaceHeaders" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replace_headers)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_configuration"
+           (fun headers replace_headers type_ url ->
+             { headers; replace_headers; type_; url })
+        |> Jsont.Object.mem "headers"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "replaceHeaders" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replace_headers)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~headers ?replace_headers ~url () =
     { headers; replace_headers; type_ = "logpush"; url }
@@ -246,15 +269,18 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun configuration enabled ->
-        { configuration; enabled })
-    |> Jsont.Object.mem "configuration"
-         (Jsont.option Update_body_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.configuration)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun configuration enabled ->
+             { configuration; enabled })
+        |> Jsont.Object.mem "configuration"
+             (Jsont.option Update_body_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.configuration)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?configuration ~enabled () = { configuration; enabled }
 end

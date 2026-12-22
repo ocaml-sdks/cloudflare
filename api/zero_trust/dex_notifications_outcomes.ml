@@ -18,8 +18,10 @@ module Notification_outcome_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Notification_outcome_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Notification_outcome_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Notification_outcome = struct
@@ -31,22 +33,24 @@ module Notification_outcome = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Notification_outcome"
-      (fun duration_ms registration_id status timestamp ->
-        { duration_ms; registration_id; status; timestamp })
-    |> Jsont.Object.mem "duration_ms"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.duration_ms)
-    |> Jsont.Object.mem "registration_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.registration_id)
-    |> Jsont.Object.mem "status" Notification_outcome_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "timestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Notification_outcome"
+           (fun duration_ms registration_id status timestamp ->
+             { duration_ms; registration_id; status; timestamp })
+        |> Jsont.Object.mem "duration_ms"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.duration_ms)
+        |> Jsont.Object.mem "registration_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.registration_id)
+        |> Jsont.Object.mem "status" Notification_outcome_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~duration_ms ~registration_id ~status ?timestamp () =
     { duration_ms; registration_id; status; timestamp }
@@ -56,13 +60,16 @@ module Get_notification_outcomes_response = struct
   type t = { outcomes : Notification_outcome.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_notification_outcomes_response" (fun outcomes ->
-        { outcomes })
-    |> Jsont.Object.mem "outcomes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Notification_outcome.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.outcomes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_notification_outcomes_response"
+           (fun outcomes -> { outcomes })
+        |> Jsont.Object.mem "outcomes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Notification_outcome.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.outcomes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~outcomes () = { outcomes }
 end
@@ -83,7 +90,10 @@ module List_outcome = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_outcome" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_outcome" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ~notification_id ?per_page ?cursor ?outcome () =

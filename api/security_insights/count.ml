@@ -6,15 +6,17 @@ module By_type_result_item = struct
   type t = { count : int option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"By_type_result_item" (fun count value ->
-        { count; value })
-    |> Jsont.Object.mem "count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"By_type_result_item" (fun count value ->
+             { count; value })
+        |> Jsont.Object.mem "count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?count ?value () = { count; value }
 end
@@ -33,7 +35,10 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Issue_type = struct
@@ -65,7 +70,9 @@ module Issue_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Issue_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Issue_type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Source = struct
@@ -82,7 +89,9 @@ module Source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Source" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Source" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Severity_query_param_item = struct
@@ -101,18 +110,22 @@ module Severity_query_param_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Severity_query_param_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Severity_query_param_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module By_partner_result = struct
   type t = { count : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"By_partner_result" (fun count -> { count })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"By_partner_result" (fun count -> { count })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count () = { count }
 end

@@ -16,58 +16,60 @@ module Access_requests = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Access_requests"
-      (fun
-        action
-        allowed
-        app_domain
-        app_uid
-        connection
-        created_at
-        ip_address
-        ray_id
-        user_email
-      ->
-        {
-          action;
-          allowed;
-          app_domain;
-          app_uid;
-          connection;
-          created_at;
-          ip_address;
-          ray_id;
-          user_email;
-        })
-    |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "allowed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed)
-    |> Jsont.Object.mem "app_domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_domain)
-    |> Jsont.Object.mem "app_uid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_uid)
-    |> Jsont.Object.mem "connection" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "ray_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ray_id)
-    |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Access_requests"
+           (fun
+             action
+             allowed
+             app_domain
+             app_uid
+             connection
+             created_at
+             ip_address
+             ray_id
+             user_email
+           ->
+             {
+               action;
+               allowed;
+               app_domain;
+               app_uid;
+               connection;
+               created_at;
+               ip_address;
+               ray_id;
+               user_email;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "allowed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed)
+        |> Jsont.Object.mem "app_domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.app_domain)
+        |> Jsont.Object.mem "app_uid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.app_uid)
+        |> Jsont.Object.mem "connection" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_address)
+        |> Jsont.Object.mem "ray_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ray_id)
+        |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?action ?allowed ?app_domain ?app_uid ?connection ?created_at
       ?ip_address ?ray_id ?user_email () =
@@ -91,7 +93,10 @@ module List_direction = struct
   let to_string = function Desc -> "desc" | Asc -> "asc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_idp_op = struct
@@ -101,7 +106,10 @@ module List_idp_op = struct
   let to_string = function Eq -> "eq" | Neq -> "neq" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_idp_op" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_idp_op" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_email_op = struct
@@ -120,7 +128,10 @@ module List_email_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_email_op" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_email_op" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ?limit ?direction ?since ?until ?page ?per_page ?email

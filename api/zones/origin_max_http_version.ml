@@ -9,8 +9,10 @@ module Origin_max_http_version_value = struct
   let to_string = function M2 -> "2" | M1 -> "1" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Origin_max_http_version_value" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Origin_max_http_version_value" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_result = struct
@@ -22,19 +24,23 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun editable id modified_on value ->
-        { editable; id; modified_on; value })
-    |> Jsont.Object.mem "editable" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "value" Origin_max_http_version_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun editable id modified_on value ->
+             { editable; id; modified_on; value })
+        |> Jsont.Object.mem "editable"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.editable)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "value" Origin_max_http_version_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~editable ?modified_on ~value () =
     { editable; id = "origin_max_http_version"; modified_on; value }
@@ -44,10 +50,12 @@ module Edit_body = struct
   type t = { value : Origin_max_http_version_value.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun value -> { value })
-    |> Jsont.Object.mem "value" Origin_max_http_version_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun value -> { value })
+        |> Jsont.Object.mem "value" Origin_max_http_version_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end

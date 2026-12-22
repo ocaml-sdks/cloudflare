@@ -52,7 +52,10 @@ module Region_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Region_code" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Region_code" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ?subdivision_code ?subdivision_code_a2 ?country_code_a2 ()

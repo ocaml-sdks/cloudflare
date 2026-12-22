@@ -10,21 +10,23 @@ module Stats_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Stats_response"
-      (fun pending_approvals rules_by_namespace total_rules ->
-        { pending_approvals; rules_by_namespace; total_rules })
-    |> Jsont.Object.mem "pending_approvals"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.pending_approvals)
-    |> Jsont.Object.mem "rules_by_namespace"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.number))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.rules_by_namespace)
-    |> Jsont.Object.mem "total_rules"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.total_rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Stats_response"
+           (fun pending_approvals rules_by_namespace total_rules ->
+             { pending_approvals; rules_by_namespace; total_rules })
+        |> Jsont.Object.mem "pending_approvals"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.pending_approvals)
+        |> Jsont.Object.mem "rules_by_namespace"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.number))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.rules_by_namespace)
+        |> Jsont.Object.mem "total_rules"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.total_rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pending_approvals ~rules_by_namespace ~total_rules () =
     { pending_approvals; rules_by_namespace; total_rules }

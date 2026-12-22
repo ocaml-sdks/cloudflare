@@ -6,18 +6,20 @@ module Logo = struct
   type t = { id : int option; tag : string option; upload_path : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Logo" (fun id tag upload_path ->
-        { id; tag; upload_path })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.mem "upload_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.upload_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Logo" (fun id tag upload_path ->
+             { id; tag; upload_path })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.mem "upload_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.upload_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?tag ?upload_path () = { id; tag; upload_path }
 end
@@ -34,43 +36,46 @@ module Get_response_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_item"
-      (fun
-        content_type
-        id
-        image_data
-        r2_path
-        similarity_threshold
-        tag
-        uploaded_at
-      ->
-        {
-          content_type;
-          id;
-          image_data;
-          r2_path;
-          similarity_threshold;
-          tag;
-          uploaded_at;
-        })
-    |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "image_data" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_data)
-    |> Jsont.Object.mem "r2_path" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.r2_path)
-    |> Jsont.Object.mem "similarity_threshold"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.similarity_threshold)
-    |> Jsont.Object.mem "tag" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.mem "uploaded_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.uploaded_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_item"
+           (fun
+             content_type
+             id
+             image_data
+             r2_path
+             similarity_threshold
+             tag
+             uploaded_at
+           ->
+             {
+               content_type;
+               id;
+               image_data;
+               r2_path;
+               similarity_threshold;
+               tag;
+               uploaded_at;
+             })
+        |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "image_data" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_data)
+        |> Jsont.Object.mem "r2_path"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.r2_path)
+        |> Jsont.Object.mem "similarity_threshold"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.similarity_threshold)
+        |> Jsont.Object.mem "tag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.mem "uploaded_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.uploaded_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content_type ~id ?image_data ~r2_path ~similarity_threshold ~tag
       ?uploaded_at () =
@@ -94,21 +99,23 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun image_data search_lookback similarity_threshold tag ->
-        { image_data; search_lookback; similarity_threshold; tag })
-    |> Jsont.Object.mem "image_data"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.image_data)
-    |> Jsont.Object.mem "search_lookback" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_lookback)
-    |> Jsont.Object.mem "similarity_threshold"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.similarity_threshold)
-    |> Jsont.Object.mem "tag" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun image_data search_lookback similarity_threshold tag ->
+             { image_data; search_lookback; similarity_threshold; tag })
+        |> Jsont.Object.mem "image_data"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.image_data)
+        |> Jsont.Object.mem "search_lookback" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search_lookback)
+        |> Jsont.Object.mem "similarity_threshold"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.similarity_threshold)
+        |> Jsont.Object.mem "tag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~image_data ?search_lookback ~similarity_threshold ~tag () =
     { image_data; search_lookback; similarity_threshold; tag }

@@ -6,15 +6,18 @@ module Ipsec_tunnel_psk_entry = struct
   type t = { id : string; psk : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipsec_tunnel_psk_entry" (fun id psk -> { id; psk })
-    |> Jsont.Object.mem "id"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "psk" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.psk)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipsec_tunnel_psk_entry" (fun id psk ->
+             { id; psk })
+        |> Jsont.Object.mem "id"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "psk" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.psk)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(id = "") ~psk () = { id; psk }
 end
@@ -23,13 +26,16 @@ module Ipsec_tunnels_psk_request = struct
   type t = { psks : Ipsec_tunnel_psk_entry.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipsec_tunnels_psk_request" (fun psks -> { psks })
-    |> Jsont.Object.mem "psks"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ipsec_tunnel_psk_entry.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.psks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipsec_tunnels_psk_request" (fun psks ->
+             { psks })
+        |> Jsont.Object.mem "psks"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ipsec_tunnel_psk_entry.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.psks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~psks () = { psks }
 end
@@ -38,13 +44,15 @@ module Psk_metadata = struct
   type t = { last_generated_on : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Psk_metadata" (fun last_generated_on ->
-        { last_generated_on })
-    |> Jsont.Object.mem "last_generated_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_generated_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Psk_metadata" (fun last_generated_on ->
+             { last_generated_on })
+        |> Jsont.Object.mem "last_generated_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_generated_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?last_generated_on () = { last_generated_on }
 end
@@ -58,19 +66,22 @@ module Ipsec_tunnel_applied_psk = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipsec_tunnel_applied_psk"
-      (fun ipsec_id ipsec_tunnel_id psk psk_metadata ->
-        { ipsec_id; ipsec_tunnel_id; psk; psk_metadata })
-    |> Jsont.Object.mem "ipsec_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipsec_id)
-    |> Jsont.Object.mem "ipsec_tunnel_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.ipsec_tunnel_id)
-    |> Jsont.Object.mem "psk" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.psk)
-    |> Jsont.Object.mem "psk_metadata" Psk_metadata.jsont ~enc:(fun (r : t) ->
-        r.psk_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipsec_tunnel_applied_psk"
+           (fun ipsec_id ipsec_tunnel_id psk psk_metadata ->
+             { ipsec_id; ipsec_tunnel_id; psk; psk_metadata })
+        |> Jsont.Object.mem "ipsec_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ipsec_id)
+        |> Jsont.Object.mem "ipsec_tunnel_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ipsec_tunnel_id)
+        |> Jsont.Object.mem "psk" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.psk)
+        |> Jsont.Object.mem "psk_metadata" Psk_metadata.jsont
+             ~enc:(fun (r : t) -> r.psk_metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ipsec_id ?(ipsec_tunnel_id = "") ~psk ~psk_metadata () =
     { ipsec_id; ipsec_tunnel_id; psk; psk_metadata }
@@ -84,19 +95,21 @@ module Bulk_set_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_set_result"
-      (fun successfully_applied_psks unapplied_psks ->
-        { successfully_applied_psks; unapplied_psks })
-    |> Jsont.Object.mem "successfully_applied_psks"
-         (Jsont.option
-            (Jsont.Object.as_string_map Ipsec_tunnel_applied_psk.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.successfully_applied_psks)
-    |> Jsont.Object.mem "unapplied_psks"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unapplied_psks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_set_result"
+           (fun successfully_applied_psks unapplied_psks ->
+             { successfully_applied_psks; unapplied_psks })
+        |> Jsont.Object.mem "successfully_applied_psks"
+             (Jsont.option
+                (Jsont.Object.as_string_map Ipsec_tunnel_applied_psk.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.successfully_applied_psks)
+        |> Jsont.Object.mem "unapplied_psks"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unapplied_psks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?successfully_applied_psks ?unapplied_psks () =
     { successfully_applied_psks; unapplied_psks }
@@ -110,19 +123,21 @@ module Generate_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result"
-      (fun ipsec_tunnel_id psk psk_metadata ->
-        { ipsec_tunnel_id; psk; psk_metadata })
-    |> Jsont.Object.mem "ipsec_tunnel_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipsec_tunnel_id)
-    |> Jsont.Object.mem "psk" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.psk)
-    |> Jsont.Object.mem "psk_metadata" (Jsont.option Psk_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.psk_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result"
+           (fun ipsec_tunnel_id psk psk_metadata ->
+             { ipsec_tunnel_id; psk; psk_metadata })
+        |> Jsont.Object.mem "ipsec_tunnel_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipsec_tunnel_id)
+        |> Jsont.Object.mem "psk" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.psk)
+        |> Jsont.Object.mem "psk_metadata" (Jsont.option Psk_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.psk_metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ipsec_tunnel_id ?psk ?psk_metadata () =
     { ipsec_tunnel_id; psk; psk_metadata }

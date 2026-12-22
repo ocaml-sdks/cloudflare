@@ -6,16 +6,18 @@ module List_result = struct
   type t = { schemas : Jsont.json list option; timestamp : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun schemas timestamp ->
-        { schemas; timestamp })
-    |> Jsont.Object.mem "schemas"
-         (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun schemas timestamp ->
+             { schemas; timestamp })
+        |> Jsont.Object.mem "schemas"
+             (Jsont.option (Jsont.list Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?schemas ?timestamp () = { schemas; timestamp }
 end
@@ -43,8 +45,10 @@ module List_feature_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_feature_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_feature_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~zone_id ?host ?feature ?include_schema_kind () =

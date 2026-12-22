@@ -6,10 +6,13 @@ module Ip_network = struct
   type t = { network : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ip_network" (fun network -> { network })
-    |> Jsont.Object.mem "network" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ip_network" (fun network -> { network })
+        |> Jsont.Object.mem "network"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~network () = { network }
 end
@@ -22,19 +25,22 @@ module Doh_endpoint = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Doh_endpoint" (fun enabled networks require_token ->
-        { enabled; networks; require_token })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "networks"
-         (Cloudflare_runtime.nullable (Jsont.list Ip_network.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.mem "require_token" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Doh_endpoint"
+           (fun enabled networks require_token ->
+             { enabled; networks; require_token })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "networks"
+             (Cloudflare_runtime.nullable (Jsont.list Ip_network.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "require_token" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?networks ?require_token () =
     {
@@ -48,16 +54,18 @@ module Dot_endpoint = struct
   type t = { enabled : bool option; networks : Ip_network.t list option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dot_endpoint" (fun enabled networks ->
-        { enabled; networks })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "networks"
-         (Cloudflare_runtime.nullable (Jsont.list Ip_network.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dot_endpoint" (fun enabled networks ->
+             { enabled; networks })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "networks"
+             (Cloudflare_runtime.nullable (Jsont.list Ip_network.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?networks () =
     { enabled; networks = Stdlib.Option.map Stdlib.Option.some networks }
@@ -67,11 +75,13 @@ module Ipv4_endpoint = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipv4_endpoint" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipv4_endpoint" (fun enabled -> { enabled })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled () = { enabled }
 end
@@ -80,10 +90,13 @@ module Ipv6_network = struct
   type t = { network : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipv6_network" (fun network -> { network })
-    |> Jsont.Object.mem "network" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipv6_network" (fun network -> { network })
+        |> Jsont.Object.mem "network"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~network () = { network }
 end
@@ -95,16 +108,18 @@ module Ipv6_endpoint = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipv6_endpoint" (fun enabled networks ->
-        { enabled; networks })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "networks"
-         (Cloudflare_runtime.nullable (Jsont.list Ipv6_network.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipv6_endpoint" (fun enabled networks ->
+             { enabled; networks })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "networks"
+             (Cloudflare_runtime.nullable (Jsont.list Ipv6_network.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?networks () =
     { enabled; networks = Stdlib.Option.map Stdlib.Option.some networks }
@@ -119,13 +134,17 @@ module Endpoints = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Endpoints" (fun doh dot ipv4 ipv6 ->
-        { doh; dot; ipv4; ipv6 })
-    |> Jsont.Object.mem "doh" Doh_endpoint.jsont ~enc:(fun (r : t) -> r.doh)
-    |> Jsont.Object.mem "dot" Dot_endpoint.jsont ~enc:(fun (r : t) -> r.dot)
-    |> Jsont.Object.mem "ipv4" Ipv4_endpoint.jsont ~enc:(fun (r : t) -> r.ipv4)
-    |> Jsont.Object.mem "ipv6" Ipv6_endpoint.jsont ~enc:(fun (r : t) -> r.ipv6)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Endpoints" (fun doh dot ipv4 ipv6 ->
+             { doh; dot; ipv4; ipv6 })
+        |> Jsont.Object.mem "doh" Doh_endpoint.jsont ~enc:(fun (r : t) -> r.doh)
+        |> Jsont.Object.mem "dot" Dot_endpoint.jsont ~enc:(fun (r : t) -> r.dot)
+        |> Jsont.Object.mem "ipv4" Ipv4_endpoint.jsont ~enc:(fun (r : t) ->
+            r.ipv4)
+        |> Jsont.Object.mem "ipv6" Ipv6_endpoint.jsont ~enc:(fun (r : t) ->
+            r.ipv6)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~doh ~dot ~ipv4 ~ipv6 () = { doh; dot; ipv4; ipv6 }
 end
@@ -146,19 +165,26 @@ module Max_ttl_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Max_ttl_mode" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Max_ttl_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Max_ttl = struct
   type t = { mode : Max_ttl_mode.t; ttl_secs : int option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Max_ttl" (fun mode ttl_secs -> { mode; ttl_secs })
-    |> Jsont.Object.mem "mode" Max_ttl_mode.jsont ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "ttl_secs" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl_secs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Max_ttl" (fun mode ttl_secs ->
+             { mode; ttl_secs })
+        |> Jsont.Object.mem "mode" Max_ttl_mode.jsont ~enc:(fun (r : t) ->
+            r.mode)
+        |> Jsont.Object.mem "ttl_secs" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl_secs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~mode ?ttl_secs () =
     { mode; ttl_secs = Stdlib.Option.map Stdlib.Option.some ttl_secs }
@@ -168,10 +194,13 @@ module Ipv4_network = struct
   type t = { network : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipv4_network" (fun network -> { network })
-    |> Jsont.Object.mem "network" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.network)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipv4_network" (fun network -> { network })
+        |> Jsont.Object.mem "network"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.network)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~network () = { network }
 end
@@ -197,96 +226,99 @@ module Locations = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Locations"
-      (fun
-        client_default
-        created_at
-        dns64_enabled
-        dns_destination_ips_id
-        dns_destination_ipv6_block_id
-        doh_subdomain
-        ecs_support
-        endpoints
-        id
-        ip
-        ipv4_destination
-        ipv4_destination_backup
-        max_ttl
-        name
-        networks
-        updated_at
-      ->
-        {
-          client_default;
-          created_at;
-          dns64_enabled;
-          dns_destination_ips_id;
-          dns_destination_ipv6_block_id;
-          doh_subdomain;
-          ecs_support;
-          endpoints;
-          id;
-          ip;
-          ipv4_destination;
-          ipv4_destination_backup;
-          max_ttl;
-          name;
-          networks;
-          updated_at;
-        })
-    |> Jsont.Object.mem "client_default" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_default)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dns64_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns64_enabled)
-    |> Jsont.Object.mem "dns_destination_ips_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns_destination_ips_id)
-    |> Jsont.Object.mem "dns_destination_ipv6_block_id"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns_destination_ipv6_block_id)
-    |> Jsont.Object.mem "doh_subdomain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.doh_subdomain)
-    |> Jsont.Object.mem "ecs_support" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ecs_support)
-    |> Jsont.Object.mem "endpoints" (Jsont.option Endpoints.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.endpoints)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "ipv4_destination" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv4_destination)
-    |> Jsont.Object.mem "ipv4_destination_backup" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipv4_destination_backup)
-    |> Jsont.Object.mem "max_ttl" (Jsont.option Max_ttl.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_ttl)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Ipv4_network.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Locations"
+           (fun
+             client_default
+             created_at
+             dns64_enabled
+             dns_destination_ips_id
+             dns_destination_ipv6_block_id
+             doh_subdomain
+             ecs_support
+             endpoints
+             id
+             ip
+             ipv4_destination
+             ipv4_destination_backup
+             max_ttl
+             name
+             networks
+             updated_at
+           ->
+             {
+               client_default;
+               created_at;
+               dns64_enabled;
+               dns_destination_ips_id;
+               dns_destination_ipv6_block_id;
+               doh_subdomain;
+               ecs_support;
+               endpoints;
+               id;
+               ip;
+               ipv4_destination;
+               ipv4_destination_backup;
+               max_ttl;
+               name;
+               networks;
+               updated_at;
+             })
+        |> Jsont.Object.mem "client_default" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_default)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "dns64_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns64_enabled)
+        |> Jsont.Object.mem "dns_destination_ips_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns_destination_ips_id)
+        |> Jsont.Object.mem "dns_destination_ipv6_block_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns_destination_ipv6_block_id)
+        |> Jsont.Object.mem "doh_subdomain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.doh_subdomain)
+        |> Jsont.Object.mem "ecs_support" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ecs_support)
+        |> Jsont.Object.mem "endpoints" (Jsont.option Endpoints.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.endpoints)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "ipv4_destination" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv4_destination)
+        |> Jsont.Object.mem "ipv4_destination_backup"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipv4_destination_backup)
+        |> Jsont.Object.mem "max_ttl" (Jsont.option Max_ttl.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_ttl)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networks"
+             (Jsont.option (Jsont.list Ipv4_network.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_default ?created_at ?dns64_enabled ?dns_destination_ips_id
       ?dns_destination_ipv6_block_id ?doh_subdomain ?ecs_support ?endpoints ?id
@@ -328,7 +360,10 @@ module List_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_direction = struct
@@ -338,7 +373,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -354,53 +392,56 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        client_default
-        dns64_enabled
-        dns_destination_ips_id
-        ecs_support
-        endpoints
-        max_ttl
-        name
-        networks
-      ->
-        {
-          client_default;
-          dns64_enabled;
-          dns_destination_ips_id;
-          ecs_support;
-          endpoints;
-          max_ttl;
-          name;
-          networks;
-        })
-    |> Jsont.Object.mem "client_default" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_default)
-    |> Jsont.Object.mem "dns64_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns64_enabled)
-    |> Jsont.Object.mem "dns_destination_ips_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dns_destination_ips_id)
-    |> Jsont.Object.mem "ecs_support" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ecs_support)
-    |> Jsont.Object.mem "endpoints"
-         (Cloudflare_runtime.nullable Endpoints.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.endpoints)
-    |> Jsont.Object.mem "max_ttl" (Cloudflare_runtime.nullable Max_ttl.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_ttl)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networks"
-         (Cloudflare_runtime.nullable (Jsont.list Ipv4_network.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             client_default
+             dns64_enabled
+             dns_destination_ips_id
+             ecs_support
+             endpoints
+             max_ttl
+             name
+             networks
+           ->
+             {
+               client_default;
+               dns64_enabled;
+               dns_destination_ips_id;
+               ecs_support;
+               endpoints;
+               max_ttl;
+               name;
+               networks;
+             })
+        |> Jsont.Object.mem "client_default" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_default)
+        |> Jsont.Object.mem "dns64_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns64_enabled)
+        |> Jsont.Object.mem "dns_destination_ips_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dns_destination_ips_id)
+        |> Jsont.Object.mem "ecs_support" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ecs_support)
+        |> Jsont.Object.mem "endpoints"
+             (Cloudflare_runtime.nullable Endpoints.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.endpoints)
+        |> Jsont.Object.mem "max_ttl"
+             (Cloudflare_runtime.nullable Max_ttl.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_ttl)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networks"
+             (Cloudflare_runtime.nullable (Jsont.list Ipv4_network.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_default ?dns64_enabled ?dns_destination_ips_id ?ecs_support
       ?endpoints ?max_ttl ~name ?networks () =

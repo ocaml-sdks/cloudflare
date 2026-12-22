@@ -34,7 +34,9 @@ module Spf_result = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Spf_result" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Spf_result" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Spf_component_type = struct
@@ -75,8 +77,10 @@ module Spf_component_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Spf_component_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Spf_component_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Inspect_error = struct
@@ -88,18 +92,23 @@ module Inspect_error = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Inspect_error" (fun code details domain message ->
-        { code; details; domain; message })
-    |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "details" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Inspect_error"
+           (fun code details domain message ->
+             { code; details; domain; message })
+        |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "details" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.details)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~code ?details ~domain ~message () =
     { code; details; domain; message }
@@ -191,7 +200,7 @@ end
 module Spf_component = struct
   include Spf_component_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~lookup_count ?nested ~result ~type_ ~value () =
     { lookup_count; nested; result; type_; value }
@@ -200,7 +209,7 @@ end
 module Spf_tree = struct
   include Spf_tree_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ~components ~domain ?errors ~record ~total_lookups () =
     { components; domain; errors; record; total_lookups }

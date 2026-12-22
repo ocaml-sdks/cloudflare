@@ -6,11 +6,13 @@ module Get_result = struct
   type t = { ai_enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun ai_enabled -> { ai_enabled })
-    |> Jsont.Object.mem "ai_enabled"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.ai_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun ai_enabled -> { ai_enabled })
+        |> Jsont.Object.mem "ai_enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.ai_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ai_enabled () = { ai_enabled }
 end
@@ -19,11 +21,13 @@ module Update_body = struct
   type t = { ai_enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun ai_enabled -> { ai_enabled })
-    |> Jsont.Object.mem "ai_enabled"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.ai_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun ai_enabled -> { ai_enabled })
+        |> Jsont.Object.mem "ai_enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.ai_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ai_enabled () = { ai_enabled }
 end

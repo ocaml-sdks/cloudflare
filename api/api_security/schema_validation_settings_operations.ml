@@ -18,8 +18,10 @@ module Per_operation_setting_mitigation_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Per_operation_setting_mitigation_action" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Per_operation_setting_mitigation_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Per_operation_setting = struct
@@ -29,16 +31,18 @@ module Per_operation_setting = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Per_operation_setting"
-      (fun mitigation_action operation_id ->
-        { mitigation_action; operation_id })
-    |> Jsont.Object.mem "mitigation_action"
-         Per_operation_setting_mitigation_action.jsont ~enc:(fun (r : t) ->
-           r.mitigation_action)
-    |> Jsont.Object.mem "operation_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.operation_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Per_operation_setting"
+           (fun mitigation_action operation_id ->
+             { mitigation_action; operation_id })
+        |> Jsont.Object.mem "mitigation_action"
+             Per_operation_setting_mitigation_action.jsont ~enc:(fun (r : t) ->
+               r.mitigation_action)
+        |> Jsont.Object.mem "operation_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.operation_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~mitigation_action ~operation_id () =
     { mitigation_action; operation_id }
@@ -60,8 +64,10 @@ module Bulk_edit_body_value_mitigation_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bulk_edit_body_value_mitigation_action" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bulk_edit_body_value_mitigation_action" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Bulk_edit_body_value = struct
@@ -70,14 +76,16 @@ module Bulk_edit_body_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_edit_body_value" (fun mitigation_action ->
-        { mitigation_action })
-    |> Jsont.Object.mem "mitigation_action"
-         (Cloudflare_runtime.nullable
-            Bulk_edit_body_value_mitigation_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mitigation_action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_edit_body_value" (fun mitigation_action ->
+             { mitigation_action })
+        |> Jsont.Object.mem "mitigation_action"
+             (Cloudflare_runtime.nullable
+                Bulk_edit_body_value_mitigation_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mitigation_action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mitigation_action () =
     {
@@ -101,21 +109,25 @@ module Update_body_mitigation_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_mitigation_action" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_body_mitigation_action" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Per_operation_setting_change_base = struct
   type t = { mitigation_action : Update_body_mitigation_action.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Per_operation_setting_change_base"
-      (fun mitigation_action -> { mitigation_action })
-    |> Jsont.Object.mem "mitigation_action"
-         (Jsont.option Update_body_mitigation_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mitigation_action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Per_operation_setting_change_base"
+           (fun mitigation_action -> { mitigation_action })
+        |> Jsont.Object.mem "mitigation_action"
+             (Jsont.option Update_body_mitigation_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mitigation_action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mitigation_action () = { mitigation_action }
 end
@@ -124,13 +136,15 @@ module Update_body = struct
   type t = { mitigation_action : Update_body_mitigation_action.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun mitigation_action ->
-        { mitigation_action })
-    |> Jsont.Object.mem "mitigation_action"
-         (Jsont.option Update_body_mitigation_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.mitigation_action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun mitigation_action ->
+             { mitigation_action })
+        |> Jsont.Object.mem "mitigation_action"
+             (Jsont.option Update_body_mitigation_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.mitigation_action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mitigation_action () = { mitigation_action }
 end
@@ -139,12 +153,14 @@ module Delete_result = struct
   type t = { operation_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun operation_id ->
-        { operation_id })
-    |> Jsont.Object.mem "operation_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.operation_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun operation_id ->
+             { operation_id })
+        |> Jsont.Object.mem "operation_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.operation_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?operation_id () = { operation_id }
 end

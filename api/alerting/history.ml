@@ -18,7 +18,10 @@ module Mechanism_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Mechanism_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Mechanism_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module History = struct
@@ -35,58 +38,60 @@ module History = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"History"
-      (fun
-        alert_body
-        alert_type
-        description
-        id
-        mechanism
-        mechanism_type
-        name
-        policy_id
-        sent
-      ->
-        {
-          alert_body;
-          alert_type;
-          description;
-          id;
-          mechanism;
-          mechanism_type;
-          name;
-          policy_id;
-          sent;
-        })
-    |> Jsont.Object.mem "alert_body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alert_body)
-    |> Jsont.Object.mem "alert_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alert_type)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "mechanism" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mechanism)
-    |> Jsont.Object.mem "mechanism_type" (Jsont.option Mechanism_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mechanism_type)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "policy_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_id)
-    |> Jsont.Object.mem "sent"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"History"
+           (fun
+             alert_body
+             alert_type
+             description
+             id
+             mechanism
+             mechanism_type
+             name
+             policy_id
+             sent
+           ->
+             {
+               alert_body;
+               alert_type;
+               description;
+               id;
+               mechanism;
+               mechanism_type;
+               name;
+               policy_id;
+               sent;
+             })
+        |> Jsont.Object.mem "alert_body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alert_body)
+        |> Jsont.Object.mem "alert_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alert_type)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "mechanism" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mechanism)
+        |> Jsont.Object.mem "mechanism_type" (Jsont.option Mechanism_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mechanism_type)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "policy_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_id)
+        |> Jsont.Object.mem "sent"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?alert_body ?alert_type ?description ?id ?mechanism ?mechanism_type
       ?name ?policy_id ?sent () =

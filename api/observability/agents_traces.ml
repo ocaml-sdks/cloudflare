@@ -29,119 +29,127 @@ module Agent_trace_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Agent_trace_summary"
-      (fun
-        error_count
-        errors
-        input_tokens
-        llm_call_count
-        llm_error_count
-        models
-        output_tokens
-        providers
-        root_span_name
-        root_transaction_name
-        services
-        spans
-        tool_call_count
-        tool_error_count
-        total_tokens
-        trace_duration_ms
-        trace_end_ms
-        trace_id
-        trace_start_ms
-        agents
-        conversation_ids
-        last_activity_ms
-      ->
-        {
-          error_count;
-          errors;
-          input_tokens;
-          llm_call_count;
-          llm_error_count;
-          models;
-          output_tokens;
-          providers;
-          root_span_name;
-          root_transaction_name;
-          services;
-          spans;
-          tool_call_count;
-          tool_error_count;
-          total_tokens;
-          trace_duration_ms;
-          trace_end_ms;
-          trace_id;
-          trace_start_ms;
-          agents;
-          conversation_ids;
-          last_activity_ms;
-        })
-    |> Jsont.Object.mem "errorCount" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.error_count)
-    |> Jsont.Object.mem "errors"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "inputTokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.input_tokens)
-    |> Jsont.Object.mem "llmCallCount" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.llm_call_count)
-    |> Jsont.Object.mem "llmErrorCount" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.llm_error_count)
-    |> Jsont.Object.mem "models"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.models)
-    |> Jsont.Object.mem "outputTokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_tokens)
-    |> Jsont.Object.mem "providers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.providers)
-    |> Jsont.Object.mem "rootSpanName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.root_span_name)
-    |> Jsont.Object.mem "rootTransactionName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.root_transaction_name)
-    |> Jsont.Object.mem "services"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.services)
-    |> Jsont.Object.mem "spans" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.spans)
-    |> Jsont.Object.mem "toolCallCount" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.tool_call_count)
-    |> Jsont.Object.mem "toolErrorCount"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.tool_error_count)
-    |> Jsont.Object.mem "totalTokens" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.total_tokens)
-    |> Jsont.Object.mem "traceDurationMs"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.trace_duration_ms)
-    |> Jsont.Object.mem "traceEndMs"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.trace_end_ms)
-    |> Jsont.Object.mem "traceId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.trace_id)
-    |> Jsont.Object.mem "traceStartMs"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.trace_start_ms)
-    |> Jsont.Object.mem "agents"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.agents)
-    |> Jsont.Object.mem "conversationIds"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.conversation_ids)
-    |> Jsont.Object.mem "lastActivityMs"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.last_activity_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Agent_trace_summary"
+           (fun
+             error_count
+             errors
+             input_tokens
+             llm_call_count
+             llm_error_count
+             models
+             output_tokens
+             providers
+             root_span_name
+             root_transaction_name
+             services
+             spans
+             tool_call_count
+             tool_error_count
+             total_tokens
+             trace_duration_ms
+             trace_end_ms
+             trace_id
+             trace_start_ms
+             agents
+             conversation_ids
+             last_activity_ms
+           ->
+             {
+               error_count;
+               errors;
+               input_tokens;
+               llm_call_count;
+               llm_error_count;
+               models;
+               output_tokens;
+               providers;
+               root_span_name;
+               root_transaction_name;
+               services;
+               spans;
+               tool_call_count;
+               tool_error_count;
+               total_tokens;
+               trace_duration_ms;
+               trace_end_ms;
+               trace_id;
+               trace_start_ms;
+               agents;
+               conversation_ids;
+               last_activity_ms;
+             })
+        |> Jsont.Object.mem "errorCount"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.error_count)
+        |> Jsont.Object.mem "errors"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "inputTokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.input_tokens)
+        |> Jsont.Object.mem "llmCallCount"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.llm_call_count)
+        |> Jsont.Object.mem "llmErrorCount"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.llm_error_count)
+        |> Jsont.Object.mem "models"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.models)
+        |> Jsont.Object.mem "outputTokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.output_tokens)
+        |> Jsont.Object.mem "providers"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.providers)
+        |> Jsont.Object.mem "rootSpanName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.root_span_name)
+        |> Jsont.Object.mem "rootTransactionName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.root_transaction_name)
+        |> Jsont.Object.mem "services"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.services)
+        |> Jsont.Object.mem "spans" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.spans)
+        |> Jsont.Object.mem "toolCallCount"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.tool_call_count)
+        |> Jsont.Object.mem "toolErrorCount"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.tool_error_count)
+        |> Jsont.Object.mem "totalTokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.total_tokens)
+        |> Jsont.Object.mem "traceDurationMs"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.trace_duration_ms)
+        |> Jsont.Object.mem "traceEndMs"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.trace_end_ms)
+        |> Jsont.Object.mem "traceId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.trace_id)
+        |> Jsont.Object.mem "traceStartMs"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.trace_start_ms)
+        |> Jsont.Object.mem "agents"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.agents)
+        |> Jsont.Object.mem "conversationIds"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.conversation_ids)
+        |> Jsont.Object.mem "lastActivityMs"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.last_activity_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error_count ?errors ?input_tokens ~llm_call_count ~llm_error_count
       ~models ?output_tokens ~providers ~root_span_name ~root_transaction_name
@@ -190,8 +198,10 @@ module Telemetry_event_metadata_span_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Telemetry_event_metadata_span_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Telemetry_event_metadata_span_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Telemetry_event_metadata = struct
@@ -237,202 +247,204 @@ module Telemetry_event_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Telemetry_event_metadata"
-      (fun
-        account
-        cloud_service
-        cold_start
-        cost
-        duration
-        end_time
-        end_time_ns
-        error
-        error_template
-        event_size
-        fingerprint
-        id
-        level
-        message
-        message_template
-        metric_name
-        origin
-        parent_span_id
-        provider
-        ray_id
-        region
-        request_id
-        service
-        span_id
-        span_name
-        span_status
-        span_status_message
-        stack_id
-        start_time
-        start_time_ns
-        status_code
-        timestamp_ns
-        trace_duration
-        trace_id
-        transaction_name
-        trigger
-        type_
-        url
-      ->
-        {
-          account;
-          cloud_service;
-          cold_start;
-          cost;
-          duration;
-          end_time;
-          end_time_ns;
-          error;
-          error_template;
-          event_size;
-          fingerprint;
-          id;
-          level;
-          message;
-          message_template;
-          metric_name;
-          origin;
-          parent_span_id;
-          provider;
-          ray_id;
-          region;
-          request_id;
-          service;
-          span_id;
-          span_name;
-          span_status;
-          span_status_message;
-          stack_id;
-          start_time;
-          start_time_ns;
-          status_code;
-          timestamp_ns;
-          trace_duration;
-          trace_id;
-          transaction_name;
-          trigger;
-          type_;
-          url;
-        })
-    |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "cloudService" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloud_service)
-    |> Jsont.Object.mem "coldStart" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cold_start)
-    |> Jsont.Object.mem "cost" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cost)
-    |> Jsont.Object.mem "duration" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "endTimeNs" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time_ns)
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "errorTemplate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_template)
-    |> Jsont.Object.mem "eventSize" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event_size)
-    |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fingerprint)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "level" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.level)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "messageTemplate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message_template)
-    |> Jsont.Object.mem "metricName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metric_name)
-    |> Jsont.Object.mem "origin" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "parentSpanId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_span_id)
-    |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider)
-    |> Jsont.Object.mem "rayId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ray_id)
-    |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "requestId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_id)
-    |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service)
-    |> Jsont.Object.mem "spanId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.span_id)
-    |> Jsont.Object.mem "spanName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.span_name)
-    |> Jsont.Object.mem "spanStatus"
-         (Jsont.option Telemetry_event_metadata_span_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.span_status)
-    |> Jsont.Object.mem "spanStatusMessage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.span_status_message)
-    |> Jsont.Object.mem "stackId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stack_id)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "startTimeNs" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time_ns)
-    |> Jsont.Object.mem "statusCode" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_code)
-    |> Jsont.Object.mem "timestampNs" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp_ns)
-    |> Jsont.Object.mem "traceDuration" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trace_duration)
-    |> Jsont.Object.mem "traceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trace_id)
-    |> Jsont.Object.mem "transactionName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transaction_name)
-    |> Jsont.Object.mem "trigger" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trigger)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Telemetry_event_metadata"
+           (fun
+             account
+             cloud_service
+             cold_start
+             cost
+             duration
+             end_time
+             end_time_ns
+             error
+             error_template
+             event_size
+             fingerprint
+             id
+             level
+             message
+             message_template
+             metric_name
+             origin
+             parent_span_id
+             provider
+             ray_id
+             region
+             request_id
+             service
+             span_id
+             span_name
+             span_status
+             span_status_message
+             stack_id
+             start_time
+             start_time_ns
+             status_code
+             timestamp_ns
+             trace_duration
+             trace_id
+             transaction_name
+             trigger
+             type_
+             url
+           ->
+             {
+               account;
+               cloud_service;
+               cold_start;
+               cost;
+               duration;
+               end_time;
+               end_time_ns;
+               error;
+               error_template;
+               event_size;
+               fingerprint;
+               id;
+               level;
+               message;
+               message_template;
+               metric_name;
+               origin;
+               parent_span_id;
+               provider;
+               ray_id;
+               region;
+               request_id;
+               service;
+               span_id;
+               span_name;
+               span_status;
+               span_status_message;
+               stack_id;
+               start_time;
+               start_time_ns;
+               status_code;
+               timestamp_ns;
+               trace_duration;
+               trace_id;
+               transaction_name;
+               trigger;
+               type_;
+               url;
+             })
+        |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "cloudService" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cloud_service)
+        |> Jsont.Object.mem "coldStart" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cold_start)
+        |> Jsont.Object.mem "cost" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cost)
+        |> Jsont.Object.mem "duration" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "endTime" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "endTimeNs" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time_ns)
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "errorTemplate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_template)
+        |> Jsont.Object.mem "eventSize" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event_size)
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "level" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.level)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "messageTemplate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message_template)
+        |> Jsont.Object.mem "metricName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metric_name)
+        |> Jsont.Object.mem "origin" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "parentSpanId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_span_id)
+        |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider)
+        |> Jsont.Object.mem "rayId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ray_id)
+        |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "requestId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_id)
+        |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service)
+        |> Jsont.Object.mem "spanId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.span_id)
+        |> Jsont.Object.mem "spanName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.span_name)
+        |> Jsont.Object.mem "spanStatus"
+             (Jsont.option Telemetry_event_metadata_span_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.span_status)
+        |> Jsont.Object.mem "spanStatusMessage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.span_status_message)
+        |> Jsont.Object.mem "stackId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stack_id)
+        |> Jsont.Object.mem "startTime" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "startTimeNs" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time_ns)
+        |> Jsont.Object.mem "statusCode" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_code)
+        |> Jsont.Object.mem "timestampNs" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp_ns)
+        |> Jsont.Object.mem "traceDuration" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trace_duration)
+        |> Jsont.Object.mem "traceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trace_id)
+        |> Jsont.Object.mem "transactionName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transaction_name)
+        |> Jsont.Object.mem "trigger" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trigger)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account ?cloud_service ?cold_start ?cost ?duration ?end_time
       ?end_time_ns ?error ?error_template ?event_size ?fingerprint ~id ?level
@@ -539,8 +551,10 @@ module Telemetry_event_workers_1_event_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Telemetry_event_workers_1_event_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Telemetry_event_workers_1_event_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Telemetry_event_workers_1_execution_model = struct
@@ -557,19 +571,24 @@ module Telemetry_event_workers_1_execution_model = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Telemetry_event_workers_1_execution_model" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Telemetry_event_workers_1_execution_model"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Telemetry_event_workers_1_gateway = struct
   type t = { request_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Telemetry_event_workers_1_gateway"
-      (fun request_id -> { request_id })
-    |> Jsont.Object.mem "requestId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.request_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Telemetry_event_workers_1_gateway"
+           (fun request_id -> { request_id })
+        |> Jsont.Object.mem "requestId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.request_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~request_id () = { request_id }
 end
@@ -578,18 +597,20 @@ module Telemetry_event_workers_1_preview = struct
   type t = { id : string option; name : string option; slug : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Telemetry_event_workers_1_preview"
-      (fun id name slug -> { id; name; slug })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Telemetry_event_workers_1_preview"
+           (fun id name slug -> { id; name; slug })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?name ?slug () = { id; name; slug }
 end
@@ -598,18 +619,20 @@ module Telemetry_event_workers_1_script_version = struct
   type t = { id : string option; message : string option; tag : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Telemetry_event_workers_1_script_version"
-      (fun id message tag -> { id; message; tag })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Telemetry_event_workers_1_script_version"
+           (fun id message tag -> { id; message; tag })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?message ?tag () = { id; message; tag }
 end
@@ -633,85 +656,88 @@ module Telemetry_event_workers_1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Telemetry_event_workers_1"
-      (fun
-        durable_object_id
-        entrypoint
-        event
-        event_type
-        execution_model
-        gateway
-        outcome
-        preview
-        request_id
-        script_name
-        script_version
-        span_id
-        trace_id
-        truncated
-      ->
-        {
-          durable_object_id;
-          entrypoint;
-          event;
-          event_type;
-          execution_model;
-          gateway;
-          outcome;
-          preview;
-          request_id;
-          script_name;
-          script_version;
-          span_id;
-          trace_id;
-          truncated;
-        })
-    |> Jsont.Object.mem "durableObjectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.durable_object_id)
-    |> Jsont.Object.mem "entrypoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entrypoint)
-    |> Jsont.Object.mem "event" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "eventType" Telemetry_event_workers_1_event_type.jsont
-         ~enc:(fun (r : t) -> r.event_type)
-    |> Jsont.Object.mem "executionModel"
-         (Jsont.option Telemetry_event_workers_1_execution_model.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.execution_model)
-    |> Jsont.Object.mem "gateway"
-         (Jsont.option Telemetry_event_workers_1_gateway.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gateway)
-    |> Jsont.Object.mem "outcome" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.outcome)
-    |> Jsont.Object.mem "preview"
-         (Jsont.option Telemetry_event_workers_1_preview.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preview)
-    |> Jsont.Object.mem "requestId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_id)
-    |> Jsont.Object.mem "scriptName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.script_name)
-    |> Jsont.Object.mem "scriptVersion"
-         (Jsont.option Telemetry_event_workers_1_script_version.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.script_version)
-    |> Jsont.Object.mem "spanId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.span_id)
-    |> Jsont.Object.mem "traceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trace_id)
-    |> Jsont.Object.mem "truncated" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.truncated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Telemetry_event_workers_1"
+           (fun
+             durable_object_id
+             entrypoint
+             event
+             event_type
+             execution_model
+             gateway
+             outcome
+             preview
+             request_id
+             script_name
+             script_version
+             span_id
+             trace_id
+             truncated
+           ->
+             {
+               durable_object_id;
+               entrypoint;
+               event;
+               event_type;
+               execution_model;
+               gateway;
+               outcome;
+               preview;
+               request_id;
+               script_name;
+               script_version;
+               span_id;
+               trace_id;
+               truncated;
+             })
+        |> Jsont.Object.mem "durableObjectId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.durable_object_id)
+        |> Jsont.Object.mem "entrypoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entrypoint)
+        |> Jsont.Object.mem "event" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "eventType"
+             Telemetry_event_workers_1_event_type.jsont ~enc:(fun (r : t) ->
+               r.event_type)
+        |> Jsont.Object.mem "executionModel"
+             (Jsont.option Telemetry_event_workers_1_execution_model.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.execution_model)
+        |> Jsont.Object.mem "gateway"
+             (Jsont.option Telemetry_event_workers_1_gateway.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gateway)
+        |> Jsont.Object.mem "outcome" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.outcome)
+        |> Jsont.Object.mem "preview"
+             (Jsont.option Telemetry_event_workers_1_preview.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preview)
+        |> Jsont.Object.mem "requestId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_id)
+        |> Jsont.Object.mem "scriptName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.script_name)
+        |> Jsont.Object.mem "scriptVersion"
+             (Jsont.option Telemetry_event_workers_1_script_version.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.script_version)
+        |> Jsont.Object.mem "spanId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.span_id)
+        |> Jsont.Object.mem "traceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trace_id)
+        |> Jsont.Object.mem "truncated" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.truncated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?durable_object_id ?entrypoint ?event ~event_type ?execution_model
       ?gateway ?outcome ?preview ?request_id ~script_name ?script_version
@@ -739,17 +765,22 @@ struct
   type t = { channel : string; message : string; timestamp : float }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item"
-      (fun channel message timestamp -> { channel; message; timestamp })
-    |> Jsont.Object.mem "channel" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.channel)
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item"
+           (fun channel message timestamp -> { channel; message; timestamp })
+        |> Jsont.Object.mem "channel"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.channel)
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~channel ~message ~timestamp () = { channel; message; timestamp }
 end
@@ -780,107 +811,112 @@ module Telemetry_event_workers_with_cpu_time_ms = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Telemetry_event_workers_with_cpu_time_ms"
-      (fun
-        cpu_time_ms
-        diagnostics_channel_events
-        dispatch_namespace
-        durable_object_id
-        entrypoint
-        event
-        event_type
-        execution_model
-        gateway
-        outcome
-        preview
-        request_id
-        script_name
-        script_version
-        span_id
-        trace_id
-        truncated
-        wall_time_ms
-      ->
-        {
-          cpu_time_ms;
-          diagnostics_channel_events;
-          dispatch_namespace;
-          durable_object_id;
-          entrypoint;
-          event;
-          event_type;
-          execution_model;
-          gateway;
-          outcome;
-          preview;
-          request_id;
-          script_name;
-          script_version;
-          span_id;
-          trace_id;
-          truncated;
-          wall_time_ms;
-        })
-    |> Jsont.Object.mem "cpuTimeMs" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.cpu_time_ms)
-    |> Jsont.Object.mem "diagnosticsChannelEvents"
-         (Jsont.option
-            (Jsont.list
-               Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.diagnostics_channel_events)
-    |> Jsont.Object.mem "dispatchNamespace" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dispatch_namespace)
-    |> Jsont.Object.mem "durableObjectId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.durable_object_id)
-    |> Jsont.Object.mem "entrypoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entrypoint)
-    |> Jsont.Object.mem "event" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "eventType" Telemetry_event_workers_1_event_type.jsont
-         ~enc:(fun (r : t) -> r.event_type)
-    |> Jsont.Object.mem "executionModel"
-         (Jsont.option Telemetry_event_workers_1_execution_model.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.execution_model)
-    |> Jsont.Object.mem "gateway"
-         (Jsont.option Telemetry_event_workers_1_gateway.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gateway)
-    |> Jsont.Object.mem "outcome" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.outcome)
-    |> Jsont.Object.mem "preview"
-         (Jsont.option Telemetry_event_workers_1_preview.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preview)
-    |> Jsont.Object.mem "requestId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_id)
-    |> Jsont.Object.mem "scriptName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.script_name)
-    |> Jsont.Object.mem "scriptVersion"
-         (Jsont.option Telemetry_event_workers_1_script_version.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.script_version)
-    |> Jsont.Object.mem "spanId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.span_id)
-    |> Jsont.Object.mem "traceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trace_id)
-    |> Jsont.Object.mem "truncated" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.truncated)
-    |> Jsont.Object.mem "wallTimeMs"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.wall_time_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Telemetry_event_workers_with_cpu_time_ms"
+           (fun
+             cpu_time_ms
+             diagnostics_channel_events
+             dispatch_namespace
+             durable_object_id
+             entrypoint
+             event
+             event_type
+             execution_model
+             gateway
+             outcome
+             preview
+             request_id
+             script_name
+             script_version
+             span_id
+             trace_id
+             truncated
+             wall_time_ms
+           ->
+             {
+               cpu_time_ms;
+               diagnostics_channel_events;
+               dispatch_namespace;
+               durable_object_id;
+               entrypoint;
+               event;
+               event_type;
+               execution_model;
+               gateway;
+               outcome;
+               preview;
+               request_id;
+               script_name;
+               script_version;
+               span_id;
+               trace_id;
+               truncated;
+               wall_time_ms;
+             })
+        |> Jsont.Object.mem "cpuTimeMs"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.cpu_time_ms)
+        |> Jsont.Object.mem "diagnosticsChannelEvents"
+             (Jsont.option
+                (Jsont.list
+                   Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.diagnostics_channel_events)
+        |> Jsont.Object.mem "dispatchNamespace" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dispatch_namespace)
+        |> Jsont.Object.mem "durableObjectId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.durable_object_id)
+        |> Jsont.Object.mem "entrypoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entrypoint)
+        |> Jsont.Object.mem "event" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "eventType"
+             Telemetry_event_workers_1_event_type.jsont ~enc:(fun (r : t) ->
+               r.event_type)
+        |> Jsont.Object.mem "executionModel"
+             (Jsont.option Telemetry_event_workers_1_execution_model.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.execution_model)
+        |> Jsont.Object.mem "gateway"
+             (Jsont.option Telemetry_event_workers_1_gateway.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gateway)
+        |> Jsont.Object.mem "outcome"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.outcome)
+        |> Jsont.Object.mem "preview"
+             (Jsont.option Telemetry_event_workers_1_preview.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preview)
+        |> Jsont.Object.mem "requestId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_id)
+        |> Jsont.Object.mem "scriptName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.script_name)
+        |> Jsont.Object.mem "scriptVersion"
+             (Jsont.option Telemetry_event_workers_1_script_version.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.script_version)
+        |> Jsont.Object.mem "spanId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.span_id)
+        |> Jsont.Object.mem "traceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trace_id)
+        |> Jsont.Object.mem "truncated" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.truncated)
+        |> Jsont.Object.mem "wallTimeMs"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.wall_time_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cpu_time_ms ?diagnostics_channel_events ?dispatch_namespace
       ?durable_object_id ?entrypoint ?event ~event_type ?execution_model
@@ -915,86 +951,93 @@ module Telemetry_event_workers = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "durableObjectId";
-                   "entrypoint";
-                   "event";
-                   "eventType";
-                   "executionModel";
-                   "gateway";
-                   "outcome";
-                   "preview";
-                   "requestId";
-                   "scriptName";
-                   "scriptVersion";
-                   "spanId";
-                   "traceId";
-                   "truncated";
-                 ],
-                 [ "scriptName"; "eventType" ] ))
-            Telemetry_event_workers_1.jsont
-            (fun x -> Telemetry_event_workers_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "cpuTimeMs";
-                   "diagnosticsChannelEvents";
-                   "dispatchNamespace";
-                   "durableObjectId";
-                   "entrypoint";
-                   "event";
-                   "eventType";
-                   "executionModel";
-                   "gateway";
-                   "outcome";
-                   "preview";
-                   "requestId";
-                   "scriptName";
-                   "scriptVersion";
-                   "spanId";
-                   "traceId";
-                   "truncated";
-                   "wallTimeMs";
-                 ],
-                 [
-                   "scriptName";
-                   "outcome";
-                   "eventType";
-                   "wallTimeMs";
-                   "cpuTimeMs";
-                 ] ))
-            Telemetry_event_workers_with_cpu_time_ms.jsont
-            (fun x -> With_cpu_time_ms x);
-        ]
-    in
-    let enc = function
-      | Telemetry_event_workers_1 x ->
-          Cloudflare_runtime.Untagged.encode Telemetry_event_workers_1.jsont x
-      | With_cpu_time_ms x ->
-          Cloudflare_runtime.Untagged.encode
-            Telemetry_event_workers_with_cpu_time_ms.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Telemetry_event_workers" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "durableObjectId";
+                        "entrypoint";
+                        "event";
+                        "eventType";
+                        "executionModel";
+                        "gateway";
+                        "outcome";
+                        "preview";
+                        "requestId";
+                        "scriptName";
+                        "scriptVersion";
+                        "spanId";
+                        "traceId";
+                        "truncated";
+                      ],
+                      [ "scriptName"; "eventType" ] ))
+                 Telemetry_event_workers_1.jsont
+                 (fun x -> Telemetry_event_workers_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "cpuTimeMs";
+                        "diagnosticsChannelEvents";
+                        "dispatchNamespace";
+                        "durableObjectId";
+                        "entrypoint";
+                        "event";
+                        "eventType";
+                        "executionModel";
+                        "gateway";
+                        "outcome";
+                        "preview";
+                        "requestId";
+                        "scriptName";
+                        "scriptVersion";
+                        "spanId";
+                        "traceId";
+                        "truncated";
+                        "wallTimeMs";
+                      ],
+                      [
+                        "scriptName";
+                        "outcome";
+                        "eventType";
+                        "wallTimeMs";
+                        "cpuTimeMs";
+                      ] ))
+                 Telemetry_event_workers_with_cpu_time_ms.jsont
+                 (fun x -> With_cpu_time_ms x);
+             ]
+         in
+         let enc = function
+           | Telemetry_event_workers_1 x ->
+               Cloudflare_runtime.Untagged.encode
+                 Telemetry_event_workers_1.jsont x
+           | With_cpu_time_ms x ->
+               Cloudflare_runtime.Untagged.encode
+                 Telemetry_event_workers_with_cpu_time_ms.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Telemetry_event_workers" ~dec ~enc Jsont.json))
 end
 
 module Span_link = struct
   type t = { span_id : string; trace_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Span_link" (fun span_id trace_id ->
-        { span_id; trace_id })
-    |> Jsont.Object.mem "spanId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.span_id)
-    |> Jsont.Object.mem "traceId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.trace_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Span_link" (fun span_id trace_id ->
+             { span_id; trace_id })
+        |> Jsont.Object.mem "spanId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.span_id)
+        |> Jsont.Object.mem "traceId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.trace_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~span_id ~trace_id () = { span_id; trace_id }
 end
@@ -1003,22 +1046,26 @@ module Telemetry_event_source = struct
   type t = String of string | Json of Jsont.json | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Telemetry_event_source" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+                   Json x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Telemetry_event_source" ~dec ~enc Jsont.json))
 end
 
 module Telemetry_event = struct
@@ -1033,28 +1080,40 @@ module Telemetry_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Telemetry_event"
-      (fun containers metadata workers dataset links source timestamp ->
-        { containers; metadata; workers; dataset; links; source; timestamp })
-    |> Jsont.Object.mem "$containers" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.containers)
-    |> Jsont.Object.mem "$metadata" Telemetry_event_metadata.jsont
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "$workers" (Jsont.option Telemetry_event_workers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers)
-    |> Jsont.Object.mem "dataset" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset)
-    |> Jsont.Object.mem "links"
-         (Jsont.option (Jsont.list Span_link.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.mem "source" Telemetry_event_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Telemetry_event"
+           (fun containers metadata workers dataset links source timestamp ->
+             {
+               containers;
+               metadata;
+               workers;
+               dataset;
+               links;
+               source;
+               timestamp;
+             })
+        |> Jsont.Object.mem "$containers" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.containers)
+        |> Jsont.Object.mem "$metadata" Telemetry_event_metadata.jsont
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "$workers"
+             (Jsont.option Telemetry_event_workers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workers)
+        |> Jsont.Object.mem "dataset"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.dataset)
+        |> Jsont.Object.mem "links"
+             (Jsont.option (Jsont.list Span_link.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.mem "source" Telemetry_event_source.jsont
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?containers ~metadata ?workers ~dataset ?links ~source ~timestamp ()
       =

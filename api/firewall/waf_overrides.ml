@@ -6,12 +6,14 @@ module Create_body = struct
   type t = { urls : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun urls -> { urls })
-    |> Jsont.Object.mem "urls"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.urls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun urls -> { urls })
+        |> Jsont.Object.mem "urls"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.urls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~urls () = { urls }
 end
@@ -36,8 +38,10 @@ module Waf_rewrite_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Waf_rewrite_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Waf_rewrite_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Rewrite_action = struct
@@ -50,25 +54,27 @@ module Rewrite_action = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rewrite_action"
-      (fun block challenge default disable simulate ->
-        { block; challenge; default; disable; simulate })
-    |> Jsont.Object.mem "block" (Jsont.option Waf_rewrite_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.block)
-    |> Jsont.Object.mem "challenge" (Jsont.option Waf_rewrite_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.challenge)
-    |> Jsont.Object.mem "default" (Jsont.option Waf_rewrite_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "disable" (Jsont.option Waf_rewrite_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable)
-    |> Jsont.Object.mem "simulate" (Jsont.option Waf_rewrite_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.simulate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rewrite_action"
+           (fun block challenge default disable simulate ->
+             { block; challenge; default; disable; simulate })
+        |> Jsont.Object.mem "block" (Jsont.option Waf_rewrite_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.block)
+        |> Jsont.Object.mem "challenge" (Jsont.option Waf_rewrite_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.challenge)
+        |> Jsont.Object.mem "default" (Jsont.option Waf_rewrite_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "disable" (Jsont.option Waf_rewrite_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disable)
+        |> Jsont.Object.mem "simulate" (Jsont.option Waf_rewrite_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.simulate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?block ?challenge ?default ?disable ?simulate () =
     { block; challenge; default; disable; simulate }
@@ -94,7 +100,9 @@ module Waf_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Waf_action" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Waf_action" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_body = struct
@@ -106,25 +114,28 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun id rewrite_action rules urls ->
-        { id; rewrite_action; rules; urls })
-    |> Jsont.Object.mem "id"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "rewrite_action" Rewrite_action.jsont
-         ~enc:(fun (r : t) -> r.rewrite_action)
-    |> Jsont.Object.mem "rules"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Waf_action.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.mem "urls"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.urls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun id rewrite_action rules urls ->
+             { id; rewrite_action; rules; urls })
+        |> Jsont.Object.mem "id"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "rewrite_action" Rewrite_action.jsont
+             ~enc:(fun (r : t) -> r.rewrite_action)
+        |> Jsont.Object.mem "rules"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Waf_action.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.mem "urls"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.urls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(id = "") ~rewrite_action ~rules ~urls () =
     { id; rewrite_action; rules; urls }

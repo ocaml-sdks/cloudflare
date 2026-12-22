@@ -6,15 +6,18 @@ module Account_usage_maximum = struct
   type t = { disk_mb : int; memory_mib : int; vcpus : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_usage_maximum"
-      (fun disk_mb memory_mib vcpus -> { disk_mb; memory_mib; vcpus })
-    |> Jsont.Object.mem "disk_mb" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.disk_mb)
-    |> Jsont.Object.mem "memory_mib" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.memory_mib)
-    |> Jsont.Object.mem "vcpus" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.vcpus)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_usage_maximum"
+           (fun disk_mb memory_mib vcpus -> { disk_mb; memory_mib; vcpus })
+        |> Jsont.Object.mem "disk_mb" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.disk_mb)
+        |> Jsont.Object.mem "memory_mib"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.memory_mib)
+        |> Jsont.Object.mem "vcpus" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.vcpus)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disk_mb ~memory_mib ~vcpus () = { disk_mb; memory_mib; vcpus }
 end
@@ -23,18 +26,21 @@ module Account_usage_resources = struct
   type t = { disk_mb : int; instances : int; memory_mib : int; vcpus : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_usage_resources"
-      (fun disk_mb instances memory_mib vcpus ->
-        { disk_mb; instances; memory_mib; vcpus })
-    |> Jsont.Object.mem "disk_mb" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.disk_mb)
-    |> Jsont.Object.mem "instances" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.instances)
-    |> Jsont.Object.mem "memory_mib" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.memory_mib)
-    |> Jsont.Object.mem "vcpus" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.vcpus)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_usage_resources"
+           (fun disk_mb instances memory_mib vcpus ->
+             { disk_mb; instances; memory_mib; vcpus })
+        |> Jsont.Object.mem "disk_mb" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.disk_mb)
+        |> Jsont.Object.mem "instances" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.instances)
+        |> Jsont.Object.mem "memory_mib"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.memory_mib)
+        |> Jsont.Object.mem "vcpus" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.vcpus)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disk_mb ~instances ~memory_mib ~vcpus () =
     { disk_mb; instances; memory_mib; vcpus }
@@ -48,18 +54,20 @@ module Account_usage_utilization = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_usage_utilization"
-      (fun disk_mb memory_mib vcpus -> { disk_mb; memory_mib; vcpus })
-    |> Jsont.Object.mem "disk_mb" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disk_mb)
-    |> Jsont.Object.mem "memory_mib" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.memory_mib)
-    |> Jsont.Object.mem "vcpus" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vcpus)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_usage_utilization"
+           (fun disk_mb memory_mib vcpus -> { disk_mb; memory_mib; vcpus })
+        |> Jsont.Object.mem "disk_mb" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disk_mb)
+        |> Jsont.Object.mem "memory_mib" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.memory_mib)
+        |> Jsont.Object.mem "vcpus" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vcpus)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disk_mb ?memory_mib ?vcpus () = { disk_mb; memory_mib; vcpus }
 end
@@ -72,15 +80,17 @@ module Account_usage_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_usage_response"
-      (fun maximum usage utilization -> { maximum; usage; utilization })
-    |> Jsont.Object.mem "maximum" Account_usage_maximum.jsont
-         ~enc:(fun (r : t) -> r.maximum)
-    |> Jsont.Object.mem "usage" Account_usage_resources.jsont
-         ~enc:(fun (r : t) -> r.usage)
-    |> Jsont.Object.mem "utilization" Account_usage_utilization.jsont
-         ~enc:(fun (r : t) -> r.utilization)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_usage_response"
+           (fun maximum usage utilization -> { maximum; usage; utilization })
+        |> Jsont.Object.mem "maximum" Account_usage_maximum.jsont
+             ~enc:(fun (r : t) -> r.maximum)
+        |> Jsont.Object.mem "usage" Account_usage_resources.jsont
+             ~enc:(fun (r : t) -> r.usage)
+        |> Jsont.Object.mem "utilization" Account_usage_utilization.jsont
+             ~enc:(fun (r : t) -> r.utilization)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~maximum ~usage ~utilization () = { maximum; usage; utilization }
 end

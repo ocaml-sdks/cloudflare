@@ -23,9 +23,11 @@ which works with any OpenAPI specification.
 ## Getting started
 
 The packages are not released yet. Pin them from this repository, from
-openapi-gen and from graphql-gen:
+openapi-gen and graphql-gen, and from navette, whose `navette-kit`
+openapi-gen's runtime uses:
 
 ```sh
+opam pin add -n navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/cloudflare.git
@@ -136,7 +138,7 @@ npx wrangler dev                                # or: npx wrangler deploy
 | `cloudflare-api` | The REST API: one library per area, such as `cloudflare-api.dns` (module `Cloudflare_api_dns`), and `Cloudflare_runtime` |
 | `cloudflare-api-lwt` | `Cloudflare_lwt`, which runs operations with Lwt. Link a backend with it: `openapi-lwt-curl` or `openapi-lwt-cohttp` natively, `openapi-lwt-js` in a Worker |
 | `cloudflare-api-eio` | `Cloudflare_eio`, which runs operations with Eio, natively |
-| `cloudflare-api-async` | `Cloudflare_async`, which runs operations with Async |
+| `cloudflare-api-async` | `Cloudflare_async`, which runs operations with Async. Link its backend with it: `openapi-async-curl` |
 | `cloudflare-services` | The interfaces of KV, R2, D1, Queues and Workers AI |
 | `cloudflare-services-lwt`, `-eio`, `-async` | Their implementations over the REST API, one library per service (`cloudflare-services-lwt.kv` and so on) |
 | `cloudflare-worker` | Workers in OCaml, their bindings, and `worker-bundle` |

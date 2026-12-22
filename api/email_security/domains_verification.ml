@@ -20,7 +20,10 @@ module Domain_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Domain_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Domain_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Domain_verification_info = struct
@@ -32,22 +35,24 @@ module Domain_verification_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Domain_verification_info"
-      (fun last_checked_at status txt_record_name txt_record_value ->
-        { last_checked_at; status; txt_record_name; txt_record_value })
-    |> Jsont.Object.mem "last_checked_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_checked_at)
-    |> Jsont.Object.mem "status" (Jsont.option Domain_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "txt_record_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.txt_record_name)
-    |> Jsont.Object.mem "txt_record_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.txt_record_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Domain_verification_info"
+           (fun last_checked_at status txt_record_name txt_record_value ->
+             { last_checked_at; status; txt_record_name; txt_record_value })
+        |> Jsont.Object.mem "last_checked_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_checked_at)
+        |> Jsont.Object.mem "status" (Jsont.option Domain_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "txt_record_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.txt_record_name)
+        |> Jsont.Object.mem "txt_record_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.txt_record_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?last_checked_at ?status ?txt_record_name ?txt_record_value () =
     { last_checked_at; status; txt_record_name; txt_record_value }

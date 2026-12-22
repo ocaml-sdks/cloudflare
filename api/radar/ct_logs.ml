@@ -16,8 +16,10 @@ module Get_result_certificate_log_api = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_certificate_log_api" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_certificate_log_api" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_result_certificate_log_state = struct
@@ -49,8 +51,10 @@ module Get_result_certificate_log_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_certificate_log_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_certificate_log_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_result_certificate_logs_item = struct
@@ -67,55 +71,58 @@ module List_result_certificate_logs_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_certificate_logs_item"
-      (fun
-        api
-        description
-        end_exclusive
-        operator
-        slug
-        start_inclusive
-        state
-        state_timestamp
-        url
-      ->
-        {
-          api;
-          description;
-          end_exclusive;
-          operator;
-          slug;
-          start_inclusive;
-          state;
-          state_timestamp;
-          url;
-        })
-    |> Jsont.Object.mem "api" Get_result_certificate_log_api.jsont
-         ~enc:(fun (r : t) -> r.api)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "endExclusive"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_exclusive)
-    |> Jsont.Object.mem "operator" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "startInclusive"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_inclusive)
-    |> Jsont.Object.mem "state" Get_result_certificate_log_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "stateTimestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_timestamp)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_certificate_logs_item"
+           (fun
+             api
+             description
+             end_exclusive
+             operator
+             slug
+             start_inclusive
+             state
+             state_timestamp
+             url
+           ->
+             {
+               api;
+               description;
+               end_exclusive;
+               operator;
+               slug;
+               start_inclusive;
+               state;
+               state_timestamp;
+               url;
+             })
+        |> Jsont.Object.mem "api" Get_result_certificate_log_api.jsont
+             ~enc:(fun (r : t) -> r.api)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "endExclusive"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_exclusive)
+        |> Jsont.Object.mem "operator"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.operator)
+        |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "startInclusive"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_inclusive)
+        |> Jsont.Object.mem "state" Get_result_certificate_log_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "stateTimestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_timestamp)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~api ~description ?end_exclusive ~operator ~slug ?start_inclusive
       ~state ?state_timestamp ~url () =
@@ -136,14 +143,16 @@ module List_result = struct
   type t = { certificate_logs : List_result_certificate_logs_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun certificate_logs ->
-        { certificate_logs })
-    |> Jsont.Object.mem "certificateLogs"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_certificate_logs_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.certificate_logs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun certificate_logs ->
+             { certificate_logs })
+        |> Jsont.Object.mem "certificateLogs"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_certificate_logs_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.certificate_logs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~certificate_logs () = { certificate_logs }
 end
@@ -155,7 +164,9 @@ module Format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result_certificate_log_performance_endpoints_item_endpoint = struct
@@ -190,9 +201,12 @@ module Get_result_certificate_log_performance_endpoints_item_endpoint = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Get_result_certificate_log_performance_endpoints_item_endpoint"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Get_result_certificate_log_performance_endpoints_item_endpoint"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result_certificate_log_performance_endpoints_item = struct
@@ -203,18 +217,22 @@ module Get_result_certificate_log_performance_endpoints_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_result_certificate_log_performance_endpoints_item"
-      (fun endpoint response_time uptime -> { endpoint; response_time; uptime })
-    |> Jsont.Object.mem "endpoint"
-         Get_result_certificate_log_performance_endpoints_item_endpoint.jsont
-         ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "responseTime"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.response_time)
-    |> Jsont.Object.mem "uptime" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.uptime)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_result_certificate_log_performance_endpoints_item"
+           (fun endpoint response_time uptime ->
+             { endpoint; response_time; uptime })
+        |> Jsont.Object.mem "endpoint"
+             Get_result_certificate_log_performance_endpoints_item_endpoint
+             .jsont ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "responseTime"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.response_time)
+        |> Jsont.Object.mem "uptime"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.uptime)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~endpoint ~response_time ~uptime () =
     { endpoint; response_time; uptime }
@@ -228,21 +246,24 @@ module Get_result_certificate_log_performance = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_certificate_log_performance"
-      (fun endpoints response_time uptime ->
-        { endpoints; response_time; uptime })
-    |> Jsont.Object.mem "endpoints"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Get_result_certificate_log_performance_endpoints_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.endpoints)
-    |> Jsont.Object.mem "responseTime"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.response_time)
-    |> Jsont.Object.mem "uptime" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.uptime)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_certificate_log_performance"
+           (fun endpoints response_time uptime ->
+             { endpoints; response_time; uptime })
+        |> Jsont.Object.mem "endpoints"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Get_result_certificate_log_performance_endpoints_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.endpoints)
+        |> Jsont.Object.mem "responseTime"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.response_time)
+        |> Jsont.Object.mem "uptime"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.uptime)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~endpoints ~response_time ~uptime () =
     { endpoints; response_time; uptime }
@@ -258,25 +279,27 @@ module Get_result_certificate_log_related_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_certificate_log_related_item"
-      (fun description end_exclusive slug start_inclusive state ->
-        { description; end_exclusive; slug; start_inclusive; state })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "endExclusive"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_exclusive)
-    |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "startInclusive"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_inclusive)
-    |> Jsont.Object.mem "state" Get_result_certificate_log_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_certificate_log_related_item"
+           (fun description end_exclusive slug start_inclusive state ->
+             { description; end_exclusive; slug; start_inclusive; state })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "endExclusive"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_exclusive)
+        |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "startInclusive"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_inclusive)
+        |> Jsont.Object.mem "state" Get_result_certificate_log_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ?end_exclusive ~slug ?start_inclusive ~state () =
     { description; end_exclusive; slug; start_inclusive; state }
@@ -302,88 +325,91 @@ module Get_result_certificate_log = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_certificate_log"
-      (fun
-        api
-        avg_throughput
-        description
-        end_exclusive
-        last_update
-        operator
-        performance
-        related
-        slug
-        start_inclusive
-        state
-        state_timestamp
-        submittable_cert_count
-        submitted_cert_count
-        url
-      ->
-        {
-          api;
-          avg_throughput;
-          description;
-          end_exclusive;
-          last_update;
-          operator;
-          performance;
-          related;
-          slug;
-          start_inclusive;
-          state;
-          state_timestamp;
-          submittable_cert_count;
-          submitted_cert_count;
-          url;
-        })
-    |> Jsont.Object.mem "api" Get_result_certificate_log_api.jsont
-         ~enc:(fun (r : t) -> r.api)
-    |> Jsont.Object.mem "avgThroughput"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.avg_throughput)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "endExclusive"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_exclusive)
-    |> Jsont.Object.mem "lastUpdate"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_update)
-    |> Jsont.Object.mem "operator" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "performance"
-         (Jsont.option Get_result_certificate_log_performance.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.performance)
-    |> Jsont.Object.mem "related"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_certificate_log_related_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.related)
-    |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "startInclusive"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_inclusive)
-    |> Jsont.Object.mem "state" Get_result_certificate_log_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "stateTimestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_timestamp)
-    |> Jsont.Object.mem "submittableCertCount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.submittable_cert_count)
-    |> Jsont.Object.mem "submittedCertCount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.submitted_cert_count)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_certificate_log"
+           (fun
+             api
+             avg_throughput
+             description
+             end_exclusive
+             last_update
+             operator
+             performance
+             related
+             slug
+             start_inclusive
+             state
+             state_timestamp
+             submittable_cert_count
+             submitted_cert_count
+             url
+           ->
+             {
+               api;
+               avg_throughput;
+               description;
+               end_exclusive;
+               last_update;
+               operator;
+               performance;
+               related;
+               slug;
+               start_inclusive;
+               state;
+               state_timestamp;
+               submittable_cert_count;
+               submitted_cert_count;
+               url;
+             })
+        |> Jsont.Object.mem "api" Get_result_certificate_log_api.jsont
+             ~enc:(fun (r : t) -> r.api)
+        |> Jsont.Object.mem "avgThroughput"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.avg_throughput)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "endExclusive"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_exclusive)
+        |> Jsont.Object.mem "lastUpdate"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_update)
+        |> Jsont.Object.mem "operator"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.operator)
+        |> Jsont.Object.mem "performance"
+             (Jsont.option Get_result_certificate_log_performance.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.performance)
+        |> Jsont.Object.mem "related"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_certificate_log_related_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.related)
+        |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "startInclusive"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_inclusive)
+        |> Jsont.Object.mem "state" Get_result_certificate_log_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "stateTimestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_timestamp)
+        |> Jsont.Object.mem "submittableCertCount" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.submittable_cert_count)
+        |> Jsont.Object.mem "submittedCertCount" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.submitted_cert_count)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~api ~avg_throughput ~description ?end_exclusive ?last_update
       ~operator ?performance ~related ~slug ?start_inclusive ~state
@@ -411,11 +437,13 @@ module Get_result = struct
   type t = { certificate_log : Get_result_certificate_log.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun certificate_log ->
-        { certificate_log })
-    |> Jsont.Object.mem "certificateLog" Get_result_certificate_log.jsont
-         ~enc:(fun (r : t) -> r.certificate_log)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun certificate_log ->
+             { certificate_log })
+        |> Jsont.Object.mem "certificateLog" Get_result_certificate_log.jsont
+             ~enc:(fun (r : t) -> r.certificate_log)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~certificate_log () = { certificate_log }
 end

@@ -28,7 +28,9 @@ module Status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Dnssec = struct
@@ -50,83 +52,85 @@ module Dnssec = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dnssec"
-      (fun
-        algorithm
-        digest
-        digest_algorithm
-        digest_type
-        dnssec_multi_signer
-        dnssec_presigned
-        dnssec_use_nsec3
-        ds
-        flags
-        key_tag
-        key_type
-        modified_on
-        public_key
-        status
-      ->
-        {
-          algorithm;
-          digest;
-          digest_algorithm;
-          digest_type;
-          dnssec_multi_signer;
-          dnssec_presigned;
-          dnssec_use_nsec3;
-          ds;
-          flags;
-          key_tag;
-          key_type;
-          modified_on;
-          public_key;
-          status;
-        })
-    |> Jsont.Object.mem "algorithm" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.algorithm)
-    |> Jsont.Object.mem "digest" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.digest)
-    |> Jsont.Object.mem "digest_algorithm" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.digest_algorithm)
-    |> Jsont.Object.mem "digest_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.digest_type)
-    |> Jsont.Object.mem "dnssec_multi_signer" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dnssec_multi_signer)
-    |> Jsont.Object.mem "dnssec_presigned" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dnssec_presigned)
-    |> Jsont.Object.mem "dnssec_use_nsec3" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dnssec_use_nsec3)
-    |> Jsont.Object.mem "ds" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ds)
-    |> Jsont.Object.mem "flags" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flags)
-    |> Jsont.Object.mem "key_tag" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_tag)
-    |> Jsont.Object.mem "key_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_type)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_key)
-    |> Jsont.Object.mem "status" (Jsont.option Status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dnssec"
+           (fun
+             algorithm
+             digest
+             digest_algorithm
+             digest_type
+             dnssec_multi_signer
+             dnssec_presigned
+             dnssec_use_nsec3
+             ds
+             flags
+             key_tag
+             key_type
+             modified_on
+             public_key
+             status
+           ->
+             {
+               algorithm;
+               digest;
+               digest_algorithm;
+               digest_type;
+               dnssec_multi_signer;
+               dnssec_presigned;
+               dnssec_use_nsec3;
+               ds;
+               flags;
+               key_tag;
+               key_type;
+               modified_on;
+               public_key;
+               status;
+             })
+        |> Jsont.Object.mem "algorithm" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.algorithm)
+        |> Jsont.Object.mem "digest" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.digest)
+        |> Jsont.Object.mem "digest_algorithm" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.digest_algorithm)
+        |> Jsont.Object.mem "digest_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.digest_type)
+        |> Jsont.Object.mem "dnssec_multi_signer" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dnssec_multi_signer)
+        |> Jsont.Object.mem "dnssec_presigned" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dnssec_presigned)
+        |> Jsont.Object.mem "dnssec_use_nsec3" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dnssec_use_nsec3)
+        |> Jsont.Object.mem "ds" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ds)
+        |> Jsont.Object.mem "flags" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flags)
+        |> Jsont.Object.mem "key_tag" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_tag)
+        |> Jsont.Object.mem "key_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_type)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_key)
+        |> Jsont.Object.mem "status" (Jsont.option Status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?algorithm ?digest ?digest_algorithm ?digest_type
       ?dnssec_multi_signer ?dnssec_presigned ?dnssec_use_nsec3 ?ds ?flags
@@ -163,8 +167,10 @@ module Edit_body_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Edit_body_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Edit_body_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Edit_body = struct
@@ -176,22 +182,24 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body"
-      (fun dnssec_multi_signer dnssec_presigned dnssec_use_nsec3 status ->
-        { dnssec_multi_signer; dnssec_presigned; dnssec_use_nsec3; status })
-    |> Jsont.Object.mem "dnssec_multi_signer" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dnssec_multi_signer)
-    |> Jsont.Object.mem "dnssec_presigned" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dnssec_presigned)
-    |> Jsont.Object.mem "dnssec_use_nsec3" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dnssec_use_nsec3)
-    |> Jsont.Object.mem "status" (Jsont.option Edit_body_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body"
+           (fun dnssec_multi_signer dnssec_presigned dnssec_use_nsec3 status ->
+             { dnssec_multi_signer; dnssec_presigned; dnssec_use_nsec3; status })
+        |> Jsont.Object.mem "dnssec_multi_signer" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dnssec_multi_signer)
+        |> Jsont.Object.mem "dnssec_presigned" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dnssec_presigned)
+        |> Jsont.Object.mem "dnssec_use_nsec3" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dnssec_use_nsec3)
+        |> Jsont.Object.mem "status" (Jsont.option Edit_body_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dnssec_multi_signer ?dnssec_presigned ?dnssec_use_nsec3 ?status () =
     { dnssec_multi_signer; dnssec_presigned; dnssec_use_nsec3; status }

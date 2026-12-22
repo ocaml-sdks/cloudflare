@@ -6,13 +6,17 @@ module Download_result = struct
   type t = { file_name : string; file_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Download_result" (fun file_name file_url ->
-        { file_name; file_url })
-    |> Jsont.Object.mem "file_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.file_name)
-    |> Jsont.Object.mem "file_url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.file_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Download_result" (fun file_name file_url ->
+             { file_name; file_url })
+        |> Jsont.Object.mem "file_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.file_name)
+        |> Jsont.Object.mem "file_url"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.file_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~file_name ~file_url () = { file_name; file_url }
 end

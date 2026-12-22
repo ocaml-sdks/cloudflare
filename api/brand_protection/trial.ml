@@ -6,10 +6,12 @@ module Create_body = struct
   type t = { brand : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun brand -> { brand })
-    |> Jsont.Object.mem "brand" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.brand)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun brand -> { brand })
+        |> Jsont.Object.mem "brand" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.brand)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~brand () = { brand }
 end
@@ -24,23 +26,27 @@ module Create_response_matches_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_matches_item"
-      (fun confidence domain domain_id first_seen reason ->
-        { confidence; domain; domain_id; first_seen; reason })
-    |> Jsont.Object.mem "confidence"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.domain_id)
-    |> Jsont.Object.mem "first_seen"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_seen)
-    |> Jsont.Object.mem "reason" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_matches_item"
+           (fun confidence domain domain_id first_seen reason ->
+             { confidence; domain; domain_id; first_seen; reason })
+        |> Jsont.Object.mem "confidence"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.domain_id)
+        |> Jsont.Object.mem "first_seen"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_seen)
+        |> Jsont.Object.mem "reason"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~confidence ~domain ~domain_id ?first_seen ~reason () =
     { confidence; domain; domain_id; first_seen; reason }
@@ -55,24 +61,26 @@ module Create_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response"
-      (fun matches total_analyzed total_matches truncated ->
-        { matches; total_analyzed; total_matches; truncated })
-    |> Jsont.Object.mem "matches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Create_response_matches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.mem "total_analyzed"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.total_analyzed)
-    |> Jsont.Object.mem "total_matches"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.total_matches)
-    |> Jsont.Object.mem "truncated"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.truncated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response"
+           (fun matches total_analyzed total_matches truncated ->
+             { matches; total_analyzed; total_matches; truncated })
+        |> Jsont.Object.mem "matches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Create_response_matches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.matches)
+        |> Jsont.Object.mem "total_analyzed"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.total_analyzed)
+        |> Jsont.Object.mem "total_matches"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.total_matches)
+        |> Jsont.Object.mem "truncated"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.truncated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~matches ~total_analyzed ~total_matches ~truncated () =
     { matches; total_analyzed; total_matches; truncated }

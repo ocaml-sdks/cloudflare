@@ -12,37 +12,39 @@ module Profile = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Profile"
-      (fun
-        business_address
-        business_email
-        business_name
-        business_phone
-        external_metadata
-      ->
-        {
-          business_address;
-          business_email;
-          business_name;
-          business_phone;
-          external_metadata;
-        })
-    |> Jsont.Object.mem "business_address"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.business_address)
-    |> Jsont.Object.mem "business_email"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.business_email)
-    |> Jsont.Object.mem "business_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.business_name)
-    |> Jsont.Object.mem "business_phone"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.business_phone)
-    |> Jsont.Object.mem "external_metadata"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.external_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Profile"
+           (fun
+             business_address
+             business_email
+             business_name
+             business_phone
+             external_metadata
+           ->
+             {
+               business_address;
+               business_email;
+               business_name;
+               business_phone;
+               external_metadata;
+             })
+        |> Jsont.Object.mem "business_address"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.business_address)
+        |> Jsont.Object.mem "business_email"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.business_email)
+        |> Jsont.Object.mem "business_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.business_name)
+        |> Jsont.Object.mem "business_phone"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.business_phone)
+        |> Jsont.Object.mem "external_metadata"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.external_metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~business_address ~business_email ~business_name ~business_phone
       ~external_metadata () =
@@ -65,42 +67,44 @@ module Modify_profile_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Modify_profile_request"
-      (fun
-        business_address
-        business_email
-        business_name
-        business_phone
-        external_metadata
-      ->
-        {
-          business_address;
-          business_email;
-          business_name;
-          business_phone;
-          external_metadata;
-        })
-    |> Jsont.Object.mem "business_address"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.business_address)
-    |> Jsont.Object.mem "business_email"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.business_email)
-    |> Jsont.Object.mem "business_name"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.business_name)
-    |> Jsont.Object.mem "business_phone"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.business_phone)
-    |> Jsont.Object.mem "external_metadata"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Modify_profile_request"
+           (fun
+             business_address
+             business_email
+             business_name
+             business_phone
+             external_metadata
+           ->
+             {
+               business_address;
+               business_email;
+               business_name;
+               business_phone;
+               external_metadata;
+             })
+        |> Jsont.Object.mem "business_address"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.business_address)
+        |> Jsont.Object.mem "business_email"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.business_email)
+        |> Jsont.Object.mem "business_name"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.business_name)
+        |> Jsont.Object.mem "business_phone"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.business_phone)
+        |> Jsont.Object.mem "external_metadata"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?business_address ?business_email ?business_name ?business_phone
       ?external_metadata () =

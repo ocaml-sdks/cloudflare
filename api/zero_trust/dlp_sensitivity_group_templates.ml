@@ -6,14 +6,16 @@ module Sensitivity_level_template = struct
   type t = { description : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sensitivity_level_template" (fun description name ->
-        { description; name })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sensitivity_level_template"
+           (fun description name -> { description; name })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~name () = { description; name }
 end
@@ -27,21 +29,23 @@ module Sensitivity_group_template = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sensitivity_group_template"
-      (fun description id levels name -> { description; id; levels; name })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "levels"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Sensitivity_level_template.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.levels)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sensitivity_group_template"
+           (fun description id levels name -> { description; id; levels; name })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "levels"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Sensitivity_level_template.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.levels)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~id ~levels ~name () = { description; id; levels; name }
 end

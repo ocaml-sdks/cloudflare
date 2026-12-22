@@ -6,15 +6,17 @@ module Pir_organization_reference = struct
   type t = { domains : string list option; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_organization_reference" (fun domains name ->
-        { domains; name })
-    |> Jsont.Object.mem "domains"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_organization_reference"
+           (fun domains name -> { domains; name })
+        |> Jsont.Object.mem "domains"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?domains ~name () = { domains; name }
 end
@@ -51,8 +53,10 @@ module Pir_organization_profile_facts_protected_targets_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_organization_profile_facts_protected_targets_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_organization_profile_facts_protected_targets_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Pir_organization_profile_facts_sectors_item = struct
@@ -156,8 +160,10 @@ module Pir_organization_profile_facts_sectors_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pir_organization_profile_facts_sectors_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pir_organization_profile_facts_sectors_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Pir_organization_profile_facts = struct
@@ -175,68 +181,70 @@ module Pir_organization_profile_facts = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_organization_profile_facts"
-      (fun
-        brands
-        domains
-        key_suppliers
-        operating_countries
-        organization_name
-        peers
-        protected_targets
-        sectors
-        technologies
-      ->
-        {
-          brands;
-          domains;
-          key_suppliers;
-          operating_countries;
-          organization_name;
-          peers;
-          protected_targets;
-          sectors;
-          technologies;
-        })
-    |> Jsont.Object.mem "brands"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.brands)
-    |> Jsont.Object.mem "domains"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.mem "key_suppliers"
-         (Jsont.option (Jsont.list Pir_organization_reference.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_suppliers)
-    |> Jsont.Object.mem "operating_countries"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.operating_countries)
-    |> Jsont.Object.mem "organization_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organization_name)
-    |> Jsont.Object.mem "peers"
-         (Jsont.option (Jsont.list Pir_organization_reference.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.peers)
-    |> Jsont.Object.mem "protected_targets"
-         (Jsont.option
-            (Jsont.list
-               Pir_organization_profile_facts_protected_targets_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.protected_targets)
-    |> Jsont.Object.mem "sectors"
-         (Jsont.option
-            (Jsont.list Pir_organization_profile_facts_sectors_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sectors)
-    |> Jsont.Object.mem "technologies"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technologies)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_organization_profile_facts"
+           (fun
+             brands
+             domains
+             key_suppliers
+             operating_countries
+             organization_name
+             peers
+             protected_targets
+             sectors
+             technologies
+           ->
+             {
+               brands;
+               domains;
+               key_suppliers;
+               operating_countries;
+               organization_name;
+               peers;
+               protected_targets;
+               sectors;
+               technologies;
+             })
+        |> Jsont.Object.mem "brands"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.brands)
+        |> Jsont.Object.mem "domains"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.mem "key_suppliers"
+             (Jsont.option (Jsont.list Pir_organization_reference.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_suppliers)
+        |> Jsont.Object.mem "operating_countries"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.operating_countries)
+        |> Jsont.Object.mem "organization_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization_name)
+        |> Jsont.Object.mem "peers"
+             (Jsont.option (Jsont.list Pir_organization_reference.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.peers)
+        |> Jsont.Object.mem "protected_targets"
+             (Jsont.option
+                (Jsont.list
+                   Pir_organization_profile_facts_protected_targets_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.protected_targets)
+        |> Jsont.Object.mem "sectors"
+             (Jsont.option
+                (Jsont.list Pir_organization_profile_facts_sectors_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sectors)
+        |> Jsont.Object.mem "technologies"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technologies)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?brands ?domains ?key_suppliers ?operating_countries
       ~organization_name ?peers ?protected_targets ?sectors ?technologies () =
@@ -261,18 +269,20 @@ module Pir_organization_profile = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_organization_profile"
-      (fun additional_context facts schema_version ->
-        { additional_context; facts; schema_version })
-    |> Jsont.Object.mem "additional_context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.additional_context)
-    |> Jsont.Object.mem "facts" Pir_organization_profile_facts.jsont
-         ~enc:(fun (r : t) -> r.facts)
-    |> Jsont.Object.mem "schema_version"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.schema_version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pir_organization_profile"
+           (fun additional_context facts schema_version ->
+             { additional_context; facts; schema_version })
+        |> Jsont.Object.mem "additional_context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.additional_context)
+        |> Jsont.Object.mem "facts" Pir_organization_profile_facts.jsont
+             ~enc:(fun (r : t) -> r.facts)
+        |> Jsont.Object.mem "schema_version"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.schema_version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?additional_context ~facts ~schema_version () =
     { additional_context; facts; schema_version }
@@ -282,13 +292,15 @@ module Replace_body_with_organization = struct
   type t = { organization : Pir_organization_profile.t; revision : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Replace_body_with_organization"
-      (fun organization revision -> { organization; revision })
-    |> Jsont.Object.mem "organization" Pir_organization_profile.jsont
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "revision" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.revision)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Replace_body_with_organization"
+           (fun organization revision -> { organization; revision })
+        |> Jsont.Object.mem "organization" Pir_organization_profile.jsont
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "revision" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.revision)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~organization ~revision () = { organization; revision }
 end
@@ -297,14 +309,17 @@ module Replace_body_with_profile = struct
   type t = { profile : string; revision : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Replace_body_with_profile" (fun profile revision ->
-        { profile; revision })
-    |> Jsont.Object.mem "profile" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.profile)
-    |> Jsont.Object.mem "revision" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revision)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Replace_body_with_profile"
+           (fun profile revision -> { profile; revision })
+        |> Jsont.Object.mem "profile"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.profile)
+        |> Jsont.Object.mem "revision" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.revision)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~profile ?revision () = { profile; revision }
 end
@@ -316,31 +331,35 @@ module Replace_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "organization"; "revision" ], [ "organization"; "revision" ]))
-            Replace_body_with_organization.jsont
-            (fun x -> With_organization x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "profile"; "revision" ], [ "profile" ]))
-            Replace_body_with_profile.jsont
-            (fun x -> With_profile x);
-        ]
-    in
-    let enc = function
-      | With_organization x ->
-          Cloudflare_runtime.Untagged.encode
-            Replace_body_with_organization.jsont x
-      | With_profile x ->
-          Cloudflare_runtime.Untagged.encode Replace_body_with_profile.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Replace_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "organization"; "revision" ],
+                      [ "organization"; "revision" ] ))
+                 Replace_body_with_organization.jsont
+                 (fun x -> With_organization x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "profile"; "revision" ], [ "profile" ]))
+                 Replace_body_with_profile.jsont
+                 (fun x -> With_profile x);
+             ]
+         in
+         let enc = function
+           | With_organization x ->
+               Cloudflare_runtime.Untagged.encode
+                 Replace_body_with_organization.jsont x
+           | With_profile x ->
+               Cloudflare_runtime.Untagged.encode
+                 Replace_body_with_profile.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Replace_body" ~dec ~enc Jsont.json))
 end
 
 let get ~account_id () =

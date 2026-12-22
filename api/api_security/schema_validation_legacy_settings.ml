@@ -18,8 +18,10 @@ module Old_validation_default_mitigation_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Old_validation_default_mitigation_action" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Old_validation_default_mitigation_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Old_zone_schema_validation_settings = struct
@@ -30,24 +32,26 @@ module Old_zone_schema_validation_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Old_zone_schema_validation_settings"
-      (fun
-        validation_default_mitigation_action
-        validation_override_mitigation_action
-      ->
-        {
-          validation_default_mitigation_action;
-          validation_override_mitigation_action;
-        })
-    |> Jsont.Object.mem "validation_default_mitigation_action"
-         (Jsont.option Old_validation_default_mitigation_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_default_mitigation_action)
-    |> Jsont.Object.mem "validation_override_mitigation_action"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Old_zone_schema_validation_settings"
+           (fun
+             validation_default_mitigation_action
+             validation_override_mitigation_action
+           ->
+             {
+               validation_default_mitigation_action;
+               validation_override_mitigation_action;
+             })
+        |> Jsont.Object.mem "validation_default_mitigation_action"
+             (Jsont.option Old_validation_default_mitigation_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation_default_mitigation_action)
+        |> Jsont.Object.mem "validation_override_mitigation_action"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?validation_default_mitigation_action
       ?validation_override_mitigation_action () =
@@ -71,8 +75,10 @@ module Old_validation_override_mitigation_action_write = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Old_validation_override_mitigation_action_write"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Old_validation_override_mitigation_action_write"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Old_zone_schema_validation_settings_put = struct
@@ -84,24 +90,26 @@ module Old_zone_schema_validation_settings_put = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Old_zone_schema_validation_settings_put"
-      (fun
-        validation_default_mitigation_action
-        validation_override_mitigation_action
-      ->
-        {
-          validation_default_mitigation_action;
-          validation_override_mitigation_action;
-        })
-    |> Jsont.Object.mem "validation_default_mitigation_action"
-         Old_validation_default_mitigation_action.jsont ~enc:(fun (r : t) ->
-           r.validation_default_mitigation_action)
-    |> Jsont.Object.mem "validation_override_mitigation_action"
-         (Cloudflare_runtime.nullable
-            Old_validation_override_mitigation_action_write.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Old_zone_schema_validation_settings_put"
+           (fun
+             validation_default_mitigation_action
+             validation_override_mitigation_action
+           ->
+             {
+               validation_default_mitigation_action;
+               validation_override_mitigation_action;
+             })
+        |> Jsont.Object.mem "validation_default_mitigation_action"
+             Old_validation_default_mitigation_action.jsont ~enc:(fun (r : t) ->
+               r.validation_default_mitigation_action)
+        |> Jsont.Object.mem "validation_override_mitigation_action"
+             (Cloudflare_runtime.nullable
+                Old_validation_override_mitigation_action_write.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~validation_default_mitigation_action
       ?validation_override_mitigation_action () =
@@ -129,8 +137,10 @@ module Old_validation_default_mitigation_action_patch = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Old_validation_default_mitigation_action_patch"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Old_validation_default_mitigation_action_patch"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Old_validation_override_mitigation_action_patch = struct
@@ -147,8 +157,10 @@ module Old_validation_override_mitigation_action_patch = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Old_validation_override_mitigation_action_patch"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Old_validation_override_mitigation_action_patch"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Old_zone_schema_validation_settings_patch = struct
@@ -160,26 +172,28 @@ module Old_zone_schema_validation_settings_patch = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Old_zone_schema_validation_settings_patch"
-      (fun
-        validation_default_mitigation_action
-        validation_override_mitigation_action
-      ->
-        {
-          validation_default_mitigation_action;
-          validation_override_mitigation_action;
-        })
-    |> Jsont.Object.mem "validation_default_mitigation_action"
-         (Cloudflare_runtime.nullable
-            Old_validation_default_mitigation_action_patch.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_default_mitigation_action)
-    |> Jsont.Object.mem "validation_override_mitigation_action"
-         (Cloudflare_runtime.nullable
-            Old_validation_override_mitigation_action_patch.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Old_zone_schema_validation_settings_patch"
+           (fun
+             validation_default_mitigation_action
+             validation_override_mitigation_action
+           ->
+             {
+               validation_default_mitigation_action;
+               validation_override_mitigation_action;
+             })
+        |> Jsont.Object.mem "validation_default_mitigation_action"
+             (Cloudflare_runtime.nullable
+                Old_validation_default_mitigation_action_patch.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation_default_mitigation_action)
+        |> Jsont.Object.mem "validation_override_mitigation_action"
+             (Cloudflare_runtime.nullable
+                Old_validation_override_mitigation_action_patch.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?validation_default_mitigation_action
       ?validation_override_mitigation_action () =

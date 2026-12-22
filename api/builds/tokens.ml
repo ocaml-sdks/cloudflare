@@ -11,22 +11,30 @@ module List_tokens_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_tokens_response"
-      (fun build_token_name build_token_uuid cloudflare_token_id owner_type ->
-        { build_token_name; build_token_uuid; cloudflare_token_id; owner_type })
-    |> Jsont.Object.mem "build_token_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_token_name)
-    |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_token_uuid)
-    |> Jsont.Object.mem "cloudflare_token_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloudflare_token_id)
-    |> Jsont.Object.mem "owner_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_tokens_response"
+           (fun
+             build_token_name build_token_uuid cloudflare_token_id owner_type ->
+             {
+               build_token_name;
+               build_token_uuid;
+               cloudflare_token_id;
+               owner_type;
+             })
+        |> Jsont.Object.mem "build_token_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_token_name)
+        |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_token_uuid)
+        |> Jsont.Object.mem "cloudflare_token_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cloudflare_token_id)
+        |> Jsont.Object.mem "owner_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?build_token_name ?build_token_uuid ?cloudflare_token_id ?owner_type
       () =
@@ -41,19 +49,21 @@ module Create_build_token_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_build_token_request"
-      (fun build_token_name build_token_secret cloudflare_token_id ->
-        { build_token_name; build_token_secret; cloudflare_token_id })
-    |> Jsont.Object.mem "build_token_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.build_token_name)
-    |> Jsont.Object.mem "build_token_secret"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.build_token_secret)
-    |> Jsont.Object.mem "cloudflare_token_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.cloudflare_token_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_build_token_request"
+           (fun build_token_name build_token_secret cloudflare_token_id ->
+             { build_token_name; build_token_secret; cloudflare_token_id })
+        |> Jsont.Object.mem "build_token_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.build_token_name)
+        |> Jsont.Object.mem "build_token_secret"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.build_token_secret)
+        |> Jsont.Object.mem "cloudflare_token_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cloudflare_token_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~build_token_name ~build_token_secret ~cloudflare_token_id () =
     { build_token_name; build_token_secret; cloudflare_token_id }
@@ -68,22 +78,30 @@ module Create_build_token_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_build_token_response"
-      (fun build_token_name build_token_uuid cloudflare_token_id owner_type ->
-        { build_token_name; build_token_uuid; cloudflare_token_id; owner_type })
-    |> Jsont.Object.mem "build_token_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_token_name)
-    |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_token_uuid)
-    |> Jsont.Object.mem "cloudflare_token_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloudflare_token_id)
-    |> Jsont.Object.mem "owner_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_build_token_response"
+           (fun
+             build_token_name build_token_uuid cloudflare_token_id owner_type ->
+             {
+               build_token_name;
+               build_token_uuid;
+               cloudflare_token_id;
+               owner_type;
+             })
+        |> Jsont.Object.mem "build_token_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_token_name)
+        |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_token_uuid)
+        |> Jsont.Object.mem "cloudflare_token_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cloudflare_token_id)
+        |> Jsont.Object.mem "owner_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?build_token_name ?build_token_uuid ?cloudflare_token_id ?owner_type
       () =

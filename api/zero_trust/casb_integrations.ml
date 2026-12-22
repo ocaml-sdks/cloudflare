@@ -6,14 +6,16 @@ module Integration_v2_list_item_auth_method = struct
   type t = { display_name : string; id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Integration_v2_list_item_auth_method"
-      (fun display_name id -> { display_name; id })
-    |> Jsont.Object.mem "display_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Integration_v2_list_item_auth_method"
+           (fun display_name id -> { display_name; id })
+        |> Jsont.Object.mem "display_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~display_name ~id () = { display_name; id }
 end
@@ -22,18 +24,20 @@ module Selected_git_lab_resource = struct
   type t = { display_name : string; id : string; path : string; uri : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Selected_git_lab_resource"
-      (fun display_name id path uri -> { display_name; id; path; uri })
-    |> Jsont.Object.mem "display_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "uri" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Selected_git_lab_resource"
+           (fun display_name id path uri -> { display_name; id; path; uri })
+        |> Jsont.Object.mem "display_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "uri" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~display_name ~id ~path ~uri () = { display_name; id; path; uri }
 end
@@ -45,19 +49,21 @@ module Selected_git_lab_integration_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Selected_git_lab_integration_configuration"
-      (fun groups projects -> { groups; projects })
-    |> Jsont.Object.mem "groups"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Selected_git_lab_resource.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.groups)
-    |> Jsont.Object.mem "projects"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Selected_git_lab_resource.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.projects)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Selected_git_lab_integration_configuration"
+           (fun groups projects -> { groups; projects })
+        |> Jsont.Object.mem "groups"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Selected_git_lab_resource.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.groups)
+        |> Jsont.Object.mem "projects"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Selected_git_lab_resource.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.projects)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~groups ~projects () = { groups; projects }
 end
@@ -66,12 +72,14 @@ module Integration_config = struct
   type t = { gitlab : Selected_git_lab_integration_configuration.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Integration_config" (fun gitlab -> { gitlab })
-    |> Jsont.Object.mem "gitlab"
-         (Jsont.option Selected_git_lab_integration_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gitlab)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Integration_config" (fun gitlab -> { gitlab })
+        |> Jsont.Object.mem "gitlab"
+             (Jsont.option Selected_git_lab_integration_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gitlab)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?gitlab () = { gitlab }
 end
@@ -91,63 +99,66 @@ module Integration_v2_list_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Integration_v2_list_item"
-      (fun
-        application
-        auth_method
-        config
-        created
-        id
-        is_paused
-        name
-        status
-        updated
-        use_cases
-      ->
-        {
-          application;
-          auth_method;
-          config;
-          created;
-          id;
-          is_paused;
-          name;
-          status;
-          updated;
-          use_cases;
-        })
-    |> Jsont.Object.mem "application"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.application)
-    |> Jsont.Object.mem "auth_method"
-         (Jsont.option Integration_v2_list_item_auth_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.auth_method)
-    |> Jsont.Object.mem "config" Integration_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_paused"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_paused)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated)
-    |> Jsont.Object.mem "use_cases"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.use_cases)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Integration_v2_list_item"
+           (fun
+             application
+             auth_method
+             config
+             created
+             id
+             is_paused
+             name
+             status
+             updated
+             use_cases
+           ->
+             {
+               application;
+               auth_method;
+               config;
+               created;
+               id;
+               is_paused;
+               name;
+               status;
+               updated;
+               use_cases;
+             })
+        |> Jsont.Object.mem "application"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.application)
+        |> Jsont.Object.mem "auth_method"
+             (Jsont.option Integration_v2_list_item_auth_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.auth_method)
+        |> Jsont.Object.mem "config" Integration_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_paused"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_paused)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated)
+        |> Jsont.Object.mem "use_cases"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.use_cases)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(application = Cloudflare_runtime.String_map.empty) ?auth_method
       ~config ?created ?(id = "") ?(is_paused = false) ?(name = "") ~status
@@ -173,7 +184,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_order = struct
@@ -194,7 +208,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_status = struct
@@ -215,7 +231,10 @@ module List_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Integration_v2_create_request_application = struct
@@ -277,8 +296,10 @@ module Integration_v2_create_request_application = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Integration_v2_create_request_application" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Integration_v2_create_request_application"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Integration_v2_create_request_use_cases_item = struct
@@ -297,8 +318,10 @@ module Integration_v2_create_request_use_cases_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Integration_v2_create_request_use_cases_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Integration_v2_create_request_use_cases_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Integration_v2_create_request = struct
@@ -313,49 +336,52 @@ module Integration_v2_create_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Integration_v2_create_request"
-      (fun
-        application
-        auth_method
-        credentials
-        dlp_profiles
-        name
-        permissions
-        use_cases
-      ->
-        {
-          application;
-          auth_method;
-          credentials;
-          dlp_profiles;
-          name;
-          permissions;
-          use_cases;
-        })
-    |> Jsont.Object.mem "application"
-         Integration_v2_create_request_application.jsont ~enc:(fun (r : t) ->
-           r.application)
-    |> Jsont.Object.mem "auth_method" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_method)
-    |> Jsont.Object.mem "credentials" Jsont.json ~enc:(fun (r : t) ->
-        r.credentials)
-    |> Jsont.Object.mem "dlp_profiles"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dlp_profiles)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "use_cases"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Integration_v2_create_request_use_cases_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.use_cases)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Integration_v2_create_request"
+           (fun
+             application
+             auth_method
+             credentials
+             dlp_profiles
+             name
+             permissions
+             use_cases
+           ->
+             {
+               application;
+               auth_method;
+               credentials;
+               dlp_profiles;
+               name;
+               permissions;
+               use_cases;
+             })
+        |> Jsont.Object.mem "application"
+             Integration_v2_create_request_application.jsont
+             ~enc:(fun (r : t) -> r.application)
+        |> Jsont.Object.mem "auth_method"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_method)
+        |> Jsont.Object.mem "credentials" Jsont.json ~enc:(fun (r : t) ->
+            r.credentials)
+        |> Jsont.Object.mem "dlp_profiles"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dlp_profiles)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "use_cases"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Integration_v2_create_request_use_cases_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.use_cases)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~application ?auth_method ~credentials ?dlp_profiles ~name
       ?permissions ~use_cases () =
@@ -374,13 +400,15 @@ module Integration_v2_detail_authorization_link = struct
   type t = { components : Jsont.json option; link : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Integration_v2_detail_authorization_link"
-      (fun components link -> { components; link })
-    |> Jsont.Object.mem "components" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.components)
-    |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.link)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Integration_v2_detail_authorization_link"
+           (fun components link -> { components; link })
+        |> Jsont.Object.mem "components" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.components)
+        |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.link)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?components ?link () = { components; link }
 end
@@ -405,94 +433,97 @@ module Integration_v2_detail = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Integration_v2_detail"
-      (fun
-        application
-        auth_method
-        authorization_link
-        config
-        created
-        credentials_expiry
-        dlp_profiles
-        health_details
-        id
-        is_paused
-        last_hydrated
-        name
-        status
-        updated
-        use_cases
-      ->
-        {
-          application;
-          auth_method;
-          authorization_link;
-          config;
-          created;
-          credentials_expiry;
-          dlp_profiles;
-          health_details;
-          id;
-          is_paused;
-          last_hydrated;
-          name;
-          status;
-          updated;
-          use_cases;
-        })
-    |> Jsont.Object.mem "application"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.application)
-    |> Jsont.Object.mem "auth_method"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.auth_method)
-    |> Jsont.Object.mem "authorization_link"
-         (Jsont.option Integration_v2_detail_authorization_link.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.authorization_link)
-    |> Jsont.Object.mem "config" Integration_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "credentials_expiry"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.credentials_expiry)
-    |> Jsont.Object.mem "dlp_profiles"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.dlp_profiles)
-    |> Jsont.Object.mem "health_details"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.health_details)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_paused"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_paused)
-    |> Jsont.Object.mem "last_hydrated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_hydrated)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated)
-    |> Jsont.Object.mem "use_cases"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.use_cases)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Integration_v2_detail"
+           (fun
+             application
+             auth_method
+             authorization_link
+             config
+             created
+             credentials_expiry
+             dlp_profiles
+             health_details
+             id
+             is_paused
+             last_hydrated
+             name
+             status
+             updated
+             use_cases
+           ->
+             {
+               application;
+               auth_method;
+               authorization_link;
+               config;
+               created;
+               credentials_expiry;
+               dlp_profiles;
+               health_details;
+               id;
+               is_paused;
+               last_hydrated;
+               name;
+               status;
+               updated;
+               use_cases;
+             })
+        |> Jsont.Object.mem "application"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.application)
+        |> Jsont.Object.mem "auth_method"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.auth_method)
+        |> Jsont.Object.mem "authorization_link"
+             (Jsont.option Integration_v2_detail_authorization_link.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.authorization_link)
+        |> Jsont.Object.mem "config" Integration_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "credentials_expiry"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.credentials_expiry)
+        |> Jsont.Object.mem "dlp_profiles"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.dlp_profiles)
+        |> Jsont.Object.mem "health_details"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.health_details)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_paused"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_paused)
+        |> Jsont.Object.mem "last_hydrated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_hydrated)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated)
+        |> Jsont.Object.mem "use_cases"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.use_cases)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(application = Cloudflare_runtime.String_map.empty) ?auth_method
       ?authorization_link ~config ?created ?credentials_expiry
@@ -522,17 +553,19 @@ module Git_lab_integration_configuration_request = struct
   type t = { group_ids : string list option; project_ids : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Git_lab_integration_configuration_request"
-      (fun group_ids project_ids -> { group_ids; project_ids })
-    |> Jsont.Object.mem "group_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.group_ids)
-    |> Jsont.Object.mem "project_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Git_lab_integration_configuration_request"
+           (fun group_ids project_ids -> { group_ids; project_ids })
+        |> Jsont.Object.mem "group_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.group_ids)
+        |> Jsont.Object.mem "project_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?group_ids ?project_ids () = { group_ids; project_ids }
 end
@@ -541,13 +574,15 @@ module Update_integration_config_request = struct
   type t = { gitlab : Git_lab_integration_configuration_request.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_integration_config_request" (fun gitlab ->
-        { gitlab })
-    |> Jsont.Object.mem "gitlab"
-         (Jsont.option Git_lab_integration_configuration_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gitlab)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_integration_config_request"
+           (fun gitlab -> { gitlab })
+        |> Jsont.Object.mem "gitlab"
+             (Jsont.option Git_lab_integration_configuration_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gitlab)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?gitlab () = { gitlab }
 end
@@ -563,33 +598,35 @@ module Patched_update_integration_v2_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Patched_update_integration_v2_request"
-      (fun config credentials dlp_profiles name permissions use_cases ->
-        { config; credentials; dlp_profiles; name; permissions; use_cases })
-    |> Jsont.Object.mem "config"
-         (Jsont.option Update_integration_config_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "credentials" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.credentials)
-    |> Jsont.Object.mem "dlp_profiles"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dlp_profiles)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "use_cases"
-         (Jsont.option
-            (Jsont.list Integration_v2_create_request_use_cases_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_cases)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Patched_update_integration_v2_request"
+           (fun config credentials dlp_profiles name permissions use_cases ->
+             { config; credentials; dlp_profiles; name; permissions; use_cases })
+        |> Jsont.Object.mem "config"
+             (Jsont.option Update_integration_config_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "credentials" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.credentials)
+        |> Jsont.Object.mem "dlp_profiles"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dlp_profiles)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "use_cases"
+             (Jsont.option
+                (Jsont.list Integration_v2_create_request_use_cases_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_cases)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ?credentials ?dlp_profiles ?name ?permissions ?use_cases () =
     { config; credentials; dlp_profiles; name; permissions; use_cases }

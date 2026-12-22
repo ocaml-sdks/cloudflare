@@ -6,10 +6,13 @@ module Pages_upload_token_response = struct
   type t = { jwt : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pages_upload_token_response" (fun jwt -> { jwt })
-    |> Jsont.Object.mem "jwt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jwt)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pages_upload_token_response" (fun jwt ->
+             { jwt })
+        |> Jsont.Object.mem "jwt" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.jwt)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~jwt () = { jwt }
 end

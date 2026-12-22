@@ -18,8 +18,10 @@ module Get_result_propagation_policy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_propagation_policy" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_propagation_policy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_result = struct
@@ -33,40 +35,45 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun
-        destinations
-        enabled
-        forward_context
-        persist
-        propagation_policy
-        sampling_ratio
-      ->
-        {
-          destinations;
-          enabled;
-          forward_context;
-          persist;
-          propagation_policy;
-          sampling_ratio;
-        })
-    |> Jsont.Object.mem "destinations"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.destinations)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "forward_context"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.forward_context)
-    |> Jsont.Object.mem "persist" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.persist)
-    |> Jsont.Object.mem "propagation_policy" Get_result_propagation_policy.jsont
-         ~enc:(fun (r : t) -> r.propagation_policy)
-    |> Jsont.Object.mem "sampling_ratio"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.sampling_ratio)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun
+             destinations
+             enabled
+             forward_context
+             persist
+             propagation_policy
+             sampling_ratio
+           ->
+             {
+               destinations;
+               enabled;
+               forward_context;
+               persist;
+               propagation_policy;
+               sampling_ratio;
+             })
+        |> Jsont.Object.mem "destinations"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.destinations)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "forward_context"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.forward_context)
+        |> Jsont.Object.mem "persist"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.persist)
+        |> Jsont.Object.mem "propagation_policy"
+             Get_result_propagation_policy.jsont ~enc:(fun (r : t) ->
+               r.propagation_policy)
+        |> Jsont.Object.mem "sampling_ratio"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.sampling_ratio)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destinations ~enabled ~forward_context ~persist ~propagation_policy
       ~sampling_ratio () =
@@ -91,44 +98,46 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun
-        destinations
-        enabled
-        forward_context
-        persist
-        propagation_policy
-        sampling_ratio
-      ->
-        {
-          destinations;
-          enabled;
-          forward_context;
-          persist;
-          propagation_policy;
-          sampling_ratio;
-        })
-    |> Jsont.Object.mem "destinations"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destinations)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "forward_context" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.forward_context)
-    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.persist)
-    |> Jsont.Object.mem "propagation_policy"
-         (Jsont.option Get_result_propagation_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.propagation_policy)
-    |> Jsont.Object.mem "sampling_ratio" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sampling_ratio)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun
+             destinations
+             enabled
+             forward_context
+             persist
+             propagation_policy
+             sampling_ratio
+           ->
+             {
+               destinations;
+               enabled;
+               forward_context;
+               persist;
+               propagation_policy;
+               sampling_ratio;
+             })
+        |> Jsont.Object.mem "destinations"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destinations)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "forward_context" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.forward_context)
+        |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.persist)
+        |> Jsont.Object.mem "propagation_policy"
+             (Jsont.option Get_result_propagation_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.propagation_policy)
+        |> Jsont.Object.mem "sampling_ratio" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sampling_ratio)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?destinations ?enabled ?forward_context ?persist ?propagation_policy
       ?sampling_ratio () =

@@ -36,154 +36,161 @@ module List_response_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_item"
-      (fun
-        attacker
-        attacker_country
-        attacker_country_alpha3
-        category
-        dataset_id
-        date
-        event
-        has_children
-        indicator
-        indicator_type
-        indicator_type_id
-        insight
-        kill_chain
-        mitre_attack
-        mitre_capec
-        num_referenced
-        num_references
-        raw_id
-        referenced
-        referenced_ids
-        references
-        references_ids
-        releasability_id
-        tags
-        target_country
-        target_country_alpha3
-        target_industry
-        tlp
-        uuid
-      ->
-        {
-          attacker;
-          attacker_country;
-          attacker_country_alpha3;
-          category;
-          dataset_id;
-          date;
-          event;
-          has_children;
-          indicator;
-          indicator_type;
-          indicator_type_id;
-          insight;
-          kill_chain;
-          mitre_attack;
-          mitre_capec;
-          num_referenced;
-          num_references;
-          raw_id;
-          referenced;
-          referenced_ids;
-          references;
-          references_ids;
-          releasability_id;
-          tags;
-          target_country;
-          target_country_alpha3;
-          target_industry;
-          tlp;
-          uuid;
-        })
-    |> Jsont.Object.mem "attacker" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.attacker)
-    |> Jsont.Object.mem "attackerCountry"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.attacker_country)
-    |> Jsont.Object.mem "attackerCountryAlpha3"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.attacker_country_alpha3)
-    |> Jsont.Object.mem "category" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "event" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "hasChildren"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_children)
-    |> Jsont.Object.mem "indicator" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.indicator)
-    |> Jsont.Object.mem "indicatorType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.indicator_type)
-    |> Jsont.Object.mem "indicatorTypeId"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.indicator_type_id)
-    |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.insight)
-    |> Jsont.Object.mem "killChain" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.kill_chain)
-    |> Jsont.Object.mem "mitreAttack"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.mitre_attack)
-    |> Jsont.Object.mem "mitreCapec"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.mitre_capec)
-    |> Jsont.Object.mem "numReferenced"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.num_referenced)
-    |> Jsont.Object.mem "numReferences"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.num_references)
-    |> Jsont.Object.mem "rawId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.raw_id)
-    |> Jsont.Object.mem "referenced"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.referenced)
-    |> Jsont.Object.mem "referencedIds"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.number))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.referenced_ids)
-    |> Jsont.Object.mem "references"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.references)
-    |> Jsont.Object.mem "referencesIds"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.number))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.references_ids)
-    |> Jsont.Object.mem "releasabilityId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.releasability_id)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "targetCountry"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.target_country)
-    |> Jsont.Object.mem "targetCountryAlpha3"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.target_country_alpha3)
-    |> Jsont.Object.mem "targetIndustry"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.target_industry)
-    |> Jsont.Object.mem "tlp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response_item"
+           (fun
+             attacker
+             attacker_country
+             attacker_country_alpha3
+             category
+             dataset_id
+             date
+             event
+             has_children
+             indicator
+             indicator_type
+             indicator_type_id
+             insight
+             kill_chain
+             mitre_attack
+             mitre_capec
+             num_referenced
+             num_references
+             raw_id
+             referenced
+             referenced_ids
+             references
+             references_ids
+             releasability_id
+             tags
+             target_country
+             target_country_alpha3
+             target_industry
+             tlp
+             uuid
+           ->
+             {
+               attacker;
+               attacker_country;
+               attacker_country_alpha3;
+               category;
+               dataset_id;
+               date;
+               event;
+               has_children;
+               indicator;
+               indicator_type;
+               indicator_type_id;
+               insight;
+               kill_chain;
+               mitre_attack;
+               mitre_capec;
+               num_referenced;
+               num_references;
+               raw_id;
+               referenced;
+               referenced_ids;
+               references;
+               references_ids;
+               releasability_id;
+               tags;
+               target_country;
+               target_country_alpha3;
+               target_industry;
+               tlp;
+               uuid;
+             })
+        |> Jsont.Object.mem "attacker"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.attacker)
+        |> Jsont.Object.mem "attackerCountry"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.attacker_country)
+        |> Jsont.Object.mem "attackerCountryAlpha3"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.attacker_country_alpha3)
+        |> Jsont.Object.mem "category"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.category)
+        |> Jsont.Object.mem "datasetId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "event" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "hasChildren"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_children)
+        |> Jsont.Object.mem "indicator"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.indicator)
+        |> Jsont.Object.mem "indicatorType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.indicator_type)
+        |> Jsont.Object.mem "indicatorTypeId"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.indicator_type_id)
+        |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.insight)
+        |> Jsont.Object.mem "killChain"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.kill_chain)
+        |> Jsont.Object.mem "mitreAttack"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.mitre_attack)
+        |> Jsont.Object.mem "mitreCapec"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.mitre_capec)
+        |> Jsont.Object.mem "numReferenced"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.num_referenced)
+        |> Jsont.Object.mem "numReferences"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.num_references)
+        |> Jsont.Object.mem "rawId" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.raw_id)
+        |> Jsont.Object.mem "referenced"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.referenced)
+        |> Jsont.Object.mem "referencedIds"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.number))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.referenced_ids)
+        |> Jsont.Object.mem "references"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.references)
+        |> Jsont.Object.mem "referencesIds"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.number))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.references_ids)
+        |> Jsont.Object.mem "releasabilityId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.releasability_id)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "targetCountry"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_country)
+        |> Jsont.Object.mem "targetCountryAlpha3"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_country_alpha3)
+        |> Jsont.Object.mem "targetIndustry"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_industry)
+        |> Jsont.Object.mem "tlp" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~attacker ~attacker_country ~attacker_country_alpha3 ~category
       ~dataset_id ~date ~event ~has_children ~indicator ~indicator_type
@@ -240,29 +247,37 @@ module List_direction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_relationship_types = struct
   type t = String of string | List of string list | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_relationship_types" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array (Jsont.list Jsont.string)
+                 (fun x -> List x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | List x ->
+               Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_relationship_types" ~dec ~enc Jsont.json))
 end
 
 let list ~account_id ~event_id ?direction ?max_depth ?relationship_types

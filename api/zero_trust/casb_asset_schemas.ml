@@ -18,8 +18,10 @@ module Asset_schema_detail_origin = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Asset_schema_detail_origin" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Asset_schema_detail_origin" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Asset_schema_summary = struct
@@ -32,24 +34,26 @@ module Asset_schema_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Asset_schema_summary"
-      (fun asset_class display_name id origin version ->
-        { asset_class; display_name; id; origin; version })
-    |> Jsont.Object.mem "asset_class"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.asset_class)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "origin" Asset_schema_detail_origin.jsont
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Asset_schema_summary"
+           (fun asset_class display_name id origin version ->
+             { asset_class; display_name; id; origin; version })
+        |> Jsont.Object.mem "asset_class"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.asset_class)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "origin" Asset_schema_detail_origin.jsont
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asset_class ?display_name ?id ~origin ?version () =
     { asset_class; display_name; id; origin; version }
@@ -59,15 +63,19 @@ module Asset_schema_vendor_group = struct
   type t = { asset_classes : Asset_schema_summary.t list; vendor : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Asset_schema_vendor_group"
-      (fun asset_classes vendor -> { asset_classes; vendor })
-    |> Jsont.Object.mem "asset_classes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Asset_schema_summary.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.asset_classes)
-    |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Asset_schema_vendor_group"
+           (fun asset_classes vendor -> { asset_classes; vendor })
+        |> Jsont.Object.mem "asset_classes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Asset_schema_summary.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.asset_classes)
+        |> Jsont.Object.mem "vendor"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.vendor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asset_classes ~vendor () = { asset_classes; vendor }
 end
@@ -134,7 +142,10 @@ module List_vendor = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_vendor" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_vendor" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Asset_schema_detail = struct
@@ -149,36 +160,39 @@ module Asset_schema_detail = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Asset_schema_detail"
-      (fun asset_class content_schema display_name id origin schema version ->
-        {
-          asset_class;
-          content_schema;
-          display_name;
-          id;
-          origin;
-          schema;
-          version;
-        })
-    |> Jsont.Object.mem "asset_class"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.asset_class)
-    |> Jsont.Object.mem "content_schema" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_schema)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "origin" Asset_schema_detail_origin.jsont
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "schema" Jsont.json ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Asset_schema_detail"
+           (fun
+             asset_class content_schema display_name id origin schema version ->
+             {
+               asset_class;
+               content_schema;
+               display_name;
+               id;
+               origin;
+               schema;
+               version;
+             })
+        |> Jsont.Object.mem "asset_class"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.asset_class)
+        |> Jsont.Object.mem "content_schema" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_schema)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "origin" Asset_schema_detail_origin.jsont
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "schema" Jsont.json ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asset_class ?content_schema ?display_name ?id ~origin ~schema
       ?version () =

@@ -14,30 +14,34 @@ module Tenant_structure_node = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tenant_structure_node"
-      (fun created_at id name native_id node_kind parent updated_at ->
-        { created_at; id; name; native_id; node_kind; parent; updated_at })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "native_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.native_id)
-    |> Jsont.Object.mem "node_kind" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_kind)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tenant_structure_node"
+           (fun created_at id name native_id node_kind parent updated_at ->
+             { created_at; id; name; native_id; node_kind; parent; updated_at })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "native_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.native_id)
+        |> Jsont.Object.mem "node_kind"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.node_kind)
+        |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?(id = "") ?name ~native_id ~node_kind ?parent
       ?updated_at () =
@@ -60,7 +64,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -70,7 +76,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Tenant_node_body = struct
@@ -82,20 +91,24 @@ module Tenant_node_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tenant_node_body"
-      (fun name native_id node_kind parent ->
-        { name; native_id; node_kind; parent })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "native_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.native_id)
-    |> Jsont.Object.mem "node_kind" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_kind)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tenant_node_body"
+           (fun name native_id node_kind parent ->
+             { name; native_id; node_kind; parent })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "native_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.native_id)
+        |> Jsont.Object.mem "node_kind"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.node_kind)
+        |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ~native_id ~node_kind ?parent () =
     { name; native_id; node_kind; parent }
@@ -105,10 +118,12 @@ module Tenant_node_batch_delete = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tenant_node_batch_delete" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tenant_node_batch_delete" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -117,17 +132,19 @@ module Tenant_node_batch_update = struct
   type t = { id : string; name : string option; parent : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tenant_node_batch_update" (fun id name parent ->
-        { id; name; parent })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tenant_node_batch_update"
+           (fun id name parent -> { id; name; parent })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?name ?parent () = { id; name; parent }
 end
@@ -140,23 +157,25 @@ module Batch_tenant_nodes_input_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Batch_tenant_nodes_input_body"
-      (fun creates deletes updates -> { creates; deletes; updates })
-    |> Jsont.Object.mem "creates"
-         (Cloudflare_runtime.lenient [] (Jsont.list Tenant_node_body.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.creates)
-    |> Jsont.Object.mem "deletes"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Tenant_node_batch_delete.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.deletes)
-    |> Jsont.Object.mem "updates"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Tenant_node_batch_update.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.updates)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Batch_tenant_nodes_input_body"
+           (fun creates deletes updates -> { creates; deletes; updates })
+        |> Jsont.Object.mem "creates"
+             (Cloudflare_runtime.lenient [] (Jsont.list Tenant_node_body.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.creates)
+        |> Jsont.Object.mem "deletes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Tenant_node_batch_delete.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.deletes)
+        |> Jsont.Object.mem "updates"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Tenant_node_batch_update.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.updates)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~creates ~deletes ~updates () = { creates; deletes; updates }
 end
@@ -165,10 +184,12 @@ module Deleted_result = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -181,23 +202,25 @@ module Tenant_node_batch_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tenant_node_batch_result"
-      (fun created deleted updated -> { created; deleted; updated })
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Tenant_structure_node.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "deleted"
-         (Cloudflare_runtime.lenient [] (Jsont.list Deleted_result.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "updated"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Tenant_structure_node.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.updated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tenant_node_batch_result"
+           (fun created deleted updated -> { created; deleted; updated })
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Tenant_structure_node.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "deleted"
+             (Cloudflare_runtime.lenient [] (Jsont.list Deleted_result.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "updated"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Tenant_structure_node.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.updated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created ~deleted ~updated () = { created; deleted; updated }
 end
@@ -211,20 +234,24 @@ module Tenant_node_update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tenant_node_update_body"
-      (fun name native_id node_kind parent ->
-        { name; native_id; node_kind; parent })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "native_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.native_id)
-    |> Jsont.Object.mem "node_kind" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_kind)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tenant_node_update_body"
+           (fun name native_id node_kind parent ->
+             { name; native_id; node_kind; parent })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "native_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.native_id)
+        |> Jsont.Object.mem "node_kind"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.node_kind)
+        |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ~native_id ~node_kind ?parent () =
     { name; native_id; node_kind; parent }

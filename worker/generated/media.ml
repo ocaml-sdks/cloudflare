@@ -20,8 +20,10 @@ module Transformation_output_options_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transformation_output_options_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Transformation_output_options_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Transformation_output_options_format = struct
@@ -40,8 +42,10 @@ module Transformation_output_options_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transformation_output_options_format" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Transformation_output_options_format" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Transformation_output_options = struct
@@ -55,30 +59,32 @@ module Transformation_output_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transformation_output_options"
-      (fun mode audio time duration image_count format ->
-        { mode; audio; time; duration; image_count; format })
-    |> Jsont.Object.mem "mode"
-         (Jsont.option Transformation_output_options_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "audio" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio)
-    |> Jsont.Object.mem "time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time)
-    |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "imageCount" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_count)
-    |> Jsont.Object.mem "format"
-         (Jsont.option Transformation_output_options_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transformation_output_options"
+           (fun mode audio time duration image_count format ->
+             { mode; audio; time; duration; image_count; format })
+        |> Jsont.Object.mem "mode"
+             (Jsont.option Transformation_output_options_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "audio" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audio)
+        |> Jsont.Object.mem "time" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time)
+        |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "imageCount" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_count)
+        |> Jsont.Object.mem "format"
+             (Jsont.option Transformation_output_options_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode ?audio ?time ?duration ?image_count ?format () =
     { mode; audio; time; duration; image_count; format }
@@ -100,8 +106,10 @@ module Transformation_input_options_fit = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transformation_input_options_fit" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Transformation_input_options_fit" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Transformation_input_options = struct
@@ -112,19 +120,21 @@ module Transformation_input_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transformation_input_options"
-      (fun fit width height -> { fit; width; height })
-    |> Jsont.Object.mem "fit"
-         (Jsont.option Transformation_input_options_fit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fit)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transformation_input_options"
+           (fun fit width height -> { fit; width; height })
+        |> Jsont.Object.mem "fit"
+             (Jsont.option Transformation_input_options_fit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fit)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fit ?width ?height () = { fit; width; height }
 end

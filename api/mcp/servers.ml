@@ -16,8 +16,10 @@ module Tool_call_analytics_result_granularity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tool_call_analytics_result_granularity" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tool_call_analytics_result_granularity" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tool_call_analytics_result_response_status = struct
@@ -38,21 +40,25 @@ module Tool_call_analytics_result_response_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tool_call_analytics_result_response_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tool_call_analytics_result_response_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tool_call_analytics_result_series_item = struct
   type t = { count : int; day : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tool_call_analytics_result_series_item"
-      (fun count day -> { count; day })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "day" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.day)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tool_call_analytics_result_series_item"
+           (fun count day -> { count; day })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "day" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.day)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ~day () = { count; day }
 end
@@ -70,41 +76,44 @@ module Tool_call_analytics_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tool_call_analytics_result"
-      (fun aggregate end_ granularity response_status series start total tz ->
-        {
-          aggregate;
-          end_;
-          granularity;
-          response_status;
-          series;
-          start;
-          total;
-          tz;
-        })
-    |> Jsont.Object.mem "aggregate"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.aggregate)
-    |> Jsont.Object.mem "end" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "granularity"
-         Tool_call_analytics_result_granularity.jsont ~enc:(fun (r : t) ->
-           r.granularity)
-    |> Jsont.Object.mem "response_status"
-         Tool_call_analytics_result_response_status.jsont ~enc:(fun (r : t) ->
-           r.response_status)
-    |> Jsont.Object.mem "series"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Tool_call_analytics_result_series_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.series)
-    |> Jsont.Object.mem "start" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.mem "tz" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tz)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tool_call_analytics_result"
+           (fun
+             aggregate end_ granularity response_status series start total tz ->
+             {
+               aggregate;
+               end_;
+               granularity;
+               response_status;
+               series;
+               start;
+               total;
+               tz;
+             })
+        |> Jsont.Object.mem "aggregate"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.aggregate)
+        |> Jsont.Object.mem "end" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.end_)
+        |> Jsont.Object.mem "granularity"
+             Tool_call_analytics_result_granularity.jsont ~enc:(fun (r : t) ->
+               r.granularity)
+        |> Jsont.Object.mem "response_status"
+             Tool_call_analytics_result_response_status.jsont
+             ~enc:(fun (r : t) -> r.response_status)
+        |> Jsont.Object.mem "series"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Tool_call_analytics_result_series_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.series)
+        |> Jsont.Object.mem "start" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.start)
+        |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.mem "tz" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tz)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~aggregate ~end_ ~granularity ~response_status ~series ~start ~total
       ~tz () =
@@ -125,8 +134,10 @@ module Tool_call_analytics_granularity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tool_call_analytics_granularity" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tool_call_analytics_granularity" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tool_call_analytics_aggregate = struct
@@ -136,8 +147,10 @@ module Tool_call_analytics_aggregate = struct
   let to_string = function True -> "true" | False -> "false" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tool_call_analytics_aggregate" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tool_call_analytics_aggregate" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tool_call_analytics_response_status = struct
@@ -158,8 +171,10 @@ module Tool_call_analytics_response_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tool_call_analytics_response_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tool_call_analytics_response_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_result_auth_config_summary_auth_mode = struct
@@ -169,8 +184,10 @@ module Create_result_auth_config_summary_auth_mode = struct
   let to_string = function Dcr -> "dcr" | Manual -> "manual" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_result_auth_config_summary_auth_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_result_auth_config_summary_auth_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_result_auth_config_summary_config = struct
@@ -183,37 +200,39 @@ module Create_result_auth_config_summary_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result_auth_config_summary_config"
-      (fun
-        authorization_endpoint
-        issuer
-        resource
-        revocation_endpoint
-        token_endpoint
-      ->
-        {
-          authorization_endpoint;
-          issuer;
-          resource;
-          revocation_endpoint;
-          token_endpoint;
-        })
-    |> Jsont.Object.mem "authorization_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authorization_endpoint)
-    |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issuer)
-    |> Jsont.Object.mem "resource" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource)
-    |> Jsont.Object.mem "revocation_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revocation_endpoint)
-    |> Jsont.Object.mem "token_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_endpoint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result_auth_config_summary_config"
+           (fun
+             authorization_endpoint
+             issuer
+             resource
+             revocation_endpoint
+             token_endpoint
+           ->
+             {
+               authorization_endpoint;
+               issuer;
+               resource;
+               revocation_endpoint;
+               token_endpoint;
+             })
+        |> Jsont.Object.mem "authorization_endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authorization_endpoint)
+        |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issuer)
+        |> Jsont.Object.mem "resource" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource)
+        |> Jsont.Object.mem "revocation_endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.revocation_endpoint)
+        |> Jsont.Object.mem "token_endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_endpoint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authorization_endpoint ?issuer ?resource ?revocation_endpoint
       ?token_endpoint () =
@@ -235,23 +254,27 @@ module Create_result_auth_config_summary_registration_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result_auth_config_summary_registration_info"
-      (fun client_id redirect_uris scope token_endpoint_auth_method ->
-        { client_id; redirect_uris; scope; token_endpoint_auth_method })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "redirect_uris"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redirect_uris)
-    |> Jsont.Object.mem "scope" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "token_endpoint_auth_method" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_endpoint_auth_method)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_result_auth_config_summary_registration_info"
+           (fun client_id redirect_uris scope token_endpoint_auth_method ->
+             { client_id; redirect_uris; scope; token_endpoint_auth_method })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "redirect_uris"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redirect_uris)
+        |> Jsont.Object.mem "scope" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "token_endpoint_auth_method"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_endpoint_auth_method)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?redirect_uris ?scope ?token_endpoint_auth_method () =
     { client_id; redirect_uris; scope; token_endpoint_auth_method }
@@ -268,40 +291,43 @@ module Create_result_auth_config_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result_auth_config_summary"
-      (fun
-        auth_mode
-        client_secret_version
-        config
-        has_client_secret
-        registration_info
-      ->
-        {
-          auth_mode;
-          client_secret_version;
-          config;
-          has_client_secret;
-          registration_info;
-        })
-    |> Jsont.Object.mem "auth_mode"
-         (Jsont.option Create_result_auth_config_summary_auth_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_mode)
-    |> Jsont.Object.mem "client_secret_version" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret_version)
-    |> Jsont.Object.mem "config"
-         (Jsont.option Create_result_auth_config_summary_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "has_client_secret" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_client_secret)
-    |> Jsont.Object.mem "registration_info"
-         (Jsont.option Create_result_auth_config_summary_registration_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registration_info)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result_auth_config_summary"
+           (fun
+             auth_mode
+             client_secret_version
+             config
+             has_client_secret
+             registration_info
+           ->
+             {
+               auth_mode;
+               client_secret_version;
+               config;
+               has_client_secret;
+               registration_info;
+             })
+        |> Jsont.Object.mem "auth_mode"
+             (Jsont.option Create_result_auth_config_summary_auth_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_mode)
+        |> Jsont.Object.mem "client_secret_version" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret_version)
+        |> Jsont.Object.mem "config"
+             (Jsont.option Create_result_auth_config_summary_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "has_client_secret" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_client_secret)
+        |> Jsont.Object.mem "registration_info"
+             (Jsont.option
+                Create_result_auth_config_summary_registration_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registration_info)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auth_mode ?client_secret_version ?config ?has_client_secret
       ?registration_info () =
@@ -330,8 +356,10 @@ module Create_body_auth_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_auth_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_auth_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_result_authentication_status = struct
@@ -360,8 +388,10 @@ module Create_result_authentication_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_result_authentication_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_result_authentication_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Sync_result_error_details = struct
@@ -374,25 +404,27 @@ module Sync_result_error_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sync_result_error_details"
-      (fun cause is_upstream mcp_code retryable status_code ->
-        { cause; is_upstream; mcp_code; retryable; status_code })
-    |> Jsont.Object.mem "cause" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cause)
-    |> Jsont.Object.mem "is_upstream" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_upstream)
-    |> Jsont.Object.mem "mcp_code" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mcp_code)
-    |> Jsont.Object.mem "retryable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retryable)
-    |> Jsont.Object.mem "status_code" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sync_result_error_details"
+           (fun cause is_upstream mcp_code retryable status_code ->
+             { cause; is_upstream; mcp_code; retryable; status_code })
+        |> Jsont.Object.mem "cause" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cause)
+        |> Jsont.Object.mem "is_upstream" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_upstream)
+        |> Jsont.Object.mem "mcp_code" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mcp_code)
+        |> Jsont.Object.mem "retryable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retryable)
+        |> Jsont.Object.mem "status_code" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cause ?is_upstream ?mcp_code ?retryable ?status_code () =
     { cause; is_upstream; mcp_code; retryable; status_code }
@@ -416,8 +448,10 @@ module Create_result_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_result_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_result_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_updated_tools_item = struct
@@ -429,21 +463,23 @@ module Create_body_updated_tools_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_updated_tools_item"
-      (fun alias description enabled name ->
-        { alias; description; enabled; name })
-    |> Jsont.Object.mem "alias" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_updated_tools_item"
+           (fun alias description enabled name ->
+             { alias; description; enabled; name })
+        |> Jsont.Object.mem "alias" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?alias ?description ?enabled ~name () =
     { alias; description; enabled; name }
@@ -477,136 +513,139 @@ module List_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item"
-      (fun
-        auth_config_summary
-        auth_type
-        authentication_status
-        created_at
-        created_by
-        description
-        error
-        error_details
-        hostname
-        id
-        is_shared_oauth_callback_enabled
-        last_successful_sync
-        last_synced
-        modified_at
-        modified_by
-        name
-        prompts
-        registered_at
-        secure_web_gateway
-        status
-        tools
-        updated_prompts
-        updated_tools
-      ->
-        {
-          auth_config_summary;
-          auth_type;
-          authentication_status;
-          created_at;
-          created_by;
-          description;
-          error;
-          error_details;
-          hostname;
-          id;
-          is_shared_oauth_callback_enabled;
-          last_successful_sync;
-          last_synced;
-          modified_at;
-          modified_by;
-          name;
-          prompts;
-          registered_at;
-          secure_web_gateway;
-          status;
-          tools;
-          updated_prompts;
-          updated_tools;
-        })
-    |> Jsont.Object.mem "auth_config_summary"
-         (Jsont.option Create_result_auth_config_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_config_summary)
-    |> Jsont.Object.mem "auth_type" Create_body_auth_type.jsont
-         ~enc:(fun (r : t) -> r.auth_type)
-    |> Jsont.Object.mem "authentication_status"
-         (Jsont.option Create_result_authentication_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authentication_status)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "error_details"
-         (Jsont.option Sync_result_error_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_details)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_shared_oauth_callback_enabled"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.is_shared_oauth_callback_enabled)
-    |> Jsont.Object.mem "last_successful_sync"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_successful_sync)
-    |> Jsont.Object.mem "last_synced"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_synced)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_by)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "prompts"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.prompts)
-    |> Jsont.Object.mem "registered_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registered_at)
-    |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secure_web_gateway)
-    |> Jsont.Object.mem "status" (Jsont.option Create_result_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "tools"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "updated_prompts"
-         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_prompts)
-    |> Jsont.Object.mem "updated_tools"
-         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_item"
+           (fun
+             auth_config_summary
+             auth_type
+             authentication_status
+             created_at
+             created_by
+             description
+             error
+             error_details
+             hostname
+             id
+             is_shared_oauth_callback_enabled
+             last_successful_sync
+             last_synced
+             modified_at
+             modified_by
+             name
+             prompts
+             registered_at
+             secure_web_gateway
+             status
+             tools
+             updated_prompts
+             updated_tools
+           ->
+             {
+               auth_config_summary;
+               auth_type;
+               authentication_status;
+               created_at;
+               created_by;
+               description;
+               error;
+               error_details;
+               hostname;
+               id;
+               is_shared_oauth_callback_enabled;
+               last_successful_sync;
+               last_synced;
+               modified_at;
+               modified_by;
+               name;
+               prompts;
+               registered_at;
+               secure_web_gateway;
+               status;
+               tools;
+               updated_prompts;
+               updated_tools;
+             })
+        |> Jsont.Object.mem "auth_config_summary"
+             (Jsont.option Create_result_auth_config_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_config_summary)
+        |> Jsont.Object.mem "auth_type" Create_body_auth_type.jsont
+             ~enc:(fun (r : t) -> r.auth_type)
+        |> Jsont.Object.mem "authentication_status"
+             (Jsont.option Create_result_authentication_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authentication_status)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "error_details"
+             (Jsont.option Sync_result_error_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_details)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_shared_oauth_callback_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.is_shared_oauth_callback_enabled)
+        |> Jsont.Object.mem "last_successful_sync"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_successful_sync)
+        |> Jsont.Object.mem "last_synced"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_synced)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_by)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "prompts"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.prompts)
+        |> Jsont.Object.mem "registered_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registered_at)
+        |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secure_web_gateway)
+        |> Jsont.Object.mem "status" (Jsont.option Create_result_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "tools"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "updated_prompts"
+             (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_prompts)
+        |> Jsont.Object.mem "updated_tools"
+             (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_tools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auth_config_summary ~auth_type ?authentication_status ?created_at
       ?created_by ?description ?error ?error_details ~hostname ~id
@@ -657,66 +696,70 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        auth_credentials
-        auth_type
-        client_secret
-        description
-        hostname
-        id
-        is_shared_oauth_callback_enabled
-        name
-        secure_web_gateway
-        updated_prompts
-        updated_tools
-      ->
-        {
-          auth_credentials;
-          auth_type;
-          client_secret;
-          description;
-          hostname;
-          id;
-          is_shared_oauth_callback_enabled;
-          name;
-          secure_web_gateway;
-          updated_prompts;
-          updated_tools;
-        })
-    |> Jsont.Object.mem "auth_credentials" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_credentials)
-    |> Jsont.Object.mem "auth_type" Create_body_auth_type.jsont
-         ~enc:(fun (r : t) -> r.auth_type)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_shared_oauth_callback_enabled"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.is_shared_oauth_callback_enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secure_web_gateway)
-    |> Jsont.Object.mem "updated_prompts"
-         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_prompts)
-    |> Jsont.Object.mem "updated_tools"
-         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             auth_credentials
+             auth_type
+             client_secret
+             description
+             hostname
+             id
+             is_shared_oauth_callback_enabled
+             name
+             secure_web_gateway
+             updated_prompts
+             updated_tools
+           ->
+             {
+               auth_credentials;
+               auth_type;
+               client_secret;
+               description;
+               hostname;
+               id;
+               is_shared_oauth_callback_enabled;
+               name;
+               secure_web_gateway;
+               updated_prompts;
+               updated_tools;
+             })
+        |> Jsont.Object.mem "auth_credentials" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_credentials)
+        |> Jsont.Object.mem "auth_type" Create_body_auth_type.jsont
+             ~enc:(fun (r : t) -> r.auth_type)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_shared_oauth_callback_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.is_shared_oauth_callback_enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secure_web_gateway)
+        |> Jsont.Object.mem "updated_prompts"
+             (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_prompts)
+        |> Jsont.Object.mem "updated_tools"
+             (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_tools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auth_credentials ~auth_type ?client_secret ?description ~hostname
       ~id ?is_shared_oauth_callback_enabled ~name ?secure_web_gateway
@@ -764,136 +807,139 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
-      (fun
-        auth_config_summary
-        auth_type
-        authentication_status
-        created_at
-        created_by
-        description
-        error
-        error_details
-        hostname
-        id
-        is_shared_oauth_callback_enabled
-        last_successful_sync
-        last_synced
-        modified_at
-        modified_by
-        name
-        prompts
-        registered_at
-        secure_web_gateway
-        status
-        tools
-        updated_prompts
-        updated_tools
-      ->
-        {
-          auth_config_summary;
-          auth_type;
-          authentication_status;
-          created_at;
-          created_by;
-          description;
-          error;
-          error_details;
-          hostname;
-          id;
-          is_shared_oauth_callback_enabled;
-          last_successful_sync;
-          last_synced;
-          modified_at;
-          modified_by;
-          name;
-          prompts;
-          registered_at;
-          secure_web_gateway;
-          status;
-          tools;
-          updated_prompts;
-          updated_tools;
-        })
-    |> Jsont.Object.mem "auth_config_summary"
-         (Jsont.option Create_result_auth_config_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_config_summary)
-    |> Jsont.Object.mem "auth_type" Create_body_auth_type.jsont
-         ~enc:(fun (r : t) -> r.auth_type)
-    |> Jsont.Object.mem "authentication_status"
-         (Jsont.option Create_result_authentication_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authentication_status)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "error_details"
-         (Jsont.option Sync_result_error_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_details)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_shared_oauth_callback_enabled"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.is_shared_oauth_callback_enabled)
-    |> Jsont.Object.mem "last_successful_sync"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_successful_sync)
-    |> Jsont.Object.mem "last_synced"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_synced)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_by)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "prompts"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.prompts)
-    |> Jsont.Object.mem "registered_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registered_at)
-    |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secure_web_gateway)
-    |> Jsont.Object.mem "status" (Jsont.option Create_result_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "tools"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "updated_prompts"
-         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_prompts)
-    |> Jsont.Object.mem "updated_tools"
-         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result"
+           (fun
+             auth_config_summary
+             auth_type
+             authentication_status
+             created_at
+             created_by
+             description
+             error
+             error_details
+             hostname
+             id
+             is_shared_oauth_callback_enabled
+             last_successful_sync
+             last_synced
+             modified_at
+             modified_by
+             name
+             prompts
+             registered_at
+             secure_web_gateway
+             status
+             tools
+             updated_prompts
+             updated_tools
+           ->
+             {
+               auth_config_summary;
+               auth_type;
+               authentication_status;
+               created_at;
+               created_by;
+               description;
+               error;
+               error_details;
+               hostname;
+               id;
+               is_shared_oauth_callback_enabled;
+               last_successful_sync;
+               last_synced;
+               modified_at;
+               modified_by;
+               name;
+               prompts;
+               registered_at;
+               secure_web_gateway;
+               status;
+               tools;
+               updated_prompts;
+               updated_tools;
+             })
+        |> Jsont.Object.mem "auth_config_summary"
+             (Jsont.option Create_result_auth_config_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_config_summary)
+        |> Jsont.Object.mem "auth_type" Create_body_auth_type.jsont
+             ~enc:(fun (r : t) -> r.auth_type)
+        |> Jsont.Object.mem "authentication_status"
+             (Jsont.option Create_result_authentication_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authentication_status)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "error_details"
+             (Jsont.option Sync_result_error_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_details)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_shared_oauth_callback_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.is_shared_oauth_callback_enabled)
+        |> Jsont.Object.mem "last_successful_sync"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_successful_sync)
+        |> Jsont.Object.mem "last_synced"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_synced)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_by)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "prompts"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.prompts)
+        |> Jsont.Object.mem "registered_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registered_at)
+        |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secure_web_gateway)
+        |> Jsont.Object.mem "status" (Jsont.option Create_result_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "tools"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "updated_prompts"
+             (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_prompts)
+        |> Jsont.Object.mem "updated_tools"
+             (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_tools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auth_config_summary ~auth_type ?authentication_status ?created_at
       ?created_by ?description ?error ?error_details ~hostname ~id
@@ -943,57 +989,60 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun
-        auth_credentials
-        client_secret
-        description
-        is_shared_oauth_callback_enabled
-        name
-        secure_web_gateway
-        updated_prompts
-        updated_tools
-      ->
-        {
-          auth_credentials;
-          client_secret;
-          description;
-          is_shared_oauth_callback_enabled;
-          name;
-          secure_web_gateway;
-          updated_prompts;
-          updated_tools;
-        })
-    |> Jsont.Object.mem "auth_credentials" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_credentials)
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "is_shared_oauth_callback_enabled"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.is_shared_oauth_callback_enabled)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secure_web_gateway)
-    |> Jsont.Object.mem "updated_prompts"
-         (Cloudflare_runtime.nullable
-            (Jsont.list Create_body_updated_tools_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_prompts)
-    |> Jsont.Object.mem "updated_tools"
-         (Cloudflare_runtime.nullable
-            (Jsont.list Create_body_updated_tools_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun
+             auth_credentials
+             client_secret
+             description
+             is_shared_oauth_callback_enabled
+             name
+             secure_web_gateway
+             updated_prompts
+             updated_tools
+           ->
+             {
+               auth_credentials;
+               client_secret;
+               description;
+               is_shared_oauth_callback_enabled;
+               name;
+               secure_web_gateway;
+               updated_prompts;
+               updated_tools;
+             })
+        |> Jsont.Object.mem "auth_credentials" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_credentials)
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "is_shared_oauth_callback_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.is_shared_oauth_callback_enabled)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secure_web_gateway)
+        |> Jsont.Object.mem "updated_prompts"
+             (Cloudflare_runtime.nullable
+                (Jsont.list Create_body_updated_tools_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_prompts)
+        |> Jsont.Object.mem "updated_tools"
+             (Cloudflare_runtime.nullable
+                (Jsont.list Create_body_updated_tools_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_tools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auth_credentials ?client_secret ?description
       ?is_shared_oauth_callback_enabled ?name ?secure_web_gateway
@@ -1031,8 +1080,10 @@ module Sync_result_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sync_result_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sync_result_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sync_result = struct
@@ -1043,19 +1094,21 @@ module Sync_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sync_result" (fun error error_details status ->
-        { error; error_details; status })
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "error_details"
-         (Jsont.option Sync_result_error_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_details)
-    |> Jsont.Object.mem "status" (Jsont.option Sync_result_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sync_result" (fun error error_details status ->
+             { error; error_details; status })
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "error_details"
+             (Jsont.option Sync_result_error_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_details)
+        |> Jsont.Object.mem "status" (Jsont.option Sync_result_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error ?error_details ?status () = { error; error_details; status }
 end

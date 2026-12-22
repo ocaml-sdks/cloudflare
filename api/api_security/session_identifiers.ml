@@ -16,21 +16,25 @@ module Auth_id_characteristic_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Auth_id_characteristic_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Auth_id_characteristic_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Auth_id_characteristic = struct
   type t = { name : string; type_ : Auth_id_characteristic_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_id_characteristic" (fun name type_ ->
-        { name; type_ })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" Auth_id_characteristic_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_id_characteristic" (fun name type_ ->
+             { name; type_ })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" Auth_id_characteristic_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~type_ () = { name; type_ }
 end
@@ -39,13 +43,15 @@ module Auth_id_characteristic_jwt_claim = struct
   type t = { name : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_id_characteristic_jwt_claim" (fun name type_ ->
-        { name; type_ })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_id_characteristic_jwt_claim"
+           (fun name type_ -> { name; type_ })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name () = { name; type_ = "jwt" }
 end
@@ -57,45 +63,49 @@ module Auth_id_characteristics_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "name"; "type" ], [ "type"; "name" ]))
-            Auth_id_characteristic.jsont
-            (fun x -> Auth_id_characteristic x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "name"; "type" ], [ "type"; "name" ]))
-            Auth_id_characteristic_jwt_claim.jsont
-            (fun x -> Auth_id_characteristic_jwt_claim x);
-        ]
-    in
-    let enc = function
-      | Auth_id_characteristic x ->
-          Cloudflare_runtime.Untagged.encode Auth_id_characteristic.jsont x
-      | Auth_id_characteristic_jwt_claim x ->
-          Cloudflare_runtime.Untagged.encode
-            Auth_id_characteristic_jwt_claim.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Auth_id_characteristics_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "name"; "type" ], [ "type"; "name" ]))
+                 Auth_id_characteristic.jsont
+                 (fun x -> Auth_id_characteristic x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "name"; "type" ], [ "type"; "name" ]))
+                 Auth_id_characteristic_jwt_claim.jsont
+                 (fun x -> Auth_id_characteristic_jwt_claim x);
+             ]
+         in
+         let enc = function
+           | Auth_id_characteristic x ->
+               Cloudflare_runtime.Untagged.encode Auth_id_characteristic.jsont x
+           | Auth_id_characteristic_jwt_claim x ->
+               Cloudflare_runtime.Untagged.encode
+                 Auth_id_characteristic_jwt_claim.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Auth_id_characteristics_item" ~dec ~enc Jsont.json))
 end
 
 module Configuration = struct
   type t = { auth_id_characteristics : Auth_id_characteristics_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Configuration" (fun auth_id_characteristics ->
-        { auth_id_characteristics })
-    |> Jsont.Object.mem "auth_id_characteristics"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Auth_id_characteristics_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.auth_id_characteristics)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Configuration" (fun auth_id_characteristics ->
+             { auth_id_characteristics })
+        |> Jsont.Object.mem "auth_id_characteristics"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Auth_id_characteristics_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.auth_id_characteristics)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~auth_id_characteristics () = { auth_id_characteristics }
 end

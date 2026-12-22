@@ -6,16 +6,18 @@ module Target_environment_info = struct
   type t = { display_name : string; target_environment : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Target_environment_info"
-      (fun display_name target_environment ->
-        { display_name; target_environment })
-    |> Jsont.Object.mem "display_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "target_environment"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.target_environment)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Target_environment_info"
+           (fun display_name target_environment ->
+             { display_name; target_environment })
+        |> Jsont.Object.mem "display_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "target_environment"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_environment)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~display_name ~target_environment () =
     { display_name; target_environment }

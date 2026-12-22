@@ -6,16 +6,18 @@ module Stream_usage_data_point = struct
   type t = { stream_minutes_viewed : int64 option; ts : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Stream_usage_data_point"
-      (fun stream_minutes_viewed ts -> { stream_minutes_viewed; ts })
-    |> Jsont.Object.mem "streamMinutesViewed"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stream_minutes_viewed)
-    |> Jsont.Object.mem "ts" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Stream_usage_data_point"
+           (fun stream_minutes_viewed ts -> { stream_minutes_viewed; ts })
+        |> Jsont.Object.mem "streamMinutesViewed"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stream_minutes_viewed)
+        |> Jsont.Object.mem "ts" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?stream_minutes_viewed ?ts () = { stream_minutes_viewed; ts }
 end
@@ -34,8 +36,10 @@ module Get_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_time_delta = struct
@@ -60,7 +64,10 @@ module Get_time_delta = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_time_delta" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_time_delta" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_or_zone ~account_or_zone_id ?metrics ?since ?until ?time_delta

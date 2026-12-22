@@ -11,20 +11,23 @@ module List_response_pagination = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_pagination"
-      (fun page page_size total_count total_pages ->
-        { page; page_size; total_count; total_pages })
-    |> Jsont.Object.mem "page" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.page)
-    |> Jsont.Object.mem "pageSize" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.page_size)
-    |> Jsont.Object.mem "totalCount"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "totalPages"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.total_pages)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response_pagination"
+           (fun page page_size total_count total_pages ->
+             { page; page_size; total_count; total_pages })
+        |> Jsont.Object.mem "page" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.page)
+        |> Jsont.Object.mem "pageSize"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.page_size)
+        |> Jsont.Object.mem "totalCount"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "totalPages"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.total_pages)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~page ~page_size ~total_count ~total_pages () =
     { page; page_size; total_count; total_pages }
@@ -62,8 +65,10 @@ module Create_body_priority_with_value_tlp = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_priority_with_value_tlp" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_priority_with_value_tlp" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_response_active_duration_annotated = struct
@@ -73,15 +78,17 @@ module Create_response_active_duration_annotated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_active_duration_annotated"
-      (fun tlp value -> { tlp; value })
-    |> Jsont.Object.mem "tlp"
-         (Jsont.option Create_body_priority_with_value_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_active_duration_annotated"
+           (fun tlp value -> { tlp; value })
+        |> Jsont.Object.mem "tlp"
+             (Jsont.option Create_body_priority_with_value_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?tlp ~value () = { tlp; value }
 end
@@ -94,18 +101,20 @@ module Create_response_motive_annotated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_motive_annotated"
-      (fun confidence tlp value -> { confidence; tlp; value })
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "tlp"
-         (Jsont.option Create_body_priority_with_value_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_motive_annotated"
+           (fun confidence tlp value -> { confidence; tlp; value })
+        |> Jsont.Object.mem "confidence" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "tlp"
+             (Jsont.option Create_body_priority_with_value_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?confidence ?tlp ~value () = { confidence; tlp; value }
 end
@@ -142,8 +151,10 @@ module Edit_body_aliases_item_tlp = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Edit_body_aliases_item_tlp" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Edit_body_aliases_item_tlp" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Edit_body_aliases_item = struct
@@ -154,18 +165,20 @@ module Edit_body_aliases_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body_aliases_item" (fun confidence tlp value ->
-        { confidence; tlp; value })
-    |> Jsont.Object.mem "confidence" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "tlp"
-         (Cloudflare_runtime.nullable Edit_body_aliases_item_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body_aliases_item"
+           (fun confidence tlp value -> { confidence; tlp; value })
+        |> Jsont.Object.mem "confidence" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "tlp"
+             (Cloudflare_runtime.nullable Edit_body_aliases_item_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?confidence ?tlp ~value () =
     {
@@ -179,14 +192,17 @@ module Edit_body_external_references_item = struct
   type t = { description : string option option; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body_external_references_item"
-      (fun description url -> { description; url })
-    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body_external_references_item"
+           (fun description url -> { description; url })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~url () =
     { description = Stdlib.Option.map Stdlib.Option.some description; url }
@@ -199,15 +215,18 @@ module Create_response_external_references_annotated_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_external_references_annotated_item"
-      (fun tlp value -> { tlp; value })
-    |> Jsont.Object.mem "tlp"
-         (Jsont.option Create_body_priority_with_value_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_response_external_references_annotated_item"
+           (fun tlp value -> { tlp; value })
+        |> Jsont.Object.mem "tlp"
+             (Jsont.option Create_body_priority_with_value_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?tlp ~value () = { tlp; value }
 end
@@ -220,18 +239,20 @@ module Create_response_origin_country_iso_annotated = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_origin_country_iso_annotated"
-      (fun confidence tlp value -> { confidence; tlp; value })
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "tlp"
-         (Jsont.option Create_body_priority_with_value_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_origin_country_iso_annotated"
+           (fun confidence tlp value -> { confidence; tlp; value })
+        |> Jsont.Object.mem "confidence" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "tlp"
+             (Jsont.option Create_body_priority_with_value_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?confidence ?tlp ?value () = { confidence; tlp; value }
 end
@@ -240,15 +261,17 @@ module Create_response_priority_annotated = struct
   type t = { tlp : Create_body_priority_with_value_tlp.t option; value : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_priority_annotated"
-      (fun tlp value -> { tlp; value })
-    |> Jsont.Object.mem "tlp"
-         (Jsont.option Create_body_priority_with_value_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_priority_annotated"
+           (fun tlp value -> { tlp; value })
+        |> Jsont.Object.mem "tlp"
+             (Jsont.option Create_body_priority_with_value_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?tlp ~value () = { tlp; value }
 end
@@ -285,8 +308,10 @@ module Create_response_tlp = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_response_tlp" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_response_tlp" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_response_tags_item = struct
@@ -335,211 +360,216 @@ module List_response_tags_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_tags_item"
-      (fun
-        active_duration
-        active_duration_annotated
-        actor_category
-        actor_category_annotated
-        alias_group_names
-        alias_group_names_internal
-        aliases
-        attribution_organization
-        attribution_organization_annotated
-        category_name
-        category_uuid
-        confidence
-        created_at
-        date_of_discovery
-        description
-        external_reference_links
-        external_references
-        external_references_annotated
-        internal_aliases
-        internal_description
-        last_seen
-        motive
-        motive_annotated
-        opsec_level
-        opsec_level_annotated
-        origin_country_iso
-        origin_country_iso_annotated
-        priority
-        priority_annotated
-        properties
-        sophistication_level
-        sophistication_level_annotated
-        tlp
-        updated_at
-        uuid
-        value
-        version
-      ->
-        {
-          active_duration;
-          active_duration_annotated;
-          actor_category;
-          actor_category_annotated;
-          alias_group_names;
-          alias_group_names_internal;
-          aliases;
-          attribution_organization;
-          attribution_organization_annotated;
-          category_name;
-          category_uuid;
-          confidence;
-          created_at;
-          date_of_discovery;
-          description;
-          external_reference_links;
-          external_references;
-          external_references_annotated;
-          internal_aliases;
-          internal_description;
-          last_seen;
-          motive;
-          motive_annotated;
-          opsec_level;
-          opsec_level_annotated;
-          origin_country_iso;
-          origin_country_iso_annotated;
-          priority;
-          priority_annotated;
-          properties;
-          sophistication_level;
-          sophistication_level_annotated;
-          tlp;
-          updated_at;
-          uuid;
-          value;
-          version;
-        })
-    |> Jsont.Object.mem "activeDuration" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_duration)
-    |> Jsont.Object.mem "activeDuration_annotated"
-         (Jsont.option Create_response_active_duration_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_duration_annotated)
-    |> Jsont.Object.mem "actorCategory" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_category)
-    |> Jsont.Object.mem "actorCategory_annotated"
-         (Jsont.option Create_response_motive_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_category_annotated)
-    |> Jsont.Object.mem "aliasGroupNames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias_group_names)
-    |> Jsont.Object.mem "aliasGroupNamesInternal"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias_group_names_internal)
-    |> Jsont.Object.mem "aliases"
-         (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aliases)
-    |> Jsont.Object.mem "attributionOrganization" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attribution_organization)
-    |> Jsont.Object.mem "attributionOrganization_annotated"
-         (Jsont.option Create_response_motive_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attribution_organization_annotated)
-    |> Jsont.Object.mem "categoryName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.category_name)
-    |> Jsont.Object.mem "categoryUuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.category_uuid)
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dateOfDiscovery" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_of_discovery)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "externalReferenceLinks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_reference_links)
-    |> Jsont.Object.mem "externalReferences"
-         (Jsont.option (Jsont.list Edit_body_external_references_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_references)
-    |> Jsont.Object.mem "externalReferences_annotated"
-         (Jsont.option
-            (Jsont.list Create_response_external_references_annotated_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_references_annotated)
-    |> Jsont.Object.mem "internalAliases"
-         (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_aliases)
-    |> Jsont.Object.mem "internalDescription" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_description)
-    |> Jsont.Object.mem "lastSeen" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_seen)
-    |> Jsont.Object.mem "motive" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.motive)
-    |> Jsont.Object.mem "motive_annotated"
-         (Jsont.option Create_response_motive_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.motive_annotated)
-    |> Jsont.Object.mem "opsecLevel" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.opsec_level)
-    |> Jsont.Object.mem "opsecLevel_annotated"
-         (Jsont.option Create_response_motive_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.opsec_level_annotated)
-    |> Jsont.Object.mem "originCountryISO" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_country_iso)
-    |> Jsont.Object.mem "originCountryISO_annotated"
-         (Jsont.option Create_response_origin_country_iso_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_country_iso_annotated)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "priority_annotated"
-         (Jsont.option Create_response_priority_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority_annotated)
-    |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "sophisticationLevel" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sophistication_level)
-    |> Jsont.Object.mem "sophisticationLevel_annotated"
-         (Jsont.option Create_response_motive_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sophistication_level_annotated)
-    |> Jsont.Object.mem "tlp" (Jsont.option Create_response_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response_tags_item"
+           (fun
+             active_duration
+             active_duration_annotated
+             actor_category
+             actor_category_annotated
+             alias_group_names
+             alias_group_names_internal
+             aliases
+             attribution_organization
+             attribution_organization_annotated
+             category_name
+             category_uuid
+             confidence
+             created_at
+             date_of_discovery
+             description
+             external_reference_links
+             external_references
+             external_references_annotated
+             internal_aliases
+             internal_description
+             last_seen
+             motive
+             motive_annotated
+             opsec_level
+             opsec_level_annotated
+             origin_country_iso
+             origin_country_iso_annotated
+             priority
+             priority_annotated
+             properties
+             sophistication_level
+             sophistication_level_annotated
+             tlp
+             updated_at
+             uuid
+             value
+             version
+           ->
+             {
+               active_duration;
+               active_duration_annotated;
+               actor_category;
+               actor_category_annotated;
+               alias_group_names;
+               alias_group_names_internal;
+               aliases;
+               attribution_organization;
+               attribution_organization_annotated;
+               category_name;
+               category_uuid;
+               confidence;
+               created_at;
+               date_of_discovery;
+               description;
+               external_reference_links;
+               external_references;
+               external_references_annotated;
+               internal_aliases;
+               internal_description;
+               last_seen;
+               motive;
+               motive_annotated;
+               opsec_level;
+               opsec_level_annotated;
+               origin_country_iso;
+               origin_country_iso_annotated;
+               priority;
+               priority_annotated;
+               properties;
+               sophistication_level;
+               sophistication_level_annotated;
+               tlp;
+               updated_at;
+               uuid;
+               value;
+               version;
+             })
+        |> Jsont.Object.mem "activeDuration" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_duration)
+        |> Jsont.Object.mem "activeDuration_annotated"
+             (Jsont.option Create_response_active_duration_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_duration_annotated)
+        |> Jsont.Object.mem "actorCategory" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_category)
+        |> Jsont.Object.mem "actorCategory_annotated"
+             (Jsont.option Create_response_motive_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_category_annotated)
+        |> Jsont.Object.mem "aliasGroupNames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias_group_names)
+        |> Jsont.Object.mem "aliasGroupNamesInternal"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias_group_names_internal)
+        |> Jsont.Object.mem "aliases"
+             (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aliases)
+        |> Jsont.Object.mem "attributionOrganization"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attribution_organization)
+        |> Jsont.Object.mem "attributionOrganization_annotated"
+             (Jsont.option Create_response_motive_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attribution_organization_annotated)
+        |> Jsont.Object.mem "categoryName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.category_name)
+        |> Jsont.Object.mem "categoryUuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.category_uuid)
+        |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "dateOfDiscovery" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_of_discovery)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "externalReferenceLinks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_reference_links)
+        |> Jsont.Object.mem "externalReferences"
+             (Jsont.option
+                (Jsont.list Edit_body_external_references_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_references)
+        |> Jsont.Object.mem "externalReferences_annotated"
+             (Jsont.option
+                (Jsont.list
+                   Create_response_external_references_annotated_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_references_annotated)
+        |> Jsont.Object.mem "internalAliases"
+             (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_aliases)
+        |> Jsont.Object.mem "internalDescription" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_description)
+        |> Jsont.Object.mem "lastSeen" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_seen)
+        |> Jsont.Object.mem "motive" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.motive)
+        |> Jsont.Object.mem "motive_annotated"
+             (Jsont.option Create_response_motive_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.motive_annotated)
+        |> Jsont.Object.mem "opsecLevel" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.opsec_level)
+        |> Jsont.Object.mem "opsecLevel_annotated"
+             (Jsont.option Create_response_motive_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.opsec_level_annotated)
+        |> Jsont.Object.mem "originCountryISO" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_country_iso)
+        |> Jsont.Object.mem "originCountryISO_annotated"
+             (Jsont.option Create_response_origin_country_iso_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_country_iso_annotated)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "priority_annotated"
+             (Jsont.option Create_response_priority_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority_annotated)
+        |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "sophisticationLevel" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sophistication_level)
+        |> Jsont.Object.mem "sophisticationLevel_annotated"
+             (Jsont.option Create_response_motive_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sophistication_level_annotated)
+        |> Jsont.Object.mem "tlp" (Jsont.option Create_response_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_duration ?active_duration_annotated ?actor_category
       ?actor_category_annotated ?alias_group_names ?alias_group_names_internal
@@ -600,16 +630,18 @@ module List_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response" (fun pagination tags ->
-        { pagination; tags })
-    |> Jsont.Object.mem "pagination" List_response_pagination.jsont
-         ~enc:(fun (r : t) -> r.pagination)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_response_tags_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response" (fun pagination tags ->
+             { pagination; tags })
+        |> Jsont.Object.mem "pagination" List_response_pagination.jsont
+             ~enc:(fun (r : t) -> r.pagination)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_response_tags_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pagination ~tags () = { pagination; tags }
 end
@@ -661,30 +693,36 @@ module List_filters_item_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_filters_item_op" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_filters_item_op" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_filters_item_value_3_item = struct
   type t = String of string | Number of float | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_filters_item_value_3_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_filters_item_value_3_item" ~dec ~enc Jsont.json))
 end
 
 module List_filters_item_value = struct
@@ -695,28 +733,34 @@ module List_filters_item_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list List_filters_item_value_3_item.jsont) (fun x -> List x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | List x ->
-          Cloudflare_runtime.Untagged.encode
-            (Jsont.list List_filters_item_value_3_item.jsont)
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_filters_item_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array
+                 (Jsont.list List_filters_item_value_3_item.jsont) (fun x ->
+                   List x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | List x ->
+               Cloudflare_runtime.Untagged.encode
+                 (Jsont.list List_filters_item_value_3_item.jsont)
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_filters_item_value" ~dec ~enc Jsont.json))
 end
 
 module List_filters_item = struct
@@ -727,16 +771,18 @@ module List_filters_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_filters_item" (fun field op value ->
-        { field; op; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" List_filters_item_op.jsont ~enc:(fun (r : t) ->
-        r.op)
-    |> Jsont.Object.mem "value" (Jsont.option List_filters_item_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_filters_item" (fun field op value ->
+             { field; op; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" List_filters_item_op.jsont ~enc:(fun (r : t) ->
+            r.op)
+        |> Jsont.Object.mem "value" (Jsont.option List_filters_item_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~field ~op ?value () = { field; op; value }
 end
@@ -749,18 +795,20 @@ module Edit_body_motive_with_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body_motive_with_value"
-      (fun confidence tlp value -> { confidence; tlp; value })
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "tlp"
-         (Jsont.option Create_body_priority_with_value_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body_motive_with_value"
+           (fun confidence tlp value -> { confidence; tlp; value })
+        |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "tlp"
+             (Jsont.option Create_body_priority_with_value_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?confidence ?tlp ~value () = { confidence; tlp; value }
 end
@@ -772,26 +820,30 @@ module Edit_body_motive = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "confidence"; "tlp"; "value" ], [ "value" ]))
-            Edit_body_motive_with_value.jsont
-            (fun x -> With_value x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | With_value x ->
-          Cloudflare_runtime.Untagged.encode Edit_body_motive_with_value.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Edit_body_motive" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "confidence"; "tlp"; "value" ], [ "value" ]))
+                 Edit_body_motive_with_value.jsont
+                 (fun x -> With_value x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | With_value x ->
+               Cloudflare_runtime.Untagged.encode
+                 Edit_body_motive_with_value.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Edit_body_motive" ~dec ~enc Jsont.json))
 end
 
 module Edit_body_priority_with_value = struct
@@ -802,18 +854,20 @@ module Edit_body_priority_with_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body_priority_with_value"
-      (fun confidence tlp value -> { confidence; tlp; value })
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "tlp"
-         (Jsont.option Create_body_priority_with_value_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body_priority_with_value"
+           (fun confidence tlp value -> { confidence; tlp; value })
+        |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "tlp"
+             (Jsont.option Create_body_priority_with_value_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?confidence ?tlp ~value () = { confidence; tlp; value }
 end
@@ -825,27 +879,30 @@ module Edit_body_priority = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "confidence"; "tlp"; "value" ], [ "value" ]))
-            Edit_body_priority_with_value.jsont
-            (fun x -> With_value x);
-        ]
-    in
-    let enc = function
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | With_value x ->
-          Cloudflare_runtime.Untagged.encode Edit_body_priority_with_value.jsont
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Edit_body_priority" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "confidence"; "tlp"; "value" ], [ "value" ]))
+                 Edit_body_priority_with_value.jsont
+                 (fun x -> With_value x);
+             ]
+         in
+         let enc = function
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | With_value x ->
+               Cloudflare_runtime.Untagged.encode
+                 Edit_body_priority_with_value.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Edit_body_priority" ~dec ~enc Jsont.json))
 end
 
 module Create_body_tlp = struct
@@ -880,7 +937,10 @@ module Create_body_tlp = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_tlp" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_tlp" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -911,134 +971,140 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        active_duration
-        actor_category
-        alias_group_names
-        alias_group_names_internal
-        aliases
-        attribution_organization
-        category_uuid
-        confidence
-        date_of_discovery
-        description
-        external_reference_links
-        external_references
-        internal_aliases
-        internal_description
-        last_seen
-        motive
-        opsec_level
-        origin_country_iso
-        priority
-        properties
-        sophistication_level
-        tlp
-        value
-      ->
-        {
-          active_duration;
-          actor_category;
-          alias_group_names;
-          alias_group_names_internal;
-          aliases;
-          attribution_organization;
-          category_uuid;
-          confidence;
-          date_of_discovery;
-          description;
-          external_reference_links;
-          external_references;
-          internal_aliases;
-          internal_description;
-          last_seen;
-          motive;
-          opsec_level;
-          origin_country_iso;
-          priority;
-          properties;
-          sophistication_level;
-          tlp;
-          value;
-        })
-    |> Jsont.Object.mem "activeDuration" (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_duration)
-    |> Jsont.Object.mem "actorCategory" (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_category)
-    |> Jsont.Object.mem "aliasGroupNames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias_group_names)
-    |> Jsont.Object.mem "aliasGroupNamesInternal"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias_group_names_internal)
-    |> Jsont.Object.mem "aliases"
-         (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aliases)
-    |> Jsont.Object.mem "attributionOrganization"
-         (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attribution_organization)
-    |> Jsont.Object.mem "categoryUuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.category_uuid)
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "dateOfDiscovery" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_of_discovery)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "externalReferenceLinks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_reference_links)
-    |> Jsont.Object.mem "externalReferences"
-         (Jsont.option (Jsont.list Edit_body_external_references_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_references)
-    |> Jsont.Object.mem "internalAliases"
-         (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_aliases)
-    |> Jsont.Object.mem "internalDescription" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_description)
-    |> Jsont.Object.mem "lastSeen" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_seen)
-    |> Jsont.Object.mem "motive" (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.motive)
-    |> Jsont.Object.mem "opsecLevel" (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.opsec_level)
-    |> Jsont.Object.mem "originCountryISO" (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_country_iso)
-    |> Jsont.Object.mem "priority" (Jsont.option Edit_body_priority.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "sophisticationLevel"
-         (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sophistication_level)
-    |> Jsont.Object.mem "tlp" (Jsont.option Create_body_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             active_duration
+             actor_category
+             alias_group_names
+             alias_group_names_internal
+             aliases
+             attribution_organization
+             category_uuid
+             confidence
+             date_of_discovery
+             description
+             external_reference_links
+             external_references
+             internal_aliases
+             internal_description
+             last_seen
+             motive
+             opsec_level
+             origin_country_iso
+             priority
+             properties
+             sophistication_level
+             tlp
+             value
+           ->
+             {
+               active_duration;
+               actor_category;
+               alias_group_names;
+               alias_group_names_internal;
+               aliases;
+               attribution_organization;
+               category_uuid;
+               confidence;
+               date_of_discovery;
+               description;
+               external_reference_links;
+               external_references;
+               internal_aliases;
+               internal_description;
+               last_seen;
+               motive;
+               opsec_level;
+               origin_country_iso;
+               priority;
+               properties;
+               sophistication_level;
+               tlp;
+               value;
+             })
+        |> Jsont.Object.mem "activeDuration"
+             (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_duration)
+        |> Jsont.Object.mem "actorCategory"
+             (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_category)
+        |> Jsont.Object.mem "aliasGroupNames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias_group_names)
+        |> Jsont.Object.mem "aliasGroupNamesInternal"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias_group_names_internal)
+        |> Jsont.Object.mem "aliases"
+             (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aliases)
+        |> Jsont.Object.mem "attributionOrganization"
+             (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attribution_organization)
+        |> Jsont.Object.mem "categoryUuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.category_uuid)
+        |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "dateOfDiscovery" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_of_discovery)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "externalReferenceLinks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_reference_links)
+        |> Jsont.Object.mem "externalReferences"
+             (Jsont.option
+                (Jsont.list Edit_body_external_references_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_references)
+        |> Jsont.Object.mem "internalAliases"
+             (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_aliases)
+        |> Jsont.Object.mem "internalDescription" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_description)
+        |> Jsont.Object.mem "lastSeen" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_seen)
+        |> Jsont.Object.mem "motive" (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.motive)
+        |> Jsont.Object.mem "opsecLevel" (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.opsec_level)
+        |> Jsont.Object.mem "originCountryISO"
+             (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_country_iso)
+        |> Jsont.Object.mem "priority" (Jsont.option Edit_body_priority.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "sophisticationLevel"
+             (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sophistication_level)
+        |> Jsont.Object.mem "tlp" (Jsont.option Create_body_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_duration ?actor_category ?alias_group_names
       ?alias_group_names_internal ?aliases ?attribution_organization
@@ -1119,211 +1185,216 @@ module Create_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response"
-      (fun
-        active_duration
-        active_duration_annotated
-        actor_category
-        actor_category_annotated
-        alias_group_names
-        alias_group_names_internal
-        aliases
-        attribution_organization
-        attribution_organization_annotated
-        category_name
-        category_uuid
-        confidence
-        created_at
-        date_of_discovery
-        description
-        external_reference_links
-        external_references
-        external_references_annotated
-        internal_aliases
-        internal_description
-        last_seen
-        motive
-        motive_annotated
-        opsec_level
-        opsec_level_annotated
-        origin_country_iso
-        origin_country_iso_annotated
-        priority
-        priority_annotated
-        properties
-        sophistication_level
-        sophistication_level_annotated
-        tlp
-        updated_at
-        uuid
-        value
-        version
-      ->
-        {
-          active_duration;
-          active_duration_annotated;
-          actor_category;
-          actor_category_annotated;
-          alias_group_names;
-          alias_group_names_internal;
-          aliases;
-          attribution_organization;
-          attribution_organization_annotated;
-          category_name;
-          category_uuid;
-          confidence;
-          created_at;
-          date_of_discovery;
-          description;
-          external_reference_links;
-          external_references;
-          external_references_annotated;
-          internal_aliases;
-          internal_description;
-          last_seen;
-          motive;
-          motive_annotated;
-          opsec_level;
-          opsec_level_annotated;
-          origin_country_iso;
-          origin_country_iso_annotated;
-          priority;
-          priority_annotated;
-          properties;
-          sophistication_level;
-          sophistication_level_annotated;
-          tlp;
-          updated_at;
-          uuid;
-          value;
-          version;
-        })
-    |> Jsont.Object.mem "activeDuration" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_duration)
-    |> Jsont.Object.mem "activeDuration_annotated"
-         (Jsont.option Create_response_active_duration_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_duration_annotated)
-    |> Jsont.Object.mem "actorCategory" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_category)
-    |> Jsont.Object.mem "actorCategory_annotated"
-         (Jsont.option Create_response_motive_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_category_annotated)
-    |> Jsont.Object.mem "aliasGroupNames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias_group_names)
-    |> Jsont.Object.mem "aliasGroupNamesInternal"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias_group_names_internal)
-    |> Jsont.Object.mem "aliases"
-         (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aliases)
-    |> Jsont.Object.mem "attributionOrganization" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attribution_organization)
-    |> Jsont.Object.mem "attributionOrganization_annotated"
-         (Jsont.option Create_response_motive_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attribution_organization_annotated)
-    |> Jsont.Object.mem "categoryName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.category_name)
-    |> Jsont.Object.mem "categoryUuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.category_uuid)
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dateOfDiscovery" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_of_discovery)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "externalReferenceLinks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_reference_links)
-    |> Jsont.Object.mem "externalReferences"
-         (Jsont.option (Jsont.list Edit_body_external_references_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_references)
-    |> Jsont.Object.mem "externalReferences_annotated"
-         (Jsont.option
-            (Jsont.list Create_response_external_references_annotated_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_references_annotated)
-    |> Jsont.Object.mem "internalAliases"
-         (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_aliases)
-    |> Jsont.Object.mem "internalDescription" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_description)
-    |> Jsont.Object.mem "lastSeen" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_seen)
-    |> Jsont.Object.mem "motive" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.motive)
-    |> Jsont.Object.mem "motive_annotated"
-         (Jsont.option Create_response_motive_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.motive_annotated)
-    |> Jsont.Object.mem "opsecLevel" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.opsec_level)
-    |> Jsont.Object.mem "opsecLevel_annotated"
-         (Jsont.option Create_response_motive_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.opsec_level_annotated)
-    |> Jsont.Object.mem "originCountryISO" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_country_iso)
-    |> Jsont.Object.mem "originCountryISO_annotated"
-         (Jsont.option Create_response_origin_country_iso_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_country_iso_annotated)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "priority_annotated"
-         (Jsont.option Create_response_priority_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority_annotated)
-    |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "sophisticationLevel" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sophistication_level)
-    |> Jsont.Object.mem "sophisticationLevel_annotated"
-         (Jsont.option Create_response_motive_annotated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sophistication_level_annotated)
-    |> Jsont.Object.mem "tlp" (Jsont.option Create_response_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response"
+           (fun
+             active_duration
+             active_duration_annotated
+             actor_category
+             actor_category_annotated
+             alias_group_names
+             alias_group_names_internal
+             aliases
+             attribution_organization
+             attribution_organization_annotated
+             category_name
+             category_uuid
+             confidence
+             created_at
+             date_of_discovery
+             description
+             external_reference_links
+             external_references
+             external_references_annotated
+             internal_aliases
+             internal_description
+             last_seen
+             motive
+             motive_annotated
+             opsec_level
+             opsec_level_annotated
+             origin_country_iso
+             origin_country_iso_annotated
+             priority
+             priority_annotated
+             properties
+             sophistication_level
+             sophistication_level_annotated
+             tlp
+             updated_at
+             uuid
+             value
+             version
+           ->
+             {
+               active_duration;
+               active_duration_annotated;
+               actor_category;
+               actor_category_annotated;
+               alias_group_names;
+               alias_group_names_internal;
+               aliases;
+               attribution_organization;
+               attribution_organization_annotated;
+               category_name;
+               category_uuid;
+               confidence;
+               created_at;
+               date_of_discovery;
+               description;
+               external_reference_links;
+               external_references;
+               external_references_annotated;
+               internal_aliases;
+               internal_description;
+               last_seen;
+               motive;
+               motive_annotated;
+               opsec_level;
+               opsec_level_annotated;
+               origin_country_iso;
+               origin_country_iso_annotated;
+               priority;
+               priority_annotated;
+               properties;
+               sophistication_level;
+               sophistication_level_annotated;
+               tlp;
+               updated_at;
+               uuid;
+               value;
+               version;
+             })
+        |> Jsont.Object.mem "activeDuration" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_duration)
+        |> Jsont.Object.mem "activeDuration_annotated"
+             (Jsont.option Create_response_active_duration_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_duration_annotated)
+        |> Jsont.Object.mem "actorCategory" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_category)
+        |> Jsont.Object.mem "actorCategory_annotated"
+             (Jsont.option Create_response_motive_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_category_annotated)
+        |> Jsont.Object.mem "aliasGroupNames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias_group_names)
+        |> Jsont.Object.mem "aliasGroupNamesInternal"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias_group_names_internal)
+        |> Jsont.Object.mem "aliases"
+             (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aliases)
+        |> Jsont.Object.mem "attributionOrganization"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attribution_organization)
+        |> Jsont.Object.mem "attributionOrganization_annotated"
+             (Jsont.option Create_response_motive_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attribution_organization_annotated)
+        |> Jsont.Object.mem "categoryName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.category_name)
+        |> Jsont.Object.mem "categoryUuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.category_uuid)
+        |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "dateOfDiscovery" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_of_discovery)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "externalReferenceLinks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_reference_links)
+        |> Jsont.Object.mem "externalReferences"
+             (Jsont.option
+                (Jsont.list Edit_body_external_references_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_references)
+        |> Jsont.Object.mem "externalReferences_annotated"
+             (Jsont.option
+                (Jsont.list
+                   Create_response_external_references_annotated_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_references_annotated)
+        |> Jsont.Object.mem "internalAliases"
+             (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_aliases)
+        |> Jsont.Object.mem "internalDescription" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_description)
+        |> Jsont.Object.mem "lastSeen" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_seen)
+        |> Jsont.Object.mem "motive" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.motive)
+        |> Jsont.Object.mem "motive_annotated"
+             (Jsont.option Create_response_motive_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.motive_annotated)
+        |> Jsont.Object.mem "opsecLevel" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.opsec_level)
+        |> Jsont.Object.mem "opsecLevel_annotated"
+             (Jsont.option Create_response_motive_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.opsec_level_annotated)
+        |> Jsont.Object.mem "originCountryISO" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_country_iso)
+        |> Jsont.Object.mem "originCountryISO_annotated"
+             (Jsont.option Create_response_origin_country_iso_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_country_iso_annotated)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "priority_annotated"
+             (Jsont.option Create_response_priority_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority_annotated)
+        |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "sophisticationLevel" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sophistication_level)
+        |> Jsont.Object.mem "sophisticationLevel_annotated"
+             (Jsont.option Create_response_motive_annotated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sophistication_level_annotated)
+        |> Jsont.Object.mem "tlp" (Jsont.option Create_response_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_duration ?active_duration_annotated ?actor_category
       ?actor_category_annotated ?alias_group_names ?alias_group_names_internal
@@ -1411,7 +1482,10 @@ module Edit_body_tlp = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Edit_body_tlp" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Edit_body_tlp" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Edit_body = struct
@@ -1442,135 +1516,141 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body"
-      (fun
-        active_duration
-        actor_category
-        alias_group_names
-        alias_group_names_internal
-        aliases
-        attribution_organization
-        category_uuid
-        confidence
-        date_of_discovery
-        description
-        external_reference_links
-        external_references
-        internal_aliases
-        internal_description
-        last_seen
-        motive
-        opsec_level
-        origin_country_iso
-        priority
-        properties
-        sophistication_level
-        tlp
-        value
-      ->
-        {
-          active_duration;
-          actor_category;
-          alias_group_names;
-          alias_group_names_internal;
-          aliases;
-          attribution_organization;
-          category_uuid;
-          confidence;
-          date_of_discovery;
-          description;
-          external_reference_links;
-          external_references;
-          internal_aliases;
-          internal_description;
-          last_seen;
-          motive;
-          opsec_level;
-          origin_country_iso;
-          priority;
-          properties;
-          sophistication_level;
-          tlp;
-          value;
-        })
-    |> Jsont.Object.mem "activeDuration" (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_duration)
-    |> Jsont.Object.mem "actorCategory" (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_category)
-    |> Jsont.Object.mem "aliasGroupNames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias_group_names)
-    |> Jsont.Object.mem "aliasGroupNamesInternal"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alias_group_names_internal)
-    |> Jsont.Object.mem "aliases"
-         (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aliases)
-    |> Jsont.Object.mem "attributionOrganization"
-         (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attribution_organization)
-    |> Jsont.Object.mem "categoryUuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.category_uuid)
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "dateOfDiscovery" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date_of_discovery)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "externalReferenceLinks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_reference_links)
-    |> Jsont.Object.mem "externalReferences"
-         (Jsont.option (Jsont.list Edit_body_external_references_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_references)
-    |> Jsont.Object.mem "internalAliases"
-         (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_aliases)
-    |> Jsont.Object.mem "internalDescription" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.internal_description)
-    |> Jsont.Object.mem "lastSeen" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_seen)
-    |> Jsont.Object.mem "motive" (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.motive)
-    |> Jsont.Object.mem "opsecLevel" (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.opsec_level)
-    |> Jsont.Object.mem "originCountryISO" (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_country_iso)
-    |> Jsont.Object.mem "priority" (Jsont.option Edit_body_priority.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "sophisticationLevel"
-         (Jsont.option Edit_body_motive.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sophistication_level)
-    |> Jsont.Object.mem "tlp" (Jsont.option Edit_body_tlp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body"
+           (fun
+             active_duration
+             actor_category
+             alias_group_names
+             alias_group_names_internal
+             aliases
+             attribution_organization
+             category_uuid
+             confidence
+             date_of_discovery
+             description
+             external_reference_links
+             external_references
+             internal_aliases
+             internal_description
+             last_seen
+             motive
+             opsec_level
+             origin_country_iso
+             priority
+             properties
+             sophistication_level
+             tlp
+             value
+           ->
+             {
+               active_duration;
+               actor_category;
+               alias_group_names;
+               alias_group_names_internal;
+               aliases;
+               attribution_organization;
+               category_uuid;
+               confidence;
+               date_of_discovery;
+               description;
+               external_reference_links;
+               external_references;
+               internal_aliases;
+               internal_description;
+               last_seen;
+               motive;
+               opsec_level;
+               origin_country_iso;
+               priority;
+               properties;
+               sophistication_level;
+               tlp;
+               value;
+             })
+        |> Jsont.Object.mem "activeDuration"
+             (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_duration)
+        |> Jsont.Object.mem "actorCategory"
+             (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_category)
+        |> Jsont.Object.mem "aliasGroupNames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias_group_names)
+        |> Jsont.Object.mem "aliasGroupNamesInternal"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alias_group_names_internal)
+        |> Jsont.Object.mem "aliases"
+             (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aliases)
+        |> Jsont.Object.mem "attributionOrganization"
+             (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attribution_organization)
+        |> Jsont.Object.mem "categoryUuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.category_uuid)
+        |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "dateOfDiscovery" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date_of_discovery)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "externalReferenceLinks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_reference_links)
+        |> Jsont.Object.mem "externalReferences"
+             (Jsont.option
+                (Jsont.list Edit_body_external_references_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_references)
+        |> Jsont.Object.mem "internalAliases"
+             (Jsont.option (Jsont.list Edit_body_aliases_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_aliases)
+        |> Jsont.Object.mem "internalDescription" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.internal_description)
+        |> Jsont.Object.mem "lastSeen" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_seen)
+        |> Jsont.Object.mem "motive" (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.motive)
+        |> Jsont.Object.mem "opsecLevel" (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.opsec_level)
+        |> Jsont.Object.mem "originCountryISO"
+             (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_country_iso)
+        |> Jsont.Object.mem "priority" (Jsont.option Edit_body_priority.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "sophisticationLevel"
+             (Jsont.option Edit_body_motive.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sophistication_level)
+        |> Jsont.Object.mem "tlp" (Jsont.option Edit_body_tlp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tlp)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_duration ?actor_category ?alias_group_names
       ?alias_group_names_internal ?aliases ?attribution_organization
@@ -1611,10 +1691,12 @@ module Delete_response = struct
   type t = { uuid : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_response" (fun uuid -> { uuid })
-    |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_response" (fun uuid -> { uuid })
+        |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~uuid () = { uuid }
 end

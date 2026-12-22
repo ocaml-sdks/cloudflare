@@ -20,7 +20,9 @@ module Risk_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Risk_level" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Risk_level" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Risk_event = struct
@@ -34,25 +36,27 @@ module Risk_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Risk_event"
-      (fun event_details id name points risk_level timestamp ->
-        { event_details; id; name; points; risk_level; timestamp })
-    |> Jsont.Object.mem "event_details" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event_details)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "points" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.points)
-    |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
-        r.risk_level)
-    |> Jsont.Object.mem "timestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Risk_event"
+           (fun event_details id name points risk_level timestamp ->
+             { event_details; id; name; points; risk_level; timestamp })
+        |> Jsont.Object.mem "event_details" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event_details)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "points" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.points)
+        |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
+            r.risk_level)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?event_details ~id ~name ~points ~risk_level ?timestamp () =
     { event_details; id; name; points; risk_level; timestamp }
@@ -68,25 +72,27 @@ module Risk_events = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Risk_events"
-      (fun email events last_reset_time name risk_level ->
-        { email; events; last_reset_time; name; risk_level })
-    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "events"
-         (Cloudflare_runtime.lenient [] (Jsont.list Risk_event.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "last_reset_time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_reset_time)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.risk_level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Risk_events"
+           (fun email events last_reset_time name risk_level ->
+             { email; events; last_reset_time; name; risk_level })
+        |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "events"
+             (Cloudflare_runtime.lenient [] (Jsont.list Risk_event.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "last_reset_time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_reset_time)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.risk_level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~email ~events ?last_reset_time ~name ?risk_level () =
     { email; events; last_reset_time; name; risk_level }
@@ -106,7 +112,10 @@ module Get_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_direction = struct
@@ -116,7 +125,10 @@ module Get_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_id ~user_id ?timestamp_between ?time_zone ?page ?per_page

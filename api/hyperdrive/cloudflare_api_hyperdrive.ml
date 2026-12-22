@@ -10,18 +10,21 @@ module Hyperdrive_caching_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_caching_response"
-      (fun disabled max_age stale_while_revalidate ->
-        { disabled; max_age; stale_while_revalidate })
-    |> Jsont.Object.mem "disabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "max_age" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_age)
-    |> Jsont.Object.mem "stale_while_revalidate" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stale_while_revalidate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_caching_response"
+           (fun disabled max_age stale_while_revalidate ->
+             { disabled; max_age; stale_while_revalidate })
+        |> Jsont.Object.mem "disabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "max_age" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_age)
+        |> Jsont.Object.mem "stale_while_revalidate" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stale_while_revalidate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disabled ?max_age ?stale_while_revalidate () =
     { disabled; max_age; stale_while_revalidate }
@@ -43,8 +46,10 @@ module Hyperdrive_scheme = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Hyperdrive_scheme" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Hyperdrive_scheme" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Hyperdrive_planet_scale_integration = struct
@@ -58,40 +63,43 @@ module Hyperdrive_planet_scale_integration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_planet_scale_integration"
-      (fun
-        custom_database_name
-        database_branch_name
-        database_name
-        organization_name
-        provider
-        scheme
-      ->
-        {
-          custom_database_name;
-          database_branch_name;
-          database_name;
-          organization_name;
-          provider;
-          scheme;
-        })
-    |> Jsont.Object.mem "custom_database_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_database_name)
-    |> Jsont.Object.mem "database_branch_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.database_branch_name)
-    |> Jsont.Object.mem "database_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.database_name)
-    |> Jsont.Object.mem "organization_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organization_name)
-    |> Jsont.Object.mem "provider" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.provider)
-    |> Jsont.Object.mem "scheme" Hyperdrive_scheme.jsont ~enc:(fun (r : t) ->
-        r.scheme)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_planet_scale_integration"
+           (fun
+             custom_database_name
+             database_branch_name
+             database_name
+             organization_name
+             provider
+             scheme
+           ->
+             {
+               custom_database_name;
+               database_branch_name;
+               database_name;
+               organization_name;
+               provider;
+               scheme;
+             })
+        |> Jsont.Object.mem "custom_database_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_database_name)
+        |> Jsont.Object.mem "database_branch_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.database_branch_name)
+        |> Jsont.Object.mem "database_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.database_name)
+        |> Jsont.Object.mem "organization_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization_name)
+        |> Jsont.Object.mem "provider"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.provider)
+        |> Jsont.Object.mem "scheme" Hyperdrive_scheme.jsont
+             ~enc:(fun (r : t) -> r.scheme)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?custom_database_name ~database_branch_name ~database_name
       ~organization_name ~scheme () =
@@ -113,19 +121,21 @@ module Hyperdrive_mtls = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_mtls"
-      (fun ca_certificate_id mtls_certificate_id sslmode ->
-        { ca_certificate_id; mtls_certificate_id; sslmode })
-    |> Jsont.Object.mem "ca_certificate_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ca_certificate_id)
-    |> Jsont.Object.mem "mtls_certificate_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtls_certificate_id)
-    |> Jsont.Object.mem "sslmode" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sslmode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_mtls"
+           (fun ca_certificate_id mtls_certificate_id sslmode ->
+             { ca_certificate_id; mtls_certificate_id; sslmode })
+        |> Jsont.Object.mem "ca_certificate_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ca_certificate_id)
+        |> Jsont.Object.mem "mtls_certificate_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtls_certificate_id)
+        |> Jsont.Object.mem "sslmode" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sslmode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ca_certificate_id ?mtls_certificate_id ?sslmode () =
     { ca_certificate_id; mtls_certificate_id; sslmode }
@@ -142,26 +152,28 @@ module Hyperdrive_origin_full_public_database = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_origin_full_public_database"
-      (fun database password scheme user host port ->
-        { database; password; scheme; user; host; port })
-    |> Jsont.Object.mem "database" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.database)
-    |> Jsont.Object.mem "password" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.password)
-    |> Jsont.Object.mem "scheme" (Jsont.option Hyperdrive_scheme.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheme)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "port" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.port)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_origin_full_public_database"
+           (fun database password scheme user host port ->
+             { database; password; scheme; user; host; port })
+        |> Jsont.Object.mem "database" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.database)
+        |> Jsont.Object.mem "password" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.password)
+        |> Jsont.Object.mem "scheme" (Jsont.option Hyperdrive_scheme.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheme)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "port" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.port)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?database ?password ?scheme ?user ~host ~port () =
     { database; password; scheme; user; host; port }
@@ -180,48 +192,50 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel"
-      (fun
-        database
-        password
-        scheme
-        user
-        access_client_id
-        access_client_secret
-        host
-      ->
-        {
-          database;
-          password;
-          scheme;
-          user;
-          access_client_id;
-          access_client_secret;
-          host;
-        })
-    |> Jsont.Object.mem "database" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.database)
-    |> Jsont.Object.mem "password" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.password)
-    |> Jsont.Object.mem "scheme" (Jsont.option Hyperdrive_scheme.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheme)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "access_client_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_client_id)
-    |> Jsont.Object.mem "access_client_secret"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_client_secret)
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel"
+           (fun
+             database
+             password
+             scheme
+             user
+             access_client_id
+             access_client_secret
+             host
+           ->
+             {
+               database;
+               password;
+               scheme;
+               user;
+               access_client_id;
+               access_client_secret;
+               host;
+             })
+        |> Jsont.Object.mem "database" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.database)
+        |> Jsont.Object.mem "password" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.password)
+        |> Jsont.Object.mem "scheme" (Jsont.option Hyperdrive_scheme.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheme)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "access_client_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.access_client_id)
+        |> Jsont.Object.mem "access_client_secret"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.access_client_secret)
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?database ?password ?scheme ?user ~access_client_id
       ~access_client_secret ~host () =
@@ -246,26 +260,29 @@ module Hyperdrive_origin_full_database_reachable_through_a_workers_vpc = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Hyperdrive_origin_full_database_reachable_through_a_workers_vpc"
-      (fun database password scheme user service_id ->
-        { database; password; scheme; user; service_id })
-    |> Jsont.Object.mem "database" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.database)
-    |> Jsont.Object.mem "password" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.password)
-    |> Jsont.Object.mem "scheme" (Jsont.option Hyperdrive_scheme.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheme)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "service_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.service_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Hyperdrive_origin_full_database_reachable_through_a_workers_vpc"
+           (fun database password scheme user service_id ->
+             { database; password; scheme; user; service_id })
+        |> Jsont.Object.mem "database" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.database)
+        |> Jsont.Object.mem "password" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.password)
+        |> Jsont.Object.mem "scheme" (Jsont.option Hyperdrive_scheme.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheme)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "service_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.service_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?database ?password ?scheme ?user ~service_id () =
     { database; password; scheme; user; service_id }
@@ -282,55 +299,59 @@ module Hyperdrive_origin_full = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "database"; "password"; "scheme"; "user"; "host"; "port" ],
-                 [ "host"; "port" ] ))
-            Hyperdrive_origin_full_public_database.jsont
-            (fun x -> Public_database x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "database";
-                   "password";
-                   "scheme";
-                   "user";
-                   "access_client_id";
-                   "access_client_secret";
-                   "host";
-                 ],
-                 [ "host"; "access_client_id"; "access_client_secret" ] ))
-            Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel
-            .jsont
-            (fun x -> Access_protected_database_behind_cloudflare_tunnel x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "database"; "password"; "scheme"; "user"; "service_id" ],
-                 [ "service_id" ] ))
-            Hyperdrive_origin_full_database_reachable_through_a_workers_vpc
-            .jsont
-            (fun x -> Database_reachable_through_a_workers_vpc x);
-        ]
-    in
-    let enc = function
-      | Public_database x ->
-          Cloudflare_runtime.Untagged.encode
-            Hyperdrive_origin_full_public_database.jsont x
-      | Access_protected_database_behind_cloudflare_tunnel x ->
-          Cloudflare_runtime.Untagged.encode
-            Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel
-            .jsont x
-      | Database_reachable_through_a_workers_vpc x ->
-          Cloudflare_runtime.Untagged.encode
-            Hyperdrive_origin_full_database_reachable_through_a_workers_vpc
-            .jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Hyperdrive_origin_full" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "database"; "password"; "scheme"; "user"; "host"; "port";
+                      ],
+                      [ "host"; "port" ] ))
+                 Hyperdrive_origin_full_public_database.jsont
+                 (fun x -> Public_database x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "database";
+                        "password";
+                        "scheme";
+                        "user";
+                        "access_client_id";
+                        "access_client_secret";
+                        "host";
+                      ],
+                      [ "host"; "access_client_id"; "access_client_secret" ] ))
+                 Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel
+                 .jsont
+                 (fun x -> Access_protected_database_behind_cloudflare_tunnel x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "database"; "password"; "scheme"; "user"; "service_id" ],
+                      [ "service_id" ] ))
+                 Hyperdrive_origin_full_database_reachable_through_a_workers_vpc
+                 .jsont
+                 (fun x -> Database_reachable_through_a_workers_vpc x);
+             ]
+         in
+         let enc = function
+           | Public_database x ->
+               Cloudflare_runtime.Untagged.encode
+                 Hyperdrive_origin_full_public_database.jsont x
+           | Access_protected_database_behind_cloudflare_tunnel x ->
+               Cloudflare_runtime.Untagged.encode
+                 Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel
+                 .jsont x
+           | Database_reachable_through_a_workers_vpc x ->
+               Cloudflare_runtime.Untagged.encode
+                 Hyperdrive_origin_full_database_reachable_through_a_workers_vpc
+                 .jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Hyperdrive_origin_full" ~dec ~enc Jsont.json))
 end
 
 module Hyperdrive_config_response = struct
@@ -348,62 +369,64 @@ module Hyperdrive_config_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_config_response"
-      (fun
-        caching
-        created_on
-        id
-        integration
-        modified_on
-        mtls
-        name
-        origin
-        origin_connection_limit
-        restarted_on
-      ->
-        {
-          caching;
-          created_on;
-          id;
-          integration;
-          modified_on;
-          mtls;
-          name;
-          origin;
-          origin_connection_limit;
-          restarted_on;
-        })
-    |> Jsont.Object.mem "caching" Hyperdrive_caching_response.jsont
-         ~enc:(fun (r : t) -> r.caching)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "integration"
-         (Jsont.option Hyperdrive_planet_scale_integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integration)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtls)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "origin" Hyperdrive_origin_full.jsont
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_connection_limit)
-    |> Jsont.Object.mem "restarted_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restarted_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_config_response"
+           (fun
+             caching
+             created_on
+             id
+             integration
+             modified_on
+             mtls
+             name
+             origin
+             origin_connection_limit
+             restarted_on
+           ->
+             {
+               caching;
+               created_on;
+               id;
+               integration;
+               modified_on;
+               mtls;
+               name;
+               origin;
+               origin_connection_limit;
+               restarted_on;
+             })
+        |> Jsont.Object.mem "caching" Hyperdrive_caching_response.jsont
+             ~enc:(fun (r : t) -> r.caching)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "integration"
+             (Jsont.option Hyperdrive_planet_scale_integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integration)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtls)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "origin" Hyperdrive_origin_full.jsont
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_connection_limit)
+        |> Jsont.Object.mem "restarted_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restarted_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~caching ?created_on ?(id = "") ?integration ?modified_on ?mtls ~name
       ~origin ?origin_connection_limit ?restarted_on () =
@@ -429,19 +452,22 @@ module Hyperdrive_caching_create_disabled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_caching_create_disabled"
-      (fun disabled max_age stale_while_revalidate ->
-        { disabled; max_age; stale_while_revalidate })
-    |> Jsont.Object.mem "disabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "max_age" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_age)
-    |> Jsont.Object.mem "stale_while_revalidate"
-         (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stale_while_revalidate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_caching_create_disabled"
+           (fun disabled max_age stale_while_revalidate ->
+             { disabled; max_age; stale_while_revalidate })
+        |> Jsont.Object.mem "disabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "max_age" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_age)
+        |> Jsont.Object.mem "stale_while_revalidate"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stale_while_revalidate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disabled ?max_age ?stale_while_revalidate () =
     {
@@ -460,20 +486,22 @@ module Hyperdrive_caching_create_enabled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_caching_create_enabled"
-      (fun disabled max_age stale_while_revalidate ->
-        { disabled; max_age; stale_while_revalidate })
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "max_age" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_age)
-    |> Jsont.Object.mem "stale_while_revalidate"
-         (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stale_while_revalidate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_caching_create_enabled"
+           (fun disabled max_age stale_while_revalidate ->
+             { disabled; max_age; stale_while_revalidate })
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "max_age" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_age)
+        |> Jsont.Object.mem "stale_while_revalidate"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stale_while_revalidate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disabled ?max_age ?stale_while_revalidate () =
     {
@@ -491,33 +519,35 @@ module Hyperdrive_caching_create = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "disabled"; "max_age"; "stale_while_revalidate" ],
-                 [ "disabled" ] ))
-            Hyperdrive_caching_create_disabled.jsont
-            (fun x -> Hyperdrive_caching_create_disabled x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "disabled"; "max_age"; "stale_while_revalidate" ], []))
-            Hyperdrive_caching_create_enabled.jsont
-            (fun x -> Hyperdrive_caching_create_enabled x);
-        ]
-    in
-    let enc = function
-      | Hyperdrive_caching_create_disabled x ->
-          Cloudflare_runtime.Untagged.encode
-            Hyperdrive_caching_create_disabled.jsont x
-      | Hyperdrive_caching_create_enabled x ->
-          Cloudflare_runtime.Untagged.encode
-            Hyperdrive_caching_create_enabled.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Hyperdrive_caching_create" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "disabled"; "max_age"; "stale_while_revalidate" ],
+                      [ "disabled" ] ))
+                 Hyperdrive_caching_create_disabled.jsont
+                 (fun x -> Hyperdrive_caching_create_disabled x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "disabled"; "max_age"; "stale_while_revalidate" ], []))
+                 Hyperdrive_caching_create_enabled.jsont
+                 (fun x -> Hyperdrive_caching_create_enabled x);
+             ]
+         in
+         let enc = function
+           | Hyperdrive_caching_create_disabled x ->
+               Cloudflare_runtime.Untagged.encode
+                 Hyperdrive_caching_create_disabled.jsont x
+           | Hyperdrive_caching_create_enabled x ->
+               Cloudflare_runtime.Untagged.encode
+                 Hyperdrive_caching_create_enabled.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Hyperdrive_caching_create" ~dec ~enc Jsont.json))
 end
 
 module Hyperdrive_config_create_with_origin = struct
@@ -531,26 +561,37 @@ module Hyperdrive_config_create_with_origin = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_config_create_with_origin"
-      (fun caching mtls name origin_connection_limit integration origin ->
-        { caching; mtls; name; origin_connection_limit; integration; origin })
-    |> Jsont.Object.mem "caching" (Jsont.option Hyperdrive_caching_create.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.caching)
-    |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtls)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_connection_limit)
-    |> Jsont.Object.mem "integration" (Cloudflare_runtime.nullable Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integration)
-    |> Jsont.Object.mem "origin" Hyperdrive_origin_full.jsont
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_config_create_with_origin"
+           (fun caching mtls name origin_connection_limit integration origin ->
+             {
+               caching;
+               mtls;
+               name;
+               origin_connection_limit;
+               integration;
+               origin;
+             })
+        |> Jsont.Object.mem "caching"
+             (Jsont.option Hyperdrive_caching_create.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.caching)
+        |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtls)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_connection_limit)
+        |> Jsont.Object.mem "integration"
+             (Cloudflare_runtime.nullable Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integration)
+        |> Jsont.Object.mem "origin" Hyperdrive_origin_full.jsont
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?caching ?mtls ~name ?origin_connection_limit ?integration ~origin ()
       =
@@ -575,26 +616,37 @@ module Hyperdrive_config_create_with_integration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_config_create_with_integration"
-      (fun caching mtls name origin_connection_limit integration origin ->
-        { caching; mtls; name; origin_connection_limit; integration; origin })
-    |> Jsont.Object.mem "caching" (Jsont.option Hyperdrive_caching_create.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.caching)
-    |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtls)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_connection_limit)
-    |> Jsont.Object.mem "integration" Hyperdrive_planet_scale_integration.jsont
-         ~enc:(fun (r : t) -> r.integration)
-    |> Jsont.Object.mem "origin" (Cloudflare_runtime.nullable Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_config_create_with_integration"
+           (fun caching mtls name origin_connection_limit integration origin ->
+             {
+               caching;
+               mtls;
+               name;
+               origin_connection_limit;
+               integration;
+               origin;
+             })
+        |> Jsont.Object.mem "caching"
+             (Jsont.option Hyperdrive_caching_create.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.caching)
+        |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtls)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_connection_limit)
+        |> Jsont.Object.mem "integration"
+             Hyperdrive_planet_scale_integration.jsont ~enc:(fun (r : t) ->
+               r.integration)
+        |> Jsont.Object.mem "origin" (Cloudflare_runtime.nullable Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?caching ?mtls ~name ?origin_connection_limit ~integration ?origin ()
       =
@@ -617,60 +669,64 @@ module Hyperdrive_config_create = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "caching";
-                   "mtls";
-                   "name";
-                   "origin_connection_limit";
-                   "integration";
-                   "origin";
-                 ],
-                 [ "name"; "origin" ] ))
-            Hyperdrive_config_create_with_origin.jsont
-            (fun x -> Hyperdrive_config_create_with_origin x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "caching";
-                   "mtls";
-                   "name";
-                   "origin_connection_limit";
-                   "integration";
-                   "origin";
-                 ],
-                 [ "name"; "integration" ] ))
-            Hyperdrive_config_create_with_integration.jsont
-            (fun x -> Hyperdrive_config_create_with_integration x);
-        ]
-    in
-    let enc = function
-      | Hyperdrive_config_create_with_origin x ->
-          Cloudflare_runtime.Untagged.encode
-            Hyperdrive_config_create_with_origin.jsont x
-      | Hyperdrive_config_create_with_integration x ->
-          Cloudflare_runtime.Untagged.encode
-            Hyperdrive_config_create_with_integration.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Hyperdrive_config_create" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "caching";
+                        "mtls";
+                        "name";
+                        "origin_connection_limit";
+                        "integration";
+                        "origin";
+                      ],
+                      [ "name"; "origin" ] ))
+                 Hyperdrive_config_create_with_origin.jsont
+                 (fun x -> Hyperdrive_config_create_with_origin x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "caching";
+                        "mtls";
+                        "name";
+                        "origin_connection_limit";
+                        "integration";
+                        "origin";
+                      ],
+                      [ "name"; "integration" ] ))
+                 Hyperdrive_config_create_with_integration.jsont
+                 (fun x -> Hyperdrive_config_create_with_integration x);
+             ]
+         in
+         let enc = function
+           | Hyperdrive_config_create_with_origin x ->
+               Cloudflare_runtime.Untagged.encode
+                 Hyperdrive_config_create_with_origin.jsont x
+           | Hyperdrive_config_create_with_integration x ->
+               Cloudflare_runtime.Untagged.encode
+                 Hyperdrive_config_create_with_integration.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Hyperdrive_config_create" ~dec ~enc Jsont.json))
 end
 
 module Hyperdrive_caching_disabled = struct
   type t = { disabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_caching_disabled" (fun disabled ->
-        { disabled })
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_caching_disabled" (fun disabled ->
+             { disabled })
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disabled () = { disabled }
 end
@@ -683,19 +739,21 @@ module Hyperdrive_caching_enabled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_caching_enabled"
-      (fun disabled max_age stale_while_revalidate ->
-        { disabled; max_age; stale_while_revalidate })
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "max_age" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_age)
-    |> Jsont.Object.mem "stale_while_revalidate" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stale_while_revalidate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_caching_enabled"
+           (fun disabled max_age stale_while_revalidate ->
+             { disabled; max_age; stale_while_revalidate })
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "max_age" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_age)
+        |> Jsont.Object.mem "stale_while_revalidate" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stale_while_revalidate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disabled ?max_age ?stale_while_revalidate () =
     { disabled; max_age; stale_while_revalidate }
@@ -708,29 +766,33 @@ module Hyperdrive_caching = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "disabled" ], []))
-            Hyperdrive_caching_disabled.jsont
-            (fun x -> Hyperdrive_caching_disabled x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "disabled"; "max_age"; "stale_while_revalidate" ], []))
-            Hyperdrive_caching_enabled.jsont
-            (fun x -> Hyperdrive_caching_enabled x);
-        ]
-    in
-    let enc = function
-      | Hyperdrive_caching_disabled x ->
-          Cloudflare_runtime.Untagged.encode Hyperdrive_caching_disabled.jsont x
-      | Hyperdrive_caching_enabled x ->
-          Cloudflare_runtime.Untagged.encode Hyperdrive_caching_enabled.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Hyperdrive_caching" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "disabled" ], []))
+                 Hyperdrive_caching_disabled.jsont
+                 (fun x -> Hyperdrive_caching_disabled x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "disabled"; "max_age"; "stale_while_revalidate" ], []))
+                 Hyperdrive_caching_enabled.jsont
+                 (fun x -> Hyperdrive_caching_enabled x);
+             ]
+         in
+         let enc = function
+           | Hyperdrive_caching_disabled x ->
+               Cloudflare_runtime.Untagged.encode
+                 Hyperdrive_caching_disabled.jsont x
+           | Hyperdrive_caching_enabled x ->
+               Cloudflare_runtime.Untagged.encode
+                 Hyperdrive_caching_enabled.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Hyperdrive_caching" ~dec ~enc Jsont.json))
 end
 
 module Hyperdrive_config = struct
@@ -747,60 +809,62 @@ module Hyperdrive_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_config"
-      (fun
-        caching
-        created_on
-        id
-        modified_on
-        mtls
-        name
-        origin
-        origin_connection_limit
-        restarted_on
-      ->
-        {
-          caching;
-          created_on;
-          id;
-          modified_on;
-          mtls;
-          name;
-          origin;
-          origin_connection_limit;
-          restarted_on;
-        })
-    |> Jsont.Object.mem "caching" (Jsont.option Hyperdrive_caching.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.caching)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "id"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtls)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "origin" Hyperdrive_origin_full.jsont
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_connection_limit)
-    |> Jsont.Object.mem "restarted_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restarted_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_config"
+           (fun
+             caching
+             created_on
+             id
+             modified_on
+             mtls
+             name
+             origin
+             origin_connection_limit
+             restarted_on
+           ->
+             {
+               caching;
+               created_on;
+               id;
+               modified_on;
+               mtls;
+               name;
+               origin;
+               origin_connection_limit;
+               restarted_on;
+             })
+        |> Jsont.Object.mem "caching" (Jsont.option Hyperdrive_caching.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.caching)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "id"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtls)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "origin" Hyperdrive_origin_full.jsont
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_connection_limit)
+        |> Jsont.Object.mem "restarted_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restarted_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?caching ?created_on ?(id = "") ?modified_on ?mtls ~name ~origin
       ?origin_connection_limit ?restarted_on () =
@@ -826,22 +890,24 @@ module Hyperdrive_database = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_database"
-      (fun database password scheme user ->
-        { database; password; scheme; user })
-    |> Jsont.Object.mem "database" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.database)
-    |> Jsont.Object.mem "password" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.password)
-    |> Jsont.Object.mem "scheme" (Jsont.option Hyperdrive_scheme.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheme)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_database"
+           (fun database password scheme user ->
+             { database; password; scheme; user })
+        |> Jsont.Object.mem "database" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.database)
+        |> Jsont.Object.mem "password" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.password)
+        |> Jsont.Object.mem "scheme" (Jsont.option Hyperdrive_scheme.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheme)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?database ?password ?scheme ?user () =
     { database; password; scheme; user }
@@ -851,12 +917,15 @@ module Internet_origin = struct
   type t = { host : string; port : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Internet_origin" (fun host port -> { host; port })
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "port" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.port)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Internet_origin" (fun host port ->
+             { host; port })
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "port" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.port)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~host ~port () = { host; port }
 end
@@ -869,18 +938,20 @@ module Over_access_origin = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Over_access_origin"
-      (fun access_client_id access_client_secret host ->
-        { access_client_id; access_client_secret; host })
-    |> Jsont.Object.mem "access_client_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_client_id)
-    |> Jsont.Object.mem "access_client_secret"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_client_secret)
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Over_access_origin"
+           (fun access_client_id access_client_secret host ->
+             { access_client_id; access_client_secret; host })
+        |> Jsont.Object.mem "access_client_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.access_client_id)
+        |> Jsont.Object.mem "access_client_secret"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.access_client_secret)
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~access_client_id ~access_client_secret ~host () =
     { access_client_id; access_client_secret; host }
@@ -890,12 +961,14 @@ module Vpc_service_origin = struct
   type t = { service_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Vpc_service_origin" (fun service_id ->
-        { service_id })
-    |> Jsont.Object.mem "service_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.service_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Vpc_service_origin" (fun service_id ->
+             { service_id })
+        |> Jsont.Object.mem "service_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.service_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~service_id () = { service_id }
 end
@@ -909,45 +982,47 @@ module Hyperdrive_config_patch_origin = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "database"; "password"; "scheme"; "user" ], []))
-            Hyperdrive_database.jsont
-            (fun x -> Hyperdrive_database x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "host"; "port" ], [ "host"; "port" ]))
-            Internet_origin.jsont
-            (fun x -> Internet_origin x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "access_client_id"; "access_client_secret"; "host" ],
-                 [ "host"; "access_client_id"; "access_client_secret" ] ))
-            Over_access_origin.jsont
-            (fun x -> Over_access_origin x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "service_id" ], [ "service_id" ]))
-            Vpc_service_origin.jsont
-            (fun x -> Vpc_service_origin x);
-        ]
-    in
-    let enc = function
-      | Hyperdrive_database x ->
-          Cloudflare_runtime.Untagged.encode Hyperdrive_database.jsont x
-      | Internet_origin x ->
-          Cloudflare_runtime.Untagged.encode Internet_origin.jsont x
-      | Over_access_origin x ->
-          Cloudflare_runtime.Untagged.encode Over_access_origin.jsont x
-      | Vpc_service_origin x ->
-          Cloudflare_runtime.Untagged.encode Vpc_service_origin.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Hyperdrive_config_patch_origin" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "database"; "password"; "scheme"; "user" ], []))
+                 Hyperdrive_database.jsont
+                 (fun x -> Hyperdrive_database x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "host"; "port" ], [ "host"; "port" ]))
+                 Internet_origin.jsont
+                 (fun x -> Internet_origin x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "access_client_id"; "access_client_secret"; "host" ],
+                      [ "host"; "access_client_id"; "access_client_secret" ] ))
+                 Over_access_origin.jsont
+                 (fun x -> Over_access_origin x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "service_id" ], [ "service_id" ]))
+                 Vpc_service_origin.jsont
+                 (fun x -> Vpc_service_origin x);
+             ]
+         in
+         let enc = function
+           | Hyperdrive_database x ->
+               Cloudflare_runtime.Untagged.encode Hyperdrive_database.jsont x
+           | Internet_origin x ->
+               Cloudflare_runtime.Untagged.encode Internet_origin.jsont x
+           | Over_access_origin x ->
+               Cloudflare_runtime.Untagged.encode Over_access_origin.jsont x
+           | Vpc_service_origin x ->
+               Cloudflare_runtime.Untagged.encode Vpc_service_origin.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Hyperdrive_config_patch_origin" ~dec ~enc Jsont.json))
 end
 
 module Hyperdrive_config_patch = struct
@@ -960,26 +1035,28 @@ module Hyperdrive_config_patch = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_config_patch"
-      (fun caching mtls name origin origin_connection_limit ->
-        { caching; mtls; name; origin; origin_connection_limit })
-    |> Jsont.Object.mem "caching" (Jsont.option Hyperdrive_caching.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.caching)
-    |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtls)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "origin"
-         (Jsont.option Hyperdrive_config_patch_origin.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_connection_limit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_config_patch"
+           (fun caching mtls name origin origin_connection_limit ->
+             { caching; mtls; name; origin; origin_connection_limit })
+        |> Jsont.Object.mem "caching" (Jsont.option Hyperdrive_caching.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.caching)
+        |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtls)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "origin"
+             (Jsont.option Hyperdrive_config_patch_origin.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_connection_limit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?caching ?mtls ?name ?origin ?origin_connection_limit () =
     { caching; mtls; name; origin; origin_connection_limit }
@@ -989,17 +1066,21 @@ module Hyperdrive_database_signature_response = struct
   type t = { account_id : string; signature : string; timestamp : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hyperdrive_database_signature_response"
-      (fun account_id signature timestamp ->
-        { account_id; signature; timestamp })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "signature" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.signature)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hyperdrive_database_signature_response"
+           (fun account_id signature timestamp ->
+             { account_id; signature; timestamp })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "signature"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.signature)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~signature ~timestamp () =
     { account_id; signature; timestamp }

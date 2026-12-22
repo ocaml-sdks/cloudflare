@@ -6,12 +6,14 @@ module Get_result = struct
   type t = { hostnames : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun hostnames -> { hostnames })
-    |> Jsont.Object.mem "hostnames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hostnames)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun hostnames -> { hostnames })
+        |> Jsont.Object.mem "hostnames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hostnames)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?hostnames () = { hostnames }
 end
@@ -23,16 +25,19 @@ module Hostname_association = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Hostname_association"
-      (fun hostnames mtls_certificate_id -> { hostnames; mtls_certificate_id })
-    |> Jsont.Object.mem "hostnames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hostnames)
-    |> Jsont.Object.mem "mtls_certificate_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtls_certificate_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Hostname_association"
+           (fun hostnames mtls_certificate_id ->
+             { hostnames; mtls_certificate_id })
+        |> Jsont.Object.mem "hostnames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hostnames)
+        |> Jsont.Object.mem "mtls_certificate_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtls_certificate_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?hostnames ?mtls_certificate_id () =
     { hostnames; mtls_certificate_id }

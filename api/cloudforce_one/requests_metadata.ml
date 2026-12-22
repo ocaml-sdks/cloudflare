@@ -49,8 +49,10 @@ module List_project_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_project_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_project_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ~project_type ?request_type ?country () =

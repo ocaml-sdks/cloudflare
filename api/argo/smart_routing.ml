@@ -9,7 +9,10 @@ module Setting_value = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Setting_value" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Setting_value" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Result_object = struct
@@ -21,19 +24,23 @@ module Result_object = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Result_object" (fun editable id modified_on value ->
-        { editable; id; modified_on; value })
-    |> Jsont.Object.mem "editable" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "value" Setting_value.jsont ~enc:(fun (r : t) ->
-        r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Result_object"
+           (fun editable id modified_on value ->
+             { editable; id; modified_on; value })
+        |> Jsont.Object.mem "editable"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.editable)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "value" Setting_value.jsont ~enc:(fun (r : t) ->
+            r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~editable ~id ?modified_on ~value () =
     { editable; id; modified_on; value }
@@ -43,10 +50,12 @@ module Patch = struct
   type t = { value : Setting_value.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Patch" (fun value -> { value })
-    |> Jsont.Object.mem "value" Setting_value.jsont ~enc:(fun (r : t) ->
-        r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Patch" (fun value -> { value })
+        |> Jsont.Object.mem "value" Setting_value.jsont ~enc:(fun (r : t) ->
+            r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end

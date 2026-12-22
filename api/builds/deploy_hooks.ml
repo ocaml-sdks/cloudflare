@@ -6,13 +6,15 @@ module Detailed_deploy_hook_response_latest_build = struct
   type t = { created_on : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Detailed_deploy_hook_response_latest_build"
-      (fun created_on -> { created_on })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Detailed_deploy_hook_response_latest_build"
+           (fun created_on -> { created_on })
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_on () = { created_on }
 end
@@ -29,50 +31,52 @@ module Detailed_deploy_hook_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Detailed_deploy_hook_response"
-      (fun
-        branch
-        created_on
-        deploy_hook_name
-        deploy_hook_uuid
-        external_script_id
-        latest_build
-        modified_on
-      ->
-        {
-          branch;
-          created_on;
-          deploy_hook_name;
-          deploy_hook_uuid;
-          external_script_id;
-          latest_build;
-          modified_on;
-        })
-    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deploy_hook_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_hook_name)
-    |> Jsont.Object.mem "deploy_hook_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_hook_uuid)
-    |> Jsont.Object.mem "external_script_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_script_id)
-    |> Jsont.Object.mem "latest_build"
-         (Jsont.option Detailed_deploy_hook_response_latest_build.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latest_build)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Detailed_deploy_hook_response"
+           (fun
+             branch
+             created_on
+             deploy_hook_name
+             deploy_hook_uuid
+             external_script_id
+             latest_build
+             modified_on
+           ->
+             {
+               branch;
+               created_on;
+               deploy_hook_name;
+               deploy_hook_uuid;
+               external_script_id;
+               latest_build;
+               modified_on;
+             })
+        |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "deploy_hook_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_hook_name)
+        |> Jsont.Object.mem "deploy_hook_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_hook_uuid)
+        |> Jsont.Object.mem "external_script_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_script_id)
+        |> Jsont.Object.mem "latest_build"
+             (Jsont.option Detailed_deploy_hook_response_latest_build.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.latest_build)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?branch ?created_on ?deploy_hook_name ?deploy_hook_uuid
       ?external_script_id ?latest_build ?modified_on () =
@@ -91,14 +95,17 @@ module Create_deploy_hook_request = struct
   type t = { branch : string; deploy_hook_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_deploy_hook_request"
-      (fun branch deploy_hook_name -> { branch; deploy_hook_name })
-    |> Jsont.Object.mem "branch" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "deploy_hook_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.deploy_hook_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_deploy_hook_request"
+           (fun branch deploy_hook_name -> { branch; deploy_hook_name })
+        |> Jsont.Object.mem "branch"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "deploy_hook_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.deploy_hook_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~branch ~deploy_hook_name () = { branch; deploy_hook_name }
 end
@@ -114,44 +121,46 @@ module Deploy_hook_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deploy_hook_response"
-      (fun
-        branch
-        created_on
-        deploy_hook_name
-        deploy_hook_uuid
-        external_script_id
-        modified_on
-      ->
-        {
-          branch;
-          created_on;
-          deploy_hook_name;
-          deploy_hook_uuid;
-          external_script_id;
-          modified_on;
-        })
-    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deploy_hook_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_hook_name)
-    |> Jsont.Object.mem "deploy_hook_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_hook_uuid)
-    |> Jsont.Object.mem "external_script_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_script_id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deploy_hook_response"
+           (fun
+             branch
+             created_on
+             deploy_hook_name
+             deploy_hook_uuid
+             external_script_id
+             modified_on
+           ->
+             {
+               branch;
+               created_on;
+               deploy_hook_name;
+               deploy_hook_uuid;
+               external_script_id;
+               modified_on;
+             })
+        |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "deploy_hook_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_hook_name)
+        |> Jsont.Object.mem "deploy_hook_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_hook_uuid)
+        |> Jsont.Object.mem "external_script_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_script_id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?branch ?created_on ?deploy_hook_name ?deploy_hook_uuid
       ?external_script_id ?modified_on () =
@@ -183,7 +192,10 @@ module Build_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Build_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Build_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Trigger_deploy_hook_response = struct
@@ -195,23 +207,25 @@ module Trigger_deploy_hook_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Trigger_deploy_hook_response"
-      (fun already_exists build_uuid created_on status ->
-        { already_exists; build_uuid; created_on; status })
-    |> Jsont.Object.mem "already_exists" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.already_exists)
-    |> Jsont.Object.mem "build_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_uuid)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "status" (Jsont.option Build_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Trigger_deploy_hook_response"
+           (fun already_exists build_uuid created_on status ->
+             { already_exists; build_uuid; created_on; status })
+        |> Jsont.Object.mem "already_exists" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.already_exists)
+        |> Jsont.Object.mem "build_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_uuid)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "status" (Jsont.option Build_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?already_exists ?build_uuid ?created_on ?status () =
     { already_exists; build_uuid; created_on; status }

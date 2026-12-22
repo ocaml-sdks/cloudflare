@@ -22,8 +22,10 @@ module Installed_extension_install_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Installed_extension_install_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Installed_extension_install_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Installed_extension = struct
@@ -38,36 +40,48 @@ module Installed_extension = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Installed_extension"
-      (fun enabled host_permissions id install_type name permissions version ->
-        {
-          enabled;
-          host_permissions;
-          id;
-          install_type;
-          name;
-          permissions;
-          version;
-        })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "hostPermissions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.host_permissions)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "installType" Installed_extension_install_type.jsont
-         ~enc:(fun (r : t) -> r.install_type)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "permissions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Installed_extension"
+           (fun
+             enabled
+             host_permissions
+             id
+             install_type
+             name
+             permissions
+             version
+           ->
+             {
+               enabled;
+               host_permissions;
+               id;
+               install_type;
+               name;
+               permissions;
+               version;
+             })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "hostPermissions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.host_permissions)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "installType" Installed_extension_install_type.jsont
+             ~enc:(fun (r : t) -> r.install_type)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "permissions"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~host_permissions ~id ~install_type ~name ~permissions
       ~version () =
@@ -86,51 +100,54 @@ module Device_state = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Device_state"
-      (fun
-        account_id
-        created_at
-        installed_extensions
-        observed_at
-        physical_device_id
-        registration_id
-        updated_at
-      ->
-        {
-          account_id;
-          created_at;
-          installed_extensions;
-          observed_at;
-          physical_device_id;
-          registration_id;
-          updated_at;
-        })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "installed_extensions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Installed_extension.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.installed_extensions)
-    |> Jsont.Object.mem "observed_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.observed_at)
-    |> Jsont.Object.mem "physical_device_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.physical_device_id)
-    |> Jsont.Object.mem "registration_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.registration_id)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Device_state"
+           (fun
+             account_id
+             created_at
+             installed_extensions
+             observed_at
+             physical_device_id
+             registration_id
+             updated_at
+           ->
+             {
+               account_id;
+               created_at;
+               installed_extensions;
+               observed_at;
+               physical_device_id;
+               registration_id;
+               updated_at;
+             })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "installed_extensions"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Installed_extension.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.installed_extensions)
+        |> Jsont.Object.mem "observed_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.observed_at)
+        |> Jsont.Object.mem "physical_device_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.physical_device_id)
+        |> Jsont.Object.mem "registration_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.registration_id)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ?created_at ~installed_extensions ?observed_at
       ?physical_device_id ~registration_id ?updated_at () =

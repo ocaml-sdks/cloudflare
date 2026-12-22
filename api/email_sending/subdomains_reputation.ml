@@ -6,11 +6,14 @@ module Sending_subdomain_reputation_complaints = struct
   type t = { complaints : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sending_subdomain_reputation_complaints"
-      (fun complaints -> { complaints })
-    |> Jsont.Object.mem "complaints" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.complaints)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sending_subdomain_reputation_complaints"
+           (fun complaints -> { complaints })
+        |> Jsont.Object.mem "complaints"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.complaints)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~complaints () = { complaints }
 end

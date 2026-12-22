@@ -6,10 +6,13 @@ module Subdomain_2 = struct
   type t = { subdomain : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subdomain_2" (fun subdomain -> { subdomain })
-    |> Jsont.Object.mem "subdomain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subdomain)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Subdomain_2" (fun subdomain -> { subdomain })
+        |> Jsont.Object.mem "subdomain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subdomain)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~subdomain () = { subdomain }
 end

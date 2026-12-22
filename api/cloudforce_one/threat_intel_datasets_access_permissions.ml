@@ -9,8 +9,10 @@ module Create_body_role = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_role" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_role" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_subject_type = struct
@@ -27,8 +29,10 @@ module Create_body_subject_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_subject_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_subject_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_response_item = struct
@@ -44,50 +48,53 @@ module List_response_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_item"
-      (fun
-        created_at
-        resource_id
-        resource_type
-        role
-        subject_id
-        subject_type
-        updated_at
-        uuid
-      ->
-        {
-          created_at;
-          resource_id;
-          resource_type;
-          role;
-          subject_id;
-          subject_type;
-          updated_at;
-          uuid;
-        })
-    |> Jsont.Object.mem "createdAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "resourceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_id)
-    |> Jsont.Object.mem "resourceType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
-        r.role)
-    |> Jsont.Object.mem "subjectId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subject_id)
-    |> Jsont.Object.mem "subjectType" Create_body_subject_type.jsont
-         ~enc:(fun (r : t) -> r.subject_type)
-    |> Jsont.Object.mem "updatedAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response_item"
+           (fun
+             created_at
+             resource_id
+             resource_type
+             role
+             subject_id
+             subject_type
+             updated_at
+             uuid
+           ->
+             {
+               created_at;
+               resource_id;
+               resource_type;
+               role;
+               subject_id;
+               subject_type;
+               updated_at;
+               uuid;
+             })
+        |> Jsont.Object.mem "createdAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "resourceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_id)
+        |> Jsont.Object.mem "resourceType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
+            r.role)
+        |> Jsont.Object.mem "subjectId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subject_id)
+        |> Jsont.Object.mem "subjectType" Create_body_subject_type.jsont
+             ~enc:(fun (r : t) -> r.subject_type)
+        |> Jsont.Object.mem "updatedAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?resource_id ~role ~subject_id ~subject_type ?updated_at
       ~uuid () =
@@ -111,15 +118,19 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun role subject_id subject_type ->
-        { role; subject_id; subject_type })
-    |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
-        r.role)
-    |> Jsont.Object.mem "subjectId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subject_id)
-    |> Jsont.Object.mem "subjectType" Create_body_subject_type.jsont
-         ~enc:(fun (r : t) -> r.subject_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun role subject_id subject_type ->
+             { role; subject_id; subject_type })
+        |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
+            r.role)
+        |> Jsont.Object.mem "subjectId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subject_id)
+        |> Jsont.Object.mem "subjectType" Create_body_subject_type.jsont
+             ~enc:(fun (r : t) -> r.subject_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~role ~subject_id ~subject_type () =
     { role; subject_id; subject_type }
@@ -138,50 +149,53 @@ module Create_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response"
-      (fun
-        created_at
-        resource_id
-        resource_type
-        role
-        subject_id
-        subject_type
-        updated_at
-        uuid
-      ->
-        {
-          created_at;
-          resource_id;
-          resource_type;
-          role;
-          subject_id;
-          subject_type;
-          updated_at;
-          uuid;
-        })
-    |> Jsont.Object.mem "createdAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "resourceId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_id)
-    |> Jsont.Object.mem "resourceType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
-        r.role)
-    |> Jsont.Object.mem "subjectId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subject_id)
-    |> Jsont.Object.mem "subjectType" Create_body_subject_type.jsont
-         ~enc:(fun (r : t) -> r.subject_type)
-    |> Jsont.Object.mem "updatedAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response"
+           (fun
+             created_at
+             resource_id
+             resource_type
+             role
+             subject_id
+             subject_type
+             updated_at
+             uuid
+           ->
+             {
+               created_at;
+               resource_id;
+               resource_type;
+               role;
+               subject_id;
+               subject_type;
+               updated_at;
+               uuid;
+             })
+        |> Jsont.Object.mem "createdAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "resourceId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_id)
+        |> Jsont.Object.mem "resourceType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
+            r.role)
+        |> Jsont.Object.mem "subjectId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subject_id)
+        |> Jsont.Object.mem "subjectType" Create_body_subject_type.jsont
+             ~enc:(fun (r : t) -> r.subject_type)
+        |> Jsont.Object.mem "updatedAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?resource_id ~role ~subject_id ~subject_type ?updated_at
       ~uuid () =
@@ -201,10 +215,12 @@ module Update_body = struct
   type t = { role : Create_body_role.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun role -> { role })
-    |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
-        r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun role -> { role })
+        |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
+            r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~role () = { role }
 end

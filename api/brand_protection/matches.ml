@@ -9,16 +9,18 @@ module Query_match = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_match" (fun matches total ->
-        { matches; total })
-    |> Jsont.Object.mem "matches"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query_match" (fun matches total ->
+             { matches; total })
+        |> Jsont.Object.mem "matches"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.matches)
+        |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?matches ?total () = { matches; total }
 end
@@ -33,22 +35,25 @@ module Get_response_daily_limit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_daily_limit"
-      (fun limit reached remaining resets_at used ->
-        { limit; reached; remaining; resets_at; used })
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "reached" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.reached)
-    |> Jsont.Object.mem "remaining" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.remaining)
-    |> Jsont.Object.mem "resets_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resets_at)
-    |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_daily_limit"
+           (fun limit reached remaining resets_at used ->
+             { limit; reached; remaining; resets_at; used })
+        |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "reached"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.reached)
+        |> Jsont.Object.mem "remaining" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.remaining)
+        |> Jsont.Object.mem "resets_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resets_at)
+        |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~limit ~reached ~remaining ?resets_at ~used () =
     { limit; reached; remaining; resets_at; used }
@@ -72,8 +77,10 @@ module Get_response_matches_item_ai_verdict = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_response_matches_item_ai_verdict" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_response_matches_item_ai_verdict" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_response_matches_item_quality = struct
@@ -83,8 +90,10 @@ module Get_response_matches_item_quality = struct
   let to_string = function High -> "high" | Low -> "low" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_response_matches_item_quality" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_response_matches_item_quality" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_response_matches_item_match_details_item = struct
@@ -100,46 +109,50 @@ module Get_response_matches_item_match_details_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_matches_item_match_details_item"
-      (fun
-        ai_verdict
-        dismissed
-        edit_distance
-        match_category
-        match_id
-        quality
-        query_id
-        query_tag
-      ->
-        {
-          ai_verdict;
-          dismissed;
-          edit_distance;
-          match_category;
-          match_id;
-          quality;
-          query_id;
-          query_tag;
-        })
-    |> Jsont.Object.mem "ai_verdict"
-         (Jsont.option Get_response_matches_item_ai_verdict.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ai_verdict)
-    |> Jsont.Object.mem "dismissed"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.dismissed)
-    |> Jsont.Object.mem "edit_distance" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.edit_distance)
-    |> Jsont.Object.mem "match_category" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_category)
-    |> Jsont.Object.mem "match_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "quality" Get_response_matches_item_quality.jsont
-         ~enc:(fun (r : t) -> r.quality)
-    |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "query_tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_matches_item_match_details_item"
+           (fun
+             ai_verdict
+             dismissed
+             edit_distance
+             match_category
+             match_id
+             quality
+             query_id
+             query_tag
+           ->
+             {
+               ai_verdict;
+               dismissed;
+               edit_distance;
+               match_category;
+               match_id;
+               quality;
+               query_id;
+               query_tag;
+             })
+        |> Jsont.Object.mem "ai_verdict"
+             (Jsont.option Get_response_matches_item_ai_verdict.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ai_verdict)
+        |> Jsont.Object.mem "dismissed"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.dismissed)
+        |> Jsont.Object.mem "edit_distance" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.edit_distance)
+        |> Jsont.Object.mem "match_category" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.match_category)
+        |> Jsont.Object.mem "match_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.match_id)
+        |> Jsont.Object.mem "quality" Get_response_matches_item_quality.jsont
+             ~enc:(fun (r : t) -> r.quality)
+        |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "query_tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ai_verdict ~dismissed ?edit_distance ?match_category ~match_id
       ~quality ~query_id ?query_tag () =
@@ -159,12 +172,14 @@ module Get_response_matches_item_public_scans = struct
   type t = { submission_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_matches_item_public_scans"
-      (fun submission_id -> { submission_id })
-    |> Jsont.Object.mem "submission_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.submission_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_matches_item_public_scans"
+           (fun submission_id -> { submission_id })
+        |> Jsont.Object.mem "submission_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.submission_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~submission_id () = { submission_id }
 end
@@ -188,78 +203,83 @@ module Get_response_matches_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_matches_item"
-      (fun
-        ai_verdict
-        dismissed
-        domain
-        domain_id
-        edit_distance
-        first_seen
-        match_category
-        match_details
-        public_scans
-        quality
-        registrar
-        scan_status
-        scan_submission_id
-        source
-      ->
-        {
-          ai_verdict;
-          dismissed;
-          domain;
-          domain_id;
-          edit_distance;
-          first_seen;
-          match_category;
-          match_details;
-          public_scans;
-          quality;
-          registrar;
-          scan_status;
-          scan_submission_id;
-          source;
-        })
-    |> Jsont.Object.mem "ai_verdict"
-         (Jsont.option Get_response_matches_item_ai_verdict.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ai_verdict)
-    |> Jsont.Object.mem "dismissed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dismissed)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "domain_id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain_id)
-    |> Jsont.Object.mem "edit_distance" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.edit_distance)
-    |> Jsont.Object.mem "first_seen"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.first_seen)
-    |> Jsont.Object.mem "match_category" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_category)
-    |> Jsont.Object.mem "match_details"
-         (Jsont.option
-            (Jsont.list Get_response_matches_item_match_details_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_details)
-    |> Jsont.Object.mem "public_scans"
-         (Jsont.option Get_response_matches_item_public_scans.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.public_scans)
-    |> Jsont.Object.mem "quality" Get_response_matches_item_quality.jsont
-         ~enc:(fun (r : t) -> r.quality)
-    |> Jsont.Object.mem "registrar" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.registrar)
-    |> Jsont.Object.mem "scan_status"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.scan_status)
-    |> Jsont.Object.mem "scan_submission_id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.scan_submission_id)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_matches_item"
+           (fun
+             ai_verdict
+             dismissed
+             domain
+             domain_id
+             edit_distance
+             first_seen
+             match_category
+             match_details
+             public_scans
+             quality
+             registrar
+             scan_status
+             scan_submission_id
+             source
+           ->
+             {
+               ai_verdict;
+               dismissed;
+               domain;
+               domain_id;
+               edit_distance;
+               first_seen;
+               match_category;
+               match_details;
+               public_scans;
+               quality;
+               registrar;
+               scan_status;
+               scan_submission_id;
+               source;
+             })
+        |> Jsont.Object.mem "ai_verdict"
+             (Jsont.option Get_response_matches_item_ai_verdict.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ai_verdict)
+        |> Jsont.Object.mem "dismissed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dismissed)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "domain_id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain_id)
+        |> Jsont.Object.mem "edit_distance" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.edit_distance)
+        |> Jsont.Object.mem "first_seen"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.first_seen)
+        |> Jsont.Object.mem "match_category" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.match_category)
+        |> Jsont.Object.mem "match_details"
+             (Jsont.option
+                (Jsont.list Get_response_matches_item_match_details_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_details)
+        |> Jsont.Object.mem "public_scans"
+             (Jsont.option Get_response_matches_item_public_scans.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.public_scans)
+        |> Jsont.Object.mem "quality" Get_response_matches_item_quality.jsont
+             ~enc:(fun (r : t) -> r.quality)
+        |> Jsont.Object.mem "registrar" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.registrar)
+        |> Jsont.Object.mem "scan_status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.scan_status)
+        |> Jsont.Object.mem "scan_submission_id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.scan_submission_id)
+        |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ai_verdict ?dismissed ~domain ?domain_id ?edit_distance ~first_seen
       ?match_category ?match_details ?public_scans ~quality ?registrar
@@ -290,19 +310,21 @@ module Get_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response" (fun daily_limit matches total ->
-        { daily_limit; matches; total })
-    |> Jsont.Object.mem "daily_limit"
-         (Jsont.option Get_response_daily_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.daily_limit)
-    |> Jsont.Object.mem "matches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_response_matches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response" (fun daily_limit matches total ->
+             { daily_limit; matches; total })
+        |> Jsont.Object.mem "daily_limit"
+             (Jsont.option Get_response_daily_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.daily_limit)
+        |> Jsont.Object.mem "matches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_response_matches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.matches)
+        |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?daily_limit ~matches ~total () = { daily_limit; matches; total }
 end
@@ -314,7 +336,10 @@ module Get_quality = struct
   let to_string = function High -> "high" | Low -> "low" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_quality" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_quality" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_order_by = struct
@@ -333,7 +358,10 @@ module Get_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_order = struct
@@ -343,7 +371,9 @@ module Get_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Bulk_dismiss_body_action = struct
@@ -360,21 +390,25 @@ module Bulk_dismiss_body_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bulk_dismiss_body_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bulk_dismiss_body_action" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Bulk_dismiss_body_matches_item = struct
   type t = { domain_id : int; query_id : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_dismiss_body_matches_item"
-      (fun domain_id query_id -> { domain_id; query_id })
-    |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.domain_id)
-    |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_dismiss_body_matches_item"
+           (fun domain_id query_id -> { domain_id; query_id })
+        |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.domain_id)
+        |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain_id ~query_id () = { domain_id; query_id }
 end
@@ -387,19 +421,21 @@ module Bulk_dismiss_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_dismiss_body" (fun action match_ids matches ->
-        { action; match_ids; matches })
-    |> Jsont.Object.mem "action" Bulk_dismiss_body_action.jsont
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "match_ids"
-         (Jsont.option (Jsont.list Jsont.int))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_ids)
-    |> Jsont.Object.mem "matches"
-         (Jsont.option (Jsont.list Bulk_dismiss_body_matches_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_dismiss_body"
+           (fun action match_ids matches -> { action; match_ids; matches })
+        |> Jsont.Object.mem "action" Bulk_dismiss_body_action.jsont
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "match_ids"
+             (Jsont.option (Jsont.list Jsont.int))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_ids)
+        |> Jsont.Object.mem "matches"
+             (Jsont.option (Jsont.list Bulk_dismiss_body_matches_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.matches)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ?match_ids ?matches () = { action; match_ids; matches }
 end
@@ -413,19 +449,22 @@ module Bulk_dismiss_response_1_result_results_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_dismiss_response_1_result_results_item"
-      (fun domain_id error query_id success ->
-        { domain_id; error; query_id; success })
-    |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.domain_id)
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_dismiss_response_1_result_results_item"
+           (fun domain_id error query_id success ->
+             { domain_id; error; query_id; success })
+        |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.domain_id)
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain_id ?error ~query_id ~success () =
     { domain_id; error; query_id; success }
@@ -435,14 +474,16 @@ module Bulk_dismiss_response_1_result = struct
   type t = { results : Bulk_dismiss_response_1_result_results_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_dismiss_response_1_result" (fun results ->
-        { results })
-    |> Jsont.Object.mem "results"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Bulk_dismiss_response_1_result_results_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.results)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_dismiss_response_1_result" (fun results ->
+             { results })
+        |> Jsont.Object.mem "results"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Bulk_dismiss_response_1_result_results_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.results)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~results () = { results }
 end
@@ -451,13 +492,16 @@ module Bulk_dismiss_response_1 = struct
   type t = { result : Bulk_dismiss_response_1_result.t; success : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_dismiss_response_1" (fun result success ->
-        { result; success })
-    |> Jsont.Object.mem "result" Bulk_dismiss_response_1_result.jsont
-         ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_dismiss_response_1" (fun result success ->
+             { result; success })
+        |> Jsont.Object.mem "result" Bulk_dismiss_response_1_result.jsont
+             ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~result ~success () = { result; success }
 end
@@ -466,16 +510,19 @@ module Bulk_dismiss_response_2_result_results_item = struct
   type t = { error : string option; match_id : int; success : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_dismiss_response_2_result_results_item"
-      (fun error match_id success -> { error; match_id; success })
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "match_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_dismiss_response_2_result_results_item"
+           (fun error match_id success -> { error; match_id; success })
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "match_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.match_id)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error ~match_id ~success () = { error; match_id; success }
 end
@@ -484,14 +531,16 @@ module Bulk_dismiss_response_2_result = struct
   type t = { results : Bulk_dismiss_response_2_result_results_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_dismiss_response_2_result" (fun results ->
-        { results })
-    |> Jsont.Object.mem "results"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Bulk_dismiss_response_2_result_results_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.results)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_dismiss_response_2_result" (fun results ->
+             { results })
+        |> Jsont.Object.mem "results"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Bulk_dismiss_response_2_result_results_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.results)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~results () = { results }
 end
@@ -500,13 +549,16 @@ module Bulk_dismiss_response_2 = struct
   type t = { result : Bulk_dismiss_response_2_result.t; success : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_dismiss_response_2" (fun result success ->
-        { result; success })
-    |> Jsont.Object.mem "result" Bulk_dismiss_response_2_result.jsont
-         ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_dismiss_response_2" (fun result success ->
+             { result; success })
+        |> Jsont.Object.mem "result" Bulk_dismiss_response_2_result.jsont
+             ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~result ~success () = { result; success }
 end
@@ -518,30 +570,34 @@ module Bulk_dismiss_response = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "result"; "success" ], [ "success"; "result" ]))
-            Bulk_dismiss_response_1.jsont
-            (fun x -> Bulk_dismiss_response_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "result"; "success" ], [ "success"; "result" ]))
-            Bulk_dismiss_response_2.jsont
-            (fun x -> Bulk_dismiss_response_2 x);
-        ]
-    in
-    let enc = function
-      | Bulk_dismiss_response_1 x ->
-          Cloudflare_runtime.Untagged.encode Bulk_dismiss_response_1.jsont x
-      | Bulk_dismiss_response_2 x ->
-          Cloudflare_runtime.Untagged.encode Bulk_dismiss_response_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Bulk_dismiss_response" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "result"; "success" ], [ "success"; "result" ]))
+                 Bulk_dismiss_response_1.jsont
+                 (fun x -> Bulk_dismiss_response_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "result"; "success" ], [ "success"; "result" ]))
+                 Bulk_dismiss_response_2.jsont
+                 (fun x -> Bulk_dismiss_response_2 x);
+             ]
+         in
+         let enc = function
+           | Bulk_dismiss_response_1 x ->
+               Cloudflare_runtime.Untagged.encode Bulk_dismiss_response_1.jsont
+                 x
+           | Bulk_dismiss_response_2 x ->
+               Cloudflare_runtime.Untagged.encode Bulk_dismiss_response_2.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Bulk_dismiss_response" ~dec ~enc Jsont.json))
 end
 
 let get_account ~account_id ?id ?offset ?limit ?include_domain_id

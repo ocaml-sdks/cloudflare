@@ -34,7 +34,10 @@ module Resource_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Resource_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Resource_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Resource_status = struct
@@ -53,7 +56,10 @@ module Resource_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Resource_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Resource_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Share_resource_object = struct
@@ -70,54 +76,56 @@ module Share_resource_object = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Share_resource_object"
-      (fun
-        created
-        id
-        meta
-        modified
-        resource_account_id
-        resource_id
-        resource_type
-        resource_version
-        status
-      ->
-        {
-          created;
-          id;
-          meta;
-          modified;
-          resource_account_id;
-          resource_id;
-          resource_type;
-          resource_version;
-          status;
-        })
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "modified"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "resource_account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.resource_account_id)
-    |> Jsont.Object.mem "resource_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.resource_id)
-    |> Jsont.Object.mem "resource_type" Resource_type.jsont ~enc:(fun (r : t) ->
-        r.resource_type)
-    |> Jsont.Object.mem "resource_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.resource_version)
-    |> Jsont.Object.mem "status" Resource_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Share_resource_object"
+           (fun
+             created
+             id
+             meta
+             modified
+             resource_account_id
+             resource_id
+             resource_type
+             resource_version
+             status
+           ->
+             {
+               created;
+               id;
+               meta;
+               modified;
+               resource_account_id;
+               resource_id;
+               resource_type;
+               resource_version;
+               status;
+             })
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "modified"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "resource_account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.resource_account_id)
+        |> Jsont.Object.mem "resource_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.resource_id)
+        |> Jsont.Object.mem "resource_type" Resource_type.jsont
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.mem "resource_version"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.resource_version)
+        |> Jsont.Object.mem "status" Resource_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created ~id ~meta ?modified ~resource_account_id ~resource_id
       ~resource_type ~resource_version ~status () =
@@ -143,19 +151,21 @@ module Create_share_resource_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_share_resource_request"
-      (fun meta resource_account_id resource_id resource_type ->
-        { meta; resource_account_id; resource_id; resource_type })
-    |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "resource_account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.resource_account_id)
-    |> Jsont.Object.mem "resource_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.resource_id)
-    |> Jsont.Object.mem "resource_type" Resource_type.jsont ~enc:(fun (r : t) ->
-        r.resource_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_share_resource_request"
+           (fun meta resource_account_id resource_id resource_type ->
+             { meta; resource_account_id; resource_id; resource_type })
+        |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "resource_account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.resource_account_id)
+        |> Jsont.Object.mem "resource_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.resource_id)
+        |> Jsont.Object.mem "resource_type" Resource_type.jsont
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~meta ~resource_account_id ~resource_id ~resource_type () =
     { meta; resource_account_id; resource_id; resource_type }
@@ -165,10 +175,12 @@ module Update_share_resource_request = struct
   type t = { meta : Jsont.json }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_share_resource_request" (fun meta ->
-        { meta })
-    |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_share_resource_request" (fun meta ->
+             { meta })
+        |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~meta () = { meta }
 end

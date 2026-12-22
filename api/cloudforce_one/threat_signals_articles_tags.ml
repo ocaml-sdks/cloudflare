@@ -18,8 +18,10 @@ module Add_result_applied_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Add_result_applied_by" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Add_result_applied_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Generate_result_tags_item = struct
@@ -31,18 +33,20 @@ module Generate_result_tags_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result_tags_item"
-      (fun applied_by category_id uuid value ->
-        { applied_by; category_id; uuid; value })
-    |> Jsont.Object.mem "applied_by" Add_result_applied_by.jsont
-         ~enc:(fun (r : t) -> r.applied_by)
-    |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
-    |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result_tags_item"
+           (fun applied_by category_id uuid value ->
+             { applied_by; category_id; uuid; value })
+        |> Jsont.Object.mem "applied_by" Add_result_applied_by.jsont
+             ~enc:(fun (r : t) -> r.applied_by)
+        |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
+        |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~applied_by ?category_id ~uuid ~value () =
     { applied_by; category_id; uuid; value }
@@ -55,17 +59,19 @@ module Generate_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_result" (fun tag_skill_version tags ->
-        { tag_skill_version; tags })
-    |> Jsont.Object.mem "tag_skill_version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.tag_skill_version)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Generate_result_tags_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_result" (fun tag_skill_version tags ->
+             { tag_skill_version; tags })
+        |> Jsont.Object.mem "tag_skill_version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tag_skill_version)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Generate_result_tags_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tag_skill_version ~tags () = { tag_skill_version; tags }
 end
@@ -74,10 +80,13 @@ module Add_body = struct
   type t = { tag_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_body" (fun tag_id -> { tag_id })
-    |> Jsont.Object.mem "tag_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tag_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_body" (fun tag_id -> { tag_id })
+        |> Jsont.Object.mem "tag_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tag_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tag_id () = { tag_id }
 end
@@ -91,18 +100,20 @@ module Add_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_result"
-      (fun applied_by category_id uuid value ->
-        { applied_by; category_id; uuid; value })
-    |> Jsont.Object.mem "applied_by" Add_result_applied_by.jsont
-         ~enc:(fun (r : t) -> r.applied_by)
-    |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
-    |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_result"
+           (fun applied_by category_id uuid value ->
+             { applied_by; category_id; uuid; value })
+        |> Jsont.Object.mem "applied_by" Add_result_applied_by.jsont
+             ~enc:(fun (r : t) -> r.applied_by)
+        |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
+        |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~applied_by ?category_id ~uuid ~value () =
     { applied_by; category_id; uuid; value }

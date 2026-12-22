@@ -6,13 +6,15 @@ module List_item_public_endpoint_params_chat_completions_endpoint = struct
   type t = { disabled : bool option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_item_public_endpoint_params_chat_completions_endpoint"
-      (fun disabled -> { disabled })
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_item_public_endpoint_params_chat_completions_endpoint"
+           (fun disabled -> { disabled })
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disabled () = { disabled }
 end
@@ -21,15 +23,17 @@ module List_item_public_endpoint_params_mcp = struct
   type t = { description : string option; disabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_public_endpoint_params_mcp"
-      (fun description disabled -> { description; disabled })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item_public_endpoint_params_mcp"
+           (fun description disabled -> { description; disabled })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?disabled () = { description; disabled }
 end
@@ -48,8 +52,10 @@ module List_item_public_endpoint_params_rate_limit_technique = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_public_endpoint_params_rate_limit_technique"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_item_public_endpoint_params_rate_limit_technique"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_item_public_endpoint_params_rate_limit = struct
@@ -60,20 +66,23 @@ module List_item_public_endpoint_params_rate_limit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_public_endpoint_params_rate_limit"
-      (fun period_ms requests technique -> { period_ms; requests; technique })
-    |> Jsont.Object.mem "period_ms" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.period_ms)
-    |> Jsont.Object.mem "requests" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requests)
-    |> Jsont.Object.mem "technique"
-         (Jsont.option
-            List_item_public_endpoint_params_rate_limit_technique.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.technique)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item_public_endpoint_params_rate_limit"
+           (fun period_ms requests technique ->
+             { period_ms; requests; technique })
+        |> Jsont.Object.mem "period_ms" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.period_ms)
+        |> Jsont.Object.mem "requests" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requests)
+        |> Jsont.Object.mem "technique"
+             (Jsont.option
+                List_item_public_endpoint_params_rate_limit_technique.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.technique)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?period_ms ?requests ?technique () =
     { period_ms; requests; technique }
@@ -83,12 +92,15 @@ module List_item_public_endpoint_params_search_endpoint = struct
   type t = { disabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_public_endpoint_params_search_endpoint"
-      (fun disabled -> { disabled })
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_item_public_endpoint_params_search_endpoint"
+           (fun disabled -> { disabled })
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disabled () = { disabled }
 end
@@ -108,65 +120,68 @@ module List_item_public_endpoint_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item_public_endpoint_params"
-      (fun
-        authorized_hosts
-        chat_completions_endpoint
-        custom_domains
-        default_domain_enabled
-        enabled
-        instances_allowed
-        mcp
-        rate_limit
-        search_endpoint
-      ->
-        {
-          authorized_hosts;
-          chat_completions_endpoint;
-          custom_domains;
-          default_domain_enabled;
-          enabled;
-          instances_allowed;
-          mcp;
-          rate_limit;
-          search_endpoint;
-        })
-    |> Jsont.Object.mem "authorized_hosts"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authorized_hosts)
-    |> Jsont.Object.mem "chat_completions_endpoint"
-         (Jsont.option
-            List_item_public_endpoint_params_chat_completions_endpoint.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chat_completions_endpoint)
-    |> Jsont.Object.mem "custom_domains"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_domains)
-    |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_domain_enabled)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "instances_allowed"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instances_allowed)
-    |> Jsont.Object.mem "mcp"
-         (Jsont.option List_item_public_endpoint_params_mcp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mcp)
-    |> Jsont.Object.mem "rate_limit"
-         (Jsont.option List_item_public_endpoint_params_rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_limit)
-    |> Jsont.Object.mem "search_endpoint"
-         (Jsont.option List_item_public_endpoint_params_search_endpoint.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_endpoint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item_public_endpoint_params"
+           (fun
+             authorized_hosts
+             chat_completions_endpoint
+             custom_domains
+             default_domain_enabled
+             enabled
+             instances_allowed
+             mcp
+             rate_limit
+             search_endpoint
+           ->
+             {
+               authorized_hosts;
+               chat_completions_endpoint;
+               custom_domains;
+               default_domain_enabled;
+               enabled;
+               instances_allowed;
+               mcp;
+               rate_limit;
+               search_endpoint;
+             })
+        |> Jsont.Object.mem "authorized_hosts"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authorized_hosts)
+        |> Jsont.Object.mem "chat_completions_endpoint"
+             (Jsont.option
+                List_item_public_endpoint_params_chat_completions_endpoint.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chat_completions_endpoint)
+        |> Jsont.Object.mem "custom_domains"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_domains)
+        |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_domain_enabled)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "instances_allowed"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instances_allowed)
+        |> Jsont.Object.mem "mcp"
+             (Jsont.option List_item_public_endpoint_params_mcp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mcp)
+        |> Jsont.Object.mem "rate_limit"
+             (Jsont.option List_item_public_endpoint_params_rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_limit)
+        |> Jsont.Object.mem "search_endpoint"
+             (Jsont.option
+                List_item_public_endpoint_params_search_endpoint.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search_endpoint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authorized_hosts ?chat_completions_endpoint ?custom_domains
       ?default_domain_enabled ?enabled ?instances_allowed ?mcp ?rate_limit
@@ -194,33 +209,40 @@ module List_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item"
-      (fun
-        created_at description name public_endpoint_id public_endpoint_params ->
-        {
-          created_at;
-          description;
-          name;
-          public_endpoint_id;
-          public_endpoint_params;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "public_endpoint_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_endpoint_id)
-    |> Jsont.Object.mem "public_endpoint_params"
-         (Jsont.option List_item_public_endpoint_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_endpoint_params)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item"
+           (fun
+             created_at
+             description
+             name
+             public_endpoint_id
+             public_endpoint_params
+           ->
+             {
+               created_at;
+               description;
+               name;
+               public_endpoint_id;
+               public_endpoint_params;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "public_endpoint_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_endpoint_id)
+        |> Jsont.Object.mem "public_endpoint_params"
+             (Jsont.option List_item_public_endpoint_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_endpoint_params)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?description ~name ?public_endpoint_id
       ?public_endpoint_params () =
@@ -248,65 +270,68 @@ module Create_body_public_endpoint_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_public_endpoint_params"
-      (fun
-        authorized_hosts
-        chat_completions_endpoint
-        custom_domains
-        default_domain_enabled
-        enabled
-        instances_allowed
-        mcp
-        rate_limit
-        search_endpoint
-      ->
-        {
-          authorized_hosts;
-          chat_completions_endpoint;
-          custom_domains;
-          default_domain_enabled;
-          enabled;
-          instances_allowed;
-          mcp;
-          rate_limit;
-          search_endpoint;
-        })
-    |> Jsont.Object.mem "authorized_hosts"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authorized_hosts)
-    |> Jsont.Object.mem "chat_completions_endpoint"
-         (Jsont.option
-            List_item_public_endpoint_params_chat_completions_endpoint.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chat_completions_endpoint)
-    |> Jsont.Object.mem "custom_domains"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_domains)
-    |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_domain_enabled)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "instances_allowed"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instances_allowed)
-    |> Jsont.Object.mem "mcp"
-         (Jsont.option List_item_public_endpoint_params_mcp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mcp)
-    |> Jsont.Object.mem "rate_limit"
-         (Jsont.option List_item_public_endpoint_params_rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_limit)
-    |> Jsont.Object.mem "search_endpoint"
-         (Jsont.option List_item_public_endpoint_params_search_endpoint.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_endpoint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_public_endpoint_params"
+           (fun
+             authorized_hosts
+             chat_completions_endpoint
+             custom_domains
+             default_domain_enabled
+             enabled
+             instances_allowed
+             mcp
+             rate_limit
+             search_endpoint
+           ->
+             {
+               authorized_hosts;
+               chat_completions_endpoint;
+               custom_domains;
+               default_domain_enabled;
+               enabled;
+               instances_allowed;
+               mcp;
+               rate_limit;
+               search_endpoint;
+             })
+        |> Jsont.Object.mem "authorized_hosts"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authorized_hosts)
+        |> Jsont.Object.mem "chat_completions_endpoint"
+             (Jsont.option
+                List_item_public_endpoint_params_chat_completions_endpoint.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chat_completions_endpoint)
+        |> Jsont.Object.mem "custom_domains"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_domains)
+        |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_domain_enabled)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "instances_allowed"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instances_allowed)
+        |> Jsont.Object.mem "mcp"
+             (Jsont.option List_item_public_endpoint_params_mcp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mcp)
+        |> Jsont.Object.mem "rate_limit"
+             (Jsont.option List_item_public_endpoint_params_rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_limit)
+        |> Jsont.Object.mem "search_endpoint"
+             (Jsont.option
+                List_item_public_endpoint_params_search_endpoint.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search_endpoint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authorized_hosts ?chat_completions_endpoint ?custom_domains
       ?default_domain_enabled ?enabled ?instances_allowed ?mcp ?rate_limit
@@ -332,19 +357,22 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun description name public_endpoint_params ->
-        { description; name; public_endpoint_params })
-    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "public_endpoint_params"
-         (Jsont.option Create_body_public_endpoint_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_endpoint_params)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun description name public_endpoint_params ->
+             { description; name; public_endpoint_params })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "public_endpoint_params"
+             (Jsont.option Create_body_public_endpoint_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_endpoint_params)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~name ?public_endpoint_params () =
     {
@@ -364,33 +392,40 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
-      (fun
-        created_at description name public_endpoint_id public_endpoint_params ->
-        {
-          created_at;
-          description;
-          name;
-          public_endpoint_id;
-          public_endpoint_params;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "public_endpoint_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_endpoint_id)
-    |> Jsont.Object.mem "public_endpoint_params"
-         (Jsont.option List_item_public_endpoint_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_endpoint_params)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result"
+           (fun
+             created_at
+             description
+             name
+             public_endpoint_id
+             public_endpoint_params
+           ->
+             {
+               created_at;
+               description;
+               name;
+               public_endpoint_id;
+               public_endpoint_params;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "public_endpoint_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_endpoint_id)
+        |> Jsont.Object.mem "public_endpoint_params"
+             (Jsont.option List_item_public_endpoint_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_endpoint_params)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?description ~name ?public_endpoint_id
       ?public_endpoint_params () =
@@ -420,65 +455,68 @@ module Update_body_public_endpoint_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_public_endpoint_params"
-      (fun
-        authorized_hosts
-        chat_completions_endpoint
-        custom_domains
-        default_domain_enabled
-        enabled
-        instances_allowed
-        mcp
-        rate_limit
-        search_endpoint
-      ->
-        {
-          authorized_hosts;
-          chat_completions_endpoint;
-          custom_domains;
-          default_domain_enabled;
-          enabled;
-          instances_allowed;
-          mcp;
-          rate_limit;
-          search_endpoint;
-        })
-    |> Jsont.Object.mem "authorized_hosts"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.authorized_hosts)
-    |> Jsont.Object.mem "chat_completions_endpoint"
-         (Jsont.option
-            List_item_public_endpoint_params_chat_completions_endpoint.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chat_completions_endpoint)
-    |> Jsont.Object.mem "custom_domains"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_domains)
-    |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_domain_enabled)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "instances_allowed"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instances_allowed)
-    |> Jsont.Object.mem "mcp"
-         (Jsont.option List_item_public_endpoint_params_mcp.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mcp)
-    |> Jsont.Object.mem "rate_limit"
-         (Jsont.option List_item_public_endpoint_params_rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate_limit)
-    |> Jsont.Object.mem "search_endpoint"
-         (Jsont.option List_item_public_endpoint_params_search_endpoint.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_endpoint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_public_endpoint_params"
+           (fun
+             authorized_hosts
+             chat_completions_endpoint
+             custom_domains
+             default_domain_enabled
+             enabled
+             instances_allowed
+             mcp
+             rate_limit
+             search_endpoint
+           ->
+             {
+               authorized_hosts;
+               chat_completions_endpoint;
+               custom_domains;
+               default_domain_enabled;
+               enabled;
+               instances_allowed;
+               mcp;
+               rate_limit;
+               search_endpoint;
+             })
+        |> Jsont.Object.mem "authorized_hosts"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.authorized_hosts)
+        |> Jsont.Object.mem "chat_completions_endpoint"
+             (Jsont.option
+                List_item_public_endpoint_params_chat_completions_endpoint.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chat_completions_endpoint)
+        |> Jsont.Object.mem "custom_domains"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_domains)
+        |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_domain_enabled)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "instances_allowed"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instances_allowed)
+        |> Jsont.Object.mem "mcp"
+             (Jsont.option List_item_public_endpoint_params_mcp.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mcp)
+        |> Jsont.Object.mem "rate_limit"
+             (Jsont.option List_item_public_endpoint_params_rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate_limit)
+        |> Jsont.Object.mem "search_endpoint"
+             (Jsont.option
+                List_item_public_endpoint_params_search_endpoint.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search_endpoint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authorized_hosts ?chat_completions_endpoint ?custom_domains
       ?default_domain_enabled ?enabled ?instances_allowed ?mcp ?rate_limit
@@ -503,17 +541,21 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun description public_endpoint_params ->
-        { description; public_endpoint_params })
-    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "public_endpoint_params"
-         (Cloudflare_runtime.nullable Update_body_public_endpoint_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_endpoint_params)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun description public_endpoint_params ->
+             { description; public_endpoint_params })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "public_endpoint_params"
+             (Cloudflare_runtime.nullable
+                Update_body_public_endpoint_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_endpoint_params)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?public_endpoint_params () =
     {

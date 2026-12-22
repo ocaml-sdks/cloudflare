@@ -12,21 +12,24 @@ module Feedback_diagnosis_submit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_diagnosis_submit"
-      (fun method_ notes path schema_version type_ ->
-        { method_; notes; path; schema_version; type_ })
-    |> Jsont.Object.mem "method" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "notes" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.notes)
-    |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "schema_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.schema_version)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_diagnosis_submit"
+           (fun method_ notes path schema_version type_ ->
+             { method_; notes; path; schema_version; type_ })
+        |> Jsont.Object.mem "method"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.method_)
+        |> Jsont.Object.mem "notes" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.notes)
+        |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "schema_version"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.schema_version)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~method_ ~notes ~path ~schema_version ~type_ () =
     { method_; notes; path; schema_version; type_ }
@@ -41,21 +44,23 @@ module Feedback_diagnosis = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_diagnosis"
-      (fun instructions prompt_version schema_version submit ->
-        { instructions; prompt_version; schema_version; submit })
-    |> Jsont.Object.mem "instructions"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.instructions)
-    |> Jsont.Object.mem "prompt_version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.prompt_version)
-    |> Jsont.Object.mem "schema_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.schema_version)
-    |> Jsont.Object.mem "submit" Feedback_diagnosis_submit.jsont
-         ~enc:(fun (r : t) -> r.submit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_diagnosis"
+           (fun instructions prompt_version schema_version submit ->
+             { instructions; prompt_version; schema_version; submit })
+        |> Jsont.Object.mem "instructions"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.instructions)
+        |> Jsont.Object.mem "prompt_version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prompt_version)
+        |> Jsont.Object.mem "schema_version"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.schema_version)
+        |> Jsont.Object.mem "submit" Feedback_diagnosis_submit.jsont
+             ~enc:(fun (r : t) -> r.submit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~instructions ~prompt_version ~schema_version ~submit () =
     { instructions; prompt_version; schema_version; submit }
@@ -70,22 +75,25 @@ module Feedback_agent_commands_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_agent_commands_item"
-      (fun command duration_ms exit_code flags ->
-        { command; duration_ms; exit_code; flags })
-    |> Jsont.Object.mem "command" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.command)
-    |> Jsont.Object.mem "duration_ms" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration_ms)
-    |> Jsont.Object.mem "exit_code" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exit_code)
-    |> Jsont.Object.mem "flags"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_agent_commands_item"
+           (fun command duration_ms exit_code flags ->
+             { command; duration_ms; exit_code; flags })
+        |> Jsont.Object.mem "command"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.command)
+        |> Jsont.Object.mem "duration_ms" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration_ms)
+        |> Jsont.Object.mem "exit_code" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exit_code)
+        |> Jsont.Object.mem "flags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~command ?duration_ms ?exit_code ?flags () =
     { command; duration_ms; exit_code; flags }
@@ -95,17 +103,20 @@ module Feedback_agent_errors_item = struct
   type t = { code : string option; command : string option; message : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_agent_errors_item"
-      (fun code command message -> { code; command; message })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.command)
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_agent_errors_item"
+           (fun code command message -> { code; command; message })
+        |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.command)
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?command ~message () = { code; command; message }
 end
@@ -119,22 +130,24 @@ module Feedback_agent_stats = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_agent_stats"
-      (fun duration_ms retries tool_calls turns ->
-        { duration_ms; retries; tool_calls; turns })
-    |> Jsont.Object.mem "duration_ms" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration_ms)
-    |> Jsont.Object.mem "retries" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retries)
-    |> Jsont.Object.mem "tool_calls" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tool_calls)
-    |> Jsont.Object.mem "turns" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.turns)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_agent_stats"
+           (fun duration_ms retries tool_calls turns ->
+             { duration_ms; retries; tool_calls; turns })
+        |> Jsont.Object.mem "duration_ms" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration_ms)
+        |> Jsont.Object.mem "retries" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retries)
+        |> Jsont.Object.mem "tool_calls" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tool_calls)
+        |> Jsont.Object.mem "turns" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.turns)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?duration_ms ?retries ?tool_calls ?turns () =
     { duration_ms; retries; tool_calls; turns }
@@ -153,47 +166,50 @@ module Feedback_agent = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_agent"
-      (fun commands docs_urls errors model name repro_steps stats version ->
-        {
-          commands;
-          docs_urls;
-          errors;
-          model;
-          name;
-          repro_steps;
-          stats;
-          version;
-        })
-    |> Jsont.Object.mem "commands"
-         (Jsont.option (Jsont.list Feedback_agent_commands_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commands)
-    |> Jsont.Object.mem "docs_urls"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.docs_urls)
-    |> Jsont.Object.mem "errors"
-         (Jsont.option (Jsont.list Feedback_agent_errors_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "repro_steps"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repro_steps)
-    |> Jsont.Object.mem "stats" (Jsont.option Feedback_agent_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stats)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_agent"
+           (fun
+             commands docs_urls errors model name repro_steps stats version ->
+             {
+               commands;
+               docs_urls;
+               errors;
+               model;
+               name;
+               repro_steps;
+               stats;
+               version;
+             })
+        |> Jsont.Object.mem "commands"
+             (Jsont.option (Jsont.list Feedback_agent_commands_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commands)
+        |> Jsont.Object.mem "docs_urls"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.docs_urls)
+        |> Jsont.Object.mem "errors"
+             (Jsont.option (Jsont.list Feedback_agent_errors_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "repro_steps"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repro_steps)
+        |> Jsont.Object.mem "stats" (Jsont.option Feedback_agent_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stats)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?commands ?docs_urls ?errors ?model ?name ?repro_steps ?stats
       ?version () =
@@ -216,8 +232,10 @@ module Feedback_client_cli_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Feedback_client_cli_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Feedback_client_cli_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Feedback_client_error = struct
@@ -228,19 +246,21 @@ module Feedback_client_error = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_client_error"
-      (fun message stack telemetry_message ->
-        { message; stack; telemetry_message })
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "stack" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stack)
-    |> Jsont.Object.mem "telemetry_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.telemetry_message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_client_error"
+           (fun message stack telemetry_message ->
+             { message; stack; telemetry_message })
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "stack" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stack)
+        |> Jsont.Object.mem "telemetry_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.telemetry_message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?message ?stack ?telemetry_message () =
     { message; stack; telemetry_message }
@@ -262,8 +282,10 @@ module Feedback_client_last_command_outcome = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Feedback_client_last_command_outcome" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Feedback_client_last_command_outcome" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Feedback_client_last_command = struct
@@ -278,50 +300,52 @@ module Feedback_client_last_command = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_client_last_command"
-      (fun
-        args_used
-        command
-        error_codes
-        error_type
-        exit_code
-        http_status
-        outcome
-      ->
-        {
-          args_used;
-          command;
-          error_codes;
-          error_type;
-          exit_code;
-          http_status;
-          outcome;
-        })
-    |> Jsont.Object.mem "args_used"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.args_used)
-    |> Jsont.Object.mem "command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.command)
-    |> Jsont.Object.mem "error_codes"
-         (Jsont.option (Jsont.list Jsont.int))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_codes)
-    |> Jsont.Object.mem "error_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_type)
-    |> Jsont.Object.mem "exit_code" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exit_code)
-    |> Jsont.Object.mem "http_status" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_status)
-    |> Jsont.Object.mem "outcome"
-         (Jsont.option Feedback_client_last_command_outcome.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.outcome)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_client_last_command"
+           (fun
+             args_used
+             command
+             error_codes
+             error_type
+             exit_code
+             http_status
+             outcome
+           ->
+             {
+               args_used;
+               command;
+               error_codes;
+               error_type;
+               exit_code;
+               http_status;
+               outcome;
+             })
+        |> Jsont.Object.mem "args_used"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.args_used)
+        |> Jsont.Object.mem "command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.command)
+        |> Jsont.Object.mem "error_codes"
+             (Jsont.option (Jsont.list Jsont.int))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_codes)
+        |> Jsont.Object.mem "error_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_type)
+        |> Jsont.Object.mem "exit_code" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exit_code)
+        |> Jsont.Object.mem "http_status" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_status)
+        |> Jsont.Object.mem "outcome"
+             (Jsont.option Feedback_client_last_command_outcome.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.outcome)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?args_used ?command ?error_codes ?error_type ?exit_code ?http_status
       ?outcome () =
@@ -356,8 +380,10 @@ module Feedback_client_package_manager = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Feedback_client_package_manager" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Feedback_client_package_manager" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Feedback_client = struct
@@ -380,89 +406,92 @@ module Feedback_client = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_client"
-      (fun
-        agent_detected
-        agent_model_detected
-        arch
-        cli_delegated
-        cli_mode
-        cli_version
-        error
-        is_ci
-        is_interactive
-        last_command
-        node_major
-        os
-        os_release
-        package_manager
-        telemetry_enabled
-      ->
-        {
-          agent_detected;
-          agent_model_detected;
-          arch;
-          cli_delegated;
-          cli_mode;
-          cli_version;
-          error;
-          is_ci;
-          is_interactive;
-          last_command;
-          node_major;
-          os;
-          os_release;
-          package_manager;
-          telemetry_enabled;
-        })
-    |> Jsont.Object.mem "agent_detected" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.agent_detected)
-    |> Jsont.Object.mem "agent_model_detected" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.agent_model_detected)
-    |> Jsont.Object.mem "arch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.arch)
-    |> Jsont.Object.mem "cli_delegated" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cli_delegated)
-    |> Jsont.Object.mem "cli_mode" (Jsont.option Feedback_client_cli_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cli_mode)
-    |> Jsont.Object.mem "cli_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cli_version)
-    |> Jsont.Object.mem "error" (Jsont.option Feedback_client_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "is_ci" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_ci)
-    |> Jsont.Object.mem "is_interactive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_interactive)
-    |> Jsont.Object.mem "last_command"
-         (Jsont.option Feedback_client_last_command.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_command)
-    |> Jsont.Object.mem "node_major" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_major)
-    |> Jsont.Object.mem "os" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.os)
-    |> Jsont.Object.mem "os_release" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.os_release)
-    |> Jsont.Object.mem "package_manager"
-         (Jsont.option Feedback_client_package_manager.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.package_manager)
-    |> Jsont.Object.mem "telemetry_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.telemetry_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_client"
+           (fun
+             agent_detected
+             agent_model_detected
+             arch
+             cli_delegated
+             cli_mode
+             cli_version
+             error
+             is_ci
+             is_interactive
+             last_command
+             node_major
+             os
+             os_release
+             package_manager
+             telemetry_enabled
+           ->
+             {
+               agent_detected;
+               agent_model_detected;
+               arch;
+               cli_delegated;
+               cli_mode;
+               cli_version;
+               error;
+               is_ci;
+               is_interactive;
+               last_command;
+               node_major;
+               os;
+               os_release;
+               package_manager;
+               telemetry_enabled;
+             })
+        |> Jsont.Object.mem "agent_detected" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.agent_detected)
+        |> Jsont.Object.mem "agent_model_detected" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.agent_model_detected)
+        |> Jsont.Object.mem "arch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.arch)
+        |> Jsont.Object.mem "cli_delegated" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cli_delegated)
+        |> Jsont.Object.mem "cli_mode"
+             (Jsont.option Feedback_client_cli_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cli_mode)
+        |> Jsont.Object.mem "cli_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cli_version)
+        |> Jsont.Object.mem "error" (Jsont.option Feedback_client_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "is_ci" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_ci)
+        |> Jsont.Object.mem "is_interactive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_interactive)
+        |> Jsont.Object.mem "last_command"
+             (Jsont.option Feedback_client_last_command.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_command)
+        |> Jsont.Object.mem "node_major" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_major)
+        |> Jsont.Object.mem "os" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.os)
+        |> Jsont.Object.mem "os_release" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.os_release)
+        |> Jsont.Object.mem "package_manager"
+             (Jsont.option Feedback_client_package_manager.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.package_manager)
+        |> Jsont.Object.mem "telemetry_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.telemetry_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?agent_detected ?agent_model_detected ?arch ?cli_delegated ?cli_mode
       ?cli_version ?error ?is_ci ?is_interactive ?last_command ?node_major ?os
@@ -504,8 +533,10 @@ module Feedback_submission_impact = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Feedback_submission_impact" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Feedback_submission_impact" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Feedback_submission_sentiment = struct
@@ -524,8 +555,10 @@ module Feedback_submission_sentiment = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Feedback_submission_sentiment" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Feedback_submission_sentiment" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Feedback_submission_type = struct
@@ -557,8 +590,10 @@ module Feedback_submission_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Feedback_submission_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Feedback_submission_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Feedback_submission = struct
@@ -584,105 +619,108 @@ module Feedback_submission = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_submission"
-      (fun
-        actual
-        agent
-        attempted
-        client
-        command
-        expected
-        fields
-        impact
-        message
-        product
-        rating
-        schema_version
-        sent_at
-        sentiment
-        submission_id
-        suggestion
-        task
-        type_
-      ->
-        {
-          actual;
-          agent;
-          attempted;
-          client;
-          command;
-          expected;
-          fields;
-          impact;
-          message;
-          product;
-          rating;
-          schema_version;
-          sent_at;
-          sentiment;
-          submission_id;
-          suggestion;
-          task;
-          type_;
-        })
-    |> Jsont.Object.mem "actual" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actual)
-    |> Jsont.Object.mem "agent" (Jsont.option Feedback_agent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.agent)
-    |> Jsont.Object.mem "attempted" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attempted)
-    |> Jsont.Object.mem "client" (Jsont.option Feedback_client.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client)
-    |> Jsont.Object.mem "command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.command)
-    |> Jsont.Object.mem "expected" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expected)
-    |> Jsont.Object.mem "fields"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "impact" (Jsont.option Feedback_submission_impact.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.impact)
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "rating" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rating)
-    |> Jsont.Object.mem "schema_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.schema_version)
-    |> Jsont.Object.mem "sent_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sent_at)
-    |> Jsont.Object.mem "sentiment"
-         (Jsont.option Feedback_submission_sentiment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sentiment)
-    |> Jsont.Object.mem "submission_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.submission_id)
-    |> Jsont.Object.mem "suggestion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suggestion)
-    |> Jsont.Object.mem "task" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.task)
-    |> Jsont.Object.mem "type" (Jsont.option Feedback_submission_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_submission"
+           (fun
+             actual
+             agent
+             attempted
+             client
+             command
+             expected
+             fields
+             impact
+             message
+             product
+             rating
+             schema_version
+             sent_at
+             sentiment
+             submission_id
+             suggestion
+             task
+             type_
+           ->
+             {
+               actual;
+               agent;
+               attempted;
+               client;
+               command;
+               expected;
+               fields;
+               impact;
+               message;
+               product;
+               rating;
+               schema_version;
+               sent_at;
+               sentiment;
+               submission_id;
+               suggestion;
+               task;
+               type_;
+             })
+        |> Jsont.Object.mem "actual" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actual)
+        |> Jsont.Object.mem "agent" (Jsont.option Feedback_agent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.agent)
+        |> Jsont.Object.mem "attempted" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attempted)
+        |> Jsont.Object.mem "client" (Jsont.option Feedback_client.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client)
+        |> Jsont.Object.mem "command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.command)
+        |> Jsont.Object.mem "expected" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expected)
+        |> Jsont.Object.mem "fields"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "impact"
+             (Jsont.option Feedback_submission_impact.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.impact)
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "rating" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rating)
+        |> Jsont.Object.mem "schema_version"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.schema_version)
+        |> Jsont.Object.mem "sent_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sent_at)
+        |> Jsont.Object.mem "sentiment"
+             (Jsont.option Feedback_submission_sentiment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sentiment)
+        |> Jsont.Object.mem "submission_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.submission_id)
+        |> Jsont.Object.mem "suggestion" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suggestion)
+        |> Jsont.Object.mem "task" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.task)
+        |> Jsont.Object.mem "type" (Jsont.option Feedback_submission_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?actual ?agent ?attempted ?client ?command ?expected ?fields ?impact
       ?message ?product ?rating ~schema_version ?sent_at ?sentiment
@@ -727,21 +765,25 @@ module Feedback_receipt_ignored_item_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Feedback_receipt_ignored_item_reason" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Feedback_receipt_ignored_item_reason" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Feedback_receipt_ignored_item = struct
   type t = { path : string; reason : Feedback_receipt_ignored_item_reason.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_receipt_ignored_item" (fun path reason ->
-        { path; reason })
-    |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "reason" Feedback_receipt_ignored_item_reason.jsont
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_receipt_ignored_item"
+           (fun path reason -> { path; reason })
+        |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "reason" Feedback_receipt_ignored_item_reason.jsont
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~path ~reason () = { path; reason }
 end
@@ -755,23 +797,26 @@ module Feedback_receipt = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feedback_receipt"
-      (fun ignored notices status submission_id ->
-        { ignored; notices; status; submission_id })
-    |> Jsont.Object.mem "ignored"
-         (Jsont.option (Jsont.list Feedback_receipt_ignored_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ignored)
-    |> Jsont.Object.mem "notices"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notices)
-    |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "submission_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.submission_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feedback_receipt"
+           (fun ignored notices status submission_id ->
+             { ignored; notices; status; submission_id })
+        |> Jsont.Object.mem "ignored"
+             (Jsont.option (Jsont.list Feedback_receipt_ignored_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ignored)
+        |> Jsont.Object.mem "notices"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notices)
+        |> Jsont.Object.mem "status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "submission_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.submission_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ignored ?notices ~submission_id () =
     { ignored; notices; status = "accepted"; submission_id }

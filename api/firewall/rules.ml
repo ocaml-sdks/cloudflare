@@ -34,7 +34,10 @@ module Schemas_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Schemas_action" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Schemas_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Products_item = struct
@@ -69,7 +72,10 @@ module Products_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Products_item" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Products_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Filter = struct
@@ -82,24 +88,27 @@ module Filter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Filter" (fun description expression id paused ref ->
-        { description; expression; id; paused; ref })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paused)
-    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Filter"
+           (fun description expression id paused ref ->
+             { description; expression; id; paused; ref })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paused)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?expression ?id ?paused ?ref () =
     { description; expression; id; paused; ref }
@@ -109,12 +118,16 @@ module Deleted_filter = struct
   type t = { deleted : bool; id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_filter" (fun deleted id -> { deleted; id })
-    |> Jsont.Object.mem "deleted" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_filter" (fun deleted id ->
+             { deleted; id })
+        |> Jsont.Object.mem "deleted"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~deleted ?(id = "") () = { deleted; id }
 end
@@ -126,29 +139,31 @@ module Filter_rule_response_filter = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "description"; "expression"; "id"; "paused"; "ref" ], []))
-            Filter.jsont
-            (fun x -> Filter x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "deleted"; "id" ], [ "id"; "deleted" ]))
-            Deleted_filter.jsont
-            (fun x -> Deleted_filter x);
-        ]
-    in
-    let enc = function
-      | Filter x -> Cloudflare_runtime.Untagged.encode Filter.jsont x
-      | Deleted_filter x ->
-          Cloudflare_runtime.Untagged.encode Deleted_filter.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Filter_rule_response_filter" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "description"; "expression"; "id"; "paused"; "ref" ], []))
+                 Filter.jsont
+                 (fun x -> Filter x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "deleted"; "id" ], [ "id"; "deleted" ]))
+                 Deleted_filter.jsont
+                 (fun x -> Deleted_filter x);
+             ]
+         in
+         let enc = function
+           | Filter x -> Cloudflare_runtime.Untagged.encode Filter.jsont x
+           | Deleted_filter x ->
+               Cloudflare_runtime.Untagged.encode Deleted_filter.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Filter_rule_response_filter" ~dec ~enc Jsont.json))
 end
 
 module Filter_rule_response = struct
@@ -164,36 +179,47 @@ module Filter_rule_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Filter_rule_response"
-      (fun action description id paused priority products ref filter ->
-        { action; description; id; paused; priority; products; ref; filter })
-    |> Jsont.Object.mem "action" (Jsont.option Schemas_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paused)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "products"
-         (Jsont.option (Jsont.list Products_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.products)
-    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "filter"
-         (Jsont.option Filter_rule_response_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Filter_rule_response"
+           (fun action description id paused priority products ref filter ->
+             {
+               action;
+               description;
+               id;
+               paused;
+               priority;
+               products;
+               ref;
+               filter;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Schemas_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paused)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "products"
+             (Jsont.option (Jsont.list Products_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.products)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "filter"
+             (Jsont.option Filter_rule_response_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?action ?description ?id ?paused ?priority ?products ?ref ?filter ()
       =
@@ -225,22 +251,26 @@ module Mode = struct
     | Managed_challenge -> "managed_challenge"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"Mode" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Mode" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Custom_response = struct
   type t = { body : string option; content_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_response" (fun body content_type ->
-        { body; content_type })
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_response" (fun body content_type ->
+             { body; content_type })
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?body ?content_type () = { body; content_type }
 end
@@ -253,18 +283,20 @@ module Action = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Action" (fun mode response timeout ->
-        { mode; response; timeout })
-    |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "response" (Jsont.option Custom_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeout)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Action" (fun mode response timeout ->
+             { mode; response; timeout })
+        |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "response" (Jsont.option Custom_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response)
+        |> Jsont.Object.mem "timeout" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeout)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode ?response ?timeout () = { mode; response; timeout }
 end
@@ -273,11 +305,13 @@ module Create_body = struct
   type t = { action : Action.t; filter : Filter.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun action filter ->
-        { action; filter })
-    |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "filter" Filter.jsont ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun action filter ->
+             { action; filter })
+        |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "filter" Filter.jsont ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ~filter () = { action; filter }
 end
@@ -286,10 +320,12 @@ module Bulk_update_body = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_update_body" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_update_body" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -300,13 +336,15 @@ module Bulk_delete_body = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_delete_body" (fun id -> { id })
-    |> Jsont.Object.mem "id"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_delete_body" (fun id -> { id })
+        |> Jsont.Object.mem "id"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(id = "") () = { id }
 end
@@ -315,16 +353,18 @@ module Update_body = struct
   type t = { action : Action.t; filter : Filter.t; id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun action filter id ->
-        { action; filter; id })
-    |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "filter" Filter.jsont ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "id"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun action filter id ->
+             { action; filter; id })
+        |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "filter" Filter.jsont ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "id"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ~filter ?(id = "") () = { action; filter; id }
 end
@@ -333,13 +373,15 @@ module Edit_body = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun id -> { id })
-    |> Jsont.Object.mem "id"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun id -> { id })
+        |> Jsont.Object.mem "id"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(id = "") () = { id }
 end
@@ -348,12 +390,14 @@ module Delete_body = struct
   type t = { delete_filter_if_unused : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_body" (fun delete_filter_if_unused ->
-        { delete_filter_if_unused })
-    |> Jsont.Object.mem "delete_filter_if_unused" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_filter_if_unused)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_body" (fun delete_filter_if_unused ->
+             { delete_filter_if_unused })
+        |> Jsont.Object.mem "delete_filter_if_unused" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_filter_if_unused)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?delete_filter_if_unused () = { delete_filter_if_unused }
 end

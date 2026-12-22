@@ -6,12 +6,15 @@ module Custom_topic = struct
   type t = { label : string; topic : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_topic" (fun label topic -> { label; topic })
-    |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "topic" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.topic)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_topic" (fun label topic ->
+             { label; topic })
+        |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "topic" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.topic)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~label ~topic () = { label; topic }
 end
@@ -20,12 +23,14 @@ module Custom_topics = struct
   type t = { topics : Custom_topic.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_topics" (fun topics -> { topics })
-    |> Jsont.Object.mem "topics"
-         (Jsont.option (Jsont.list Custom_topic.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.topics)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_topics" (fun topics -> { topics })
+        |> Jsont.Object.mem "topics"
+             (Jsont.option (Jsont.list Custom_topic.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.topics)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?topics () = { topics }
 end

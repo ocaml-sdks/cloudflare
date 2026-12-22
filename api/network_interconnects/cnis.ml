@@ -10,19 +10,22 @@ module Bgp_control = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bgp_control"
-      (fun customer_asn extra_prefixes md5_key ->
-        { customer_asn; extra_prefixes; md5_key })
-    |> Jsont.Object.mem "customer_asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.customer_asn)
-    |> Jsont.Object.mem "extra_prefixes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.extra_prefixes)
-    |> Jsont.Object.mem "md5_key" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.md5_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bgp_control"
+           (fun customer_asn extra_prefixes md5_key ->
+             { customer_asn; extra_prefixes; md5_key })
+        |> Jsont.Object.mem "customer_asn"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.customer_asn)
+        |> Jsont.Object.mem "extra_prefixes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.extra_prefixes)
+        |> Jsont.Object.mem "md5_key" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.md5_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~customer_asn ~extra_prefixes ?md5_key () =
     {
@@ -46,24 +49,29 @@ module Bgp_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bgp_mode" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bgp_mode" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Magic_settings = struct
   type t = { conduit_name : string; description : string; mtu : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Magic_settings" (fun conduit_name description mtu ->
-        { conduit_name; description; mtu })
-    |> Jsont.Object.mem "conduit_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.conduit_name)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "mtu" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.mtu)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Magic_settings"
+           (fun conduit_name description mtu ->
+             { conduit_name; description; mtu })
+        |> Jsont.Object.mem "conduit_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.conduit_name)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "mtu" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.mtu)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~conduit_name ~description ~mtu () =
     { conduit_name; description; mtu }
@@ -82,29 +90,45 @@ module Cni = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cni"
-      (fun account bgp bgp_mode cust_ip id interconnect magic p2p_ip ->
-        { account; bgp; bgp_mode; cust_ip; id; interconnect; magic; p2p_ip })
-    |> Jsont.Object.mem "account" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "bgp" (Cloudflare_runtime.nullable Bgp_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp)
-    |> Jsont.Object.mem "bgp_mode" (Cloudflare_runtime.nullable Bgp_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp_mode)
-    |> Jsont.Object.mem "cust_ip" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cust_ip)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "interconnect"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.interconnect)
-    |> Jsont.Object.mem "magic" Magic_settings.jsont ~enc:(fun (r : t) ->
-        r.magic)
-    |> Jsont.Object.mem "p2p_ip" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.p2p_ip)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cni"
+           (fun account bgp bgp_mode cust_ip id interconnect magic p2p_ip ->
+             {
+               account;
+               bgp;
+               bgp_mode;
+               cust_ip;
+               id;
+               interconnect;
+               magic;
+               p2p_ip;
+             })
+        |> Jsont.Object.mem "account"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "bgp"
+             (Cloudflare_runtime.nullable Bgp_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp)
+        |> Jsont.Object.mem "bgp_mode"
+             (Cloudflare_runtime.nullable Bgp_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp_mode)
+        |> Jsont.Object.mem "cust_ip"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cust_ip)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "interconnect"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.interconnect)
+        |> Jsont.Object.mem "magic" Magic_settings.jsont ~enc:(fun (r : t) ->
+            r.magic)
+        |> Jsont.Object.mem "p2p_ip"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.p2p_ip)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ?bgp ?bgp_mode ~cust_ip ~id ~interconnect ~magic ~p2p_ip ()
       =
@@ -124,15 +148,17 @@ module Cni_list = struct
   type t = { items : Cni.t list; next : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cni_list" (fun items next -> { items; next })
-    |> Jsont.Object.mem "items"
-         (Cloudflare_runtime.lenient [] (Jsont.list Cni.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "next" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cni_list" (fun items next -> { items; next })
+        |> Jsont.Object.mem "items"
+             (Cloudflare_runtime.lenient [] (Jsont.list Cni.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "next" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~items ?next () = { items; next }
 end
@@ -146,19 +172,24 @@ module Cni_create = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cni_create" (fun account bgp interconnect magic ->
-        { account; bgp; interconnect; magic })
-    |> Jsont.Object.mem "account" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "bgp" (Cloudflare_runtime.nullable Bgp_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp)
-    |> Jsont.Object.mem "interconnect"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.interconnect)
-    |> Jsont.Object.mem "magic" Magic_settings.jsont ~enc:(fun (r : t) ->
-        r.magic)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cni_create"
+           (fun account bgp interconnect magic ->
+             { account; bgp; interconnect; magic })
+        |> Jsont.Object.mem "account"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "bgp"
+             (Cloudflare_runtime.nullable Bgp_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp)
+        |> Jsont.Object.mem "interconnect"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.interconnect)
+        |> Jsont.Object.mem "magic" Magic_settings.jsont ~enc:(fun (r : t) ->
+            r.magic)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ?bgp ~interconnect ~magic () =
     {

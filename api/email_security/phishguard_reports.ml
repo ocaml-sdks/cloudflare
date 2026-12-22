@@ -43,8 +43,10 @@ module Disposition_label = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Disposition_label" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Disposition_label" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Phish_guard_report_fields = struct
@@ -57,28 +59,30 @@ module Phish_guard_report_fields = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Phish_guard_report_fields"
-      (fun from occurred_at postfix_id to_ ts ->
-        { from; occurred_at; postfix_id; to_; ts })
-    |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "occurred_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.occurred_at)
-    |> Jsont.Object.mem "postfix_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.postfix_id)
-    |> Jsont.Object.mem "to"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.mem "ts"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Phish_guard_report_fields"
+           (fun from occurred_at postfix_id to_ ts ->
+             { from; occurred_at; postfix_id; to_; ts })
+        |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.mem "occurred_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.occurred_at)
+        |> Jsont.Object.mem "postfix_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.postfix_id)
+        |> Jsont.Object.mem "to"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.to_)
+        |> Jsont.Object.mem "ts"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?from ?occurred_at ?postfix_id ~to_ ?ts () =
     { from; occurred_at; postfix_id; to_; ts }
@@ -88,13 +92,16 @@ module Phish_guard_report_tag = struct
   type t = { category : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Phish_guard_report_tag" (fun category value ->
-        { category; value })
-    |> Jsont.Object.mem "category" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Phish_guard_report_tag" (fun category value ->
+             { category; value })
+        |> Jsont.Object.mem "category"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.category)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~category ~value () = { category; value }
 end
@@ -114,60 +121,64 @@ module Phish_guard_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Phish_guard_report"
-      (fun
-        content
-        created_at
-        disposition
-        fields
-        id
-        priority
-        tags
-        title
-        ts
-        updated_at
-      ->
-        {
-          content;
-          created_at;
-          disposition;
-          fields;
-          id;
-          priority;
-          tags;
-          title;
-          ts;
-          updated_at;
-        })
-    |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "disposition" Disposition_label.jsont
-         ~enc:(fun (r : t) -> r.disposition)
-    |> Jsont.Object.mem "fields" Phish_guard_report_fields.jsont
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.list Phish_guard_report_tag.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "ts"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ts)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Phish_guard_report"
+           (fun
+             content
+             created_at
+             disposition
+             fields
+             id
+             priority
+             tags
+             title
+             ts
+             updated_at
+           ->
+             {
+               content;
+               created_at;
+               disposition;
+               fields;
+               id;
+               priority;
+               tags;
+               title;
+               ts;
+               updated_at;
+             })
+        |> Jsont.Object.mem "content"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "disposition" Disposition_label.jsont
+             ~enc:(fun (r : t) -> r.disposition)
+        |> Jsont.Object.mem "fields" Phish_guard_report_fields.jsont
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "priority"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Phish_guard_report_tag.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "ts"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ts)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content ?created_at ~disposition ~fields ~id ~priority ?tags ~title
       ?ts ?updated_at () =

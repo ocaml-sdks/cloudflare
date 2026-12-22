@@ -18,8 +18,10 @@ module Ppu_price_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ppu_price_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ppu_price_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Ppu_price = struct
@@ -32,27 +34,36 @@ module Ppu_price = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_price"
-      (fun created_at effective_at expires_at price_usd_microcents status ->
-        { created_at; effective_at; expires_at; price_usd_microcents; status })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "effective_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_at)
-    |> Jsont.Object.mem "expires_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.price_usd_microcents)
-    |> Jsont.Object.mem "status" Ppu_price_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_price"
+           (fun
+             created_at effective_at expires_at price_usd_microcents status ->
+             {
+               created_at;
+               effective_at;
+               expires_at;
+               price_usd_microcents;
+               status;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "effective_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_at)
+        |> Jsont.Object.mem "expires_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "price_usd_microcents"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.price_usd_microcents)
+        |> Jsont.Object.mem "status" Ppu_price_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?effective_at ?expires_at ~price_usd_microcents ~status
       () =
@@ -70,41 +81,43 @@ module Ppu_operator_price = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_operator_price"
-      (fun
-        current_price
-        default_price_usd_microcents
-        name
-        operator_id
-        proposed_price
-        scheduled_price
-      ->
-        {
-          current_price;
-          default_price_usd_microcents;
-          name;
-          operator_id;
-          proposed_price;
-          scheduled_price;
-        })
-    |> Jsont.Object.mem "current_price" (Jsont.option Ppu_price.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_price)
-    |> Jsont.Object.mem "default_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.default_price_usd_microcents)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "operator_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.operator_id)
-    |> Jsont.Object.mem "proposed_price" (Jsont.option Ppu_price.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.proposed_price)
-    |> Jsont.Object.mem "scheduled_price" (Jsont.option Ppu_price.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheduled_price)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_operator_price"
+           (fun
+             current_price
+             default_price_usd_microcents
+             name
+             operator_id
+             proposed_price
+             scheduled_price
+           ->
+             {
+               current_price;
+               default_price_usd_microcents;
+               name;
+               operator_id;
+               proposed_price;
+               scheduled_price;
+             })
+        |> Jsont.Object.mem "current_price" (Jsont.option Ppu_price.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_price)
+        |> Jsont.Object.mem "default_price_usd_microcents"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.default_price_usd_microcents)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "operator_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.operator_id)
+        |> Jsont.Object.mem "proposed_price" (Jsont.option Ppu_price.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proposed_price)
+        |> Jsont.Object.mem "scheduled_price" (Jsont.option Ppu_price.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduled_price)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?current_price ~default_price_usd_microcents ~name ~operator_id
       ?proposed_price ?scheduled_price () =
@@ -122,13 +135,16 @@ module Ppu_operator_prices = struct
   type t = { operators : Ppu_operator_price.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_operator_prices" (fun operators ->
-        { operators })
-    |> Jsont.Object.mem "operators"
-         (Cloudflare_runtime.lenient [] (Jsont.list Ppu_operator_price.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.operators)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_operator_prices" (fun operators ->
+             { operators })
+        |> Jsont.Object.mem "operators"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ppu_operator_price.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.operators)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~operators () = { operators }
 end
@@ -137,12 +153,14 @@ module Ppu_publisher_price_propose_request = struct
   type t = { price_usd_microcents : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_publisher_price_propose_request"
-      (fun price_usd_microcents -> { price_usd_microcents })
-    |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.price_usd_microcents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ppu_publisher_price_propose_request"
+           (fun price_usd_microcents -> { price_usd_microcents })
+        |> Jsont.Object.mem "price_usd_microcents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.price_usd_microcents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~price_usd_microcents () = { price_usd_microcents }
 end
@@ -158,61 +176,72 @@ module Ppu_publisher_price_action_request = struct
   type t = { action : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
-    let known = [ "propose"; "withdraw"; "accept_default"; "resume" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Propose =
-      Jsont.Object.Case.map (Stdlib.Option.Some "propose")
-        Ppu_publisher_price_propose_request.jsont ~dec:(fun x -> Propose x)
-    in
-    let case_Withdraw =
-      Jsont.Object.Case.map (Stdlib.Option.Some "withdraw")
-        (Jsont.Object.map ~kind:"withdraw" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Withdraw)
-    in
-    let case_Accept_default =
-      Jsont.Object.Case.map (Stdlib.Option.Some "accept_default")
-        (Jsont.Object.map ~kind:"accept_default" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Accept_default)
-    in
-    let case_Resume =
-      Jsont.Object.Case.map (Stdlib.Option.Some "resume")
-        (Jsont.Object.map ~kind:"resume" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Resume)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Ppu_publisher_price_action_request" (fun action ->
-        { action })
-    |> Jsont.Object.case_mem "action"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.action)
-         ~enc_case:(function
-           | Propose x -> Jsont.Object.Case.value case_Propose x
-           | Withdraw -> Jsont.Object.Case.value case_Withdraw ()
-           | Accept_default -> Jsont.Object.Case.value case_Accept_default ()
-           | Resume -> Jsont.Object.Case.value case_Resume ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Propose;
-             make case_Withdraw;
-             make case_Accept_default;
-             make case_Resume;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
+         let known = [ "propose"; "withdraw"; "accept_default"; "resume" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Propose =
+           Jsont.Object.Case.map (Stdlib.Option.Some "propose")
+             (object_codec Ppu_publisher_price_propose_request.jsont)
+             ~dec:(fun x -> Propose x)
+         in
+         let case_Withdraw =
+           Jsont.Object.Case.map (Stdlib.Option.Some "withdraw")
+             (Jsont.Object.map ~kind:"withdraw" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Withdraw)
+         in
+         let case_Accept_default =
+           Jsont.Object.Case.map (Stdlib.Option.Some "accept_default")
+             (Jsont.Object.map ~kind:"accept_default" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Accept_default)
+         in
+         let case_Resume =
+           Jsont.Object.Case.map (Stdlib.Option.Some "resume")
+             (Jsont.Object.map ~kind:"resume" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Resume)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Ppu_publisher_price_action_request"
+           (fun action -> { action })
+         |> Jsont.Object.case_mem "action"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.action)
+              ~enc_case:(function
+                | Propose x -> Jsont.Object.Case.value case_Propose x
+                | Withdraw -> Jsont.Object.Case.value case_Withdraw ()
+                | Accept_default ->
+                    Jsont.Object.Case.value case_Accept_default ()
+                | Resume -> Jsont.Object.Case.value case_Resume ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Propose;
+                  make case_Withdraw;
+                  make case_Accept_default;
+                  make case_Resume;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~action () = { action }
 end

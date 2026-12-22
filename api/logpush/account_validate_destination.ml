@@ -6,12 +6,14 @@ module Delete_body = struct
   type t = { destination_conf : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_body" (fun destination_conf ->
-        { destination_conf })
-    |> Jsont.Object.mem "destination_conf"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_conf)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_body" (fun destination_conf ->
+             { destination_conf })
+        |> Jsont.Object.mem "destination_conf"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_conf)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination_conf () = { destination_conf }
 end
@@ -20,15 +22,17 @@ module Delete_result = struct
   type t = { message : string option; valid : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun message valid ->
-        { message; valid })
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "valid" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.valid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun message valid ->
+             { message; valid })
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "valid" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.valid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?message ?valid () = { message; valid }
 end
@@ -47,8 +51,10 @@ module Delete_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Delete_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Delete_account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let delete ~account_or_zone ~account_or_zone_id ~body () =

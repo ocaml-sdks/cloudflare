@@ -16,8 +16,11 @@ module Get_result_certificate_authority_certificate_record_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_certificate_authority_certificate_record_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Get_result_certificate_authority_certificate_record_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result_certificate_authority_revocation_status = struct
@@ -36,8 +39,10 @@ module Get_result_certificate_authority_revocation_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_certificate_authority_revocation_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_certificate_authority_revocation_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_result_certificate_authorities_item = struct
@@ -55,54 +60,57 @@ module List_result_certificate_authorities_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_certificate_authorities_item"
-      (fun
-        certificate_record_type
-        country
-        country_name
-        name
-        owner
-        parent_name
-        parent_sha256_fingerprint
-        revocation_status
-        sha256_fingerprint
-      ->
-        {
-          certificate_record_type;
-          country;
-          country_name;
-          name;
-          owner;
-          parent_name;
-          parent_sha256_fingerprint;
-          revocation_status;
-          sha256_fingerprint;
-        })
-    |> Jsont.Object.mem "certificateRecordType"
-         Get_result_certificate_authority_certificate_record_type.jsont
-         ~enc:(fun (r : t) -> r.certificate_record_type)
-    |> Jsont.Object.mem "country" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "countryName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.country_name)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "owner" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "parentName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.parent_name)
-    |> Jsont.Object.mem "parentSha256Fingerprint"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.parent_sha256_fingerprint)
-    |> Jsont.Object.mem "revocationStatus"
-         Get_result_certificate_authority_revocation_status.jsont
-         ~enc:(fun (r : t) -> r.revocation_status)
-    |> Jsont.Object.mem "sha256Fingerprint"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.sha256_fingerprint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_certificate_authorities_item"
+           (fun
+             certificate_record_type
+             country
+             country_name
+             name
+             owner
+             parent_name
+             parent_sha256_fingerprint
+             revocation_status
+             sha256_fingerprint
+           ->
+             {
+               certificate_record_type;
+               country;
+               country_name;
+               name;
+               owner;
+               parent_name;
+               parent_sha256_fingerprint;
+               revocation_status;
+               sha256_fingerprint;
+             })
+        |> Jsont.Object.mem "certificateRecordType"
+             Get_result_certificate_authority_certificate_record_type.jsont
+             ~enc:(fun (r : t) -> r.certificate_record_type)
+        |> Jsont.Object.mem "country"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "countryName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.country_name)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "owner" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "parentName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.parent_name)
+        |> Jsont.Object.mem "parentSha256Fingerprint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.parent_sha256_fingerprint)
+        |> Jsont.Object.mem "revocationStatus"
+             Get_result_certificate_authority_revocation_status.jsont
+             ~enc:(fun (r : t) -> r.revocation_status)
+        |> Jsont.Object.mem "sha256Fingerprint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.sha256_fingerprint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~certificate_record_type ~country ~country_name ~name ~owner
       ~parent_name ~parent_sha256_fingerprint ~revocation_status
@@ -126,14 +134,16 @@ module List_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun certificate_authorities ->
-        { certificate_authorities })
-    |> Jsont.Object.mem "certificateAuthorities"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_certificate_authorities_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.certificate_authorities)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun certificate_authorities ->
+             { certificate_authorities })
+        |> Jsont.Object.mem "certificateAuthorities"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_certificate_authorities_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.certificate_authorities)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~certificate_authorities () = { certificate_authorities }
 end
@@ -145,7 +155,9 @@ module Format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result_certificate_authority_apple_status = struct
@@ -180,8 +192,10 @@ module Get_result_certificate_authority_apple_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_certificate_authority_apple_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_certificate_authority_apple_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result_certificate_authority_related_item = struct
@@ -194,21 +208,33 @@ module Get_result_certificate_authority_related_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_certificate_authority_related_item"
-      (fun certificate_record_type name revocation_status sha256_fingerprint ->
-        { certificate_record_type; name; revocation_status; sha256_fingerprint })
-    |> Jsont.Object.mem "certificateRecordType"
-         Get_result_certificate_authority_certificate_record_type.jsont
-         ~enc:(fun (r : t) -> r.certificate_record_type)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "revocationStatus"
-         Get_result_certificate_authority_revocation_status.jsont
-         ~enc:(fun (r : t) -> r.revocation_status)
-    |> Jsont.Object.mem "sha256Fingerprint"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.sha256_fingerprint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_certificate_authority_related_item"
+           (fun
+             certificate_record_type
+             name
+             revocation_status
+             sha256_fingerprint
+           ->
+             {
+               certificate_record_type;
+               name;
+               revocation_status;
+               sha256_fingerprint;
+             })
+        |> Jsont.Object.mem "certificateRecordType"
+             Get_result_certificate_authority_certificate_record_type.jsont
+             ~enc:(fun (r : t) -> r.certificate_record_type)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "revocationStatus"
+             Get_result_certificate_authority_revocation_status.jsont
+             ~enc:(fun (r : t) -> r.revocation_status)
+        |> Jsont.Object.mem "sha256Fingerprint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.sha256_fingerprint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~certificate_record_type ~name ~revocation_status ~sha256_fingerprint
       () =
@@ -239,103 +265,106 @@ module Get_result_certificate_authority = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_certificate_authority"
-      (fun
-        apple_status
-        authority_key_identifier
-        certificate_record_type
-        chrome_status
-        country
-        country_name
-        microsoft_status
-        mozilla_status
-        name
-        owner
-        parent_name
-        parent_sha256_fingerprint
-        related
-        revocation_status
-        sha256_fingerprint
-        subject_key_identifier
-        valid_from
-        valid_to
-      ->
-        {
-          apple_status;
-          authority_key_identifier;
-          certificate_record_type;
-          chrome_status;
-          country;
-          country_name;
-          microsoft_status;
-          mozilla_status;
-          name;
-          owner;
-          parent_name;
-          parent_sha256_fingerprint;
-          related;
-          revocation_status;
-          sha256_fingerprint;
-          subject_key_identifier;
-          valid_from;
-          valid_to;
-        })
-    |> Jsont.Object.mem "appleStatus"
-         Get_result_certificate_authority_apple_status.jsont
-         ~enc:(fun (r : t) -> r.apple_status)
-    |> Jsont.Object.mem "authorityKeyIdentifier"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.authority_key_identifier)
-    |> Jsont.Object.mem "certificateRecordType"
-         Get_result_certificate_authority_certificate_record_type.jsont
-         ~enc:(fun (r : t) -> r.certificate_record_type)
-    |> Jsont.Object.mem "chromeStatus"
-         Get_result_certificate_authority_apple_status.jsont
-         ~enc:(fun (r : t) -> r.chrome_status)
-    |> Jsont.Object.mem "country" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "countryName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.country_name)
-    |> Jsont.Object.mem "microsoftStatus"
-         Get_result_certificate_authority_apple_status.jsont
-         ~enc:(fun (r : t) -> r.microsoft_status)
-    |> Jsont.Object.mem "mozillaStatus"
-         Get_result_certificate_authority_apple_status.jsont
-         ~enc:(fun (r : t) -> r.mozilla_status)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "owner" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "parentName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.parent_name)
-    |> Jsont.Object.mem "parentSha256Fingerprint"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.parent_sha256_fingerprint)
-    |> Jsont.Object.mem "related"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_certificate_authority_related_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.related)
-    |> Jsont.Object.mem "revocationStatus"
-         Get_result_certificate_authority_revocation_status.jsont
-         ~enc:(fun (r : t) -> r.revocation_status)
-    |> Jsont.Object.mem "sha256Fingerprint"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.sha256_fingerprint)
-    |> Jsont.Object.mem "subjectKeyIdentifier"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subject_key_identifier)
-    |> Jsont.Object.mem "validFrom"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.valid_from)
-    |> Jsont.Object.mem "validTo"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.valid_to)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_certificate_authority"
+           (fun
+             apple_status
+             authority_key_identifier
+             certificate_record_type
+             chrome_status
+             country
+             country_name
+             microsoft_status
+             mozilla_status
+             name
+             owner
+             parent_name
+             parent_sha256_fingerprint
+             related
+             revocation_status
+             sha256_fingerprint
+             subject_key_identifier
+             valid_from
+             valid_to
+           ->
+             {
+               apple_status;
+               authority_key_identifier;
+               certificate_record_type;
+               chrome_status;
+               country;
+               country_name;
+               microsoft_status;
+               mozilla_status;
+               name;
+               owner;
+               parent_name;
+               parent_sha256_fingerprint;
+               related;
+               revocation_status;
+               sha256_fingerprint;
+               subject_key_identifier;
+               valid_from;
+               valid_to;
+             })
+        |> Jsont.Object.mem "appleStatus"
+             Get_result_certificate_authority_apple_status.jsont
+             ~enc:(fun (r : t) -> r.apple_status)
+        |> Jsont.Object.mem "authorityKeyIdentifier"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.authority_key_identifier)
+        |> Jsont.Object.mem "certificateRecordType"
+             Get_result_certificate_authority_certificate_record_type.jsont
+             ~enc:(fun (r : t) -> r.certificate_record_type)
+        |> Jsont.Object.mem "chromeStatus"
+             Get_result_certificate_authority_apple_status.jsont
+             ~enc:(fun (r : t) -> r.chrome_status)
+        |> Jsont.Object.mem "country"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "countryName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.country_name)
+        |> Jsont.Object.mem "microsoftStatus"
+             Get_result_certificate_authority_apple_status.jsont
+             ~enc:(fun (r : t) -> r.microsoft_status)
+        |> Jsont.Object.mem "mozillaStatus"
+             Get_result_certificate_authority_apple_status.jsont
+             ~enc:(fun (r : t) -> r.mozilla_status)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "owner" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "parentName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.parent_name)
+        |> Jsont.Object.mem "parentSha256Fingerprint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.parent_sha256_fingerprint)
+        |> Jsont.Object.mem "related"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_certificate_authority_related_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.related)
+        |> Jsont.Object.mem "revocationStatus"
+             Get_result_certificate_authority_revocation_status.jsont
+             ~enc:(fun (r : t) -> r.revocation_status)
+        |> Jsont.Object.mem "sha256Fingerprint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.sha256_fingerprint)
+        |> Jsont.Object.mem "subjectKeyIdentifier"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subject_key_identifier)
+        |> Jsont.Object.mem "validFrom"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.valid_from)
+        |> Jsont.Object.mem "validTo"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.valid_to)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~apple_status ~authority_key_identifier ~certificate_record_type
       ~chrome_status ~country ~country_name ~microsoft_status ~mozilla_status
@@ -368,12 +397,14 @@ module Get_result = struct
   type t = { certificate_authority : Get_result_certificate_authority.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun certificate_authority ->
-        { certificate_authority })
-    |> Jsont.Object.mem "certificateAuthority"
-         Get_result_certificate_authority.jsont ~enc:(fun (r : t) ->
-           r.certificate_authority)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun certificate_authority ->
+             { certificate_authority })
+        |> Jsont.Object.mem "certificateAuthority"
+             Get_result_certificate_authority.jsont ~enc:(fun (r : t) ->
+               r.certificate_authority)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~certificate_authority () = { certificate_authority }
 end

@@ -16,8 +16,10 @@ module List_result_skills_item_output_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_skills_item_output_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_result_skills_item_output_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_result_skills_item_output_validation_status = struct
@@ -38,8 +40,10 @@ module List_result_skills_item_output_validation_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_skills_item_output_validation_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_result_skills_item_output_validation_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_result_skills_item = struct
@@ -53,32 +57,41 @@ module List_result_skills_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_skills_item"
-      (fun
-        name output_saved_at output_status output_validation_status skill_id ->
-        {
-          name;
-          output_saved_at;
-          output_status;
-          output_validation_status;
-          skill_id;
-        })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "output_saved_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.output_saved_at)
-    |> Jsont.Object.mem "output_status"
-         List_result_skills_item_output_status.jsont ~enc:(fun (r : t) ->
-           r.output_status)
-    |> Jsont.Object.mem "output_validation_status"
-         (Jsont.option List_result_skills_item_output_validation_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.output_validation_status)
-    |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_skills_item"
+           (fun
+             name
+             output_saved_at
+             output_status
+             output_validation_status
+             skill_id
+           ->
+             {
+               name;
+               output_saved_at;
+               output_status;
+               output_validation_status;
+               skill_id;
+             })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "output_saved_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.output_saved_at)
+        |> Jsont.Object.mem "output_status"
+             List_result_skills_item_output_status.jsont ~enc:(fun (r : t) ->
+               r.output_status)
+        |> Jsont.Object.mem "output_validation_status"
+             (Jsont.option
+                List_result_skills_item_output_validation_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.output_validation_status)
+        |> Jsont.Object.mem "skill_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?output_saved_at ~output_status ?output_validation_status
       ~skill_id () =
@@ -89,15 +102,18 @@ module List_result = struct
   type t = { count : int; skills : List_result_skills_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun count skills -> { count; skills })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "skills"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_skills_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.skills)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun count skills ->
+             { count; skills })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "skills"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_skills_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.skills)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ~skills () = { count; skills }
 end
@@ -112,32 +128,38 @@ module Get_output_result_custom_output_6_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String_2 x);
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Get_output_result_custom_output_6_item" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String_2 x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+                   Json x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Get_output_result_custom_output_6_item" ~dec ~enc
+           Jsont.json))
 end
 
 module Get_output_result_custom_output = struct
@@ -160,8 +182,10 @@ module Get_output_result_custom_output_parse_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_output_result_custom_output_parse_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_output_result_custom_output_parse_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_output_result_custom_output_validation_status = struct
@@ -182,8 +206,10 @@ module Get_output_result_custom_output_validation_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_output_result_custom_output_validation_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_output_result_custom_output_validation_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_output_result = struct
@@ -199,44 +225,49 @@ module Get_output_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_output_result"
-      (fun
-        article_id
-        custom_output
-        custom_output_parse_status
-        custom_output_validation_status
-        custom_skill_version
-        output_schema
-        skill_id
-      ->
-        {
-          article_id;
-          custom_output;
-          custom_output_parse_status;
-          custom_output_validation_status;
-          custom_skill_version;
-          output_schema;
-          skill_id;
-        })
-    |> Jsont.Object.mem "article_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.article_id)
-    |> Jsont.Object.mem "custom_output" Get_output_result_custom_output.jsont
-         ~enc:(fun (r : t) -> r.custom_output)
-    |> Jsont.Object.mem "custom_output_parse_status"
-         Get_output_result_custom_output_parse_status.jsont ~enc:(fun (r : t) ->
-           r.custom_output_parse_status)
-    |> Jsont.Object.mem "custom_output_validation_status"
-         Get_output_result_custom_output_validation_status.jsont
-         ~enc:(fun (r : t) -> r.custom_output_validation_status)
-    |> Jsont.Object.mem "custom_skill_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.custom_skill_version)
-    |> Jsont.Object.mem "output_schema" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_schema)
-    |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_output_result"
+           (fun
+             article_id
+             custom_output
+             custom_output_parse_status
+             custom_output_validation_status
+             custom_skill_version
+             output_schema
+             skill_id
+           ->
+             {
+               article_id;
+               custom_output;
+               custom_output_parse_status;
+               custom_output_validation_status;
+               custom_skill_version;
+               output_schema;
+               skill_id;
+             })
+        |> Jsont.Object.mem "article_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.article_id)
+        |> Jsont.Object.mem "custom_output"
+             Get_output_result_custom_output.jsont ~enc:(fun (r : t) ->
+               r.custom_output)
+        |> Jsont.Object.mem "custom_output_parse_status"
+             Get_output_result_custom_output_parse_status.jsont
+             ~enc:(fun (r : t) -> r.custom_output_parse_status)
+        |> Jsont.Object.mem "custom_output_validation_status"
+             Get_output_result_custom_output_validation_status.jsont
+             ~enc:(fun (r : t) -> r.custom_output_validation_status)
+        |> Jsont.Object.mem "custom_skill_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.custom_skill_version)
+        |> Jsont.Object.mem "output_schema" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.output_schema)
+        |> Jsont.Object.mem "skill_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~article_id ~custom_output ~custom_output_parse_status
       ~custom_output_validation_status ?custom_skill_version ?output_schema
@@ -256,18 +287,21 @@ module Run_result_with_bullet_points_bullet_points = struct
   type t = { impact : string; what_happened : string; who_affected : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_result_with_bullet_points_bullet_points"
-      (fun impact what_happened who_affected ->
-        { impact; what_happened; who_affected })
-    |> Jsont.Object.mem "impact" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.impact)
-    |> Jsont.Object.mem "what_happened"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.what_happened)
-    |> Jsont.Object.mem "who_affected"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.who_affected)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_result_with_bullet_points_bullet_points"
+           (fun impact what_happened who_affected ->
+             { impact; what_happened; who_affected })
+        |> Jsont.Object.mem "impact"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.impact)
+        |> Jsont.Object.mem "what_happened"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.what_happened)
+        |> Jsont.Object.mem "who_affected"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.who_affected)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~impact ~what_happened ~who_affected () =
     { impact; what_happened; who_affected }
@@ -283,23 +317,28 @@ module Run_result_with_bullet_points = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_result_with_bullet_points"
-      (fun bullet_points persisted skill_id skill_version summary ->
-        { bullet_points; persisted; skill_id; skill_version; summary })
-    |> Jsont.Object.mem "bullet_points"
-         (Jsont.option Run_result_with_bullet_points_bullet_points.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bullet_points)
-    |> Jsont.Object.mem "persisted"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.persisted)
-    |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.mem "skill_version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.skill_version)
-    |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_result_with_bullet_points"
+           (fun bullet_points persisted skill_id skill_version summary ->
+             { bullet_points; persisted; skill_id; skill_version; summary })
+        |> Jsont.Object.mem "bullet_points"
+             (Jsont.option Run_result_with_bullet_points_bullet_points.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.bullet_points)
+        |> Jsont.Object.mem "persisted"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.persisted)
+        |> Jsont.Object.mem "skill_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_id)
+        |> Jsont.Object.mem "skill_version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_version)
+        |> Jsont.Object.mem "summary"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.summary)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bullet_points ~persisted ~skill_version ~summary () =
     {
@@ -327,8 +366,11 @@ module Run_result_with_tag_skill_version_tags_item_applied_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Run_result_with_tag_skill_version_tags_item_applied_by"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Run_result_with_tag_skill_version_tags_item_applied_by"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Run_result_with_tag_skill_version_tags_item = struct
@@ -340,19 +382,21 @@ module Run_result_with_tag_skill_version_tags_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_result_with_tag_skill_version_tags_item"
-      (fun applied_by category_id uuid value ->
-        { applied_by; category_id; uuid; value })
-    |> Jsont.Object.mem "applied_by"
-         Run_result_with_tag_skill_version_tags_item_applied_by.jsont
-         ~enc:(fun (r : t) -> r.applied_by)
-    |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
-    |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_result_with_tag_skill_version_tags_item"
+           (fun applied_by category_id uuid value ->
+             { applied_by; category_id; uuid; value })
+        |> Jsont.Object.mem "applied_by"
+             Run_result_with_tag_skill_version_tags_item_applied_by.jsont
+             ~enc:(fun (r : t) -> r.applied_by)
+        |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
+        |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~applied_by ?category_id ~uuid ~value () =
     { applied_by; category_id; uuid; value }
@@ -367,23 +411,26 @@ module Run_result_with_tag_skill_version = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_result_with_tag_skill_version"
-      (fun persisted skill_id tag_skill_version tags ->
-        { persisted; skill_id; tag_skill_version; tags })
-    |> Jsont.Object.mem "persisted"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.persisted)
-    |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.mem "tag_skill_version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.tag_skill_version)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Run_result_with_tag_skill_version_tags_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_result_with_tag_skill_version"
+           (fun persisted skill_id tag_skill_version tags ->
+             { persisted; skill_id; tag_skill_version; tags })
+        |> Jsont.Object.mem "persisted"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.persisted)
+        |> Jsont.Object.mem "skill_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_id)
+        |> Jsont.Object.mem "tag_skill_version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tag_skill_version)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Run_result_with_tag_skill_version_tags_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~persisted ~tag_skill_version ~tags () =
     { persisted; skill_id = "default-tagging-skill"; tag_skill_version; tags }
@@ -402,52 +449,55 @@ module Run_result_3_custom_output_enrichments_item_context = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_result_3_custom_output_enrichments_item_context"
-      (fun
-        context_snippet
-        fetched_at
-        published_at
-        source_article_id
-        source_feed_category
-        source_feed_id
-        source_feed_name
-        source_url
-      ->
-        {
-          context_snippet;
-          fetched_at;
-          published_at;
-          source_article_id;
-          source_feed_category;
-          source_feed_id;
-          source_feed_name;
-          source_url;
-        })
-    |> Jsont.Object.mem "context_snippet"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.context_snippet)
-    |> Jsont.Object.mem "fetched_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.fetched_at)
-    |> Jsont.Object.mem "published_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.published_at)
-    |> Jsont.Object.mem "source_article_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.source_article_id)
-    |> Jsont.Object.mem "source_feed_category" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_feed_category)
-    |> Jsont.Object.mem "source_feed_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.source_feed_id)
-    |> Jsont.Object.mem "source_feed_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.source_feed_name)
-    |> Jsont.Object.mem "source_url"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.source_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Run_result_3_custom_output_enrichments_item_context"
+           (fun
+             context_snippet
+             fetched_at
+             published_at
+             source_article_id
+             source_feed_category
+             source_feed_id
+             source_feed_name
+             source_url
+           ->
+             {
+               context_snippet;
+               fetched_at;
+               published_at;
+               source_article_id;
+               source_feed_category;
+               source_feed_id;
+               source_feed_name;
+               source_url;
+             })
+        |> Jsont.Object.mem "context_snippet"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.context_snippet)
+        |> Jsont.Object.mem "fetched_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.fetched_at)
+        |> Jsont.Object.mem "published_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.published_at)
+        |> Jsont.Object.mem "source_article_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.source_article_id)
+        |> Jsont.Object.mem "source_feed_category" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_feed_category)
+        |> Jsont.Object.mem "source_feed_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.source_feed_id)
+        |> Jsont.Object.mem "source_feed_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.source_feed_name)
+        |> Jsont.Object.mem "source_url"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.source_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~context_snippet ~fetched_at ~published_at ~source_article_id
       ?source_feed_category ~source_feed_id ~source_feed_name ~source_url () =
@@ -491,10 +541,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Run_result_3_custom_output_enrichments_item_infrastructure_assessment_granularity"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Run_result_3_custom_output_enrichments_item_infrastructure_assessment_granularity"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -522,10 +574,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Run_result_3_custom_output_enrichments_item_infrastructure_assessment_ownership"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Run_result_3_custom_output_enrichments_item_infrastructure_assessment_ownership"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Run_result_3_custom_output_enrichments_item_infrastructure_assessment =
@@ -543,39 +597,41 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Run_result_3_custom_output_enrichments_item_infrastructure_assessment"
-      (fun
-        affected_scope
-        explanation
-        granularity
-        ownership
-        parent_domain_legitimate
-      ->
-        {
-          affected_scope;
-          explanation;
-          granularity;
-          ownership;
-          parent_domain_legitimate;
-        })
-    |> Jsont.Object.mem "affected_scope"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.affected_scope)
-    |> Jsont.Object.mem "explanation"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.explanation)
-    |> Jsont.Object.mem "granularity"
-         Run_result_3_custom_output_enrichments_item_infrastructure_assessment_granularity
-         .jsont ~enc:(fun (r : t) -> r.granularity)
-    |> Jsont.Object.mem "ownership"
-         Run_result_3_custom_output_enrichments_item_infrastructure_assessment_ownership
-         .jsont ~enc:(fun (r : t) -> r.ownership)
-    |> Jsont.Object.mem "parent_domain_legitimate" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_domain_legitimate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Run_result_3_custom_output_enrichments_item_infrastructure_assessment"
+           (fun
+             affected_scope
+             explanation
+             granularity
+             ownership
+             parent_domain_legitimate
+           ->
+             {
+               affected_scope;
+               explanation;
+               granularity;
+               ownership;
+               parent_domain_legitimate;
+             })
+        |> Jsont.Object.mem "affected_scope"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.affected_scope)
+        |> Jsont.Object.mem "explanation"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.explanation)
+        |> Jsont.Object.mem "granularity"
+             Run_result_3_custom_output_enrichments_item_infrastructure_assessment_granularity
+             .jsont ~enc:(fun (r : t) -> r.granularity)
+        |> Jsont.Object.mem "ownership"
+             Run_result_3_custom_output_enrichments_item_infrastructure_assessment_ownership
+             .jsont ~enc:(fun (r : t) -> r.ownership)
+        |> Jsont.Object.mem "parent_domain_legitimate" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_domain_legitimate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~affected_scope ~explanation ~granularity ~ownership
       ?parent_domain_legitimate () =
@@ -619,10 +675,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Run_result_3_custom_output_enrichments_item_role_classification_alternative_roles_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Run_result_3_custom_output_enrichments_item_role_classification_alternative_roles_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -643,10 +701,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Run_result_3_custom_output_enrichments_item_role_classification_confidence"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Run_result_3_custom_output_enrichments_item_role_classification_confidence"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -683,10 +743,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Run_result_3_custom_output_enrichments_item_role_classification_primary_role"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Run_result_3_custom_output_enrichments_item_role_classification_primary_role"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Run_result_3_custom_output_enrichments_item_role_classification = struct
@@ -706,27 +768,30 @@ module Run_result_3_custom_output_enrichments_item_role_classification = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Run_result_3_custom_output_enrichments_item_role_classification"
-      (fun alternative_roles confidence evidence_snippet primary_role ->
-        { alternative_roles; confidence; evidence_snippet; primary_role })
-    |> Jsont.Object.mem "alternative_roles"
-         (Jsont.option
-            (Jsont.list
-               Run_result_3_custom_output_enrichments_item_role_classification_alternative_roles_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alternative_roles)
-    |> Jsont.Object.mem "confidence"
-         Run_result_3_custom_output_enrichments_item_role_classification_confidence
-         .jsont ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "evidence_snippet"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.evidence_snippet)
-    |> Jsont.Object.mem "primary_role"
-         Run_result_3_custom_output_enrichments_item_role_classification_primary_role
-         .jsont ~enc:(fun (r : t) -> r.primary_role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Run_result_3_custom_output_enrichments_item_role_classification"
+           (fun alternative_roles confidence evidence_snippet primary_role ->
+             { alternative_roles; confidence; evidence_snippet; primary_role })
+        |> Jsont.Object.mem "alternative_roles"
+             (Jsont.option
+                (Jsont.list
+                   Run_result_3_custom_output_enrichments_item_role_classification_alternative_roles_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alternative_roles)
+        |> Jsont.Object.mem "confidence"
+             Run_result_3_custom_output_enrichments_item_role_classification_confidence
+             .jsont ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "evidence_snippet"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.evidence_snippet)
+        |> Jsont.Object.mem "primary_role"
+             Run_result_3_custom_output_enrichments_item_role_classification_primary_role
+             .jsont ~enc:(fun (r : t) -> r.primary_role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?alternative_roles ~confidence ~evidence_snippet ~primary_role () =
     { alternative_roles; confidence; evidence_snippet; primary_role }
@@ -740,20 +805,22 @@ module Run_result_3_custom_output_enrichments_item_skill_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Run_result_3_custom_output_enrichments_item_skill_metadata"
-      (fun processing_method skill_name skill_version ->
-        { processing_method; skill_name; skill_version })
-    |> Jsont.Object.mem "processing_method"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.processing_method)
-    |> Jsont.Object.mem "skill_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.skill_name)
-    |> Jsont.Object.mem "skill_version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.skill_version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Run_result_3_custom_output_enrichments_item_skill_metadata"
+           (fun processing_method skill_name skill_version ->
+             { processing_method; skill_name; skill_version })
+        |> Jsont.Object.mem "processing_method"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.processing_method)
+        |> Jsont.Object.mem "skill_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_name)
+        |> Jsont.Object.mem "skill_version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make () =
     {
@@ -778,47 +845,49 @@ module Run_result_3_custom_output_enrichments_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_result_3_custom_output_enrichments_item"
-      (fun
-        context
-        infrastructure_assessment
-        role_classification
-        skill_metadata
-        target_indicator_id
-        target_indicator_type
-        target_indicator_value
-      ->
-        {
-          context;
-          infrastructure_assessment;
-          role_classification;
-          skill_metadata;
-          target_indicator_id;
-          target_indicator_type;
-          target_indicator_value;
-        })
-    |> Jsont.Object.mem "context"
-         Run_result_3_custom_output_enrichments_item_context.jsont
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "infrastructure_assessment"
-         Run_result_3_custom_output_enrichments_item_infrastructure_assessment
-         .jsont ~enc:(fun (r : t) -> r.infrastructure_assessment)
-    |> Jsont.Object.mem "role_classification"
-         Run_result_3_custom_output_enrichments_item_role_classification.jsont
-         ~enc:(fun (r : t) -> r.role_classification)
-    |> Jsont.Object.mem "skill_metadata"
-         Run_result_3_custom_output_enrichments_item_skill_metadata.jsont
-         ~enc:(fun (r : t) -> r.skill_metadata)
-    |> Jsont.Object.mem "target_indicator_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.target_indicator_id)
-    |> Jsont.Object.mem "target_indicator_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.target_indicator_type)
-    |> Jsont.Object.mem "target_indicator_value"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.target_indicator_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_result_3_custom_output_enrichments_item"
+           (fun
+             context
+             infrastructure_assessment
+             role_classification
+             skill_metadata
+             target_indicator_id
+             target_indicator_type
+             target_indicator_value
+           ->
+             {
+               context;
+               infrastructure_assessment;
+               role_classification;
+               skill_metadata;
+               target_indicator_id;
+               target_indicator_type;
+               target_indicator_value;
+             })
+        |> Jsont.Object.mem "context"
+             Run_result_3_custom_output_enrichments_item_context.jsont
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.mem "infrastructure_assessment"
+             Run_result_3_custom_output_enrichments_item_infrastructure_assessment
+             .jsont ~enc:(fun (r : t) -> r.infrastructure_assessment)
+        |> Jsont.Object.mem "role_classification"
+             Run_result_3_custom_output_enrichments_item_role_classification
+             .jsont ~enc:(fun (r : t) -> r.role_classification)
+        |> Jsont.Object.mem "skill_metadata"
+             Run_result_3_custom_output_enrichments_item_skill_metadata.jsont
+             ~enc:(fun (r : t) -> r.skill_metadata)
+        |> Jsont.Object.mem "target_indicator_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_indicator_id)
+        |> Jsont.Object.mem "target_indicator_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_indicator_type)
+        |> Jsont.Object.mem "target_indicator_value"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_indicator_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~context ~infrastructure_assessment ~role_classification
       ~skill_metadata ~target_indicator_id ~target_indicator_type
@@ -843,24 +912,26 @@ module Run_result_3_custom_output = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_result_3_custom_output"
-      (fun enrichments generated_at schema_version source_article_id ->
-        { enrichments; generated_at; schema_version; source_article_id })
-    |> Jsont.Object.mem "enrichments"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Run_result_3_custom_output_enrichments_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.enrichments)
-    |> Jsont.Object.mem "generated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.generated_at)
-    |> Jsont.Object.mem "schema_version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.schema_version)
-    |> Jsont.Object.mem "source_article_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.source_article_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_result_3_custom_output"
+           (fun enrichments generated_at schema_version source_article_id ->
+             { enrichments; generated_at; schema_version; source_article_id })
+        |> Jsont.Object.mem "enrichments"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Run_result_3_custom_output_enrichments_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.enrichments)
+        |> Jsont.Object.mem "generated_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.generated_at)
+        |> Jsont.Object.mem "schema_version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.schema_version)
+        |> Jsont.Object.mem "source_article_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.source_article_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enrichments ~generated_at ~source_article_id () =
     { enrichments; generated_at; schema_version = "1.1.0"; source_article_id }
@@ -877,40 +948,43 @@ module Run_result_3 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_result_3"
-      (fun
-        article_id
-        custom_output
-        custom_skill_version
-        output_schema
-        persisted
-        skill_id
-      ->
-        {
-          article_id;
-          custom_output;
-          custom_skill_version;
-          output_schema;
-          persisted;
-          skill_id;
-        })
-    |> Jsont.Object.mem "article_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.article_id)
-    |> Jsont.Object.mem "custom_output" Run_result_3_custom_output.jsont
-         ~enc:(fun (r : t) -> r.custom_output)
-    |> Jsont.Object.mem "custom_skill_version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.custom_skill_version)
-    |> Jsont.Object.mem "output_schema"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.output_schema)
-    |> Jsont.Object.mem "persisted"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.persisted)
-    |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_result_3"
+           (fun
+             article_id
+             custom_output
+             custom_skill_version
+             output_schema
+             persisted
+             skill_id
+           ->
+             {
+               article_id;
+               custom_output;
+               custom_skill_version;
+               output_schema;
+               persisted;
+               skill_id;
+             })
+        |> Jsont.Object.mem "article_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.article_id)
+        |> Jsont.Object.mem "custom_output" Run_result_3_custom_output.jsont
+             ~enc:(fun (r : t) -> r.custom_output)
+        |> Jsont.Object.mem "custom_skill_version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.custom_skill_version)
+        |> Jsont.Object.mem "output_schema"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.output_schema)
+        |> Jsont.Object.mem "persisted"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.persisted)
+        |> Jsont.Object.mem "skill_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~article_id ~custom_output ~custom_skill_version ~output_schema
       ~persisted () =
@@ -938,50 +1012,54 @@ module Run_result_with_custom_output_parse_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_result_with_custom_output_parse_status"
-      (fun
-        article_id
-        custom_output
-        custom_output_parse_status
-        custom_output_validation_status
-        custom_skill_version
-        output_schema
-        persisted
-        skill_id
-      ->
-        {
-          article_id;
-          custom_output;
-          custom_output_parse_status;
-          custom_output_validation_status;
-          custom_skill_version;
-          output_schema;
-          persisted;
-          skill_id;
-        })
-    |> Jsont.Object.mem "article_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.article_id)
-    |> Jsont.Object.mem "custom_output" Get_output_result_custom_output.jsont
-         ~enc:(fun (r : t) -> r.custom_output)
-    |> Jsont.Object.mem "custom_output_parse_status"
-         Get_output_result_custom_output_parse_status.jsont ~enc:(fun (r : t) ->
-           r.custom_output_parse_status)
-    |> Jsont.Object.mem "custom_output_validation_status"
-         Get_output_result_custom_output_validation_status.jsont
-         ~enc:(fun (r : t) -> r.custom_output_validation_status)
-    |> Jsont.Object.mem "custom_skill_version"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.custom_skill_version)
-    |> Jsont.Object.mem "output_schema"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.output_schema)
-    |> Jsont.Object.mem "persisted"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.persisted)
-    |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Run_result_with_custom_output_parse_status"
+           (fun
+             article_id
+             custom_output
+             custom_output_parse_status
+             custom_output_validation_status
+             custom_skill_version
+             output_schema
+             persisted
+             skill_id
+           ->
+             {
+               article_id;
+               custom_output;
+               custom_output_parse_status;
+               custom_output_validation_status;
+               custom_skill_version;
+               output_schema;
+               persisted;
+               skill_id;
+             })
+        |> Jsont.Object.mem "article_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.article_id)
+        |> Jsont.Object.mem "custom_output"
+             Get_output_result_custom_output.jsont ~enc:(fun (r : t) ->
+               r.custom_output)
+        |> Jsont.Object.mem "custom_output_parse_status"
+             Get_output_result_custom_output_parse_status.jsont
+             ~enc:(fun (r : t) -> r.custom_output_parse_status)
+        |> Jsont.Object.mem "custom_output_validation_status"
+             Get_output_result_custom_output_validation_status.jsont
+             ~enc:(fun (r : t) -> r.custom_output_validation_status)
+        |> Jsont.Object.mem "custom_skill_version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.custom_skill_version)
+        |> Jsont.Object.mem "output_schema"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.output_schema)
+        |> Jsont.Object.mem "persisted"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.persisted)
+        |> Jsont.Object.mem "skill_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~article_id ~custom_output ~custom_output_parse_status
       ~custom_output_validation_status ~custom_skill_version ~output_schema
@@ -1008,95 +1086,98 @@ module Run_result = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "bullet_points";
-                   "persisted";
-                   "skill_id";
-                   "skill_version";
-                   "summary";
-                 ],
-                 [
-                   "skill_id";
-                   "persisted";
-                   "summary";
-                   "bullet_points";
-                   "skill_version";
-                 ] ))
-            Run_result_with_bullet_points.jsont
-            (fun x -> With_bullet_points x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "persisted"; "skill_id"; "tag_skill_version"; "tags" ],
-                 [ "skill_id"; "persisted"; "tags"; "tag_skill_version" ] ))
-            Run_result_with_tag_skill_version.jsont
-            (fun x -> With_tag_skill_version x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "article_id";
-                   "custom_output";
-                   "custom_skill_version";
-                   "output_schema";
-                   "persisted";
-                   "skill_id";
-                 ],
-                 [
-                   "skill_id";
-                   "persisted";
-                   "article_id";
-                   "custom_output";
-                   "custom_skill_version";
-                   "output_schema";
-                 ] ))
-            Run_result_3.jsont
-            (fun x -> Run_result_3 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "article_id";
-                   "custom_output";
-                   "custom_output_parse_status";
-                   "custom_output_validation_status";
-                   "custom_skill_version";
-                   "output_schema";
-                   "persisted";
-                   "skill_id";
-                 ],
-                 [
-                   "article_id";
-                   "skill_id";
-                   "custom_output";
-                   "custom_output_parse_status";
-                   "custom_output_validation_status";
-                   "custom_skill_version";
-                   "output_schema";
-                   "persisted";
-                 ] ))
-            Run_result_with_custom_output_parse_status.jsont
-            (fun x -> With_custom_output_parse_status x);
-        ]
-    in
-    let enc = function
-      | With_bullet_points x ->
-          Cloudflare_runtime.Untagged.encode Run_result_with_bullet_points.jsont
-            x
-      | With_tag_skill_version x ->
-          Cloudflare_runtime.Untagged.encode
-            Run_result_with_tag_skill_version.jsont x
-      | Run_result_3 x ->
-          Cloudflare_runtime.Untagged.encode Run_result_3.jsont x
-      | With_custom_output_parse_status x ->
-          Cloudflare_runtime.Untagged.encode
-            Run_result_with_custom_output_parse_status.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Run_result" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "bullet_points";
+                        "persisted";
+                        "skill_id";
+                        "skill_version";
+                        "summary";
+                      ],
+                      [
+                        "skill_id";
+                        "persisted";
+                        "summary";
+                        "bullet_points";
+                        "skill_version";
+                      ] ))
+                 Run_result_with_bullet_points.jsont
+                 (fun x -> With_bullet_points x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "persisted"; "skill_id"; "tag_skill_version"; "tags" ],
+                      [ "skill_id"; "persisted"; "tags"; "tag_skill_version" ]
+                    ))
+                 Run_result_with_tag_skill_version.jsont
+                 (fun x -> With_tag_skill_version x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "article_id";
+                        "custom_output";
+                        "custom_skill_version";
+                        "output_schema";
+                        "persisted";
+                        "skill_id";
+                      ],
+                      [
+                        "skill_id";
+                        "persisted";
+                        "article_id";
+                        "custom_output";
+                        "custom_skill_version";
+                        "output_schema";
+                      ] ))
+                 Run_result_3.jsont
+                 (fun x -> Run_result_3 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "article_id";
+                        "custom_output";
+                        "custom_output_parse_status";
+                        "custom_output_validation_status";
+                        "custom_skill_version";
+                        "output_schema";
+                        "persisted";
+                        "skill_id";
+                      ],
+                      [
+                        "article_id";
+                        "skill_id";
+                        "custom_output";
+                        "custom_output_parse_status";
+                        "custom_output_validation_status";
+                        "custom_skill_version";
+                        "output_schema";
+                        "persisted";
+                      ] ))
+                 Run_result_with_custom_output_parse_status.jsont
+                 (fun x -> With_custom_output_parse_status x);
+             ]
+         in
+         let enc = function
+           | With_bullet_points x ->
+               Cloudflare_runtime.Untagged.encode
+                 Run_result_with_bullet_points.jsont x
+           | With_tag_skill_version x ->
+               Cloudflare_runtime.Untagged.encode
+                 Run_result_with_tag_skill_version.jsont x
+           | Run_result_3 x ->
+               Cloudflare_runtime.Untagged.encode Run_result_3.jsont x
+           | With_custom_output_parse_status x ->
+               Cloudflare_runtime.Untagged.encode
+                 Run_result_with_custom_output_parse_status.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Run_result" ~dec ~enc Jsont.json))
 end
 
 let list ~account_id ~article_id () =

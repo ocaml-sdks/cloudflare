@@ -9,8 +9,10 @@ module Content_signal_ai_input = struct
   let to_string = function Yes -> "yes" | No -> "no" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Content_signal_ai_input" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Content_signal_ai_input" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Content_signal_ai_train = struct
@@ -20,8 +22,10 @@ module Content_signal_ai_train = struct
   let to_string = function Yes -> "yes" | No -> "no" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Content_signal_ai_train" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Content_signal_ai_train" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Content_signal_search = struct
@@ -31,8 +35,10 @@ module Content_signal_search = struct
   let to_string = function Yes -> "yes" | No -> "no" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Content_signal_search" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Content_signal_search" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Content_signal = struct
@@ -43,18 +49,22 @@ module Content_signal = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Content_signal" (fun ai_input ai_train search ->
-        { ai_input; ai_train; search })
-    |> Jsont.Object.mem "ai-input" (Jsont.option Content_signal_ai_input.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_input)
-    |> Jsont.Object.mem "ai-train" (Jsont.option Content_signal_ai_train.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_train)
-    |> Jsont.Object.mem "search" (Jsont.option Content_signal_search.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Content_signal"
+           (fun ai_input ai_train search -> { ai_input; ai_train; search })
+        |> Jsont.Object.mem "ai-input"
+             (Jsont.option Content_signal_ai_input.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_input)
+        |> Jsont.Object.mem "ai-train"
+             (Jsont.option Content_signal_ai_train.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_train)
+        |> Jsont.Object.mem "search" (Jsont.option Content_signal_search.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ai_input ?ai_train ?search () = { ai_input; ai_train; search }
 end
@@ -68,24 +78,26 @@ module User_agent_rules = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_agent_rules"
-      (fun allow content_signals crawl_delay disallow ->
-        { allow; content_signals; crawl_delay; disallow })
-    |> Jsont.Object.mem "allow"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allow)
-    |> Jsont.Object.mem "contentSignals" (Jsont.option Content_signal.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_signals)
-    |> Jsont.Object.mem "crawlDelay" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.crawl_delay)
-    |> Jsont.Object.mem "disallow"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.disallow)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_agent_rules"
+           (fun allow content_signals crawl_delay disallow ->
+             { allow; content_signals; crawl_delay; disallow })
+        |> Jsont.Object.mem "allow"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allow)
+        |> Jsont.Object.mem "contentSignals" (Jsont.option Content_signal.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_signals)
+        |> Jsont.Object.mem "crawlDelay" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.crawl_delay)
+        |> Jsont.Object.mem "disallow"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.disallow)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allow ?content_signals ?crawl_delay ~disallow () =
     { allow; content_signals; crawl_delay; disallow }
@@ -99,21 +111,24 @@ module Robots_rules = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Robots_rules" (fun sitemaps status user_agents ->
-        { sitemaps; status; user_agents })
-    |> Jsont.Object.mem "sitemaps"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sitemaps)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "userAgents"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map User_agent_rules.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.user_agents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Robots_rules"
+           (fun sitemaps status user_agents ->
+             { sitemaps; status; user_agents })
+        |> Jsont.Object.mem "sitemaps"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sitemaps)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "userAgents"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map User_agent_rules.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.user_agents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?sitemaps ?status ~user_agents () = { sitemaps; status; user_agents }
 end

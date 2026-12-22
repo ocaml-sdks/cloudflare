@@ -7,38 +7,41 @@ module Email_rule_action = struct
   type t = { message : string option option; action : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
-    let known = [ "Block" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Block =
-      Jsont.Object.Case.map (Stdlib.Option.Some "Block")
-        (Jsont.Object.map ~kind:"Block" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Block)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Email_rule_action" (fun message action ->
-        { message; action })
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.case_mem "action"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.action)
-         ~enc_case:(function
-           | Block -> Jsont.Object.Case.value case_Block ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Block; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
+         let known = [ "Block" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Block =
+           Jsont.Object.Case.map (Stdlib.Option.Some "Block")
+             (Jsont.Object.map ~kind:"Block" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Block)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Email_rule_action" (fun message action ->
+             { message; action })
+         |> Jsont.Object.mem "message"
+              (Cloudflare_runtime.nullable Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.message)
+         |> Jsont.Object.case_mem "action"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.action)
+              ~enc_case:(function
+                | Block -> Jsont.Object.Case.value case_Block ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Block; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ?message ~action () =
     { message = Stdlib.Option.map Stdlib.Option.some message; action }
@@ -67,8 +70,10 @@ module Email_rule_operator = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Email_rule_operator" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Email_rule_operator" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Email_rule_selector = struct
@@ -87,30 +92,37 @@ module Email_rule_selector = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Email_rule_selector" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Email_rule_selector" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Email_rule_value = struct
   type t = List of string list | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Email_rule_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array (Jsont.list Jsont.string)
+                 (fun x -> List x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | List x ->
+               Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Email_rule_value" ~dec ~enc Jsont.json))
 end
 
 module Email_rule_condition = struct
@@ -121,15 +133,17 @@ module Email_rule_condition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Email_rule_condition"
-      (fun operator selector value -> { operator; selector; value })
-    |> Jsont.Object.mem "operator" Email_rule_operator.jsont
-         ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "selector" Email_rule_selector.jsont
-         ~enc:(fun (r : t) -> r.selector)
-    |> Jsont.Object.mem "value" Email_rule_value.jsont ~enc:(fun (r : t) ->
-        r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Email_rule_condition"
+           (fun operator selector value -> { operator; selector; value })
+        |> Jsont.Object.mem "operator" Email_rule_operator.jsont
+             ~enc:(fun (r : t) -> r.operator)
+        |> Jsont.Object.mem "selector" Email_rule_selector.jsont
+             ~enc:(fun (r : t) -> r.selector)
+        |> Jsont.Object.mem "value" Email_rule_value.jsont ~enc:(fun (r : t) ->
+            r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~operator ~selector ~value () = { operator; selector; value }
 end
@@ -148,55 +162,60 @@ module Email_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Email_rule"
-      (fun
-        action
-        conditions
-        created_at
-        description
-        enabled
-        name
-        priority
-        rule_id
-        updated_at
-      ->
-        {
-          action;
-          conditions;
-          created_at;
-          description;
-          enabled;
-          name;
-          priority;
-          rule_id;
-          updated_at;
-        })
-    |> Jsont.Object.mem "action" Email_rule_action.jsont ~enc:(fun (r : t) ->
-        r.action)
-    |> Jsont.Object.mem "conditions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Email_rule_condition.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "rule_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.rule_id)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Email_rule"
+           (fun
+             action
+             conditions
+             created_at
+             description
+             enabled
+             name
+             priority
+             rule_id
+             updated_at
+           ->
+             {
+               action;
+               conditions;
+               created_at;
+               description;
+               enabled;
+               name;
+               priority;
+               rule_id;
+               updated_at;
+             })
+        |> Jsont.Object.mem "action" Email_rule_action.jsont
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "conditions"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Email_rule_condition.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.conditions)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "rule_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rule_id)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ~conditions ?created_at ?description ~enabled ~name ~priority
       ~rule_id ?updated_at () =
@@ -223,23 +242,28 @@ module Create_email_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_email_rule"
-      (fun action conditions description enabled name ->
-        { action; conditions; description; enabled; name })
-    |> Jsont.Object.mem "action" Email_rule_action.jsont ~enc:(fun (r : t) ->
-        r.action)
-    |> Jsont.Object.mem "conditions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Email_rule_condition.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_email_rule"
+           (fun action conditions description enabled name ->
+             { action; conditions; description; enabled; name })
+        |> Jsont.Object.mem "action" Email_rule_action.jsont
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "conditions"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Email_rule_condition.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.conditions)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ~conditions ?description ~enabled ~name () =
     {
@@ -255,14 +279,16 @@ module Update_email_rule_priorities = struct
   type t = { new_priorities : int Cloudflare_runtime.String_map.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_email_rule_priorities" (fun new_priorities ->
-        { new_priorities })
-    |> Jsont.Object.mem "new_priorities"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.int))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.new_priorities)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_email_rule_priorities"
+           (fun new_priorities -> { new_priorities })
+        |> Jsont.Object.mem "new_priorities"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.int))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.new_priorities)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~new_priorities () = { new_priorities }
 end

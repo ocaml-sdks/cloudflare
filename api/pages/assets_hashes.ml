@@ -6,13 +6,15 @@ module Pages_assets_check_missing_request = struct
   type t = { hashes : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pages_assets_check_missing_request" (fun hashes ->
-        { hashes })
-    |> Jsont.Object.mem "hashes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.hashes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pages_assets_check_missing_request"
+           (fun hashes -> { hashes })
+        |> Jsont.Object.mem "hashes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.hashes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hashes () = { hashes }
 end
@@ -21,13 +23,15 @@ module Pages_assets_upsert_hashes_request = struct
   type t = { hashes : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pages_assets_upsert_hashes_request" (fun hashes ->
-        { hashes })
-    |> Jsont.Object.mem "hashes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.hashes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pages_assets_upsert_hashes_request"
+           (fun hashes -> { hashes })
+        |> Jsont.Object.mem "hashes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.hashes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hashes () = { hashes }
 end

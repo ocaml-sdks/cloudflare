@@ -18,7 +18,10 @@ module Ai_agent_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ai_agent_action" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ai_agent_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Ai_agents = struct
@@ -31,25 +34,28 @@ module Ai_agents = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ai_agents"
-      (fun anthropic_agent google_agent instinct muse openai_agent ->
-        { anthropic_agent; google_agent; instinct; muse; openai_agent })
-    |> Jsont.Object.mem "anthropic_agent" (Jsont.option Ai_agent_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.anthropic_agent)
-    |> Jsont.Object.mem "google_agent" (Jsont.option Ai_agent_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.google_agent)
-    |> Jsont.Object.mem "instinct" (Jsont.option Ai_agent_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instinct)
-    |> Jsont.Object.mem "muse" (Jsont.option Ai_agent_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.muse)
-    |> Jsont.Object.mem "openai_agent" (Jsont.option Ai_agent_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.openai_agent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ai_agents"
+           (fun anthropic_agent google_agent instinct muse openai_agent ->
+             { anthropic_agent; google_agent; instinct; muse; openai_agent })
+        |> Jsont.Object.mem "anthropic_agent"
+             (Jsont.option Ai_agent_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.anthropic_agent)
+        |> Jsont.Object.mem "google_agent" (Jsont.option Ai_agent_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.google_agent)
+        |> Jsont.Object.mem "instinct" (Jsont.option Ai_agent_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instinct)
+        |> Jsont.Object.mem "muse" (Jsont.option Ai_agent_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.muse)
+        |> Jsont.Object.mem "openai_agent" (Jsont.option Ai_agent_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.openai_agent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?anthropic_agent ?google_agent ?instinct ?muse ?openai_agent () =
     { anthropic_agent; google_agent; instinct; muse; openai_agent }
@@ -71,8 +77,10 @@ module Ai_bots_protection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ai_bots_protection" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ai_bots_protection" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Ai_search = struct
@@ -91,7 +99,9 @@ module Ai_search = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ai_search" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ai_search" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Ai_training = struct
@@ -112,7 +122,10 @@ module Ai_training = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ai_training" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ai_training" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Ai_user = struct
@@ -131,7 +144,9 @@ module Ai_user = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ai_user" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ai_user" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Cf_robots_variant = struct
@@ -148,8 +163,10 @@ module Cf_robots_variant = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cf_robots_variant" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cf_robots_variant" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Content_bots_protection = struct
@@ -166,8 +183,10 @@ module Content_bots_protection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Content_bots_protection" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Content_bots_protection" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Crawler_protection = struct
@@ -184,8 +203,10 @@ module Crawler_protection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Crawler_protection" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Crawler_protection" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Bot_fight_mode_config_stale_zone_configuration = struct
@@ -199,43 +220,46 @@ module Bot_fight_mode_config_stale_zone_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bot_fight_mode_config_stale_zone_configuration"
-      (fun
-        optimize_wordpress
-        sbfm_definitely_automated
-        sbfm_likely_automated
-        sbfm_static_resource_protection
-        sbfm_verified_bots
-        suppress_session_score
-      ->
-        {
-          optimize_wordpress;
-          sbfm_definitely_automated;
-          sbfm_likely_automated;
-          sbfm_static_resource_protection;
-          sbfm_verified_bots;
-          suppress_session_score;
-        })
-    |> Jsont.Object.mem "optimize_wordpress" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.optimize_wordpress)
-    |> Jsont.Object.mem "sbfm_definitely_automated" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_definitely_automated)
-    |> Jsont.Object.mem "sbfm_likely_automated" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_likely_automated)
-    |> Jsont.Object.mem "sbfm_static_resource_protection"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_static_resource_protection)
-    |> Jsont.Object.mem "sbfm_verified_bots" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_verified_bots)
-    |> Jsont.Object.mem "suppress_session_score" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suppress_session_score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bot_fight_mode_config_stale_zone_configuration"
+           (fun
+             optimize_wordpress
+             sbfm_definitely_automated
+             sbfm_likely_automated
+             sbfm_static_resource_protection
+             sbfm_verified_bots
+             suppress_session_score
+           ->
+             {
+               optimize_wordpress;
+               sbfm_definitely_automated;
+               sbfm_likely_automated;
+               sbfm_static_resource_protection;
+               sbfm_verified_bots;
+               suppress_session_score;
+             })
+        |> Jsont.Object.mem "optimize_wordpress" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.optimize_wordpress)
+        |> Jsont.Object.mem "sbfm_definitely_automated"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_definitely_automated)
+        |> Jsont.Object.mem "sbfm_likely_automated" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_likely_automated)
+        |> Jsont.Object.mem "sbfm_static_resource_protection"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_static_resource_protection)
+        |> Jsont.Object.mem "sbfm_verified_bots" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_verified_bots)
+        |> Jsont.Object.mem "suppress_session_score" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suppress_session_score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?optimize_wordpress ?sbfm_definitely_automated ?sbfm_likely_automated
       ?sbfm_static_resource_protection ?sbfm_verified_bots
@@ -271,92 +295,95 @@ module Bot_fight_mode_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bot_fight_mode_config"
-      (fun
-        ai_agents
-        ai_bots_protection
-        ai_search
-        ai_training
-        ai_user
-        bot_preference_sync_enabled
-        cf_robots_variant
-        content_bots_protection
-        crawler_protection
-        enable_js
-        is_robots_txt_managed
-        jsd_api_results_enabled
-        using_latest_model
-        fight_mode
-        stale_zone_configuration
-      ->
-        {
-          ai_agents;
-          ai_bots_protection;
-          ai_search;
-          ai_training;
-          ai_user;
-          bot_preference_sync_enabled;
-          cf_robots_variant;
-          content_bots_protection;
-          crawler_protection;
-          enable_js;
-          is_robots_txt_managed;
-          jsd_api_results_enabled;
-          using_latest_model;
-          fight_mode;
-          stale_zone_configuration;
-        })
-    |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_agents)
-    |> Jsont.Object.mem "ai_bots_protection"
-         (Jsont.option Ai_bots_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_bots_protection)
-    |> Jsont.Object.mem "ai_search" (Jsont.option Ai_search.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_search)
-    |> Jsont.Object.mem "ai_training" (Jsont.option Ai_training.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_training)
-    |> Jsont.Object.mem "ai_user" (Jsont.option Ai_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_user)
-    |> Jsont.Object.mem "bot_preference_sync_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bot_preference_sync_enabled)
-    |> Jsont.Object.mem "cf_robots_variant"
-         (Jsont.option Cf_robots_variant.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cf_robots_variant)
-    |> Jsont.Object.mem "content_bots_protection"
-         (Jsont.option Content_bots_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_bots_protection)
-    |> Jsont.Object.mem "crawler_protection"
-         (Jsont.option Crawler_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.crawler_protection)
-    |> Jsont.Object.mem "enable_js" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_js)
-    |> Jsont.Object.mem "is_robots_txt_managed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_robots_txt_managed)
-    |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
-    |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.using_latest_model)
-    |> Jsont.Object.mem "fight_mode" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fight_mode)
-    |> Jsont.Object.mem "stale_zone_configuration"
-         (Jsont.option Bot_fight_mode_config_stale_zone_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stale_zone_configuration)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bot_fight_mode_config"
+           (fun
+             ai_agents
+             ai_bots_protection
+             ai_search
+             ai_training
+             ai_user
+             bot_preference_sync_enabled
+             cf_robots_variant
+             content_bots_protection
+             crawler_protection
+             enable_js
+             is_robots_txt_managed
+             jsd_api_results_enabled
+             using_latest_model
+             fight_mode
+             stale_zone_configuration
+           ->
+             {
+               ai_agents;
+               ai_bots_protection;
+               ai_search;
+               ai_training;
+               ai_user;
+               bot_preference_sync_enabled;
+               cf_robots_variant;
+               content_bots_protection;
+               crawler_protection;
+               enable_js;
+               is_robots_txt_managed;
+               jsd_api_results_enabled;
+               using_latest_model;
+               fight_mode;
+               stale_zone_configuration;
+             })
+        |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_agents)
+        |> Jsont.Object.mem "ai_bots_protection"
+             (Jsont.option Ai_bots_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_bots_protection)
+        |> Jsont.Object.mem "ai_search" (Jsont.option Ai_search.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_search)
+        |> Jsont.Object.mem "ai_training" (Jsont.option Ai_training.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_training)
+        |> Jsont.Object.mem "ai_user" (Jsont.option Ai_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_user)
+        |> Jsont.Object.mem "bot_preference_sync_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.bot_preference_sync_enabled)
+        |> Jsont.Object.mem "cf_robots_variant"
+             (Jsont.option Cf_robots_variant.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cf_robots_variant)
+        |> Jsont.Object.mem "content_bots_protection"
+             (Jsont.option Content_bots_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_bots_protection)
+        |> Jsont.Object.mem "crawler_protection"
+             (Jsont.option Crawler_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.crawler_protection)
+        |> Jsont.Object.mem "enable_js" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_js)
+        |> Jsont.Object.mem "is_robots_txt_managed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_robots_txt_managed)
+        |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
+        |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.using_latest_model)
+        |> Jsont.Object.mem "fight_mode" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fight_mode)
+        |> Jsont.Object.mem "stale_zone_configuration"
+             (Jsont.option Bot_fight_mode_config_stale_zone_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stale_zone_configuration)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ai_agents ?ai_bots_protection ?ai_search ?ai_training ?ai_user
       ?bot_preference_sync_enabled ?cf_robots_variant ?content_bots_protection
@@ -398,8 +425,10 @@ module Sbfm_definitely_automated = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sbfm_definitely_automated" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sbfm_definitely_automated" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Sbfm_verified_bots = struct
@@ -409,24 +438,29 @@ module Sbfm_verified_bots = struct
   let to_string = function Allow -> "allow" | Block -> "block" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sbfm_verified_bots" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sbfm_verified_bots" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sbfm_definitely_config_stale_zone_configuration = struct
   type t = { fight_mode : bool option; sbfm_likely_automated : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sbfm_definitely_config_stale_zone_configuration"
-      (fun fight_mode sbfm_likely_automated ->
-        { fight_mode; sbfm_likely_automated })
-    |> Jsont.Object.mem "fight_mode" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fight_mode)
-    |> Jsont.Object.mem "sbfm_likely_automated" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_likely_automated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Sbfm_definitely_config_stale_zone_configuration"
+           (fun fight_mode sbfm_likely_automated ->
+             { fight_mode; sbfm_likely_automated })
+        |> Jsont.Object.mem "fight_mode" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fight_mode)
+        |> Jsont.Object.mem "sbfm_likely_automated" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_likely_automated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fight_mode ?sbfm_likely_automated () =
     { fight_mode; sbfm_likely_automated }
@@ -456,110 +490,113 @@ module Sbfm_definitely_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sbfm_definitely_config"
-      (fun
-        ai_agents
-        ai_bots_protection
-        ai_search
-        ai_training
-        ai_user
-        bot_preference_sync_enabled
-        cf_robots_variant
-        content_bots_protection
-        crawler_protection
-        enable_js
-        is_robots_txt_managed
-        jsd_api_results_enabled
-        using_latest_model
-        optimize_wordpress
-        sbfm_definitely_automated
-        sbfm_static_resource_protection
-        sbfm_verified_bots
-        stale_zone_configuration
-      ->
-        {
-          ai_agents;
-          ai_bots_protection;
-          ai_search;
-          ai_training;
-          ai_user;
-          bot_preference_sync_enabled;
-          cf_robots_variant;
-          content_bots_protection;
-          crawler_protection;
-          enable_js;
-          is_robots_txt_managed;
-          jsd_api_results_enabled;
-          using_latest_model;
-          optimize_wordpress;
-          sbfm_definitely_automated;
-          sbfm_static_resource_protection;
-          sbfm_verified_bots;
-          stale_zone_configuration;
-        })
-    |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_agents)
-    |> Jsont.Object.mem "ai_bots_protection"
-         (Jsont.option Ai_bots_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_bots_protection)
-    |> Jsont.Object.mem "ai_search" (Jsont.option Ai_search.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_search)
-    |> Jsont.Object.mem "ai_training" (Jsont.option Ai_training.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_training)
-    |> Jsont.Object.mem "ai_user" (Jsont.option Ai_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_user)
-    |> Jsont.Object.mem "bot_preference_sync_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bot_preference_sync_enabled)
-    |> Jsont.Object.mem "cf_robots_variant"
-         (Jsont.option Cf_robots_variant.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cf_robots_variant)
-    |> Jsont.Object.mem "content_bots_protection"
-         (Jsont.option Content_bots_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_bots_protection)
-    |> Jsont.Object.mem "crawler_protection"
-         (Jsont.option Crawler_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.crawler_protection)
-    |> Jsont.Object.mem "enable_js" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_js)
-    |> Jsont.Object.mem "is_robots_txt_managed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_robots_txt_managed)
-    |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
-    |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.using_latest_model)
-    |> Jsont.Object.mem "optimize_wordpress" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.optimize_wordpress)
-    |> Jsont.Object.mem "sbfm_definitely_automated"
-         (Jsont.option Sbfm_definitely_automated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_definitely_automated)
-    |> Jsont.Object.mem "sbfm_static_resource_protection"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sbfm_static_resource_protection)
-    |> Jsont.Object.mem "sbfm_verified_bots"
-         (Jsont.option Sbfm_verified_bots.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_verified_bots)
-    |> Jsont.Object.mem "stale_zone_configuration"
-         (Jsont.option Sbfm_definitely_config_stale_zone_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stale_zone_configuration)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sbfm_definitely_config"
+           (fun
+             ai_agents
+             ai_bots_protection
+             ai_search
+             ai_training
+             ai_user
+             bot_preference_sync_enabled
+             cf_robots_variant
+             content_bots_protection
+             crawler_protection
+             enable_js
+             is_robots_txt_managed
+             jsd_api_results_enabled
+             using_latest_model
+             optimize_wordpress
+             sbfm_definitely_automated
+             sbfm_static_resource_protection
+             sbfm_verified_bots
+             stale_zone_configuration
+           ->
+             {
+               ai_agents;
+               ai_bots_protection;
+               ai_search;
+               ai_training;
+               ai_user;
+               bot_preference_sync_enabled;
+               cf_robots_variant;
+               content_bots_protection;
+               crawler_protection;
+               enable_js;
+               is_robots_txt_managed;
+               jsd_api_results_enabled;
+               using_latest_model;
+               optimize_wordpress;
+               sbfm_definitely_automated;
+               sbfm_static_resource_protection;
+               sbfm_verified_bots;
+               stale_zone_configuration;
+             })
+        |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_agents)
+        |> Jsont.Object.mem "ai_bots_protection"
+             (Jsont.option Ai_bots_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_bots_protection)
+        |> Jsont.Object.mem "ai_search" (Jsont.option Ai_search.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_search)
+        |> Jsont.Object.mem "ai_training" (Jsont.option Ai_training.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_training)
+        |> Jsont.Object.mem "ai_user" (Jsont.option Ai_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_user)
+        |> Jsont.Object.mem "bot_preference_sync_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.bot_preference_sync_enabled)
+        |> Jsont.Object.mem "cf_robots_variant"
+             (Jsont.option Cf_robots_variant.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cf_robots_variant)
+        |> Jsont.Object.mem "content_bots_protection"
+             (Jsont.option Content_bots_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_bots_protection)
+        |> Jsont.Object.mem "crawler_protection"
+             (Jsont.option Crawler_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.crawler_protection)
+        |> Jsont.Object.mem "enable_js" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_js)
+        |> Jsont.Object.mem "is_robots_txt_managed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_robots_txt_managed)
+        |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
+        |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.using_latest_model)
+        |> Jsont.Object.mem "optimize_wordpress" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.optimize_wordpress)
+        |> Jsont.Object.mem "sbfm_definitely_automated"
+             (Jsont.option Sbfm_definitely_automated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_definitely_automated)
+        |> Jsont.Object.mem "sbfm_static_resource_protection"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.sbfm_static_resource_protection)
+        |> Jsont.Object.mem "sbfm_verified_bots"
+             (Jsont.option Sbfm_verified_bots.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_verified_bots)
+        |> Jsont.Object.mem "stale_zone_configuration"
+             (Jsont.option Sbfm_definitely_config_stale_zone_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stale_zone_configuration)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ai_agents ?ai_bots_protection ?ai_search ?ai_training ?ai_user
       ?bot_preference_sync_enabled ?cf_robots_variant ?content_bots_protection
@@ -605,20 +642,24 @@ module Sbfm_likely_automated = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sbfm_likely_automated" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sbfm_likely_automated" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sbfm_likely_config_stale_zone_configuration = struct
   type t = { fight_mode : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sbfm_likely_config_stale_zone_configuration"
-      (fun fight_mode -> { fight_mode })
-    |> Jsont.Object.mem "fight_mode" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fight_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sbfm_likely_config_stale_zone_configuration"
+           (fun fight_mode -> { fight_mode })
+        |> Jsont.Object.mem "fight_mode" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fight_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fight_mode () = { fight_mode }
 end
@@ -648,116 +689,119 @@ module Sbfm_likely_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sbfm_likely_config"
-      (fun
-        ai_agents
-        ai_bots_protection
-        ai_search
-        ai_training
-        ai_user
-        bot_preference_sync_enabled
-        cf_robots_variant
-        content_bots_protection
-        crawler_protection
-        enable_js
-        is_robots_txt_managed
-        jsd_api_results_enabled
-        using_latest_model
-        optimize_wordpress
-        sbfm_definitely_automated
-        sbfm_likely_automated
-        sbfm_static_resource_protection
-        sbfm_verified_bots
-        stale_zone_configuration
-      ->
-        {
-          ai_agents;
-          ai_bots_protection;
-          ai_search;
-          ai_training;
-          ai_user;
-          bot_preference_sync_enabled;
-          cf_robots_variant;
-          content_bots_protection;
-          crawler_protection;
-          enable_js;
-          is_robots_txt_managed;
-          jsd_api_results_enabled;
-          using_latest_model;
-          optimize_wordpress;
-          sbfm_definitely_automated;
-          sbfm_likely_automated;
-          sbfm_static_resource_protection;
-          sbfm_verified_bots;
-          stale_zone_configuration;
-        })
-    |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_agents)
-    |> Jsont.Object.mem "ai_bots_protection"
-         (Jsont.option Ai_bots_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_bots_protection)
-    |> Jsont.Object.mem "ai_search" (Jsont.option Ai_search.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_search)
-    |> Jsont.Object.mem "ai_training" (Jsont.option Ai_training.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_training)
-    |> Jsont.Object.mem "ai_user" (Jsont.option Ai_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_user)
-    |> Jsont.Object.mem "bot_preference_sync_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bot_preference_sync_enabled)
-    |> Jsont.Object.mem "cf_robots_variant"
-         (Jsont.option Cf_robots_variant.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cf_robots_variant)
-    |> Jsont.Object.mem "content_bots_protection"
-         (Jsont.option Content_bots_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_bots_protection)
-    |> Jsont.Object.mem "crawler_protection"
-         (Jsont.option Crawler_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.crawler_protection)
-    |> Jsont.Object.mem "enable_js" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_js)
-    |> Jsont.Object.mem "is_robots_txt_managed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_robots_txt_managed)
-    |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
-    |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.using_latest_model)
-    |> Jsont.Object.mem "optimize_wordpress" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.optimize_wordpress)
-    |> Jsont.Object.mem "sbfm_definitely_automated"
-         (Jsont.option Sbfm_definitely_automated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_definitely_automated)
-    |> Jsont.Object.mem "sbfm_likely_automated"
-         (Jsont.option Sbfm_likely_automated.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_likely_automated)
-    |> Jsont.Object.mem "sbfm_static_resource_protection"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sbfm_static_resource_protection)
-    |> Jsont.Object.mem "sbfm_verified_bots"
-         (Jsont.option Sbfm_verified_bots.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_verified_bots)
-    |> Jsont.Object.mem "stale_zone_configuration"
-         (Jsont.option Sbfm_likely_config_stale_zone_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stale_zone_configuration)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sbfm_likely_config"
+           (fun
+             ai_agents
+             ai_bots_protection
+             ai_search
+             ai_training
+             ai_user
+             bot_preference_sync_enabled
+             cf_robots_variant
+             content_bots_protection
+             crawler_protection
+             enable_js
+             is_robots_txt_managed
+             jsd_api_results_enabled
+             using_latest_model
+             optimize_wordpress
+             sbfm_definitely_automated
+             sbfm_likely_automated
+             sbfm_static_resource_protection
+             sbfm_verified_bots
+             stale_zone_configuration
+           ->
+             {
+               ai_agents;
+               ai_bots_protection;
+               ai_search;
+               ai_training;
+               ai_user;
+               bot_preference_sync_enabled;
+               cf_robots_variant;
+               content_bots_protection;
+               crawler_protection;
+               enable_js;
+               is_robots_txt_managed;
+               jsd_api_results_enabled;
+               using_latest_model;
+               optimize_wordpress;
+               sbfm_definitely_automated;
+               sbfm_likely_automated;
+               sbfm_static_resource_protection;
+               sbfm_verified_bots;
+               stale_zone_configuration;
+             })
+        |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_agents)
+        |> Jsont.Object.mem "ai_bots_protection"
+             (Jsont.option Ai_bots_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_bots_protection)
+        |> Jsont.Object.mem "ai_search" (Jsont.option Ai_search.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_search)
+        |> Jsont.Object.mem "ai_training" (Jsont.option Ai_training.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_training)
+        |> Jsont.Object.mem "ai_user" (Jsont.option Ai_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_user)
+        |> Jsont.Object.mem "bot_preference_sync_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.bot_preference_sync_enabled)
+        |> Jsont.Object.mem "cf_robots_variant"
+             (Jsont.option Cf_robots_variant.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cf_robots_variant)
+        |> Jsont.Object.mem "content_bots_protection"
+             (Jsont.option Content_bots_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_bots_protection)
+        |> Jsont.Object.mem "crawler_protection"
+             (Jsont.option Crawler_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.crawler_protection)
+        |> Jsont.Object.mem "enable_js" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_js)
+        |> Jsont.Object.mem "is_robots_txt_managed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_robots_txt_managed)
+        |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
+        |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.using_latest_model)
+        |> Jsont.Object.mem "optimize_wordpress" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.optimize_wordpress)
+        |> Jsont.Object.mem "sbfm_definitely_automated"
+             (Jsont.option Sbfm_definitely_automated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_definitely_automated)
+        |> Jsont.Object.mem "sbfm_likely_automated"
+             (Jsont.option Sbfm_likely_automated.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_likely_automated)
+        |> Jsont.Object.mem "sbfm_static_resource_protection"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.sbfm_static_resource_protection)
+        |> Jsont.Object.mem "sbfm_verified_bots"
+             (Jsont.option Sbfm_verified_bots.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_verified_bots)
+        |> Jsont.Object.mem "stale_zone_configuration"
+             (Jsont.option Sbfm_likely_config_stale_zone_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stale_zone_configuration)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ai_agents ?ai_bots_protection ?ai_search ?ai_training ?ai_user
       ?bot_preference_sync_enabled ?cf_robots_variant ?content_bots_protection
@@ -800,43 +844,47 @@ module Bm_subscription_config_stale_zone_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bm_subscription_config_stale_zone_configuration"
-      (fun
-        fight_mode
-        optimize_wordpress
-        sbfm_definitely_automated
-        sbfm_likely_automated
-        sbfm_static_resource_protection
-        sbfm_verified_bots
-      ->
-        {
-          fight_mode;
-          optimize_wordpress;
-          sbfm_definitely_automated;
-          sbfm_likely_automated;
-          sbfm_static_resource_protection;
-          sbfm_verified_bots;
-        })
-    |> Jsont.Object.mem "fight_mode" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fight_mode)
-    |> Jsont.Object.mem "optimize_wordpress" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.optimize_wordpress)
-    |> Jsont.Object.mem "sbfm_definitely_automated" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_definitely_automated)
-    |> Jsont.Object.mem "sbfm_likely_automated" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_likely_automated)
-    |> Jsont.Object.mem "sbfm_static_resource_protection"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_static_resource_protection)
-    |> Jsont.Object.mem "sbfm_verified_bots" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbfm_verified_bots)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Bm_subscription_config_stale_zone_configuration"
+           (fun
+             fight_mode
+             optimize_wordpress
+             sbfm_definitely_automated
+             sbfm_likely_automated
+             sbfm_static_resource_protection
+             sbfm_verified_bots
+           ->
+             {
+               fight_mode;
+               optimize_wordpress;
+               sbfm_definitely_automated;
+               sbfm_likely_automated;
+               sbfm_static_resource_protection;
+               sbfm_verified_bots;
+             })
+        |> Jsont.Object.mem "fight_mode" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fight_mode)
+        |> Jsont.Object.mem "optimize_wordpress" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.optimize_wordpress)
+        |> Jsont.Object.mem "sbfm_definitely_automated"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_definitely_automated)
+        |> Jsont.Object.mem "sbfm_likely_automated" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_likely_automated)
+        |> Jsont.Object.mem "sbfm_static_resource_protection"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_static_resource_protection)
+        |> Jsont.Object.mem "sbfm_verified_bots" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbfm_verified_bots)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fight_mode ?optimize_wordpress ?sbfm_definitely_automated
       ?sbfm_likely_automated ?sbfm_static_resource_protection
@@ -874,102 +922,105 @@ module Bm_subscription_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bm_subscription_config"
-      (fun
-        ai_agents
-        ai_bots_protection
-        ai_search
-        ai_training
-        ai_user
-        bot_preference_sync_enabled
-        cf_robots_variant
-        content_bots_protection
-        crawler_protection
-        enable_js
-        is_robots_txt_managed
-        jsd_api_results_enabled
-        using_latest_model
-        auto_update_model
-        bm_cookie_enabled
-        stale_zone_configuration
-        suppress_session_score
-      ->
-        {
-          ai_agents;
-          ai_bots_protection;
-          ai_search;
-          ai_training;
-          ai_user;
-          bot_preference_sync_enabled;
-          cf_robots_variant;
-          content_bots_protection;
-          crawler_protection;
-          enable_js;
-          is_robots_txt_managed;
-          jsd_api_results_enabled;
-          using_latest_model;
-          auto_update_model;
-          bm_cookie_enabled;
-          stale_zone_configuration;
-          suppress_session_score;
-        })
-    |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_agents)
-    |> Jsont.Object.mem "ai_bots_protection"
-         (Jsont.option Ai_bots_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_bots_protection)
-    |> Jsont.Object.mem "ai_search" (Jsont.option Ai_search.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_search)
-    |> Jsont.Object.mem "ai_training" (Jsont.option Ai_training.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_training)
-    |> Jsont.Object.mem "ai_user" (Jsont.option Ai_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_user)
-    |> Jsont.Object.mem "bot_preference_sync_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bot_preference_sync_enabled)
-    |> Jsont.Object.mem "cf_robots_variant"
-         (Jsont.option Cf_robots_variant.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cf_robots_variant)
-    |> Jsont.Object.mem "content_bots_protection"
-         (Jsont.option Content_bots_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_bots_protection)
-    |> Jsont.Object.mem "crawler_protection"
-         (Jsont.option Crawler_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.crawler_protection)
-    |> Jsont.Object.mem "enable_js" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_js)
-    |> Jsont.Object.mem "is_robots_txt_managed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_robots_txt_managed)
-    |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
-    |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.using_latest_model)
-    |> Jsont.Object.mem "auto_update_model" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_update_model)
-    |> Jsont.Object.mem "bm_cookie_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bm_cookie_enabled)
-    |> Jsont.Object.mem "stale_zone_configuration"
-         (Jsont.option Bm_subscription_config_stale_zone_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stale_zone_configuration)
-    |> Jsont.Object.mem "suppress_session_score" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suppress_session_score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bm_subscription_config"
+           (fun
+             ai_agents
+             ai_bots_protection
+             ai_search
+             ai_training
+             ai_user
+             bot_preference_sync_enabled
+             cf_robots_variant
+             content_bots_protection
+             crawler_protection
+             enable_js
+             is_robots_txt_managed
+             jsd_api_results_enabled
+             using_latest_model
+             auto_update_model
+             bm_cookie_enabled
+             stale_zone_configuration
+             suppress_session_score
+           ->
+             {
+               ai_agents;
+               ai_bots_protection;
+               ai_search;
+               ai_training;
+               ai_user;
+               bot_preference_sync_enabled;
+               cf_robots_variant;
+               content_bots_protection;
+               crawler_protection;
+               enable_js;
+               is_robots_txt_managed;
+               jsd_api_results_enabled;
+               using_latest_model;
+               auto_update_model;
+               bm_cookie_enabled;
+               stale_zone_configuration;
+               suppress_session_score;
+             })
+        |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_agents)
+        |> Jsont.Object.mem "ai_bots_protection"
+             (Jsont.option Ai_bots_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_bots_protection)
+        |> Jsont.Object.mem "ai_search" (Jsont.option Ai_search.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_search)
+        |> Jsont.Object.mem "ai_training" (Jsont.option Ai_training.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_training)
+        |> Jsont.Object.mem "ai_user" (Jsont.option Ai_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_user)
+        |> Jsont.Object.mem "bot_preference_sync_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.bot_preference_sync_enabled)
+        |> Jsont.Object.mem "cf_robots_variant"
+             (Jsont.option Cf_robots_variant.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cf_robots_variant)
+        |> Jsont.Object.mem "content_bots_protection"
+             (Jsont.option Content_bots_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_bots_protection)
+        |> Jsont.Object.mem "crawler_protection"
+             (Jsont.option Crawler_protection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.crawler_protection)
+        |> Jsont.Object.mem "enable_js" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_js)
+        |> Jsont.Object.mem "is_robots_txt_managed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_robots_txt_managed)
+        |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
+        |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.using_latest_model)
+        |> Jsont.Object.mem "auto_update_model" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_update_model)
+        |> Jsont.Object.mem "bm_cookie_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bm_cookie_enabled)
+        |> Jsont.Object.mem "stale_zone_configuration"
+             (Jsont.option Bm_subscription_config_stale_zone_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stale_zone_configuration)
+        |> Jsont.Object.mem "suppress_session_score" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suppress_session_score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ai_agents ?ai_bots_protection ?ai_search ?ai_training ?ai_user
       ?bot_preference_sync_enabled ?cf_robots_variant ?content_bots_protection
@@ -1006,121 +1057,123 @@ module Get_result = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "ai_agents";
-                   "ai_bots_protection";
-                   "ai_search";
-                   "ai_training";
-                   "ai_user";
-                   "bot_preference_sync_enabled";
-                   "cf_robots_variant";
-                   "content_bots_protection";
-                   "crawler_protection";
-                   "enable_js";
-                   "is_robots_txt_managed";
-                   "jsd_api_results_enabled";
-                   "using_latest_model";
-                   "fight_mode";
-                   "stale_zone_configuration";
-                 ],
-                 [] ))
-            Bot_fight_mode_config.jsont
-            (fun x -> Bot_fight_mode_config x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "ai_agents";
-                   "ai_bots_protection";
-                   "ai_search";
-                   "ai_training";
-                   "ai_user";
-                   "bot_preference_sync_enabled";
-                   "cf_robots_variant";
-                   "content_bots_protection";
-                   "crawler_protection";
-                   "enable_js";
-                   "is_robots_txt_managed";
-                   "jsd_api_results_enabled";
-                   "using_latest_model";
-                   "optimize_wordpress";
-                   "sbfm_definitely_automated";
-                   "sbfm_static_resource_protection";
-                   "sbfm_verified_bots";
-                   "stale_zone_configuration";
-                 ],
-                 [] ))
-            Sbfm_definitely_config.jsont
-            (fun x -> Sbfm_definitely_config x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "ai_agents";
-                   "ai_bots_protection";
-                   "ai_search";
-                   "ai_training";
-                   "ai_user";
-                   "bot_preference_sync_enabled";
-                   "cf_robots_variant";
-                   "content_bots_protection";
-                   "crawler_protection";
-                   "enable_js";
-                   "is_robots_txt_managed";
-                   "jsd_api_results_enabled";
-                   "using_latest_model";
-                   "optimize_wordpress";
-                   "sbfm_definitely_automated";
-                   "sbfm_likely_automated";
-                   "sbfm_static_resource_protection";
-                   "sbfm_verified_bots";
-                   "stale_zone_configuration";
-                 ],
-                 [] ))
-            Sbfm_likely_config.jsont
-            (fun x -> Sbfm_likely_config x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "ai_agents";
-                   "ai_bots_protection";
-                   "ai_search";
-                   "ai_training";
-                   "ai_user";
-                   "bot_preference_sync_enabled";
-                   "cf_robots_variant";
-                   "content_bots_protection";
-                   "crawler_protection";
-                   "enable_js";
-                   "is_robots_txt_managed";
-                   "jsd_api_results_enabled";
-                   "using_latest_model";
-                   "auto_update_model";
-                   "bm_cookie_enabled";
-                   "stale_zone_configuration";
-                   "suppress_session_score";
-                 ],
-                 [] ))
-            Bm_subscription_config.jsont
-            (fun x -> Bm_subscription_config x);
-        ]
-    in
-    let enc = function
-      | Bot_fight_mode_config x ->
-          Cloudflare_runtime.Untagged.encode Bot_fight_mode_config.jsont x
-      | Sbfm_definitely_config x ->
-          Cloudflare_runtime.Untagged.encode Sbfm_definitely_config.jsont x
-      | Sbfm_likely_config x ->
-          Cloudflare_runtime.Untagged.encode Sbfm_likely_config.jsont x
-      | Bm_subscription_config x ->
-          Cloudflare_runtime.Untagged.encode Bm_subscription_config.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Get_result" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "ai_agents";
+                        "ai_bots_protection";
+                        "ai_search";
+                        "ai_training";
+                        "ai_user";
+                        "bot_preference_sync_enabled";
+                        "cf_robots_variant";
+                        "content_bots_protection";
+                        "crawler_protection";
+                        "enable_js";
+                        "is_robots_txt_managed";
+                        "jsd_api_results_enabled";
+                        "using_latest_model";
+                        "fight_mode";
+                        "stale_zone_configuration";
+                      ],
+                      [] ))
+                 Bot_fight_mode_config.jsont
+                 (fun x -> Bot_fight_mode_config x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "ai_agents";
+                        "ai_bots_protection";
+                        "ai_search";
+                        "ai_training";
+                        "ai_user";
+                        "bot_preference_sync_enabled";
+                        "cf_robots_variant";
+                        "content_bots_protection";
+                        "crawler_protection";
+                        "enable_js";
+                        "is_robots_txt_managed";
+                        "jsd_api_results_enabled";
+                        "using_latest_model";
+                        "optimize_wordpress";
+                        "sbfm_definitely_automated";
+                        "sbfm_static_resource_protection";
+                        "sbfm_verified_bots";
+                        "stale_zone_configuration";
+                      ],
+                      [] ))
+                 Sbfm_definitely_config.jsont
+                 (fun x -> Sbfm_definitely_config x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "ai_agents";
+                        "ai_bots_protection";
+                        "ai_search";
+                        "ai_training";
+                        "ai_user";
+                        "bot_preference_sync_enabled";
+                        "cf_robots_variant";
+                        "content_bots_protection";
+                        "crawler_protection";
+                        "enable_js";
+                        "is_robots_txt_managed";
+                        "jsd_api_results_enabled";
+                        "using_latest_model";
+                        "optimize_wordpress";
+                        "sbfm_definitely_automated";
+                        "sbfm_likely_automated";
+                        "sbfm_static_resource_protection";
+                        "sbfm_verified_bots";
+                        "stale_zone_configuration";
+                      ],
+                      [] ))
+                 Sbfm_likely_config.jsont
+                 (fun x -> Sbfm_likely_config x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "ai_agents";
+                        "ai_bots_protection";
+                        "ai_search";
+                        "ai_training";
+                        "ai_user";
+                        "bot_preference_sync_enabled";
+                        "cf_robots_variant";
+                        "content_bots_protection";
+                        "crawler_protection";
+                        "enable_js";
+                        "is_robots_txt_managed";
+                        "jsd_api_results_enabled";
+                        "using_latest_model";
+                        "auto_update_model";
+                        "bm_cookie_enabled";
+                        "stale_zone_configuration";
+                        "suppress_session_score";
+                      ],
+                      [] ))
+                 Bm_subscription_config.jsont
+                 (fun x -> Bm_subscription_config x);
+             ]
+         in
+         let enc = function
+           | Bot_fight_mode_config x ->
+               Cloudflare_runtime.Untagged.encode Bot_fight_mode_config.jsont x
+           | Sbfm_definitely_config x ->
+               Cloudflare_runtime.Untagged.encode Sbfm_definitely_config.jsont x
+           | Sbfm_likely_config x ->
+               Cloudflare_runtime.Untagged.encode Sbfm_likely_config.jsont x
+           | Bm_subscription_config x ->
+               Cloudflare_runtime.Untagged.encode Bm_subscription_config.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Get_result" ~dec ~enc Jsont.json))
 end
 
 module Config_single = struct
@@ -1132,121 +1185,123 @@ module Config_single = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "ai_agents";
-                   "ai_bots_protection";
-                   "ai_search";
-                   "ai_training";
-                   "ai_user";
-                   "bot_preference_sync_enabled";
-                   "cf_robots_variant";
-                   "content_bots_protection";
-                   "crawler_protection";
-                   "enable_js";
-                   "is_robots_txt_managed";
-                   "jsd_api_results_enabled";
-                   "using_latest_model";
-                   "fight_mode";
-                   "stale_zone_configuration";
-                 ],
-                 [] ))
-            Bot_fight_mode_config.jsont
-            (fun x -> Bot_fight_mode_config x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "ai_agents";
-                   "ai_bots_protection";
-                   "ai_search";
-                   "ai_training";
-                   "ai_user";
-                   "bot_preference_sync_enabled";
-                   "cf_robots_variant";
-                   "content_bots_protection";
-                   "crawler_protection";
-                   "enable_js";
-                   "is_robots_txt_managed";
-                   "jsd_api_results_enabled";
-                   "using_latest_model";
-                   "optimize_wordpress";
-                   "sbfm_definitely_automated";
-                   "sbfm_static_resource_protection";
-                   "sbfm_verified_bots";
-                   "stale_zone_configuration";
-                 ],
-                 [] ))
-            Sbfm_definitely_config.jsont
-            (fun x -> Sbfm_definitely_config x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "ai_agents";
-                   "ai_bots_protection";
-                   "ai_search";
-                   "ai_training";
-                   "ai_user";
-                   "bot_preference_sync_enabled";
-                   "cf_robots_variant";
-                   "content_bots_protection";
-                   "crawler_protection";
-                   "enable_js";
-                   "is_robots_txt_managed";
-                   "jsd_api_results_enabled";
-                   "using_latest_model";
-                   "optimize_wordpress";
-                   "sbfm_definitely_automated";
-                   "sbfm_likely_automated";
-                   "sbfm_static_resource_protection";
-                   "sbfm_verified_bots";
-                   "stale_zone_configuration";
-                 ],
-                 [] ))
-            Sbfm_likely_config.jsont
-            (fun x -> Sbfm_likely_config x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "ai_agents";
-                   "ai_bots_protection";
-                   "ai_search";
-                   "ai_training";
-                   "ai_user";
-                   "bot_preference_sync_enabled";
-                   "cf_robots_variant";
-                   "content_bots_protection";
-                   "crawler_protection";
-                   "enable_js";
-                   "is_robots_txt_managed";
-                   "jsd_api_results_enabled";
-                   "using_latest_model";
-                   "auto_update_model";
-                   "bm_cookie_enabled";
-                   "stale_zone_configuration";
-                   "suppress_session_score";
-                 ],
-                 [] ))
-            Bm_subscription_config.jsont
-            (fun x -> Bm_subscription_config x);
-        ]
-    in
-    let enc = function
-      | Bot_fight_mode_config x ->
-          Cloudflare_runtime.Untagged.encode Bot_fight_mode_config.jsont x
-      | Sbfm_definitely_config x ->
-          Cloudflare_runtime.Untagged.encode Sbfm_definitely_config.jsont x
-      | Sbfm_likely_config x ->
-          Cloudflare_runtime.Untagged.encode Sbfm_likely_config.jsont x
-      | Bm_subscription_config x ->
-          Cloudflare_runtime.Untagged.encode Bm_subscription_config.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Config_single" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "ai_agents";
+                        "ai_bots_protection";
+                        "ai_search";
+                        "ai_training";
+                        "ai_user";
+                        "bot_preference_sync_enabled";
+                        "cf_robots_variant";
+                        "content_bots_protection";
+                        "crawler_protection";
+                        "enable_js";
+                        "is_robots_txt_managed";
+                        "jsd_api_results_enabled";
+                        "using_latest_model";
+                        "fight_mode";
+                        "stale_zone_configuration";
+                      ],
+                      [] ))
+                 Bot_fight_mode_config.jsont
+                 (fun x -> Bot_fight_mode_config x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "ai_agents";
+                        "ai_bots_protection";
+                        "ai_search";
+                        "ai_training";
+                        "ai_user";
+                        "bot_preference_sync_enabled";
+                        "cf_robots_variant";
+                        "content_bots_protection";
+                        "crawler_protection";
+                        "enable_js";
+                        "is_robots_txt_managed";
+                        "jsd_api_results_enabled";
+                        "using_latest_model";
+                        "optimize_wordpress";
+                        "sbfm_definitely_automated";
+                        "sbfm_static_resource_protection";
+                        "sbfm_verified_bots";
+                        "stale_zone_configuration";
+                      ],
+                      [] ))
+                 Sbfm_definitely_config.jsont
+                 (fun x -> Sbfm_definitely_config x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "ai_agents";
+                        "ai_bots_protection";
+                        "ai_search";
+                        "ai_training";
+                        "ai_user";
+                        "bot_preference_sync_enabled";
+                        "cf_robots_variant";
+                        "content_bots_protection";
+                        "crawler_protection";
+                        "enable_js";
+                        "is_robots_txt_managed";
+                        "jsd_api_results_enabled";
+                        "using_latest_model";
+                        "optimize_wordpress";
+                        "sbfm_definitely_automated";
+                        "sbfm_likely_automated";
+                        "sbfm_static_resource_protection";
+                        "sbfm_verified_bots";
+                        "stale_zone_configuration";
+                      ],
+                      [] ))
+                 Sbfm_likely_config.jsont
+                 (fun x -> Sbfm_likely_config x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "ai_agents";
+                        "ai_bots_protection";
+                        "ai_search";
+                        "ai_training";
+                        "ai_user";
+                        "bot_preference_sync_enabled";
+                        "cf_robots_variant";
+                        "content_bots_protection";
+                        "crawler_protection";
+                        "enable_js";
+                        "is_robots_txt_managed";
+                        "jsd_api_results_enabled";
+                        "using_latest_model";
+                        "auto_update_model";
+                        "bm_cookie_enabled";
+                        "stale_zone_configuration";
+                        "suppress_session_score";
+                      ],
+                      [] ))
+                 Bm_subscription_config.jsont
+                 (fun x -> Bm_subscription_config x);
+             ]
+         in
+         let enc = function
+           | Bot_fight_mode_config x ->
+               Cloudflare_runtime.Untagged.encode Bot_fight_mode_config.jsont x
+           | Sbfm_definitely_config x ->
+               Cloudflare_runtime.Untagged.encode Sbfm_definitely_config.jsont x
+           | Sbfm_likely_config x ->
+               Cloudflare_runtime.Untagged.encode Sbfm_likely_config.jsont x
+           | Bm_subscription_config x ->
+               Cloudflare_runtime.Untagged.encode Bm_subscription_config.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Config_single" ~dec ~enc Jsont.json))
 end
 
 module Update_result = Get_result

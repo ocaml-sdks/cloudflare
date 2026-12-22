@@ -16,8 +16,10 @@ module Partner_entitlement = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Partner_entitlement" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Partner_entitlement" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Shadow_zone = struct
@@ -28,19 +30,22 @@ module Shadow_zone = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Shadow_zone"
-      (fun discovered_at domain shadow_host_count ->
-        { discovered_at; domain; shadow_host_count })
-    |> Jsont.Object.mem "discovered_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discovered_at)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "shadow_host_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.shadow_host_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Shadow_zone"
+           (fun discovered_at domain shadow_host_count ->
+             { discovered_at; domain; shadow_host_count })
+        |> Jsont.Object.mem "discovered_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discovered_at)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "shadow_host_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.shadow_host_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?discovered_at ~domain ~shadow_host_count () =
     { discovered_at; domain; shadow_host_count }
@@ -55,22 +60,24 @@ module List_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result"
-      (fun collection_truncated entitlement items total_count ->
-        { collection_truncated; entitlement; items; total_count })
-    |> Jsont.Object.mem "collection_truncated"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.collection_truncated)
-    |> Jsont.Object.mem "entitlement" Partner_entitlement.jsont
-         ~enc:(fun (r : t) -> r.entitlement)
-    |> Jsont.Object.mem "items"
-         (Cloudflare_runtime.lenient [] (Jsont.list Shadow_zone.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "total_count"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result"
+           (fun collection_truncated entitlement items total_count ->
+             { collection_truncated; entitlement; items; total_count })
+        |> Jsont.Object.mem "collection_truncated"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.collection_truncated)
+        |> Jsont.Object.mem "entitlement" Partner_entitlement.jsont
+             ~enc:(fun (r : t) -> r.entitlement)
+        |> Jsont.Object.mem "items"
+             (Cloudflare_runtime.lenient [] (Jsont.list Shadow_zone.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "total_count"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~collection_truncated ~entitlement ~items ~total_count () =
     { collection_truncated; entitlement; items; total_count }

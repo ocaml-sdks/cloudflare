@@ -16,18 +16,23 @@ module K2_subscription_start_at_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"K2_subscription_start_at_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"K2_subscription_start_at_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module K2_subscription_start_at = struct
   type t = { type_ : K2_subscription_start_at_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_subscription_start_at" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" K2_subscription_start_at_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_subscription_start_at" (fun type_ ->
+             { type_ })
+        |> Jsont.Object.mem "type" K2_subscription_start_at_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -42,24 +47,26 @@ module K2_subscription = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"K2_subscription"
-      (fun created_at id modified_at name start_at ->
-        { created_at; id; modified_at; name; start_at })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "start_at" K2_subscription_start_at.jsont
-         ~enc:(fun (r : t) -> r.start_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"K2_subscription"
+           (fun created_at id modified_at name start_at ->
+             { created_at; id; modified_at; name; start_at })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "start_at" K2_subscription_start_at.jsont
+             ~enc:(fun (r : t) -> r.start_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~id ?modified_at ~name ~start_at () =
     { created_at; id; modified_at; name; start_at }
@@ -79,20 +86,24 @@ module Create_k2_subscription_request_start_at_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_k2_subscription_request_start_at_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_k2_subscription_request_start_at_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_k2_subscription_request_start_at = struct
   type t = { type_ : Create_k2_subscription_request_start_at_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_k2_subscription_request_start_at"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Create_k2_subscription_request_start_at_type.jsont ~enc:(fun (r : t) ->
-           r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_k2_subscription_request_start_at"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Create_k2_subscription_request_start_at_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -104,13 +115,16 @@ module Create_k2_subscription_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_k2_subscription_request"
-      (fun name start_at -> { name; start_at })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "start_at" Create_k2_subscription_request_start_at.jsont
-         ~enc:(fun (r : t) -> r.start_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_k2_subscription_request"
+           (fun name start_at -> { name; start_at })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "start_at"
+             Create_k2_subscription_request_start_at.jsont ~enc:(fun (r : t) ->
+               r.start_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~start_at () = { name; start_at }
 end
@@ -119,10 +133,12 @@ module Create_result = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end

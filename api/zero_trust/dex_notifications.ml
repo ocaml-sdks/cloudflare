@@ -6,18 +6,20 @@ module Notification_outcome_counts = struct
   type t = { delivered : int64; expired : int64; failed : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Notification_outcome_counts"
-      (fun delivered expired failed -> { delivered; expired; failed })
-    |> Jsont.Object.mem "delivered"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.delivered)
-    |> Jsont.Object.mem "expired"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.expired)
-    |> Jsont.Object.mem "failed"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.failed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Notification_outcome_counts"
+           (fun delivered expired failed -> { delivered; expired; failed })
+        |> Jsont.Object.mem "delivered"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.delivered)
+        |> Jsont.Object.mem "expired"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.expired)
+        |> Jsont.Object.mem "failed"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.failed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~delivered ~expired ~failed () = { delivered; expired; failed }
 end
@@ -36,8 +38,10 @@ module Client_notification_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Client_notification_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Client_notification_scope" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Client_notification_status = struct
@@ -56,8 +60,10 @@ module Client_notification_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Client_notification_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Client_notification_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Client_notification = struct
@@ -74,54 +80,57 @@ module Client_notification = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Client_notification"
-      (fun
-        created_at
-        id
-        message
-        outcome_counts
-        recipient_count
-        scope
-        status
-        support_url
-        title
-      ->
-        {
-          created_at;
-          id;
-          message;
-          outcome_counts;
-          recipient_count;
-          scope;
-          status;
-          support_url;
-          title;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "outcome_counts"
-         (Jsont.option Notification_outcome_counts.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.outcome_counts)
-    |> Jsont.Object.mem "recipient_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recipient_count)
-    |> Jsont.Object.mem "scope" Client_notification_scope.jsont
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "status" Client_notification_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "support_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.support_url)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Client_notification"
+           (fun
+             created_at
+             id
+             message
+             outcome_counts
+             recipient_count
+             scope
+             status
+             support_url
+             title
+           ->
+             {
+               created_at;
+               id;
+               message;
+               outcome_counts;
+               recipient_count;
+               scope;
+               status;
+               support_url;
+               title;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "outcome_counts"
+             (Jsont.option Notification_outcome_counts.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.outcome_counts)
+        |> Jsont.Object.mem "recipient_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recipient_count)
+        |> Jsont.Object.mem "scope" Client_notification_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "status" Client_notification_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "support_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.support_url)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~id ~message ?outcome_counts ?recipient_count ~scope
       ~status ?support_url ~title () =
@@ -142,13 +151,16 @@ module Get_notifications_response = struct
   type t = { notifications : Client_notification.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_notifications_response" (fun notifications ->
-        { notifications })
-    |> Jsont.Object.mem "notifications"
-         (Cloudflare_runtime.lenient [] (Jsont.list Client_notification.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.notifications)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_notifications_response"
+           (fun notifications -> { notifications })
+        |> Jsont.Object.mem "notifications"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Client_notification.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.notifications)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~notifications () = { notifications }
 end
@@ -167,7 +179,9 @@ module List_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_scope" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_scope" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_status = struct
@@ -186,7 +200,10 @@ module List_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_notification_request = struct
@@ -198,21 +215,24 @@ module Create_notification_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_notification_request"
-      (fun message registration_ids support_url title ->
-        { message; registration_ids; support_url; title })
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "registration_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registration_ids)
-    |> Jsont.Object.mem "support_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.support_url)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_notification_request"
+           (fun message registration_ids support_url title ->
+             { message; registration_ids; support_url; title })
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "registration_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registration_ids)
+        |> Jsont.Object.mem "support_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.support_url)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ?registration_ids ?support_url ~title () =
     { message; registration_ids; support_url; title }

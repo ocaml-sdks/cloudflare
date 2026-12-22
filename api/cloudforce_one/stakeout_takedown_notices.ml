@@ -9,8 +9,10 @@ module Update_body_match_type = struct
   let to_string = function Logo -> "logo" | Domain -> "domain" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_match_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_body_match_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Update_body_status = struct
@@ -31,8 +33,10 @@ module Update_body_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_body_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_response_notices_item = struct
@@ -48,36 +52,48 @@ module List_response_notices_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_notices_item"
-      (fun
-        created_at domain id match_id match_type query_id status updated_at ->
-        {
-          created_at;
-          domain;
-          id;
-          match_id;
-          match_type;
-          query_id;
-          status;
-          updated_at;
-        })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "matchType" (Jsont.option Update_body_match_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status" Update_body_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response_notices_item"
+           (fun
+             created_at
+             domain
+             id
+             match_id
+             match_type
+             query_id
+             status
+             updated_at
+           ->
+             {
+               created_at;
+               domain;
+               id;
+               match_id;
+               match_type;
+               query_id;
+               status;
+               updated_at;
+             })
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
+        |> Jsont.Object.mem "matchType"
+             (Jsont.option Update_body_match_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
+        |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "status" Update_body_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~domain ~id ?match_id ?match_type ?query_id ~status
       ?updated_at () =
@@ -97,13 +113,15 @@ module List_response = struct
   type t = { notices : List_response_notices_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response" (fun notices -> { notices })
-    |> Jsont.Object.mem "notices"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_response_notices_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.notices)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response" (fun notices -> { notices })
+        |> Jsont.Object.mem "notices"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_response_notices_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.notices)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~notices () = { notices }
 end
@@ -115,8 +133,10 @@ module Create_body_match_type = struct
   let to_string = function Logo -> "logo" | Domain -> "domain" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_match_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_match_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_status = struct
@@ -137,8 +157,10 @@ module Create_body_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -151,24 +173,28 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun domain match_id match_type query_id status ->
-        { domain; match_id; match_type; query_id; status })
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "matchType" (Jsont.option Create_body_match_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status" (Jsont.option Create_body_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun domain match_id match_type query_id status ->
+             { domain; match_id; match_type; query_id; status })
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "matchId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_id)
+        |> Jsont.Object.mem "matchType"
+             (Jsont.option Create_body_match_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_type)
+        |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "status" (Jsont.option Create_body_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain ?match_id ?match_type ?query_id ?status () =
     { domain; match_id; match_type; query_id; status }
@@ -187,36 +213,48 @@ module Create_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response"
-      (fun
-        created_at domain id match_id match_type query_id status updated_at ->
-        {
-          created_at;
-          domain;
-          id;
-          match_id;
-          match_type;
-          query_id;
-          status;
-          updated_at;
-        })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "matchType" (Jsont.option Update_body_match_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status" Update_body_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response"
+           (fun
+             created_at
+             domain
+             id
+             match_id
+             match_type
+             query_id
+             status
+             updated_at
+           ->
+             {
+               created_at;
+               domain;
+               id;
+               match_id;
+               match_type;
+               query_id;
+               status;
+               updated_at;
+             })
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
+        |> Jsont.Object.mem "matchType"
+             (Jsont.option Update_body_match_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
+        |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "status" Update_body_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~domain ~id ?match_id ?match_type ?query_id ~status
       ?updated_at () =
@@ -240,20 +278,22 @@ module Lookup_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Lookup_body" (fun domains query_id query_ids ->
-        { domains; query_id; query_ids })
-    |> Jsont.Object.mem "domains"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "queryIds"
-         (Jsont.option (Jsont.list Jsont.int))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Lookup_body" (fun domains query_id query_ids ->
+             { domains; query_id; query_ids })
+        |> Jsont.Object.mem "domains"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "queryIds"
+             (Jsont.option (Jsont.list Jsont.int))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domains ?query_id ?query_ids () = { domains; query_id; query_ids }
 end
@@ -271,36 +311,48 @@ module Lookup_response_notices_item_notice = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Lookup_response_notices_item_notice"
-      (fun
-        created_at domain id match_id match_type query_id status updated_at ->
-        {
-          created_at;
-          domain;
-          id;
-          match_id;
-          match_type;
-          query_id;
-          status;
-          updated_at;
-        })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "matchType" (Jsont.option Update_body_match_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status" Update_body_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Lookup_response_notices_item_notice"
+           (fun
+             created_at
+             domain
+             id
+             match_id
+             match_type
+             query_id
+             status
+             updated_at
+           ->
+             {
+               created_at;
+               domain;
+               id;
+               match_id;
+               match_type;
+               query_id;
+               status;
+               updated_at;
+             })
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
+        |> Jsont.Object.mem "matchType"
+             (Jsont.option Update_body_match_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
+        |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "status" Update_body_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~domain ~id ?match_id ?match_type ?query_id ~status
       ?updated_at () =
@@ -324,16 +376,19 @@ module Lookup_response_notices_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Lookup_response_notices_item"
-      (fun domain notice query_id -> { domain; notice; query_id })
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "notice"
-         (Jsont.option Lookup_response_notices_item_notice.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.notice)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Lookup_response_notices_item"
+           (fun domain notice query_id -> { domain; notice; query_id })
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "notice"
+             (Jsont.option Lookup_response_notices_item_notice.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.notice)
+        |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain ?notice ?query_id () = { domain; notice; query_id }
 end
@@ -342,13 +397,15 @@ module Lookup_response = struct
   type t = { notices : Lookup_response_notices_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Lookup_response" (fun notices -> { notices })
-    |> Jsont.Object.mem "notices"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Lookup_response_notices_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.notices)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Lookup_response" (fun notices -> { notices })
+        |> Jsont.Object.mem "notices"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Lookup_response_notices_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.notices)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~notices () = { notices }
 end
@@ -365,26 +422,28 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun domain match_id match_type query_id status ->
-        { domain; match_id; match_type; query_id; status })
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "matchId" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "matchType"
-         (Cloudflare_runtime.nullable Update_body_match_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "queryId" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status" (Jsont.option Update_body_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun domain match_id match_type query_id status ->
+             { domain; match_id; match_type; query_id; status })
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "matchId" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_id)
+        |> Jsont.Object.mem "matchType"
+             (Cloudflare_runtime.nullable Update_body_match_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_type)
+        |> Jsont.Object.mem "queryId" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "status" (Jsont.option Update_body_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?domain ?match_id ?match_type ?query_id ?status () =
     {

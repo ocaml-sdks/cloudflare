@@ -11,24 +11,26 @@ module Browser_extension_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_extension_config"
-      (fun min_extension_version team_domain created_at updated_at ->
-        { min_extension_version; team_domain; created_at; updated_at })
-    |> Jsont.Object.mem "min_extension_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_extension_version)
-    |> Jsont.Object.mem "team_domain"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.team_domain)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_extension_config"
+           (fun min_extension_version team_domain created_at updated_at ->
+             { min_extension_version; team_domain; created_at; updated_at })
+        |> Jsont.Object.mem "min_extension_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_extension_version)
+        |> Jsont.Object.mem "team_domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.team_domain)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?min_extension_version ~team_domain ?created_at ?updated_at () =
     { min_extension_version; team_domain; created_at; updated_at }
@@ -38,15 +40,18 @@ module Browser_extension_config_input = struct
   type t = { min_extension_version : string option; team_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_extension_config_input"
-      (fun min_extension_version team_name ->
-        { min_extension_version; team_name })
-    |> Jsont.Object.mem "min_extension_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_extension_version)
-    |> Jsont.Object.mem "team_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.team_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_extension_config_input"
+           (fun min_extension_version team_name ->
+             { min_extension_version; team_name })
+        |> Jsont.Object.mem "min_extension_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_extension_version)
+        |> Jsont.Object.mem "team_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.team_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?min_extension_version ~team_name () =
     { min_extension_version; team_name }
@@ -56,10 +61,13 @@ module Create_config_request = struct
   type t = { config : Browser_extension_config_input.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_config_request" (fun config -> { config })
-    |> Jsont.Object.mem "config" Browser_extension_config_input.jsont
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_config_request" (fun config ->
+             { config })
+        |> Jsont.Object.mem "config" Browser_extension_config_input.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config () = { config }
 end
@@ -68,10 +76,13 @@ module Update_config_request = struct
   type t = { config : Browser_extension_config_input.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_config_request" (fun config -> { config })
-    |> Jsont.Object.mem "config" Browser_extension_config_input.jsont
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_config_request" (fun config ->
+             { config })
+        |> Jsont.Object.mem "config" Browser_extension_config_input.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config () = { config }
 end

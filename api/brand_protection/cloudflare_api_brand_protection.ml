@@ -10,19 +10,21 @@ module Submit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Submit_body"
-      (fun image_data score_threshold top_k ->
-        { image_data; score_threshold; top_k })
-    |> Jsont.Object.mem "image_data"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.image_data)
-    |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.score_threshold)
-    |> Jsont.Object.mem "top_k" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.top_k)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Submit_body"
+           (fun image_data score_threshold top_k ->
+             { image_data; score_threshold; top_k })
+        |> Jsont.Object.mem "image_data"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.image_data)
+        |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.score_threshold)
+        |> Jsont.Object.mem "top_k" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.top_k)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~image_data ?score_threshold ?top_k () =
     { image_data; score_threshold; top_k }
@@ -45,72 +47,74 @@ module Submit_response_matches_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Submit_response_matches_item"
-      (fun
-        account_id
-        content_type
-        domain
-        image_data
-        query_id
-        r2_path
-        similarity_score
-        similarity_threshold
-        tag
-        timestamp
-        url_scan_id
-        vector_id
-      ->
-        {
-          account_id;
-          content_type;
-          domain;
-          image_data;
-          query_id;
-          r2_path;
-          similarity_score;
-          similarity_threshold;
-          tag;
-          timestamp;
-          url_scan_id;
-          vector_id;
-        })
-    |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "image_data" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_data)
-    |> Jsont.Object.mem "query_id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "r2_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.r2_path)
-    |> Jsont.Object.mem "similarity_score"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.similarity_score)
-    |> Jsont.Object.mem "similarity_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.similarity_threshold)
-    |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "url_scan_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url_scan_id)
-    |> Jsont.Object.mem "vector_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vector_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Submit_response_matches_item"
+           (fun
+             account_id
+             content_type
+             domain
+             image_data
+             query_id
+             r2_path
+             similarity_score
+             similarity_threshold
+             tag
+             timestamp
+             url_scan_id
+             vector_id
+           ->
+             {
+               account_id;
+               content_type;
+               domain;
+               image_data;
+               query_id;
+               r2_path;
+               similarity_score;
+               similarity_threshold;
+               tag;
+               timestamp;
+               url_scan_id;
+               vector_id;
+             })
+        |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "image_data" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_data)
+        |> Jsont.Object.mem "query_id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "r2_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.r2_path)
+        |> Jsont.Object.mem "similarity_score"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.similarity_score)
+        |> Jsont.Object.mem "similarity_threshold" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.similarity_threshold)
+        |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "url_scan_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url_scan_id)
+        |> Jsont.Object.mem "vector_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vector_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account_id ?content_type ?domain ?image_data ?query_id ?r2_path
       ~similarity_score ?similarity_threshold ?tag ?timestamp ?url_scan_id
@@ -135,13 +139,15 @@ module Submit_response = struct
   type t = { matches : Submit_response_matches_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Submit_response" (fun matches -> { matches })
-    |> Jsont.Object.mem "matches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Submit_response_matches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Submit_response" (fun matches -> { matches })
+        |> Jsont.Object.mem "matches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Submit_response_matches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.matches)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~matches () = { matches }
 end
@@ -150,11 +156,14 @@ module Url_info_response_item = struct
   type t = { total_queries : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Url_info_response_item" (fun total_queries ->
-        { total_queries })
-    |> Jsont.Object.mem "total_queries" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_queries)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Url_info_response_item" (fun total_queries ->
+             { total_queries })
+        |> Jsont.Object.mem "total_queries"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_queries)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_queries () = { total_queries }
 end

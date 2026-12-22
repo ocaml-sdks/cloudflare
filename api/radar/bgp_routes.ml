@@ -17,52 +17,58 @@ module Ases_result_asns_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ases_result_asns_item"
-      (fun
-        asn
-        cone_size
-        country
-        ipv4_count
-        ipv6_count
-        name
-        pfxs_count
-        rpki_invalid
-        rpki_unknown
-        rpki_valid
-      ->
-        {
-          asn;
-          cone_size;
-          country;
-          ipv4_count;
-          ipv6_count;
-          name;
-          pfxs_count;
-          rpki_invalid;
-          rpki_unknown;
-          rpki_valid;
-        })
-    |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "coneSize" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.cone_size)
-    |> Jsont.Object.mem "country" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "ipv4Count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.ipv4_count)
-    |> Jsont.Object.mem "ipv6Count" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6_count)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "pfxsCount" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.pfxs_count)
-    |> Jsont.Object.mem "rpkiInvalid" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rpki_invalid)
-    |> Jsont.Object.mem "rpkiUnknown" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rpki_unknown)
-    |> Jsont.Object.mem "rpkiValid" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rpki_valid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ases_result_asns_item"
+           (fun
+             asn
+             cone_size
+             country
+             ipv4_count
+             ipv6_count
+             name
+             pfxs_count
+             rpki_invalid
+             rpki_unknown
+             rpki_valid
+           ->
+             {
+               asn;
+               cone_size;
+               country;
+               ipv4_count;
+               ipv6_count;
+               name;
+               pfxs_count;
+               rpki_invalid;
+               rpki_unknown;
+               rpki_valid;
+             })
+        |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "coneSize" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.cone_size)
+        |> Jsont.Object.mem "country"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "ipv4Count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.ipv4_count)
+        |> Jsont.Object.mem "ipv6Count"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ipv6_count)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "pfxsCount" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.pfxs_count)
+        |> Jsont.Object.mem "rpkiInvalid"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.rpki_invalid)
+        |> Jsont.Object.mem "rpkiUnknown"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.rpki_unknown)
+        |> Jsont.Object.mem "rpkiValid" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.rpki_valid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asn ~cone_size ~country ~ipv4_count ~ipv6_count ~name ~pfxs_count
       ~rpki_invalid ~rpki_unknown ~rpki_valid () =
@@ -84,16 +90,21 @@ module Ases_result_meta = struct
   type t = { data_time : string; query_time : string; total_peers : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ases_result_meta"
-      (fun data_time query_time total_peers ->
-        { data_time; query_time; total_peers })
-    |> Jsont.Object.mem "dataTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_time)
-    |> Jsont.Object.mem "queryTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.query_time)
-    |> Jsont.Object.mem "totalPeers" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_peers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ases_result_meta"
+           (fun data_time query_time total_peers ->
+             { data_time; query_time; total_peers })
+        |> Jsont.Object.mem "dataTime"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.data_time)
+        |> Jsont.Object.mem "queryTime"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.query_time)
+        |> Jsont.Object.mem "totalPeers"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_peers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data_time ~query_time ~total_peers () =
     { data_time; query_time; total_peers }
@@ -103,15 +114,17 @@ module Ases_result = struct
   type t = { asns : Ases_result_asns_item.t list; meta : Ases_result_meta.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ases_result" (fun asns meta -> { asns; meta })
-    |> Jsont.Object.mem "asns"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ases_result_asns_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.asns)
-    |> Jsont.Object.mem "meta" Ases_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ases_result" (fun asns meta -> { asns; meta })
+        |> Jsont.Object.mem "asns"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Ases_result_asns_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.asns)
+        |> Jsont.Object.mem "meta" Ases_result_meta.jsont ~enc:(fun (r : t) ->
+            r.meta)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asns ~meta () = { asns; meta }
 end
@@ -148,7 +161,10 @@ module Ases_sort_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ases_sort_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ases_sort_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Ases_sort_order = struct
@@ -158,7 +174,10 @@ module Ases_sort_order = struct
   let to_string = function ASC -> "ASC" | DESC -> "DESC" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ases_sort_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ases_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Format = struct
@@ -168,24 +187,30 @@ module Format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Moas_result_meta = struct
   type t = { data_time : string; query_time : string; total_peers : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Moas_result_meta"
-      (fun data_time query_time total_peers ->
-        { data_time; query_time; total_peers })
-    |> Jsont.Object.mem "data_time" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_time)
-    |> Jsont.Object.mem "query_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.query_time)
-    |> Jsont.Object.mem "total_peers" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_peers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Moas_result_meta"
+           (fun data_time query_time total_peers ->
+             { data_time; query_time; total_peers })
+        |> Jsont.Object.mem "data_time"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.data_time)
+        |> Jsont.Object.mem "query_time"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.query_time)
+        |> Jsont.Object.mem "total_peers"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_peers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data_time ~query_time ~total_peers () =
     { data_time; query_time; total_peers }
@@ -195,17 +220,20 @@ module Moas_result_moas_item_origins_item = struct
   type t = { origin : int; peer_count : int; rpki_validation : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Moas_result_moas_item_origins_item"
-      (fun origin peer_count rpki_validation ->
-        { origin; peer_count; rpki_validation })
-    |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "peer_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.peer_count)
-    |> Jsont.Object.mem "rpki_validation"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rpki_validation)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Moas_result_moas_item_origins_item"
+           (fun origin peer_count rpki_validation ->
+             { origin; peer_count; rpki_validation })
+        |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "peer_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.peer_count)
+        |> Jsont.Object.mem "rpki_validation"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rpki_validation)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~origin ~peer_count ~rpki_validation () =
     { origin; peer_count; rpki_validation }
@@ -218,16 +246,19 @@ module Moas_result_moas_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Moas_result_moas_item" (fun origins prefix ->
-        { origins; prefix })
-    |> Jsont.Object.mem "origins"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Moas_result_moas_item_origins_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Moas_result_moas_item" (fun origins prefix ->
+             { origins; prefix })
+        |> Jsont.Object.mem "origins"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Moas_result_moas_item_origins_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.origins)
+        |> Jsont.Object.mem "prefix"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~origins ~prefix () = { origins; prefix }
 end
@@ -236,15 +267,17 @@ module Moas_result = struct
   type t = { meta : Moas_result_meta.t; moas : Moas_result_moas_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Moas_result" (fun meta moas -> { meta; moas })
-    |> Jsont.Object.mem "meta" Moas_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
-    |> Jsont.Object.mem "moas"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Moas_result_moas_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.moas)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Moas_result" (fun meta moas -> { meta; moas })
+        |> Jsont.Object.mem "meta" Moas_result_meta.jsont ~enc:(fun (r : t) ->
+            r.meta)
+        |> Jsont.Object.mem "moas"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Moas_result_moas_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.moas)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~meta ~moas () = { meta; moas }
 end
@@ -258,19 +291,23 @@ module Pfx2as_result_prefix_origins_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pfx2as_result_prefix_origins_item"
-      (fun origin peer_count prefix rpki_validation ->
-        { origin; peer_count; prefix; rpki_validation })
-    |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "peer_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.peer_count)
-    |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.mem "rpki_validation"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rpki_validation)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pfx2as_result_prefix_origins_item"
+           (fun origin peer_count prefix rpki_validation ->
+             { origin; peer_count; prefix; rpki_validation })
+        |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "peer_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.peer_count)
+        |> Jsont.Object.mem "prefix"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.mem "rpki_validation"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rpki_validation)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~origin ~peer_count ~prefix ~rpki_validation () =
     { origin; peer_count; prefix; rpki_validation }
@@ -283,16 +320,18 @@ module Pfx2as_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pfx2as_result" (fun meta prefix_origins ->
-        { meta; prefix_origins })
-    |> Jsont.Object.mem "meta" Moas_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
-    |> Jsont.Object.mem "prefix_origins"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Pfx2as_result_prefix_origins_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.prefix_origins)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pfx2as_result" (fun meta prefix_origins ->
+             { meta; prefix_origins })
+        |> Jsont.Object.mem "meta" Moas_result_meta.jsont ~enc:(fun (r : t) ->
+            r.meta)
+        |> Jsont.Object.mem "prefix_origins"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Pfx2as_result_prefix_origins_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.prefix_origins)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~meta ~prefix_origins () = { meta; prefix_origins }
 end
@@ -313,8 +352,10 @@ module Pfx2as_rpki_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pfx2as_rpki_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pfx2as_rpki_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Realtime_result_meta_asn_info_item = struct
@@ -327,21 +368,26 @@ module Realtime_result_meta_asn_info_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Realtime_result_meta_asn_info_item"
-      (fun as_name asn country_code org_id org_name ->
-        { as_name; asn; country_code; org_id; org_name })
-    |> Jsont.Object.mem "as_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.as_name)
-    |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "country_code"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.country_code)
-    |> Jsont.Object.mem "org_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.org_id)
-    |> Jsont.Object.mem "org_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.org_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Realtime_result_meta_asn_info_item"
+           (fun as_name asn country_code org_id org_name ->
+             { as_name; asn; country_code; org_id; org_name })
+        |> Jsont.Object.mem "as_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.as_name)
+        |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "country_code"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.country_code)
+        |> Jsont.Object.mem "org_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.org_id)
+        |> Jsont.Object.mem "org_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.org_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~as_name ~asn ~country_code ~org_id ~org_name () =
     { as_name; asn; country_code; org_id; org_name }
@@ -359,45 +405,49 @@ module Realtime_result_meta_collectors_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Realtime_result_meta_collectors_item"
-      (fun
-        collector
-        latest_realtime_ts
-        latest_rib_ts
-        latest_updates_ts
-        peers_count
-        peers_v4_count
-        peers_v6_count
-      ->
-        {
-          collector;
-          latest_realtime_ts;
-          latest_rib_ts;
-          latest_updates_ts;
-          peers_count;
-          peers_v4_count;
-          peers_v6_count;
-        })
-    |> Jsont.Object.mem "collector" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.collector)
-    |> Jsont.Object.mem "latest_realtime_ts"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.latest_realtime_ts)
-    |> Jsont.Object.mem "latest_rib_ts"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.latest_rib_ts)
-    |> Jsont.Object.mem "latest_updates_ts"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.latest_updates_ts)
-    |> Jsont.Object.mem "peers_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.peers_count)
-    |> Jsont.Object.mem "peers_v4_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.peers_v4_count)
-    |> Jsont.Object.mem "peers_v6_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.peers_v6_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Realtime_result_meta_collectors_item"
+           (fun
+             collector
+             latest_realtime_ts
+             latest_rib_ts
+             latest_updates_ts
+             peers_count
+             peers_v4_count
+             peers_v6_count
+           ->
+             {
+               collector;
+               latest_realtime_ts;
+               latest_rib_ts;
+               latest_updates_ts;
+               peers_count;
+               peers_v4_count;
+               peers_v6_count;
+             })
+        |> Jsont.Object.mem "collector"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.collector)
+        |> Jsont.Object.mem "latest_realtime_ts"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.latest_realtime_ts)
+        |> Jsont.Object.mem "latest_rib_ts"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.latest_rib_ts)
+        |> Jsont.Object.mem "latest_updates_ts"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.latest_updates_ts)
+        |> Jsont.Object.mem "peers_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.peers_count)
+        |> Jsont.Object.mem "peers_v4_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.peers_v4_count)
+        |> Jsont.Object.mem "peers_v6_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.peers_v6_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~collector ~latest_realtime_ts ~latest_rib_ts ~latest_updates_ts
       ~peers_count ~peers_v4_count ~peers_v6_count () =
@@ -423,31 +473,43 @@ module Realtime_result_meta_prefix_origins_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Realtime_result_meta_prefix_origins_item"
-      (fun origin prefix rpki_validation total_peers total_visible visibility ->
-        {
-          origin;
-          prefix;
-          rpki_validation;
-          total_peers;
-          total_visible;
-          visibility;
-        })
-    |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.mem "rpki_validation"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rpki_validation)
-    |> Jsont.Object.mem "total_peers" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_peers)
-    |> Jsont.Object.mem "total_visible" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_visible)
-    |> Jsont.Object.mem "visibility"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Realtime_result_meta_prefix_origins_item"
+           (fun
+             origin
+             prefix
+             rpki_validation
+             total_peers
+             total_visible
+             visibility
+           ->
+             {
+               origin;
+               prefix;
+               rpki_validation;
+               total_peers;
+               total_visible;
+               visibility;
+             })
+        |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "prefix"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.mem "rpki_validation"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rpki_validation)
+        |> Jsont.Object.mem "total_peers"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_peers)
+        |> Jsont.Object.mem "total_visible"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_visible)
+        |> Jsont.Object.mem "visibility"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~origin ~prefix ~rpki_validation ~total_peers ~total_visible
       ~visibility () =
@@ -464,30 +526,33 @@ module Realtime_result_meta = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Realtime_result_meta"
-      (fun asn_info collectors data_time prefix_origins query_time ->
-        { asn_info; collectors; data_time; prefix_origins; query_time })
-    |> Jsont.Object.mem "asn_info"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Realtime_result_meta_asn_info_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.asn_info)
-    |> Jsont.Object.mem "collectors"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Realtime_result_meta_collectors_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.collectors)
-    |> Jsont.Object.mem "data_time" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_time)
-    |> Jsont.Object.mem "prefix_origins"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Realtime_result_meta_prefix_origins_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.prefix_origins)
-    |> Jsont.Object.mem "query_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.query_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Realtime_result_meta"
+           (fun asn_info collectors data_time prefix_origins query_time ->
+             { asn_info; collectors; data_time; prefix_origins; query_time })
+        |> Jsont.Object.mem "asn_info"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Realtime_result_meta_asn_info_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.asn_info)
+        |> Jsont.Object.mem "collectors"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Realtime_result_meta_collectors_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.collectors)
+        |> Jsont.Object.mem "data_time"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.data_time)
+        |> Jsont.Object.mem "prefix_origins"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Realtime_result_meta_prefix_origins_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.prefix_origins)
+        |> Jsont.Object.mem "query_time"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.query_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asn_info ~collectors ~data_time ~prefix_origins ~query_time () =
     { asn_info; collectors; data_time; prefix_origins; query_time }
@@ -503,24 +568,29 @@ module Realtime_result_routes_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Realtime_result_routes_item"
-      (fun as_path collector communities prefix timestamp ->
-        { as_path; collector; communities; prefix; timestamp })
-    |> Jsont.Object.mem "as_path"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.as_path)
-    |> Jsont.Object.mem "collector" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.collector)
-    |> Jsont.Object.mem "communities"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.communities)
-    |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Realtime_result_routes_item"
+           (fun as_path collector communities prefix timestamp ->
+             { as_path; collector; communities; prefix; timestamp })
+        |> Jsont.Object.mem "as_path"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.as_path)
+        |> Jsont.Object.mem "collector"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.collector)
+        |> Jsont.Object.mem "communities"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.communities)
+        |> Jsont.Object.mem "prefix"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~as_path ~collector ~communities ~prefix ~timestamp () =
     { as_path; collector; communities; prefix; timestamp }
@@ -533,16 +603,18 @@ module Realtime_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Realtime_result" (fun meta routes ->
-        { meta; routes })
-    |> Jsont.Object.mem "meta" Realtime_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
-    |> Jsont.Object.mem "routes"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Realtime_result_routes_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.routes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Realtime_result" (fun meta routes ->
+             { meta; routes })
+        |> Jsont.Object.mem "meta" Realtime_result_meta.jsont
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "routes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Realtime_result_routes_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.routes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~meta ~routes () = { meta; routes }
 end
@@ -570,100 +642,104 @@ module Stats_result_stats = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Stats_result_stats"
-      (fun
-        distinct_origins
-        distinct_origins_ipv4
-        distinct_origins_ipv6
-        distinct_prefixes
-        distinct_prefixes_ipv4
-        distinct_prefixes_ipv6
-        routes_invalid
-        routes_invalid_ipv4
-        routes_invalid_ipv6
-        routes_total
-        routes_total_ipv4
-        routes_total_ipv6
-        routes_unknown
-        routes_unknown_ipv4
-        routes_unknown_ipv6
-        routes_valid
-        routes_valid_ipv4
-        routes_valid_ipv6
-      ->
-        {
-          distinct_origins;
-          distinct_origins_ipv4;
-          distinct_origins_ipv6;
-          distinct_prefixes;
-          distinct_prefixes_ipv4;
-          distinct_prefixes_ipv6;
-          routes_invalid;
-          routes_invalid_ipv4;
-          routes_invalid_ipv6;
-          routes_total;
-          routes_total_ipv4;
-          routes_total_ipv6;
-          routes_unknown;
-          routes_unknown_ipv4;
-          routes_unknown_ipv6;
-          routes_valid;
-          routes_valid_ipv4;
-          routes_valid_ipv6;
-        })
-    |> Jsont.Object.mem "distinct_origins"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_origins)
-    |> Jsont.Object.mem "distinct_origins_ipv4"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_origins_ipv4)
-    |> Jsont.Object.mem "distinct_origins_ipv6"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_origins_ipv6)
-    |> Jsont.Object.mem "distinct_prefixes"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_prefixes)
-    |> Jsont.Object.mem "distinct_prefixes_ipv4"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_prefixes_ipv4)
-    |> Jsont.Object.mem "distinct_prefixes_ipv6"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_prefixes_ipv6)
-    |> Jsont.Object.mem "routes_invalid"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.routes_invalid)
-    |> Jsont.Object.mem "routes_invalid_ipv4"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.routes_invalid_ipv4)
-    |> Jsont.Object.mem "routes_invalid_ipv6"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.routes_invalid_ipv6)
-    |> Jsont.Object.mem "routes_total" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.routes_total)
-    |> Jsont.Object.mem "routes_total_ipv4"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.routes_total_ipv4)
-    |> Jsont.Object.mem "routes_total_ipv6"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.routes_total_ipv6)
-    |> Jsont.Object.mem "routes_unknown"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.routes_unknown)
-    |> Jsont.Object.mem "routes_unknown_ipv4"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.routes_unknown_ipv4)
-    |> Jsont.Object.mem "routes_unknown_ipv6"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.routes_unknown_ipv6)
-    |> Jsont.Object.mem "routes_valid" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.routes_valid)
-    |> Jsont.Object.mem "routes_valid_ipv4"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.routes_valid_ipv4)
-    |> Jsont.Object.mem "routes_valid_ipv6"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.routes_valid_ipv6)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Stats_result_stats"
+           (fun
+             distinct_origins
+             distinct_origins_ipv4
+             distinct_origins_ipv6
+             distinct_prefixes
+             distinct_prefixes_ipv4
+             distinct_prefixes_ipv6
+             routes_invalid
+             routes_invalid_ipv4
+             routes_invalid_ipv6
+             routes_total
+             routes_total_ipv4
+             routes_total_ipv6
+             routes_unknown
+             routes_unknown_ipv4
+             routes_unknown_ipv6
+             routes_valid
+             routes_valid_ipv4
+             routes_valid_ipv6
+           ->
+             {
+               distinct_origins;
+               distinct_origins_ipv4;
+               distinct_origins_ipv6;
+               distinct_prefixes;
+               distinct_prefixes_ipv4;
+               distinct_prefixes_ipv6;
+               routes_invalid;
+               routes_invalid_ipv4;
+               routes_invalid_ipv6;
+               routes_total;
+               routes_total_ipv4;
+               routes_total_ipv6;
+               routes_unknown;
+               routes_unknown_ipv4;
+               routes_unknown_ipv6;
+               routes_valid;
+               routes_valid_ipv4;
+               routes_valid_ipv6;
+             })
+        |> Jsont.Object.mem "distinct_origins"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_origins)
+        |> Jsont.Object.mem "distinct_origins_ipv4"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_origins_ipv4)
+        |> Jsont.Object.mem "distinct_origins_ipv6"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_origins_ipv6)
+        |> Jsont.Object.mem "distinct_prefixes"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_prefixes)
+        |> Jsont.Object.mem "distinct_prefixes_ipv4"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_prefixes_ipv4)
+        |> Jsont.Object.mem "distinct_prefixes_ipv6"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_prefixes_ipv6)
+        |> Jsont.Object.mem "routes_invalid"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_invalid)
+        |> Jsont.Object.mem "routes_invalid_ipv4"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_invalid_ipv4)
+        |> Jsont.Object.mem "routes_invalid_ipv6"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_invalid_ipv6)
+        |> Jsont.Object.mem "routes_total"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_total)
+        |> Jsont.Object.mem "routes_total_ipv4"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_total_ipv4)
+        |> Jsont.Object.mem "routes_total_ipv6"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_total_ipv6)
+        |> Jsont.Object.mem "routes_unknown"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_unknown)
+        |> Jsont.Object.mem "routes_unknown_ipv4"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_unknown_ipv4)
+        |> Jsont.Object.mem "routes_unknown_ipv6"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_unknown_ipv6)
+        |> Jsont.Object.mem "routes_valid"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_valid)
+        |> Jsont.Object.mem "routes_valid_ipv4"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_valid_ipv4)
+        |> Jsont.Object.mem "routes_valid_ipv6"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.routes_valid_ipv6)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~distinct_origins ~distinct_origins_ipv4 ~distinct_origins_ipv6
       ~distinct_prefixes ~distinct_prefixes_ipv4 ~distinct_prefixes_ipv6
@@ -697,12 +773,15 @@ module Stats_result = struct
   type t = { meta : Moas_result_meta.t; stats : Stats_result_stats.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Stats_result" (fun meta stats -> { meta; stats })
-    |> Jsont.Object.mem "meta" Moas_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
-    |> Jsont.Object.mem "stats" Stats_result_stats.jsont ~enc:(fun (r : t) ->
-        r.stats)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Stats_result" (fun meta stats ->
+             { meta; stats })
+        |> Jsont.Object.mem "meta" Moas_result_meta.jsont ~enc:(fun (r : t) ->
+            r.meta)
+        |> Jsont.Object.mem "stats" Stats_result_stats.jsont
+             ~enc:(fun (r : t) -> r.stats)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~meta ~stats () = { meta; stats }
 end

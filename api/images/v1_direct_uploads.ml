@@ -6,13 +6,15 @@ module Image_direct_upload_request_v1 = struct
   type t = { expiry : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Image_direct_upload_request_v1" (fun expiry ->
-        { expiry })
-    |> Jsont.Object.mem "expiry"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiry)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_direct_upload_request_v1" (fun expiry ->
+             { expiry })
+        |> Jsont.Object.mem "expiry"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiry)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expiry () = { expiry }
 end
@@ -21,15 +23,17 @@ module Create_result = struct
   type t = { id : string option; upload_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun id upload_url ->
-        { id; upload_url })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "uploadURL" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.upload_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun id upload_url ->
+             { id; upload_url })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "uploadURL" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.upload_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?upload_url () = { id; upload_url }
 end

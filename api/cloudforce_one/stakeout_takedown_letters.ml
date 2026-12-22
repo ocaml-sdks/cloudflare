@@ -22,87 +22,89 @@ module Create_body_fields = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_fields"
-      (fun
-        discovery_date
-        domain
-        generation_date
-        jurisdiction
-        registrant_email
-        registrar
-        registrar_email
-        resolution_by_date
-        sender_company
-        sender_email
-        sender_name
-        sender_title
-        trademark_name
-        trademark_number
-        trademark_owner
-      ->
-        {
-          discovery_date;
-          domain;
-          generation_date;
-          jurisdiction;
-          registrant_email;
-          registrar;
-          registrar_email;
-          resolution_by_date;
-          sender_company;
-          sender_email;
-          sender_name;
-          sender_title;
-          trademark_name;
-          trademark_number;
-          trademark_owner;
-        })
-    |> Jsont.Object.mem "discoveryDate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discovery_date)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "generationDate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.generation_date)
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "registrantEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrant_email)
-    |> Jsont.Object.mem "registrar" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar)
-    |> Jsont.Object.mem "registrarEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registrar_email)
-    |> Jsont.Object.mem "resolutionByDate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolution_by_date)
-    |> Jsont.Object.mem "senderCompany" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sender_company)
-    |> Jsont.Object.mem "senderEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sender_email)
-    |> Jsont.Object.mem "senderName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sender_name)
-    |> Jsont.Object.mem "senderTitle" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sender_title)
-    |> Jsont.Object.mem "trademarkName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trademark_name)
-    |> Jsont.Object.mem "trademarkNumber" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trademark_number)
-    |> Jsont.Object.mem "trademarkOwner" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trademark_owner)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_fields"
+           (fun
+             discovery_date
+             domain
+             generation_date
+             jurisdiction
+             registrant_email
+             registrar
+             registrar_email
+             resolution_by_date
+             sender_company
+             sender_email
+             sender_name
+             sender_title
+             trademark_name
+             trademark_number
+             trademark_owner
+           ->
+             {
+               discovery_date;
+               domain;
+               generation_date;
+               jurisdiction;
+               registrant_email;
+               registrar;
+               registrar_email;
+               resolution_by_date;
+               sender_company;
+               sender_email;
+               sender_name;
+               sender_title;
+               trademark_name;
+               trademark_number;
+               trademark_owner;
+             })
+        |> Jsont.Object.mem "discoveryDate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discovery_date)
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "generationDate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.generation_date)
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "registrantEmail" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrant_email)
+        |> Jsont.Object.mem "registrar" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar)
+        |> Jsont.Object.mem "registrarEmail" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registrar_email)
+        |> Jsont.Object.mem "resolutionByDate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolution_by_date)
+        |> Jsont.Object.mem "senderCompany" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sender_company)
+        |> Jsont.Object.mem "senderEmail" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sender_email)
+        |> Jsont.Object.mem "senderName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sender_name)
+        |> Jsont.Object.mem "senderTitle" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sender_title)
+        |> Jsont.Object.mem "trademarkName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trademark_name)
+        |> Jsont.Object.mem "trademarkNumber" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trademark_number)
+        |> Jsont.Object.mem "trademarkOwner" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trademark_owner)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?discovery_date ?domain ?generation_date ?jurisdiction
       ?registrant_email ?registrar ?registrar_email ?resolution_by_date
@@ -134,8 +136,10 @@ module Generate_body_format = struct
   let to_string = function Text -> "text" | Pdf -> "pdf" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_body_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_body_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Generate_body_notice_params_status = struct
@@ -156,8 +160,10 @@ module Generate_body_notice_params_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_body_notice_params_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_body_notice_params_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Generate_body_notice_params = struct
@@ -168,18 +174,21 @@ module Generate_body_notice_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_body_notice_params"
-      (fun domain query_id status -> { domain; query_id; status })
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Generate_body_notice_params_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_body_notice_params"
+           (fun domain query_id status -> { domain; query_id; status })
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Generate_body_notice_params_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain ?query_id ?status () = { domain; query_id; status }
 end
@@ -194,25 +203,27 @@ module Generate_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_body"
-      (fun create_notice fields format notice_params template_id ->
-        { create_notice; fields; format; notice_params; template_id })
-    |> Jsont.Object.mem "createNotice" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_notice)
-    |> Jsont.Object.mem "fields" Create_body_fields.jsont ~enc:(fun (r : t) ->
-        r.fields)
-    |> Jsont.Object.mem "format" (Jsont.option Generate_body_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "noticeParams"
-         (Jsont.option Generate_body_notice_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notice_params)
-    |> Jsont.Object.mem "templateId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.template_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_body"
+           (fun create_notice fields format notice_params template_id ->
+             { create_notice; fields; format; notice_params; template_id })
+        |> Jsont.Object.mem "createNotice" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_notice)
+        |> Jsont.Object.mem "fields" Create_body_fields.jsont
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "format" (Jsont.option Generate_body_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "noticeParams"
+             (Jsont.option Generate_body_notice_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notice_params)
+        |> Jsont.Object.mem "templateId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.template_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?create_notice ~fields ?format ?notice_params ~template_id () =
     { create_notice; fields; format; notice_params; template_id }
@@ -225,8 +236,10 @@ module Generate_response_notice_match_type = struct
   let to_string = function Logo -> "logo" | Domain -> "domain" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_response_notice_match_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_response_notice_match_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Generate_response_notice_status = struct
@@ -247,8 +260,10 @@ module Generate_response_notice_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_response_notice_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Generate_response_notice_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Generate_response_notice = struct
@@ -264,37 +279,48 @@ module Generate_response_notice = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_response_notice"
-      (fun
-        created_at domain id match_id match_type query_id status updated_at ->
-        {
-          created_at;
-          domain;
-          id;
-          match_id;
-          match_type;
-          query_id;
-          status;
-          updated_at;
-        })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "matchType"
-         (Jsont.option Generate_response_notice_match_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status" Generate_response_notice_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_response_notice"
+           (fun
+             created_at
+             domain
+             id
+             match_id
+             match_type
+             query_id
+             status
+             updated_at
+           ->
+             {
+               created_at;
+               domain;
+               id;
+               match_id;
+               match_type;
+               query_id;
+               status;
+               updated_at;
+             })
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
+        |> Jsont.Object.mem "matchType"
+             (Jsont.option Generate_response_notice_match_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
+        |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "status" Generate_response_notice_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~domain ~id ?match_id ?match_type ?query_id ~status
       ?updated_at () =
@@ -318,17 +344,21 @@ module Generate_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_response" (fun letter letter_id notice ->
-        { letter; letter_id; notice })
-    |> Jsont.Object.mem "letter" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.letter)
-    |> Jsont.Object.mem "letterId" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.letter_id)
-    |> Jsont.Object.mem "notice" (Jsont.option Generate_response_notice.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notice)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_response"
+           (fun letter letter_id notice -> { letter; letter_id; notice })
+        |> Jsont.Object.mem "letter"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.letter)
+        |> Jsont.Object.mem "letterId" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.letter_id)
+        |> Jsont.Object.mem "notice"
+             (Jsont.option Generate_response_notice.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notice)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~letter ?letter_id ?notice () = { letter; letter_id; notice }
 end
@@ -343,23 +373,25 @@ module List_response_letters_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_letters_item"
-      (fun created_at id letter_type takedown_notice_id template_id ->
-        { created_at; id; letter_type; takedown_notice_id; template_id })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "letterType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.letter_type)
-    |> Jsont.Object.mem "takedownNoticeId"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.takedown_notice_id)
-    |> Jsont.Object.mem "templateId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.template_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response_letters_item"
+           (fun created_at id letter_type takedown_notice_id template_id ->
+             { created_at; id; letter_type; takedown_notice_id; template_id })
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "letterType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.letter_type)
+        |> Jsont.Object.mem "takedownNoticeId"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.takedown_notice_id)
+        |> Jsont.Object.mem "templateId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.template_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~id ~letter_type ~takedown_notice_id ~template_id () =
     { created_at; id; letter_type; takedown_notice_id; template_id }
@@ -369,13 +401,15 @@ module List_response = struct
   type t = { letters : List_response_letters_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response" (fun letters -> { letters })
-    |> Jsont.Object.mem "letters"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_response_letters_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.letters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response" (fun letters -> { letters })
+        |> Jsont.Object.mem "letters"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_response_letters_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.letters)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~letters () = { letters }
 end
@@ -384,14 +418,16 @@ module Create_body = struct
   type t = { fields : Create_body_fields.t; template_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun fields template_id ->
-        { fields; template_id })
-    |> Jsont.Object.mem "fields" Create_body_fields.jsont ~enc:(fun (r : t) ->
-        r.fields)
-    |> Jsont.Object.mem "templateId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.template_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun fields template_id ->
+             { fields; template_id })
+        |> Jsont.Object.mem "fields" Create_body_fields.jsont
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "templateId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.template_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~fields ~template_id () = { fields; template_id }
 end
@@ -407,34 +443,42 @@ module Create_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response"
-      (fun
-        created_at id letter_text letter_type takedown_notice_id template_id ->
-        {
-          created_at;
-          id;
-          letter_text;
-          letter_type;
-          takedown_notice_id;
-          template_id;
-        })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "letterText"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.letter_text)
-    |> Jsont.Object.mem "letterType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.letter_type)
-    |> Jsont.Object.mem "takedownNoticeId"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.takedown_notice_id)
-    |> Jsont.Object.mem "templateId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.template_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response"
+           (fun
+             created_at
+             id
+             letter_text
+             letter_type
+             takedown_notice_id
+             template_id
+           ->
+             {
+               created_at;
+               id;
+               letter_text;
+               letter_type;
+               takedown_notice_id;
+               template_id;
+             })
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "letterText"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.letter_text)
+        |> Jsont.Object.mem "letterType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.letter_type)
+        |> Jsont.Object.mem "takedownNoticeId"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.takedown_notice_id)
+        |> Jsont.Object.mem "templateId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.template_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~id ~letter_text ~letter_type ~takedown_notice_id
       ~template_id () =

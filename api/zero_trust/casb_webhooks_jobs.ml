@@ -6,18 +6,20 @@ module Create_webhook_jobs_request = struct
   type t = { finding_instance_ids : string list; webhook_ids : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_webhook_jobs_request"
-      (fun finding_instance_ids webhook_ids ->
-        { finding_instance_ids; webhook_ids })
-    |> Jsont.Object.mem "finding_instance_ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.finding_instance_ids)
-    |> Jsont.Object.mem "webhook_ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.webhook_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_webhook_jobs_request"
+           (fun finding_instance_ids webhook_ids ->
+             { finding_instance_ids; webhook_ids })
+        |> Jsont.Object.mem "finding_instance_ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.finding_instance_ids)
+        |> Jsont.Object.mem "webhook_ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.webhook_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~finding_instance_ids ~webhook_ids () =
     { finding_instance_ids; webhook_ids }
@@ -46,20 +48,24 @@ module Webhook_job_failure_reason_enum = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_job_failure_reason_enum" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_job_failure_reason_enum" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Webhook_job_parameters = struct
   type t = { finding_instance_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_job_parameters" (fun finding_instance_id ->
-        { finding_instance_id })
-    |> Jsont.Object.mem "finding_instance_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.finding_instance_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_job_parameters"
+           (fun finding_instance_id -> { finding_instance_id })
+        |> Jsont.Object.mem "finding_instance_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.finding_instance_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~finding_instance_id () = { finding_instance_id }
 end
@@ -82,8 +88,10 @@ module Webhook_job_status_enum = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_job_status_enum" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_job_status_enum" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Webhook_job_actor_type_enum = struct
@@ -100,8 +108,10 @@ module Webhook_job_actor_type_enum = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_job_actor_type_enum" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_job_actor_type_enum" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Webhook_job = struct
@@ -121,70 +131,73 @@ module Webhook_job = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_job"
-      (fun
-        asset_data
-        created_at
-        failure_details
-        failure_reason
-        id
-        integration_id
-        last_updated_at
-        parameters
-        status
-        triggered_by_actor
-        triggered_by_id
-        webhook_id
-      ->
-        {
-          asset_data;
-          created_at;
-          failure_details;
-          failure_reason;
-          id;
-          integration_id;
-          last_updated_at;
-          parameters;
-          status;
-          triggered_by_actor;
-          triggered_by_id;
-          webhook_id;
-        })
-    |> Jsont.Object.mem "asset_data" Jsont.json ~enc:(fun (r : t) ->
-        r.asset_data)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "failure_details" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failure_details)
-    |> Jsont.Object.mem "failure_reason"
-         (Jsont.option Webhook_job_failure_reason_enum.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failure_reason)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "integration_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "last_updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_updated_at)
-    |> Jsont.Object.mem "parameters" Webhook_job_parameters.jsont
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.mem "status" Webhook_job_status_enum.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "triggered_by_actor" Webhook_job_actor_type_enum.jsont
-         ~enc:(fun (r : t) -> r.triggered_by_actor)
-    |> Jsont.Object.mem "triggered_by_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.triggered_by_id)
-    |> Jsont.Object.mem "webhook_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.webhook_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_job"
+           (fun
+             asset_data
+             created_at
+             failure_details
+             failure_reason
+             id
+             integration_id
+             last_updated_at
+             parameters
+             status
+             triggered_by_actor
+             triggered_by_id
+             webhook_id
+           ->
+             {
+               asset_data;
+               created_at;
+               failure_details;
+               failure_reason;
+               id;
+               integration_id;
+               last_updated_at;
+               parameters;
+               status;
+               triggered_by_actor;
+               triggered_by_id;
+               webhook_id;
+             })
+        |> Jsont.Object.mem "asset_data" Jsont.json ~enc:(fun (r : t) ->
+            r.asset_data)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "failure_details" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failure_details)
+        |> Jsont.Object.mem "failure_reason"
+             (Jsont.option Webhook_job_failure_reason_enum.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failure_reason)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "integration_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.integration_id)
+        |> Jsont.Object.mem "last_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated_at)
+        |> Jsont.Object.mem "parameters" Webhook_job_parameters.jsont
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "status" Webhook_job_status_enum.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "triggered_by_actor"
+             Webhook_job_actor_type_enum.jsont ~enc:(fun (r : t) ->
+               r.triggered_by_actor)
+        |> Jsont.Object.mem "triggered_by_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.triggered_by_id)
+        |> Jsont.Object.mem "webhook_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.webhook_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asset_data ?created_at ?failure_details ?failure_reason ~id
       ~integration_id ?last_updated_at ~parameters ~status ~triggered_by_actor
@@ -209,18 +222,20 @@ module Webhook_job_failure = struct
   type t = { error : string; finding_instance_id : string; webhook_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_job_failure"
-      (fun error finding_instance_id webhook_id ->
-        { error; finding_instance_id; webhook_id })
-    |> Jsont.Object.mem "error" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "finding_instance_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.finding_instance_id)
-    |> Jsont.Object.mem "webhook_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.webhook_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_job_failure"
+           (fun error finding_instance_id webhook_id ->
+             { error; finding_instance_id; webhook_id })
+        |> Jsont.Object.mem "error" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "finding_instance_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.finding_instance_id)
+        |> Jsont.Object.mem "webhook_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.webhook_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error ~finding_instance_id ~webhook_id () =
     { error; finding_instance_id; webhook_id }
@@ -230,17 +245,20 @@ module Create_result = struct
   type t = { created : Webhook_job.t list; failed : Webhook_job_failure.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun created failed ->
-        { created; failed })
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.lenient [] (Jsont.list Webhook_job.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "failed"
-         (Cloudflare_runtime.lenient [] (Jsont.list Webhook_job_failure.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.failed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun created failed ->
+             { created; failed })
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.lenient [] (Jsont.list Webhook_job.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "failed"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Webhook_job_failure.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.failed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created ~failed () = { created; failed }
 end

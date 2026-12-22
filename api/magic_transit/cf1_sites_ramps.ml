@@ -34,24 +34,28 @@ module Cf1_site_ramp_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cf1_site_ramp_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cf1_site_ramp_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Cf1_site_ramp_body = struct
   type t = { source_ramp_id : string; type_ : Cf1_site_ramp_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cf1_site_ramp_body" (fun source_ramp_id type_ ->
-        { source_ramp_id; type_ })
-    |> Jsont.Object.mem "source_ramp_id"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.source_ramp_id)
-    |> Jsont.Object.mem "type" Cf1_site_ramp_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cf1_site_ramp_body"
+           (fun source_ramp_id type_ -> { source_ramp_id; type_ })
+        |> Jsont.Object.mem "source_ramp_id"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.source_ramp_id)
+        |> Jsont.Object.mem "type" Cf1_site_ramp_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(source_ramp_id = "") ~type_ () = { source_ramp_id; type_ }
 end

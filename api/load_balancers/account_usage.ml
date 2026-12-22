@@ -13,42 +13,44 @@ module List_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result"
-      (fun
-        load_balancers
-        max_origins_per_pool
-        minimum_monitor_interval
-        monitors
-        origins
-        pools
-      ->
-        {
-          load_balancers;
-          max_origins_per_pool;
-          minimum_monitor_interval;
-          monitors;
-          origins;
-          pools;
-        })
-    |> Jsont.Object.mem "load_balancers"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.load_balancers)
-    |> Jsont.Object.mem "max_origins_per_pool"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.max_origins_per_pool)
-    |> Jsont.Object.mem "minimum_monitor_interval"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.minimum_monitor_interval)
-    |> Jsont.Object.mem "monitors"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.monitors)
-    |> Jsont.Object.mem "origins"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.mem "pools"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.pools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result"
+           (fun
+             load_balancers
+             max_origins_per_pool
+             minimum_monitor_interval
+             monitors
+             origins
+             pools
+           ->
+             {
+               load_balancers;
+               max_origins_per_pool;
+               minimum_monitor_interval;
+               monitors;
+               origins;
+               pools;
+             })
+        |> Jsont.Object.mem "load_balancers"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.load_balancers)
+        |> Jsont.Object.mem "max_origins_per_pool"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.max_origins_per_pool)
+        |> Jsont.Object.mem "minimum_monitor_interval"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.minimum_monitor_interval)
+        |> Jsont.Object.mem "monitors"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.monitors)
+        |> Jsont.Object.mem "origins"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.origins)
+        |> Jsont.Object.mem "pools"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.pools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~load_balancers ~max_origins_per_pool ~minimum_monitor_interval
       ~monitors ~origins ~pools () =

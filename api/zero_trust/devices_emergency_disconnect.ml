@@ -6,16 +6,18 @@ module Global_warp_override = struct
   type t = { disconnect : bool option; timestamp : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Global_warp_override" (fun disconnect timestamp ->
-        { disconnect; timestamp })
-    |> Jsont.Object.mem "disconnect" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disconnect)
-    |> Jsont.Object.mem "timestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Global_warp_override"
+           (fun disconnect timestamp -> { disconnect; timestamp })
+        |> Jsont.Object.mem "disconnect" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disconnect)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disconnect ?timestamp () = { disconnect; timestamp }
 end
@@ -24,15 +26,17 @@ module Global_warp_override_request = struct
   type t = { disconnect : bool; justification : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Global_warp_override_request"
-      (fun disconnect justification -> { disconnect; justification })
-    |> Jsont.Object.mem "disconnect"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disconnect)
-    |> Jsont.Object.mem "justification" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.justification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Global_warp_override_request"
+           (fun disconnect justification -> { disconnect; justification })
+        |> Jsont.Object.mem "disconnect"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disconnect)
+        |> Jsont.Object.mem "justification" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.justification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~disconnect ?justification () = { disconnect; justification }
 end

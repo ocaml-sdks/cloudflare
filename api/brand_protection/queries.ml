@@ -6,14 +6,17 @@ module Query_string_matches_item = struct
   type t = { max_edit_distance : float option; pattern : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_string_matches_item"
-      (fun max_edit_distance pattern -> { max_edit_distance; pattern })
-    |> Jsont.Object.mem "max_edit_distance" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_edit_distance)
-    |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query_string_matches_item"
+           (fun max_edit_distance pattern -> { max_edit_distance; pattern })
+        |> Jsont.Object.mem "max_edit_distance" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_edit_distance)
+        |> Jsont.Object.mem "pattern"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pattern)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_edit_distance ~pattern () = { max_edit_distance; pattern }
 end
@@ -28,28 +31,30 @@ module Query = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query"
-      (fun max_time min_time scan string_matches tag ->
-        { max_time; min_time; scan; string_matches; tag })
-    |> Jsont.Object.mem "max_time"
-         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_time)
-    |> Jsont.Object.mem "min_time"
-         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_time)
-    |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scan)
-    |> Jsont.Object.mem "string_matches"
-         (Jsont.option (Jsont.list Query_string_matches_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.string_matches)
-    |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query"
+           (fun max_time min_time scan string_matches tag ->
+             { max_time; min_time; scan; string_matches; tag })
+        |> Jsont.Object.mem "max_time"
+             (Cloudflare_runtime.nullable Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_time)
+        |> Jsont.Object.mem "min_time"
+             (Cloudflare_runtime.nullable Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_time)
+        |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scan)
+        |> Jsont.Object.mem "string_matches"
+             (Jsont.option (Jsont.list Query_string_matches_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.string_matches)
+        |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_time ?min_time ?scan ?string_matches ?tag () =
     {
@@ -65,14 +70,17 @@ module Edit_body_string_matches_item = struct
   type t = { max_edit_distance : float option; pattern : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body_string_matches_item"
-      (fun max_edit_distance pattern -> { max_edit_distance; pattern })
-    |> Jsont.Object.mem "max_edit_distance" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_edit_distance)
-    |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body_string_matches_item"
+           (fun max_edit_distance pattern -> { max_edit_distance; pattern })
+        |> Jsont.Object.mem "max_edit_distance" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_edit_distance)
+        |> Jsont.Object.mem "pattern"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pattern)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_edit_distance ~pattern () = { max_edit_distance; pattern }
 end
@@ -86,22 +94,24 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun id scan string_matches tag ->
-        { id; scan; string_matches; tag })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scan)
-    |> Jsont.Object.mem "string_matches"
-         (Jsont.option (Jsont.list Edit_body_string_matches_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.string_matches)
-    |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun id scan string_matches tag ->
+             { id; scan; string_matches; tag })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scan)
+        |> Jsont.Object.mem "string_matches"
+             (Jsont.option (Jsont.list Edit_body_string_matches_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.string_matches)
+        |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?scan ?string_matches ?tag () = { id; scan; string_matches; tag }
 end
@@ -110,12 +120,14 @@ module Query_bulk = struct
   type t = { queries : Jsont.json Cloudflare_runtime.String_map.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_bulk" (fun queries -> { queries })
-    |> Jsont.Object.mem "queries"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queries)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query_bulk" (fun queries -> { queries })
+        |> Jsont.Object.mem "queries"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queries)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?queries () = { queries }
 end
@@ -124,11 +136,15 @@ module Get_result_1_item_parameters_string_matches_item = struct
   type t = { pattern : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_1_item_parameters_string_matches_item"
-      (fun pattern -> { pattern })
-    |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_result_1_item_parameters_string_matches_item"
+           (fun pattern -> { pattern })
+        |> Jsont.Object.mem "pattern"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pattern)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pattern () = { pattern }
 end
@@ -141,21 +157,24 @@ module Get_result_1_item_parameters = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_1_item_parameters"
-      (fun max_time min_time string_matches ->
-        { max_time; min_time; string_matches })
-    |> Jsont.Object.mem "max_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_time)
-    |> Jsont.Object.mem "min_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_time)
-    |> Jsont.Object.mem "string_matches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_1_item_parameters_string_matches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.string_matches)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_1_item_parameters"
+           (fun max_time min_time string_matches ->
+             { max_time; min_time; string_matches })
+        |> Jsont.Object.mem "max_time" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_time)
+        |> Jsont.Object.mem "min_time" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_time)
+        |> Jsont.Object.mem "string_matches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Get_result_1_item_parameters_string_matches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.string_matches)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_time ?min_time ~string_matches () =
     { max_time; min_time; string_matches }
@@ -172,23 +191,28 @@ module Get_result_1_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_1_item"
-      (fun created parameters query_id query_tag scan updated ->
-        { created; parameters; query_id; query_tag; scan; updated })
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Get_result_1_item_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "query_tag" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.query_tag)
-    |> Jsont.Object.mem "scan" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.scan)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_1_item"
+           (fun created parameters query_id query_tag scan updated ->
+             { created; parameters; query_id; query_tag; scan; updated })
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option Get_result_1_item_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.mem "query_tag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.query_tag)
+        |> Jsont.Object.mem "scan" (Cloudflare_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.scan)
+        |> Jsont.Object.mem "updated"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created ?parameters ~query_id ~query_tag ~scan ~updated () =
     { created; parameters; query_id; query_tag; scan; updated }
@@ -201,60 +225,66 @@ module Get_result = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Get_result_1_item.jsont) (fun x -> List x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "created";
-                   "parameters";
-                   "query_id";
-                   "query_tag";
-                   "scan";
-                   "updated";
-                 ],
-                 [
-                   "query_id";
-                   "query_tag";
-                   "scan";
-                   "parameters";
-                   "created";
-                   "updated";
-                 ] ))
-            Get_result_1_item.jsont
-            (fun x -> With_created x);
-        ]
-    in
-    let enc = function
-      | List x ->
-          Cloudflare_runtime.Untagged.encode
-            (Jsont.list Get_result_1_item.jsont)
-            x
-      | With_created x ->
-          Cloudflare_runtime.Untagged.encode Get_result_1_item.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Get_result" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array
+                 (Jsont.list Get_result_1_item.jsont) (fun x -> List x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "created";
+                        "parameters";
+                        "query_id";
+                        "query_tag";
+                        "scan";
+                        "updated";
+                      ],
+                      [
+                        "query_id";
+                        "query_tag";
+                        "scan";
+                        "parameters";
+                        "created";
+                        "updated";
+                      ] ))
+                 Get_result_1_item.jsont
+                 (fun x -> With_created x);
+             ]
+         in
+         let enc = function
+           | List x ->
+               Cloudflare_runtime.Untagged.encode
+                 (Jsont.list Get_result_1_item.jsont)
+                 x
+           | With_created x ->
+               Cloudflare_runtime.Untagged.encode Get_result_1_item.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Get_result" ~dec ~enc Jsont.json))
 end
 
 module Dismiss_result = struct
   type t = { dismissed : bool; domain_id : int; query_id : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dismiss_result" (fun dismissed domain_id query_id ->
-        { dismissed; domain_id; query_id })
-    |> Jsont.Object.mem "dismissed"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.dismissed)
-    |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.domain_id)
-    |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dismiss_result"
+           (fun dismissed domain_id query_id ->
+             { dismissed; domain_id; query_id })
+        |> Jsont.Object.mem "dismissed"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.dismissed)
+        |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.domain_id)
+        |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dismissed ~domain_id ~query_id () =
     { dismissed; domain_id; query_id }

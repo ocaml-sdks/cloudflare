@@ -22,88 +22,90 @@ module Account_billing_history = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_billing_history"
-      (fun
-        action
-        amount
-        amount_to_pay
-        currency
-        description
-        external_invoice_id
-        hosted_invoice_url
-        id
-        invoice_id
-        occurred_at
-        receipt_id
-        source
-        source_invoice_id
-        status
-        type_
-      ->
-        {
-          action;
-          amount;
-          amount_to_pay;
-          currency;
-          description;
-          external_invoice_id;
-          hosted_invoice_url;
-          id;
-          invoice_id;
-          occurred_at;
-          receipt_id;
-          source;
-          source_invoice_id;
-          status;
-          type_;
-        })
-    |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "amount" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "amount_to_pay" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.amount_to_pay)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "external_invoice_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_invoice_id)
-    |> Jsont.Object.mem "hosted_invoice_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hosted_invoice_url)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "invoice_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.invoice_id)
-    |> Jsont.Object.mem "occurred_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.occurred_at)
-    |> Jsont.Object.mem "receipt_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.receipt_id)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "source_invoice_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_invoice_id)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_billing_history"
+           (fun
+             action
+             amount
+             amount_to_pay
+             currency
+             description
+             external_invoice_id
+             hosted_invoice_url
+             id
+             invoice_id
+             occurred_at
+             receipt_id
+             source
+             source_invoice_id
+             status
+             type_
+           ->
+             {
+               action;
+               amount;
+               amount_to_pay;
+               currency;
+               description;
+               external_invoice_id;
+               hosted_invoice_url;
+               id;
+               invoice_id;
+               occurred_at;
+               receipt_id;
+               source;
+               source_invoice_id;
+               status;
+               type_;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "amount" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "amount_to_pay" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.amount_to_pay)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "external_invoice_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_invoice_id)
+        |> Jsont.Object.mem "hosted_invoice_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hosted_invoice_url)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "invoice_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.invoice_id)
+        |> Jsont.Object.mem "occurred_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.occurred_at)
+        |> Jsont.Object.mem "receipt_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.receipt_id)
+        |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "source_invoice_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_invoice_id)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?action ?amount ?amount_to_pay ?currency ?description
       ?external_invoice_id ?hosted_invoice_url ?id ?invoice_id ?occurred_at
@@ -136,23 +138,25 @@ module Bad_debt_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bad_debt_info"
-      (fun already_paid bad_debt_status invoices total_debt_amount ->
-        { already_paid; bad_debt_status; invoices; total_debt_amount })
-    |> Jsont.Object.mem "already_paid" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.already_paid)
-    |> Jsont.Object.mem "bad_debt_status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bad_debt_status)
-    |> Jsont.Object.mem "invoices"
-         (Jsont.option (Jsont.list Account_billing_history.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.invoices)
-    |> Jsont.Object.mem "total_debt_amount" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_debt_amount)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bad_debt_info"
+           (fun already_paid bad_debt_status invoices total_debt_amount ->
+             { already_paid; bad_debt_status; invoices; total_debt_amount })
+        |> Jsont.Object.mem "already_paid" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.already_paid)
+        |> Jsont.Object.mem "bad_debt_status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bad_debt_status)
+        |> Jsont.Object.mem "invoices"
+             (Jsont.option (Jsont.list Account_billing_history.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.invoices)
+        |> Jsont.Object.mem "total_debt_amount" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_debt_amount)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?already_paid ?bad_debt_status ?invoices ?total_debt_amount () =
     { already_paid; bad_debt_status; invoices; total_debt_amount }
@@ -173,67 +177,70 @@ module Get_credits_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_credits_result"
-      (fun
-        confirmed_balance_cents
-        currency
-        days_remaining
-        eligible
-        has_record
-        original_amount_cents
-        percent_consumed
-        projected_depletion_date
-        valid_from
-        valid_to
-      ->
-        {
-          confirmed_balance_cents;
-          currency;
-          days_remaining;
-          eligible;
-          has_record;
-          original_amount_cents;
-          percent_consumed;
-          projected_depletion_date;
-          valid_from;
-          valid_to;
-        })
-    |> Jsont.Object.mem "confirmed_balance_cents"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confirmed_balance_cents)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "days_remaining" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.days_remaining)
-    |> Jsont.Object.mem "eligible" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eligible)
-    |> Jsont.Object.mem "has_record" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_record)
-    |> Jsont.Object.mem "original_amount_cents"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.original_amount_cents)
-    |> Jsont.Object.mem "percent_consumed" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.percent_consumed)
-    |> Jsont.Object.mem "projected_depletion_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.projected_depletion_date)
-    |> Jsont.Object.mem "valid_from"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.valid_from)
-    |> Jsont.Object.mem "valid_to"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.valid_to)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_credits_result"
+           (fun
+             confirmed_balance_cents
+             currency
+             days_remaining
+             eligible
+             has_record
+             original_amount_cents
+             percent_consumed
+             projected_depletion_date
+             valid_from
+             valid_to
+           ->
+             {
+               confirmed_balance_cents;
+               currency;
+               days_remaining;
+               eligible;
+               has_record;
+               original_amount_cents;
+               percent_consumed;
+               projected_depletion_date;
+               valid_from;
+               valid_to;
+             })
+        |> Jsont.Object.mem "confirmed_balance_cents"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confirmed_balance_cents)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "days_remaining"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.days_remaining)
+        |> Jsont.Object.mem "eligible" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eligible)
+        |> Jsont.Object.mem "has_record" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_record)
+        |> Jsont.Object.mem "original_amount_cents"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.original_amount_cents)
+        |> Jsont.Object.mem "percent_consumed" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.percent_consumed)
+        |> Jsont.Object.mem "projected_depletion_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.projected_depletion_date)
+        |> Jsont.Object.mem "valid_from"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.valid_from)
+        |> Jsont.Object.mem "valid_to"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.valid_to)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?confirmed_balance_cents ?currency ?days_remaining ?eligible
       ?has_record ?original_amount_cents ?percent_consumed
@@ -256,13 +263,15 @@ module Get_unpaid_invoices_result = struct
   type t = { invoices : Account_billing_history.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_unpaid_invoices_result" (fun invoices ->
-        { invoices })
-    |> Jsont.Object.mem "invoices"
-         (Jsont.option (Jsont.list Account_billing_history.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.invoices)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_unpaid_invoices_result" (fun invoices ->
+             { invoices })
+        |> Jsont.Object.mem "invoices"
+             (Jsont.option (Jsont.list Account_billing_history.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.invoices)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?invoices () = { invoices }
 end
@@ -271,12 +280,14 @@ module Create_setup_intent_result = struct
   type t = { client_secret : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_setup_intent_result" (fun client_secret ->
-        { client_secret })
-    |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_setup_intent_result"
+           (fun client_secret -> { client_secret })
+        |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_secret () = { client_secret }
 end
@@ -285,11 +296,14 @@ module Toggle_pdf_invoices_body = struct
   type t = { toggle : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Toggle_pdf_invoices_body" (fun toggle -> { toggle })
-    |> Jsont.Object.mem "toggle" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.toggle)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Toggle_pdf_invoices_body" (fun toggle ->
+             { toggle })
+        |> Jsont.Object.mem "toggle" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.toggle)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?toggle () = { toggle }
 end
@@ -298,22 +312,26 @@ module Toggle_pdf_invoices_result = struct
   type t = Json of Jsont.json | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Toggle_pdf_invoices_result" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+                   Json x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Toggle_pdf_invoices_result" ~dec ~enc Jsont.json))
 end
 
 module Pay_invoice_body = struct
@@ -324,19 +342,21 @@ module Pay_invoice_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pay_invoice_body"
-      (fun invoice_id payment_method_id validate_payment_method ->
-        { invoice_id; payment_method_id; validate_payment_method })
-    |> Jsont.Object.mem "invoice_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.invoice_id)
-    |> Jsont.Object.mem "payment_method_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payment_method_id)
-    |> Jsont.Object.mem "validate_payment_method" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validate_payment_method)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pay_invoice_body"
+           (fun invoice_id payment_method_id validate_payment_method ->
+             { invoice_id; payment_method_id; validate_payment_method })
+        |> Jsont.Object.mem "invoice_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.invoice_id)
+        |> Jsont.Object.mem "payment_method_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payment_method_id)
+        |> Jsont.Object.mem "validate_payment_method" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validate_payment_method)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?invoice_id ?payment_method_id ?validate_payment_method () =
     { invoice_id; payment_method_id; validate_payment_method }

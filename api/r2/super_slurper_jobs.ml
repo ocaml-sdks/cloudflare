@@ -6,12 +6,14 @@ module Job_response_source_S3 = struct
   type t = { endpoint : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_response_source_S3" (fun endpoint ->
-        { endpoint })
-    |> Jsont.Object.mem "endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_response_source_S3" (fun endpoint ->
+             { endpoint })
+        |> Jsont.Object.mem "endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?endpoint () = { endpoint }
 end
@@ -34,19 +36,24 @@ module Jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Jurisdiction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Jurisdiction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Job_response_source_R2 = struct
   type t = { jurisdiction : Jurisdiction.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_response_source_R2" (fun jurisdiction ->
-        { jurisdiction })
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_response_source_R2" (fun jurisdiction ->
+             { jurisdiction })
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?jurisdiction () = { jurisdiction }
 end
@@ -66,57 +73,66 @@ module Job_response_source = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"vendor" in
-    let known = [ "s3"; "gcs"; "r2" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_S3 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "s3")
-        Job_response_source_S3.jsont ~dec:(fun x -> S3 x)
-    in
-    let case_Gcs =
-      Jsont.Object.Case.map (Stdlib.Option.Some "gcs")
-        (Jsont.Object.map ~kind:"gcs" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Gcs)
-    in
-    let case_R2 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "r2")
-        Job_response_source_R2.jsont ~dec:(fun x -> R2 x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Job_response_source"
-      (fun bucket keys path_prefix vendor ->
-        { bucket; keys; path_prefix; vendor })
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "keys"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.mem "pathPrefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path_prefix)
-    |> Jsont.Object.case_mem "vendor"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.vendor)
-         ~enc_case:(function
-           | S3 x -> Jsont.Object.Case.value case_S3 x
-           | Gcs -> Jsont.Object.Case.value case_Gcs ()
-           | R2 x -> Jsont.Object.Case.value case_R2 x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_S3; make case_Gcs; make case_R2; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"vendor" in
+         let known = [ "s3"; "gcs"; "r2" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_S3 =
+           Jsont.Object.Case.map (Stdlib.Option.Some "s3")
+             (object_codec Job_response_source_S3.jsont) ~dec:(fun x -> S3 x)
+         in
+         let case_Gcs =
+           Jsont.Object.Case.map (Stdlib.Option.Some "gcs")
+             (Jsont.Object.map ~kind:"gcs" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Gcs)
+         in
+         let case_R2 =
+           Jsont.Object.Case.map (Stdlib.Option.Some "r2")
+             (object_codec Job_response_source_R2.jsont) ~dec:(fun x -> R2 x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Job_response_source"
+           (fun bucket keys path_prefix vendor ->
+             { bucket; keys; path_prefix; vendor })
+         |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.bucket)
+         |> Jsont.Object.mem "keys"
+              (Jsont.option (Jsont.list Jsont.string))
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.keys)
+         |> Jsont.Object.mem "pathPrefix" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.path_prefix)
+         |> Jsont.Object.case_mem "vendor"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.vendor)
+              ~enc_case:(function
+                | S3 x -> Jsont.Object.Case.value case_S3 x
+                | Gcs -> Jsont.Object.Case.value case_Gcs ()
+                | R2 x -> Jsont.Object.Case.value case_R2 x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_S3; make case_Gcs; make case_R2; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ?bucket ?keys ?path_prefix ~vendor () =
     { bucket; keys; path_prefix; vendor }
@@ -140,7 +156,9 @@ module Job_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Job_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Job_status" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Job_response_target = struct
@@ -151,18 +169,20 @@ module Job_response_target = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_response_target"
-      (fun bucket jurisdiction vendor -> { bucket; jurisdiction; vendor })
-    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "vendor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vendor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_response_target"
+           (fun bucket jurisdiction vendor -> { bucket; jurisdiction; vendor })
+        |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "vendor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vendor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket ?jurisdiction ?vendor () = { bucket; jurisdiction; vendor }
 end
@@ -179,31 +199,33 @@ module Job_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_response"
-      (fun created_at finished_at id overwrite source status target ->
-        { created_at; finished_at; id; overwrite; source; status; target })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "finishedAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.finished_at)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "overwrite" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.overwrite)
-    |> Jsont.Object.mem "source" (Jsont.option Job_response_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "status" (Jsont.option Job_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "target" (Jsont.option Job_response_target.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_response"
+           (fun created_at finished_at id overwrite source status target ->
+             { created_at; finished_at; id; overwrite; source; status; target })
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "finishedAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.finished_at)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "overwrite" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overwrite)
+        |> Jsont.Object.mem "source" (Jsont.option Job_response_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "status" (Jsont.option Job_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "target" (Jsont.option Job_response_target.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?finished_at ?id ?overwrite ?source ?status ?target () =
     { created_at; finished_at; id; overwrite; source; status; target }
@@ -213,16 +235,18 @@ module S3_like_creds_schema = struct
   type t = { access_key_id : string; secret_access_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"S3_like_creds_schema"
-      (fun access_key_id secret_access_key ->
-        { access_key_id; secret_access_key })
-    |> Jsont.Object.mem "accessKeyId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_key_id)
-    |> Jsont.Object.mem "secretAccessKey"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.secret_access_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"S3_like_creds_schema"
+           (fun access_key_id secret_access_key ->
+             { access_key_id; secret_access_key })
+        |> Jsont.Object.mem "accessKeyId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.access_key_id)
+        |> Jsont.Object.mem "secretAccessKey"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.secret_access_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~access_key_id ~secret_access_key () =
     { access_key_id; secret_access_key }
@@ -236,17 +260,20 @@ module S3_source_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"S3_source_schema" (fun endpoint region secret ->
-        { endpoint; region; secret })
-    |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "region" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
-        r.secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"S3_source_schema"
+           (fun endpoint region secret -> { endpoint; region; secret })
+        |> Jsont.Object.mem "endpoint"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "region" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?endpoint ?region ~secret () =
     {
@@ -260,15 +287,17 @@ module Gcs_like_creds_schema = struct
   type t = { client_email : string; private_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gcs_like_creds_schema"
-      (fun client_email private_key -> { client_email; private_key })
-    |> Jsont.Object.mem "clientEmail"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.client_email)
-    |> Jsont.Object.mem "privateKey"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.private_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gcs_like_creds_schema"
+           (fun client_email private_key -> { client_email; private_key })
+        |> Jsont.Object.mem "clientEmail"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_email)
+        |> Jsont.Object.mem "privateKey"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.private_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~client_email ~private_key () = { client_email; private_key }
 end
@@ -277,10 +306,12 @@ module Gcs_source_schema = struct
   type t = { secret : Gcs_like_creds_schema.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Gcs_source_schema" (fun secret -> { secret })
-    |> Jsont.Object.mem "secret" Gcs_like_creds_schema.jsont
-         ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Gcs_source_schema" (fun secret -> { secret })
+        |> Jsont.Object.mem "secret" Gcs_like_creds_schema.jsont
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~secret () = { secret }
 end
@@ -292,15 +323,17 @@ module R2_source_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_source_schema" (fun jurisdiction secret ->
-        { jurisdiction; secret })
-    |> Jsont.Object.mem "jurisdiction"
-         (Cloudflare_runtime.nullable Jurisdiction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
-        r.secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_source_schema" (fun jurisdiction secret ->
+             { jurisdiction; secret })
+        |> Jsont.Object.mem "jurisdiction"
+             (Cloudflare_runtime.nullable Jurisdiction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?jurisdiction ~secret () =
     { jurisdiction = Stdlib.Option.map Stdlib.Option.some jurisdiction; secret }
@@ -321,54 +354,65 @@ module Source_job_schema = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"vendor" in
-    let known = [ "s3"; "gcs"; "r2" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_S3 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "s3") S3_source_schema.jsont
-        ~dec:(fun x -> S3 x)
-    in
-    let case_Gcs =
-      Jsont.Object.Case.map (Stdlib.Option.Some "gcs") Gcs_source_schema.jsont
-        ~dec:(fun x -> Gcs x)
-    in
-    let case_R2 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "r2") R2_source_schema.jsont
-        ~dec:(fun x -> R2 x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Source_job_schema"
-      (fun bucket keys path_prefix vendor ->
-        { bucket; keys; path_prefix; vendor })
-    |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "keys"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.mem "pathPrefix" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path_prefix)
-    |> Jsont.Object.case_mem "vendor"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.vendor)
-         ~enc_case:(function
-           | S3 x -> Jsont.Object.Case.value case_S3 x
-           | Gcs x -> Jsont.Object.Case.value case_Gcs x
-           | R2 x -> Jsont.Object.Case.value case_R2 x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_S3; make case_Gcs; make case_R2; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"vendor" in
+         let known = [ "s3"; "gcs"; "r2" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_S3 =
+           Jsont.Object.Case.map (Stdlib.Option.Some "s3")
+             (object_codec S3_source_schema.jsont) ~dec:(fun x -> S3 x)
+         in
+         let case_Gcs =
+           Jsont.Object.Case.map (Stdlib.Option.Some "gcs")
+             (object_codec Gcs_source_schema.jsont) ~dec:(fun x -> Gcs x)
+         in
+         let case_R2 =
+           Jsont.Object.Case.map (Stdlib.Option.Some "r2")
+             (object_codec R2_source_schema.jsont) ~dec:(fun x -> R2 x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Source_job_schema"
+           (fun bucket keys path_prefix vendor ->
+             { bucket; keys; path_prefix; vendor })
+         |> Jsont.Object.mem "bucket"
+              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.bucket)
+         |> Jsont.Object.mem "keys"
+              (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.keys)
+         |> Jsont.Object.mem "pathPrefix"
+              (Cloudflare_runtime.nullable Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.path_prefix)
+         |> Jsont.Object.case_mem "vendor"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.vendor)
+              ~enc_case:(function
+                | S3 x -> Jsont.Object.Case.value case_S3 x
+                | Gcs x -> Jsont.Object.Case.value case_Gcs x
+                | R2 x -> Jsont.Object.Case.value case_R2 x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_S3; make case_Gcs; make case_R2; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~bucket ?keys ?path_prefix ~vendor () =
     {
@@ -388,20 +432,24 @@ module R2_target_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_target_schema"
-      (fun bucket jurisdiction secret vendor ->
-        { bucket; jurisdiction; secret; vendor })
-    |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "jurisdiction"
-         (Cloudflare_runtime.nullable Jurisdiction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
-        r.secret)
-    |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_target_schema"
+           (fun bucket jurisdiction secret vendor ->
+             { bucket; jurisdiction; secret; vendor })
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "jurisdiction"
+             (Cloudflare_runtime.nullable Jurisdiction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "vendor"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.vendor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bucket ?jurisdiction ~secret () =
     {
@@ -420,18 +468,20 @@ module Create_job_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_job_request" (fun overwrite source target ->
-        { overwrite; source; target })
-    |> Jsont.Object.mem "overwrite" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.overwrite)
-    |> Jsont.Object.mem "source" (Jsont.option Source_job_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "target" (Jsont.option R2_target_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_job_request"
+           (fun overwrite source target -> { overwrite; source; target })
+        |> Jsont.Object.mem "overwrite" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overwrite)
+        |> Jsont.Object.mem "source" (Jsont.option Source_job_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "target" (Jsont.option R2_target_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?overwrite ?source ?target () = { overwrite; source; target }
 end
@@ -440,11 +490,13 @@ module Create_result = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -461,47 +513,49 @@ module Job_progress_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_progress_response"
-      (fun
-        created_at
-        failed_objects
-        id
-        objects
-        skipped_objects
-        status
-        transferred_objects
-      ->
-        {
-          created_at;
-          failed_objects;
-          id;
-          objects;
-          skipped_objects;
-          status;
-          transferred_objects;
-        })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "failedObjects" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failed_objects)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "objects" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.objects)
-    |> Jsont.Object.mem "skippedObjects" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skipped_objects)
-    |> Jsont.Object.mem "status" (Jsont.option Job_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "transferredObjects" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transferred_objects)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_progress_response"
+           (fun
+             created_at
+             failed_objects
+             id
+             objects
+             skipped_objects
+             status
+             transferred_objects
+           ->
+             {
+               created_at;
+               failed_objects;
+               id;
+               objects;
+               skipped_objects;
+               status;
+               transferred_objects;
+             })
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "failedObjects" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failed_objects)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "objects" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.objects)
+        |> Jsont.Object.mem "skippedObjects" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skipped_objects)
+        |> Jsont.Object.mem "status" (Jsont.option Job_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "transferredObjects" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transferred_objects)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?failed_objects ?id ?objects ?skipped_objects ?status
       ?transferred_objects () =

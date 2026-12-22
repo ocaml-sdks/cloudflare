@@ -12,35 +12,39 @@ module Mitigation_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mitigation_summary"
-      (fun
-        accepted_url_count
-        active_count
-        external_host_notified
-        in_review_count
-        pending_count
-      ->
-        {
-          accepted_url_count;
-          active_count;
-          external_host_notified;
-          in_review_count;
-          pending_count;
-        })
-    |> Jsont.Object.mem "accepted_url_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.accepted_url_count)
-    |> Jsont.Object.mem "active_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.active_count)
-    |> Jsont.Object.mem "external_host_notified"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.external_host_notified)
-    |> Jsont.Object.mem "in_review_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.in_review_count)
-    |> Jsont.Object.mem "pending_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.pending_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mitigation_summary"
+           (fun
+             accepted_url_count
+             active_count
+             external_host_notified
+             in_review_count
+             pending_count
+           ->
+             {
+               accepted_url_count;
+               active_count;
+               external_host_notified;
+               in_review_count;
+               pending_count;
+             })
+        |> Jsont.Object.mem "accepted_url_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.accepted_url_count)
+        |> Jsont.Object.mem "active_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.active_count)
+        |> Jsont.Object.mem "external_host_notified"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.external_host_notified)
+        |> Jsont.Object.mem "in_review_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.in_review_count)
+        |> Jsont.Object.mem "pending_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.pending_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accepted_url_count ~active_count ~external_host_notified
       ~in_review_count ~pending_count () =
@@ -67,7 +71,10 @@ module Report_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Report_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Report_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Submitter_details = struct
@@ -79,21 +86,24 @@ module Submitter_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Submitter_details"
-      (fun company email name telephone -> { company; email; name; telephone })
-    |> Jsont.Object.mem "company" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.company)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "telephone" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.telephone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Submitter_details"
+           (fun company email name telephone ->
+             { company; email; name; telephone })
+        |> Jsont.Object.mem "company" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.company)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "telephone" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.telephone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?company ?email ?name ?telephone () =
     { company; email; name; telephone }
@@ -137,7 +147,10 @@ module Report_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Report_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Report_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Abuse_report = struct
@@ -156,61 +169,65 @@ module Abuse_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Abuse_report"
-      (fun
-        cdate
-        domain
-        has_pending_notice
-        id
-        justification
-        mitigation_summary
-        original_work
-        status
-        submitter
-        type_
-        urls
-      ->
-        {
-          cdate;
-          domain;
-          has_pending_notice;
-          id;
-          justification;
-          mitigation_summary;
-          original_work;
-          status;
-          submitter;
-          type_;
-          urls;
-        })
-    |> Jsont.Object.mem "cdate" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cdate)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "has_pending_notice" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_pending_notice)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "justification" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.justification)
-    |> Jsont.Object.mem "mitigation_summary" Mitigation_summary.jsont
-         ~enc:(fun (r : t) -> r.mitigation_summary)
-    |> Jsont.Object.mem "original_work" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.original_work)
-    |> Jsont.Object.mem "status" Report_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "submitter" (Jsont.option Submitter_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submitter)
-    |> Jsont.Object.mem "type" Report_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "urls"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.urls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Abuse_report"
+           (fun
+             cdate
+             domain
+             has_pending_notice
+             id
+             justification
+             mitigation_summary
+             original_work
+             status
+             submitter
+             type_
+             urls
+           ->
+             {
+               cdate;
+               domain;
+               has_pending_notice;
+               id;
+               justification;
+               mitigation_summary;
+               original_work;
+               status;
+               submitter;
+               type_;
+               urls;
+             })
+        |> Jsont.Object.mem "cdate" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.cdate)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "has_pending_notice" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_pending_notice)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "justification" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.justification)
+        |> Jsont.Object.mem "mitigation_summary" Mitigation_summary.jsont
+             ~enc:(fun (r : t) -> r.mitigation_summary)
+        |> Jsont.Object.mem "original_work" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.original_work)
+        |> Jsont.Object.mem "status" Report_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.mem "submitter" (Jsont.option Submitter_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submitter)
+        |> Jsont.Object.mem "type" Report_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.mem "urls"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.urls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cdate ~domain ?has_pending_notice ~id ?justification
       ~mitigation_summary ?original_work ~status ?submitter ~type_ ?urls () =
@@ -233,12 +250,14 @@ module List_result = struct
   type t = { reports : Abuse_report.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun reports -> { reports })
-    |> Jsont.Object.mem "reports"
-         (Cloudflare_runtime.lenient [] (Jsont.list Abuse_report.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.reports)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun reports -> { reports })
+        |> Jsont.Object.mem "reports"
+             (Cloudflare_runtime.lenient [] (Jsont.list Abuse_report.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.reports)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reports () = { reports }
 end
@@ -269,8 +288,10 @@ module Mitigation_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Mitigation_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Mitigation_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Submitted_abuse_report_denial_reason = struct
@@ -323,8 +344,10 @@ module Submitted_abuse_report_denial_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Submitted_abuse_report_denial_reason" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Submitted_abuse_report_denial_reason" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Submitted_abuse_report_status = struct
@@ -343,8 +366,10 @@ module Submitted_abuse_report_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Submitted_abuse_report_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Submitted_abuse_report_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Submitted_abuse_report_list_item = struct
@@ -359,27 +384,32 @@ module Submitted_abuse_report_list_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Submitted_abuse_report_list_item"
-      (fun cdate denial_reason domain id status submitter type_ ->
-        { cdate; denial_reason; domain; id; status; submitter; type_ })
-    |> Jsont.Object.mem "cdate"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cdate)
-    |> Jsont.Object.mem "denial_reason"
-         (Jsont.option Submitted_abuse_report_denial_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.denial_reason)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "status" Submitted_abuse_report_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "submitter" (Jsont.option Submitter_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submitter)
-    |> Jsont.Object.mem "type" Report_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Submitted_abuse_report_list_item"
+           (fun cdate denial_reason domain id status submitter type_ ->
+             { cdate; denial_reason; domain; id; status; submitter; type_ })
+        |> Jsont.Object.mem "cdate"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cdate)
+        |> Jsont.Object.mem "denial_reason"
+             (Jsont.option Submitted_abuse_report_denial_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.denial_reason)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "status" Submitted_abuse_report_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "submitter" (Jsont.option Submitter_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submitter)
+        |> Jsont.Object.mem "type" Report_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cdate ?denial_reason ~domain ~id ~status ?submitter ~type_ () =
     { cdate; denial_reason; domain; id; status; submitter; type_ }
@@ -389,13 +419,16 @@ module List_submitted_result = struct
   type t = { reports : Submitted_abuse_report_list_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_submitted_result" (fun reports -> { reports })
-    |> Jsont.Object.mem "reports"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Submitted_abuse_report_list_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.reports)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_submitted_result" (fun reports ->
+             { reports })
+        |> Jsont.Object.mem "reports"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Submitted_abuse_report_list_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.reports)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reports () = { reports }
 end
@@ -414,8 +447,10 @@ module Registrar_who_is_fields_reg_who_request_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Registrar_who_is_fields_reg_who_request_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Registrar_who_is_fields_reg_who_request_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Registrar_who_is_fields_reg_who_requested_data_elements_item = struct
@@ -480,9 +515,11 @@ module Registrar_who_is_fields_reg_who_requested_data_elements_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Registrar_who_is_fields_reg_who_requested_data_elements_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Registrar_who_is_fields_reg_who_requested_data_elements_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Registrar_who_is_fields_reg_who_requestor_type = struct
@@ -501,8 +538,10 @@ module Registrar_who_is_fields_reg_who_requestor_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Registrar_who_is_fields_reg_who_requestor_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Registrar_who_is_fields_reg_who_requestor_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Registrar_who_is_fields = struct
@@ -519,53 +558,55 @@ module Registrar_who_is_fields = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Registrar_who_is_fields"
-      (fun
-        reg_who_authorization_statement
-        reg_who_good_faith_affirmation
-        reg_who_lawful_processing_agreement
-        reg_who_legal_basis
-        reg_who_request_type
-        reg_who_requested_data_elements
-        reg_who_requestor_type
-      ->
-        {
-          reg_who_authorization_statement;
-          reg_who_good_faith_affirmation;
-          reg_who_lawful_processing_agreement;
-          reg_who_legal_basis;
-          reg_who_request_type;
-          reg_who_requested_data_elements;
-          reg_who_requestor_type;
-        })
-    |> Jsont.Object.mem "reg_who_authorization_statement"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reg_who_authorization_statement)
-    |> Jsont.Object.mem "reg_who_good_faith_affirmation"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.reg_who_good_faith_affirmation)
-    |> Jsont.Object.mem "reg_who_lawful_processing_agreement"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.reg_who_lawful_processing_agreement)
-    |> Jsont.Object.mem "reg_who_legal_basis"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.reg_who_legal_basis)
-    |> Jsont.Object.mem "reg_who_request_type"
-         Registrar_who_is_fields_reg_who_request_type.jsont ~enc:(fun (r : t) ->
-           r.reg_who_request_type)
-    |> Jsont.Object.mem "reg_who_requested_data_elements"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Registrar_who_is_fields_reg_who_requested_data_elements_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.reg_who_requested_data_elements)
-    |> Jsont.Object.mem "reg_who_requestor_type"
-         (Jsont.option Registrar_who_is_fields_reg_who_requestor_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reg_who_requestor_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Registrar_who_is_fields"
+           (fun
+             reg_who_authorization_statement
+             reg_who_good_faith_affirmation
+             reg_who_lawful_processing_agreement
+             reg_who_legal_basis
+             reg_who_request_type
+             reg_who_requested_data_elements
+             reg_who_requestor_type
+           ->
+             {
+               reg_who_authorization_statement;
+               reg_who_good_faith_affirmation;
+               reg_who_lawful_processing_agreement;
+               reg_who_legal_basis;
+               reg_who_request_type;
+               reg_who_requested_data_elements;
+               reg_who_requestor_type;
+             })
+        |> Jsont.Object.mem "reg_who_authorization_statement"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reg_who_authorization_statement)
+        |> Jsont.Object.mem "reg_who_good_faith_affirmation"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.reg_who_good_faith_affirmation)
+        |> Jsont.Object.mem "reg_who_lawful_processing_agreement"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.reg_who_lawful_processing_agreement)
+        |> Jsont.Object.mem "reg_who_legal_basis"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reg_who_legal_basis)
+        |> Jsont.Object.mem "reg_who_request_type"
+             Registrar_who_is_fields_reg_who_request_type.jsont
+             ~enc:(fun (r : t) -> r.reg_who_request_type)
+        |> Jsont.Object.mem "reg_who_requested_data_elements"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Registrar_who_is_fields_reg_who_requested_data_elements_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.reg_who_requested_data_elements)
+        |> Jsont.Object.mem "reg_who_requestor_type"
+             (Jsont.option Registrar_who_is_fields_reg_who_requestor_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reg_who_requestor_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?reg_who_authorization_statement ~reg_who_good_faith_affirmation
       ~reg_who_lawful_processing_agreement ~reg_who_legal_basis
@@ -615,154 +656,160 @@ module Submitted_abuse_report_detail = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Submitted_abuse_report_detail"
-      (fun
-        cdate
-        denial_reason
-        domain
-        id
-        status
-        submitter
-        type_
-        agent_name
-        comments
-        court
-        destination_ips
-        dsa_attestation
-        host_notification
-        justification
-        ncmec_notification
-        ncsei_subject_representation
-        original_work
-        owner_notification
-        ports_protocols
-        reg_who_request
-        reported_country
-        reported_user_agent
-        source_ips
-        subtypes
-        title
-        udrp
-        urls
-        urs
-      ->
-        {
-          cdate;
-          denial_reason;
-          domain;
-          id;
-          status;
-          submitter;
-          type_;
-          agent_name;
-          comments;
-          court;
-          destination_ips;
-          dsa_attestation;
-          host_notification;
-          justification;
-          ncmec_notification;
-          ncsei_subject_representation;
-          original_work;
-          owner_notification;
-          ports_protocols;
-          reg_who_request;
-          reported_country;
-          reported_user_agent;
-          source_ips;
-          subtypes;
-          title;
-          udrp;
-          urls;
-          urs;
-        })
-    |> Jsont.Object.mem "cdate"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cdate)
-    |> Jsont.Object.mem "denial_reason"
-         (Jsont.option Submitted_abuse_report_denial_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.denial_reason)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "status" Submitted_abuse_report_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "submitter" (Jsont.option Submitter_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submitter)
-    |> Jsont.Object.mem "type" Report_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "agent_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.agent_name)
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "court" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.court)
-    |> Jsont.Object.mem "destination_ips"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_ips)
-    |> Jsont.Object.mem "dsa_attestation"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.dsa_attestation)
-    |> Jsont.Object.mem "host_notification" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.host_notification)
-    |> Jsont.Object.mem "justification" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.justification)
-    |> Jsont.Object.mem "ncmec_notification" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ncmec_notification)
-    |> Jsont.Object.mem "ncsei_subject_representation" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ncsei_subject_representation)
-    |> Jsont.Object.mem "original_work" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.original_work)
-    |> Jsont.Object.mem "owner_notification" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner_notification)
-    |> Jsont.Object.mem "ports_protocols"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ports_protocols)
-    |> Jsont.Object.mem "reg_who_request"
-         (Jsont.option Registrar_who_is_fields.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reg_who_request)
-    |> Jsont.Object.mem "reported_country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reported_country)
-    |> Jsont.Object.mem "reported_user_agent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reported_user_agent)
-    |> Jsont.Object.mem "source_ips"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_ips)
-    |> Jsont.Object.mem "subtypes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subtypes)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "udrp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.udrp)
-    |> Jsont.Object.mem "urls"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.urls)
-    |> Jsont.Object.mem "urs" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.urs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Submitted_abuse_report_detail"
+           (fun
+             cdate
+             denial_reason
+             domain
+             id
+             status
+             submitter
+             type_
+             agent_name
+             comments
+             court
+             destination_ips
+             dsa_attestation
+             host_notification
+             justification
+             ncmec_notification
+             ncsei_subject_representation
+             original_work
+             owner_notification
+             ports_protocols
+             reg_who_request
+             reported_country
+             reported_user_agent
+             source_ips
+             subtypes
+             title
+             udrp
+             urls
+             urs
+           ->
+             {
+               cdate;
+               denial_reason;
+               domain;
+               id;
+               status;
+               submitter;
+               type_;
+               agent_name;
+               comments;
+               court;
+               destination_ips;
+               dsa_attestation;
+               host_notification;
+               justification;
+               ncmec_notification;
+               ncsei_subject_representation;
+               original_work;
+               owner_notification;
+               ports_protocols;
+               reg_who_request;
+               reported_country;
+               reported_user_agent;
+               source_ips;
+               subtypes;
+               title;
+               udrp;
+               urls;
+               urs;
+             })
+        |> Jsont.Object.mem "cdate"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cdate)
+        |> Jsont.Object.mem "denial_reason"
+             (Jsont.option Submitted_abuse_report_denial_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.denial_reason)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "status" Submitted_abuse_report_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "submitter" (Jsont.option Submitter_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submitter)
+        |> Jsont.Object.mem "type" Report_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.mem "agent_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.agent_name)
+        |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comments)
+        |> Jsont.Object.mem "court" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.court)
+        |> Jsont.Object.mem "destination_ips"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_ips)
+        |> Jsont.Object.mem "dsa_attestation"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.dsa_attestation)
+        |> Jsont.Object.mem "host_notification" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.host_notification)
+        |> Jsont.Object.mem "justification" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.justification)
+        |> Jsont.Object.mem "ncmec_notification" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ncmec_notification)
+        |> Jsont.Object.mem "ncsei_subject_representation"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.ncsei_subject_representation)
+        |> Jsont.Object.mem "original_work" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.original_work)
+        |> Jsont.Object.mem "owner_notification" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner_notification)
+        |> Jsont.Object.mem "ports_protocols"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ports_protocols)
+        |> Jsont.Object.mem "reg_who_request"
+             (Jsont.option Registrar_who_is_fields.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reg_who_request)
+        |> Jsont.Object.mem "reported_country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reported_country)
+        |> Jsont.Object.mem "reported_user_agent" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reported_user_agent)
+        |> Jsont.Object.mem "source_ips"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_ips)
+        |> Jsont.Object.mem "subtypes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subtypes)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "udrp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.udrp)
+        |> Jsont.Object.mem "urls"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.urls)
+        |> Jsont.Object.mem "urs" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.urs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cdate ?denial_reason ~domain ~id ~status ?submitter ~type_
       ?agent_name ?comments ?court ?destination_ips ~dsa_attestation
@@ -817,56 +864,61 @@ module Dmca_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dmca_report"
-      (fun
-        address1
-        agent_name
-        agree
-        city
-        country
-        host_notification
-        original_work
-        owner_notification
-        signature
-        state
-      ->
-        {
-          address1;
-          agent_name;
-          agree;
-          city;
-          country;
-          host_notification;
-          original_work;
-          owner_notification;
-          signature;
-          state;
-        })
-    |> Jsont.Object.mem "address1" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.address1)
-    |> Jsont.Object.mem "agent_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.agent_name)
-    |> Jsont.Object.mem "agree" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.agree)
-    |> Jsont.Object.mem "city" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "country" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "host_notification"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.host_notification)
-    |> Jsont.Object.mem "original_work"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.original_work)
-    |> Jsont.Object.mem "owner_notification"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.owner_notification)
-    |> Jsont.Object.mem "signature" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.signature)
-    |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dmca_report"
+           (fun
+             address1
+             agent_name
+             agree
+             city
+             country
+             host_notification
+             original_work
+             owner_notification
+             signature
+             state
+           ->
+             {
+               address1;
+               agent_name;
+               agree;
+               city;
+               country;
+               host_notification;
+               original_work;
+               owner_notification;
+               signature;
+               state;
+             })
+        |> Jsont.Object.mem "address1"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.address1)
+        |> Jsont.Object.mem "agent_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.agent_name)
+        |> Jsont.Object.mem "agree" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.agree)
+        |> Jsont.Object.mem "city" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "country"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "host_notification"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.host_notification)
+        |> Jsont.Object.mem "original_work"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.original_work)
+        |> Jsont.Object.mem "owner_notification"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.owner_notification)
+        |> Jsont.Object.mem "signature"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.signature)
+        |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~address1 ~agent_name ~agree ~city ~country ~original_work ~signature
       ~state () =
@@ -895,42 +947,44 @@ module Trademark_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Trademark_report"
-      (fun
-        host_notification
-        justification
-        owner_notification
-        trademark_number
-        trademark_office
-        trademark_symbol
-      ->
-        {
-          host_notification;
-          justification;
-          owner_notification;
-          trademark_number;
-          trademark_office;
-          trademark_symbol;
-        })
-    |> Jsont.Object.mem "host_notification"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.host_notification)
-    |> Jsont.Object.mem "justification"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.justification)
-    |> Jsont.Object.mem "owner_notification"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.owner_notification)
-    |> Jsont.Object.mem "trademark_number"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.trademark_number)
-    |> Jsont.Object.mem "trademark_office"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.trademark_office)
-    |> Jsont.Object.mem "trademark_symbol"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.trademark_symbol)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Trademark_report"
+           (fun
+             host_notification
+             justification
+             owner_notification
+             trademark_number
+             trademark_office
+             trademark_symbol
+           ->
+             {
+               host_notification;
+               justification;
+               owner_notification;
+               trademark_number;
+               trademark_office;
+               trademark_symbol;
+             })
+        |> Jsont.Object.mem "host_notification"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.host_notification)
+        |> Jsont.Object.mem "justification"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.justification)
+        |> Jsont.Object.mem "owner_notification"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.owner_notification)
+        |> Jsont.Object.mem "trademark_number"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.trademark_number)
+        |> Jsont.Object.mem "trademark_office"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.trademark_office)
+        |> Jsont.Object.mem "trademark_symbol"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.trademark_symbol)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~justification ~trademark_number ~trademark_office ~trademark_symbol
       () =
@@ -958,8 +1012,10 @@ module Csam_report_host_notification = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Csam_report_host_notification" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Csam_report_host_notification" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module General_report = struct
@@ -973,40 +1029,44 @@ module General_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"General_report"
-      (fun
-        destination_ips
-        host_notification
-        justification
-        owner_notification
-        ports_protocols
-        source_ips
-      ->
-        {
-          destination_ips;
-          host_notification;
-          justification;
-          owner_notification;
-          ports_protocols;
-          source_ips;
-        })
-    |> Jsont.Object.mem "destination_ips" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.destination_ips)
-    |> Jsont.Object.mem "host_notification" Csam_report_host_notification.jsont
-         ~enc:(fun (r : t) -> r.host_notification)
-    |> Jsont.Object.mem "justification"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.justification)
-    |> Jsont.Object.mem "owner_notification" Csam_report_host_notification.jsont
-         ~enc:(fun (r : t) -> r.owner_notification)
-    |> Jsont.Object.mem "ports_protocols" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ports_protocols)
-    |> Jsont.Object.mem "source_ips" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_ips)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"General_report"
+           (fun
+             destination_ips
+             host_notification
+             justification
+             owner_notification
+             ports_protocols
+             source_ips
+           ->
+             {
+               destination_ips;
+               host_notification;
+               justification;
+               owner_notification;
+               ports_protocols;
+               source_ips;
+             })
+        |> Jsont.Object.mem "destination_ips" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.destination_ips)
+        |> Jsont.Object.mem "host_notification"
+             Csam_report_host_notification.jsont ~enc:(fun (r : t) ->
+               r.host_notification)
+        |> Jsont.Object.mem "justification"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.justification)
+        |> Jsont.Object.mem "owner_notification"
+             Csam_report_host_notification.jsont ~enc:(fun (r : t) ->
+               r.owner_notification)
+        |> Jsont.Object.mem "ports_protocols" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ports_protocols)
+        |> Jsont.Object.mem "source_ips" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_ips)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?destination_ips ~host_notification ~justification
       ~owner_notification ?ports_protocols ?source_ips () =
@@ -1029,20 +1089,30 @@ module Phishing_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Phishing_report"
-      (fun host_notification justification original_work owner_notification ->
-        { host_notification; justification; original_work; owner_notification })
-    |> Jsont.Object.mem "host_notification" Csam_report_host_notification.jsont
-         ~enc:(fun (r : t) -> r.host_notification)
-    |> Jsont.Object.mem "justification"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.justification)
-    |> Jsont.Object.mem "original_work" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.original_work)
-    |> Jsont.Object.mem "owner_notification" Csam_report_host_notification.jsont
-         ~enc:(fun (r : t) -> r.owner_notification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Phishing_report"
+           (fun
+             host_notification justification original_work owner_notification ->
+             {
+               host_notification;
+               justification;
+               original_work;
+               owner_notification;
+             })
+        |> Jsont.Object.mem "host_notification"
+             Csam_report_host_notification.jsont ~enc:(fun (r : t) ->
+               r.host_notification)
+        |> Jsont.Object.mem "justification"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.justification)
+        |> Jsont.Object.mem "original_work" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.original_work)
+        |> Jsont.Object.mem "owner_notification"
+             Csam_report_host_notification.jsont ~enc:(fun (r : t) ->
+               r.owner_notification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~host_notification ~justification ?original_work ~owner_notification
       () =
@@ -1063,8 +1133,10 @@ module Csam_report_ncmec_notification = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Csam_report_ncmec_notification" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Csam_report_ncmec_notification" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Csam_report_owner_notification = struct
@@ -1083,8 +1155,10 @@ module Csam_report_owner_notification = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Csam_report_owner_notification" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Csam_report_owner_notification" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Csam_report = struct
@@ -1097,36 +1171,39 @@ module Csam_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Csam_report"
-      (fun
-        country
-        host_notification
-        justification
-        ncmec_notification
-        owner_notification
-      ->
-        {
-          country;
-          host_notification;
-          justification;
-          ncmec_notification;
-          owner_notification;
-        })
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "host_notification" Csam_report_host_notification.jsont
-         ~enc:(fun (r : t) -> r.host_notification)
-    |> Jsont.Object.mem "justification"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.justification)
-    |> Jsont.Object.mem "ncmec_notification"
-         Csam_report_ncmec_notification.jsont ~enc:(fun (r : t) ->
-           r.ncmec_notification)
-    |> Jsont.Object.mem "owner_notification"
-         Csam_report_owner_notification.jsont ~enc:(fun (r : t) ->
-           r.owner_notification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Csam_report"
+           (fun
+             country
+             host_notification
+             justification
+             ncmec_notification
+             owner_notification
+           ->
+             {
+               country;
+               host_notification;
+               justification;
+               ncmec_notification;
+               owner_notification;
+             })
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "host_notification"
+             Csam_report_host_notification.jsont ~enc:(fun (r : t) ->
+               r.host_notification)
+        |> Jsont.Object.mem "justification"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.justification)
+        |> Jsont.Object.mem "ncmec_notification"
+             Csam_report_ncmec_notification.jsont ~enc:(fun (r : t) ->
+               r.ncmec_notification)
+        |> Jsont.Object.mem "owner_notification"
+             Csam_report_owner_notification.jsont ~enc:(fun (r : t) ->
+               r.owner_notification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?country ~host_notification ~justification ~ncmec_notification
       ~owner_notification () =
@@ -1147,17 +1224,21 @@ module Threat_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Threat_report"
-      (fun host_notification justification owner_notification ->
-        { host_notification; justification; owner_notification })
-    |> Jsont.Object.mem "host_notification" Csam_report_host_notification.jsont
-         ~enc:(fun (r : t) -> r.host_notification)
-    |> Jsont.Object.mem "justification"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.justification)
-    |> Jsont.Object.mem "owner_notification" Csam_report_host_notification.jsont
-         ~enc:(fun (r : t) -> r.owner_notification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Threat_report"
+           (fun host_notification justification owner_notification ->
+             { host_notification; justification; owner_notification })
+        |> Jsont.Object.mem "host_notification"
+             Csam_report_host_notification.jsont ~enc:(fun (r : t) ->
+               r.host_notification)
+        |> Jsont.Object.mem "justification"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.justification)
+        |> Jsont.Object.mem "owner_notification"
+             Csam_report_host_notification.jsont ~enc:(fun (r : t) ->
+               r.owner_notification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~host_notification ~justification ~owner_notification () =
     { host_notification; justification; owner_notification }
@@ -1170,17 +1251,19 @@ module Registrar_whois_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Registrar_whois_report"
-      (fun owner_notification reg_who_request ->
-        { owner_notification; reg_who_request })
-    |> Jsont.Object.mem "owner_notification"
-         Csam_report_owner_notification.jsont ~enc:(fun (r : t) ->
-           r.owner_notification)
-    |> Jsont.Object.mem "reg_who_request"
-         (Jsont.option Registrar_who_is_fields.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reg_who_request)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Registrar_whois_report"
+           (fun owner_notification reg_who_request ->
+             { owner_notification; reg_who_request })
+        |> Jsont.Object.mem "owner_notification"
+             Csam_report_owner_notification.jsont ~enc:(fun (r : t) ->
+               r.owner_notification)
+        |> Jsont.Object.mem "reg_who_request"
+             (Jsont.option Registrar_who_is_fields.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reg_who_request)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~owner_notification ?reg_who_request () =
     { owner_notification; reg_who_request }
@@ -1195,31 +1278,34 @@ module Ncsei_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ncsei_report"
-      (fun
-        country
-        host_notification
-        ncsei_subject_representation
-        owner_notification
-      ->
-        {
-          country;
-          host_notification;
-          ncsei_subject_representation;
-          owner_notification;
-        })
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "host_notification" Csam_report_host_notification.jsont
-         ~enc:(fun (r : t) -> r.host_notification)
-    |> Jsont.Object.mem "ncsei_subject_representation"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.ncsei_subject_representation)
-    |> Jsont.Object.mem "owner_notification"
-         Csam_report_owner_notification.jsont ~enc:(fun (r : t) ->
-           r.owner_notification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ncsei_report"
+           (fun
+             country
+             host_notification
+             ncsei_subject_representation
+             owner_notification
+           ->
+             {
+               country;
+               host_notification;
+               ncsei_subject_representation;
+               owner_notification;
+             })
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "host_notification"
+             Csam_report_host_notification.jsont ~enc:(fun (r : t) ->
+               r.host_notification)
+        |> Jsont.Object.mem "ncsei_subject_representation"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.ncsei_subject_representation)
+        |> Jsont.Object.mem "owner_notification"
+             Csam_report_owner_notification.jsont ~enc:(fun (r : t) ->
+               r.owner_notification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?country ~host_notification ~ncsei_subject_representation
       ~owner_notification () =
@@ -1258,142 +1344,160 @@ module Submit_report_request = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"act" in
-    let known =
-      [
-        "abuse_dmca";
-        "abuse_trademark";
-        "abuse_general";
-        "abuse_phishing";
-        "abuse_children";
-        "abuse_threat";
-        "abuse_registrar_whois";
-        "abuse_ncsei";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Abuse_dmca =
-      Jsont.Object.Case.map (Stdlib.Option.Some "abuse_dmca") Dmca_report.jsont
-        ~dec:(fun x -> Abuse_dmca x)
-    in
-    let case_Abuse_trademark =
-      Jsont.Object.Case.map (Stdlib.Option.Some "abuse_trademark")
-        Trademark_report.jsont ~dec:(fun x -> Abuse_trademark x)
-    in
-    let case_Abuse_general =
-      Jsont.Object.Case.map (Stdlib.Option.Some "abuse_general")
-        General_report.jsont ~dec:(fun x -> Abuse_general x)
-    in
-    let case_Abuse_phishing =
-      Jsont.Object.Case.map (Stdlib.Option.Some "abuse_phishing")
-        Phishing_report.jsont ~dec:(fun x -> Abuse_phishing x)
-    in
-    let case_Abuse_children =
-      Jsont.Object.Case.map (Stdlib.Option.Some "abuse_children")
-        Csam_report.jsont ~dec:(fun x -> Abuse_children x)
-    in
-    let case_Abuse_threat =
-      Jsont.Object.Case.map (Stdlib.Option.Some "abuse_threat")
-        Threat_report.jsont ~dec:(fun x -> Abuse_threat x)
-    in
-    let case_Abuse_registrar_whois =
-      Jsont.Object.Case.map (Stdlib.Option.Some "abuse_registrar_whois")
-        Registrar_whois_report.jsont ~dec:(fun x -> Abuse_registrar_whois x)
-    in
-    let case_Abuse_ncsei =
-      Jsont.Object.Case.map (Stdlib.Option.Some "abuse_ncsei")
-        Ncsei_report.jsont ~dec:(fun x -> Abuse_ncsei x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Submit_report_request"
-      (fun
-        comments
-        company
-        email
-        email2
-        name
-        reported_country
-        reported_user_agent
-        tele
-        title
-        urls
-        act
-      ->
-        {
-          comments;
-          company;
-          email;
-          email2;
-          name;
-          reported_country;
-          reported_user_agent;
-          tele;
-          title;
-          urls;
-          act;
-        })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "company" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.company)
-    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "email2" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email2)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "reported_country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reported_country)
-    |> Jsont.Object.mem "reported_user_agent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reported_user_agent)
-    |> Jsont.Object.mem "tele" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tele)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "urls" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.urls)
-    |> Jsont.Object.case_mem "act"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.act)
-         ~enc_case:(function
-           | Abuse_dmca x -> Jsont.Object.Case.value case_Abuse_dmca x
-           | Abuse_trademark x -> Jsont.Object.Case.value case_Abuse_trademark x
-           | Abuse_general x -> Jsont.Object.Case.value case_Abuse_general x
-           | Abuse_phishing x -> Jsont.Object.Case.value case_Abuse_phishing x
-           | Abuse_children x -> Jsont.Object.Case.value case_Abuse_children x
-           | Abuse_threat x -> Jsont.Object.Case.value case_Abuse_threat x
-           | Abuse_registrar_whois x ->
-               Jsont.Object.Case.value case_Abuse_registrar_whois x
-           | Abuse_ncsei x -> Jsont.Object.Case.value case_Abuse_ncsei x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"act" in
+         let known =
            [
-             make case_Abuse_dmca;
-             make case_Abuse_trademark;
-             make case_Abuse_general;
-             make case_Abuse_phishing;
-             make case_Abuse_children;
-             make case_Abuse_threat;
-             make case_Abuse_registrar_whois;
-             make case_Abuse_ncsei;
-             make case_other;
+             "abuse_dmca";
+             "abuse_trademark";
+             "abuse_general";
+             "abuse_phishing";
+             "abuse_children";
+             "abuse_threat";
+             "abuse_registrar_whois";
+             "abuse_ncsei";
            ]
-    |> Jsont.Object.finish
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Abuse_dmca =
+           Jsont.Object.Case.map (Stdlib.Option.Some "abuse_dmca")
+             (object_codec Dmca_report.jsont) ~dec:(fun x -> Abuse_dmca x)
+         in
+         let case_Abuse_trademark =
+           Jsont.Object.Case.map (Stdlib.Option.Some "abuse_trademark")
+             (object_codec Trademark_report.jsont) ~dec:(fun x ->
+               Abuse_trademark x)
+         in
+         let case_Abuse_general =
+           Jsont.Object.Case.map (Stdlib.Option.Some "abuse_general")
+             (object_codec General_report.jsont) ~dec:(fun x -> Abuse_general x)
+         in
+         let case_Abuse_phishing =
+           Jsont.Object.Case.map (Stdlib.Option.Some "abuse_phishing")
+             (object_codec Phishing_report.jsont) ~dec:(fun x ->
+               Abuse_phishing x)
+         in
+         let case_Abuse_children =
+           Jsont.Object.Case.map (Stdlib.Option.Some "abuse_children")
+             (object_codec Csam_report.jsont) ~dec:(fun x -> Abuse_children x)
+         in
+         let case_Abuse_threat =
+           Jsont.Object.Case.map (Stdlib.Option.Some "abuse_threat")
+             (object_codec Threat_report.jsont) ~dec:(fun x -> Abuse_threat x)
+         in
+         let case_Abuse_registrar_whois =
+           Jsont.Object.Case.map (Stdlib.Option.Some "abuse_registrar_whois")
+             (object_codec Registrar_whois_report.jsont) ~dec:(fun x ->
+               Abuse_registrar_whois x)
+         in
+         let case_Abuse_ncsei =
+           Jsont.Object.Case.map (Stdlib.Option.Some "abuse_ncsei")
+             (object_codec Ncsei_report.jsont) ~dec:(fun x -> Abuse_ncsei x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Submit_report_request"
+           (fun
+             comments
+             company
+             email
+             email2
+             name
+             reported_country
+             reported_user_agent
+             tele
+             title
+             urls
+             act
+           ->
+             {
+               comments;
+               company;
+               email;
+               email2;
+               name;
+               reported_country;
+               reported_user_agent;
+               tele;
+               title;
+               urls;
+               act;
+             })
+         |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.comments)
+         |> Jsont.Object.mem "company" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.company)
+         |> Jsont.Object.mem "email"
+              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.email)
+         |> Jsont.Object.mem "email2"
+              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.email2)
+         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+         |> Jsont.Object.mem "reported_country" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.reported_country)
+         |> Jsont.Object.mem "reported_user_agent" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.reported_user_agent)
+         |> Jsont.Object.mem "tele" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.tele)
+         |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.title)
+         |> Jsont.Object.mem "urls" (Cloudflare_runtime.lenient "" Jsont.string)
+              ~dec_absent:"" ~enc:(fun (r : t) -> r.urls)
+         |> Jsont.Object.case_mem "act"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.act)
+              ~enc_case:(function
+                | Abuse_dmca x -> Jsont.Object.Case.value case_Abuse_dmca x
+                | Abuse_trademark x ->
+                    Jsont.Object.Case.value case_Abuse_trademark x
+                | Abuse_general x ->
+                    Jsont.Object.Case.value case_Abuse_general x
+                | Abuse_phishing x ->
+                    Jsont.Object.Case.value case_Abuse_phishing x
+                | Abuse_children x ->
+                    Jsont.Object.Case.value case_Abuse_children x
+                | Abuse_threat x -> Jsont.Object.Case.value case_Abuse_threat x
+                | Abuse_registrar_whois x ->
+                    Jsont.Object.Case.value case_Abuse_registrar_whois x
+                | Abuse_ncsei x -> Jsont.Object.Case.value case_Abuse_ncsei x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Abuse_dmca;
+                  make case_Abuse_trademark;
+                  make case_Abuse_general;
+                  make case_Abuse_phishing;
+                  make case_Abuse_children;
+                  make case_Abuse_threat;
+                  make case_Abuse_registrar_whois;
+                  make case_Abuse_ncsei;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ?comments ?company ~email ~email2 ~name ?reported_country
       ?reported_user_agent ?tele ?title ~urls ~act () =
@@ -1416,10 +1520,13 @@ module Submit_report_response_request = struct
   type t = { act : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Submit_report_response_request" (fun act -> { act })
-    |> Jsont.Object.mem "act" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.act)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Submit_report_response_request" (fun act ->
+             { act })
+        |> Jsont.Object.mem "act" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.act)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~act () = { act }
 end
@@ -1432,16 +1539,19 @@ module Submit_report_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Submit_report_response"
-      (fun abuse_rand request result -> { abuse_rand; request; result })
-    |> Jsont.Object.mem "abuse_rand"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.abuse_rand)
-    |> Jsont.Object.mem "request" Submit_report_response_request.jsont
-         ~enc:(fun (r : t) -> r.request)
-    |> Jsont.Object.mem "result" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Submit_report_response"
+           (fun abuse_rand request result -> { abuse_rand; request; result })
+        |> Jsont.Object.mem "abuse_rand"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.abuse_rand)
+        |> Jsont.Object.mem "request" Submit_report_response_request.jsont
+             ~enc:(fun (r : t) -> r.request)
+        |> Jsont.Object.mem "result"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~abuse_rand ~request ~result () = { abuse_rand; request; result }
 end

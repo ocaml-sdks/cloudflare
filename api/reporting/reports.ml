@@ -6,17 +6,20 @@ module List_result_item_report_settings_value_time_range = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_report_settings_value_time_range"
-      (fun end_time start_time -> { end_time; start_time })
-    |> Jsont.Object.mem "end_time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "start_time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_result_item_report_settings_value_time_range"
+           (fun end_time start_time -> { end_time; start_time })
+        |> Jsont.Object.mem "end_time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "start_time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_time ?start_time () = { end_time; start_time }
 end
@@ -25,12 +28,14 @@ module List_result_item_report_settings_value = struct
   type t = { time_range : List_result_item_report_settings_value_time_range.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_report_settings_value"
-      (fun time_range -> { time_range })
-    |> Jsont.Object.mem "time_range"
-         List_result_item_report_settings_value_time_range.jsont
-         ~enc:(fun (r : t) -> r.time_range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_item_report_settings_value"
+           (fun time_range -> { time_range })
+        |> Jsont.Object.mem "time_range"
+             List_result_item_report_settings_value_time_range.jsont
+             ~enc:(fun (r : t) -> r.time_range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~time_range () = { time_range }
 end
@@ -40,40 +45,44 @@ module List_result_item_report_settings = struct
   type t = { value : List_result_item_report_settings_value.t; type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "application_security_report_v1" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Application_security_report_v1 =
-      Jsont.Object.Case.map
-        (Stdlib.Option.Some "application_security_report_v1")
-        (Jsont.Object.map ~kind:"application_security_report_v1" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Application_security_report_v1)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"List_result_item_report_settings"
-      (fun value type_ -> { value; type_ })
-    |> Jsont.Object.mem "value" List_result_item_report_settings_value.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Application_security_report_v1 ->
-               Jsont.Object.Case.value case_Application_security_report_v1 ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Application_security_report_v1; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "application_security_report_v1" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Application_security_report_v1 =
+           Jsont.Object.Case.map
+             (Stdlib.Option.Some "application_security_report_v1")
+             (Jsont.Object.map ~kind:"application_security_report_v1" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Application_security_report_v1)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"List_result_item_report_settings"
+           (fun value type_ -> { value; type_ })
+         |> Jsont.Object.mem "value"
+              List_result_item_report_settings_value.jsont ~enc:(fun (r : t) ->
+                r.value)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Application_security_report_v1 ->
+                    Jsont.Object.Case.value case_Application_security_report_v1
+                      ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Application_security_report_v1; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~value ~type_ () = { value; type_ }
 end
@@ -93,63 +102,67 @@ module List_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item"
-      (fun
-        generated_on
-        generation_id
-        policy_id
-        policy_version
-        reason
-        report_id
-        report_settings
-        report_status
-        scheduled_for
-        scheduled_on
-      ->
-        {
-          generated_on;
-          generation_id;
-          policy_id;
-          policy_version;
-          reason;
-          report_id;
-          report_settings;
-          report_status;
-          scheduled_for;
-          scheduled_on;
-        })
-    |> Jsont.Object.mem "generated_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.generated_on)
-    |> Jsont.Object.mem "generation_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.generation_id)
-    |> Jsont.Object.mem "policy_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
-    |> Jsont.Object.mem "policy_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.policy_version)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "report_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.report_id)
-    |> Jsont.Object.mem "report_settings"
-         (Jsont.option List_result_item_report_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.report_settings)
-    |> Jsont.Object.mem "report_status"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.report_status)
-    |> Jsont.Object.mem "scheduled_for"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheduled_for)
-    |> Jsont.Object.mem "scheduled_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheduled_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_item"
+           (fun
+             generated_on
+             generation_id
+             policy_id
+             policy_version
+             reason
+             report_id
+             report_settings
+             report_status
+             scheduled_for
+             scheduled_on
+           ->
+             {
+               generated_on;
+               generation_id;
+               policy_id;
+               policy_version;
+               reason;
+               report_id;
+               report_settings;
+               report_status;
+               scheduled_for;
+               scheduled_on;
+             })
+        |> Jsont.Object.mem "generated_on" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.generated_on)
+        |> Jsont.Object.mem "generation_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.generation_id)
+        |> Jsont.Object.mem "policy_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.policy_id)
+        |> Jsont.Object.mem "policy_version"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.policy_version)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "report_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.report_id)
+        |> Jsont.Object.mem "report_settings"
+             (Jsont.option List_result_item_report_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.report_settings)
+        |> Jsont.Object.mem "report_status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.report_status)
+        |> Jsont.Object.mem "scheduled_for"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduled_for)
+        |> Jsont.Object.mem "scheduled_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduled_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?generated_on ~generation_id ~policy_id ~policy_version ?reason
       ~report_id ?report_settings ~report_status ?scheduled_for ?scheduled_on ()
@@ -172,17 +185,19 @@ module Application_security_report_v1_data_time_range = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Application_security_report_v1_data_time_range"
-      (fun end_time start_time -> { end_time; start_time })
-    |> Jsont.Object.mem "end_time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "start_time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Application_security_report_v1_data_time_range"
+           (fun end_time start_time -> { end_time; start_time })
+        |> Jsont.Object.mem "end_time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "start_time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?end_time ?start_time () = { end_time; start_time }
 end
@@ -191,12 +206,14 @@ module Application_security_report_v1_input = struct
   type t = { time_range : Application_security_report_v1_data_time_range.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Application_security_report_v1_input"
-      (fun time_range -> { time_range })
-    |> Jsont.Object.mem "time_range"
-         Application_security_report_v1_data_time_range.jsont
-         ~enc:(fun (r : t) -> r.time_range)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Application_security_report_v1_input"
+           (fun time_range -> { time_range })
+        |> Jsont.Object.mem "time_range"
+             Application_security_report_v1_data_time_range.jsont
+             ~enc:(fun (r : t) -> r.time_range)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~time_range () = { time_range }
 end
@@ -206,16 +223,18 @@ struct
   type t = { count : int; country_alpha2 : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Application_security_report_v1_data_top_countries_by_served_requests_item"
-      (fun count country_alpha2 -> { count; country_alpha2 })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "country_alpha2"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.country_alpha2)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Application_security_report_v1_data_top_countries_by_served_requests_item"
+           (fun count country_alpha2 -> { count; country_alpha2 })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "country_alpha2"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.country_alpha2)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ~country_alpha2 () = { count; country_alpha2 }
 end
@@ -226,15 +245,18 @@ struct
   type t = { count : int; hostname : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Application_security_report_v1_data_top_hostnames_by_mitigated_requests_item"
-      (fun count hostname -> { count; hostname })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Application_security_report_v1_data_top_hostnames_by_mitigated_requests_item"
+           (fun count hostname -> { count; hostname })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ~hostname () = { count; hostname }
 end
@@ -251,26 +273,30 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Application_security_report_v1_data_top_rules_by_mitigated_requests_item"
-      (fun count description kind rule_id ruleset_id source ->
-        { count; description; kind; rule_id; ruleset_id; source })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "rule_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.rule_id)
-    |> Jsont.Object.mem "ruleset_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.ruleset_id)
-    |> Jsont.Object.mem "source" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Application_security_report_v1_data_top_rules_by_mitigated_requests_item"
+           (fun count description kind rule_id ruleset_id source ->
+             { count; description; kind; rule_id; ruleset_id; source })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "rule_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rule_id)
+        |> Jsont.Object.mem "ruleset_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ruleset_id)
+        |> Jsont.Object.mem "source"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ~description ~kind ~rule_id ~ruleset_id ~source () =
     { count; description; kind; rule_id; ruleset_id; source }
@@ -280,14 +306,17 @@ module Application_security_report_v1_data_total_requests = struct
   type t = { count : int; percent_change : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Application_security_report_v1_data_total_requests"
-      (fun count percent_change -> { count; percent_change })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "percent_change" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.percent_change)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Application_security_report_v1_data_total_requests"
+           (fun count percent_change -> { count; percent_change })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "percent_change" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.percent_change)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ?percent_change () = { count; percent_change }
 end
@@ -324,96 +353,100 @@ module Application_security_report_v1_data = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Application_security_report_v1_data"
-      (fun
-        account_id
-        account_name
-        industry
-        industry_percentile
-        time_range
-        top_countries_by_mitigated_requests
-        top_countries_by_served_requests
-        top_hostnames_by_mitigated_requests
-        top_rules_by_mitigated_requests
-        total_requests
-        total_requests_mitigated
-        total_requests_served
-        total_zones
-        total_zones_analyzed
-      ->
-        {
-          account_id;
-          account_name;
-          industry;
-          industry_percentile;
-          time_range;
-          top_countries_by_mitigated_requests;
-          top_countries_by_served_requests;
-          top_hostnames_by_mitigated_requests;
-          top_rules_by_mitigated_requests;
-          total_requests;
-          total_requests_mitigated;
-          total_requests_served;
-          total_zones;
-          total_zones_analyzed;
-        })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "account_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_name)
-    |> Jsont.Object.mem "industry" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.industry)
-    |> Jsont.Object.mem "industry_percentile" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.industry_percentile)
-    |> Jsont.Object.mem "time_range"
-         Application_security_report_v1_data_time_range.jsont
-         ~enc:(fun (r : t) -> r.time_range)
-    |> Jsont.Object.mem "top_countries_by_mitigated_requests"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Application_security_report_v1_data_top_countries_by_served_requests_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.top_countries_by_mitigated_requests)
-    |> Jsont.Object.mem "top_countries_by_served_requests"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Application_security_report_v1_data_top_countries_by_served_requests_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.top_countries_by_served_requests)
-    |> Jsont.Object.mem "top_hostnames_by_mitigated_requests"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Application_security_report_v1_data_top_hostnames_by_mitigated_requests_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.top_hostnames_by_mitigated_requests)
-    |> Jsont.Object.mem "top_rules_by_mitigated_requests"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Application_security_report_v1_data_top_rules_by_mitigated_requests_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.top_rules_by_mitigated_requests)
-    |> Jsont.Object.mem "total_requests"
-         Application_security_report_v1_data_total_requests.jsont
-         ~enc:(fun (r : t) -> r.total_requests)
-    |> Jsont.Object.mem "total_requests_mitigated"
-         Application_security_report_v1_data_total_requests.jsont
-         ~enc:(fun (r : t) -> r.total_requests_mitigated)
-    |> Jsont.Object.mem "total_requests_served"
-         Application_security_report_v1_data_total_requests.jsont
-         ~enc:(fun (r : t) -> r.total_requests_served)
-    |> Jsont.Object.mem "total_zones" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_zones)
-    |> Jsont.Object.mem "total_zones_analyzed"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.total_zones_analyzed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Application_security_report_v1_data"
+           (fun
+             account_id
+             account_name
+             industry
+             industry_percentile
+             time_range
+             top_countries_by_mitigated_requests
+             top_countries_by_served_requests
+             top_hostnames_by_mitigated_requests
+             top_rules_by_mitigated_requests
+             total_requests
+             total_requests_mitigated
+             total_requests_served
+             total_zones
+             total_zones_analyzed
+           ->
+             {
+               account_id;
+               account_name;
+               industry;
+               industry_percentile;
+               time_range;
+               top_countries_by_mitigated_requests;
+               top_countries_by_served_requests;
+               top_hostnames_by_mitigated_requests;
+               top_rules_by_mitigated_requests;
+               total_requests;
+               total_requests_mitigated;
+               total_requests_served;
+               total_zones;
+               total_zones_analyzed;
+             })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "account_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_name)
+        |> Jsont.Object.mem "industry"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.industry)
+        |> Jsont.Object.mem "industry_percentile" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.industry_percentile)
+        |> Jsont.Object.mem "time_range"
+             Application_security_report_v1_data_time_range.jsont
+             ~enc:(fun (r : t) -> r.time_range)
+        |> Jsont.Object.mem "top_countries_by_mitigated_requests"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Application_security_report_v1_data_top_countries_by_served_requests_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.top_countries_by_mitigated_requests)
+        |> Jsont.Object.mem "top_countries_by_served_requests"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Application_security_report_v1_data_top_countries_by_served_requests_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.top_countries_by_served_requests)
+        |> Jsont.Object.mem "top_hostnames_by_mitigated_requests"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Application_security_report_v1_data_top_hostnames_by_mitigated_requests_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.top_hostnames_by_mitigated_requests)
+        |> Jsont.Object.mem "top_rules_by_mitigated_requests"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Application_security_report_v1_data_top_rules_by_mitigated_requests_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.top_rules_by_mitigated_requests)
+        |> Jsont.Object.mem "total_requests"
+             Application_security_report_v1_data_total_requests.jsont
+             ~enc:(fun (r : t) -> r.total_requests)
+        |> Jsont.Object.mem "total_requests_mitigated"
+             Application_security_report_v1_data_total_requests.jsont
+             ~enc:(fun (r : t) -> r.total_requests_mitigated)
+        |> Jsont.Object.mem "total_requests_served"
+             Application_security_report_v1_data_total_requests.jsont
+             ~enc:(fun (r : t) -> r.total_requests_served)
+        |> Jsont.Object.mem "total_zones"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_zones)
+        |> Jsont.Object.mem "total_zones_analyzed"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_zones_analyzed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~account_name ~industry ?industry_percentile ~time_range
       ~top_countries_by_mitigated_requests ~top_countries_by_served_requests
@@ -445,13 +478,15 @@ module Application_security_report_v1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Application_security_report_v1" (fun input output ->
-        { input; output })
-    |> Jsont.Object.mem "input" Application_security_report_v1_input.jsont
-         ~enc:(fun (r : t) -> r.input)
-    |> Jsont.Object.mem "output" Application_security_report_v1_data.jsont
-         ~enc:(fun (r : t) -> r.output)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Application_security_report_v1"
+           (fun input output -> { input; output })
+        |> Jsont.Object.mem "input" Application_security_report_v1_input.jsont
+             ~enc:(fun (r : t) -> r.input)
+        |> Jsont.Object.mem "output" Application_security_report_v1_data.jsont
+             ~enc:(fun (r : t) -> r.output)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~input ~output () = { input; output }
 end
@@ -461,40 +496,43 @@ module Get_report_response_report = struct
   type t = { value : Application_security_report_v1.t; type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "application_security_report_v1" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Application_security_report_v1 =
-      Jsont.Object.Case.map
-        (Stdlib.Option.Some "application_security_report_v1")
-        (Jsont.Object.map ~kind:"application_security_report_v1" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Application_security_report_v1)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Get_report_response_report" (fun value type_ ->
-        { value; type_ })
-    |> Jsont.Object.mem "value" Application_security_report_v1.jsont
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Application_security_report_v1 ->
-               Jsont.Object.Case.value case_Application_security_report_v1 ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Application_security_report_v1; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "application_security_report_v1" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Application_security_report_v1 =
+           Jsont.Object.Case.map
+             (Stdlib.Option.Some "application_security_report_v1")
+             (Jsont.Object.map ~kind:"application_security_report_v1" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Application_security_report_v1)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Get_report_response_report" (fun value type_ ->
+             { value; type_ })
+         |> Jsont.Object.mem "value" Application_security_report_v1.jsont
+              ~enc:(fun (r : t) -> r.value)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Application_security_report_v1 ->
+                    Jsont.Object.Case.value case_Application_security_report_v1
+                      ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Application_security_report_v1; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~value ~type_ () = { value; type_ }
 end
@@ -515,67 +553,71 @@ module Get_report_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_report_response"
-      (fun
-        generated_on
-        generation_id
-        policy_id
-        policy_version
-        reason
-        report
-        report_id
-        report_settings
-        report_status
-        scheduled_for
-        scheduled_on
-      ->
-        {
-          generated_on;
-          generation_id;
-          policy_id;
-          policy_version;
-          reason;
-          report;
-          report_id;
-          report_settings;
-          report_status;
-          scheduled_for;
-          scheduled_on;
-        })
-    |> Jsont.Object.mem "generated_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.generated_on)
-    |> Jsont.Object.mem "generation_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.generation_id)
-    |> Jsont.Object.mem "policy_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
-    |> Jsont.Object.mem "policy_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.policy_version)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "report" Get_report_response_report.jsont
-         ~enc:(fun (r : t) -> r.report)
-    |> Jsont.Object.mem "report_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.report_id)
-    |> Jsont.Object.mem "report_settings"
-         (Jsont.option List_result_item_report_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.report_settings)
-    |> Jsont.Object.mem "report_status"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.report_status)
-    |> Jsont.Object.mem "scheduled_for"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheduled_for)
-    |> Jsont.Object.mem "scheduled_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scheduled_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_report_response"
+           (fun
+             generated_on
+             generation_id
+             policy_id
+             policy_version
+             reason
+             report
+             report_id
+             report_settings
+             report_status
+             scheduled_for
+             scheduled_on
+           ->
+             {
+               generated_on;
+               generation_id;
+               policy_id;
+               policy_version;
+               reason;
+               report;
+               report_id;
+               report_settings;
+               report_status;
+               scheduled_for;
+               scheduled_on;
+             })
+        |> Jsont.Object.mem "generated_on" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.generated_on)
+        |> Jsont.Object.mem "generation_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.generation_id)
+        |> Jsont.Object.mem "policy_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.policy_id)
+        |> Jsont.Object.mem "policy_version"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.policy_version)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "report" Get_report_response_report.jsont
+             ~enc:(fun (r : t) -> r.report)
+        |> Jsont.Object.mem "report_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.report_id)
+        |> Jsont.Object.mem "report_settings"
+             (Jsont.option List_result_item_report_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.report_settings)
+        |> Jsont.Object.mem "report_status"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.report_status)
+        |> Jsont.Object.mem "scheduled_for"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduled_for)
+        |> Jsont.Object.mem "scheduled_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduled_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?generated_on ~generation_id ~policy_id ~policy_version ?reason
       ~report ~report_id ?report_settings ~report_status ?scheduled_for

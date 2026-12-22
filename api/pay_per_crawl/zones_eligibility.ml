@@ -6,14 +6,16 @@ module Daric_zone_can_be_enabled_update = struct
   type t = { can_be_enabled : bool option; id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Daric_zone_can_be_enabled_update"
-      (fun can_be_enabled id -> { can_be_enabled; id })
-    |> Jsont.Object.mem "can_be_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_be_enabled)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Daric_zone_can_be_enabled_update"
+           (fun can_be_enabled id -> { can_be_enabled; id })
+        |> Jsont.Object.mem "can_be_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_be_enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_be_enabled ~id () = { can_be_enabled; id }
 end
@@ -22,14 +24,16 @@ module Zones_can_be_enabled_update_payload = struct
   type t = { zones : Daric_zone_can_be_enabled_update.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zones_can_be_enabled_update_payload" (fun zones ->
-        { zones })
-    |> Jsont.Object.mem "zones"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Daric_zone_can_be_enabled_update.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.zones)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zones_can_be_enabled_update_payload"
+           (fun zones -> { zones })
+        |> Jsont.Object.mem "zones"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Daric_zone_can_be_enabled_update.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.zones)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~zones () = { zones }
 end
@@ -38,13 +42,15 @@ module Zones_can_be_enabled_query_payload = struct
   type t = { zones : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zones_can_be_enabled_query_payload" (fun zones ->
-        { zones })
-    |> Jsont.Object.mem "zones"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zones)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zones_can_be_enabled_query_payload"
+           (fun zones -> { zones })
+        |> Jsont.Object.mem "zones"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zones)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?zones () = { zones }
 end
@@ -57,18 +63,20 @@ module Daric_zone_can_be_enabled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Daric_zone_can_be_enabled"
-      (fun can_be_enabled enabled id -> { can_be_enabled; enabled; id })
-    |> Jsont.Object.mem "can_be_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_be_enabled)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Daric_zone_can_be_enabled"
+           (fun can_be_enabled enabled id -> { can_be_enabled; enabled; id })
+        |> Jsont.Object.mem "can_be_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_be_enabled)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_be_enabled ?enabled ?id () = { can_be_enabled; enabled; id }
 end
@@ -77,13 +85,15 @@ module Zones_can_be_enabled_payload = struct
   type t = { zones : Daric_zone_can_be_enabled.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zones_can_be_enabled_payload" (fun zones ->
-        { zones })
-    |> Jsont.Object.mem "zones"
-         (Jsont.option (Jsont.list Daric_zone_can_be_enabled.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zones)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zones_can_be_enabled_payload" (fun zones ->
+             { zones })
+        |> Jsont.Object.mem "zones"
+             (Jsont.option (Jsont.list Daric_zone_can_be_enabled.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zones)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?zones () = { zones }
 end

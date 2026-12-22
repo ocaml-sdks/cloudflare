@@ -9,8 +9,10 @@ module Get_result_events_item_type = struct
   let to_string = function MODEL -> "MODEL" | SHIFT -> "SHIFT" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_events_item_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_result_events_item_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_result_events_item = struct
@@ -22,19 +24,21 @@ module Get_result_events_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_events_item"
-      (fun changed date model type_ -> { changed; date; model; type_ })
-    |> Jsont.Object.mem "changed" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.changed)
-    |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "type" Get_result_events_item_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_events_item"
+           (fun changed date model type_ -> { changed; date; model; type_ })
+        |> Jsont.Object.mem "changed" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.changed)
+        |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "type" Get_result_events_item_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changed ~date ?model ~type_ () = { changed; date; model; type_ }
 end
@@ -43,15 +47,17 @@ module Get_result_scores_item = struct
   type t = { date : string; percentile : float option; score : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_scores_item"
-      (fun date percentile score -> { date; percentile; score })
-    |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "percentile" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.percentile)
-    |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_scores_item"
+           (fun date percentile score -> { date; percentile; score })
+        |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "percentile" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.percentile)
+        |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~date ?percentile ?score () = { date; percentile; score }
 end
@@ -65,23 +71,25 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun cve_id events scores until ->
-        { cve_id; events; scores; until })
-    |> Jsont.Object.mem "cveId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cve_id)
-    |> Jsont.Object.mem "events"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_events_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "scores"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_scores_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.scores)
-    |> Jsont.Object.mem "until" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun cve_id events scores until ->
+             { cve_id; events; scores; until })
+        |> Jsont.Object.mem "cveId" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.cve_id)
+        |> Jsont.Object.mem "events"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_events_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "scores"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_scores_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.scores)
+        |> Jsont.Object.mem "until" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.until)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cve_id ~events ~scores ?until () = { cve_id; events; scores; until }
 end
@@ -93,7 +101,9 @@ module Get_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let get ~cve_id ?date_range ?date_start ?date_end ?format () =

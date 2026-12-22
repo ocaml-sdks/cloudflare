@@ -27,22 +27,26 @@ module Mode = struct
     | Managed_challenge -> "managed_challenge"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"Mode" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Mode" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Custom_response = struct
   type t = { body : string option; content_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_response" (fun body content_type ->
-        { body; content_type })
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_response" (fun body content_type ->
+             { body; content_type })
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?body ?content_type () = { body; content_type }
 end
@@ -55,18 +59,20 @@ module Action = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Action" (fun mode response timeout ->
-        { mode; response; timeout })
-    |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "response" (Jsont.option Custom_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeout)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Action" (fun mode response timeout ->
+             { mode; response; timeout })
+        |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "response" (Jsont.option Custom_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response)
+        |> Jsont.Object.mem "timeout" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeout)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode ?response ?timeout () = { mode; response; timeout }
 end
@@ -78,7 +84,9 @@ module Header_op = struct
   let to_string = function Eq -> "eq" | Ne -> "ne" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Header_op" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Header_op" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Match_headers_item = struct
@@ -89,18 +97,20 @@ module Match_headers_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Match_headers_item" (fun name op value ->
-        { name; op; value })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "op" (Jsont.option Header_op.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Match_headers_item" (fun name op value ->
+             { name; op; value })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "op" (Jsont.option Header_op.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?op ?value () = { name; op; value }
 end
@@ -129,7 +139,10 @@ module Methods_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Methods_item" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Methods_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Match_request = struct
@@ -140,20 +153,22 @@ module Match_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Match_request" (fun methods schemes url ->
-        { methods; schemes; url })
-    |> Jsont.Object.mem "methods"
-         (Jsont.option (Jsont.list Methods_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.methods)
-    |> Jsont.Object.mem "schemes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schemes)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Match_request" (fun methods schemes url ->
+             { methods; schemes; url })
+        |> Jsont.Object.mem "methods"
+             (Jsont.option (Jsont.list Methods_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.methods)
+        |> Jsont.Object.mem "schemes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schemes)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?methods ?schemes ?url () = { methods; schemes; url }
 end
@@ -162,12 +177,14 @@ module Match_response = struct
   type t = { origin_traffic : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Match_response" (fun origin_traffic ->
-        { origin_traffic })
-    |> Jsont.Object.mem "origin_traffic" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_traffic)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Match_response" (fun origin_traffic ->
+             { origin_traffic })
+        |> Jsont.Object.mem "origin_traffic" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_traffic)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?origin_traffic () = { origin_traffic }
 end
@@ -180,19 +197,21 @@ module Match = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Match" (fun headers request response ->
-        { headers; request; response })
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.list Match_headers_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "request" (Jsont.option Match_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request)
-    |> Jsont.Object.mem "response" (Jsont.option Match_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Match" (fun headers request response ->
+             { headers; request; response })
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.list Match_headers_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "request" (Jsont.option Match_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request)
+        |> Jsont.Object.mem "response" (Jsont.option Match_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?headers ?request ?response () = { headers; request; response }
 end
@@ -206,15 +225,20 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun action match_ period threshold ->
-        { action; match_; period; threshold })
-    |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "match" Match.jsont ~enc:(fun (r : t) -> r.match_)
-    |> Jsont.Object.mem "period" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.period)
-    |> Jsont.Object.mem "threshold" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.threshold)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun action match_ period threshold ->
+             { action; match_; period; threshold })
+        |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "match" Match.jsont ~enc:(fun (r : t) -> r.match_)
+        |> Jsont.Object.mem "period"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.period)
+        |> Jsont.Object.mem "threshold"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.threshold)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ~match_ ~period ~threshold () =
     { action; match_; period; threshold }

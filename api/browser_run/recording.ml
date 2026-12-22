@@ -12,20 +12,24 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun duration events session_id ->
-        { duration; events; session_id })
-    |> Jsont.Object.mem "duration" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "events"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               (Jsont.list
-                  (Jsont.Object.as_string_map (Jsont.option Jsont.json)))))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "sessionId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun duration events session_id ->
+             { duration; events; session_id })
+        |> Jsont.Object.mem "duration"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "events"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   (Jsont.list
+                      (Jsont.Object.as_string_map (Jsont.option Jsont.json)))))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "sessionId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~duration ~events ~session_id () = { duration; events; session_id }
 end

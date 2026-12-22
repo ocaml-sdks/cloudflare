@@ -9,26 +9,31 @@ module Column_metrics = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Jsont.number) (fun x -> List x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list (Jsont.list Jsont.number))
-            (fun x -> List_2 x);
-        ]
-    in
-    let enc = function
-      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.number) x
-      | List_2 x ->
-          Cloudflare_runtime.Untagged.encode
-            (Jsont.list (Jsont.list Jsont.number))
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Column_metrics" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array (Jsont.list Jsont.number)
+                 (fun x -> List x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array
+                 (Jsont.list (Jsont.list Jsont.number))
+                 (fun x -> List_2 x);
+             ]
+         in
+         let enc = function
+           | List x ->
+               Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.number) x
+           | List_2 x ->
+               Cloudflare_runtime.Untagged.encode
+                 (Jsont.list (Jsont.list Jsont.number))
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Column_metrics" ~dec ~enc Jsont.json))
 end
 
 module Column = struct
@@ -38,16 +43,18 @@ module Column = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Column" (fun dimensions metrics ->
-        { dimensions; metrics })
-    |> Jsont.Object.mem "dimensions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimensions)
-    |> Jsont.Object.mem "metrics" (Jsont.option Column_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metrics)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Column" (fun dimensions metrics ->
+             { dimensions; metrics })
+        |> Jsont.Object.mem "dimensions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimensions)
+        |> Jsont.Object.mem "metrics" (Jsont.option Column_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metrics)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dimensions ?metrics () = { dimensions; metrics }
 end
@@ -70,7 +77,10 @@ module Dimensions_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dimensions_item" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dimensions_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Metrics_item = struct
@@ -105,7 +115,10 @@ module Metrics_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Metrics_item" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Metrics_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Query = struct
@@ -120,36 +133,38 @@ module Query = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query"
-      (fun dimensions filters limit metrics since sort until ->
-        { dimensions; filters; limit; metrics; since; sort; until })
-    |> Jsont.Object.mem "dimensions"
-         (Jsont.option (Jsont.list Dimensions_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dimensions)
-    |> Jsont.Object.mem "filters" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "metrics"
-         (Jsont.option (Jsont.list Metrics_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metrics)
-    |> Jsont.Object.mem "since"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.since)
-    |> Jsont.Object.mem "sort"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort)
-    |> Jsont.Object.mem "until"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query"
+           (fun dimensions filters limit metrics since sort until ->
+             { dimensions; filters; limit; metrics; since; sort; until })
+        |> Jsont.Object.mem "dimensions"
+             (Jsont.option (Jsont.list Dimensions_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dimensions)
+        |> Jsont.Object.mem "filters" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filters)
+        |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "metrics"
+             (Jsont.option (Jsont.list Metrics_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metrics)
+        |> Jsont.Object.mem "since"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.since)
+        |> Jsont.Object.mem "sort"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort)
+        |> Jsont.Object.mem "until"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.until)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?dimensions ?filters ?limit ?metrics ?since ?sort ?until () =
     { dimensions; filters; limit; metrics; since; sort; until }
@@ -168,38 +183,41 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun data data_lag max min query rows time_intervals totals ->
-        { data; data_lag; max; min; query; rows; time_intervals; totals })
-    |> Jsont.Object.mem "data"
-         (Cloudflare_runtime.lenient [] (Jsont.list Column.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "data_lag" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.data_lag)
-    |> Jsont.Object.mem "max"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.number))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.max)
-    |> Jsont.Object.mem "min"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.number))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.min)
-    |> Jsont.Object.mem "query" Query.jsont ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.rows)
-    |> Jsont.Object.mem "time_intervals"
-         (Jsont.option (Jsont.list (Jsont.list Openapi_runtime.date_time)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_intervals)
-    |> Jsont.Object.mem "totals"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.number))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.totals)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun data data_lag max min query rows time_intervals totals ->
+             { data; data_lag; max; min; query; rows; time_intervals; totals })
+        |> Jsont.Object.mem "data"
+             (Cloudflare_runtime.lenient [] (Jsont.list Column.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "data_lag"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.data_lag)
+        |> Jsont.Object.mem "max"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.number))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.max)
+        |> Jsont.Object.mem "min"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.number))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.min)
+        |> Jsont.Object.mem "query" Query.jsont ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.rows)
+        |> Jsont.Object.mem "time_intervals"
+             (Jsont.option (Jsont.list (Jsont.list Openapi_runtime.date_time)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_intervals)
+        |> Jsont.Object.mem "totals"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.number))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.totals)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ~data_lag ~max ~min ~query ~rows ?time_intervals ~totals () =
     { data; data_lag; max; min; query; rows; time_intervals; totals }

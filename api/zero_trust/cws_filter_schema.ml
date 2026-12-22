@@ -17,60 +17,65 @@ module Filter_field = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Filter_field"
-      (fun
-        deprecated
-        false_label
-        field_type
-        map
-        operators
-        splat
-        true_label
-        ui_string
-        values
-        wf_string
-      ->
-        {
-          deprecated;
-          false_label;
-          field_type;
-          map;
-          operators;
-          splat;
-          true_label;
-          ui_string;
-          values;
-          wf_string;
-        })
-    |> Jsont.Object.mem "deprecated"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.deprecated)
-    |> Jsont.Object.mem "false_label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.false_label)
-    |> Jsont.Object.mem "field_type"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.field_type)
-    |> Jsont.Object.mem "map" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.map)
-    |> Jsont.Object.mem "operators"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.operators)
-    |> Jsont.Object.mem "splat" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.splat)
-    |> Jsont.Object.mem "true_label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.true_label)
-    |> Jsont.Object.mem "ui_string" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ui_string)
-    |> Jsont.Object.mem "values"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.mem "wf_string" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.wf_string)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Filter_field"
+           (fun
+             deprecated
+             false_label
+             field_type
+             map
+             operators
+             splat
+             true_label
+             ui_string
+             values
+             wf_string
+           ->
+             {
+               deprecated;
+               false_label;
+               field_type;
+               map;
+               operators;
+               splat;
+               true_label;
+               ui_string;
+               values;
+               wf_string;
+             })
+        |> Jsont.Object.mem "deprecated"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.deprecated)
+        |> Jsont.Object.mem "false_label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.false_label)
+        |> Jsont.Object.mem "field_type"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.field_type)
+        |> Jsont.Object.mem "map" (Cloudflare_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.map)
+        |> Jsont.Object.mem "operators"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.operators)
+        |> Jsont.Object.mem "splat"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.splat)
+        |> Jsont.Object.mem "true_label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.true_label)
+        |> Jsont.Object.mem "ui_string"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ui_string)
+        |> Jsont.Object.mem "values"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.mem "wf_string"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.wf_string)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~deprecated ?false_label ~field_type ~map ?operators ~splat
       ?true_label ~ui_string ?values ~wf_string () =
@@ -95,17 +100,20 @@ module Filter_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Filter_schema" (fun policy_fields workload_fields ->
-        { policy_fields; workload_fields })
-    |> Jsont.Object.mem "policy_fields"
-         (Jsont.option (Jsont.list Filter_field.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.policy_fields)
-    |> Jsont.Object.mem "workload_fields"
-         (Jsont.option (Jsont.list Filter_field.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.workload_fields)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Filter_schema"
+           (fun policy_fields workload_fields ->
+             { policy_fields; workload_fields })
+        |> Jsont.Object.mem "policy_fields"
+             (Jsont.option (Jsont.list Filter_field.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.policy_fields)
+        |> Jsont.Object.mem "workload_fields"
+             (Jsont.option (Jsont.list Filter_field.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.workload_fields)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?policy_fields ?workload_fields () =
     { policy_fields; workload_fields }

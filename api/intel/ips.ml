@@ -18,8 +18,10 @@ module Schemas_ip_belongs_to_ref_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Schemas_ip_belongs_to_ref_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Schemas_ip_belongs_to_ref_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Schemas_ip_belongs_to_ref = struct
@@ -32,26 +34,28 @@ module Schemas_ip_belongs_to_ref = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schemas_ip_belongs_to_ref"
-      (fun country description id type_ value ->
-        { country; description; id; type_; value })
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Schemas_ip_belongs_to_ref_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schemas_ip_belongs_to_ref"
+           (fun country description id type_ value ->
+             { country; description; id; type_; value })
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Schemas_ip_belongs_to_ref_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?country ?description ?id ?type_ ?value () =
     { country; description; id; type_; value }
@@ -65,18 +69,20 @@ module Schemas_ip_risk_types_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schemas_ip_risk_types_item"
-      (fun id name super_category_id -> { id; name; super_category_id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "super_category_id" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.super_category_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schemas_ip_risk_types_item"
+           (fun id name super_category_id -> { id; name; super_category_id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "super_category_id" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.super_category_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?name ?super_category_id () = { id; name; super_category_id }
 end
@@ -89,20 +95,23 @@ module Schemas_ip = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schemas_ip" (fun belongs_to_ref ip risk_types ->
-        { belongs_to_ref; ip; risk_types })
-    |> Jsont.Object.mem "belongs_to_ref"
-         (Jsont.option Schemas_ip_belongs_to_ref.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.belongs_to_ref)
-    |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "risk_types"
-         (Jsont.option (Jsont.list Schemas_ip_risk_types_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.risk_types)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schemas_ip"
+           (fun belongs_to_ref ip risk_types ->
+             { belongs_to_ref; ip; risk_types })
+        |> Jsont.Object.mem "belongs_to_ref"
+             (Jsont.option Schemas_ip_belongs_to_ref.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.belongs_to_ref)
+        |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "risk_types"
+             (Jsont.option (Jsont.list Schemas_ip_risk_types_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.risk_types)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?belongs_to_ref ?ip ?risk_types () =
     { belongs_to_ref; ip; risk_types }

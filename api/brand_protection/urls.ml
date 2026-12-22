@@ -15,50 +15,53 @@ module Get_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_item"
-      (fun
-        country
-        malicious
-        scan_success
-        scanned_url
-        submitted_at
-        url
-        url_id
-        visibility
-      ->
-        {
-          country;
-          malicious;
-          scan_success;
-          scanned_url;
-          submitted_at;
-          url;
-          url_id;
-          visibility;
-        })
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "malicious" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.malicious)
-    |> Jsont.Object.mem "scan_success" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scan_success)
-    |> Jsont.Object.mem "scanned_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scanned_url)
-    |> Jsont.Object.mem "submitted_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.submitted_at)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "url_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url_id)
-    |> Jsont.Object.mem "visibility" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_item"
+           (fun
+             country
+             malicious
+             scan_success
+             scanned_url
+             submitted_at
+             url
+             url_id
+             visibility
+           ->
+             {
+               country;
+               malicious;
+               scan_success;
+               scanned_url;
+               submitted_at;
+               url;
+               url_id;
+               visibility;
+             })
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "malicious" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.malicious)
+        |> Jsont.Object.mem "scan_success" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scan_success)
+        |> Jsont.Object.mem "scanned_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scanned_url)
+        |> Jsont.Object.mem "submitted_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.submitted_at)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "url_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.url_id)
+        |> Jsont.Object.mem "visibility" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?country ?malicious ?scan_success ?scanned_url ~submitted_at ~url
       ~url_id ?visibility () =
@@ -78,13 +81,16 @@ module Submit_result_item_skipped_urls_item = struct
   type t = { url : string; url_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Submit_result_item_skipped_urls_item"
-      (fun url url_id -> { url; url_id })
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "url_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Submit_result_item_skipped_urls_item"
+           (fun url url_id -> { url; url_id })
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "url_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.url_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ~url_id () = { url; url_id }
 end
@@ -96,19 +102,21 @@ module Submit_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Submit_result_item"
-      (fun skipped_urls submitted_urls -> { skipped_urls; submitted_urls })
-    |> Jsont.Object.mem "skipped_urls"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Submit_result_item_skipped_urls_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.skipped_urls)
-    |> Jsont.Object.mem "submitted_urls"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Submit_result_item_skipped_urls_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.submitted_urls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Submit_result_item"
+           (fun skipped_urls submitted_urls -> { skipped_urls; submitted_urls })
+        |> Jsont.Object.mem "skipped_urls"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Submit_result_item_skipped_urls_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.skipped_urls)
+        |> Jsont.Object.mem "submitted_urls"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Submit_result_item_skipped_urls_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.submitted_urls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~skipped_urls ~submitted_urls () = { skipped_urls; submitted_urls }
 end

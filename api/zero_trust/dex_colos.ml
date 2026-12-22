@@ -6,18 +6,20 @@ module Colos_response_item = struct
   type t = { airport_code : string; city : string; country_code : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Colos_response_item"
-      (fun airport_code city country_code ->
-        { airport_code; city; country_code })
-    |> Jsont.Object.mem "airportCode"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.airport_code)
-    |> Jsont.Object.mem "city" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "countryCode"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.country_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Colos_response_item"
+           (fun airport_code city country_code ->
+             { airport_code; city; country_code })
+        |> Jsont.Object.mem "airportCode"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.airport_code)
+        |> Jsont.Object.mem "city" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "countryCode"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.country_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~airport_code ~city ~country_code () =
     { airport_code; city; country_code }
@@ -37,7 +39,10 @@ module List_sort_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ~from ~to_ ?sort_by () =

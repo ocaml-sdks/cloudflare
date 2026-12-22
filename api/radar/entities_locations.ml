@@ -14,24 +14,32 @@ module List_result_locations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_locations_item"
-      (fun alpha2 continent latitude longitude name region subregion ->
-        { alpha2; continent; latitude; longitude; name; region; subregion })
-    |> Jsont.Object.mem "alpha2" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.alpha2)
-    |> Jsont.Object.mem "continent" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.continent)
-    |> Jsont.Object.mem "latitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "longitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "subregion" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subregion)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_locations_item"
+           (fun alpha2 continent latitude longitude name region subregion ->
+             { alpha2; continent; latitude; longitude; name; region; subregion })
+        |> Jsont.Object.mem "alpha2"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.alpha2)
+        |> Jsont.Object.mem "continent"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.continent)
+        |> Jsont.Object.mem "latitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "longitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "region"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "subregion"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subregion)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~alpha2 ~continent ~latitude ~longitude ~name ~region ~subregion () =
     { alpha2; continent; latitude; longitude; name; region; subregion }
@@ -41,13 +49,15 @@ module List_result = struct
   type t = { locations : List_result_locations_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun locations -> { locations })
-    |> Jsont.Object.mem "locations"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_locations_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.locations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun locations -> { locations })
+        |> Jsont.Object.mem "locations"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_locations_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.locations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~locations () = { locations }
 end
@@ -74,7 +84,10 @@ module List_continent = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_continent" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_continent" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Format = struct
@@ -84,7 +97,9 @@ module Format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_result_location = struct
@@ -100,45 +115,53 @@ module Get_result_location = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_location"
-      (fun
-        alpha2
-        confidence_level
-        continent
-        latitude
-        longitude
-        name
-        region
-        subregion
-      ->
-        {
-          alpha2;
-          confidence_level;
-          continent;
-          latitude;
-          longitude;
-          name;
-          region;
-          subregion;
-        })
-    |> Jsont.Object.mem "alpha2" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.alpha2)
-    |> Jsont.Object.mem "confidenceLevel"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.confidence_level)
-    |> Jsont.Object.mem "continent" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.continent)
-    |> Jsont.Object.mem "latitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.latitude)
-    |> Jsont.Object.mem "longitude" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.longitude)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "subregion" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subregion)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_location"
+           (fun
+             alpha2
+             confidence_level
+             continent
+             latitude
+             longitude
+             name
+             region
+             subregion
+           ->
+             {
+               alpha2;
+               confidence_level;
+               continent;
+               latitude;
+               longitude;
+               name;
+               region;
+               subregion;
+             })
+        |> Jsont.Object.mem "alpha2"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.alpha2)
+        |> Jsont.Object.mem "confidenceLevel"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.confidence_level)
+        |> Jsont.Object.mem "continent"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.continent)
+        |> Jsont.Object.mem "latitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.latitude)
+        |> Jsont.Object.mem "longitude"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.longitude)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "region"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "subregion"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subregion)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~alpha2 ~confidence_level ~continent ~latitude ~longitude ~name
       ~region ~subregion () =
@@ -158,10 +181,12 @@ module Get_result = struct
   type t = { location : Get_result_location.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun location -> { location })
-    |> Jsont.Object.mem "location" Get_result_location.jsont
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun location -> { location })
+        |> Jsont.Object.mem "location" Get_result_location.jsont
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~location () = { location }
 end

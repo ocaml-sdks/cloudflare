@@ -18,8 +18,10 @@ module List_result_item_reference_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_reference_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_result_item_reference_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_result_item = struct
@@ -31,23 +33,25 @@ module List_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item"
-      (fun reference_type resource_id resource_name resource_type ->
-        { reference_type; resource_id; resource_name; resource_type })
-    |> Jsont.Object.mem "reference_type"
-         (Jsont.option List_result_item_reference_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reference_type)
-    |> Jsont.Object.mem "resource_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_id)
-    |> Jsont.Object.mem "resource_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_name)
-    |> Jsont.Object.mem "resource_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_item"
+           (fun reference_type resource_id resource_name resource_type ->
+             { reference_type; resource_id; resource_name; resource_type })
+        |> Jsont.Object.mem "reference_type"
+             (Jsont.option List_result_item_reference_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reference_type)
+        |> Jsont.Object.mem "resource_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_id)
+        |> Jsont.Object.mem "resource_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_name)
+        |> Jsont.Object.mem "resource_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?reference_type ?resource_id ?resource_name ?resource_type () =
     { reference_type; resource_id; resource_name; resource_type }

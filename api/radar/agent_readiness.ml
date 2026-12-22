@@ -6,13 +6,15 @@ module Summary_result_meta_domain_categories_item = struct
   type t = { name : string; value : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Summary_result_meta_domain_categories_item"
-      (fun name value -> { name; value })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Summary_result_meta_domain_categories_item"
+           (fun name value -> { name; value })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~value () = { name; value }
 end
@@ -52,21 +54,25 @@ module Summary_result_meta_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_result_meta_normalization" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Summary_result_meta_normalization" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Summary_result_meta_units_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Summary_result_meta_units_item" (fun name value ->
-        { name; value })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Summary_result_meta_units_item"
+           (fun name value -> { name; value })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~value () = { name; value }
 end
@@ -83,51 +89,55 @@ module Summary_result_meta = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Summary_result_meta"
-      (fun
-        date
-        domain_categories
-        last_updated
-        normalization
-        successful_domains
-        total_domains
-        units
-      ->
-        {
-          date;
-          domain_categories;
-          last_updated;
-          normalization;
-          successful_domains;
-          total_domains;
-          units;
-        })
-    |> Jsont.Object.mem "date"
-         (Cloudflare_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "domainCategories"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Summary_result_meta_domain_categories_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.domain_categories)
-    |> Jsont.Object.mem "lastUpdated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "normalization" Summary_result_meta_normalization.jsont
-         ~enc:(fun (r : t) -> r.normalization)
-    |> Jsont.Object.mem "successfulDomains"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.successful_domains)
-    |> Jsont.Object.mem "totalDomains" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_domains)
-    |> Jsont.Object.mem "units"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Summary_result_meta_units_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.units)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Summary_result_meta"
+           (fun
+             date
+             domain_categories
+             last_updated
+             normalization
+             successful_domains
+             total_domains
+             units
+           ->
+             {
+               date;
+               domain_categories;
+               last_updated;
+               normalization;
+               successful_domains;
+               total_domains;
+               units;
+             })
+        |> Jsont.Object.mem "date"
+             (Cloudflare_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "domainCategories"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Summary_result_meta_domain_categories_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.domain_categories)
+        |> Jsont.Object.mem "lastUpdated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "normalization"
+             Summary_result_meta_normalization.jsont ~enc:(fun (r : t) ->
+               r.normalization)
+        |> Jsont.Object.mem "successfulDomains"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.successful_domains)
+        |> Jsont.Object.mem "totalDomains"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_domains)
+        |> Jsont.Object.mem "units"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Summary_result_meta_units_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.units)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?date ~domain_categories ?last_updated ~normalization
       ~successful_domains ~total_domains ~units () =
@@ -149,16 +159,18 @@ module Summary_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Summary_result" (fun meta summary_0 ->
-        { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Summary_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
-    |> Jsont.Object.mem "summary_0"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.summary_0)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Summary_result" (fun meta summary_0 ->
+             { meta; summary_0 })
+        |> Jsont.Object.mem "meta" Summary_result_meta.jsont
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "summary_0"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.summary_0)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
@@ -170,7 +182,10 @@ module Summary_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Summary_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let summary ~dimension ?date ?domain_category ?name ?format () =

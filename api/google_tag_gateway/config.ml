@@ -13,40 +13,44 @@ module Google_tag_gateway_config_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Google_tag_gateway_config_response"
-      (fun
-        enabled
-        endpoint
-        forward_client_ip_headers
-        hide_original_ip
-        measurement_id
-        set_up_tag
-      ->
-        {
-          enabled;
-          endpoint;
-          forward_client_ip_headers;
-          hide_original_ip;
-          measurement_id;
-          set_up_tag;
-        })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "forwardClientIpHeaders" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.forward_client_ip_headers)
-    |> Jsont.Object.mem "hideOriginalIp"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.hide_original_ip)
-    |> Jsont.Object.mem "measurementId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.measurement_id)
-    |> Jsont.Object.mem "setUpTag" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.set_up_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Google_tag_gateway_config_response"
+           (fun
+             enabled
+             endpoint
+             forward_client_ip_headers
+             hide_original_ip
+             measurement_id
+             set_up_tag
+           ->
+             {
+               enabled;
+               endpoint;
+               forward_client_ip_headers;
+               hide_original_ip;
+               measurement_id;
+               set_up_tag;
+             })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "forwardClientIpHeaders" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.forward_client_ip_headers)
+        |> Jsont.Object.mem "hideOriginalIp"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.hide_original_ip)
+        |> Jsont.Object.mem "measurementId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.measurement_id)
+        |> Jsont.Object.mem "setUpTag" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.set_up_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~endpoint ?forward_client_ip_headers ~hide_original_ip
       ~measurement_id ?set_up_tag () =
@@ -71,40 +75,44 @@ module Google_tag_gateway_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Google_tag_gateway_config"
-      (fun
-        enabled
-        endpoint
-        forward_client_ip_headers
-        hide_original_ip
-        measurement_id
-        set_up_tag
-      ->
-        {
-          enabled;
-          endpoint;
-          forward_client_ip_headers;
-          hide_original_ip;
-          measurement_id;
-          set_up_tag;
-        })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "forwardClientIpHeaders" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.forward_client_ip_headers)
-    |> Jsont.Object.mem "hideOriginalIp" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_original_ip)
-    |> Jsont.Object.mem "measurementId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.measurement_id)
-    |> Jsont.Object.mem "setUpTag" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.set_up_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Google_tag_gateway_config"
+           (fun
+             enabled
+             endpoint
+             forward_client_ip_headers
+             hide_original_ip
+             measurement_id
+             set_up_tag
+           ->
+             {
+               enabled;
+               endpoint;
+               forward_client_ip_headers;
+               hide_original_ip;
+               measurement_id;
+               set_up_tag;
+             })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "forwardClientIpHeaders" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.forward_client_ip_headers)
+        |> Jsont.Object.mem "hideOriginalIp" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_original_ip)
+        |> Jsont.Object.mem "measurementId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.measurement_id)
+        |> Jsont.Object.mem "setUpTag" (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.set_up_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~endpoint ?forward_client_ip_headers ?hide_original_ip
       ~measurement_id ?set_up_tag () =

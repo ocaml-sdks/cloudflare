@@ -6,15 +6,17 @@ module Environment_position = struct
   type t = { after : string option; before : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Environment_position" (fun after before ->
-        { after; before })
-    |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.after)
-    |> Jsont.Object.mem "before" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.before)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Environment_position" (fun after before ->
+             { after; before })
+        |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.after)
+        |> Jsont.Object.mem "before" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.before)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?after ?before () = { after; before }
 end
@@ -31,44 +33,46 @@ module Environment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Environment"
-      (fun
-        expression
-        http_application_id
-        locked_on_deployment
-        name
-        position
-        ref
-        version
-      ->
-        {
-          expression;
-          http_application_id;
-          locked_on_deployment;
-          name;
-          position;
-          ref;
-          version;
-        })
-    |> Jsont.Object.mem "expression"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "http_application_id"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_application_id)
-    |> Jsont.Object.mem "locked_on_deployment" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.locked_on_deployment)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "position" Environment_position.jsont
-         ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Environment"
+           (fun
+             expression
+             http_application_id
+             locked_on_deployment
+             name
+             position
+             ref
+             version
+           ->
+             {
+               expression;
+               http_application_id;
+               locked_on_deployment;
+               name;
+               position;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "expression"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "http_application_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_application_id)
+        |> Jsont.Object.mem "locked_on_deployment" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.locked_on_deployment)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "position" Environment_position.jsont
+             ~enc:(fun (r : t) -> r.position)
+        |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~expression ?http_application_id ?locked_on_deployment ~name
       ~position ~ref ?version () =
@@ -88,13 +92,15 @@ module Environments_result = struct
   type t = { environments : Environment.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Environments_result" (fun environments ->
-        { environments })
-    |> Jsont.Object.mem "environments"
-         (Cloudflare_runtime.lenient [] (Jsont.list Environment.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.environments)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Environments_result" (fun environments ->
+             { environments })
+        |> Jsont.Object.mem "environments"
+             (Cloudflare_runtime.lenient [] (Jsont.list Environment.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.environments)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~environments () = { environments }
 end
@@ -103,13 +109,15 @@ module Environments_request = struct
   type t = { environments : Environment.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Environments_request" (fun environments ->
-        { environments })
-    |> Jsont.Object.mem "environments"
-         (Cloudflare_runtime.lenient [] (Jsont.list Environment.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.environments)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Environments_request" (fun environments ->
+             { environments })
+        |> Jsont.Object.mem "environments"
+             (Cloudflare_runtime.lenient [] (Jsont.list Environment.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.environments)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~environments () = { environments }
 end

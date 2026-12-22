@@ -11,28 +11,34 @@ module Storage_usage_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Storage_usage_result"
-      (fun
-        creator total_storage_minutes total_storage_minutes_limit video_count ->
-        {
-          creator;
-          total_storage_minutes;
-          total_storage_minutes_limit;
-          video_count;
-        })
-    |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "totalStorageMinutes" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_storage_minutes)
-    |> Jsont.Object.mem "totalStorageMinutesLimit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_storage_minutes_limit)
-    |> Jsont.Object.mem "videoCount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.video_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Storage_usage_result"
+           (fun
+             creator
+             total_storage_minutes
+             total_storage_minutes_limit
+             video_count
+           ->
+             {
+               creator;
+               total_storage_minutes;
+               total_storage_minutes_limit;
+               video_count;
+             })
+        |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "totalStorageMinutes" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_storage_minutes)
+        |> Jsont.Object.mem "totalStorageMinutesLimit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_storage_minutes_limit)
+        |> Jsont.Object.mem "videoCount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.video_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?creator ?total_storage_minutes ?total_storage_minutes_limit
       ?video_count () =

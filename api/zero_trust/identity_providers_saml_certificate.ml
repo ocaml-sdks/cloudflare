@@ -11,22 +11,24 @@ module Saml_certificate = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Saml_certificate"
-      (fun is_current not_after public_certificate uid ->
-        { is_current; not_after; public_certificate; uid })
-    |> Jsont.Object.mem "is_current"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_current)
-    |> Jsont.Object.mem "not_after"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.not_after)
-    |> Jsont.Object.mem "public_certificate"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.public_certificate)
-    |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Saml_certificate"
+           (fun is_current not_after public_certificate uid ->
+             { is_current; not_after; public_certificate; uid })
+        |> Jsont.Object.mem "is_current"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_current)
+        |> Jsont.Object.mem "not_after"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.not_after)
+        |> Jsont.Object.mem "public_certificate"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.public_certificate)
+        |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~is_current ?not_after ~public_certificate ~uid () =
     { is_current; not_after; public_certificate; uid }
@@ -42,33 +44,41 @@ module Saml_certificate_set = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Saml_certificate_set"
-      (fun created_at current_certificate previous_certificate uid updated_at ->
-        {
-          created_at;
-          current_certificate;
-          previous_certificate;
-          uid;
-          updated_at;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "current_certificate"
-         (Jsont.option Saml_certificate.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_certificate)
-    |> Jsont.Object.mem "previous_certificate" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_certificate)
-    |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Saml_certificate_set"
+           (fun
+             created_at
+             current_certificate
+             previous_certificate
+             uid
+             updated_at
+           ->
+             {
+               created_at;
+               current_certificate;
+               previous_certificate;
+               uid;
+               updated_at;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "current_certificate"
+             (Jsont.option Saml_certificate.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.current_certificate)
+        |> Jsont.Object.mem "previous_certificate" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_certificate)
+        |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?current_certificate ?previous_certificate ~uid
       ?updated_at () =

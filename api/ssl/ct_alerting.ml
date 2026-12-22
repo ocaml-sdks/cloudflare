@@ -6,15 +6,18 @@ module Ct_alerting_subscription = struct
   type t = { emails : string list option; enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ct_alerting_subscription" (fun emails enabled ->
-        { emails; enabled })
-    |> Jsont.Object.mem "emails"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.emails)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ct_alerting_subscription"
+           (fun emails enabled -> { emails; enabled })
+        |> Jsont.Object.mem "emails"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.emails)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?emails ~enabled () = { emails; enabled }
 end
@@ -23,15 +26,18 @@ module Ct_alerting_subscription_update = struct
   type t = { emails : string list option; enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ct_alerting_subscription_update"
-      (fun emails enabled -> { emails; enabled })
-    |> Jsont.Object.mem "emails"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.emails)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ct_alerting_subscription_update"
+           (fun emails enabled -> { emails; enabled })
+        |> Jsont.Object.mem "emails"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.emails)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?emails ~enabled () = { emails; enabled }
 end

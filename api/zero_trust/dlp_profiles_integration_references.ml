@@ -11,20 +11,22 @@ module Referencing_data_class = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Referencing_data_class"
-      (fun current_expression id name resulting_expression ->
-        { current_expression; id; name; resulting_expression })
-    |> Jsont.Object.mem "current_expression"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.current_expression)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "resulting_expression" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.resulting_expression)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Referencing_data_class"
+           (fun current_expression id name resulting_expression ->
+             { current_expression; id; name; resulting_expression })
+        |> Jsont.Object.mem "current_expression"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.current_expression)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "resulting_expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.resulting_expression)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~current_expression ~id ~name ?resulting_expression () =
     { current_expression; id; name; resulting_expression }
@@ -34,12 +36,14 @@ module Data_class_ref = struct
   type t = { id : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Data_class_ref" (fun id name -> { id; name })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Data_class_ref" (fun id name -> { id; name })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name () = { id; name }
 end
@@ -48,12 +52,14 @@ module Entry_profile = struct
   type t = { id : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Entry_profile" (fun id name -> { id; name })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Entry_profile" (fun id name -> { id; name })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name () = { id; name }
 end
@@ -67,22 +73,24 @@ module Referenced_integration_entry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Referenced_integration_entry"
-      (fun id name referenced_by_data_classes referenced_by_profiles ->
-        { id; name; referenced_by_data_classes; referenced_by_profiles })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "referenced_by_data_classes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Data_class_ref.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.referenced_by_data_classes)
-    |> Jsont.Object.mem "referenced_by_profiles"
-         (Cloudflare_runtime.lenient [] (Jsont.list Entry_profile.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.referenced_by_profiles)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Referenced_integration_entry"
+           (fun id name referenced_by_data_classes referenced_by_profiles ->
+             { id; name; referenced_by_data_classes; referenced_by_profiles })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "referenced_by_data_classes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Data_class_ref.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.referenced_by_data_classes)
+        |> Jsont.Object.mem "referenced_by_profiles"
+             (Cloudflare_runtime.lenient [] (Jsont.list Entry_profile.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.referenced_by_profiles)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ~referenced_by_data_classes ~referenced_by_profiles () =
     { id; name; referenced_by_data_classes; referenced_by_profiles }
@@ -96,23 +104,25 @@ module Integration_profile_references = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Integration_profile_references"
-      (fun data_classes entries integration_exists ->
-        { data_classes; entries; integration_exists })
-    |> Jsont.Object.mem "data_classes"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Referencing_data_class.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data_classes)
-    |> Jsont.Object.mem "entries"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Referenced_integration_entry.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.entries)
-    |> Jsont.Object.mem "integration_exists"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.integration_exists)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Integration_profile_references"
+           (fun data_classes entries integration_exists ->
+             { data_classes; entries; integration_exists })
+        |> Jsont.Object.mem "data_classes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Referencing_data_class.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data_classes)
+        |> Jsont.Object.mem "entries"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Referenced_integration_entry.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.entries)
+        |> Jsont.Object.mem "integration_exists"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.integration_exists)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data_classes ~entries ~integration_exists () =
     { data_classes; entries; integration_exists }

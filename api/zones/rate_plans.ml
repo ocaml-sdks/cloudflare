@@ -25,8 +25,10 @@ module Components_schemas_name = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Components_schemas_name" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Components_schemas_name" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Plan_component_value = struct
@@ -37,18 +39,20 @@ module Plan_component_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Plan_component_value"
-      (fun default name unit_price -> { default; name; unit_price })
-    |> Jsont.Object.mem "default" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "name" (Jsont.option Components_schemas_name.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "unit_price" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unit_price)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Plan_component_value"
+           (fun default name unit_price -> { default; name; unit_price })
+        |> Jsont.Object.mem "default" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "name" (Jsont.option Components_schemas_name.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "unit_price" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unit_price)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default ?name ?unit_price () = { default; name; unit_price }
 end
@@ -71,8 +75,10 @@ module Schemas_frequency = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Schemas_frequency" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Schemas_frequency" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Schemas_rate_plan = struct
@@ -86,29 +92,31 @@ module Schemas_rate_plan = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schemas_rate_plan"
-      (fun components currency duration frequency id name ->
-        { components; currency; duration; frequency; id; name })
-    |> Jsont.Object.mem "components"
-         (Jsont.option (Jsont.list Plan_component_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.components)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "duration" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "frequency" (Jsont.option Schemas_frequency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frequency)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schemas_rate_plan"
+           (fun components currency duration frequency id name ->
+             { components; currency; duration; frequency; id; name })
+        |> Jsont.Object.mem "components"
+             (Jsont.option (Jsont.list Plan_component_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.components)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "duration" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.duration)
+        |> Jsont.Object.mem "frequency" (Jsont.option Schemas_frequency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frequency)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?components ?currency ?duration ?frequency ?id ?name () =
     { components; currency; duration; frequency; id; name }

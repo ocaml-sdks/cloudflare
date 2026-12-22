@@ -12,37 +12,39 @@ module Netflow_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Netflow_config"
-      (fun
-        active_timeout
-        collector_ip
-        collector_port
-        inactive_timeout
-        sampling_rate
-      ->
-        {
-          active_timeout;
-          collector_ip;
-          collector_port;
-          inactive_timeout;
-          sampling_rate;
-        })
-    |> Jsont.Object.mem "active_timeout" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_timeout)
-    |> Jsont.Object.mem "collector_ip"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.collector_ip)
-    |> Jsont.Object.mem "collector_port" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collector_port)
-    |> Jsont.Object.mem "inactive_timeout" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inactive_timeout)
-    |> Jsont.Object.mem "sampling_rate" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sampling_rate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Netflow_config"
+           (fun
+             active_timeout
+             collector_ip
+             collector_port
+             inactive_timeout
+             sampling_rate
+           ->
+             {
+               active_timeout;
+               collector_ip;
+               collector_port;
+               inactive_timeout;
+               sampling_rate;
+             })
+        |> Jsont.Object.mem "active_timeout" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_timeout)
+        |> Jsont.Object.mem "collector_ip"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.collector_ip)
+        |> Jsont.Object.mem "collector_port" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collector_port)
+        |> Jsont.Object.mem "inactive_timeout" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inactive_timeout)
+        |> Jsont.Object.mem "sampling_rate" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sampling_rate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_timeout ~collector_ip ?collector_port ?inactive_timeout
       ?sampling_rate () =
@@ -65,37 +67,39 @@ module Netflow_config_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Netflow_config_request"
-      (fun
-        active_timeout
-        collector_ip
-        collector_port
-        inactive_timeout
-        sampling_rate
-      ->
-        {
-          active_timeout;
-          collector_ip;
-          collector_port;
-          inactive_timeout;
-          sampling_rate;
-        })
-    |> Jsont.Object.mem "active_timeout" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.active_timeout)
-    |> Jsont.Object.mem "collector_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collector_ip)
-    |> Jsont.Object.mem "collector_port" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collector_port)
-    |> Jsont.Object.mem "inactive_timeout" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inactive_timeout)
-    |> Jsont.Object.mem "sampling_rate" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sampling_rate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Netflow_config_request"
+           (fun
+             active_timeout
+             collector_ip
+             collector_port
+             inactive_timeout
+             sampling_rate
+           ->
+             {
+               active_timeout;
+               collector_ip;
+               collector_port;
+               inactive_timeout;
+               sampling_rate;
+             })
+        |> Jsont.Object.mem "active_timeout" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_timeout)
+        |> Jsont.Object.mem "collector_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collector_ip)
+        |> Jsont.Object.mem "collector_port" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collector_port)
+        |> Jsont.Object.mem "inactive_timeout" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inactive_timeout)
+        |> Jsont.Object.mem "sampling_rate" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sampling_rate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_timeout ?collector_ip ?collector_port ?inactive_timeout
       ?sampling_rate () =

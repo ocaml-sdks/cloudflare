@@ -43,8 +43,10 @@ module Disposition_label = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Disposition_label" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Disposition_label" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Attachment = struct
@@ -61,47 +63,58 @@ module Attachment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Attachment"
-      (fun
-        content_type detection encrypted filename md5 name sha1 sha256 size ->
-        {
-          content_type;
-          detection;
-          encrypted;
-          filename;
-          md5;
-          name;
-          sha1;
-          sha256;
-          size;
-        })
-    |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "detection" (Jsont.option Disposition_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.detection)
-    |> Jsont.Object.mem "encrypted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encrypted)
-    |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "md5" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.md5)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "sha1" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha1)
-    |> Jsont.Object.mem "sha256" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256)
-    |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Attachment"
+           (fun
+             content_type
+             detection
+             encrypted
+             filename
+             md5
+             name
+             sha1
+             sha256
+             size
+           ->
+             {
+               content_type;
+               detection;
+               encrypted;
+               filename;
+               md5;
+               name;
+               sha1;
+               sha256;
+               size;
+             })
+        |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "detection" (Jsont.option Disposition_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.detection)
+        |> Jsont.Object.mem "encrypted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encrypted)
+        |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "md5" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.md5)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "sha1" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha1)
+        |> Jsont.Object.mem "sha256" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha256)
+        |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content_type ?detection ?encrypted ?filename ?md5 ?name ?sha1
       ?sha256 ~size () =
@@ -132,47 +145,59 @@ module Finding = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Finding"
-      (fun attachment detail detection field name portion reason score value ->
-        {
-          attachment;
-          detail;
-          detection;
-          field;
-          name;
-          portion;
-          reason;
-          score;
-          value;
-        })
-    |> Jsont.Object.mem "attachment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attachment)
-    |> Jsont.Object.mem "detail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.detail)
-    |> Jsont.Object.mem "detection" (Jsont.option Disposition_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.detection)
-    |> Jsont.Object.mem "field" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "portion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.portion)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.score)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Finding"
+           (fun
+             attachment
+             detail
+             detection
+             field
+             name
+             portion
+             reason
+             score
+             value
+           ->
+             {
+               attachment;
+               detail;
+               detection;
+               field;
+               name;
+               portion;
+               reason;
+               score;
+               value;
+             })
+        |> Jsont.Object.mem "attachment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attachment)
+        |> Jsont.Object.mem "detail" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.detail)
+        |> Jsont.Object.mem "detection" (Jsont.option Disposition_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.detection)
+        |> Jsont.Object.mem "field" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "portion" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.portion)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.score)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attachment ?detail ?detection ?field ?name ?portion ?reason ?score
       ?value () =
@@ -193,12 +218,15 @@ module Message_header = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_header" (fun name value -> { name; value })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_header" (fun name value ->
+             { name; value })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~value () = { name; value }
 end
@@ -207,13 +235,15 @@ module Link = struct
   type t = { href : string; text : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Link" (fun href text -> { href; text })
-    |> Jsont.Object.mem "href" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.href)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Link" (fun href text -> { href; text })
+        |> Jsont.Object.mem "href" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.href)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~href ?text () = { href; text }
 end
@@ -228,24 +258,27 @@ module Message_detection_details_sender_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_detection_details_sender_info"
-      (fun as_name as_number geo ip pld -> { as_name; as_number; geo; ip; pld })
-    |> Jsont.Object.mem "as_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.as_name)
-    |> Jsont.Object.mem "as_number" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.as_number)
-    |> Jsont.Object.mem "geo" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.geo)
-    |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.mem "pld" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pld)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_detection_details_sender_info"
+           (fun as_name as_number geo ip pld ->
+             { as_name; as_number; geo; ip; pld })
+        |> Jsont.Object.mem "as_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.as_name)
+        |> Jsont.Object.mem "as_number" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.as_number)
+        |> Jsont.Object.mem "geo" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geo)
+        |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.mem "pld" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pld)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?as_name ?as_number ?geo ?ip ?pld () =
     { as_name; as_number; geo; ip; pld }
@@ -259,18 +292,20 @@ module Threat_category = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Threat_category" (fun description id name ->
-        { description; id; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Threat_category" (fun description id name ->
+             { description; id; name })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?id ?name () = { description; id; name }
 end
@@ -295,8 +330,10 @@ module Validation_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Validation_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Validation_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Validation = struct
@@ -308,21 +345,23 @@ module Validation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Validation" (fun comment dkim dmarc spf ->
-        { comment; dkim; dmarc; spf })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "dkim" (Jsont.option Validation_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dkim)
-    |> Jsont.Object.mem "dmarc" (Jsont.option Validation_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dmarc)
-    |> Jsont.Object.mem "spf" (Jsont.option Validation_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spf)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Validation" (fun comment dkim dmarc spf ->
+             { comment; dkim; dmarc; spf })
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "dkim" (Jsont.option Validation_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dkim)
+        |> Jsont.Object.mem "dmarc" (Jsont.option Validation_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dmarc)
+        |> Jsont.Object.mem "spf" (Jsont.option Validation_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spf)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment ?dkim ?dmarc ?spf () = { comment; dkim; dmarc; spf }
 end
@@ -341,61 +380,64 @@ module Message_detection_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_detection_details"
-      (fun
-        action
-        attachments
-        final_disposition
-        findings
-        headers
-        links
-        sender_info
-        threat_categories
-        validation
-      ->
-        {
-          action;
-          attachments;
-          final_disposition;
-          findings;
-          headers;
-          links;
-          sender_info;
-          threat_categories;
-          validation;
-        })
-    |> Jsont.Object.mem "action" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "attachments"
-         (Cloudflare_runtime.lenient [] (Jsont.list Attachment.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.attachments)
-    |> Jsont.Object.mem "final_disposition"
-         (Jsont.option Disposition_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.final_disposition)
-    |> Jsont.Object.mem "findings"
-         (Jsont.option (Jsont.list Finding.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.findings)
-    |> Jsont.Object.mem "headers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Message_header.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "links"
-         (Cloudflare_runtime.lenient [] (Jsont.list Link.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.mem "sender_info"
-         Message_detection_details_sender_info.jsont ~enc:(fun (r : t) ->
-           r.sender_info)
-    |> Jsont.Object.mem "threat_categories"
-         (Cloudflare_runtime.lenient [] (Jsont.list Threat_category.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.threat_categories)
-    |> Jsont.Object.mem "validation" Validation.jsont ~enc:(fun (r : t) ->
-        r.validation)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_detection_details"
+           (fun
+             action
+             attachments
+             final_disposition
+             findings
+             headers
+             links
+             sender_info
+             threat_categories
+             validation
+           ->
+             {
+               action;
+               attachments;
+               final_disposition;
+               findings;
+               headers;
+               links;
+               sender_info;
+               threat_categories;
+               validation;
+             })
+        |> Jsont.Object.mem "action"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "attachments"
+             (Cloudflare_runtime.lenient [] (Jsont.list Attachment.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.attachments)
+        |> Jsont.Object.mem "final_disposition"
+             (Jsont.option Disposition_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.final_disposition)
+        |> Jsont.Object.mem "findings"
+             (Jsont.option (Jsont.list Finding.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.findings)
+        |> Jsont.Object.mem "headers"
+             (Cloudflare_runtime.lenient [] (Jsont.list Message_header.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "links"
+             (Cloudflare_runtime.lenient [] (Jsont.list Link.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.mem "sender_info"
+             Message_detection_details_sender_info.jsont ~enc:(fun (r : t) ->
+               r.sender_info)
+        |> Jsont.Object.mem "threat_categories"
+             (Cloudflare_runtime.lenient [] (Jsont.list Threat_category.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.threat_categories)
+        |> Jsont.Object.mem "validation" Validation.jsont ~enc:(fun (r : t) ->
+            r.validation)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ~attachments ?final_disposition ?findings ~headers ~links
       ~sender_info ~threat_categories ~validation () =

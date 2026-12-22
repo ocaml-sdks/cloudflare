@@ -20,8 +20,10 @@ module List_result_item_resource_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_resource_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_result_item_resource_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_result_item = struct
@@ -34,23 +36,33 @@ module List_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item"
-      (fun created_at destinations resource_id resource_type updated_at ->
-        { created_at; destinations; resource_id; resource_type; updated_at })
-    |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "destinations"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.destinations)
-    |> Jsont.Object.mem "resourceId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.resource_id)
-    |> Jsont.Object.mem "resourceType" List_result_item_resource_type.jsont
-         ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_item"
+           (fun created_at destinations resource_id resource_type updated_at ->
+             {
+               created_at;
+               destinations;
+               resource_id;
+               resource_type;
+               updated_at;
+             })
+        |> Jsont.Object.mem "createdAt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "destinations"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.destinations)
+        |> Jsont.Object.mem "resourceId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.resource_id)
+        |> Jsont.Object.mem "resourceType" List_result_item_resource_type.jsont
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.mem "updatedAt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~destinations ~resource_id ~resource_type ~updated_at ()
       =
@@ -61,15 +73,17 @@ module Upsert_body_requester = struct
   type t = { requester_id : string; requester_type : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Upsert_body_requester"
-      (fun requester_id requester_type -> { requester_id; requester_type })
-    |> Jsont.Object.mem "requesterId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.requester_id)
-    |> Jsont.Object.mem "requesterType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.requester_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Upsert_body_requester"
+           (fun requester_id requester_type -> { requester_id; requester_type })
+        |> Jsont.Object.mem "requesterId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.requester_id)
+        |> Jsont.Object.mem "requesterType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.requester_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~requester_id () = { requester_id; requester_type = "workers" }
 end
@@ -82,19 +96,21 @@ module Upsert_body_resources_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Upsert_body_resources_item"
-      (fun destinations resource_id resource_type ->
-        { destinations; resource_id; resource_type })
-    |> Jsont.Object.mem "destinations"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.destinations)
-    |> Jsont.Object.mem "resourceId"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.resource_id)
-    |> Jsont.Object.mem "resourceType" List_result_item_resource_type.jsont
-         ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Upsert_body_resources_item"
+           (fun destinations resource_id resource_type ->
+             { destinations; resource_id; resource_type })
+        |> Jsont.Object.mem "destinations"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.destinations)
+        |> Jsont.Object.mem "resourceId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.resource_id)
+        |> Jsont.Object.mem "resourceType" List_result_item_resource_type.jsont
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destinations ~resource_id ~resource_type () =
     { destinations; resource_id; resource_type }
@@ -107,16 +123,18 @@ module Upsert_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Upsert_body" (fun requester resources ->
-        { requester; resources })
-    |> Jsont.Object.mem "requester" Upsert_body_requester.jsont
-         ~enc:(fun (r : t) -> r.requester)
-    |> Jsont.Object.mem "resources"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Upsert_body_resources_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Upsert_body" (fun requester resources ->
+             { requester; resources })
+        |> Jsont.Object.mem "requester" Upsert_body_requester.jsont
+             ~enc:(fun (r : t) -> r.requester)
+        |> Jsont.Object.mem "resources"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Upsert_body_resources_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~requester ~resources () = { requester; resources }
 end

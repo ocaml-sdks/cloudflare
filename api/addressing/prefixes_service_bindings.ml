@@ -22,19 +22,23 @@ module Provisioning_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Provisioning_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Provisioning_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Provisioning = struct
   type t = { state : Provisioning_state.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Provisioning" (fun state -> { state })
-    |> Jsont.Object.mem "state" (Jsont.option Provisioning_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Provisioning" (fun state -> { state })
+        |> Jsont.Object.mem "state" (Jsont.option Provisioning_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state () = { state }
 end
@@ -49,25 +53,27 @@ module Service_binding = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Service_binding"
-      (fun cidr id provisioning service_id service_name ->
-        { cidr; id; provisioning; service_id; service_name })
-    |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "provisioning" (Jsont.option Provisioning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provisioning)
-    |> Jsont.Object.mem "service_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_id)
-    |> Jsont.Object.mem "service_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Service_binding"
+           (fun cidr id provisioning service_id service_name ->
+             { cidr; id; provisioning; service_id; service_name })
+        |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "provisioning" (Jsont.option Provisioning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provisioning)
+        |> Jsont.Object.mem "service_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_id)
+        |> Jsont.Object.mem "service_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cidr ?id ?provisioning ?service_id ?service_name () =
     { cidr; id; provisioning; service_id; service_name }
@@ -77,14 +83,16 @@ module Create_binding_request = struct
   type t = { cidr : string; service_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_binding_request" (fun cidr service_id ->
-        { cidr; service_id })
-    |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "service_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.service_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_binding_request" (fun cidr service_id ->
+             { cidr; service_id })
+        |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.mem "service_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.service_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cidr ~service_id () = { cidr; service_id }
 end

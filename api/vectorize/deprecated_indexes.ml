@@ -18,7 +18,10 @@ module Index_metric = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_metric" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_metric" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Index_preset = struct
@@ -47,7 +50,10 @@ module Index_preset = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Index_preset" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Index_preset" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_index_response_config = struct
@@ -58,16 +64,19 @@ module Create_index_response_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_index_response_config"
-      (fun dimensions metric preset -> { dimensions; metric; preset })
-    |> Jsont.Object.mem "dimensions" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.dimensions)
-    |> Jsont.Object.mem "metric" Index_metric.jsont ~enc:(fun (r : t) ->
-        r.metric)
-    |> Jsont.Object.mem "preset" (Jsont.option Index_preset.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preset)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_index_response_config"
+           (fun dimensions metric preset -> { dimensions; metric; preset })
+        |> Jsont.Object.mem "dimensions"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.dimensions)
+        |> Jsont.Object.mem "metric" Index_metric.jsont ~enc:(fun (r : t) ->
+            r.metric)
+        |> Jsont.Object.mem "preset" (Jsont.option Index_preset.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preset)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dimensions ~metric ?preset () = { dimensions; metric; preset }
 end
@@ -82,28 +91,30 @@ module Create_index_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_index_response"
-      (fun config created_on description modified_on name ->
-        { config; created_on; description; modified_on; name })
-    |> Jsont.Object.mem "config"
-         (Jsont.option Create_index_response_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_index_response"
+           (fun config created_on description modified_on name ->
+             { config; created_on; description; modified_on; name })
+        |> Jsont.Object.mem "config"
+             (Jsont.option Create_index_response_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ?created_on ?description ?modified_on ?name () =
     { config; created_on; description; modified_on; name }
@@ -113,13 +124,16 @@ module Index_dimension_configuration = struct
   type t = { dimensions : int; metric : Index_metric.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Index_dimension_configuration"
-      (fun dimensions metric -> { dimensions; metric })
-    |> Jsont.Object.mem "dimensions" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.dimensions)
-    |> Jsont.Object.mem "metric" Index_metric.jsont ~enc:(fun (r : t) ->
-        r.metric)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Index_dimension_configuration"
+           (fun dimensions metric -> { dimensions; metric })
+        |> Jsont.Object.mem "dimensions"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.dimensions)
+        |> Jsont.Object.mem "metric" Index_metric.jsont ~enc:(fun (r : t) ->
+            r.metric)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dimensions ~metric () = { dimensions; metric }
 end
@@ -128,11 +142,13 @@ module Index_preset_configuration = struct
   type t = { preset : Index_preset.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Index_preset_configuration" (fun preset ->
-        { preset })
-    |> Jsont.Object.mem "preset" Index_preset.jsont ~enc:(fun (r : t) ->
-        r.preset)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Index_preset_configuration" (fun preset ->
+             { preset })
+        |> Jsont.Object.mem "preset" Index_preset.jsont ~enc:(fun (r : t) ->
+            r.preset)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~preset () = { preset }
 end
@@ -144,30 +160,33 @@ module Index_configuration = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "dimensions"; "metric" ], [ "dimensions"; "metric" ]))
-            Index_dimension_configuration.jsont
-            (fun x -> Index_dimension_configuration x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "preset" ], [ "preset" ]))
-            Index_preset_configuration.jsont
-            (fun x -> Index_preset_configuration x);
-        ]
-    in
-    let enc = function
-      | Index_dimension_configuration x ->
-          Cloudflare_runtime.Untagged.encode Index_dimension_configuration.jsont
-            x
-      | Index_preset_configuration x ->
-          Cloudflare_runtime.Untagged.encode Index_preset_configuration.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Index_configuration" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "dimensions"; "metric" ], [ "dimensions"; "metric" ]))
+                 Index_dimension_configuration.jsont
+                 (fun x -> Index_dimension_configuration x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "preset" ], [ "preset" ]))
+                 Index_preset_configuration.jsont
+                 (fun x -> Index_preset_configuration x);
+             ]
+         in
+         let enc = function
+           | Index_dimension_configuration x ->
+               Cloudflare_runtime.Untagged.encode
+                 Index_dimension_configuration.jsont x
+           | Index_preset_configuration x ->
+               Cloudflare_runtime.Untagged.encode
+                 Index_preset_configuration.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Index_configuration" ~dec ~enc Jsont.json))
 end
 
 module Create_index_request = struct
@@ -178,16 +197,18 @@ module Create_index_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_index_request"
-      (fun config description name -> { config; description; name })
-    |> Jsont.Object.mem "config" Index_configuration.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_index_request"
+           (fun config description name -> { config; description; name })
+        |> Jsont.Object.mem "config" Index_configuration.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ?description ~name () = { config; description; name }
 end
@@ -196,12 +217,14 @@ module Update_index_request = struct
   type t = { description : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_index_request" (fun description ->
-        { description })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_index_request" (fun description ->
+             { description })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description () = { description }
 end

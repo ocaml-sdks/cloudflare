@@ -6,10 +6,12 @@ module Generate_body = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_body" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_body" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -18,11 +20,14 @@ module Message_preview = struct
   type t = { screenshot : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Message_preview" (fun screenshot -> { screenshot })
-    |> Jsont.Object.mem "screenshot"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.screenshot)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Message_preview" (fun screenshot ->
+             { screenshot })
+        |> Jsont.Object.mem "screenshot"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.screenshot)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~screenshot () = { screenshot }
 end

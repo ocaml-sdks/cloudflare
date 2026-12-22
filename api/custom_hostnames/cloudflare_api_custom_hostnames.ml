@@ -18,8 +18,10 @@ module Ssl_bundle_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ssl_bundle_method" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ssl_bundle_method" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Certificate_authority = struct
@@ -40,8 +42,10 @@ module Certificate_authority = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Certificate_authority" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Certificate_authority" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Validation_record = struct
@@ -57,53 +61,55 @@ module Validation_record = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Validation_record"
-      (fun
-        cname
-        cname_target
-        emails
-        http_body
-        http_url
-        status
-        txt_name
-        txt_value
-      ->
-        {
-          cname;
-          cname_target;
-          emails;
-          http_body;
-          http_url;
-          status;
-          txt_name;
-          txt_value;
-        })
-    |> Jsont.Object.mem "cname" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cname)
-    |> Jsont.Object.mem "cname_target" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cname_target)
-    |> Jsont.Object.mem "emails"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.emails)
-    |> Jsont.Object.mem "http_body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_body)
-    |> Jsont.Object.mem "http_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_url)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "txt_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.txt_name)
-    |> Jsont.Object.mem "txt_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.txt_value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Validation_record"
+           (fun
+             cname
+             cname_target
+             emails
+             http_body
+             http_url
+             status
+             txt_name
+             txt_value
+           ->
+             {
+               cname;
+               cname_target;
+               emails;
+               http_body;
+               http_url;
+               status;
+               txt_name;
+               txt_value;
+             })
+        |> Jsont.Object.mem "cname" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cname)
+        |> Jsont.Object.mem "cname_target" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cname_target)
+        |> Jsont.Object.mem "emails"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.emails)
+        |> Jsont.Object.mem "http_body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_body)
+        |> Jsont.Object.mem "http_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_url)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "txt_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.txt_name)
+        |> Jsont.Object.mem "txt_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.txt_value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cname ?cname_target ?emails ?http_body ?http_url ?status ?txt_name
       ?txt_value () =
@@ -135,7 +141,9 @@ module Ssl_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ssl_method" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ssl_method" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Sslsettings_early_hints = struct
@@ -145,8 +153,10 @@ module Sslsettings_early_hints = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sslsettings_early_hints" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sslsettings_early_hints" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sslsettings_http2 = struct
@@ -156,8 +166,10 @@ module Sslsettings_http2 = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sslsettings_http2" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sslsettings_http2" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sslsettings_min_tls_version = struct
@@ -178,8 +190,10 @@ module Sslsettings_min_tls_version = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sslsettings_min_tls_version" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sslsettings_min_tls_version" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Sslsettings_tls_1_3 = struct
@@ -189,8 +203,10 @@ module Sslsettings_tls_1_3 = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sslsettings_tls_1_3" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sslsettings_tls_1_3" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sslsettings = struct
@@ -203,28 +219,30 @@ module Sslsettings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sslsettings"
-      (fun ciphers early_hints http2 min_tls_version tls_1_3 ->
-        { ciphers; early_hints; http2; min_tls_version; tls_1_3 })
-    |> Jsont.Object.mem "ciphers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ciphers)
-    |> Jsont.Object.mem "early_hints"
-         (Jsont.option Sslsettings_early_hints.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.early_hints)
-    |> Jsont.Object.mem "http2" (Jsont.option Sslsettings_http2.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http2)
-    |> Jsont.Object.mem "min_tls_version"
-         (Jsont.option Sslsettings_min_tls_version.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_tls_version)
-    |> Jsont.Object.mem "tls_1_3" (Jsont.option Sslsettings_tls_1_3.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tls_1_3)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sslsettings"
+           (fun ciphers early_hints http2 min_tls_version tls_1_3 ->
+             { ciphers; early_hints; http2; min_tls_version; tls_1_3 })
+        |> Jsont.Object.mem "ciphers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ciphers)
+        |> Jsont.Object.mem "early_hints"
+             (Jsont.option Sslsettings_early_hints.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.early_hints)
+        |> Jsont.Object.mem "http2" (Jsont.option Sslsettings_http2.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http2)
+        |> Jsont.Object.mem "min_tls_version"
+             (Jsont.option Sslsettings_min_tls_version.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_tls_version)
+        |> Jsont.Object.mem "tls_1_3" (Jsont.option Sslsettings_tls_1_3.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tls_1_3)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ciphers ?early_hints ?http2 ?min_tls_version ?tls_1_3 () =
     { ciphers; early_hints; http2; min_tls_version; tls_1_3 }
@@ -304,19 +322,23 @@ module Ssl_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ssl_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Ssl_status" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Ssl_validation_errors_item = struct
   type t = { message : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ssl_validation_errors_item" (fun message ->
-        { message })
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ssl_validation_errors_item" (fun message ->
+             { message })
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?message () = { message }
 end
@@ -346,132 +368,135 @@ module Ssl = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "dv" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Dv =
-      Jsont.Object.Case.map (Stdlib.Option.Some "dv")
-        (Jsont.Object.map ~kind:"dv" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Dv)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Ssl"
-      (fun
-        bundle_method
-        certificate_authority
-        custom_csr_id
-        dcv_delegation_records
-        expires_on
-        hosts
-        id
-        issuer
-        method_
-        serial_number
-        settings
-        signature
-        status
-        uploaded_on
-        validation_errors
-        validation_records
-        wildcard
-        type_
-      ->
-        {
-          bundle_method;
-          certificate_authority;
-          custom_csr_id;
-          dcv_delegation_records;
-          expires_on;
-          hosts;
-          id;
-          issuer;
-          method_;
-          serial_number;
-          settings;
-          signature;
-          status;
-          uploaded_on;
-          validation_errors;
-          validation_records;
-          wildcard;
-          type_;
-        })
-    |> Jsont.Object.mem "bundle_method" (Jsont.option Ssl_bundle_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bundle_method)
-    |> Jsont.Object.mem "certificate_authority"
-         (Jsont.option Certificate_authority.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certificate_authority)
-    |> Jsont.Object.mem "custom_csr_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_csr_id)
-    |> Jsont.Object.mem "dcv_delegation_records"
-         (Jsont.option (Jsont.list Validation_record.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dcv_delegation_records)
-    |> Jsont.Object.mem "expires_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_on)
-    |> Jsont.Object.mem "hosts"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hosts)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issuer)
-    |> Jsont.Object.mem "method" (Jsont.option Ssl_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "serial_number" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.serial_number)
-    |> Jsont.Object.mem "settings" (Jsont.option Sslsettings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "signature" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.signature)
-    |> Jsont.Object.mem "status" (Jsont.option Ssl_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "uploaded_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uploaded_on)
-    |> Jsont.Object.mem "validation_errors"
-         (Jsont.option (Jsont.list Ssl_validation_errors_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_errors)
-    |> Jsont.Object.mem "validation_records"
-         (Jsont.option (Jsont.list Validation_record.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validation_records)
-    |> Jsont.Object.mem "wildcard" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wildcard)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Dv -> Jsont.Object.Case.value case_Dv ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Dv; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "dv" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Dv =
+           Jsont.Object.Case.map (Stdlib.Option.Some "dv")
+             (Jsont.Object.map ~kind:"dv" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Dv)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Ssl"
+           (fun
+             bundle_method
+             certificate_authority
+             custom_csr_id
+             dcv_delegation_records
+             expires_on
+             hosts
+             id
+             issuer
+             method_
+             serial_number
+             settings
+             signature
+             status
+             uploaded_on
+             validation_errors
+             validation_records
+             wildcard
+             type_
+           ->
+             {
+               bundle_method;
+               certificate_authority;
+               custom_csr_id;
+               dcv_delegation_records;
+               expires_on;
+               hosts;
+               id;
+               issuer;
+               method_;
+               serial_number;
+               settings;
+               signature;
+               status;
+               uploaded_on;
+               validation_errors;
+               validation_records;
+               wildcard;
+               type_;
+             })
+         |> Jsont.Object.mem "bundle_method"
+              (Jsont.option Ssl_bundle_method.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.bundle_method)
+         |> Jsont.Object.mem "certificate_authority"
+              (Jsont.option Certificate_authority.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.certificate_authority)
+         |> Jsont.Object.mem "custom_csr_id" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.custom_csr_id)
+         |> Jsont.Object.mem "dcv_delegation_records"
+              (Jsont.option (Jsont.list Validation_record.jsont))
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.dcv_delegation_records)
+         |> Jsont.Object.mem "expires_on"
+              (Cloudflare_runtime.optional Openapi_runtime.date_time)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.expires_on)
+         |> Jsont.Object.mem "hosts"
+              (Jsont.option (Jsont.list Jsont.string))
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.hosts)
+         |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.id)
+         |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.issuer)
+         |> Jsont.Object.mem "method" (Jsont.option Ssl_method.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.method_)
+         |> Jsont.Object.mem "serial_number" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.serial_number)
+         |> Jsont.Object.mem "settings" (Jsont.option Sslsettings.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.settings)
+         |> Jsont.Object.mem "signature" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.signature)
+         |> Jsont.Object.mem "status" (Jsont.option Ssl_status.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.status)
+         |> Jsont.Object.mem "uploaded_on"
+              (Cloudflare_runtime.optional Openapi_runtime.date_time)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.uploaded_on)
+         |> Jsont.Object.mem "validation_errors"
+              (Jsont.option (Jsont.list Ssl_validation_errors_item.jsont))
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.validation_errors)
+         |> Jsont.Object.mem "validation_records"
+              (Jsont.option (Jsont.list Validation_record.jsont))
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.validation_records)
+         |> Jsont.Object.mem "wildcard" (Jsont.option Jsont.bool)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.wildcard)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Dv -> Jsont.Object.Case.value case_Dv ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Dv; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ?bundle_method ?certificate_authority ?custom_csr_id
       ?dcv_delegation_records ?expires_on ?hosts ?id ?issuer ?method_
@@ -504,41 +529,43 @@ module Ownership_verification = struct
   type t = { name : string option; value : string option; type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "txt" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Txt =
-      Jsont.Object.Case.map (Stdlib.Option.Some "txt")
-        (Jsont.Object.map ~kind:"txt" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Txt)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Ownership_verification" (fun name value type_ ->
-        { name; value; type_ })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Txt -> Jsont.Object.Case.value case_Txt ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Txt; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "txt" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Txt =
+           Jsont.Object.Case.map (Stdlib.Option.Some "txt")
+             (Jsont.Object.map ~kind:"txt" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Txt)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Ownership_verification"
+           (fun name value type_ -> { name; value; type_ })
+         |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.name)
+         |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.value)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Txt -> Jsont.Object.Case.value case_Txt ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Txt; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ?name ?value ~type_ () = { name; value; type_ }
 end
@@ -547,15 +574,17 @@ module Ownership_verification_http = struct
   type t = { http_body : string option; http_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ownership_verification_http"
-      (fun http_body http_url -> { http_body; http_url })
-    |> Jsont.Object.mem "http_body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_body)
-    |> Jsont.Object.mem "http_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.http_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ownership_verification_http"
+           (fun http_body http_url -> { http_body; http_url })
+        |> Jsont.Object.mem "http_body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_body)
+        |> Jsont.Object.mem "http_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.http_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?http_body ?http_url () = { http_body; http_url }
 end
@@ -619,7 +648,9 @@ module Status_3 = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status_3" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status_3" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Custom_hostname = struct
@@ -638,70 +669,73 @@ module Custom_hostname = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_hostname"
-      (fun
-        hostname
-        id
-        ssl
-        created_at
-        custom_metadata
-        custom_origin_server
-        custom_origin_sni
-        ownership_verification
-        ownership_verification_http
-        status
-        verification_errors
-      ->
-        {
-          hostname;
-          id;
-          ssl;
-          created_at;
-          custom_metadata;
-          custom_origin_server;
-          custom_origin_sni;
-          ownership_verification;
-          ownership_verification_http;
-          status;
-          verification_errors;
-        })
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ssl" (Jsont.option Ssl.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ssl)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "custom_metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_metadata)
-    |> Jsont.Object.mem "custom_origin_server" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_origin_server)
-    |> Jsont.Object.mem "custom_origin_sni" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_origin_sni)
-    |> Jsont.Object.mem "ownership_verification"
-         (Jsont.option Ownership_verification.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ownership_verification)
-    |> Jsont.Object.mem "ownership_verification_http"
-         (Jsont.option Ownership_verification_http.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ownership_verification_http)
-    |> Jsont.Object.mem "status" (Jsont.option Status_3.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "verification_errors"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verification_errors)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_hostname"
+           (fun
+             hostname
+             id
+             ssl
+             created_at
+             custom_metadata
+             custom_origin_server
+             custom_origin_sni
+             ownership_verification
+             ownership_verification_http
+             status
+             verification_errors
+           ->
+             {
+               hostname;
+               id;
+               ssl;
+               created_at;
+               custom_metadata;
+               custom_origin_server;
+               custom_origin_sni;
+               ownership_verification;
+               ownership_verification_http;
+               status;
+               verification_errors;
+             })
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ssl" (Jsont.option Ssl.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ssl)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "custom_metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_metadata)
+        |> Jsont.Object.mem "custom_origin_server" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_origin_server)
+        |> Jsont.Object.mem "custom_origin_sni" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_origin_sni)
+        |> Jsont.Object.mem "ownership_verification"
+             (Jsont.option Ownership_verification.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ownership_verification)
+        |> Jsont.Object.mem "ownership_verification_http"
+             (Jsont.option Ownership_verification_http.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ownership_verification_http)
+        |> Jsont.Object.mem "status" (Jsont.option Status_3.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "verification_errors"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verification_errors)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(hostname = "") ?(id = "") ?ssl ?created_at ?custom_metadata
       ?custom_origin_server ?custom_origin_sni ?ownership_verification
@@ -735,7 +769,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -745,7 +781,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_ssl_status = struct
@@ -822,7 +861,10 @@ module List_ssl_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_ssl_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_ssl_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_hostname_status = struct
@@ -884,8 +926,10 @@ module List_hostname_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_hostname_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_hostname_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_certificate_authority = struct
@@ -904,23 +948,28 @@ module List_certificate_authority = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_certificate_authority" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_certificate_authority" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Custom_cert_and_key = struct
   type t = { custom_certificate : string; custom_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_cert_and_key"
-      (fun custom_certificate custom_key -> { custom_certificate; custom_key })
-    |> Jsont.Object.mem "custom_certificate"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.custom_certificate)
-    |> Jsont.Object.mem "custom_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.custom_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_cert_and_key"
+           (fun custom_certificate custom_key ->
+             { custom_certificate; custom_key })
+        |> Jsont.Object.mem "custom_certificate"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.custom_certificate)
+        |> Jsont.Object.mem "custom_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.custom_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~custom_certificate ~custom_key () =
     { custom_certificate; custom_key }
@@ -942,7 +991,10 @@ module Sslpost_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sslpost_method" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sslpost_method" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sslpost = struct
@@ -963,92 +1015,95 @@ module Sslpost = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "dv" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Dv =
-      Jsont.Object.Case.map (Stdlib.Option.Some "dv")
-        (Jsont.Object.map ~kind:"dv" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Dv)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Sslpost"
-      (fun
-        bundle_method
-        certificate_authority
-        cloudflare_branding
-        custom_cert_bundle
-        custom_certificate
-        custom_csr_id
-        custom_key
-        method_
-        settings
-        wildcard
-        type_
-      ->
-        {
-          bundle_method;
-          certificate_authority;
-          cloudflare_branding;
-          custom_cert_bundle;
-          custom_certificate;
-          custom_csr_id;
-          custom_key;
-          method_;
-          settings;
-          wildcard;
-          type_;
-        })
-    |> Jsont.Object.mem "bundle_method" (Jsont.option Ssl_bundle_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bundle_method)
-    |> Jsont.Object.mem "certificate_authority"
-         (Jsont.option Certificate_authority.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certificate_authority)
-    |> Jsont.Object.mem "cloudflare_branding" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloudflare_branding)
-    |> Jsont.Object.mem "custom_cert_bundle"
-         (Jsont.option (Jsont.list Custom_cert_and_key.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_cert_bundle)
-    |> Jsont.Object.mem "custom_certificate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_certificate)
-    |> Jsont.Object.mem "custom_csr_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_csr_id)
-    |> Jsont.Object.mem "custom_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_key)
-    |> Jsont.Object.mem "method" (Jsont.option Sslpost_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "settings" (Jsont.option Sslsettings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "wildcard" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wildcard)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Dv -> Jsont.Object.Case.value case_Dv ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Dv; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "dv" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Dv =
+           Jsont.Object.Case.map (Stdlib.Option.Some "dv")
+             (Jsont.Object.map ~kind:"dv" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Dv)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Sslpost"
+           (fun
+             bundle_method
+             certificate_authority
+             cloudflare_branding
+             custom_cert_bundle
+             custom_certificate
+             custom_csr_id
+             custom_key
+             method_
+             settings
+             wildcard
+             type_
+           ->
+             {
+               bundle_method;
+               certificate_authority;
+               cloudflare_branding;
+               custom_cert_bundle;
+               custom_certificate;
+               custom_csr_id;
+               custom_key;
+               method_;
+               settings;
+               wildcard;
+               type_;
+             })
+         |> Jsont.Object.mem "bundle_method"
+              (Jsont.option Ssl_bundle_method.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.bundle_method)
+         |> Jsont.Object.mem "certificate_authority"
+              (Jsont.option Certificate_authority.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.certificate_authority)
+         |> Jsont.Object.mem "cloudflare_branding" (Jsont.option Jsont.bool)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.cloudflare_branding)
+         |> Jsont.Object.mem "custom_cert_bundle"
+              (Jsont.option (Jsont.list Custom_cert_and_key.jsont))
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.custom_cert_bundle)
+         |> Jsont.Object.mem "custom_certificate" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.custom_certificate)
+         |> Jsont.Object.mem "custom_csr_id" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.custom_csr_id)
+         |> Jsont.Object.mem "custom_key" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.custom_key)
+         |> Jsont.Object.mem "method" (Jsont.option Sslpost_method.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.method_)
+         |> Jsont.Object.mem "settings" (Jsont.option Sslsettings.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.settings)
+         |> Jsont.Object.mem "wildcard" (Jsont.option Jsont.bool)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.wildcard)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Dv -> Jsont.Object.Case.value case_Dv ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Dv; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ?bundle_method ?certificate_authority ?cloudflare_branding
       ?custom_cert_bundle ?custom_certificate ?custom_csr_id ?custom_key
@@ -1078,32 +1133,40 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        custom_metadata custom_origin_server custom_origin_sni hostname ssl ->
-        {
-          custom_metadata;
-          custom_origin_server;
-          custom_origin_sni;
-          hostname;
-          ssl;
-        })
-    |> Jsont.Object.mem "custom_metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_metadata)
-    |> Jsont.Object.mem "custom_origin_server" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_origin_server)
-    |> Jsont.Object.mem "custom_origin_sni" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_origin_sni)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "ssl" (Jsont.option Sslpost.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ssl)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             custom_metadata
+             custom_origin_server
+             custom_origin_sni
+             hostname
+             ssl
+           ->
+             {
+               custom_metadata;
+               custom_origin_server;
+               custom_origin_sni;
+               hostname;
+               ssl;
+             })
+        |> Jsont.Object.mem "custom_metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_metadata)
+        |> Jsont.Object.mem "custom_origin_server" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_origin_server)
+        |> Jsont.Object.mem "custom_origin_sni" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_origin_sni)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "ssl" (Jsont.option Sslpost.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ssl)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?custom_metadata ?custom_origin_server ?custom_origin_sni ~hostname
       ?ssl () =
@@ -1119,23 +1182,25 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body"
-      (fun custom_metadata custom_origin_server custom_origin_sni ssl ->
-        { custom_metadata; custom_origin_server; custom_origin_sni; ssl })
-    |> Jsont.Object.mem "custom_metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_metadata)
-    |> Jsont.Object.mem "custom_origin_server" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_origin_server)
-    |> Jsont.Object.mem "custom_origin_sni" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_origin_sni)
-    |> Jsont.Object.mem "ssl" (Jsont.option Sslpost.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ssl)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body"
+           (fun custom_metadata custom_origin_server custom_origin_sni ssl ->
+             { custom_metadata; custom_origin_server; custom_origin_sni; ssl })
+        |> Jsont.Object.mem "custom_metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_metadata)
+        |> Jsont.Object.mem "custom_origin_server" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_origin_server)
+        |> Jsont.Object.mem "custom_origin_sni" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_origin_sni)
+        |> Jsont.Object.mem "ssl" (Jsont.option Sslpost.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ssl)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?custom_metadata ?custom_origin_server ?custom_origin_sni ?ssl () =
     { custom_metadata; custom_origin_server; custom_origin_sni; ssl }
@@ -1145,11 +1210,13 @@ module Delete_response = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_response" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_response" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end

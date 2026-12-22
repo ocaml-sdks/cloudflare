@@ -22,8 +22,10 @@ module Image_variant_fit = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Image_variant_fit" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_variant_fit" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Image_variant_schemas_metadata = struct
@@ -42,8 +44,10 @@ module Image_variant_schemas_metadata = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Image_variant_schemas_metadata" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_variant_schemas_metadata" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Image_variant_options = struct
@@ -55,17 +59,20 @@ module Image_variant_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Image_variant_options"
-      (fun fit height metadata width -> { fit; height; metadata; width })
-    |> Jsont.Object.mem "fit" Image_variant_fit.jsont ~enc:(fun (r : t) ->
-        r.fit)
-    |> Jsont.Object.mem "height" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "metadata" Image_variant_schemas_metadata.jsont
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_variant_options"
+           (fun fit height metadata width -> { fit; height; metadata; width })
+        |> Jsont.Object.mem "fit" Image_variant_fit.jsont ~enc:(fun (r : t) ->
+            r.fit)
+        |> Jsont.Object.mem "height"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.mem "metadata" Image_variant_schemas_metadata.jsont
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~fit ~height ~metadata ~width () = { fit; height; metadata; width }
 end
@@ -78,17 +85,19 @@ module Image_variant_definition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Image_variant_definition"
-      (fun id never_require_signed_urls options ->
-        { id; never_require_signed_urls; options })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "neverRequireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.never_require_signed_urls)
-    |> Jsont.Object.mem "options" Image_variant_options.jsont
-         ~enc:(fun (r : t) -> r.options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_variant_definition"
+           (fun id never_require_signed_urls options ->
+             { id; never_require_signed_urls; options })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "neverRequireSignedURLs" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.never_require_signed_urls)
+        |> Jsont.Object.mem "options" Image_variant_options.jsont
+             ~enc:(fun (r : t) -> r.options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?never_require_signed_urls ~options () =
     { id; never_require_signed_urls; options }

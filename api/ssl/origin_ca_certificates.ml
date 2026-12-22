@@ -18,7 +18,10 @@ module Request_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Request_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Request_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Certificates = struct
@@ -34,54 +37,56 @@ module Certificates = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Certificates"
-      (fun
-        certificate
-        csr
-        expires_on
-        hostnames
-        id
-        request_type
-        requested_validity
-        revoked_at
-      ->
-        {
-          certificate;
-          csr;
-          expires_on;
-          hostnames;
-          id;
-          request_type;
-          requested_validity;
-          revoked_at;
-        })
-    |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.mem "csr" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.csr)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_on)
-    |> Jsont.Object.mem "hostnames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hostnames)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "request_type" (Jsont.option Request_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_type)
-    |> Jsont.Object.mem "requested_validity" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_validity)
-    |> Jsont.Object.mem "revoked_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revoked_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Certificates"
+           (fun
+             certificate
+             csr
+             expires_on
+             hostnames
+             id
+             request_type
+             requested_validity
+             revoked_at
+           ->
+             {
+               certificate;
+               csr;
+               expires_on;
+               hostnames;
+               id;
+               request_type;
+               requested_validity;
+               revoked_at;
+             })
+        |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.certificate)
+        |> Jsont.Object.mem "csr" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.csr)
+        |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_on)
+        |> Jsont.Object.mem "hostnames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hostnames)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "request_type" (Jsont.option Request_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_type)
+        |> Jsont.Object.mem "requested_validity" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_validity)
+        |> Jsont.Object.mem "revoked_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.revoked_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?certificate ?csr ?expires_on ?hostnames ?id ?request_type
       ?requested_validity ?revoked_at () =
@@ -107,24 +112,26 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun csr hostnames request_type requested_validity zone_id ->
-        { csr; hostnames; request_type; requested_validity; zone_id })
-    |> Jsont.Object.mem "csr" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.csr)
-    |> Jsont.Object.mem "hostnames"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.hostnames)
-    |> Jsont.Object.mem "request_type" Request_type.jsont ~enc:(fun (r : t) ->
-        r.request_type)
-    |> Jsont.Object.mem "requested_validity" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_validity)
-    |> Jsont.Object.mem "zone_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun csr hostnames request_type requested_validity zone_id ->
+             { csr; hostnames; request_type; requested_validity; zone_id })
+        |> Jsont.Object.mem "csr" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.csr)
+        |> Jsont.Object.mem "hostnames"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.hostnames)
+        |> Jsont.Object.mem "request_type" Request_type.jsont
+             ~enc:(fun (r : t) -> r.request_type)
+        |> Jsont.Object.mem "requested_validity" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_validity)
+        |> Jsont.Object.mem "zone_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~csr ~hostnames ~request_type ?requested_validity ?zone_id () =
     { csr; hostnames; request_type; requested_validity; zone_id }
@@ -134,16 +141,18 @@ module Certificate_revoke_response_result = struct
   type t = { id : string option; revoked_at : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Certificate_revoke_response_result"
-      (fun id revoked_at -> { id; revoked_at })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "revoked_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.revoked_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Certificate_revoke_response_result"
+           (fun id revoked_at -> { id; revoked_at })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "revoked_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.revoked_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?revoked_at () = { id; revoked_at }
 end
@@ -152,13 +161,15 @@ module Certificate_revoke_response = struct
   type t = { result : Certificate_revoke_response_result.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Certificate_revoke_response" (fun result ->
-        { result })
-    |> Jsont.Object.mem "result"
-         (Jsont.option Certificate_revoke_response_result.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Certificate_revoke_response" (fun result ->
+             { result })
+        |> Jsont.Object.mem "result"
+             (Jsont.option Certificate_revoke_response_result.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?result () = { result }
 end

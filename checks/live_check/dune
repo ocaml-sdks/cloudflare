@@ -19,7 +19,7 @@
  (modules live_async)
  (libraries unix live_common cloudflare_runtime cloudflare_api_dns cloudflare_api_zones cloudflare_api_r2
   (select live_async.ml from
-   (cloudflare_r2_async cloudflare_async async_kernel async_unix -> live_async.real.ml)
+   (cloudflare_r2_async openapi-async-curl cloudflare_async async_kernel async_unix -> live_async.real.ml)
    (-> live_async.missing.ml))))
 
 (executable

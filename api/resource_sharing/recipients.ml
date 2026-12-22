@@ -25,8 +25,10 @@ module Recipient_association_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Recipient_association_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Recipient_association_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Share_recipient_resource_object = struct
@@ -38,19 +40,22 @@ module Share_recipient_resource_object = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Share_recipient_resource_object"
-      (fun error resource_id resource_version terminal ->
-        { error; resource_id; resource_version; terminal })
-    |> Jsont.Object.mem "error" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "resource_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.resource_id)
-    |> Jsont.Object.mem "resource_version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resource_version)
-    |> Jsont.Object.mem "terminal" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.terminal)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Share_recipient_resource_object"
+           (fun error resource_id resource_version terminal ->
+             { error; resource_id; resource_version; terminal })
+        |> Jsont.Object.mem "error" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "resource_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.resource_id)
+        |> Jsont.Object.mem "resource_version" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.resource_version)
+        |> Jsont.Object.mem "terminal" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.terminal)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error ~resource_id ?resource_version ?terminal () =
     { error; resource_id; resource_version; terminal }
@@ -67,29 +72,39 @@ module Share_recipient_object = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Share_recipient_object"
-      (fun account_id association_status created id modified resources ->
-        { account_id; association_status; created; id; modified; resources })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "association_status" Recipient_association_status.jsont
-         ~enc:(fun (r : t) -> r.association_status)
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "resources"
-         (Jsont.option (Jsont.list Share_recipient_resource_object.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Share_recipient_object"
+           (fun account_id association_status created id modified resources ->
+             {
+               account_id;
+               association_status;
+               created;
+               id;
+               modified;
+               resources;
+             })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "association_status"
+             Recipient_association_status.jsont ~enc:(fun (r : t) ->
+               r.association_status)
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "resources"
+             (Jsont.option (Jsont.list Share_recipient_resource_object.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~association_status ?created ~id ?modified ?resources ()
       =
@@ -100,16 +115,18 @@ module Share_recipient_mutation_request = struct
   type t = { account_id : string option; recipient_account_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Share_recipient_mutation_request"
-      (fun account_id recipient_account_id ->
-        { account_id; recipient_account_id })
-    |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "recipient_account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recipient_account_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Share_recipient_mutation_request"
+           (fun account_id recipient_account_id ->
+             { account_id; recipient_account_id })
+        |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "recipient_account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recipient_account_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account_id ?recipient_account_id () =
     { account_id; recipient_account_id }

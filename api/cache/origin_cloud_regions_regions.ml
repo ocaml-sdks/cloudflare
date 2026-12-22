@@ -6,15 +6,17 @@ module Supported_cloud_region = struct
   type t = { name : string; upper_tier_colos : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Supported_cloud_region"
-      (fun name upper_tier_colos -> { name; upper_tier_colos })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "upper_tier_colos"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.upper_tier_colos)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Supported_cloud_region"
+           (fun name upper_tier_colos -> { name; upper_tier_colos })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "upper_tier_colos"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.upper_tier_colos)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~upper_tier_colos () = { name; upper_tier_colos }
 end
@@ -26,18 +28,20 @@ module Supported_cloud_regions_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Supported_cloud_regions_result"
-      (fun obtained_codes vendors -> { obtained_codes; vendors })
-    |> Jsont.Object.mem "obtained_codes"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.obtained_codes)
-    |> Jsont.Object.mem "vendors"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               (Jsont.list Supported_cloud_region.jsont)))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.vendors)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Supported_cloud_regions_result"
+           (fun obtained_codes vendors -> { obtained_codes; vendors })
+        |> Jsont.Object.mem "obtained_codes"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.obtained_codes)
+        |> Jsont.Object.mem "vendors"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   (Jsont.list Supported_cloud_region.jsont)))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.vendors)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~obtained_codes ~vendors () = { obtained_codes; vendors }
 end

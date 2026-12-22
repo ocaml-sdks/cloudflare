@@ -10,43 +10,49 @@ module Add_body_item_filter_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Add_body_item_filter_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Add_body_item_filter_value" ~dec ~enc Jsont.json))
 end
 
 module Add_body_item_targets_item = struct
   type t = { script_name : string; type_ : string; workflow_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_body_item_targets_item"
-      (fun script_name type_ workflow_name ->
-        { script_name; type_; workflow_name })
-    |> Jsont.Object.mem "script_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.script_name)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "workflow_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.workflow_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_body_item_targets_item"
+           (fun script_name type_ workflow_name ->
+             { script_name; type_; workflow_name })
+        |> Jsont.Object.mem "script_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.script_name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "workflow_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.workflow_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~script_name ~workflow_name () =
     { script_name; type_ = "workflow"; workflow_name }
@@ -61,21 +67,23 @@ module Add_body_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_body_item" (fun filter targets type_ ->
-        { filter; targets; type_ })
-    |> Jsont.Object.mem "filter"
-         (Jsont.option
-            (Jsont.Object.as_string_map Add_body_item_filter_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "targets"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Add_body_item_targets_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.targets)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_body_item" (fun filter targets type_ ->
+             { filter; targets; type_ })
+        |> Jsont.Object.mem "filter"
+             (Jsont.option
+                (Jsont.Object.as_string_map Add_body_item_filter_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "targets"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Add_body_item_targets_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.targets)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?filter ~targets ~type_ () = { filter; targets; type_ }
 end
@@ -84,16 +92,18 @@ module Get_result = struct
   type t = { script_name : string; triggers : Add_body_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun script_name triggers ->
-        { script_name; triggers })
-    |> Jsont.Object.mem "script_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.script_name)
-    |> Jsont.Object.mem "triggers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Add_body_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun script_name triggers ->
+             { script_name; triggers })
+        |> Jsont.Object.mem "script_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.script_name)
+        |> Jsont.Object.mem "triggers"
+             (Cloudflare_runtime.lenient [] (Jsont.list Add_body_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~script_name ~triggers () = { script_name; triggers }
 end
@@ -105,11 +115,13 @@ module Delete_result = struct
   type t = { deleted : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun deleted -> { deleted })
-    |> Jsont.Object.mem "deleted"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun deleted -> { deleted })
+        |> Jsont.Object.mem "deleted"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~deleted () = { deleted }
 end

@@ -6,12 +6,14 @@ module Get_result_rules_item_action_parameters = struct
   type t = { sampling_ratio : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_rules_item_action_parameters"
-      (fun sampling_ratio -> { sampling_ratio })
-    |> Jsont.Object.mem "sampling_ratio"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.sampling_ratio)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_rules_item_action_parameters"
+           (fun sampling_ratio -> { sampling_ratio })
+        |> Jsont.Object.mem "sampling_ratio"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.sampling_ratio)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sampling_ratio () = { sampling_ratio }
 end
@@ -26,23 +28,27 @@ module Get_result_rules_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_rules_item"
-      (fun action action_parameters description enabled expression ->
-        { action; action_parameters; description; enabled; expression })
-    |> Jsont.Object.mem "action" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "action_parameters"
-         Get_result_rules_item_action_parameters.jsont ~enc:(fun (r : t) ->
-           r.action_parameters)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expression"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_rules_item"
+           (fun action action_parameters description enabled expression ->
+             { action; action_parameters; description; enabled; expression })
+        |> Jsont.Object.mem "action"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             Get_result_rules_item_action_parameters.jsont ~enc:(fun (r : t) ->
+               r.action_parameters)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "expression"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action_parameters ~description ~enabled ~expression () =
     {
@@ -58,13 +64,15 @@ module Get_result = struct
   type t = { rules : Get_result_rules_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun rules -> { rules })
-    |> Jsont.Object.mem "rules"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_rules_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun rules -> { rules })
+        |> Jsont.Object.mem "rules"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Get_result_rules_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~rules () = { rules }
 end

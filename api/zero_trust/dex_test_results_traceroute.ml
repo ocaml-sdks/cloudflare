@@ -6,15 +6,19 @@ module Traceroute_details_response_target_policies_item = struct
   type t = { default : bool; id : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Traceroute_details_response_target_policies_item"
-      (fun default id name -> { default; id; name })
-    |> Jsont.Object.mem "default" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Traceroute_details_response_target_policies_item"
+           (fun default id name -> { default; id; name })
+        |> Jsont.Object.mem "default"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~default ~id ~name () = { default; id; name }
 end
@@ -23,13 +27,16 @@ module Test_stat_pct_over_time_slots_item = struct
   type t = { timestamp : string; value : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Test_stat_pct_over_time_slots_item"
-      (fun timestamp value -> { timestamp; value })
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Test_stat_pct_over_time_slots_item"
+           (fun timestamp value -> { timestamp; value })
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~timestamp ~value () = { timestamp; value }
 end
@@ -43,23 +50,25 @@ module Test_stat_pct_over_time = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Test_stat_pct_over_time" (fun avg max min slots ->
-        { avg; max; min; slots })
-    |> Jsont.Object.mem "avg" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.avg)
-    |> Jsont.Object.mem "max" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max)
-    |> Jsont.Object.mem "min" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min)
-    |> Jsont.Object.mem "slots"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Test_stat_pct_over_time_slots_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.slots)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Test_stat_pct_over_time"
+           (fun avg max min slots -> { avg; max; min; slots })
+        |> Jsont.Object.mem "avg" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.avg)
+        |> Jsont.Object.mem "max" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max)
+        |> Jsont.Object.mem "min" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min)
+        |> Jsont.Object.mem "slots"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Test_stat_pct_over_time_slots_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.slots)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?avg ?max ?min ~slots () = { avg; max; min; slots }
 end
@@ -68,13 +77,16 @@ module Test_stat_over_time_slots_item = struct
   type t = { timestamp : string; value : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Test_stat_over_time_slots_item"
-      (fun timestamp value -> { timestamp; value })
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Test_stat_over_time_slots_item"
+           (fun timestamp value -> { timestamp; value })
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~timestamp ~value () = { timestamp; value }
 end
@@ -88,23 +100,25 @@ module Test_stat_over_time = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Test_stat_over_time" (fun avg max min slots ->
-        { avg; max; min; slots })
-    |> Jsont.Object.mem "avg" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.avg)
-    |> Jsont.Object.mem "max" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max)
-    |> Jsont.Object.mem "min" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min)
-    |> Jsont.Object.mem "slots"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Test_stat_over_time_slots_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.slots)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Test_stat_over_time" (fun avg max min slots ->
+             { avg; max; min; slots })
+        |> Jsont.Object.mem "avg" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.avg)
+        |> Jsont.Object.mem "max" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max)
+        |> Jsont.Object.mem "min" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min)
+        |> Jsont.Object.mem "slots"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Test_stat_over_time_slots_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.slots)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?avg ?max ?min ~slots () = { avg; max; min; slots }
 end
@@ -119,33 +133,35 @@ module Traceroute_details_response_traceroute_stats = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Traceroute_details_response_traceroute_stats"
-      (fun
-        availability_pct
-        hops_count
-        packet_loss_pct
-        round_trip_time_ms
-        unique_devices_total
-      ->
-        {
-          availability_pct;
-          hops_count;
-          packet_loss_pct;
-          round_trip_time_ms;
-          unique_devices_total;
-        })
-    |> Jsont.Object.mem "availabilityPct" Test_stat_pct_over_time.jsont
-         ~enc:(fun (r : t) -> r.availability_pct)
-    |> Jsont.Object.mem "hopsCount" Test_stat_over_time.jsont
-         ~enc:(fun (r : t) -> r.hops_count)
-    |> Jsont.Object.mem "packetLossPct" Test_stat_pct_over_time.jsont
-         ~enc:(fun (r : t) -> r.packet_loss_pct)
-    |> Jsont.Object.mem "roundTripTimeMs" Test_stat_over_time.jsont
-         ~enc:(fun (r : t) -> r.round_trip_time_ms)
-    |> Jsont.Object.mem "uniqueDevicesTotal"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.unique_devices_total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Traceroute_details_response_traceroute_stats"
+           (fun
+             availability_pct
+             hops_count
+             packet_loss_pct
+             round_trip_time_ms
+             unique_devices_total
+           ->
+             {
+               availability_pct;
+               hops_count;
+               packet_loss_pct;
+               round_trip_time_ms;
+               unique_devices_total;
+             })
+        |> Jsont.Object.mem "availabilityPct" Test_stat_pct_over_time.jsont
+             ~enc:(fun (r : t) -> r.availability_pct)
+        |> Jsont.Object.mem "hopsCount" Test_stat_over_time.jsont
+             ~enc:(fun (r : t) -> r.hops_count)
+        |> Jsont.Object.mem "packetLossPct" Test_stat_pct_over_time.jsont
+             ~enc:(fun (r : t) -> r.packet_loss_pct)
+        |> Jsont.Object.mem "roundTripTimeMs" Test_stat_over_time.jsont
+             ~enc:(fun (r : t) -> r.round_trip_time_ms)
+        |> Jsont.Object.mem "uniqueDevicesTotal"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.unique_devices_total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~availability_pct ~hops_count ~packet_loss_pct ~round_trip_time_ms
       ~unique_devices_total () =
@@ -169,38 +185,40 @@ module Traceroute_details_response_traceroute_stats_by_colo_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Traceroute_details_response_traceroute_stats_by_colo_item"
-      (fun
-        availability_pct
-        colo
-        hops_count
-        packet_loss_pct
-        round_trip_time_ms
-        unique_devices_total
-      ->
-        {
-          availability_pct;
-          colo;
-          hops_count;
-          packet_loss_pct;
-          round_trip_time_ms;
-          unique_devices_total;
-        })
-    |> Jsont.Object.mem "availabilityPct" Test_stat_pct_over_time.jsont
-         ~enc:(fun (r : t) -> r.availability_pct)
-    |> Jsont.Object.mem "colo" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.colo)
-    |> Jsont.Object.mem "hopsCount" Test_stat_over_time.jsont
-         ~enc:(fun (r : t) -> r.hops_count)
-    |> Jsont.Object.mem "packetLossPct" Test_stat_pct_over_time.jsont
-         ~enc:(fun (r : t) -> r.packet_loss_pct)
-    |> Jsont.Object.mem "roundTripTimeMs" Test_stat_over_time.jsont
-         ~enc:(fun (r : t) -> r.round_trip_time_ms)
-    |> Jsont.Object.mem "uniqueDevicesTotal"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.unique_devices_total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Traceroute_details_response_traceroute_stats_by_colo_item"
+           (fun
+             availability_pct
+             colo
+             hops_count
+             packet_loss_pct
+             round_trip_time_ms
+             unique_devices_total
+           ->
+             {
+               availability_pct;
+               colo;
+               hops_count;
+               packet_loss_pct;
+               round_trip_time_ms;
+               unique_devices_total;
+             })
+        |> Jsont.Object.mem "availabilityPct" Test_stat_pct_over_time.jsont
+             ~enc:(fun (r : t) -> r.availability_pct)
+        |> Jsont.Object.mem "colo" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.colo)
+        |> Jsont.Object.mem "hopsCount" Test_stat_over_time.jsont
+             ~enc:(fun (r : t) -> r.hops_count)
+        |> Jsont.Object.mem "packetLossPct" Test_stat_pct_over_time.jsont
+             ~enc:(fun (r : t) -> r.packet_loss_pct)
+        |> Jsont.Object.mem "roundTripTimeMs" Test_stat_over_time.jsont
+             ~enc:(fun (r : t) -> r.round_trip_time_ms)
+        |> Jsont.Object.mem "uniqueDevicesTotal"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.unique_devices_total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~availability_pct ~colo ~hops_count ~packet_loss_pct
       ~round_trip_time_ms ~unique_devices_total () =
@@ -229,54 +247,59 @@ module Traceroute_details_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Traceroute_details_response"
-      (fun
-        host
-        interval
-        kind
-        name
-        target_policies
-        targeted
-        traceroute_stats
-        traceroute_stats_by_colo
-      ->
-        {
-          host;
-          interval;
-          kind;
-          name;
-          target_policies;
-          targeted;
-          traceroute_stats;
-          traceroute_stats_by_colo;
-        })
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "interval" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "target_policies"
-         (Jsont.option
-            (Jsont.list Traceroute_details_response_target_policies_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_policies)
-    |> Jsont.Object.mem "targeted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.targeted)
-    |> Jsont.Object.mem "tracerouteStats"
-         (Jsont.option Traceroute_details_response_traceroute_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.traceroute_stats)
-    |> Jsont.Object.mem "tracerouteStatsByColo"
-         (Jsont.option
-            (Jsont.list
-               Traceroute_details_response_traceroute_stats_by_colo_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.traceroute_stats_by_colo)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Traceroute_details_response"
+           (fun
+             host
+             interval
+             kind
+             name
+             target_policies
+             targeted
+             traceroute_stats
+             traceroute_stats_by_colo
+           ->
+             {
+               host;
+               interval;
+               kind;
+               name;
+               target_policies;
+               targeted;
+               traceroute_stats;
+               traceroute_stats_by_colo;
+             })
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "interval"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "target_policies"
+             (Jsont.option
+                (Jsont.list
+                   Traceroute_details_response_target_policies_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_policies)
+        |> Jsont.Object.mem "targeted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.targeted)
+        |> Jsont.Object.mem "tracerouteStats"
+             (Jsont.option Traceroute_details_response_traceroute_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.traceroute_stats)
+        |> Jsont.Object.mem "tracerouteStatsByColo"
+             (Jsont.option
+                (Jsont.list
+                   Traceroute_details_response_traceroute_stats_by_colo_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.traceroute_stats_by_colo)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~host ~interval ~name ?target_policies ?targeted ?traceroute_stats
       ?traceroute_stats_by_colo () =
@@ -299,7 +322,10 @@ module Get_interval = struct
   let to_string = function Minute -> "minute" | Hour -> "hour" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_interval" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_interval" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_id ~test_id ?device_id ~from ~to_ ~interval ?colo () =

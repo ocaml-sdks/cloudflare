@@ -6,11 +6,14 @@ module Create_body = struct
   type t = { logpull_options : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun logpull_options ->
-        { logpull_options })
-    |> Jsont.Object.mem "logpull_options" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.logpull_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun logpull_options ->
+             { logpull_options })
+        |> Jsont.Object.mem "logpull_options" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.logpull_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?logpull_options () = { logpull_options }
 end
@@ -19,15 +22,17 @@ module Create_result = struct
   type t = { message : string option; valid : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun message valid ->
-        { message; valid })
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "valid" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.valid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun message valid ->
+             { message; valid })
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "valid" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.valid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?message ?valid () = { message; valid }
 end
@@ -46,8 +51,10 @@ module Create_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let create ~account_or_zone ~account_or_zone_id ~body () =

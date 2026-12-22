@@ -11,18 +11,22 @@ module Prefix_binding = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Prefix_binding" (fun cidr id prefix_id region_key ->
-        { cidr; id; prefix_id; region_key })
-    |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "prefix_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix_id)
-    |> Jsont.Object.mem "region_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.region_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Prefix_binding"
+           (fun cidr id prefix_id region_key ->
+             { cidr; id; prefix_id; region_key })
+        |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "prefix_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prefix_id)
+        |> Jsont.Object.mem "region_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cidr ~id ~prefix_id ~region_key () =
     { cidr; id; prefix_id; region_key }
@@ -32,16 +36,19 @@ module Create_prefix_binding_input = struct
   type t = { cidr : string; prefix_id : string; region_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_prefix_binding_input"
-      (fun cidr prefix_id region_key -> { cidr; prefix_id; region_key })
-    |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "prefix_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix_id)
-    |> Jsont.Object.mem "region_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.region_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_prefix_binding_input"
+           (fun cidr prefix_id region_key -> { cidr; prefix_id; region_key })
+        |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.mem "prefix_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prefix_id)
+        |> Jsont.Object.mem "region_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cidr ~prefix_id ~region_key () = { cidr; prefix_id; region_key }
 end
@@ -50,12 +57,14 @@ module Update_prefix_binding_input = struct
   type t = { region_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_prefix_binding_input" (fun region_key ->
-        { region_key })
-    |> Jsont.Object.mem "region_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.region_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_prefix_binding_input" (fun region_key ->
+             { region_key })
+        |> Jsont.Object.mem "region_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~region_key () = { region_key }
 end

@@ -400,8 +400,10 @@ module Create_body_country = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_country" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_country" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_screenshots_resolutions_item = struct
@@ -420,8 +422,10 @@ module Create_body_screenshots_resolutions_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_screenshots_resolutions_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_screenshots_resolutions_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_body_visibility = struct
@@ -438,8 +442,10 @@ module Create_body_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_visibility" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_visibility" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -453,27 +459,36 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun country custom_headers screenshots_resolutions url visibility ->
-        { country; custom_headers; screenshots_resolutions; url; visibility })
-    |> Jsont.Object.mem "country" (Jsont.option Create_body_country.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "customHeaders"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_headers)
-    |> Jsont.Object.mem "screenshotsResolutions"
-         (Jsont.option
-            (Jsont.list Create_body_screenshots_resolutions_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.screenshots_resolutions)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "visibility" (Jsont.option Create_body_visibility.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun country custom_headers screenshots_resolutions url visibility ->
+             {
+               country;
+               custom_headers;
+               screenshots_resolutions;
+               url;
+               visibility;
+             })
+        |> Jsont.Object.mem "country" (Jsont.option Create_body_country.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "customHeaders"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_headers)
+        |> Jsont.Object.mem "screenshotsResolutions"
+             (Jsont.option
+                (Jsont.list Create_body_screenshots_resolutions_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.screenshots_resolutions)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "visibility"
+             (Jsont.option Create_body_visibility.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?country ?custom_headers ?screenshots_resolutions ~url ?visibility ()
       =
@@ -494,8 +509,10 @@ module Create_result_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_result_visibility" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_result_visibility" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_result = struct
@@ -507,19 +524,21 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun time url uuid visibility ->
-        { time; url; uuid; visibility })
-    |> Jsont.Object.mem "time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.mem "visibility" Create_result_visibility.jsont
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun time url uuid visibility ->
+             { time; url; uuid; visibility })
+        |> Jsont.Object.mem "time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.mem "visibility" Create_result_visibility.jsont
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?time ~url ~uuid ~visibility () = { time; url; uuid; visibility }
 end

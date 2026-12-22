@@ -6,11 +6,13 @@ module Prepare_container_image_request_body = struct
   type t = { image : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Prepare_container_image_request_body" (fun image ->
-        { image })
-    |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Prepare_container_image_request_body"
+           (fun image -> { image })
+        |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~image () = { image }
 end
@@ -31,8 +33,10 @@ module Container_image_preparation_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Container_image_preparation_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Container_image_preparation_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Container_image_preparation = struct
@@ -44,20 +48,22 @@ module Container_image_preparation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Container_image_preparation"
-      (fun artifact_digest image reason status ->
-        { artifact_digest; image; reason; status })
-    |> Jsont.Object.mem "artifact_digest" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.artifact_digest)
-    |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "status" Container_image_preparation_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Container_image_preparation"
+           (fun artifact_digest image reason status ->
+             { artifact_digest; image; reason; status })
+        |> Jsont.Object.mem "artifact_digest" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.artifact_digest)
+        |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "status" Container_image_preparation_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?artifact_digest ~image ?reason ~status () =
     { artifact_digest; image; reason; status }

@@ -10,28 +10,32 @@ module Key_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Key_config"
-      (fun
-        days_until_next_rotation
-        key_rotation_interval_days
-        last_key_rotation_at
-      ->
-        {
-          days_until_next_rotation;
-          key_rotation_interval_days;
-          last_key_rotation_at;
-        })
-    |> Jsont.Object.mem "days_until_next_rotation" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.days_until_next_rotation)
-    |> Jsont.Object.mem "key_rotation_interval_days" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_rotation_interval_days)
-    |> Jsont.Object.mem "last_key_rotation_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_key_rotation_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Key_config"
+           (fun
+             days_until_next_rotation
+             key_rotation_interval_days
+             last_key_rotation_at
+           ->
+             {
+               days_until_next_rotation;
+               key_rotation_interval_days;
+               last_key_rotation_at;
+             })
+        |> Jsont.Object.mem "days_until_next_rotation"
+             (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.days_until_next_rotation)
+        |> Jsont.Object.mem "key_rotation_interval_days"
+             (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_rotation_interval_days)
+        |> Jsont.Object.mem "last_key_rotation_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_key_rotation_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?days_until_next_rotation ?key_rotation_interval_days
       ?last_key_rotation_at () =
@@ -46,12 +50,14 @@ module Update_body = struct
   type t = { key_rotation_interval_days : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun key_rotation_interval_days ->
-        { key_rotation_interval_days })
-    |> Jsont.Object.mem "key_rotation_interval_days"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.key_rotation_interval_days)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun key_rotation_interval_days ->
+             { key_rotation_interval_days })
+        |> Jsont.Object.mem "key_rotation_interval_days"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.key_rotation_interval_days)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key_rotation_interval_days () = { key_rotation_interval_days }
 end

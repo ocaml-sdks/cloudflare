@@ -6,13 +6,15 @@ module Get_result_author = struct
   type t = { email : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_author" (fun email name ->
-        { email; name })
-    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_author" (fun email name ->
+             { email; name })
+        |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~email ~name () = { email; name }
 end
@@ -30,48 +32,52 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun
-        author
-        authored_at
-        committed_at
-        committer
-        hash
-        message
-        parents
-        tree_hash
-      ->
-        {
-          author;
-          authored_at;
-          committed_at;
-          committer;
-          hash;
-          message;
-          parents;
-          tree_hash;
-        })
-    |> Jsont.Object.mem "author" Get_result_author.jsont ~enc:(fun (r : t) ->
-        r.author)
-    |> Jsont.Object.mem "authoredAt"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.authored_at)
-    |> Jsont.Object.mem "committedAt"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.committed_at)
-    |> Jsont.Object.mem "committer" Get_result_author.jsont ~enc:(fun (r : t) ->
-        r.committer)
-    |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "parents"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.parents)
-    |> Jsont.Object.mem "treeHash" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tree_hash)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun
+             author
+             authored_at
+             committed_at
+             committer
+             hash
+             message
+             parents
+             tree_hash
+           ->
+             {
+               author;
+               authored_at;
+               committed_at;
+               committer;
+               hash;
+               message;
+               parents;
+               tree_hash;
+             })
+        |> Jsont.Object.mem "author" Get_result_author.jsont
+             ~enc:(fun (r : t) -> r.author)
+        |> Jsont.Object.mem "authoredAt"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.authored_at)
+        |> Jsont.Object.mem "committedAt"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.committed_at)
+        |> Jsont.Object.mem "committer" Get_result_author.jsont
+             ~enc:(fun (r : t) -> r.committer)
+        |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
+        |> Jsont.Object.mem "message"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "parents"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.parents)
+        |> Jsont.Object.mem "treeHash"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tree_hash)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~author ~authored_at ~committed_at ~committer ~hash ~message ~parents
       ~tree_hash () =

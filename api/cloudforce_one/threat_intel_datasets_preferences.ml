@@ -12,39 +12,41 @@ module Get_response_account = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_account"
-      (fun
-        dataset_ids
-        mixes_dataset_kinds
-        unresolvable_dataset_ids
-        updated_at
-        updated_by
-      ->
-        {
-          dataset_ids;
-          mixes_dataset_kinds;
-          unresolvable_dataset_ids;
-          updated_at;
-          updated_by;
-        })
-    |> Jsont.Object.mem "datasetIds"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.dataset_ids)
-    |> Jsont.Object.mem "mixesDatasetKinds"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.mixes_dataset_kinds)
-    |> Jsont.Object.mem "unresolvableDatasetIds"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.unresolvable_dataset_ids)
-    |> Jsont.Object.mem "updatedAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_account"
+           (fun
+             dataset_ids
+             mixes_dataset_kinds
+             unresolvable_dataset_ids
+             updated_at
+             updated_by
+           ->
+             {
+               dataset_ids;
+               mixes_dataset_kinds;
+               unresolvable_dataset_ids;
+               updated_at;
+               updated_by;
+             })
+        |> Jsont.Object.mem "datasetIds"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.dataset_ids)
+        |> Jsont.Object.mem "mixesDatasetKinds"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.mixes_dataset_kinds)
+        |> Jsont.Object.mem "unresolvableDatasetIds"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.unresolvable_dataset_ids)
+        |> Jsont.Object.mem "updatedAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset_ids ~mixes_dataset_kinds ~unresolvable_dataset_ids
       ?updated_at ?updated_by () =
@@ -77,8 +79,10 @@ module Get_response_effective_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_response_effective_source" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_response_effective_source" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_response_effective = struct
@@ -88,15 +92,17 @@ module Get_response_effective = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_effective" (fun dataset_ids source ->
-        { dataset_ids; source })
-    |> Jsont.Object.mem "datasetIds"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.dataset_ids)
-    |> Jsont.Object.mem "source" Get_response_effective_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_effective"
+           (fun dataset_ids source -> { dataset_ids; source })
+        |> Jsont.Object.mem "datasetIds"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.dataset_ids)
+        |> Jsont.Object.mem "source" Get_response_effective_source.jsont
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset_ids ~source () = { dataset_ids; source }
 end
@@ -111,39 +117,41 @@ module Get_response_user = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_user"
-      (fun
-        dataset_ids
-        mixes_dataset_kinds
-        unresolvable_dataset_ids
-        updated_at
-        updated_by
-      ->
-        {
-          dataset_ids;
-          mixes_dataset_kinds;
-          unresolvable_dataset_ids;
-          updated_at;
-          updated_by;
-        })
-    |> Jsont.Object.mem "datasetIds"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.dataset_ids)
-    |> Jsont.Object.mem "mixesDatasetKinds"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.mixes_dataset_kinds)
-    |> Jsont.Object.mem "unresolvableDatasetIds"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.unresolvable_dataset_ids)
-    |> Jsont.Object.mem "updatedAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response_user"
+           (fun
+             dataset_ids
+             mixes_dataset_kinds
+             unresolvable_dataset_ids
+             updated_at
+             updated_by
+           ->
+             {
+               dataset_ids;
+               mixes_dataset_kinds;
+               unresolvable_dataset_ids;
+               updated_at;
+               updated_by;
+             })
+        |> Jsont.Object.mem "datasetIds"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.dataset_ids)
+        |> Jsont.Object.mem "mixesDatasetKinds"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.mixes_dataset_kinds)
+        |> Jsont.Object.mem "unresolvableDatasetIds"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.unresolvable_dataset_ids)
+        |> Jsont.Object.mem "updatedAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset_ids ~mixes_dataset_kinds ~unresolvable_dataset_ids
       ?updated_at ?updated_by () =
@@ -164,15 +172,17 @@ module Get_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response" (fun account effective user ->
-        { account; effective; user })
-    |> Jsont.Object.mem "account" (Jsont.option Get_response_account.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "effective" Get_response_effective.jsont
-         ~enc:(fun (r : t) -> r.effective)
-    |> Jsont.Object.mem "user" (Jsont.option Get_response_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response" (fun account effective user ->
+             { account; effective; user })
+        |> Jsont.Object.mem "account" (Jsont.option Get_response_account.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "effective" Get_response_effective.jsont
+             ~enc:(fun (r : t) -> r.effective)
+        |> Jsont.Object.mem "user" (Jsont.option Get_response_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account ~effective ?user () = { account; effective; user }
 end
@@ -191,23 +201,27 @@ module Update_body_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_body_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Update_body = struct
   type t = { dataset_ids : string list; scope : Update_body_scope.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun dataset_ids scope ->
-        { dataset_ids; scope })
-    |> Jsont.Object.mem "datasetIds"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.dataset_ids)
-    |> Jsont.Object.mem "scope" Update_body_scope.jsont ~enc:(fun (r : t) ->
-        r.scope)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun dataset_ids scope ->
+             { dataset_ids; scope })
+        |> Jsont.Object.mem "datasetIds"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.dataset_ids)
+        |> Jsont.Object.mem "scope" Update_body_scope.jsont ~enc:(fun (r : t) ->
+            r.scope)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset_ids ~scope () = { dataset_ids; scope }
 end
@@ -229,7 +243,10 @@ module Delete_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Delete_scope" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Delete_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_id () =

@@ -6,13 +6,17 @@ module Preset_config_max_video_streams = struct
   type t = { desktop : float; mobile : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_config_max_video_streams"
-      (fun desktop mobile -> { desktop; mobile })
-    |> Jsont.Object.mem "desktop" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.desktop)
-    |> Jsont.Object.mem "mobile" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.mobile)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_config_max_video_streams"
+           (fun desktop mobile -> { desktop; mobile })
+        |> Jsont.Object.mem "desktop"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.desktop)
+        |> Jsont.Object.mem "mobile"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.mobile)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~desktop ~mobile () = { desktop; mobile }
 end
@@ -21,16 +25,18 @@ module Preset_config_media_audio = struct
   type t = { enable_high_bitrate : bool option; enable_stereo : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_config_media_audio"
-      (fun enable_high_bitrate enable_stereo ->
-        { enable_high_bitrate; enable_stereo })
-    |> Jsont.Object.mem "enable_high_bitrate" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_high_bitrate)
-    |> Jsont.Object.mem "enable_stereo" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enable_stereo)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_config_media_audio"
+           (fun enable_high_bitrate enable_stereo ->
+             { enable_high_bitrate; enable_stereo })
+        |> Jsont.Object.mem "enable_high_bitrate" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_high_bitrate)
+        |> Jsont.Object.mem "enable_stereo" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enable_stereo)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enable_high_bitrate ?enable_stereo () =
     { enable_high_bitrate; enable_stereo }
@@ -56,8 +62,10 @@ module Preset_config_media_screenshare_quality = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_config_media_screenshare_quality" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_config_media_screenshare_quality"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Preset_config_media_screenshare = struct
@@ -67,14 +75,17 @@ module Preset_config_media_screenshare = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_config_media_screenshare"
-      (fun frame_rate quality -> { frame_rate; quality })
-    |> Jsont.Object.mem "frame_rate"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.frame_rate)
-    |> Jsont.Object.mem "quality" Preset_config_media_screenshare_quality.jsont
-         ~enc:(fun (r : t) -> r.quality)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_config_media_screenshare"
+           (fun frame_rate quality -> { frame_rate; quality })
+        |> Jsont.Object.mem "frame_rate"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.frame_rate)
+        |> Jsont.Object.mem "quality"
+             Preset_config_media_screenshare_quality.jsont ~enc:(fun (r : t) ->
+               r.quality)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~frame_rate ~quality () = { frame_rate; quality }
 end
@@ -99,8 +110,10 @@ module Preset_config_media_video_quality = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_config_media_video_quality" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_config_media_video_quality" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Preset_config_media_video = struct
@@ -111,17 +124,20 @@ module Preset_config_media_video = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_config_media_video"
-      (fun frame_rate quality simulcast -> { frame_rate; quality; simulcast })
-    |> Jsont.Object.mem "frame_rate"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.frame_rate)
-    |> Jsont.Object.mem "quality" Preset_config_media_video_quality.jsont
-         ~enc:(fun (r : t) -> r.quality)
-    |> Jsont.Object.mem "simulcast" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.simulcast)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_config_media_video"
+           (fun frame_rate quality simulcast ->
+             { frame_rate; quality; simulcast })
+        |> Jsont.Object.mem "frame_rate"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.frame_rate)
+        |> Jsont.Object.mem "quality" Preset_config_media_video_quality.jsont
+             ~enc:(fun (r : t) -> r.quality)
+        |> Jsont.Object.mem "simulcast" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.simulcast)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~frame_rate ~quality ?simulcast () =
     { frame_rate; quality; simulcast }
@@ -135,16 +151,19 @@ module Preset_config_media = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_config_media" (fun audio screenshare video ->
-        { audio; screenshare; video })
-    |> Jsont.Object.mem "audio" (Jsont.option Preset_config_media_audio.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio)
-    |> Jsont.Object.mem "screenshare" Preset_config_media_screenshare.jsont
-         ~enc:(fun (r : t) -> r.screenshare)
-    |> Jsont.Object.mem "video" Preset_config_media_video.jsont
-         ~enc:(fun (r : t) -> r.video)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_config_media"
+           (fun audio screenshare video -> { audio; screenshare; video })
+        |> Jsont.Object.mem "audio"
+             (Jsont.option Preset_config_media_audio.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audio)
+        |> Jsont.Object.mem "screenshare" Preset_config_media_screenshare.jsont
+             ~enc:(fun (r : t) -> r.screenshare)
+        |> Jsont.Object.mem "video" Preset_config_media_video.jsont
+             ~enc:(fun (r : t) -> r.video)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audio ~screenshare ~video () = { audio; screenshare; video }
 end
@@ -167,8 +186,10 @@ module Preset_config_view_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_config_view_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_config_view_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Preset_config = struct
@@ -181,36 +202,38 @@ module Preset_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_config"
-      (fun
-        livestream_viewer_qualities
-        max_screenshare_count
-        max_video_streams
-        media
-        view_type
-      ->
-        {
-          livestream_viewer_qualities;
-          max_screenshare_count;
-          max_video_streams;
-          media;
-          view_type;
-        })
-    |> Jsont.Object.mem "livestream_viewer_qualities"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.int))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.livestream_viewer_qualities)
-    |> Jsont.Object.mem "max_screenshare_count"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.max_screenshare_count)
-    |> Jsont.Object.mem "max_video_streams"
-         Preset_config_max_video_streams.jsont ~enc:(fun (r : t) ->
-           r.max_video_streams)
-    |> Jsont.Object.mem "media" Preset_config_media.jsont ~enc:(fun (r : t) ->
-        r.media)
-    |> Jsont.Object.mem "view_type" Preset_config_view_type.jsont
-         ~enc:(fun (r : t) -> r.view_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_config"
+           (fun
+             livestream_viewer_qualities
+             max_screenshare_count
+             max_video_streams
+             media
+             view_type
+           ->
+             {
+               livestream_viewer_qualities;
+               max_screenshare_count;
+               max_video_streams;
+               media;
+               view_type;
+             })
+        |> Jsont.Object.mem "livestream_viewer_qualities"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.int))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.livestream_viewer_qualities)
+        |> Jsont.Object.mem "max_screenshare_count"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.max_screenshare_count)
+        |> Jsont.Object.mem "max_video_streams"
+             Preset_config_max_video_streams.jsont ~enc:(fun (r : t) ->
+               r.max_video_streams)
+        |> Jsont.Object.mem "media" Preset_config_media.jsont
+             ~enc:(fun (r : t) -> r.media)
+        |> Jsont.Object.mem "view_type" Preset_config_view_type.jsont
+             ~enc:(fun (r : t) -> r.view_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?livestream_viewer_qualities ~max_screenshare_count
       ~max_video_streams ~media ~view_type () =
@@ -228,19 +251,23 @@ module Preset_permissions_chat_private = struct
   type t = { can_receive : bool; can_send : bool; files : bool; text : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions_chat_private"
-      (fun can_receive can_send files text ->
-        { can_receive; can_send; files; text })
-    |> Jsont.Object.mem "can_receive"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_receive)
-    |> Jsont.Object.mem "can_send" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.can_send)
-    |> Jsont.Object.mem "files" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions_chat_private"
+           (fun can_receive can_send files text ->
+             { can_receive; can_send; files; text })
+        |> Jsont.Object.mem "can_receive"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_receive)
+        |> Jsont.Object.mem "can_send"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_send)
+        |> Jsont.Object.mem "files"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.files)
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~can_receive ~can_send ~files ~text () =
     { can_receive; can_send; files; text }
@@ -250,15 +277,19 @@ module Preset_permissions_chat_public = struct
   type t = { can_send : bool; files : bool; text : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions_chat_public"
-      (fun can_send files text -> { can_send; files; text })
-    |> Jsont.Object.mem "can_send" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.can_send)
-    |> Jsont.Object.mem "files" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions_chat_public"
+           (fun can_send files text -> { can_send; files; text })
+        |> Jsont.Object.mem "can_send"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_send)
+        |> Jsont.Object.mem "files"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.files)
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~can_send ~files ~text () = { can_send; files; text }
 end
@@ -270,13 +301,15 @@ module Preset_permissions_chat = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions_chat" (fun private_ public ->
-        { private_; public })
-    |> Jsont.Object.mem "private" Preset_permissions_chat_private.jsont
-         ~enc:(fun (r : t) -> r.private_)
-    |> Jsont.Object.mem "public" Preset_permissions_chat_public.jsont
-         ~enc:(fun (r : t) -> r.public)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions_chat"
+           (fun private_ public -> { private_; public })
+        |> Jsont.Object.mem "private" Preset_permissions_chat_private.jsont
+             ~enc:(fun (r : t) -> r.private_)
+        |> Jsont.Object.mem "public" Preset_permissions_chat_public.jsont
+             ~enc:(fun (r : t) -> r.public)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~private_ ~public () = { private_; public }
 end
@@ -289,27 +322,29 @@ module Preset_permissions_connected_meetings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions_connected_meetings"
-      (fun
-        can_alter_connected_meetings
-        can_switch_connected_meetings
-        can_switch_to_parent_meeting
-      ->
-        {
-          can_alter_connected_meetings;
-          can_switch_connected_meetings;
-          can_switch_to_parent_meeting;
-        })
-    |> Jsont.Object.mem "can_alter_connected_meetings"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_alter_connected_meetings)
-    |> Jsont.Object.mem "can_switch_connected_meetings"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_switch_connected_meetings)
-    |> Jsont.Object.mem "can_switch_to_parent_meeting"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_switch_to_parent_meeting)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions_connected_meetings"
+           (fun
+             can_alter_connected_meetings
+             can_switch_connected_meetings
+             can_switch_to_parent_meeting
+           ->
+             {
+               can_alter_connected_meetings;
+               can_switch_connected_meetings;
+               can_switch_to_parent_meeting;
+             })
+        |> Jsont.Object.mem "can_alter_connected_meetings"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_alter_connected_meetings)
+        |> Jsont.Object.mem "can_switch_connected_meetings"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_switch_connected_meetings)
+        |> Jsont.Object.mem "can_switch_to_parent_meeting"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_switch_to_parent_meeting)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~can_alter_connected_meetings ~can_switch_connected_meetings
       ~can_switch_to_parent_meeting () =
@@ -336,20 +371,24 @@ module Preset_permissions_media_audio_can_produce = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_permissions_media_audio_can_produce" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_permissions_media_audio_can_produce"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Preset_permissions_media_audio = struct
   type t = { can_produce : Preset_permissions_media_audio_can_produce.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions_media_audio" (fun can_produce ->
-        { can_produce })
-    |> Jsont.Object.mem "can_produce"
-         Preset_permissions_media_audio_can_produce.jsont ~enc:(fun (r : t) ->
-           r.can_produce)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions_media_audio"
+           (fun can_produce -> { can_produce })
+        |> Jsont.Object.mem "can_produce"
+             Preset_permissions_media_audio_can_produce.jsont
+             ~enc:(fun (r : t) -> r.can_produce)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~can_produce () = { can_produce }
 end
@@ -370,20 +409,24 @@ module Preset_permissions_media_screenshare_can_produce = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_permissions_media_screenshare_can_produce"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_permissions_media_screenshare_can_produce"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Preset_permissions_media_screenshare = struct
   type t = { can_produce : Preset_permissions_media_screenshare_can_produce.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions_media_screenshare"
-      (fun can_produce -> { can_produce })
-    |> Jsont.Object.mem "can_produce"
-         Preset_permissions_media_screenshare_can_produce.jsont
-         ~enc:(fun (r : t) -> r.can_produce)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions_media_screenshare"
+           (fun can_produce -> { can_produce })
+        |> Jsont.Object.mem "can_produce"
+             Preset_permissions_media_screenshare_can_produce.jsont
+             ~enc:(fun (r : t) -> r.can_produce)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~can_produce () = { can_produce }
 end
@@ -404,20 +447,24 @@ module Preset_permissions_media_video_can_produce = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_permissions_media_video_can_produce" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_permissions_media_video_can_produce"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Preset_permissions_media_video = struct
   type t = { can_produce : Preset_permissions_media_video_can_produce.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions_media_video" (fun can_produce ->
-        { can_produce })
-    |> Jsont.Object.mem "can_produce"
-         Preset_permissions_media_video_can_produce.jsont ~enc:(fun (r : t) ->
-           r.can_produce)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions_media_video"
+           (fun can_produce -> { can_produce })
+        |> Jsont.Object.mem "can_produce"
+             Preset_permissions_media_video_can_produce.jsont
+             ~enc:(fun (r : t) -> r.can_produce)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~can_produce () = { can_produce }
 end
@@ -430,15 +477,18 @@ module Preset_permissions_media = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions_media"
-      (fun audio screenshare video -> { audio; screenshare; video })
-    |> Jsont.Object.mem "audio" Preset_permissions_media_audio.jsont
-         ~enc:(fun (r : t) -> r.audio)
-    |> Jsont.Object.mem "screenshare" Preset_permissions_media_screenshare.jsont
-         ~enc:(fun (r : t) -> r.screenshare)
-    |> Jsont.Object.mem "video" Preset_permissions_media_video.jsont
-         ~enc:(fun (r : t) -> r.video)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions_media"
+           (fun audio screenshare video -> { audio; screenshare; video })
+        |> Jsont.Object.mem "audio" Preset_permissions_media_audio.jsont
+             ~enc:(fun (r : t) -> r.audio)
+        |> Jsont.Object.mem "screenshare"
+             Preset_permissions_media_screenshare.jsont ~enc:(fun (r : t) ->
+               r.screenshare)
+        |> Jsont.Object.mem "video" Preset_permissions_media_video.jsont
+             ~enc:(fun (r : t) -> r.video)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~audio ~screenshare ~video () = { audio; screenshare; video }
 end
@@ -457,8 +507,10 @@ module Preset_plugin_config_value_access_control = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_plugin_config_value_access_control" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_plugin_config_value_access_control"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Preset_plugin_config_value = struct
@@ -468,17 +520,19 @@ module Preset_plugin_config_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_plugin_config_value"
-      (fun access_control handles_view_only ->
-        { access_control; handles_view_only })
-    |> Jsont.Object.mem "access_control"
-         (Jsont.option Preset_plugin_config_value_access_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access_control)
-    |> Jsont.Object.mem "handles_view_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.handles_view_only)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_plugin_config_value"
+           (fun access_control handles_view_only ->
+             { access_control; handles_view_only })
+        |> Jsont.Object.mem "access_control"
+             (Jsont.option Preset_plugin_config_value_access_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access_control)
+        |> Jsont.Object.mem "handles_view_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.handles_view_only)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?access_control ?handles_view_only () =
     { access_control; handles_view_only }
@@ -493,24 +547,26 @@ module Preset_permissions_plugins = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions_plugins"
-      (fun can_close can_edit_config can_start config ->
-        { can_close; can_edit_config; can_start; config })
-    |> Jsont.Object.mem "can_close"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_close)
-    |> Jsont.Object.mem "can_edit_config"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_edit_config)
-    |> Jsont.Object.mem "can_start"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_start)
-    |> Jsont.Object.mem "config"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Preset_plugin_config_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions_plugins"
+           (fun can_close can_edit_config can_start config ->
+             { can_close; can_edit_config; can_start; config })
+        |> Jsont.Object.mem "can_close"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_close)
+        |> Jsont.Object.mem "can_edit_config"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_edit_config)
+        |> Jsont.Object.mem "can_start"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_start)
+        |> Jsont.Object.mem "config"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Preset_plugin_config_value.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~can_close ~can_edit_config ~can_start ~config () =
     { can_close; can_edit_config; can_start; config }
@@ -520,16 +576,21 @@ module Preset_permissions_polls = struct
   type t = { can_create : bool; can_view : bool; can_vote : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions_polls"
-      (fun can_create can_view can_vote -> { can_create; can_view; can_vote })
-    |> Jsont.Object.mem "can_create"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_create)
-    |> Jsont.Object.mem "can_view" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.can_view)
-    |> Jsont.Object.mem "can_vote" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.can_vote)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions_polls"
+           (fun can_create can_view can_vote ->
+             { can_create; can_view; can_vote })
+        |> Jsont.Object.mem "can_create"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_create)
+        |> Jsont.Object.mem "can_view"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_view)
+        |> Jsont.Object.mem "can_vote"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_vote)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~can_create ~can_view ~can_vote () =
     { can_create; can_view; can_vote }
@@ -551,8 +612,10 @@ module Preset_permissions_recorder_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_permissions_recorder_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_permissions_recorder_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Preset_permissions_stage_access = struct
@@ -571,8 +634,10 @@ module Preset_permissions_stage_access = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_permissions_stage_access" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_permissions_stage_access" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Preset_permissions_waiting_room_type = struct
@@ -591,8 +656,10 @@ module Preset_permissions_waiting_room_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_permissions_waiting_room_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_permissions_waiting_room_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Preset_permissions = struct
@@ -627,143 +694,146 @@ module Preset_permissions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_permissions"
-      (fun
-        accept_stage_requests
-        accept_waiting_requests
-        can_accept_production_requests
-        can_change_participant_permissions
-        can_edit_display_name
-        can_edit_meeting_title
-        can_livestream
-        can_record
-        can_spotlight
-        chat
-        connected_meetings
-        disable_participant_audio
-        disable_participant_screensharing
-        disable_participant_video
-        hidden_participant
-        is_recorder
-        kick_participant
-        media
-        pin_participant
-        plugins
-        polls
-        recorder_type
-        show_participant_list
-        stage_access
-        stage_enabled
-        transcription_enabled
-        waiting_room_type
-      ->
-        {
-          accept_stage_requests;
-          accept_waiting_requests;
-          can_accept_production_requests;
-          can_change_participant_permissions;
-          can_edit_display_name;
-          can_edit_meeting_title;
-          can_livestream;
-          can_record;
-          can_spotlight;
-          chat;
-          connected_meetings;
-          disable_participant_audio;
-          disable_participant_screensharing;
-          disable_participant_video;
-          hidden_participant;
-          is_recorder;
-          kick_participant;
-          media;
-          pin_participant;
-          plugins;
-          polls;
-          recorder_type;
-          show_participant_list;
-          stage_access;
-          stage_enabled;
-          transcription_enabled;
-          waiting_room_type;
-        })
-    |> Jsont.Object.mem "accept_stage_requests" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accept_stage_requests)
-    |> Jsont.Object.mem "accept_waiting_requests"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.accept_waiting_requests)
-    |> Jsont.Object.mem "can_accept_production_requests"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_accept_production_requests)
-    |> Jsont.Object.mem "can_change_participant_permissions"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_change_participant_permissions)
-    |> Jsont.Object.mem "can_edit_display_name"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_edit_display_name)
-    |> Jsont.Object.mem "can_edit_meeting_title" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_edit_meeting_title)
-    |> Jsont.Object.mem "can_livestream"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_livestream)
-    |> Jsont.Object.mem "can_record"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_record)
-    |> Jsont.Object.mem "can_spotlight"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_spotlight)
-    |> Jsont.Object.mem "chat" Preset_permissions_chat.jsont
-         ~enc:(fun (r : t) -> r.chat)
-    |> Jsont.Object.mem "connected_meetings"
-         Preset_permissions_connected_meetings.jsont ~enc:(fun (r : t) ->
-           r.connected_meetings)
-    |> Jsont.Object.mem "disable_participant_audio"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disable_participant_audio)
-    |> Jsont.Object.mem "disable_participant_screensharing"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disable_participant_screensharing)
-    |> Jsont.Object.mem "disable_participant_video"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.disable_participant_video)
-    |> Jsont.Object.mem "hidden_participant"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.hidden_participant)
-    |> Jsont.Object.mem "is_recorder" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_recorder)
-    |> Jsont.Object.mem "kick_participant"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.kick_participant)
-    |> Jsont.Object.mem "media" Preset_permissions_media.jsont
-         ~enc:(fun (r : t) -> r.media)
-    |> Jsont.Object.mem "pin_participant"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.pin_participant)
-    |> Jsont.Object.mem "plugins" Preset_permissions_plugins.jsont
-         ~enc:(fun (r : t) -> r.plugins)
-    |> Jsont.Object.mem "polls" Preset_permissions_polls.jsont
-         ~enc:(fun (r : t) -> r.polls)
-    |> Jsont.Object.mem "recorder_type" Preset_permissions_recorder_type.jsont
-         ~enc:(fun (r : t) -> r.recorder_type)
-    |> Jsont.Object.mem "show_participant_list"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.show_participant_list)
-    |> Jsont.Object.mem "stage_access"
-         (Jsont.option Preset_permissions_stage_access.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stage_access)
-    |> Jsont.Object.mem "stage_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stage_enabled)
-    |> Jsont.Object.mem "transcription_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transcription_enabled)
-    |> Jsont.Object.mem "waiting_room_type"
-         Preset_permissions_waiting_room_type.jsont ~enc:(fun (r : t) ->
-           r.waiting_room_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_permissions"
+           (fun
+             accept_stage_requests
+             accept_waiting_requests
+             can_accept_production_requests
+             can_change_participant_permissions
+             can_edit_display_name
+             can_edit_meeting_title
+             can_livestream
+             can_record
+             can_spotlight
+             chat
+             connected_meetings
+             disable_participant_audio
+             disable_participant_screensharing
+             disable_participant_video
+             hidden_participant
+             is_recorder
+             kick_participant
+             media
+             pin_participant
+             plugins
+             polls
+             recorder_type
+             show_participant_list
+             stage_access
+             stage_enabled
+             transcription_enabled
+             waiting_room_type
+           ->
+             {
+               accept_stage_requests;
+               accept_waiting_requests;
+               can_accept_production_requests;
+               can_change_participant_permissions;
+               can_edit_display_name;
+               can_edit_meeting_title;
+               can_livestream;
+               can_record;
+               can_spotlight;
+               chat;
+               connected_meetings;
+               disable_participant_audio;
+               disable_participant_screensharing;
+               disable_participant_video;
+               hidden_participant;
+               is_recorder;
+               kick_participant;
+               media;
+               pin_participant;
+               plugins;
+               polls;
+               recorder_type;
+               show_participant_list;
+               stage_access;
+               stage_enabled;
+               transcription_enabled;
+               waiting_room_type;
+             })
+        |> Jsont.Object.mem "accept_stage_requests" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accept_stage_requests)
+        |> Jsont.Object.mem "accept_waiting_requests"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.accept_waiting_requests)
+        |> Jsont.Object.mem "can_accept_production_requests"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_accept_production_requests)
+        |> Jsont.Object.mem "can_change_participant_permissions"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_change_participant_permissions)
+        |> Jsont.Object.mem "can_edit_display_name"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_edit_display_name)
+        |> Jsont.Object.mem "can_edit_meeting_title" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_edit_meeting_title)
+        |> Jsont.Object.mem "can_livestream"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_livestream)
+        |> Jsont.Object.mem "can_record"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_record)
+        |> Jsont.Object.mem "can_spotlight"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_spotlight)
+        |> Jsont.Object.mem "chat" Preset_permissions_chat.jsont
+             ~enc:(fun (r : t) -> r.chat)
+        |> Jsont.Object.mem "connected_meetings"
+             Preset_permissions_connected_meetings.jsont ~enc:(fun (r : t) ->
+               r.connected_meetings)
+        |> Jsont.Object.mem "disable_participant_audio"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disable_participant_audio)
+        |> Jsont.Object.mem "disable_participant_screensharing"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disable_participant_screensharing)
+        |> Jsont.Object.mem "disable_participant_video"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disable_participant_video)
+        |> Jsont.Object.mem "hidden_participant"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.hidden_participant)
+        |> Jsont.Object.mem "is_recorder" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_recorder)
+        |> Jsont.Object.mem "kick_participant"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.kick_participant)
+        |> Jsont.Object.mem "media" Preset_permissions_media.jsont
+             ~enc:(fun (r : t) -> r.media)
+        |> Jsont.Object.mem "pin_participant"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.pin_participant)
+        |> Jsont.Object.mem "plugins" Preset_permissions_plugins.jsont
+             ~enc:(fun (r : t) -> r.plugins)
+        |> Jsont.Object.mem "polls" Preset_permissions_polls.jsont
+             ~enc:(fun (r : t) -> r.polls)
+        |> Jsont.Object.mem "recorder_type"
+             Preset_permissions_recorder_type.jsont ~enc:(fun (r : t) ->
+               r.recorder_type)
+        |> Jsont.Object.mem "show_participant_list"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.show_participant_list)
+        |> Jsont.Object.mem "stage_access"
+             (Jsont.option Preset_permissions_stage_access.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stage_access)
+        |> Jsont.Object.mem "stage_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stage_enabled)
+        |> Jsont.Object.mem "transcription_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transcription_enabled)
+        |> Jsont.Object.mem "waiting_room_type"
+             Preset_permissions_waiting_room_type.jsont ~enc:(fun (r : t) ->
+               r.waiting_room_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accept_stage_requests ~accept_waiting_requests
       ~can_accept_production_requests ~can_change_participant_permissions
@@ -822,8 +892,10 @@ module Preset_ui_design_tokens_border_radius = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_ui_design_tokens_border_radius" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_ui_design_tokens_border_radius" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Preset_ui_design_tokens_border_width = struct
@@ -842,8 +914,10 @@ module Preset_ui_design_tokens_border_width = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_ui_design_tokens_border_width" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_ui_design_tokens_border_width" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Preset_ui_design_tokens_colors_background = struct
@@ -856,19 +930,21 @@ module Preset_ui_design_tokens_colors_background = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_ui_design_tokens_colors_background"
-      (fun v600 v700 v800 v900 v1000 -> { v600; v700; v800; v900; v1000 })
-    |> Jsont.Object.mem "600" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.v600)
-    |> Jsont.Object.mem "700" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.v700)
-    |> Jsont.Object.mem "800" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.v800)
-    |> Jsont.Object.mem "900" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.v900)
-    |> Jsont.Object.mem "1000" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.v1000)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_ui_design_tokens_colors_background"
+           (fun v600 v700 v800 v900 v1000 -> { v600; v700; v800; v900; v1000 })
+        |> Jsont.Object.mem "600" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.v600)
+        |> Jsont.Object.mem "700" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.v700)
+        |> Jsont.Object.mem "800" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.v800)
+        |> Jsont.Object.mem "900" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.v900)
+        |> Jsont.Object.mem "1000" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.v1000)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~v600 ~v700 ~v800 ~v900 ~v1000 () = { v600; v700; v800; v900; v1000 }
 end
@@ -883,19 +959,21 @@ module Preset_ui_design_tokens_colors_brand = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_ui_design_tokens_colors_brand"
-      (fun v300 v400 v500 v600 v700 -> { v300; v400; v500; v600; v700 })
-    |> Jsont.Object.mem "300" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.v300)
-    |> Jsont.Object.mem "400" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.v400)
-    |> Jsont.Object.mem "500" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.v500)
-    |> Jsont.Object.mem "600" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.v600)
-    |> Jsont.Object.mem "700" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.v700)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_ui_design_tokens_colors_brand"
+           (fun v300 v400 v500 v600 v700 -> { v300; v400; v500; v600; v700 })
+        |> Jsont.Object.mem "300" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.v300)
+        |> Jsont.Object.mem "400" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.v400)
+        |> Jsont.Object.mem "500" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.v500)
+        |> Jsont.Object.mem "600" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.v600)
+        |> Jsont.Object.mem "700" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.v700)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~v300 ~v400 ~v500 ~v600 ~v700 () = { v300; v400; v500; v600; v700 }
 end
@@ -913,38 +991,52 @@ module Preset_ui_design_tokens_colors = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_ui_design_tokens_colors"
-      (fun
-        background brand danger success text text_on_brand video_bg warning ->
-        {
-          background;
-          brand;
-          danger;
-          success;
-          text;
-          text_on_brand;
-          video_bg;
-          warning;
-        })
-    |> Jsont.Object.mem "background"
-         Preset_ui_design_tokens_colors_background.jsont ~enc:(fun (r : t) ->
-           r.background)
-    |> Jsont.Object.mem "brand" Preset_ui_design_tokens_colors_brand.jsont
-         ~enc:(fun (r : t) -> r.brand)
-    |> Jsont.Object.mem "danger" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.danger)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "text_on_brand"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.text_on_brand)
-    |> Jsont.Object.mem "video_bg" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.video_bg)
-    |> Jsont.Object.mem "warning" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.warning)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_ui_design_tokens_colors"
+           (fun
+             background
+             brand
+             danger
+             success
+             text
+             text_on_brand
+             video_bg
+             warning
+           ->
+             {
+               background;
+               brand;
+               danger;
+               success;
+               text;
+               text_on_brand;
+               video_bg;
+               warning;
+             })
+        |> Jsont.Object.mem "background"
+             Preset_ui_design_tokens_colors_background.jsont
+             ~enc:(fun (r : t) -> r.background)
+        |> Jsont.Object.mem "brand" Preset_ui_design_tokens_colors_brand.jsont
+             ~enc:(fun (r : t) -> r.brand)
+        |> Jsont.Object.mem "danger"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.danger)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "text_on_brand"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.text_on_brand)
+        |> Jsont.Object.mem "video_bg"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.video_bg)
+        |> Jsont.Object.mem "warning"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.warning)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~background ~brand ~danger ~success ~text ~text_on_brand ~video_bg
       ~warning () =
@@ -976,8 +1068,10 @@ module Preset_ui_design_tokens_theme = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Preset_ui_design_tokens_theme" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Preset_ui_design_tokens_theme" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Preset_ui_design_tokens = struct
@@ -993,50 +1087,52 @@ module Preset_ui_design_tokens = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_ui_design_tokens"
-      (fun
-        border_radius
-        border_width
-        colors
-        font_family
-        google_font
-        logo
-        spacing_base
-        theme
-      ->
-        {
-          border_radius;
-          border_width;
-          colors;
-          font_family;
-          google_font;
-          logo;
-          spacing_base;
-          theme;
-        })
-    |> Jsont.Object.mem "border_radius"
-         Preset_ui_design_tokens_border_radius.jsont ~enc:(fun (r : t) ->
-           r.border_radius)
-    |> Jsont.Object.mem "border_width"
-         Preset_ui_design_tokens_border_width.jsont ~enc:(fun (r : t) ->
-           r.border_width)
-    |> Jsont.Object.mem "colors" Preset_ui_design_tokens_colors.jsont
-         ~enc:(fun (r : t) -> r.colors)
-    |> Jsont.Object.mem "font_family" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.font_family)
-    |> Jsont.Object.mem "google_font" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.google_font)
-    |> Jsont.Object.mem "logo" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logo)
-    |> Jsont.Object.mem "spacing_base"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.spacing_base)
-    |> Jsont.Object.mem "theme" Preset_ui_design_tokens_theme.jsont
-         ~enc:(fun (r : t) -> r.theme)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_ui_design_tokens"
+           (fun
+             border_radius
+             border_width
+             colors
+             font_family
+             google_font
+             logo
+             spacing_base
+             theme
+           ->
+             {
+               border_radius;
+               border_width;
+               colors;
+               font_family;
+               google_font;
+               logo;
+               spacing_base;
+               theme;
+             })
+        |> Jsont.Object.mem "border_radius"
+             Preset_ui_design_tokens_border_radius.jsont ~enc:(fun (r : t) ->
+               r.border_radius)
+        |> Jsont.Object.mem "border_width"
+             Preset_ui_design_tokens_border_width.jsont ~enc:(fun (r : t) ->
+               r.border_width)
+        |> Jsont.Object.mem "colors" Preset_ui_design_tokens_colors.jsont
+             ~enc:(fun (r : t) -> r.colors)
+        |> Jsont.Object.mem "font_family" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.font_family)
+        |> Jsont.Object.mem "google_font" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.google_font)
+        |> Jsont.Object.mem "logo" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logo)
+        |> Jsont.Object.mem "spacing_base"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.spacing_base)
+        |> Jsont.Object.mem "theme" Preset_ui_design_tokens_theme.jsont
+             ~enc:(fun (r : t) -> r.theme)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~border_radius ~border_width ~colors ?font_family ?google_font ?logo
       ~spacing_base ~theme () =
@@ -1056,10 +1152,13 @@ module Preset_ui = struct
   type t = { design_tokens : Preset_ui_design_tokens.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset_ui" (fun design_tokens -> { design_tokens })
-    |> Jsont.Object.mem "design_tokens" Preset_ui_design_tokens.jsont
-         ~enc:(fun (r : t) -> r.design_tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset_ui" (fun design_tokens ->
+             { design_tokens })
+        |> Jsont.Object.mem "design_tokens" Preset_ui_design_tokens.jsont
+             ~enc:(fun (r : t) -> r.design_tokens)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~design_tokens () = { design_tokens }
 end
@@ -1073,16 +1172,18 @@ module Preset = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preset" (fun config name permissions ui ->
-        { config; name; permissions; ui })
-    |> Jsont.Object.mem "config" Preset_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "permissions" Preset_permissions.jsont
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "ui" Preset_ui.jsont ~enc:(fun (r : t) -> r.ui)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preset" (fun config name permissions ui ->
+             { config; name; permissions; ui })
+        |> Jsont.Object.mem "config" Preset_config.jsont ~enc:(fun (r : t) ->
+            r.config)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "permissions" Preset_permissions.jsont
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "ui" Preset_ui.jsont ~enc:(fun (r : t) -> r.ui)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ~name ~permissions ~ui () = { config; name; permissions; ui }
 end
@@ -1091,15 +1192,17 @@ module Update_preset_config_max_video_streams = struct
   type t = { desktop : float option; mobile : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_config_max_video_streams"
-      (fun desktop mobile -> { desktop; mobile })
-    |> Jsont.Object.mem "desktop" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.desktop)
-    |> Jsont.Object.mem "mobile" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mobile)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_config_max_video_streams"
+           (fun desktop mobile -> { desktop; mobile })
+        |> Jsont.Object.mem "desktop" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.desktop)
+        |> Jsont.Object.mem "mobile" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mobile)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?desktop ?mobile () = { desktop; mobile }
 end
@@ -1111,16 +1214,18 @@ module Update_preset_config_media_screenshare = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_config_media_screenshare"
-      (fun frame_rate quality -> { frame_rate; quality })
-    |> Jsont.Object.mem "frame_rate" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frame_rate)
-    |> Jsont.Object.mem "quality"
-         (Jsont.option Preset_config_media_screenshare_quality.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quality)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_config_media_screenshare"
+           (fun frame_rate quality -> { frame_rate; quality })
+        |> Jsont.Object.mem "frame_rate" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frame_rate)
+        |> Jsont.Object.mem "quality"
+             (Jsont.option Preset_config_media_screenshare_quality.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quality)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?frame_rate ?quality () = { frame_rate; quality }
 end
@@ -1133,19 +1238,22 @@ module Update_preset_config_media_video = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_config_media_video"
-      (fun frame_rate quality simulcast -> { frame_rate; quality; simulcast })
-    |> Jsont.Object.mem "frame_rate" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frame_rate)
-    |> Jsont.Object.mem "quality"
-         (Jsont.option Preset_config_media_video_quality.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quality)
-    |> Jsont.Object.mem "simulcast" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.simulcast)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_config_media_video"
+           (fun frame_rate quality simulcast ->
+             { frame_rate; quality; simulcast })
+        |> Jsont.Object.mem "frame_rate" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frame_rate)
+        |> Jsont.Object.mem "quality"
+             (Jsont.option Preset_config_media_video_quality.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quality)
+        |> Jsont.Object.mem "simulcast" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.simulcast)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?frame_rate ?quality ?simulcast () =
     { frame_rate; quality; simulcast }
@@ -1159,20 +1267,23 @@ module Update_preset_config_media = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_config_media"
-      (fun audio screenshare video -> { audio; screenshare; video })
-    |> Jsont.Object.mem "audio" (Jsont.option Preset_config_media_audio.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio)
-    |> Jsont.Object.mem "screenshare"
-         (Jsont.option Update_preset_config_media_screenshare.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.screenshare)
-    |> Jsont.Object.mem "video"
-         (Jsont.option Update_preset_config_media_video.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.video)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_config_media"
+           (fun audio screenshare video -> { audio; screenshare; video })
+        |> Jsont.Object.mem "audio"
+             (Jsont.option Preset_config_media_audio.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audio)
+        |> Jsont.Object.mem "screenshare"
+             (Jsont.option Update_preset_config_media_screenshare.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.screenshare)
+        |> Jsont.Object.mem "video"
+             (Jsont.option Update_preset_config_media_video.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.video)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audio ?screenshare ?video () = { audio; screenshare; video }
 end
@@ -1187,39 +1298,43 @@ module Update_preset_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_config"
-      (fun
-        livestream_viewer_qualities
-        max_screenshare_count
-        max_video_streams
-        media
-        view_type
-      ->
-        {
-          livestream_viewer_qualities;
-          max_screenshare_count;
-          max_video_streams;
-          media;
-          view_type;
-        })
-    |> Jsont.Object.mem "livestream_viewer_qualities"
-         (Cloudflare_runtime.nullable (Jsont.list Jsont.int))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.livestream_viewer_qualities)
-    |> Jsont.Object.mem "max_screenshare_count" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_screenshare_count)
-    |> Jsont.Object.mem "max_video_streams"
-         (Jsont.option Update_preset_config_max_video_streams.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_video_streams)
-    |> Jsont.Object.mem "media" (Jsont.option Update_preset_config_media.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.media)
-    |> Jsont.Object.mem "view_type" (Jsont.option Preset_config_view_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.view_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_config"
+           (fun
+             livestream_viewer_qualities
+             max_screenshare_count
+             max_video_streams
+             media
+             view_type
+           ->
+             {
+               livestream_viewer_qualities;
+               max_screenshare_count;
+               max_video_streams;
+               media;
+               view_type;
+             })
+        |> Jsont.Object.mem "livestream_viewer_qualities"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.int))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.livestream_viewer_qualities)
+        |> Jsont.Object.mem "max_screenshare_count" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_screenshare_count)
+        |> Jsont.Object.mem "max_video_streams"
+             (Jsont.option Update_preset_config_max_video_streams.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_video_streams)
+        |> Jsont.Object.mem "media"
+             (Jsont.option Update_preset_config_media.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.media)
+        |> Jsont.Object.mem "view_type"
+             (Jsont.option Preset_config_view_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.view_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?livestream_viewer_qualities ?max_screenshare_count
       ?max_video_streams ?media ?view_type () =
@@ -1242,22 +1357,24 @@ module Update_preset_permissions_chat_private = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions_chat_private"
-      (fun can_receive can_send files text ->
-        { can_receive; can_send; files; text })
-    |> Jsont.Object.mem "can_receive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_receive)
-    |> Jsont.Object.mem "can_send" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_send)
-    |> Jsont.Object.mem "files" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions_chat_private"
+           (fun can_receive can_send files text ->
+             { can_receive; can_send; files; text })
+        |> Jsont.Object.mem "can_receive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_receive)
+        |> Jsont.Object.mem "can_send" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_send)
+        |> Jsont.Object.mem "files" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.files)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_receive ?can_send ?files ?text () =
     { can_receive; can_send; files; text }
@@ -1267,18 +1384,20 @@ module Update_preset_permissions_chat_public = struct
   type t = { can_send : bool option; files : bool option; text : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions_chat_public"
-      (fun can_send files text -> { can_send; files; text })
-    |> Jsont.Object.mem "can_send" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_send)
-    |> Jsont.Object.mem "files" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions_chat_public"
+           (fun can_send files text -> { can_send; files; text })
+        |> Jsont.Object.mem "can_send" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_send)
+        |> Jsont.Object.mem "files" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.files)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_send ?files ?text () = { can_send; files; text }
 end
@@ -1290,17 +1409,19 @@ module Update_preset_permissions_chat = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions_chat"
-      (fun private_ public -> { private_; public })
-    |> Jsont.Object.mem "private"
-         (Jsont.option Update_preset_permissions_chat_private.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.private_)
-    |> Jsont.Object.mem "public"
-         (Jsont.option Update_preset_permissions_chat_public.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions_chat"
+           (fun private_ public -> { private_; public })
+        |> Jsont.Object.mem "private"
+             (Jsont.option Update_preset_permissions_chat_private.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.private_)
+        |> Jsont.Object.mem "public"
+             (Jsont.option Update_preset_permissions_chat_public.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?private_ ?public () = { private_; public }
 end
@@ -1313,28 +1434,32 @@ module Update_preset_permissions_connected_meetings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions_connected_meetings"
-      (fun
-        can_alter_connected_meetings
-        can_switch_connected_meetings
-        can_switch_to_parent_meeting
-      ->
-        {
-          can_alter_connected_meetings;
-          can_switch_connected_meetings;
-          can_switch_to_parent_meeting;
-        })
-    |> Jsont.Object.mem "can_alter_connected_meetings" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_alter_connected_meetings)
-    |> Jsont.Object.mem "can_switch_connected_meetings"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_switch_connected_meetings)
-    |> Jsont.Object.mem "can_switch_to_parent_meeting" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_switch_to_parent_meeting)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions_connected_meetings"
+           (fun
+             can_alter_connected_meetings
+             can_switch_connected_meetings
+             can_switch_to_parent_meeting
+           ->
+             {
+               can_alter_connected_meetings;
+               can_switch_connected_meetings;
+               can_switch_to_parent_meeting;
+             })
+        |> Jsont.Object.mem "can_alter_connected_meetings"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_alter_connected_meetings)
+        |> Jsont.Object.mem "can_switch_connected_meetings"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_switch_connected_meetings)
+        |> Jsont.Object.mem "can_switch_to_parent_meeting"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_switch_to_parent_meeting)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_alter_connected_meetings ?can_switch_connected_meetings
       ?can_switch_to_parent_meeting () =
@@ -1349,13 +1474,15 @@ module Update_preset_permissions_media_audio = struct
   type t = { can_produce : Preset_permissions_media_audio_can_produce.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions_media_audio"
-      (fun can_produce -> { can_produce })
-    |> Jsont.Object.mem "can_produce"
-         (Jsont.option Preset_permissions_media_audio_can_produce.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_produce)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions_media_audio"
+           (fun can_produce -> { can_produce })
+        |> Jsont.Object.mem "can_produce"
+             (Jsont.option Preset_permissions_media_audio_can_produce.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_produce)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_produce () = { can_produce }
 end
@@ -1366,13 +1493,16 @@ module Update_preset_permissions_media_screenshare = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions_media_screenshare"
-      (fun can_produce -> { can_produce })
-    |> Jsont.Object.mem "can_produce"
-         (Jsont.option Preset_permissions_media_screenshare_can_produce.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_produce)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions_media_screenshare"
+           (fun can_produce -> { can_produce })
+        |> Jsont.Object.mem "can_produce"
+             (Jsont.option
+                Preset_permissions_media_screenshare_can_produce.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_produce)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_produce () = { can_produce }
 end
@@ -1381,13 +1511,15 @@ module Update_preset_permissions_media_video = struct
   type t = { can_produce : Preset_permissions_media_video_can_produce.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions_media_video"
-      (fun can_produce -> { can_produce })
-    |> Jsont.Object.mem "can_produce"
-         (Jsont.option Preset_permissions_media_video_can_produce.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_produce)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions_media_video"
+           (fun can_produce -> { can_produce })
+        |> Jsont.Object.mem "can_produce"
+             (Jsont.option Preset_permissions_media_video_can_produce.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_produce)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_produce () = { can_produce }
 end
@@ -1400,21 +1532,23 @@ module Update_preset_permissions_media = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions_media"
-      (fun audio screenshare video -> { audio; screenshare; video })
-    |> Jsont.Object.mem "audio"
-         (Jsont.option Update_preset_permissions_media_audio.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audio)
-    |> Jsont.Object.mem "screenshare"
-         (Jsont.option Update_preset_permissions_media_screenshare.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.screenshare)
-    |> Jsont.Object.mem "video"
-         (Jsont.option Update_preset_permissions_media_video.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.video)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions_media"
+           (fun audio screenshare video -> { audio; screenshare; video })
+        |> Jsont.Object.mem "audio"
+             (Jsont.option Update_preset_permissions_media_audio.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audio)
+        |> Jsont.Object.mem "screenshare"
+             (Jsont.option Update_preset_permissions_media_screenshare.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.screenshare)
+        |> Jsont.Object.mem "video"
+             (Jsont.option Update_preset_permissions_media_video.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.video)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audio ?screenshare ?video () = { audio; screenshare; video }
 end
@@ -1428,24 +1562,26 @@ module Update_preset_permissions_plugins = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions_plugins"
-      (fun can_close can_edit_config can_start config ->
-        { can_close; can_edit_config; can_start; config })
-    |> Jsont.Object.mem "can_close" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_close)
-    |> Jsont.Object.mem "can_edit_config" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_edit_config)
-    |> Jsont.Object.mem "can_start" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_start)
-    |> Jsont.Object.mem "config"
-         (Jsont.option
-            (Jsont.Object.as_string_map Preset_plugin_config_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions_plugins"
+           (fun can_close can_edit_config can_start config ->
+             { can_close; can_edit_config; can_start; config })
+        |> Jsont.Object.mem "can_close" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_close)
+        |> Jsont.Object.mem "can_edit_config" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_edit_config)
+        |> Jsont.Object.mem "can_start" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_start)
+        |> Jsont.Object.mem "config"
+             (Jsont.option
+                (Jsont.Object.as_string_map Preset_plugin_config_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_close ?can_edit_config ?can_start ?config () =
     { can_close; can_edit_config; can_start; config }
@@ -1459,18 +1595,21 @@ module Update_preset_permissions_polls = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions_polls"
-      (fun can_create can_view can_vote -> { can_create; can_view; can_vote })
-    |> Jsont.Object.mem "can_create" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_create)
-    |> Jsont.Object.mem "can_view" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_view)
-    |> Jsont.Object.mem "can_vote" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_vote)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions_polls"
+           (fun can_create can_view can_vote ->
+             { can_create; can_view; can_vote })
+        |> Jsont.Object.mem "can_create" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_create)
+        |> Jsont.Object.mem "can_view" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_view)
+        |> Jsont.Object.mem "can_vote" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_vote)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?can_create ?can_view ?can_vote () =
     { can_create; can_view; can_vote }
@@ -1508,158 +1647,162 @@ module Update_preset_permissions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_permissions"
-      (fun
-        accept_stage_requests
-        accept_waiting_requests
-        can_accept_production_requests
-        can_change_participant_permissions
-        can_edit_display_name
-        can_edit_meeting_title
-        can_livestream
-        can_record
-        can_spotlight
-        chat
-        connected_meetings
-        disable_participant_audio
-        disable_participant_screensharing
-        disable_participant_video
-        hidden_participant
-        is_recorder
-        kick_participant
-        media
-        pin_participant
-        plugins
-        polls
-        recorder_type
-        show_participant_list
-        stage_access
-        stage_enabled
-        transcription_enabled
-        waiting_room_type
-      ->
-        {
-          accept_stage_requests;
-          accept_waiting_requests;
-          can_accept_production_requests;
-          can_change_participant_permissions;
-          can_edit_display_name;
-          can_edit_meeting_title;
-          can_livestream;
-          can_record;
-          can_spotlight;
-          chat;
-          connected_meetings;
-          disable_participant_audio;
-          disable_participant_screensharing;
-          disable_participant_video;
-          hidden_participant;
-          is_recorder;
-          kick_participant;
-          media;
-          pin_participant;
-          plugins;
-          polls;
-          recorder_type;
-          show_participant_list;
-          stage_access;
-          stage_enabled;
-          transcription_enabled;
-          waiting_room_type;
-        })
-    |> Jsont.Object.mem "accept_stage_requests" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accept_stage_requests)
-    |> Jsont.Object.mem "accept_waiting_requests" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accept_waiting_requests)
-    |> Jsont.Object.mem "can_accept_production_requests"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_accept_production_requests)
-    |> Jsont.Object.mem "can_change_participant_permissions"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_change_participant_permissions)
-    |> Jsont.Object.mem "can_edit_display_name" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_edit_display_name)
-    |> Jsont.Object.mem "can_edit_meeting_title" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_edit_meeting_title)
-    |> Jsont.Object.mem "can_livestream" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_livestream)
-    |> Jsont.Object.mem "can_record" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_record)
-    |> Jsont.Object.mem "can_spotlight" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.can_spotlight)
-    |> Jsont.Object.mem "chat"
-         (Jsont.option Update_preset_permissions_chat.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chat)
-    |> Jsont.Object.mem "connected_meetings"
-         (Jsont.option Update_preset_permissions_connected_meetings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connected_meetings)
-    |> Jsont.Object.mem "disable_participant_audio" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable_participant_audio)
-    |> Jsont.Object.mem "disable_participant_screensharing"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.disable_participant_screensharing)
-    |> Jsont.Object.mem "disable_participant_video" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable_participant_video)
-    |> Jsont.Object.mem "hidden_participant" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hidden_participant)
-    |> Jsont.Object.mem "is_recorder" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_recorder)
-    |> Jsont.Object.mem "kick_participant" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kick_participant)
-    |> Jsont.Object.mem "media"
-         (Jsont.option Update_preset_permissions_media.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.media)
-    |> Jsont.Object.mem "pin_participant" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pin_participant)
-    |> Jsont.Object.mem "plugins"
-         (Jsont.option Update_preset_permissions_plugins.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.plugins)
-    |> Jsont.Object.mem "polls"
-         (Jsont.option Update_preset_permissions_polls.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.polls)
-    |> Jsont.Object.mem "recorder_type"
-         (Jsont.option Preset_permissions_recorder_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recorder_type)
-    |> Jsont.Object.mem "show_participant_list" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.show_participant_list)
-    |> Jsont.Object.mem "stage_access"
-         (Jsont.option Preset_permissions_stage_access.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stage_access)
-    |> Jsont.Object.mem "stage_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stage_enabled)
-    |> Jsont.Object.mem "transcription_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transcription_enabled)
-    |> Jsont.Object.mem "waiting_room_type"
-         (Jsont.option Preset_permissions_waiting_room_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.waiting_room_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_permissions"
+           (fun
+             accept_stage_requests
+             accept_waiting_requests
+             can_accept_production_requests
+             can_change_participant_permissions
+             can_edit_display_name
+             can_edit_meeting_title
+             can_livestream
+             can_record
+             can_spotlight
+             chat
+             connected_meetings
+             disable_participant_audio
+             disable_participant_screensharing
+             disable_participant_video
+             hidden_participant
+             is_recorder
+             kick_participant
+             media
+             pin_participant
+             plugins
+             polls
+             recorder_type
+             show_participant_list
+             stage_access
+             stage_enabled
+             transcription_enabled
+             waiting_room_type
+           ->
+             {
+               accept_stage_requests;
+               accept_waiting_requests;
+               can_accept_production_requests;
+               can_change_participant_permissions;
+               can_edit_display_name;
+               can_edit_meeting_title;
+               can_livestream;
+               can_record;
+               can_spotlight;
+               chat;
+               connected_meetings;
+               disable_participant_audio;
+               disable_participant_screensharing;
+               disable_participant_video;
+               hidden_participant;
+               is_recorder;
+               kick_participant;
+               media;
+               pin_participant;
+               plugins;
+               polls;
+               recorder_type;
+               show_participant_list;
+               stage_access;
+               stage_enabled;
+               transcription_enabled;
+               waiting_room_type;
+             })
+        |> Jsont.Object.mem "accept_stage_requests" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accept_stage_requests)
+        |> Jsont.Object.mem "accept_waiting_requests" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accept_waiting_requests)
+        |> Jsont.Object.mem "can_accept_production_requests"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_accept_production_requests)
+        |> Jsont.Object.mem "can_change_participant_permissions"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_change_participant_permissions)
+        |> Jsont.Object.mem "can_edit_display_name" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_edit_display_name)
+        |> Jsont.Object.mem "can_edit_meeting_title" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_edit_meeting_title)
+        |> Jsont.Object.mem "can_livestream" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_livestream)
+        |> Jsont.Object.mem "can_record" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_record)
+        |> Jsont.Object.mem "can_spotlight" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.can_spotlight)
+        |> Jsont.Object.mem "chat"
+             (Jsont.option Update_preset_permissions_chat.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chat)
+        |> Jsont.Object.mem "connected_meetings"
+             (Jsont.option Update_preset_permissions_connected_meetings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connected_meetings)
+        |> Jsont.Object.mem "disable_participant_audio"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.disable_participant_audio)
+        |> Jsont.Object.mem "disable_participant_screensharing"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.disable_participant_screensharing)
+        |> Jsont.Object.mem "disable_participant_video"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.disable_participant_video)
+        |> Jsont.Object.mem "hidden_participant" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hidden_participant)
+        |> Jsont.Object.mem "is_recorder" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_recorder)
+        |> Jsont.Object.mem "kick_participant" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kick_participant)
+        |> Jsont.Object.mem "media"
+             (Jsont.option Update_preset_permissions_media.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.media)
+        |> Jsont.Object.mem "pin_participant" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pin_participant)
+        |> Jsont.Object.mem "plugins"
+             (Jsont.option Update_preset_permissions_plugins.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.plugins)
+        |> Jsont.Object.mem "polls"
+             (Jsont.option Update_preset_permissions_polls.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.polls)
+        |> Jsont.Object.mem "recorder_type"
+             (Jsont.option Preset_permissions_recorder_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recorder_type)
+        |> Jsont.Object.mem "show_participant_list" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.show_participant_list)
+        |> Jsont.Object.mem "stage_access"
+             (Jsont.option Preset_permissions_stage_access.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stage_access)
+        |> Jsont.Object.mem "stage_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stage_enabled)
+        |> Jsont.Object.mem "transcription_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.transcription_enabled)
+        |> Jsont.Object.mem "waiting_room_type"
+             (Jsont.option Preset_permissions_waiting_room_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.waiting_room_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accept_stage_requests ?accept_waiting_requests
       ?can_accept_production_requests ?can_change_participant_permissions
@@ -1710,24 +1853,27 @@ module Update_preset_ui_design_tokens_colors_background = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_ui_design_tokens_colors_background"
-      (fun v600 v700 v800 v900 v1000 -> { v600; v700; v800; v900; v1000 })
-    |> Jsont.Object.mem "600" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v600)
-    |> Jsont.Object.mem "700" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v700)
-    |> Jsont.Object.mem "800" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v800)
-    |> Jsont.Object.mem "900" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v900)
-    |> Jsont.Object.mem "1000" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v1000)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Update_preset_ui_design_tokens_colors_background"
+           (fun v600 v700 v800 v900 v1000 -> { v600; v700; v800; v900; v1000 })
+        |> Jsont.Object.mem "600" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v600)
+        |> Jsont.Object.mem "700" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v700)
+        |> Jsont.Object.mem "800" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v800)
+        |> Jsont.Object.mem "900" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v900)
+        |> Jsont.Object.mem "1000" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v1000)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?v600 ?v700 ?v800 ?v900 ?v1000 () = { v600; v700; v800; v900; v1000 }
 end
@@ -1742,24 +1888,26 @@ module Update_preset_ui_design_tokens_colors_brand = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_ui_design_tokens_colors_brand"
-      (fun v300 v400 v500 v600 v700 -> { v300; v400; v500; v600; v700 })
-    |> Jsont.Object.mem "300" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v300)
-    |> Jsont.Object.mem "400" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v400)
-    |> Jsont.Object.mem "500" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v500)
-    |> Jsont.Object.mem "600" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v600)
-    |> Jsont.Object.mem "700" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v700)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_ui_design_tokens_colors_brand"
+           (fun v300 v400 v500 v600 v700 -> { v300; v400; v500; v600; v700 })
+        |> Jsont.Object.mem "300" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v300)
+        |> Jsont.Object.mem "400" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v400)
+        |> Jsont.Object.mem "500" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v500)
+        |> Jsont.Object.mem "600" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v600)
+        |> Jsont.Object.mem "700" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v700)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?v300 ?v400 ?v500 ?v600 ?v700 () = { v300; v400; v500; v600; v700 }
 end
@@ -1777,46 +1925,57 @@ module Update_preset_ui_design_tokens_colors = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_ui_design_tokens_colors"
-      (fun
-        background brand danger success text text_on_brand video_bg warning ->
-        {
-          background;
-          brand;
-          danger;
-          success;
-          text;
-          text_on_brand;
-          video_bg;
-          warning;
-        })
-    |> Jsont.Object.mem "background"
-         (Jsont.option Update_preset_ui_design_tokens_colors_background.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background)
-    |> Jsont.Object.mem "brand"
-         (Jsont.option Update_preset_ui_design_tokens_colors_brand.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.brand)
-    |> Jsont.Object.mem "danger" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.danger)
-    |> Jsont.Object.mem "success" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "text_on_brand" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text_on_brand)
-    |> Jsont.Object.mem "video_bg" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.video_bg)
-    |> Jsont.Object.mem "warning" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.warning)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_ui_design_tokens_colors"
+           (fun
+             background
+             brand
+             danger
+             success
+             text
+             text_on_brand
+             video_bg
+             warning
+           ->
+             {
+               background;
+               brand;
+               danger;
+               success;
+               text;
+               text_on_brand;
+               video_bg;
+               warning;
+             })
+        |> Jsont.Object.mem "background"
+             (Jsont.option
+                Update_preset_ui_design_tokens_colors_background.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background)
+        |> Jsont.Object.mem "brand"
+             (Jsont.option Update_preset_ui_design_tokens_colors_brand.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.brand)
+        |> Jsont.Object.mem "danger" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.danger)
+        |> Jsont.Object.mem "success" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "text_on_brand" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text_on_brand)
+        |> Jsont.Object.mem "video_bg" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.video_bg)
+        |> Jsont.Object.mem "warning" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.warning)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?background ?brand ?danger ?success ?text ?text_on_brand ?video_bg
       ?warning () =
@@ -1845,56 +2004,58 @@ module Update_preset_ui_design_tokens = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_ui_design_tokens"
-      (fun
-        border_radius
-        border_width
-        colors
-        font_family
-        google_font
-        logo
-        spacing_base
-        theme
-      ->
-        {
-          border_radius;
-          border_width;
-          colors;
-          font_family;
-          google_font;
-          logo;
-          spacing_base;
-          theme;
-        })
-    |> Jsont.Object.mem "border_radius"
-         (Jsont.option Preset_ui_design_tokens_border_radius.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.border_radius)
-    |> Jsont.Object.mem "border_width"
-         (Jsont.option Preset_ui_design_tokens_border_width.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.border_width)
-    |> Jsont.Object.mem "colors"
-         (Jsont.option Update_preset_ui_design_tokens_colors.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.colors)
-    |> Jsont.Object.mem "font_family" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.font_family)
-    |> Jsont.Object.mem "google_font" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.google_font)
-    |> Jsont.Object.mem "logo" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logo)
-    |> Jsont.Object.mem "spacing_base" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spacing_base)
-    |> Jsont.Object.mem "theme"
-         (Jsont.option Preset_ui_design_tokens_theme.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.theme)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_ui_design_tokens"
+           (fun
+             border_radius
+             border_width
+             colors
+             font_family
+             google_font
+             logo
+             spacing_base
+             theme
+           ->
+             {
+               border_radius;
+               border_width;
+               colors;
+               font_family;
+               google_font;
+               logo;
+               spacing_base;
+               theme;
+             })
+        |> Jsont.Object.mem "border_radius"
+             (Jsont.option Preset_ui_design_tokens_border_radius.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.border_radius)
+        |> Jsont.Object.mem "border_width"
+             (Jsont.option Preset_ui_design_tokens_border_width.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.border_width)
+        |> Jsont.Object.mem "colors"
+             (Jsont.option Update_preset_ui_design_tokens_colors.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.colors)
+        |> Jsont.Object.mem "font_family" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.font_family)
+        |> Jsont.Object.mem "google_font" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.google_font)
+        |> Jsont.Object.mem "logo" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logo)
+        |> Jsont.Object.mem "spacing_base" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spacing_base)
+        |> Jsont.Object.mem "theme"
+             (Jsont.option Preset_ui_design_tokens_theme.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.theme)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?border_radius ?border_width ?colors ?font_family ?google_font ?logo
       ?spacing_base ?theme () =
@@ -1914,13 +2075,15 @@ module Update_preset_ui = struct
   type t = { design_tokens : Update_preset_ui_design_tokens.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset_ui" (fun design_tokens ->
-        { design_tokens })
-    |> Jsont.Object.mem "design_tokens"
-         (Jsont.option Update_preset_ui_design_tokens.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.design_tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset_ui" (fun design_tokens ->
+             { design_tokens })
+        |> Jsont.Object.mem "design_tokens"
+             (Jsont.option Update_preset_ui_design_tokens.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.design_tokens)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?design_tokens () = { design_tokens }
 end
@@ -1934,22 +2097,24 @@ module Update_preset = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preset" (fun config name permissions ui ->
-        { config; name; permissions; ui })
-    |> Jsont.Object.mem "config" (Jsont.option Update_preset_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option Update_preset_permissions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "ui" (Jsont.option Update_preset_ui.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ui)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preset"
+           (fun config name permissions ui -> { config; name; permissions; ui })
+        |> Jsont.Object.mem "config" (Jsont.option Update_preset_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option Update_preset_permissions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "ui" (Jsont.option Update_preset_ui.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ui)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ?name ?permissions ?ui () = { config; name; permissions; ui }
 end

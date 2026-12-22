@@ -12,32 +12,39 @@ module Worker_consumer_response_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_consumer_response_settings"
-      (fun
-        batch_size max_concurrency max_retries max_wait_time_ms retry_delay ->
-        {
-          batch_size;
-          max_concurrency;
-          max_retries;
-          max_wait_time_ms;
-          retry_delay;
-        })
-    |> Jsont.Object.mem "batch_size" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.batch_size)
-    |> Jsont.Object.mem "max_concurrency" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_concurrency)
-    |> Jsont.Object.mem "max_retries" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_retries)
-    |> Jsont.Object.mem "max_wait_time_ms" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_wait_time_ms)
-    |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_delay)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Worker_consumer_response_settings"
+           (fun
+             batch_size
+             max_concurrency
+             max_retries
+             max_wait_time_ms
+             retry_delay
+           ->
+             {
+               batch_size;
+               max_concurrency;
+               max_retries;
+               max_wait_time_ms;
+               retry_delay;
+             })
+        |> Jsont.Object.mem "batch_size" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.batch_size)
+        |> Jsont.Object.mem "max_concurrency" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_concurrency)
+        |> Jsont.Object.mem "max_retries" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_retries)
+        |> Jsont.Object.mem "max_wait_time_ms" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_wait_time_ms)
+        |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_delay)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?batch_size ?max_concurrency ?max_retries ?max_wait_time_ms
       ?retry_delay () =
@@ -51,16 +58,18 @@ module Worker_consumer_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_consumer_response"
-      (fun script_name settings -> { script_name; settings })
-    |> Jsont.Object.mem "script_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.script_name)
-    |> Jsont.Object.mem "settings"
-         (Jsont.option Worker_consumer_response_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Worker_consumer_response"
+           (fun script_name settings -> { script_name; settings })
+        |> Jsont.Object.mem "script_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.script_name)
+        |> Jsont.Object.mem "settings"
+             (Jsont.option Worker_consumer_response_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?script_name ?settings () = { script_name; settings }
 end
@@ -74,22 +83,24 @@ module Http_consumer_response_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_consumer_response_settings"
-      (fun batch_size max_retries retry_delay visibility_timeout_ms ->
-        { batch_size; max_retries; retry_delay; visibility_timeout_ms })
-    |> Jsont.Object.mem "batch_size" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.batch_size)
-    |> Jsont.Object.mem "max_retries" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_retries)
-    |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retry_delay)
-    |> Jsont.Object.mem "visibility_timeout_ms" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visibility_timeout_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Http_consumer_response_settings"
+           (fun batch_size max_retries retry_delay visibility_timeout_ms ->
+             { batch_size; max_retries; retry_delay; visibility_timeout_ms })
+        |> Jsont.Object.mem "batch_size" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.batch_size)
+        |> Jsont.Object.mem "max_retries" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_retries)
+        |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retry_delay)
+        |> Jsont.Object.mem "visibility_timeout_ms" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visibility_timeout_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?batch_size ?max_retries ?retry_delay ?visibility_timeout_ms () =
     { batch_size; max_retries; retry_delay; visibility_timeout_ms }
@@ -99,13 +110,15 @@ module Http_consumer_response = struct
   type t = { settings : Http_consumer_response_settings.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_consumer_response" (fun settings ->
-        { settings })
-    |> Jsont.Object.mem "settings"
-         (Jsont.option Http_consumer_response_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Http_consumer_response" (fun settings ->
+             { settings })
+        |> Jsont.Object.mem "settings"
+             (Jsont.option Http_consumer_response_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?settings () = { settings }
 end
@@ -125,53 +138,64 @@ module Consumer_response = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "worker"; "http_pull" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Worker =
-      Jsont.Object.Case.map (Stdlib.Option.Some "worker")
-        Worker_consumer_response.jsont ~dec:(fun x -> Worker x)
-    in
-    let case_Http_pull =
-      Jsont.Object.Case.map (Stdlib.Option.Some "http_pull")
-        Http_consumer_response.jsont ~dec:(fun x -> Http_pull x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Consumer_response"
-      (fun consumer_id created_on dead_letter_queue queue_name type_ ->
-        { consumer_id; created_on; dead_letter_queue; queue_name; type_ })
-    |> Jsont.Object.mem "consumer_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumer_id)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dead_letter_queue)
-    |> Jsont.Object.mem "queue_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queue_name)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Worker x -> Jsont.Object.Case.value case_Worker x
-           | Http_pull x -> Jsont.Object.Case.value case_Http_pull x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Worker; make case_Http_pull; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "worker"; "http_pull" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Worker =
+           Jsont.Object.Case.map (Stdlib.Option.Some "worker")
+             (object_codec Worker_consumer_response.jsont) ~dec:(fun x ->
+               Worker x)
+         in
+         let case_Http_pull =
+           Jsont.Object.Case.map (Stdlib.Option.Some "http_pull")
+             (object_codec Http_consumer_response.jsont) ~dec:(fun x ->
+               Http_pull x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Consumer_response"
+           (fun consumer_id created_on dead_letter_queue queue_name type_ ->
+             { consumer_id; created_on; dead_letter_queue; queue_name; type_ })
+         |> Jsont.Object.mem "consumer_id" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.consumer_id)
+         |> Jsont.Object.mem "created_on"
+              (Cloudflare_runtime.optional Openapi_runtime.date_time)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.created_on)
+         |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.dead_letter_queue)
+         |> Jsont.Object.mem "queue_name" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.queue_name)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Worker x -> Jsont.Object.Case.value case_Worker x
+                | Http_pull x -> Jsont.Object.Case.value case_Http_pull x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Worker; make case_Http_pull; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ?consumer_id ?created_on ?dead_letter_queue ?queue_name ~type_ () =
     { consumer_id; created_on; dead_letter_queue; queue_name; type_ }
@@ -193,18 +217,23 @@ module Jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Jurisdiction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Jurisdiction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Worker_producer = struct
   type t = { script : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_producer" (fun script -> { script })
-    |> Jsont.Object.mem "script" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.script)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Worker_producer" (fun script -> { script })
+        |> Jsont.Object.mem "script" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.script)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?script () = { script }
 end
@@ -213,11 +242,14 @@ module R2_producer = struct
   type t = { bucket_name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_producer" (fun bucket_name -> { bucket_name })
-    |> Jsont.Object.mem "bucket_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_producer" (fun bucket_name ->
+             { bucket_name })
+        |> Jsont.Object.mem "bucket_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket_name () = { bucket_name }
 end
@@ -231,38 +263,47 @@ module Producer = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "worker"; "r2_bucket" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Worker =
-      Jsont.Object.Case.map (Stdlib.Option.Some "worker") Worker_producer.jsont
-        ~dec:(fun x -> Worker x)
-    in
-    let case_R2_bucket =
-      Jsont.Object.Case.map (Stdlib.Option.Some "r2_bucket") R2_producer.jsont
-        ~dec:(fun x -> R2_bucket x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Producer" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Worker x -> Jsont.Object.Case.value case_Worker x
-           | R2_bucket x -> Jsont.Object.Case.value case_R2_bucket x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Worker; make case_R2_bucket; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "worker"; "r2_bucket" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Worker =
+           Jsont.Object.Case.map (Stdlib.Option.Some "worker")
+             (object_codec Worker_producer.jsont) ~dec:(fun x -> Worker x)
+         in
+         let case_R2_bucket =
+           Jsont.Object.Case.map (Stdlib.Option.Some "r2_bucket")
+             (object_codec R2_producer.jsont) ~dec:(fun x -> R2_bucket x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Producer" (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Worker x -> Jsont.Object.Case.value case_Worker x
+                | R2_bucket x -> Jsont.Object.Case.value case_R2_bucket x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Worker; make case_R2_bucket; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -275,19 +316,21 @@ module Queue_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Queue_settings"
-      (fun delivery_delay delivery_paused message_retention_period ->
-        { delivery_delay; delivery_paused; message_retention_period })
-    |> Jsont.Object.mem "delivery_delay" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivery_delay)
-    |> Jsont.Object.mem "delivery_paused" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivery_paused)
-    |> Jsont.Object.mem "message_retention_period" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message_retention_period)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Queue_settings"
+           (fun delivery_delay delivery_paused message_retention_period ->
+             { delivery_delay; delivery_paused; message_retention_period })
+        |> Jsont.Object.mem "delivery_delay" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivery_delay)
+        |> Jsont.Object.mem "delivery_paused" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivery_paused)
+        |> Jsont.Object.mem "message_retention_period" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message_retention_period)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?delivery_delay ?delivery_paused ?message_retention_period () =
     { delivery_delay; delivery_paused; message_retention_period }
@@ -308,64 +351,66 @@ module Queue = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Queue"
-      (fun
-        consumers
-        consumers_total_count
-        created_on
-        jurisdiction
-        modified_on
-        producers
-        producers_total_count
-        queue_id
-        queue_name
-        settings
-      ->
-        {
-          consumers;
-          consumers_total_count;
-          created_on;
-          jurisdiction;
-          modified_on;
-          producers;
-          producers_total_count;
-          queue_id;
-          queue_name;
-          settings;
-        })
-    |> Jsont.Object.mem "consumers"
-         (Jsont.option (Jsont.list Consumer_response.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumers)
-    |> Jsont.Object.mem "consumers_total_count" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumers_total_count)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "producers"
-         (Jsont.option (Jsont.list Producer.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.producers)
-    |> Jsont.Object.mem "producers_total_count" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.producers_total_count)
-    |> Jsont.Object.mem "queue_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queue_id)
-    |> Jsont.Object.mem "queue_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queue_name)
-    |> Jsont.Object.mem "settings" (Jsont.option Queue_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Queue"
+           (fun
+             consumers
+             consumers_total_count
+             created_on
+             jurisdiction
+             modified_on
+             producers
+             producers_total_count
+             queue_id
+             queue_name
+             settings
+           ->
+             {
+               consumers;
+               consumers_total_count;
+               created_on;
+               jurisdiction;
+               modified_on;
+               producers;
+               producers_total_count;
+               queue_id;
+               queue_name;
+               settings;
+             })
+        |> Jsont.Object.mem "consumers"
+             (Jsont.option (Jsont.list Consumer_response.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumers)
+        |> Jsont.Object.mem "consumers_total_count" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumers_total_count)
+        |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "producers"
+             (Jsont.option (Jsont.list Producer.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.producers)
+        |> Jsont.Object.mem "producers_total_count" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.producers_total_count)
+        |> Jsont.Object.mem "queue_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queue_id)
+        |> Jsont.Object.mem "queue_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queue_name)
+        |> Jsont.Object.mem "settings" (Jsont.option Queue_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?consumers ?consumers_total_count ?created_on ?jurisdiction
       ?modified_on ?producers ?producers_total_count ?queue_id ?queue_name
@@ -392,19 +437,21 @@ module Create_body_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_settings"
-      (fun delivery_delay delivery_paused message_retention_period ->
-        { delivery_delay; delivery_paused; message_retention_period })
-    |> Jsont.Object.mem "delivery_delay" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivery_delay)
-    |> Jsont.Object.mem "delivery_paused" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delivery_paused)
-    |> Jsont.Object.mem "message_retention_period" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message_retention_period)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_settings"
+           (fun delivery_delay delivery_paused message_retention_period ->
+             { delivery_delay; delivery_paused; message_retention_period })
+        |> Jsont.Object.mem "delivery_delay" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivery_delay)
+        |> Jsont.Object.mem "delivery_paused" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delivery_paused)
+        |> Jsont.Object.mem "message_retention_period" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message_retention_period)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?delivery_delay ?delivery_paused ?message_retention_period () =
     { delivery_delay; delivery_paused; message_retention_period }
@@ -418,19 +465,21 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun jurisdiction queue_name settings ->
-        { jurisdiction; queue_name; settings })
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "queue_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.queue_name)
-    |> Jsont.Object.mem "settings" (Jsont.option Create_body_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun jurisdiction queue_name settings ->
+             { jurisdiction; queue_name; settings })
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "queue_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.queue_name)
+        |> Jsont.Object.mem "settings" (Jsont.option Create_body_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?jurisdiction ~queue_name ?settings () =
     { jurisdiction; queue_name; settings }

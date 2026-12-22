@@ -16,8 +16,10 @@ module Tenant_structure_application = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tenant_structure_application" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tenant_structure_application" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tenant_structure = struct
@@ -31,27 +33,29 @@ module Tenant_structure = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tenant_structure"
-      (fun application created_at id import_path name updated_at ->
-        { application; created_at; id; import_path; name; updated_at })
-    |> Jsont.Object.mem "application" Tenant_structure_application.jsont
-         ~enc:(fun (r : t) -> r.application)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "import_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.import_path)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tenant_structure"
+           (fun application created_at id import_path name updated_at ->
+             { application; created_at; id; import_path; name; updated_at })
+        |> Jsont.Object.mem "application" Tenant_structure_application.jsont
+             ~enc:(fun (r : t) -> r.application)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "import_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.import_path)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~application ?created_at ?(id = "") ?import_path ~name ?updated_at ()
       =
@@ -74,7 +78,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -84,7 +90,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_tenant_structure_input_body_application = struct
@@ -101,8 +110,10 @@ module Create_tenant_structure_input_body_application = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_tenant_structure_input_body_application"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_tenant_structure_input_body_application"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_tenant_structure_input_body = struct
@@ -113,17 +124,20 @@ module Create_tenant_structure_input_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_tenant_structure_input_body"
-      (fun application import_path name -> { application; import_path; name })
-    |> Jsont.Object.mem "application"
-         Create_tenant_structure_input_body_application.jsont
-         ~enc:(fun (r : t) -> r.application)
-    |> Jsont.Object.mem "import_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.import_path)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_tenant_structure_input_body"
+           (fun application import_path name ->
+             { application; import_path; name })
+        |> Jsont.Object.mem "application"
+             Create_tenant_structure_input_body_application.jsont
+             ~enc:(fun (r : t) -> r.application)
+        |> Jsont.Object.mem "import_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.import_path)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~application ?import_path ~name () =
     { application; import_path; name }
@@ -143,8 +157,10 @@ module Update_tenant_structure_input_body_application = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_tenant_structure_input_body_application"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_tenant_structure_input_body_application"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_tenant_structure_input_body = struct
@@ -155,17 +171,20 @@ module Update_tenant_structure_input_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_tenant_structure_input_body"
-      (fun application import_path name -> { application; import_path; name })
-    |> Jsont.Object.mem "application"
-         Update_tenant_structure_input_body_application.jsont
-         ~enc:(fun (r : t) -> r.application)
-    |> Jsont.Object.mem "import_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.import_path)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_tenant_structure_input_body"
+           (fun application import_path name ->
+             { application; import_path; name })
+        |> Jsont.Object.mem "application"
+             Update_tenant_structure_input_body_application.jsont
+             ~enc:(fun (r : t) -> r.application)
+        |> Jsont.Object.mem "import_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.import_path)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~application ?import_path ~name () =
     { application; import_path; name }
@@ -175,10 +194,12 @@ module Deleted_result = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end

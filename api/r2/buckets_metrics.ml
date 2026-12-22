@@ -10,19 +10,21 @@ module Object_size_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Object_size_metrics"
-      (fun metadata_size objects payload_size ->
-        { metadata_size; objects; payload_size })
-    |> Jsont.Object.mem "metadataSize" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata_size)
-    |> Jsont.Object.mem "objects" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.objects)
-    |> Jsont.Object.mem "payloadSize" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.payload_size)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Object_size_metrics"
+           (fun metadata_size objects payload_size ->
+             { metadata_size; objects; payload_size })
+        |> Jsont.Object.mem "metadataSize" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata_size)
+        |> Jsont.Object.mem "objects" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.objects)
+        |> Jsont.Object.mem "payloadSize" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.payload_size)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?metadata_size ?objects ?payload_size () =
     { metadata_size; objects; payload_size }
@@ -35,15 +37,17 @@ module Class_based_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Class_based_metrics" (fun published uploaded ->
-        { published; uploaded })
-    |> Jsont.Object.mem "published" (Jsont.option Object_size_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.published)
-    |> Jsont.Object.mem "uploaded" (Jsont.option Object_size_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uploaded)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Class_based_metrics" (fun published uploaded ->
+             { published; uploaded })
+        |> Jsont.Object.mem "published" (Jsont.option Object_size_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.published)
+        |> Jsont.Object.mem "uploaded" (Jsont.option Object_size_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uploaded)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?published ?uploaded () = { published; uploaded }
 end
@@ -55,16 +59,18 @@ module Account_level_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_level_metrics"
-      (fun infrequent_access standard -> { infrequent_access; standard })
-    |> Jsont.Object.mem "infrequentAccess"
-         (Jsont.option Class_based_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.infrequent_access)
-    |> Jsont.Object.mem "standard" (Jsont.option Class_based_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.standard)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_level_metrics"
+           (fun infrequent_access standard -> { infrequent_access; standard })
+        |> Jsont.Object.mem "infrequentAccess"
+             (Jsont.option Class_based_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.infrequent_access)
+        |> Jsont.Object.mem "standard" (Jsont.option Class_based_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.standard)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?infrequent_access ?standard () = { infrequent_access; standard }
 end

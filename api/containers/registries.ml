@@ -11,21 +11,24 @@ module Customer_image_registry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Customer_image_registry"
-      (fun created_at domain kind public_key ->
-        { created_at; domain; kind; public_key })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Customer_image_registry"
+           (fun created_at domain kind public_key ->
+             { created_at; domain; kind; public_key })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~domain ?kind ?public_key () =
     { created_at; domain; kind; public_key }
@@ -35,14 +38,17 @@ module Secrets_store_ref = struct
   type t = { secret_name : string; store_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secrets_store_ref" (fun secret_name store_id ->
-        { secret_name; store_id })
-    |> Jsont.Object.mem "secret_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.secret_name)
-    |> Jsont.Object.mem "store_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.store_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secrets_store_ref" (fun secret_name store_id ->
+             { secret_name; store_id })
+        |> Jsont.Object.mem "secret_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.secret_name)
+        |> Jsont.Object.mem "store_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.store_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~secret_name ~store_id () = { secret_name; store_id }
 end
@@ -54,15 +60,17 @@ module Containers_image_registry_auth = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Containers_image_registry_auth"
-      (fun private_credential public_credential ->
-        { private_credential; public_credential })
-    |> Jsont.Object.mem "private_credential" Secrets_store_ref.jsont
-         ~enc:(fun (r : t) -> r.private_credential)
-    |> Jsont.Object.mem "public_credential"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.public_credential)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Containers_image_registry_auth"
+           (fun private_credential public_credential ->
+             { private_credential; public_credential })
+        |> Jsont.Object.mem "private_credential" Secrets_store_ref.jsont
+             ~enc:(fun (r : t) -> r.private_credential)
+        |> Jsont.Object.mem "public_credential"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.public_credential)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~private_credential ~public_credential () =
     { private_credential; public_credential }
@@ -84,8 +92,10 @@ module External_registry_kind = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"External_registry_kind" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"External_registry_kind" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Containers_create_image_registry_request_body = struct
@@ -97,18 +107,21 @@ module Containers_create_image_registry_request_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Containers_create_image_registry_request_body"
-      (fun auth domain is_public kind -> { auth; domain; is_public; kind })
-    |> Jsont.Object.mem "auth" Containers_image_registry_auth.jsont
-         ~enc:(fun (r : t) -> r.auth)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "is_public" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_public)
-    |> Jsont.Object.mem "kind" External_registry_kind.jsont ~enc:(fun (r : t) ->
-        r.kind)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Containers_create_image_registry_request_body"
+           (fun auth domain is_public kind -> { auth; domain; is_public; kind })
+        |> Jsont.Object.mem "auth" Containers_image_registry_auth.jsont
+             ~enc:(fun (r : t) -> r.auth)
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "is_public" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_public)
+        |> Jsont.Object.mem "kind" External_registry_kind.jsont
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~auth ~domain ?is_public ~kind () = { auth; domain; is_public; kind }
 end
@@ -117,11 +130,14 @@ module Containers_delete_image_registry_response_body = struct
   type t = { domain : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Containers_delete_image_registry_response_body"
-      (fun domain -> { domain })
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Containers_delete_image_registry_response_body"
+           (fun domain -> { domain })
+        |> Jsont.Object.mem "domain"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~domain () = { domain }
 end

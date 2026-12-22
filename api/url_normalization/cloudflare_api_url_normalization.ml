@@ -18,8 +18,10 @@ module Url_normalization_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Url_normalization_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Url_normalization_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Url_normalization_type = struct
@@ -36,8 +38,10 @@ module Url_normalization_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Url_normalization_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Url_normalization_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Url_normalization = struct
@@ -47,13 +51,15 @@ module Url_normalization = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Url_normalization" (fun scope type_ ->
-        { scope; type_ })
-    |> Jsont.Object.mem "scope" Url_normalization_scope.jsont
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "type" Url_normalization_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Url_normalization" (fun scope type_ ->
+             { scope; type_ })
+        |> Jsont.Object.mem "scope" Url_normalization_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "type" Url_normalization_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~scope ~type_ () = { scope; type_ }
 end

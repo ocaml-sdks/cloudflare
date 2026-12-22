@@ -13,26 +13,28 @@ module Scim_authentication_scheme = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_authentication_scheme"
-      (fun description documentation_uri name primary spec_uri type_ ->
-        { description; documentation_uri; name; primary; spec_uri; type_ })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "documentationUri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.documentation_uri)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "primary" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.primary)
-    |> Jsont.Object.mem "specUri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spec_uri)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_authentication_scheme"
+           (fun description documentation_uri name primary spec_uri type_ ->
+             { description; documentation_uri; name; primary; spec_uri; type_ })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "documentationUri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.documentation_uri)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "primary" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.primary)
+        |> Jsont.Object.mem "specUri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spec_uri)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ?documentation_uri ~name ?primary ?spec_uri ~type_ () =
     { description; documentation_uri; name; primary; spec_uri; type_ }
@@ -42,18 +44,21 @@ module Scim_bulk_feature = struct
   type t = { max_operations : int; max_payload_size : int; supported : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_bulk_feature"
-      (fun max_operations max_payload_size supported ->
-        { max_operations; max_payload_size; supported })
-    |> Jsont.Object.mem "maxOperations" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.max_operations)
-    |> Jsont.Object.mem "maxPayloadSize"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.max_payload_size)
-    |> Jsont.Object.mem "supported"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.supported)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_bulk_feature"
+           (fun max_operations max_payload_size supported ->
+             { max_operations; max_payload_size; supported })
+        |> Jsont.Object.mem "maxOperations"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.max_operations)
+        |> Jsont.Object.mem "maxPayloadSize"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.max_payload_size)
+        |> Jsont.Object.mem "supported"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.supported)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~max_operations ~max_payload_size ~supported () =
     { max_operations; max_payload_size; supported }
@@ -63,11 +68,13 @@ module Scim_feature = struct
   type t = { supported : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_feature" (fun supported -> { supported })
-    |> Jsont.Object.mem "supported"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.supported)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_feature" (fun supported -> { supported })
+        |> Jsont.Object.mem "supported"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.supported)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~supported () = { supported }
 end
@@ -76,14 +83,17 @@ module Scim_filter_feature = struct
   type t = { max_results : int; supported : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_filter_feature" (fun max_results supported ->
-        { max_results; supported })
-    |> Jsont.Object.mem "maxResults" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.max_results)
-    |> Jsont.Object.mem "supported"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.supported)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_filter_feature"
+           (fun max_results supported -> { max_results; supported })
+        |> Jsont.Object.mem "maxResults"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.max_results)
+        |> Jsont.Object.mem "supported"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.supported)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~max_results ~supported () = { max_results; supported }
 end
@@ -102,51 +112,56 @@ module Scim_service_provider_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scim_service_provider_config"
-      (fun
-        authentication_schemes
-        bulk
-        change_password
-        documentation_uri
-        etag
-        filter
-        patch
-        schemas
-        sort
-      ->
-        {
-          authentication_schemes;
-          bulk;
-          change_password;
-          documentation_uri;
-          etag;
-          filter;
-          patch;
-          schemas;
-          sort;
-        })
-    |> Jsont.Object.mem "authenticationSchemes"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Scim_authentication_scheme.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.authentication_schemes)
-    |> Jsont.Object.mem "bulk" Scim_bulk_feature.jsont ~enc:(fun (r : t) ->
-        r.bulk)
-    |> Jsont.Object.mem "changePassword" Scim_feature.jsont ~enc:(fun (r : t) ->
-        r.change_password)
-    |> Jsont.Object.mem "documentationUri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.documentation_uri)
-    |> Jsont.Object.mem "etag" Scim_feature.jsont ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "filter" Scim_filter_feature.jsont ~enc:(fun (r : t) ->
-        r.filter)
-    |> Jsont.Object.mem "patch" Scim_feature.jsont ~enc:(fun (r : t) -> r.patch)
-    |> Jsont.Object.mem "schemas"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.mem "sort" Scim_feature.jsont ~enc:(fun (r : t) -> r.sort)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scim_service_provider_config"
+           (fun
+             authentication_schemes
+             bulk
+             change_password
+             documentation_uri
+             etag
+             filter
+             patch
+             schemas
+             sort
+           ->
+             {
+               authentication_schemes;
+               bulk;
+               change_password;
+               documentation_uri;
+               etag;
+               filter;
+               patch;
+               schemas;
+               sort;
+             })
+        |> Jsont.Object.mem "authenticationSchemes"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Scim_authentication_scheme.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.authentication_schemes)
+        |> Jsont.Object.mem "bulk" Scim_bulk_feature.jsont ~enc:(fun (r : t) ->
+            r.bulk)
+        |> Jsont.Object.mem "changePassword" Scim_feature.jsont
+             ~enc:(fun (r : t) -> r.change_password)
+        |> Jsont.Object.mem "documentationUri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.documentation_uri)
+        |> Jsont.Object.mem "etag" Scim_feature.jsont ~enc:(fun (r : t) ->
+            r.etag)
+        |> Jsont.Object.mem "filter" Scim_filter_feature.jsont
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "patch" Scim_feature.jsont ~enc:(fun (r : t) ->
+            r.patch)
+        |> Jsont.Object.mem "schemas"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.schemas)
+        |> Jsont.Object.mem "sort" Scim_feature.jsont ~enc:(fun (r : t) ->
+            r.sort)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~authentication_schemes ~bulk ~change_password ?documentation_uri
       ~etag ~filter ~patch ~schemas ~sort () =

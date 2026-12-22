@@ -6,16 +6,18 @@ module Bgp_signal_opts = struct
   type t = { enabled : bool option; modified_at : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bgp_signal_opts" (fun enabled modified_at ->
-        { enabled; modified_at })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bgp_signal_opts" (fun enabled modified_at ->
+             { enabled; modified_at })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?modified_at () = { enabled; modified_at }
 end
@@ -29,29 +31,35 @@ module Bgp_on_demand = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bgp_on_demand"
-      (fun
-        advertised advertised_modified_at on_demand_enabled on_demand_locked ->
-        {
-          advertised;
-          advertised_modified_at;
-          on_demand_enabled;
-          on_demand_locked;
-        })
-    |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advertised)
-    |> Jsont.Object.mem "advertised_modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advertised_modified_at)
-    |> Jsont.Object.mem "on_demand_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_demand_enabled)
-    |> Jsont.Object.mem "on_demand_locked" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_demand_locked)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bgp_on_demand"
+           (fun
+             advertised
+             advertised_modified_at
+             on_demand_enabled
+             on_demand_locked
+           ->
+             {
+               advertised;
+               advertised_modified_at;
+               on_demand_enabled;
+               on_demand_locked;
+             })
+        |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advertised)
+        |> Jsont.Object.mem "advertised_modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advertised_modified_at)
+        |> Jsont.Object.mem "on_demand_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_demand_enabled)
+        |> Jsont.Object.mem "on_demand_locked" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_demand_locked)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?advertised ?advertised_modified_at ?on_demand_enabled
       ?on_demand_locked () =
@@ -72,59 +80,62 @@ module Ipam_bgp_prefixes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipam_bgp_prefixes"
-      (fun
-        asn
-        asn_prepend_count
-        auto_advertise_withdraw
-        bgp_signal_opts
-        cidr
-        created_at
-        id
-        modified_at
-        on_demand
-      ->
-        {
-          asn;
-          asn_prepend_count;
-          auto_advertise_withdraw;
-          bgp_signal_opts;
-          cidr;
-          created_at;
-          id;
-          modified_at;
-          on_demand;
-        })
-    |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "asn_prepend_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.asn_prepend_count)
-    |> Jsont.Object.mem "auto_advertise_withdraw" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_advertise_withdraw)
-    |> Jsont.Object.mem "bgp_signal_opts" (Jsont.option Bgp_signal_opts.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp_signal_opts)
-    |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "on_demand" (Jsont.option Bgp_on_demand.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_demand)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipam_bgp_prefixes"
+           (fun
+             asn
+             asn_prepend_count
+             auto_advertise_withdraw
+             bgp_signal_opts
+             cidr
+             created_at
+             id
+             modified_at
+             on_demand
+           ->
+             {
+               asn;
+               asn_prepend_count;
+               auto_advertise_withdraw;
+               bgp_signal_opts;
+               cidr;
+               created_at;
+               id;
+               modified_at;
+               on_demand;
+             })
+        |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "asn_prepend_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.asn_prepend_count)
+        |> Jsont.Object.mem "auto_advertise_withdraw" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_advertise_withdraw)
+        |> Jsont.Object.mem "bgp_signal_opts"
+             (Jsont.option Bgp_signal_opts.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp_signal_opts)
+        |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "on_demand" (Jsont.option Bgp_on_demand.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_demand)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?asn ?asn_prepend_count ?auto_advertise_withdraw ?bgp_signal_opts
       ?cidr ?created_at ?id ?modified_at ?on_demand () =
@@ -145,10 +156,12 @@ module Bgp_prefix_create = struct
   type t = { cidr : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bgp_prefix_create" (fun cidr -> { cidr })
-    |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bgp_prefix_create" (fun cidr -> { cidr })
+        |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cidr () = { cidr }
 end
@@ -157,12 +170,14 @@ module Bgp_prefix_update_advertisement_on_demand = struct
   type t = { advertised : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bgp_prefix_update_advertisement_on_demand"
-      (fun advertised -> { advertised })
-    |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advertised)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bgp_prefix_update_advertisement_on_demand"
+           (fun advertised -> { advertised })
+        |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advertised)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?advertised () = { advertised }
 end
@@ -175,20 +190,22 @@ module Bgp_prefix_update_advertisement = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bgp_prefix_update_advertisement"
-      (fun asn_prepend_count auto_advertise_withdraw on_demand ->
-        { asn_prepend_count; auto_advertise_withdraw; on_demand })
-    |> Jsont.Object.mem "asn_prepend_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.asn_prepend_count)
-    |> Jsont.Object.mem "auto_advertise_withdraw" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_advertise_withdraw)
-    |> Jsont.Object.mem "on_demand"
-         (Jsont.option Bgp_prefix_update_advertisement_on_demand.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_demand)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bgp_prefix_update_advertisement"
+           (fun asn_prepend_count auto_advertise_withdraw on_demand ->
+             { asn_prepend_count; auto_advertise_withdraw; on_demand })
+        |> Jsont.Object.mem "asn_prepend_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.asn_prepend_count)
+        |> Jsont.Object.mem "auto_advertise_withdraw" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_advertise_withdraw)
+        |> Jsont.Object.mem "on_demand"
+             (Jsont.option Bgp_prefix_update_advertisement_on_demand.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_demand)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?asn_prepend_count ?auto_advertise_withdraw ?on_demand () =
     { asn_prepend_count; auto_advertise_withdraw; on_demand }

@@ -11,22 +11,25 @@ module Regional_hostname_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Regional_hostname_response"
-      (fun created_on hostname region_key routing ->
-        { created_on; hostname; region_key; routing })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "region_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.region_key)
-    |> Jsont.Object.mem "routing"
-         (Cloudflare_runtime.lenient "dns" Jsont.string) ~dec_absent:"dns"
-         ~enc:(fun (r : t) -> r.routing)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Regional_hostname_response"
+           (fun created_on hostname region_key routing ->
+             { created_on; hostname; region_key; routing })
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "region_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region_key)
+        |> Jsont.Object.mem "routing"
+             (Cloudflare_runtime.lenient "dns" Jsont.string) ~dec_absent:"dns"
+             ~enc:(fun (r : t) -> r.routing)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_on ~hostname ~region_key ?(routing = "dns") () =
     { created_on; hostname; region_key; routing }
@@ -36,17 +39,21 @@ module Create_body = struct
   type t = { hostname : string; region_key : string; routing : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun hostname region_key routing ->
-        { hostname; region_key; routing })
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "region_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.region_key)
-    |> Jsont.Object.mem "routing" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.routing)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun hostname region_key routing ->
+             { hostname; region_key; routing })
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "region_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region_key)
+        |> Jsont.Object.mem "routing" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.routing)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hostname ~region_key ?routing () = { hostname; region_key; routing }
 end
@@ -55,11 +62,13 @@ module Edit_body = struct
   type t = { region_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun region_key -> { region_key })
-    |> Jsont.Object.mem "region_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.region_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun region_key -> { region_key })
+        |> Jsont.Object.mem "region_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~region_key () = { region_key }
 end

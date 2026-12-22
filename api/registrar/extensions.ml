@@ -6,13 +6,15 @@ module Extension_item_metadata = struct
   type t = { name : string; tld : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Extension_item_metadata" (fun name tld ->
-        { name; tld })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "tld" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tld)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Extension_item_metadata" (fun name tld ->
+             { name; tld })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tld" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tld)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~tld () = { name; tld }
 end
@@ -25,16 +27,18 @@ module Extension_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Extension_item"
-      (fun metadata registration_schema transfer_schema ->
-        { metadata; registration_schema; transfer_schema })
-    |> Jsont.Object.mem "metadata" Extension_item_metadata.jsont
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "registration_schema" Jsont.json ~enc:(fun (r : t) ->
-        r.registration_schema)
-    |> Jsont.Object.mem "transfer_schema" Jsont.json ~enc:(fun (r : t) ->
-        r.transfer_schema)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Extension_item"
+           (fun metadata registration_schema transfer_schema ->
+             { metadata; registration_schema; transfer_schema })
+        |> Jsont.Object.mem "metadata" Extension_item_metadata.jsont
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "registration_schema" Jsont.json
+             ~enc:(fun (r : t) -> r.registration_schema)
+        |> Jsont.Object.mem "transfer_schema" Jsont.json ~enc:(fun (r : t) ->
+            r.transfer_schema)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~metadata ~registration_schema ~transfer_schema () =
     { metadata; registration_schema; transfer_schema }
@@ -47,7 +51,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_sort_by = struct
@@ -66,7 +73,10 @@ module List_sort_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ?name ?cursor ?per_page ?direction ?sort_by () =

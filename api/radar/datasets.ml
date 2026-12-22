@@ -13,24 +13,26 @@ module List_result_datasets_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_datasets_item"
-      (fun description id meta tags title type_ ->
-        { description; id; meta; tags; title; type_ })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_datasets_item"
+           (fun description id meta tags title type_ ->
+             { description; id; meta; tags; title; type_ })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~id ~meta ~tags ~title ~type_ () =
     { description; id; meta; tags; title; type_ }
@@ -40,13 +42,15 @@ module List_result = struct
   type t = { datasets : List_result_datasets_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun datasets -> { datasets })
-    |> Jsont.Object.mem "datasets"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_datasets_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.datasets)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun datasets -> { datasets })
+        |> Jsont.Object.mem "datasets"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_datasets_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.datasets)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~datasets () = { datasets }
 end
@@ -65,8 +69,10 @@ module List_dataset_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_dataset_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_dataset_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Format = struct
@@ -76,17 +82,22 @@ module Format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Download_body = struct
   type t = { dataset_id : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Download_body" (fun dataset_id -> { dataset_id })
-    |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Download_body" (fun dataset_id ->
+             { dataset_id })
+        |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset_id () = { dataset_id }
 end
@@ -95,11 +106,13 @@ module Download_response_result_dataset = struct
   type t = { url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Download_response_result_dataset" (fun url ->
-        { url })
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Download_response_result_dataset" (fun url ->
+             { url })
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url () = { url }
 end
@@ -108,11 +121,13 @@ module Download_response_result = struct
   type t = { dataset : Download_response_result_dataset.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Download_response_result" (fun dataset ->
-        { dataset })
-    |> Jsont.Object.mem "dataset" Download_response_result_dataset.jsont
-         ~enc:(fun (r : t) -> r.dataset)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Download_response_result" (fun dataset ->
+             { dataset })
+        |> Jsont.Object.mem "dataset" Download_response_result_dataset.jsont
+             ~enc:(fun (r : t) -> r.dataset)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset () = { dataset }
 end
@@ -121,10 +136,12 @@ module Download_response = struct
   type t = { result : Download_response_result.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Download_response" (fun result -> { result })
-    |> Jsont.Object.mem "result" Download_response_result.jsont
-         ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Download_response" (fun result -> { result })
+        |> Jsont.Object.mem "result" Download_response_result.jsont
+             ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~result () = { result }
 end

@@ -13,7 +13,7 @@
  (enabled_if (= %{profile} dev))
  (preludes mdx_prelude.ml)
  (libraries openapi-runtime openapi-runtime.runner openapi-lwt openapi-eio
-  openapi-async cloudflare-api.runtime cloudflare-api.zones cloudflare-api.dns
+  openapi-async openapi-async-curl cloudflare-api.runtime cloudflare-api.zones cloudflare-api.dns
   cloudflare-api.workers cloudflare-api.r2 cloudflare-api.d1
   cloudflare-api-lwt openapi-lwt-curl cloudflare-api-eio cloudflare-api-async
   cloudflare-services-lwt.kv cloudflare-services-lwt.r2 cloudflare-services-lwt.d1 cloudflare-services-lwt.queues

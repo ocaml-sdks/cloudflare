@@ -9,8 +9,10 @@ module Deployment_default_mode = struct
   let to_string = function ALLOW -> "ALLOW" | BLOCK -> "BLOCK" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Deployment_default_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Deployment_default_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Deployment_on_error_action = struct
@@ -20,8 +22,10 @@ module Deployment_on_error_action = struct
   let to_string = function BLOCK -> "BLOCK" | SKIP -> "SKIP" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Deployment_on_error_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Deployment_on_error_action" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Deployment = struct
@@ -41,74 +45,76 @@ module Deployment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deployment"
-      (fun
-        basic_auth_credential_ids
-        created_at
-        default_mode
-        description
-        domain_acl_id
-        id
-        name
-        on_error_action
-        policy_set_ids
-        rego_raise_error
-        tags
-        updated_at
-      ->
-        {
-          basic_auth_credential_ids;
-          created_at;
-          default_mode;
-          description;
-          domain_acl_id;
-          id;
-          name;
-          on_error_action;
-          policy_set_ids;
-          rego_raise_error;
-          tags;
-          updated_at;
-        })
-    |> Jsont.Object.mem "basic_auth_credential_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.basic_auth_credential_ids)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "default_mode" Deployment_default_mode.jsont
-         ~enc:(fun (r : t) -> r.default_mode)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "domain_acl_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain_acl_id)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "on_error_action" Deployment_on_error_action.jsont
-         ~enc:(fun (r : t) -> r.on_error_action)
-    |> Jsont.Object.mem "policy_set_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.policy_set_ids)
-    |> Jsont.Object.mem "rego_raise_error"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.rego_raise_error)
-    |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deployment"
+           (fun
+             basic_auth_credential_ids
+             created_at
+             default_mode
+             description
+             domain_acl_id
+             id
+             name
+             on_error_action
+             policy_set_ids
+             rego_raise_error
+             tags
+             updated_at
+           ->
+             {
+               basic_auth_credential_ids;
+               created_at;
+               default_mode;
+               description;
+               domain_acl_id;
+               id;
+               name;
+               on_error_action;
+               policy_set_ids;
+               rego_raise_error;
+               tags;
+               updated_at;
+             })
+        |> Jsont.Object.mem "basic_auth_credential_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.basic_auth_credential_ids)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "default_mode" Deployment_default_mode.jsont
+             ~enc:(fun (r : t) -> r.default_mode)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "domain_acl_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain_acl_id)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "on_error_action" Deployment_on_error_action.jsont
+             ~enc:(fun (r : t) -> r.on_error_action)
+        |> Jsont.Object.mem "policy_set_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.policy_set_ids)
+        |> Jsont.Object.mem "rego_raise_error"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.rego_raise_error)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?basic_auth_credential_ids ?created_at ~default_mode ?description
       ?domain_acl_id ?(id = "") ~name ~on_error_action ?policy_set_ids
@@ -145,7 +151,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -155,7 +163,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_deployment_input_body_default_mode = struct
@@ -165,8 +176,10 @@ module Create_deployment_input_body_default_mode = struct
   let to_string = function ALLOW -> "ALLOW" | BLOCK -> "BLOCK" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_deployment_input_body_default_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_deployment_input_body_default_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_deployment_input_body_on_error_action = struct
@@ -176,8 +189,10 @@ module Create_deployment_input_body_on_error_action = struct
   let to_string = function BLOCK -> "BLOCK" | SKIP -> "SKIP" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_deployment_input_body_on_error_action"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_deployment_input_body_on_error_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_deployment_input_body = struct
@@ -194,61 +209,63 @@ module Create_deployment_input_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_deployment_input_body"
-      (fun
-        basic_auth_credential_ids
-        default_mode
-        description
-        domain_acl_id
-        name
-        on_error_action
-        policy_set_ids
-        rego_raise_error
-        tags
-      ->
-        {
-          basic_auth_credential_ids;
-          default_mode;
-          description;
-          domain_acl_id;
-          name;
-          on_error_action;
-          policy_set_ids;
-          rego_raise_error;
-          tags;
-        })
-    |> Jsont.Object.mem "basic_auth_credential_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.basic_auth_credential_ids)
-    |> Jsont.Object.mem "default_mode"
-         Create_deployment_input_body_default_mode.jsont ~enc:(fun (r : t) ->
-           r.default_mode)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "domain_acl_id"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain_acl_id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "on_error_action"
-         (Jsont.option Create_deployment_input_body_on_error_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_error_action)
-    |> Jsont.Object.mem "policy_set_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.policy_set_ids)
-    |> Jsont.Object.mem "rego_raise_error" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rego_raise_error)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_deployment_input_body"
+           (fun
+             basic_auth_credential_ids
+             default_mode
+             description
+             domain_acl_id
+             name
+             on_error_action
+             policy_set_ids
+             rego_raise_error
+             tags
+           ->
+             {
+               basic_auth_credential_ids;
+               default_mode;
+               description;
+               domain_acl_id;
+               name;
+               on_error_action;
+               policy_set_ids;
+               rego_raise_error;
+               tags;
+             })
+        |> Jsont.Object.mem "basic_auth_credential_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.basic_auth_credential_ids)
+        |> Jsont.Object.mem "default_mode"
+             Create_deployment_input_body_default_mode.jsont
+             ~enc:(fun (r : t) -> r.default_mode)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "domain_acl_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain_acl_id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "on_error_action"
+             (Jsont.option Create_deployment_input_body_on_error_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_error_action)
+        |> Jsont.Object.mem "policy_set_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.policy_set_ids)
+        |> Jsont.Object.mem "rego_raise_error" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rego_raise_error)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?basic_auth_credential_ids ~default_mode ?description ?domain_acl_id
       ~name ?on_error_action ?policy_set_ids ?rego_raise_error ?tags () =
@@ -272,8 +289,10 @@ module Update_deployment_input_body_on_error_action = struct
   let to_string = function BLOCK -> "BLOCK" | SKIP -> "SKIP" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_deployment_input_body_on_error_action"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_deployment_input_body_on_error_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_deployment_input_body = struct
@@ -290,61 +309,63 @@ module Update_deployment_input_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_deployment_input_body"
-      (fun
-        basic_auth_credential_ids
-        default_mode
-        description
-        domain_acl_id
-        name
-        on_error_action
-        policy_set_ids
-        rego_raise_error
-        tags
-      ->
-        {
-          basic_auth_credential_ids;
-          default_mode;
-          description;
-          domain_acl_id;
-          name;
-          on_error_action;
-          policy_set_ids;
-          rego_raise_error;
-          tags;
-        })
-    |> Jsont.Object.mem "basic_auth_credential_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.basic_auth_credential_ids)
-    |> Jsont.Object.mem "default_mode"
-         Create_deployment_input_body_default_mode.jsont ~enc:(fun (r : t) ->
-           r.default_mode)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "domain_acl_id"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain_acl_id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "on_error_action"
-         (Jsont.option Update_deployment_input_body_on_error_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_error_action)
-    |> Jsont.Object.mem "policy_set_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.policy_set_ids)
-    |> Jsont.Object.mem "rego_raise_error" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rego_raise_error)
-    |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_deployment_input_body"
+           (fun
+             basic_auth_credential_ids
+             default_mode
+             description
+             domain_acl_id
+             name
+             on_error_action
+             policy_set_ids
+             rego_raise_error
+             tags
+           ->
+             {
+               basic_auth_credential_ids;
+               default_mode;
+               description;
+               domain_acl_id;
+               name;
+               on_error_action;
+               policy_set_ids;
+               rego_raise_error;
+               tags;
+             })
+        |> Jsont.Object.mem "basic_auth_credential_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.basic_auth_credential_ids)
+        |> Jsont.Object.mem "default_mode"
+             Create_deployment_input_body_default_mode.jsont
+             ~enc:(fun (r : t) -> r.default_mode)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "domain_acl_id"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain_acl_id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "on_error_action"
+             (Jsont.option Update_deployment_input_body_on_error_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_error_action)
+        |> Jsont.Object.mem "policy_set_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.policy_set_ids)
+        |> Jsont.Object.mem "rego_raise_error" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rego_raise_error)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?basic_auth_credential_ids ~default_mode ?description ?domain_acl_id
       ~name ?on_error_action ?policy_set_ids ?rego_raise_error ?tags () =
@@ -365,10 +386,12 @@ module Deleted_result = struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end

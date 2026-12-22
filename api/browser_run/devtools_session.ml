@@ -18,66 +18,69 @@ module List_response_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_item"
-      (fun
-        close_reason
-        close_reason_text
-        connection_end_time
-        connection_id
-        connection_start_time
-        devtools_frontend_url
-        end_time
-        last_updated
-        session_id
-        start_time
-        web_socket_debugger_url
-      ->
-        {
-          close_reason;
-          close_reason_text;
-          connection_end_time;
-          connection_id;
-          connection_start_time;
-          devtools_frontend_url;
-          end_time;
-          last_updated;
-          session_id;
-          start_time;
-          web_socket_debugger_url;
-        })
-    |> Jsont.Object.mem "closeReason" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.close_reason)
-    |> Jsont.Object.mem "closeReasonText" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.close_reason_text)
-    |> Jsont.Object.mem "connectionEndTime" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection_end_time)
-    |> Jsont.Object.mem "connectionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection_id)
-    |> Jsont.Object.mem "connectionStartTime" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection_start_time)
-    |> Jsont.Object.mem "devtoolsFrontendUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.devtools_frontend_url)
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "lastUpdated" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "sessionId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "webSocketDebuggerUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_socket_debugger_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_response_item"
+           (fun
+             close_reason
+             close_reason_text
+             connection_end_time
+             connection_id
+             connection_start_time
+             devtools_frontend_url
+             end_time
+             last_updated
+             session_id
+             start_time
+             web_socket_debugger_url
+           ->
+             {
+               close_reason;
+               close_reason_text;
+               connection_end_time;
+               connection_id;
+               connection_start_time;
+               devtools_frontend_url;
+               end_time;
+               last_updated;
+               session_id;
+               start_time;
+               web_socket_debugger_url;
+             })
+        |> Jsont.Object.mem "closeReason" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.close_reason)
+        |> Jsont.Object.mem "closeReasonText" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.close_reason_text)
+        |> Jsont.Object.mem "connectionEndTime" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection_end_time)
+        |> Jsont.Object.mem "connectionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection_id)
+        |> Jsont.Object.mem "connectionStartTime" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection_start_time)
+        |> Jsont.Object.mem "devtoolsFrontendUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.devtools_frontend_url)
+        |> Jsont.Object.mem "endTime" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "lastUpdated" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "sessionId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.mem "startTime" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "webSocketDebuggerUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.web_socket_debugger_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?close_reason ?close_reason_text ?connection_end_time ?connection_id
       ?connection_start_time ?devtools_frontend_url ?end_time ?last_updated
@@ -113,66 +116,69 @@ module Get_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response"
-      (fun
-        close_reason
-        close_reason_text
-        connection_end_time
-        connection_id
-        connection_start_time
-        devtools_frontend_url
-        end_time
-        last_updated
-        session_id
-        start_time
-        web_socket_debugger_url
-      ->
-        {
-          close_reason;
-          close_reason_text;
-          connection_end_time;
-          connection_id;
-          connection_start_time;
-          devtools_frontend_url;
-          end_time;
-          last_updated;
-          session_id;
-          start_time;
-          web_socket_debugger_url;
-        })
-    |> Jsont.Object.mem "closeReason" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.close_reason)
-    |> Jsont.Object.mem "closeReasonText" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.close_reason_text)
-    |> Jsont.Object.mem "connectionEndTime" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection_end_time)
-    |> Jsont.Object.mem "connectionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection_id)
-    |> Jsont.Object.mem "connectionStartTime" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connection_start_time)
-    |> Jsont.Object.mem "devtoolsFrontendUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.devtools_frontend_url)
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "lastUpdated" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "sessionId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.mem "startTime" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_time)
-    |> Jsont.Object.mem "webSocketDebuggerUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_socket_debugger_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_response"
+           (fun
+             close_reason
+             close_reason_text
+             connection_end_time
+             connection_id
+             connection_start_time
+             devtools_frontend_url
+             end_time
+             last_updated
+             session_id
+             start_time
+             web_socket_debugger_url
+           ->
+             {
+               close_reason;
+               close_reason_text;
+               connection_end_time;
+               connection_id;
+               connection_start_time;
+               devtools_frontend_url;
+               end_time;
+               last_updated;
+               session_id;
+               start_time;
+               web_socket_debugger_url;
+             })
+        |> Jsont.Object.mem "closeReason" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.close_reason)
+        |> Jsont.Object.mem "closeReasonText" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.close_reason_text)
+        |> Jsont.Object.mem "connectionEndTime" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection_end_time)
+        |> Jsont.Object.mem "connectionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection_id)
+        |> Jsont.Object.mem "connectionStartTime" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connection_start_time)
+        |> Jsont.Object.mem "devtoolsFrontendUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.devtools_frontend_url)
+        |> Jsont.Object.mem "endTime" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "lastUpdated" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "sessionId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.mem "startTime" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "webSocketDebuggerUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.web_socket_debugger_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?close_reason ?close_reason_text ?connection_end_time ?connection_id
       ?connection_start_time ?devtools_frontend_url ?end_time ?last_updated

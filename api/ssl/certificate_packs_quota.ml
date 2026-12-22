@@ -6,14 +6,17 @@ module Quota = struct
   type t = { allocated : int option; used : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Quota" (fun allocated used -> { allocated; used })
-    |> Jsont.Object.mem "allocated" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allocated)
-    |> Jsont.Object.mem "used" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.used)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Quota" (fun allocated used ->
+             { allocated; used })
+        |> Jsont.Object.mem "allocated" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allocated)
+        |> Jsont.Object.mem "used" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.used)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allocated ?used () = { allocated; used }
 end
@@ -22,11 +25,13 @@ module Get_result = struct
   type t = { advanced : Quota.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun advanced -> { advanced })
-    |> Jsont.Object.mem "advanced" (Jsont.option Quota.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advanced)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun advanced -> { advanced })
+        |> Jsont.Object.mem "advanced" (Jsont.option Quota.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advanced)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?advanced () = { advanced }
 end

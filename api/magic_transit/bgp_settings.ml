@@ -6,12 +6,14 @@ module Bgp_redistribute_sources = struct
   type t = { static_wan : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bgp_redistribute_sources" (fun static_wan ->
-        { static_wan })
-    |> Jsont.Object.mem "static:wan"
-         (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
-         ~enc:(fun (r : t) -> r.static_wan)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bgp_redistribute_sources" (fun static_wan ->
+             { static_wan })
+        |> Jsont.Object.mem "static:wan"
+             (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.static_wan)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(static_wan = true) () = { static_wan }
 end
@@ -24,21 +26,23 @@ module Bgp_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bgp_settings"
-      (fun cloudflare_asn modified_on redistribute ->
-        { cloudflare_asn; modified_on; redistribute })
-    |> Jsont.Object.mem "cloudflare_asn"
-         (Cloudflare_runtime.lenient Openapi_runtime.Uint32.zero
-            Openapi_runtime.Uint32.jsont)
-         ~dec_absent:Openapi_runtime.Uint32.zero ~enc:(fun (r : t) ->
-           r.cloudflare_asn)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "redistribute" Bgp_redistribute_sources.jsont
-         ~enc:(fun (r : t) -> r.redistribute)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bgp_settings"
+           (fun cloudflare_asn modified_on redistribute ->
+             { cloudflare_asn; modified_on; redistribute })
+        |> Jsont.Object.mem "cloudflare_asn"
+             (Cloudflare_runtime.lenient Openapi_runtime.Uint32.zero
+                Openapi_runtime.Uint32.jsont)
+             ~dec_absent:Openapi_runtime.Uint32.zero ~enc:(fun (r : t) ->
+               r.cloudflare_asn)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "redistribute" Bgp_redistribute_sources.jsont
+             ~enc:(fun (r : t) -> r.redistribute)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cloudflare_asn ?modified_on ~redistribute () =
     { cloudflare_asn; modified_on; redistribute }
@@ -48,12 +52,14 @@ module Update_bgp_settings_redistribute_sources = struct
   type t = { static_wan : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_bgp_settings_redistribute_sources"
-      (fun static_wan -> { static_wan })
-    |> Jsont.Object.mem "static:wan" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.static_wan)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_bgp_settings_redistribute_sources"
+           (fun static_wan -> { static_wan })
+        |> Jsont.Object.mem "static:wan" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.static_wan)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?static_wan () = { static_wan }
 end
@@ -65,17 +71,19 @@ module Update_bgp_settings_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_bgp_settings_request"
-      (fun cloudflare_asn redistribute -> { cloudflare_asn; redistribute })
-    |> Jsont.Object.mem "cloudflare_asn"
-         (Jsont.option Openapi_runtime.Uint32.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloudflare_asn)
-    |> Jsont.Object.mem "redistribute"
-         (Jsont.option Update_bgp_settings_redistribute_sources.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.redistribute)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_bgp_settings_request"
+           (fun cloudflare_asn redistribute -> { cloudflare_asn; redistribute })
+        |> Jsont.Object.mem "cloudflare_asn"
+             (Jsont.option Openapi_runtime.Uint32.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cloudflare_asn)
+        |> Jsont.Object.mem "redistribute"
+             (Jsont.option Update_bgp_settings_redistribute_sources.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.redistribute)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cloudflare_asn ?redistribute () = { cloudflare_asn; redistribute }
 end

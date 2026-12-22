@@ -6,12 +6,14 @@ module Mnm_rule_advertisable_response = struct
   type t = { automatic_advertisement : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mnm_rule_advertisable_response"
-      (fun automatic_advertisement -> { automatic_advertisement })
-    |> Jsont.Object.mem "automatic_advertisement" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.automatic_advertisement)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mnm_rule_advertisable_response"
+           (fun automatic_advertisement -> { automatic_advertisement })
+        |> Jsont.Object.mem "automatic_advertisement" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.automatic_advertisement)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?automatic_advertisement () = { automatic_advertisement }
 end

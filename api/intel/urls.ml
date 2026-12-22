@@ -11,22 +11,24 @@ module Url_intelligence_category_with_source = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Url_intelligence_category_with_source"
-      (fun id name source_id super_category_id ->
-        { id; name; source_id; super_category_id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source_id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_id)
-    |> Jsont.Object.mem "super_category_id" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.super_category_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Url_intelligence_category_with_source"
+           (fun id name source_id super_category_id ->
+             { id; name; source_id; super_category_id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source_id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_id)
+        |> Jsont.Object.mem "super_category_id" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.super_category_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?name ?source_id ?super_category_id () =
     { id; name; source_id; super_category_id }
@@ -42,26 +44,31 @@ module Url_intelligence = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Url_intelligence"
-      (fun content_categories full_url hostname risk_type url_path ->
-        { content_categories; full_url; hostname; risk_type; url_path })
-    |> Jsont.Object.mem "content_categories"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Url_intelligence_category_with_source.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.content_categories)
-    |> Jsont.Object.mem "full_url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.full_url)
-    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "risk_type"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Url_intelligence_category_with_source.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.risk_type)
-    |> Jsont.Object.mem "url_path" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Url_intelligence"
+           (fun content_categories full_url hostname risk_type url_path ->
+             { content_categories; full_url; hostname; risk_type; url_path })
+        |> Jsont.Object.mem "content_categories"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Url_intelligence_category_with_source.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.content_categories)
+        |> Jsont.Object.mem "full_url"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.full_url)
+        |> Jsont.Object.mem "hostname"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hostname)
+        |> Jsont.Object.mem "risk_type"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Url_intelligence_category_with_source.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.risk_type)
+        |> Jsont.Object.mem "url_path"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.url_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content_categories ~full_url ~hostname ~risk_type ~url_path () =
     { content_categories; full_url; hostname; risk_type; url_path }

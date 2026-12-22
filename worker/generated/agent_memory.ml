@@ -20,7 +20,10 @@ module Memory_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Memory_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Memory_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Memory = struct
@@ -35,23 +38,28 @@ module Memory = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Memory"
-      (fun id type_ summary content session_id created_at updated_at ->
-        { id; type_; summary; content; session_id; created_at; updated_at })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" Memory_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.mem "createdAt" Jsont.json ~enc:(fun (r : t) ->
-        r.created_at)
-    |> Jsont.Object.mem "updatedAt" Jsont.json ~enc:(fun (r : t) ->
-        r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Memory"
+           (fun id type_ summary content session_id created_at updated_at ->
+             { id; type_; summary; content; session_id; created_at; updated_at })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" Memory_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.mem "summary"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.summary)
+        |> Jsont.Object.mem "content"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.mem "createdAt" Jsont.json ~enc:(fun (r : t) ->
+            r.created_at)
+        |> Jsont.Object.mem "updatedAt" Jsont.json ~enc:(fun (r : t) ->
+            r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~type_ ~summary ~content ?session_id ~created_at ~updated_at () =
     { id; type_; summary; content; session_id; created_at; updated_at }
@@ -61,14 +69,17 @@ module Incoming_memory = struct
   type t = { content : string; session_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Incoming_memory" (fun content session_id ->
-        { content; session_id })
-    |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Incoming_memory" (fun content session_id ->
+             { content; session_id })
+        |> Jsont.Object.mem "content"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content ?session_id () = { content; session_id }
 end
@@ -77,11 +88,14 @@ module Ingest_options = struct
   type t = { session_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ingest_options" (fun session_id -> { session_id })
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ingest_options" (fun session_id ->
+             { session_id })
+        |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?session_id () = { session_id }
 end
@@ -90,12 +104,14 @@ module Get_summary_options = struct
   type t = { session_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_summary_options" (fun session_id ->
-        { session_id })
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_summary_options" (fun session_id ->
+             { session_id })
+        |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?session_id () = { session_id }
 end
@@ -104,10 +120,14 @@ module Get_summary_response = struct
   type t = { summary : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_summary_response" (fun summary -> { summary })
-    |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_summary_response" (fun summary ->
+             { summary })
+        |> Jsont.Object.mem "summary"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.summary)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~summary () = { summary }
 end
@@ -128,7 +148,10 @@ module Thinking_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Thinking_level" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Thinking_level" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Response_length = struct
@@ -147,7 +170,10 @@ module Response_length = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Response_length" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Response_length" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Recall_options = struct
@@ -158,19 +184,22 @@ module Recall_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Recall_options"
-      (fun thinking_level response_length reference_date ->
-        { thinking_level; response_length; reference_date })
-    |> Jsont.Object.mem "thinkingLevel" (Jsont.option Thinking_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.thinking_level)
-    |> Jsont.Object.mem "responseLength" (Jsont.option Response_length.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response_length)
-    |> Jsont.Object.mem "referenceDate" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reference_date)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Recall_options"
+           (fun thinking_level response_length reference_date ->
+             { thinking_level; response_length; reference_date })
+        |> Jsont.Object.mem "thinkingLevel" (Jsont.option Thinking_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.thinking_level)
+        |> Jsont.Object.mem "responseLength"
+             (Jsont.option Response_length.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response_length)
+        |> Jsont.Object.mem "referenceDate" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reference_date)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?thinking_level ?response_length ?reference_date () =
     { thinking_level; response_length; reference_date }
@@ -185,17 +214,21 @@ module Scored_candidate = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scored_candidate"
-      (fun id summary session_id score -> { id; summary; session_id; score })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scored_candidate"
+           (fun id summary session_id score ->
+             { id; summary; session_id; score })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "summary"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.summary)
+        |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~summary ?session_id ~score () =
     { id; summary; session_id; score }
@@ -209,17 +242,20 @@ module Recall_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Recall_result" (fun count answer candidates ->
-        { count; answer; candidates })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "answer" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.answer)
-    |> Jsont.Object.mem "candidates"
-         (Cloudflare_runtime.lenient [] (Jsont.list Scored_candidate.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.candidates)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Recall_result" (fun count answer candidates ->
+             { count; answer; candidates })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "answer"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.answer)
+        |> Jsont.Object.mem "candidates"
+             (Cloudflare_runtime.lenient [] (Jsont.list Scored_candidate.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.candidates)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ~answer ~candidates () = { count; answer; candidates }
 end
@@ -233,22 +269,24 @@ module List_memories_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_memories_options"
-      (fun limit cursor session_id type_ ->
-        { limit; cursor; session_id; type_ })
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.mem "type" (Jsont.option Memory_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_memories_options"
+           (fun limit cursor session_id type_ ->
+             { limit; cursor; session_id; type_ })
+        |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.mem "type" (Jsont.option Memory_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?limit ?cursor ?session_id ?type_ () =
     { limit; cursor; session_id; type_ }
@@ -265,21 +303,25 @@ module Memory_list_entry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Memory_list_entry"
-      (fun id type_ summary session_id created_at updated_at ->
-        { id; type_; summary; session_id; created_at; updated_at })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" Memory_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
-    |> Jsont.Object.mem "createdAt" Jsont.json ~enc:(fun (r : t) ->
-        r.created_at)
-    |> Jsont.Object.mem "updatedAt" Jsont.json ~enc:(fun (r : t) ->
-        r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Memory_list_entry"
+           (fun id type_ summary session_id created_at updated_at ->
+             { id; type_; summary; session_id; created_at; updated_at })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" Memory_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.mem "summary"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.summary)
+        |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
+        |> Jsont.Object.mem "createdAt" Jsont.json ~enc:(fun (r : t) ->
+            r.created_at)
+        |> Jsont.Object.mem "updatedAt" Jsont.json ~enc:(fun (r : t) ->
+            r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~type_ ~summary ?session_id ~created_at ~updated_at () =
     { id; type_; summary; session_id; created_at; updated_at }
@@ -289,16 +331,19 @@ module List_memories_result = struct
   type t = { memories : Memory_list_entry.t list; cursor : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_memories_result" (fun memories cursor ->
-        { memories; cursor })
-    |> Jsont.Object.mem "memories"
-         (Cloudflare_runtime.lenient [] (Jsont.list Memory_list_entry.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.memories)
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_memories_result" (fun memories cursor ->
+             { memories; cursor })
+        |> Jsont.Object.mem "memories"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Memory_list_entry.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.memories)
+        |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~memories ?cursor () = { memories; cursor }
 end

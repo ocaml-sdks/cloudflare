@@ -9,8 +9,11 @@ module Smart_shield_settings_get_response_cache_reserve_value = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Smart_shield_settings_get_response_cache_reserve_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Smart_shield_settings_get_response_cache_reserve_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Smart_shield_settings_get_response_cache_reserve = struct
@@ -21,20 +24,23 @@ module Smart_shield_settings_get_response_cache_reserve = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Smart_shield_settings_get_response_cache_reserve"
-      (fun editable id value -> { editable; id; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "value"
-         (Jsont.option
-            Smart_shield_settings_get_response_cache_reserve_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Smart_shield_settings_get_response_cache_reserve"
+           (fun editable id value -> { editable; id; value })
+        |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.editable)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "value"
+             (Jsont.option
+                Smart_shield_settings_get_response_cache_reserve_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?editable ?id ?value () = { editable; id; value }
 end
@@ -47,21 +53,23 @@ module Smart_shield_settings_get_response_regional_tiered_cache = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Smart_shield_settings_get_response_regional_tiered_cache"
-      (fun editable id value -> { editable; id; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "value"
-         (Jsont.option
-            Smart_shield_settings_get_response_cache_reserve_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Smart_shield_settings_get_response_regional_tiered_cache"
+           (fun editable id value -> { editable; id; value })
+        |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.editable)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "value"
+             (Jsont.option
+                Smart_shield_settings_get_response_cache_reserve_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?editable ?id ?value () = { editable; id; value }
 end
@@ -73,8 +81,11 @@ module Smart_shield_settings_get_response_smart_routing_value = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Smart_shield_settings_get_response_smart_routing_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Smart_shield_settings_get_response_smart_routing_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Smart_shield_settings_get_response_smart_routing = struct
@@ -85,20 +96,23 @@ module Smart_shield_settings_get_response_smart_routing = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Smart_shield_settings_get_response_smart_routing"
-      (fun editable id value -> { editable; id; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "value"
-         (Jsont.option
-            Smart_shield_settings_get_response_smart_routing_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Smart_shield_settings_get_response_smart_routing"
+           (fun editable id value -> { editable; id; value })
+        |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.editable)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "value"
+             (Jsont.option
+                Smart_shield_settings_get_response_smart_routing_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?editable ?id ?value () = { editable; id; value }
 end
@@ -110,9 +124,11 @@ module Smart_shield_settings_get_response_smart_tiered_cache_value = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Smart_shield_settings_get_response_smart_tiered_cache_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Smart_shield_settings_get_response_smart_tiered_cache_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Smart_shield_settings_get_response_smart_tiered_cache = struct
@@ -124,25 +140,28 @@ module Smart_shield_settings_get_response_smart_tiered_cache = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Smart_shield_settings_get_response_smart_tiered_cache"
-      (fun editable id modified_on value ->
-        { editable; id; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "value"
-         (Jsont.option
-            Smart_shield_settings_get_response_smart_tiered_cache_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Smart_shield_settings_get_response_smart_tiered_cache"
+           (fun editable id modified_on value ->
+             { editable; id; modified_on; value })
+        |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.editable)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "value"
+             (Jsont.option
+                Smart_shield_settings_get_response_smart_tiered_cache_value
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?editable ?id ?modified_on ?value () =
     { editable; id; modified_on; value }
@@ -160,37 +179,39 @@ module Smart_shield_settings_get_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Smart_shield_settings_get_response"
-      (fun
-        cache_reserve
-        regional_tiered_cache
-        smart_routing
-        smart_tiered_cache
-        healthchecks_count
-      ->
-        {
-          cache_reserve;
-          regional_tiered_cache;
-          smart_routing;
-          smart_tiered_cache;
-          healthchecks_count;
-        })
-    |> Jsont.Object.mem "cache_reserve"
-         Smart_shield_settings_get_response_cache_reserve.jsont
-         ~enc:(fun (r : t) -> r.cache_reserve)
-    |> Jsont.Object.mem "regional_tiered_cache"
-         Smart_shield_settings_get_response_regional_tiered_cache.jsont
-         ~enc:(fun (r : t) -> r.regional_tiered_cache)
-    |> Jsont.Object.mem "smart_routing"
-         Smart_shield_settings_get_response_smart_routing.jsont
-         ~enc:(fun (r : t) -> r.smart_routing)
-    |> Jsont.Object.mem "smart_tiered_cache"
-         Smart_shield_settings_get_response_smart_tiered_cache.jsont
-         ~enc:(fun (r : t) -> r.smart_tiered_cache)
-    |> Jsont.Object.mem "healthchecks_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.healthchecks_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Smart_shield_settings_get_response"
+           (fun
+             cache_reserve
+             regional_tiered_cache
+             smart_routing
+             smart_tiered_cache
+             healthchecks_count
+           ->
+             {
+               cache_reserve;
+               regional_tiered_cache;
+               smart_routing;
+               smart_tiered_cache;
+               healthchecks_count;
+             })
+        |> Jsont.Object.mem "cache_reserve"
+             Smart_shield_settings_get_response_cache_reserve.jsont
+             ~enc:(fun (r : t) -> r.cache_reserve)
+        |> Jsont.Object.mem "regional_tiered_cache"
+             Smart_shield_settings_get_response_regional_tiered_cache.jsont
+             ~enc:(fun (r : t) -> r.regional_tiered_cache)
+        |> Jsont.Object.mem "smart_routing"
+             Smart_shield_settings_get_response_smart_routing.jsont
+             ~enc:(fun (r : t) -> r.smart_routing)
+        |> Jsont.Object.mem "smart_tiered_cache"
+             Smart_shield_settings_get_response_smart_tiered_cache.jsont
+             ~enc:(fun (r : t) -> r.smart_tiered_cache)
+        |> Jsont.Object.mem "healthchecks_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.healthchecks_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cache_reserve ~regional_tiered_cache ~smart_routing
       ~smart_tiered_cache ~healthchecks_count () =
@@ -210,8 +231,10 @@ module Smart_shield_settings_patch_body_cache_reserve_value = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Smart_shield_settings_patch_body_cache_reserve_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Smart_shield_settings_patch_body_cache_reserve_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Smart_shield_settings_patch_body_cache_reserve = struct
@@ -220,14 +243,16 @@ module Smart_shield_settings_patch_body_cache_reserve = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Smart_shield_settings_patch_body_cache_reserve"
-      (fun value -> { value })
-    |> Jsont.Object.mem "value"
-         (Jsont.option
-            Smart_shield_settings_patch_body_cache_reserve_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Smart_shield_settings_patch_body_cache_reserve"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value"
+             (Jsont.option
+                Smart_shield_settings_patch_body_cache_reserve_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -239,9 +264,11 @@ module Smart_shield_settings_patch_body_regional_tiered_cache_value = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Smart_shield_settings_patch_body_regional_tiered_cache_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Smart_shield_settings_patch_body_regional_tiered_cache_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Smart_shield_settings_patch_body_regional_tiered_cache = struct
@@ -251,15 +278,18 @@ module Smart_shield_settings_patch_body_regional_tiered_cache = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Smart_shield_settings_patch_body_regional_tiered_cache"
-      (fun value -> { value })
-    |> Jsont.Object.mem "value"
-         (Jsont.option
-            Smart_shield_settings_patch_body_regional_tiered_cache_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Smart_shield_settings_patch_body_regional_tiered_cache"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value"
+             (Jsont.option
+                Smart_shield_settings_patch_body_regional_tiered_cache_value
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -271,8 +301,10 @@ module Smart_shield_settings_patch_body_smart_routing_value = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Smart_shield_settings_patch_body_smart_routing_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Smart_shield_settings_patch_body_smart_routing_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Smart_shield_settings_patch_body_smart_routing = struct
@@ -281,14 +313,16 @@ module Smart_shield_settings_patch_body_smart_routing = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Smart_shield_settings_patch_body_smart_routing"
-      (fun value -> { value })
-    |> Jsont.Object.mem "value"
-         (Jsont.option
-            Smart_shield_settings_patch_body_smart_routing_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Smart_shield_settings_patch_body_smart_routing"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value"
+             (Jsont.option
+                Smart_shield_settings_patch_body_smart_routing_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -300,8 +334,11 @@ module Smart_shield_settings_patch_body_smart_tiered_cache_value = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Smart_shield_settings_patch_body_smart_tiered_cache_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Smart_shield_settings_patch_body_smart_tiered_cache_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Smart_shield_settings_patch_body_smart_tiered_cache = struct
@@ -310,14 +347,17 @@ module Smart_shield_settings_patch_body_smart_tiered_cache = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Smart_shield_settings_patch_body_smart_tiered_cache"
-      (fun value -> { value })
-    |> Jsont.Object.mem "value"
-         (Jsont.option
-            Smart_shield_settings_patch_body_smart_tiered_cache_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Smart_shield_settings_patch_body_smart_tiered_cache"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value"
+             (Jsont.option
+                Smart_shield_settings_patch_body_smart_tiered_cache_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?value () = { value }
 end
@@ -333,33 +373,40 @@ module Smart_shield_settings_patch_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Smart_shield_settings_patch_body"
-      (fun
-        cache_reserve regional_tiered_cache smart_routing smart_tiered_cache ->
-        {
-          cache_reserve;
-          regional_tiered_cache;
-          smart_routing;
-          smart_tiered_cache;
-        })
-    |> Jsont.Object.mem "cache_reserve"
-         (Jsont.option Smart_shield_settings_patch_body_cache_reserve.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_reserve)
-    |> Jsont.Object.mem "regional_tiered_cache"
-         (Jsont.option
-            Smart_shield_settings_patch_body_regional_tiered_cache.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.regional_tiered_cache)
-    |> Jsont.Object.mem "smart_routing"
-         (Jsont.option Smart_shield_settings_patch_body_smart_routing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.smart_routing)
-    |> Jsont.Object.mem "smart_tiered_cache"
-         (Jsont.option Smart_shield_settings_patch_body_smart_tiered_cache.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.smart_tiered_cache)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Smart_shield_settings_patch_body"
+           (fun
+             cache_reserve
+             regional_tiered_cache
+             smart_routing
+             smart_tiered_cache
+           ->
+             {
+               cache_reserve;
+               regional_tiered_cache;
+               smart_routing;
+               smart_tiered_cache;
+             })
+        |> Jsont.Object.mem "cache_reserve"
+             (Jsont.option Smart_shield_settings_patch_body_cache_reserve.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_reserve)
+        |> Jsont.Object.mem "regional_tiered_cache"
+             (Jsont.option
+                Smart_shield_settings_patch_body_regional_tiered_cache.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.regional_tiered_cache)
+        |> Jsont.Object.mem "smart_routing"
+             (Jsont.option Smart_shield_settings_patch_body_smart_routing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.smart_routing)
+        |> Jsont.Object.mem "smart_tiered_cache"
+             (Jsont.option
+                Smart_shield_settings_patch_body_smart_tiered_cache.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.smart_tiered_cache)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cache_reserve ?regional_tiered_cache ?smart_routing
       ?smart_tiered_cache () =
@@ -373,9 +420,12 @@ module Smart_shield_settings_patch_response_regional_tiered_cache_value = struct
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Smart_shield_settings_patch_response_regional_tiered_cache_value"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Smart_shield_settings_patch_response_regional_tiered_cache_value"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Smart_shield_settings_patch_response_regional_tiered_cache = struct
@@ -387,22 +437,24 @@ module Smart_shield_settings_patch_response_regional_tiered_cache = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Smart_shield_settings_patch_response_regional_tiered_cache"
-      (fun editable id value -> { editable; id; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "value"
-         (Jsont.option
-            Smart_shield_settings_patch_response_regional_tiered_cache_value
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Smart_shield_settings_patch_response_regional_tiered_cache"
+           (fun editable id value -> { editable; id; value })
+        |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.editable)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "value"
+             (Jsont.option
+                Smart_shield_settings_patch_response_regional_tiered_cache_value
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?editable ?id ?value () = { editable; id; value }
 end
@@ -417,28 +469,34 @@ module Smart_shield_settings_patch_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Smart_shield_settings_patch_response"
-      (fun
-        cache_reserve regional_tiered_cache smart_routing smart_tiered_cache ->
-        {
-          cache_reserve;
-          regional_tiered_cache;
-          smart_routing;
-          smart_tiered_cache;
-        })
-    |> Jsont.Object.mem "cache_reserve"
-         Smart_shield_settings_get_response_cache_reserve.jsont
-         ~enc:(fun (r : t) -> r.cache_reserve)
-    |> Jsont.Object.mem "regional_tiered_cache"
-         Smart_shield_settings_patch_response_regional_tiered_cache.jsont
-         ~enc:(fun (r : t) -> r.regional_tiered_cache)
-    |> Jsont.Object.mem "smart_routing"
-         Smart_shield_settings_get_response_smart_routing.jsont
-         ~enc:(fun (r : t) -> r.smart_routing)
-    |> Jsont.Object.mem "smart_tiered_cache"
-         Smart_shield_settings_get_response_smart_tiered_cache.jsont
-         ~enc:(fun (r : t) -> r.smart_tiered_cache)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Smart_shield_settings_patch_response"
+           (fun
+             cache_reserve
+             regional_tiered_cache
+             smart_routing
+             smart_tiered_cache
+           ->
+             {
+               cache_reserve;
+               regional_tiered_cache;
+               smart_routing;
+               smart_tiered_cache;
+             })
+        |> Jsont.Object.mem "cache_reserve"
+             Smart_shield_settings_get_response_cache_reserve.jsont
+             ~enc:(fun (r : t) -> r.cache_reserve)
+        |> Jsont.Object.mem "regional_tiered_cache"
+             Smart_shield_settings_patch_response_regional_tiered_cache.jsont
+             ~enc:(fun (r : t) -> r.regional_tiered_cache)
+        |> Jsont.Object.mem "smart_routing"
+             Smart_shield_settings_get_response_smart_routing.jsont
+             ~enc:(fun (r : t) -> r.smart_routing)
+        |> Jsont.Object.mem "smart_tiered_cache"
+             Smart_shield_settings_get_response_smart_tiered_cache.jsont
+             ~enc:(fun (r : t) -> r.smart_tiered_cache)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cache_reserve ~regional_tiered_cache ~smart_routing
       ~smart_tiered_cache () =

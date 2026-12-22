@@ -6,10 +6,13 @@ module Binding_kind_secret_text = struct
   type t = { text : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Binding_kind_secret_text" (fun text -> { text })
-    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Binding_kind_secret_text" (fun text ->
+             { text })
+        |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~text () = { text }
 end
@@ -32,8 +35,10 @@ module Binding_kind_secret_key_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Binding_kind_secret_key_format" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Binding_kind_secret_key_format" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Binding_kind_secret_key_usages_item = struct
@@ -71,8 +76,10 @@ module Binding_kind_secret_key_usages_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Binding_kind_secret_key_usages_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Binding_kind_secret_key_usages_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Binding_kind_secret_key = struct
@@ -85,24 +92,27 @@ module Binding_kind_secret_key = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Binding_kind_secret_key"
-      (fun algorithm format key_base64 key_jwk usages ->
-        { algorithm; format; key_base64; key_jwk; usages })
-    |> Jsont.Object.mem "algorithm" Jsont.json ~enc:(fun (r : t) -> r.algorithm)
-    |> Jsont.Object.mem "format" Binding_kind_secret_key_format.jsont
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "key_base64" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_base64)
-    |> Jsont.Object.mem "key_jwk" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_jwk)
-    |> Jsont.Object.mem "usages"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Binding_kind_secret_key_usages_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.usages)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Binding_kind_secret_key"
+           (fun algorithm format key_base64 key_jwk usages ->
+             { algorithm; format; key_base64; key_jwk; usages })
+        |> Jsont.Object.mem "algorithm" Jsont.json ~enc:(fun (r : t) ->
+            r.algorithm)
+        |> Jsont.Object.mem "format" Binding_kind_secret_key_format.jsont
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "key_base64" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_base64)
+        |> Jsont.Object.mem "key_jwk" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_jwk)
+        |> Jsont.Object.mem "usages"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Binding_kind_secret_key_usages_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.usages)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~algorithm ~format ?key_base64 ?key_jwk ~usages () =
     { algorithm; format; key_base64; key_jwk; usages }
@@ -117,40 +127,51 @@ module Secret = struct
   type t = { name : string; type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "secret_text"; "secret_key" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Secret_text =
-      Jsont.Object.Case.map (Stdlib.Option.Some "secret_text")
-        Binding_kind_secret_text.jsont ~dec:(fun x -> Secret_text x)
-    in
-    let case_Secret_key =
-      Jsont.Object.Case.map (Stdlib.Option.Some "secret_key")
-        Binding_kind_secret_key.jsont ~dec:(fun x -> Secret_key x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Secret" (fun name type_ -> { name; type_ })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Secret_text x -> Jsont.Object.Case.value case_Secret_text x
-           | Secret_key x -> Jsont.Object.Case.value case_Secret_key x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Secret_text; make case_Secret_key; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "secret_text"; "secret_key" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Secret_text =
+           Jsont.Object.Case.map (Stdlib.Option.Some "secret_text")
+             (object_codec Binding_kind_secret_text.jsont) ~dec:(fun x ->
+               Secret_text x)
+         in
+         let case_Secret_key =
+           Jsont.Object.Case.map (Stdlib.Option.Some "secret_key")
+             (object_codec Binding_kind_secret_key.jsont) ~dec:(fun x ->
+               Secret_key x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Secret" (fun name type_ -> { name; type_ })
+         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Secret_text x -> Jsont.Object.Case.value case_Secret_text x
+                | Secret_key x -> Jsont.Object.Case.value case_Secret_key x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Secret_text; make case_Secret_key; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~name ~type_ () = { name; type_ }
 end
@@ -162,16 +183,19 @@ module Secret_patch_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_patch_request" (fun secrets version_tags ->
-        { secrets; version_tags })
-    |> Jsont.Object.mem "secrets"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.option Secret.jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secrets)
-    |> Jsont.Object.mem "version_tags" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version_tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_patch_request"
+           (fun secrets version_tags -> { secrets; version_tags })
+        |> Jsont.Object.mem "secrets"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.option Secret.jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secrets)
+        |> Jsont.Object.mem "version_tags" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version_tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?secrets ?version_tags () = { secrets; version_tags }
 

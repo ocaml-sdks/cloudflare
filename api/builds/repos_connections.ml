@@ -20,8 +20,10 @@ module Scm_provider_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scm_provider_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scm_provider_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Upsert_repo_connection_request = struct
@@ -34,34 +36,38 @@ module Upsert_repo_connection_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Upsert_repo_connection_request"
-      (fun
-        provider_account_id
-        provider_account_name
-        provider_type
-        repo_id
-        repo_name
-      ->
-        {
-          provider_account_id;
-          provider_account_name;
-          provider_type;
-          repo_id;
-          repo_name;
-        })
-    |> Jsont.Object.mem "provider_account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.provider_account_id)
-    |> Jsont.Object.mem "provider_account_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.provider_account_name)
-    |> Jsont.Object.mem "provider_type" Scm_provider_type.jsont
-         ~enc:(fun (r : t) -> r.provider_type)
-    |> Jsont.Object.mem "repo_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.repo_id)
-    |> Jsont.Object.mem "repo_name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.repo_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Upsert_repo_connection_request"
+           (fun
+             provider_account_id
+             provider_account_name
+             provider_type
+             repo_id
+             repo_name
+           ->
+             {
+               provider_account_id;
+               provider_account_name;
+               provider_type;
+               repo_id;
+               repo_name;
+             })
+        |> Jsont.Object.mem "provider_account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.provider_account_id)
+        |> Jsont.Object.mem "provider_account_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.provider_account_name)
+        |> Jsont.Object.mem "provider_type" Scm_provider_type.jsont
+             ~enc:(fun (r : t) -> r.provider_type)
+        |> Jsont.Object.mem "repo_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repo_id)
+        |> Jsont.Object.mem "repo_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repo_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~provider_account_id ~provider_account_name ~provider_type ~repo_id
       ~repo_name () =
@@ -88,60 +94,63 @@ module Upsert_repo_connection_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Upsert_repo_connection_response"
-      (fun
-        created_on
-        deleted_on
-        modified_on
-        provider_account_id
-        provider_account_name
-        provider_type
-        repo_connection_uuid
-        repo_id
-        repo_name
-      ->
-        {
-          created_on;
-          deleted_on;
-          modified_on;
-          provider_account_id;
-          provider_account_name;
-          provider_type;
-          repo_connection_uuid;
-          repo_id;
-          repo_name;
-        })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deleted_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_on)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "provider_account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider_account_id)
-    |> Jsont.Object.mem "provider_account_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider_account_name)
-    |> Jsont.Object.mem "provider_type" (Jsont.option Scm_provider_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider_type)
-    |> Jsont.Object.mem "repo_connection_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_connection_uuid)
-    |> Jsont.Object.mem "repo_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_id)
-    |> Jsont.Object.mem "repo_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Upsert_repo_connection_response"
+           (fun
+             created_on
+             deleted_on
+             modified_on
+             provider_account_id
+             provider_account_name
+             provider_type
+             repo_connection_uuid
+             repo_id
+             repo_name
+           ->
+             {
+               created_on;
+               deleted_on;
+               modified_on;
+               provider_account_id;
+               provider_account_name;
+               provider_type;
+               repo_connection_uuid;
+               repo_id;
+               repo_name;
+             })
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "deleted_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_on)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "provider_account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider_account_id)
+        |> Jsont.Object.mem "provider_account_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider_account_name)
+        |> Jsont.Object.mem "provider_type"
+             (Jsont.option Scm_provider_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider_type)
+        |> Jsont.Object.mem "repo_connection_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repo_connection_uuid)
+        |> Jsont.Object.mem "repo_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repo_id)
+        |> Jsont.Object.mem "repo_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repo_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_on ?deleted_on ?modified_on ?provider_account_id
       ?provider_account_name ?provider_type ?repo_connection_uuid ?repo_id

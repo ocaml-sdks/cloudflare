@@ -16,21 +16,25 @@ module Usage_limit_limit_unit = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Usage_limit_limit_unit" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Usage_limit_limit_unit" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Usage_limit_limit = struct
   type t = { daily : float; unit : Usage_limit_limit_unit.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Usage_limit_limit" (fun daily unit ->
-        { daily; unit })
-    |> Jsont.Object.mem "daily" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.daily)
-    |> Jsont.Object.mem "unit" Usage_limit_limit_unit.jsont ~enc:(fun (r : t) ->
-        r.unit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Usage_limit_limit" (fun daily unit ->
+             { daily; unit })
+        |> Jsont.Object.mem "daily" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.daily)
+        |> Jsont.Object.mem "unit" Usage_limit_limit_unit.jsont
+             ~enc:(fun (r : t) -> r.unit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~daily ~unit () = { daily; unit }
 end
@@ -42,8 +46,10 @@ module Usage_limit_plan = struct
   let to_string = function Free -> "free" | Paid -> "paid" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Usage_limit_plan" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Usage_limit_plan" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Usage_limit_status = struct
@@ -62,8 +68,10 @@ module Usage_limit_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Usage_limit_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Usage_limit_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Usage_limit = struct
@@ -76,23 +84,25 @@ module Usage_limit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Usage_limit"
-      (fun limit plan resets_at sample_rate status ->
-        { limit; plan; resets_at; sample_rate; status })
-    |> Jsont.Object.mem "limit" Usage_limit_limit.jsont ~enc:(fun (r : t) ->
-        r.limit)
-    |> Jsont.Object.mem "plan" Usage_limit_plan.jsont ~enc:(fun (r : t) ->
-        r.plan)
-    |> Jsont.Object.mem "resets_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resets_at)
-    |> Jsont.Object.mem "sample_rate"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.sample_rate)
-    |> Jsont.Object.mem "status" Usage_limit_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Usage_limit"
+           (fun limit plan resets_at sample_rate status ->
+             { limit; plan; resets_at; sample_rate; status })
+        |> Jsont.Object.mem "limit" Usage_limit_limit.jsont ~enc:(fun (r : t) ->
+            r.limit)
+        |> Jsont.Object.mem "plan" Usage_limit_plan.jsont ~enc:(fun (r : t) ->
+            r.plan)
+        |> Jsont.Object.mem "resets_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resets_at)
+        |> Jsont.Object.mem "sample_rate"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.sample_rate)
+        |> Jsont.Object.mem "status" Usage_limit_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~limit ~plan ?resets_at ~sample_rate ~status () =
     { limit; plan; resets_at; sample_rate; status }

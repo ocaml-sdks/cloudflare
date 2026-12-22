@@ -67,7 +67,10 @@ module Dns_record_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dns_record_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dns_record_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Dns_record = struct
@@ -80,24 +83,27 @@ module Dns_record = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dns_record" (fun content name priority ttl type_ ->
-        { content; name; priority; ttl; type_ })
-    |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.mem "type" (Jsont.option Dns_record_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dns_record"
+           (fun content name priority ttl type_ ->
+             { content; name; priority; ttl; type_ })
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "type" (Jsont.option Dns_record_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content ?name ?priority ?ttl ?type_ () =
     { content; name; priority; ttl; type_ }
@@ -150,8 +156,10 @@ module Sending_subdomain_config_error_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sending_subdomain_config_error_code" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sending_subdomain_config_error_code" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Sending_subdomain_config_error = struct
@@ -164,25 +172,27 @@ module Sending_subdomain_config_error = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sending_subdomain_config_error"
-      (fun code conflicting_subdomain existing missing multiple ->
-        { code; conflicting_subdomain; existing; missing; multiple })
-    |> Jsont.Object.mem "code" Sending_subdomain_config_error_code.jsont
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "conflicting_subdomain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conflicting_subdomain)
-    |> Jsont.Object.mem "existing" (Jsont.option Dns_record.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.existing)
-    |> Jsont.Object.mem "missing" (Jsont.option Dns_record.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.missing)
-    |> Jsont.Object.mem "multiple"
-         (Jsont.option (Jsont.list Dns_record.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multiple)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sending_subdomain_config_error"
+           (fun code conflicting_subdomain existing missing multiple ->
+             { code; conflicting_subdomain; existing; missing; multiple })
+        |> Jsont.Object.mem "code" Sending_subdomain_config_error_code.jsont
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "conflicting_subdomain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.conflicting_subdomain)
+        |> Jsont.Object.mem "existing" (Jsont.option Dns_record.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.existing)
+        |> Jsont.Object.mem "missing" (Jsont.option Dns_record.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.missing)
+        |> Jsont.Object.mem "multiple"
+             (Jsont.option (Jsont.list Dns_record.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multiple)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~code ?conflicting_subdomain ?existing ?missing ?multiple () =
     { code; conflicting_subdomain; existing; missing; multiple }
@@ -206,8 +216,10 @@ module Fix_result_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Fix_result_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Fix_result_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Fix_result = struct
@@ -218,20 +230,22 @@ module Fix_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Fix_result" (fun errors records status ->
-        { errors; records; status })
-    |> Jsont.Object.mem "errors"
-         (Jsont.option (Jsont.list Sending_subdomain_config_error.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "records"
-         (Jsont.option (Jsont.list Dns_record.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.records)
-    |> Jsont.Object.mem "status" (Jsont.option Fix_result_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Fix_result" (fun errors records status ->
+             { errors; records; status })
+        |> Jsont.Object.mem "errors"
+             (Jsont.option (Jsont.list Sending_subdomain_config_error.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "records"
+             (Jsont.option (Jsont.list Dns_record.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.records)
+        |> Jsont.Object.mem "status" (Jsont.option Fix_result_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?errors ?records ?status () = { errors; records; status }
 end

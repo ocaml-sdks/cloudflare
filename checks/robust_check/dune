@@ -53,5 +53,5 @@
  (modules native_async)
  (libraries cloudflare_runtime jsont unix
   (select native_async.ml from
-   (cloudflare_async cloudflare_kv_async cloudflare_r2_async async_kernel async_unix core -> native_async.real.ml)
+   (cloudflare_async openapi-async-curl cloudflare_kv_async cloudflare_r2_async async_kernel async_unix core -> native_async.real.ml)
    (-> native_async.missing.ml))))

@@ -9,8 +9,10 @@ module Config_autofill_response_deploy_tool = struct
   let to_string = function Cf -> "cf" | Wrangler -> "wrangler" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Config_autofill_response_deploy_tool" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Config_autofill_response_deploy_tool" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Package_manager = struct
@@ -33,7 +35,10 @@ module Package_manager = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Package_manager" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Package_manager" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Config_autofill_response = struct
@@ -47,45 +52,48 @@ module Config_autofill_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Config_autofill_response"
-      (fun
-        config_file
-        default_worker_name
-        deploy_tool
-        env_worker_names
-        package_manager
-        scripts
-      ->
-        {
-          config_file;
-          default_worker_name;
-          deploy_tool;
-          env_worker_names;
-          package_manager;
-          scripts;
-        })
-    |> Jsont.Object.mem "config_file" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config_file)
-    |> Jsont.Object.mem "default_worker_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_worker_name)
-    |> Jsont.Object.mem "deploy_tool"
-         (Jsont.option Config_autofill_response_deploy_tool.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_tool)
-    |> Jsont.Object.mem "env_worker_names"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.env_worker_names)
-    |> Jsont.Object.mem "package_manager" (Jsont.option Package_manager.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.package_manager)
-    |> Jsont.Object.mem "scripts"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scripts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Config_autofill_response"
+           (fun
+             config_file
+             default_worker_name
+             deploy_tool
+             env_worker_names
+             package_manager
+             scripts
+           ->
+             {
+               config_file;
+               default_worker_name;
+               deploy_tool;
+               env_worker_names;
+               package_manager;
+               scripts;
+             })
+        |> Jsont.Object.mem "config_file" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config_file)
+        |> Jsont.Object.mem "default_worker_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_worker_name)
+        |> Jsont.Object.mem "deploy_tool"
+             (Jsont.option Config_autofill_response_deploy_tool.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_tool)
+        |> Jsont.Object.mem "env_worker_names"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.env_worker_names)
+        |> Jsont.Object.mem "package_manager"
+             (Jsont.option Package_manager.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.package_manager)
+        |> Jsont.Object.mem "scripts"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scripts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config_file ?default_worker_name ?deploy_tool ?env_worker_names
       ?package_manager ?scripts () =
@@ -117,8 +125,10 @@ module Scm_provider_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scm_provider_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scm_provider_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_id ~provider_type ~provider_account_id ~repo_id ~branch

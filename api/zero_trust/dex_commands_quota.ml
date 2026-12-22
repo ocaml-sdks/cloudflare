@@ -6,18 +6,21 @@ module Get_commands_quota_response = struct
   type t = { quota : float; quota_usage : float; reset_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_commands_quota_response"
-      (fun quota quota_usage reset_time -> { quota; quota_usage; reset_time })
-    |> Jsont.Object.mem "quota" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.quota)
-    |> Jsont.Object.mem "quota_usage"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.quota_usage)
-    |> Jsont.Object.mem "reset_time"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reset_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_commands_quota_response"
+           (fun quota quota_usage reset_time ->
+             { quota; quota_usage; reset_time })
+        |> Jsont.Object.mem "quota" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.quota)
+        |> Jsont.Object.mem "quota_usage"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.quota_usage)
+        |> Jsont.Object.mem "reset_time"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reset_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~quota ~quota_usage ?reset_time () =
     { quota; quota_usage; reset_time }

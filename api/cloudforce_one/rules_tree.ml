@@ -21,7 +21,7 @@ module Tree_node = struct
            ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~children ~count ~name ~path () = { children; count; name; path }
 end
 
@@ -29,12 +29,14 @@ module Tree_response = struct
   type t = { tree : Tree_node.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tree_response" (fun tree -> { tree })
-    |> Jsont.Object.mem "tree"
-         (Cloudflare_runtime.lenient [] (Jsont.list Tree_node.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tree)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tree_response" (fun tree -> { tree })
+        |> Jsont.Object.mem "tree"
+             (Cloudflare_runtime.lenient [] (Jsont.list Tree_node.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tree)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tree () = { tree }
 end

@@ -6,17 +6,19 @@ module Timeseries_result_meta = struct
   type t = { data_time : Ptime.t option; query_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_result_meta" (fun data_time query_time ->
-        { data_time; query_time })
-    |> Jsont.Object.mem "dataTime"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_time)
-    |> Jsont.Object.mem "queryTime"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeseries_result_meta"
+           (fun data_time query_time -> { data_time; query_time })
+        |> Jsont.Object.mem "dataTime"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_time)
+        |> Jsont.Object.mem "queryTime"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_time ?query_time () = { data_time; query_time }
 end
@@ -25,17 +27,20 @@ module Timeseries_result_serie_0 = struct
   type t = { timestamps : Ptime.t list; values : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_result_serie_0" (fun timestamps values ->
-        { timestamps; values })
-    |> Jsont.Object.mem "timestamps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Openapi_runtime.date_time))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.timestamps)
-    |> Jsont.Object.mem "values"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeseries_result_serie_0"
+           (fun timestamps values -> { timestamps; values })
+        |> Jsont.Object.mem "timestamps"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Openapi_runtime.date_time))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.timestamps)
+        |> Jsont.Object.mem "values"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~timestamps ~values () = { timestamps; values }
 end
@@ -47,13 +52,15 @@ module Timeseries_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_result" (fun meta serie_0 ->
-        { meta; serie_0 })
-    |> Jsont.Object.mem "meta" Timeseries_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
-    |> Jsont.Object.mem "serie_0" Timeseries_result_serie_0.jsont
-         ~enc:(fun (r : t) -> r.serie_0)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeseries_result" (fun meta serie_0 ->
+             { meta; serie_0 })
+        |> Jsont.Object.mem "meta" Timeseries_result_meta.jsont
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "serie_0" Timeseries_result_serie_0.jsont
+             ~enc:(fun (r : t) -> r.serie_0)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~meta ~serie_0 () = { meta; serie_0 }
 end
@@ -87,8 +94,10 @@ module Timeseries_metric = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timeseries_metric" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Timeseries_metric" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Timeseries_format = struct
@@ -98,8 +107,10 @@ module Timeseries_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timeseries_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Timeseries_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let timeseries ?date_start ?date_end ?metric ?asn ?location ?name ?format () =

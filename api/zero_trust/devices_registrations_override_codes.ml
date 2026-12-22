@@ -6,13 +6,15 @@ module Override_codes = struct
   type t = { disable_for_time : string Cloudflare_runtime.String_map.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Override_codes" (fun disable_for_time ->
-        { disable_for_time })
-    |> Jsont.Object.mem "disable_for_time"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable_for_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Override_codes" (fun disable_for_time ->
+             { disable_for_time })
+        |> Jsont.Object.mem "disable_for_time"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disable_for_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disable_for_time () = { disable_for_time }
 end

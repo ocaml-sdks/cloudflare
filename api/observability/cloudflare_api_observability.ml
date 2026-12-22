@@ -12,20 +12,25 @@ module Usage_result_breakdown_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Usage_result_breakdown_item"
-      (fun bin count dataset event_size service ->
-        { bin; count; dataset; event_size; service })
-    |> Jsont.Object.mem "bin" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bin)
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "dataset" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset)
-    |> Jsont.Object.mem "eventSize" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.event_size)
-    |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Usage_result_breakdown_item"
+           (fun bin count dataset event_size service ->
+             { bin; count; dataset; event_size; service })
+        |> Jsont.Object.mem "bin" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.bin)
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "dataset"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.dataset)
+        |> Jsont.Object.mem "eventSize"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.event_size)
+        |> Jsont.Object.mem "service"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.service)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bin ~count ~dataset ~event_size ~service () =
     { bin; count; dataset; event_size; service }
@@ -35,16 +40,19 @@ module Usage_result = struct
   type t = { breakdown : Usage_result_breakdown_item.t list; events : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Usage_result" (fun breakdown events ->
-        { breakdown; events })
-    |> Jsont.Object.mem "breakdown"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Usage_result_breakdown_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.breakdown)
-    |> Jsont.Object.mem "events" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Usage_result" (fun breakdown events ->
+             { breakdown; events })
+        |> Jsont.Object.mem "breakdown"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Usage_result_breakdown_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.breakdown)
+        |> Jsont.Object.mem "events"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~breakdown ~events () = { breakdown; events }
 end

@@ -6,12 +6,14 @@ module Unique_devices_response = struct
   type t = { unique_devices_total : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Unique_devices_response"
-      (fun unique_devices_total -> { unique_devices_total })
-    |> Jsont.Object.mem "uniqueDevicesTotal"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.unique_devices_total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Unique_devices_response"
+           (fun unique_devices_total -> { unique_devices_total })
+        |> Jsont.Object.mem "uniqueDevicesTotal"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.unique_devices_total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~unique_devices_total () = { unique_devices_total }
 end

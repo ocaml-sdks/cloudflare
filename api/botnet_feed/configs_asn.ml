@@ -6,11 +6,13 @@ module Get_result = struct
   type t = { asn : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun asn -> { asn })
-    |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun asn -> { asn })
+        |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?asn () = { asn }
 end

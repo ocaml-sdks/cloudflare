@@ -12,24 +12,27 @@ module Rate_limit_analytics_action_counters = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rate_limit_analytics_action_counters"
-      (fun all allow ban error simulate -> { all; allow; ban; error; simulate })
-    |> Jsont.Object.mem "all" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.all)
-    |> Jsont.Object.mem "allow" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow)
-    |> Jsont.Object.mem "ban" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ban)
-    |> Jsont.Object.mem "error" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "simulate" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.simulate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rate_limit_analytics_action_counters"
+           (fun all allow ban error simulate ->
+             { all; allow; ban; error; simulate })
+        |> Jsont.Object.mem "all" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.all)
+        |> Jsont.Object.mem "allow" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow)
+        |> Jsont.Object.mem "ban" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ban)
+        |> Jsont.Object.mem "error" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "simulate" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.simulate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?all ?allow ?ban ?error ?simulate () =
     { all; allow; ban; error; simulate }
@@ -39,11 +42,13 @@ module Rate_limit_analytics_colo_entry = struct
   type t = { actions : Rate_limit_analytics_action_counters.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rate_limit_analytics_colo_entry" (fun actions ->
-        { actions })
-    |> Jsont.Object.mem "actions" Rate_limit_analytics_action_counters.jsont
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rate_limit_analytics_colo_entry"
+           (fun actions -> { actions })
+        |> Jsont.Object.mem "actions" Rate_limit_analytics_action_counters.jsont
+             ~enc:(fun (r : t) -> r.actions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actions () = { actions }
 end
@@ -56,18 +61,21 @@ module Rate_limit_analytics_rule_rollup = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rate_limit_analytics_rule_rollup"
-      (fun actions colos versions -> { actions; colos; versions })
-    |> Jsont.Object.mem "actions" Rate_limit_analytics_action_counters.jsont
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.mem "colos"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Rate_limit_analytics_colo_entry.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.colos)
-    |> Jsont.Object.mem "versions" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.versions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rate_limit_analytics_rule_rollup"
+           (fun actions colos versions -> { actions; colos; versions })
+        |> Jsont.Object.mem "actions" Rate_limit_analytics_action_counters.jsont
+             ~enc:(fun (r : t) -> r.actions)
+        |> Jsont.Object.mem "colos"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Rate_limit_analytics_colo_entry.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.colos)
+        |> Jsont.Object.mem "versions" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.versions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actions ~colos ~versions () = { actions; colos; versions }
 end
@@ -80,22 +88,25 @@ module Rate_limit_analytics_timeseries_point = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rate_limit_analytics_timeseries_point"
-      (fun rules since until -> { rules; since; until })
-    |> Jsont.Object.mem "rules"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Rate_limit_analytics_rule_rollup.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.mem "since"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.since)
-    |> Jsont.Object.mem "until"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rate_limit_analytics_timeseries_point"
+           (fun rules since until -> { rules; since; until })
+        |> Jsont.Object.mem "rules"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Rate_limit_analytics_rule_rollup.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.mem "since"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.since)
+        |> Jsont.Object.mem "until"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.until)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~rules ?since ?until () = { rules; since; until }
 end
@@ -111,33 +122,36 @@ module Rate_limit_analytics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rate_limit_analytics"
-      (fun labels since time_delta timeseries until zone_id ->
-        { labels; since; time_delta; timeseries; until; zone_id })
-    |> Jsont.Object.mem "labels"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "since"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.since)
-    |> Jsont.Object.mem "time_delta" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.time_delta)
-    |> Jsont.Object.mem "timeseries"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Rate_limit_analytics_timeseries_point.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.timeseries)
-    |> Jsont.Object.mem "until"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.mem "zone_id" (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rate_limit_analytics"
+           (fun labels since time_delta timeseries until zone_id ->
+             { labels; since; time_delta; timeseries; until; zone_id })
+        |> Jsont.Object.mem "labels"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "since"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.since)
+        |> Jsont.Object.mem "time_delta"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.time_delta)
+        |> Jsont.Object.mem "timeseries"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Rate_limit_analytics_timeseries_point.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.timeseries)
+        |> Jsont.Object.mem "until"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.until)
+        |> Jsont.Object.mem "zone_id" (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~labels ?since ~time_delta ~timeseries ?until ?zone_id () =
     { labels; since; time_delta; timeseries; until; zone_id }

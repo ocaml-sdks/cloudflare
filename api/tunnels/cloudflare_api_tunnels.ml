@@ -16,7 +16,9 @@ module Config_src = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Config_src" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Config_src" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Schemas_connection = struct
@@ -32,53 +34,55 @@ module Schemas_connection = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schemas_connection"
-      (fun
-        client_id
-        client_version
-        colo_name
-        id
-        is_pending_reconnect
-        opened_at
-        origin_ip
-        uuid
-      ->
-        {
-          client_id;
-          client_version;
-          colo_name;
-          id;
-          is_pending_reconnect;
-          opened_at;
-          origin_ip;
-          uuid;
-        })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "client_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_version)
-    |> Jsont.Object.mem "colo_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.colo_name)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_pending_reconnect" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_pending_reconnect)
-    |> Jsont.Object.mem "opened_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.opened_at)
-    |> Jsont.Object.mem "origin_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origin_ip)
-    |> Jsont.Object.mem "uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schemas_connection"
+           (fun
+             client_id
+             client_version
+             colo_name
+             id
+             is_pending_reconnect
+             opened_at
+             origin_ip
+             uuid
+           ->
+             {
+               client_id;
+               client_version;
+               colo_name;
+               id;
+               is_pending_reconnect;
+               opened_at;
+               origin_ip;
+               uuid;
+             })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "client_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_version)
+        |> Jsont.Object.mem "colo_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.colo_name)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_pending_reconnect" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_pending_reconnect)
+        |> Jsont.Object.mem "opened_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.opened_at)
+        |> Jsont.Object.mem "origin_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origin_ip)
+        |> Jsont.Object.mem "uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_version ?colo_name ?id ?is_pending_reconnect
       ?opened_at ?origin_ip ?uuid () =
@@ -112,7 +116,9 @@ module Status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tunnel_type = struct
@@ -147,7 +153,10 @@ module Tunnel_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tunnel_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tunnel_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Cfd_tunnel = struct
@@ -168,82 +177,84 @@ module Cfd_tunnel = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cfd_tunnel"
-      (fun
-        account_tag
-        config_src
-        connections
-        conns_active_at
-        conns_inactive_at
-        created_at
-        deleted_at
-        id
-        metadata
-        name
-        remote_config
-        status
-        tun_type
-      ->
-        {
-          account_tag;
-          config_src;
-          connections;
-          conns_active_at;
-          conns_inactive_at;
-          created_at;
-          deleted_at;
-          id;
-          metadata;
-          name;
-          remote_config;
-          status;
-          tun_type;
-        })
-    |> Jsont.Object.mem "account_tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_tag)
-    |> Jsont.Object.mem "config_src" (Jsont.option Config_src.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config_src)
-    |> Jsont.Object.mem "connections"
-         (Jsont.option (Jsont.list Schemas_connection.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connections)
-    |> Jsont.Object.mem "conns_active_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conns_active_at)
-    |> Jsont.Object.mem "conns_inactive_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conns_inactive_at)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_at)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "remote_config" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.remote_config)
-    |> Jsont.Object.mem "status" (Jsont.option Status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "tun_type" (Jsont.option Tunnel_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tun_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cfd_tunnel"
+           (fun
+             account_tag
+             config_src
+             connections
+             conns_active_at
+             conns_inactive_at
+             created_at
+             deleted_at
+             id
+             metadata
+             name
+             remote_config
+             status
+             tun_type
+           ->
+             {
+               account_tag;
+               config_src;
+               connections;
+               conns_active_at;
+               conns_inactive_at;
+               created_at;
+               deleted_at;
+               id;
+               metadata;
+               name;
+               remote_config;
+               status;
+               tun_type;
+             })
+        |> Jsont.Object.mem "account_tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_tag)
+        |> Jsont.Object.mem "config_src" (Jsont.option Config_src.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config_src)
+        |> Jsont.Object.mem "connections"
+             (Jsont.option (Jsont.list Schemas_connection.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connections)
+        |> Jsont.Object.mem "conns_active_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.conns_active_at)
+        |> Jsont.Object.mem "conns_inactive_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.conns_inactive_at)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "deleted_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_at)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "remote_config" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.remote_config)
+        |> Jsont.Object.mem "status" (Jsont.option Status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "tun_type" (Jsont.option Tunnel_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tun_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account_tag ?config_src ?connections ?conns_active_at
       ?conns_inactive_at ?created_at ?deleted_at ?id ?metadata ?name
@@ -273,17 +284,20 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun config_src name tunnel_secret ->
-        { config_src; name; tunnel_secret })
-    |> Jsont.Object.mem "config_src" (Jsont.option Config_src.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config_src)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "tunnel_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tunnel_secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun config_src name tunnel_secret ->
+             { config_src; name; tunnel_secret })
+        |> Jsont.Object.mem "config_src" (Jsont.option Config_src.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config_src)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tunnel_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tunnel_secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config_src ~name ?tunnel_secret () =
     { config_src; name; tunnel_secret }
@@ -293,15 +307,17 @@ module Edit_body = struct
   type t = { name : string option; tunnel_secret : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun name tunnel_secret ->
-        { name; tunnel_secret })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "tunnel_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tunnel_secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun name tunnel_secret ->
+             { name; tunnel_secret })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tunnel_secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tunnel_secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?tunnel_secret () = { name; tunnel_secret }
 end
@@ -322,72 +338,74 @@ module Warp_connector_tunnel = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Warp_connector_tunnel"
-      (fun
-        account_tag
-        connections
-        conns_active_at
-        conns_inactive_at
-        created_at
-        deleted_at
-        id
-        metadata
-        name
-        status
-        tun_type
-      ->
-        {
-          account_tag;
-          connections;
-          conns_active_at;
-          conns_inactive_at;
-          created_at;
-          deleted_at;
-          id;
-          metadata;
-          name;
-          status;
-          tun_type;
-        })
-    |> Jsont.Object.mem "account_tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_tag)
-    |> Jsont.Object.mem "connections"
-         (Jsont.option (Jsont.list Schemas_connection.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.connections)
-    |> Jsont.Object.mem "conns_active_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conns_active_at)
-    |> Jsont.Object.mem "conns_inactive_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conns_inactive_at)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_at)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "status" (Jsont.option Status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "tun_type" (Jsont.option Tunnel_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tun_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Warp_connector_tunnel"
+           (fun
+             account_tag
+             connections
+             conns_active_at
+             conns_inactive_at
+             created_at
+             deleted_at
+             id
+             metadata
+             name
+             status
+             tun_type
+           ->
+             {
+               account_tag;
+               connections;
+               conns_active_at;
+               conns_inactive_at;
+               created_at;
+               deleted_at;
+               id;
+               metadata;
+               name;
+               status;
+               tun_type;
+             })
+        |> Jsont.Object.mem "account_tag" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_tag)
+        |> Jsont.Object.mem "connections"
+             (Jsont.option (Jsont.list Schemas_connection.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.connections)
+        |> Jsont.Object.mem "conns_active_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.conns_active_at)
+        |> Jsont.Object.mem "conns_inactive_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.conns_inactive_at)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "deleted_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_at)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "status" (Jsont.option Status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "tun_type" (Jsont.option Tunnel_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tun_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account_tag ?connections ?conns_active_at ?conns_inactive_at
       ?created_at ?deleted_at ?id ?metadata ?name ?status ?tun_type () =
@@ -413,57 +431,60 @@ module List_all_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "account_tag";
-                   "config_src";
-                   "connections";
-                   "conns_active_at";
-                   "conns_inactive_at";
-                   "created_at";
-                   "deleted_at";
-                   "id";
-                   "metadata";
-                   "name";
-                   "remote_config";
-                   "status";
-                   "tun_type";
-                 ],
-                 [] ))
-            Cfd_tunnel.jsont
-            (fun x -> Cfd_tunnel x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "account_tag";
-                   "connections";
-                   "conns_active_at";
-                   "conns_inactive_at";
-                   "created_at";
-                   "deleted_at";
-                   "id";
-                   "metadata";
-                   "name";
-                   "status";
-                   "tun_type";
-                 ],
-                 [] ))
-            Warp_connector_tunnel.jsont
-            (fun x -> Warp_connector_tunnel x);
-        ]
-    in
-    let enc = function
-      | Cfd_tunnel x -> Cloudflare_runtime.Untagged.encode Cfd_tunnel.jsont x
-      | Warp_connector_tunnel x ->
-          Cloudflare_runtime.Untagged.encode Warp_connector_tunnel.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_all_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "account_tag";
+                        "config_src";
+                        "connections";
+                        "conns_active_at";
+                        "conns_inactive_at";
+                        "created_at";
+                        "deleted_at";
+                        "id";
+                        "metadata";
+                        "name";
+                        "remote_config";
+                        "status";
+                        "tun_type";
+                      ],
+                      [] ))
+                 Cfd_tunnel.jsont
+                 (fun x -> Cfd_tunnel x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "account_tag";
+                        "connections";
+                        "conns_active_at";
+                        "conns_inactive_at";
+                        "created_at";
+                        "deleted_at";
+                        "id";
+                        "metadata";
+                        "name";
+                        "status";
+                        "tun_type";
+                      ],
+                      [] ))
+                 Warp_connector_tunnel.jsont
+                 (fun x -> Warp_connector_tunnel x);
+             ]
+         in
+         let enc = function
+           | Cfd_tunnel x ->
+               Cloudflare_runtime.Untagged.encode Cfd_tunnel.jsont x
+           | Warp_connector_tunnel x ->
+               Cloudflare_runtime.Untagged.encode Warp_connector_tunnel.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_all_item" ~dec ~enc Jsont.json))
 end
 
 let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at

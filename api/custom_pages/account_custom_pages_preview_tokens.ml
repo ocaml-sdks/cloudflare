@@ -6,15 +6,18 @@ module Preview_request = struct
   type t = { act : string; target : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preview_request" (fun act target url ->
-        { act; target; url })
-    |> Jsont.Object.mem "act" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.act)
-    |> Jsont.Object.mem "target" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preview_request" (fun act target url ->
+             { act; target; url })
+        |> Jsont.Object.mem "act" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.act)
+        |> Jsont.Object.mem "target"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~act ~target ~url () = { act; target; url }
 end
@@ -23,10 +26,13 @@ module Preview_token = struct
   type t = { cep_jwt : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preview_token" (fun cep_jwt -> { cep_jwt })
-    |> Jsont.Object.mem "cep_jwt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cep_jwt)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preview_token" (fun cep_jwt -> { cep_jwt })
+        |> Jsont.Object.mem "cep_jwt"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cep_jwt)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cep_jwt () = { cep_jwt }
 end
@@ -45,8 +51,10 @@ module Create_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let create ~account_or_zone ~account_or_zone_id ~body () =

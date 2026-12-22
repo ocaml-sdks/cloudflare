@@ -6,12 +6,14 @@ module Destination_exists_delete_body = struct
   type t = { destination_conf : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Destination_exists_delete_body"
-      (fun destination_conf -> { destination_conf })
-    |> Jsont.Object.mem "destination_conf"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.destination_conf)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Destination_exists_delete_body"
+           (fun destination_conf -> { destination_conf })
+        |> Jsont.Object.mem "destination_conf"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.destination_conf)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~destination_conf () = { destination_conf }
 end
@@ -20,12 +22,14 @@ module Destination_exists_delete_result = struct
   type t = { exists : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Destination_exists_delete_result" (fun exists ->
-        { exists })
-    |> Jsont.Object.mem "exists" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exists)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Destination_exists_delete_result"
+           (fun exists -> { exists })
+        |> Jsont.Object.mem "exists" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exists)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?exists () = { exists }
 end
@@ -44,8 +48,10 @@ module Destination_exists_delete_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Destination_exists_delete_account_or_zone" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Destination_exists_delete_account_or_zone"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let destination_exists_delete ~account_or_zone ~account_or_zone_id ~body () =

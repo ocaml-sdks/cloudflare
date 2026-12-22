@@ -6,10 +6,13 @@ module Settings = struct
   type t = { default_asn : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Settings" (fun default_asn -> { default_asn })
-    |> Jsont.Object.mem "default_asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.default_asn)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Settings" (fun default_asn -> { default_asn })
+        |> Jsont.Object.mem "default_asn"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.default_asn)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~default_asn () = { default_asn }
 end
@@ -18,12 +21,15 @@ module Settings_request = struct
   type t = { default_asn : int option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Settings_request" (fun default_asn ->
-        { default_asn })
-    |> Jsont.Object.mem "default_asn" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_asn)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Settings_request" (fun default_asn ->
+             { default_asn })
+        |> Jsont.Object.mem "default_asn"
+             (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_asn)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_asn () =
     { default_asn = Stdlib.Option.map Stdlib.Option.some default_asn }

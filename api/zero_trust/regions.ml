@@ -6,11 +6,14 @@ module Account_region = struct
   type t = { region_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Account_region" (fun region_key -> { region_key })
-    |> Jsont.Object.mem "region_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.region_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Account_region" (fun region_key ->
+             { region_key })
+        |> Jsont.Object.mem "region_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~region_key () = { region_key }
 end

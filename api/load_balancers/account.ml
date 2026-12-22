@@ -6,12 +6,14 @@ module Adaptive_routing = struct
   type t = { failover_across_pools : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Adaptive_routing" (fun failover_across_pools ->
-        { failover_across_pools })
-    |> Jsont.Object.mem "failover_across_pools" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failover_across_pools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Adaptive_routing" (fun failover_across_pools ->
+             { failover_across_pools })
+        |> Jsont.Object.mem "failover_across_pools" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failover_across_pools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?failover_across_pools () = { failover_across_pools }
 end
@@ -30,8 +32,10 @@ module Location_strategy_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Location_strategy_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Location_strategy_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Location_strategy_prefer_ecs = struct
@@ -52,8 +56,10 @@ module Location_strategy_prefer_ecs = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Location_strategy_prefer_ecs" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Location_strategy_prefer_ecs" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Location_strategy = struct
@@ -63,16 +69,18 @@ module Location_strategy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Location_strategy" (fun mode prefer_ecs ->
-        { mode; prefer_ecs })
-    |> Jsont.Object.mem "mode" (Jsont.option Location_strategy_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "prefer_ecs"
-         (Jsont.option Location_strategy_prefer_ecs.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prefer_ecs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Location_strategy" (fun mode prefer_ecs ->
+             { mode; prefer_ecs })
+        |> Jsont.Object.mem "mode" (Jsont.option Location_strategy_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "prefer_ecs"
+             (Jsont.option Location_strategy_prefer_ecs.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prefer_ecs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode ?prefer_ecs () = { mode; prefer_ecs }
 end
@@ -86,22 +94,24 @@ module Fixed_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Fixed_response"
-      (fun content_type location message_body status_code ->
-        { content_type; location; message_body; status_code })
-    |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "message_body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message_body)
-    |> Jsont.Object.mem "status_code" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Fixed_response"
+           (fun content_type location message_body status_code ->
+             { content_type; location; message_body; status_code })
+        |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "message_body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message_body)
+        |> Jsont.Object.mem "status_code" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content_type ?location ?message_body ?status_code () =
     { content_type; location; message_body; status_code }
@@ -115,21 +125,23 @@ module Topology_match = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Topology_match" (fun countries pops regions ->
-        { countries; pops; regions })
-    |> Jsont.Object.mem "countries"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.countries)
-    |> Jsont.Object.mem "pops"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pops)
-    |> Jsont.Object.mem "regions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.regions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Topology_match" (fun countries pops regions ->
+             { countries; pops; regions })
+        |> Jsont.Object.mem "countries"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.countries)
+        |> Jsont.Object.mem "pops"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pops)
+        |> Jsont.Object.mem "regions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.regions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?countries ?pops ?regions () = { countries; pops; regions }
 end
@@ -138,15 +150,17 @@ module Match = struct
   type t = { default : bool option; topology : Topology_match.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Match" (fun default topology ->
-        { default; topology })
-    |> Jsont.Object.mem "default" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "topology" (Jsont.option Topology_match.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.topology)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Match" (fun default topology ->
+             { default; topology })
+        |> Jsont.Object.mem "default" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "topology" (Jsont.option Topology_match.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.topology)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default ?topology () = { default; topology }
 end
@@ -186,7 +200,10 @@ module Steering_policy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Steering_policy" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Steering_policy" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Pool_set_overrides = struct
@@ -199,34 +216,42 @@ module Pool_set_overrides = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pool_set_overrides"
-      (fun
-        fallback_pool pool_default_weight pool_weights pools steering_policy ->
-        {
-          fallback_pool;
-          pool_default_weight;
-          pool_weights;
-          pools;
-          steering_policy;
-        })
-    |> Jsont.Object.mem "fallback_pool" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fallback_pool)
-    |> Jsont.Object.mem "pool_default_weight" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool_default_weight)
-    |> Jsont.Object.mem "pool_weights"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.number))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool_weights)
-    |> Jsont.Object.mem "pools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pools)
-    |> Jsont.Object.mem "steering_policy" (Jsont.option Steering_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.steering_policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pool_set_overrides"
+           (fun
+             fallback_pool
+             pool_default_weight
+             pool_weights
+             pools
+             steering_policy
+           ->
+             {
+               fallback_pool;
+               pool_default_weight;
+               pool_weights;
+               pools;
+               steering_policy;
+             })
+        |> Jsont.Object.mem "fallback_pool" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fallback_pool)
+        |> Jsont.Object.mem "pool_default_weight" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool_default_weight)
+        |> Jsont.Object.mem "pool_weights"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.number))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool_weights)
+        |> Jsont.Object.mem "pools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pools)
+        |> Jsont.Object.mem "steering_policy"
+             (Jsont.option Steering_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.steering_policy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fallback_pool ?pool_default_weight ?pool_weights ?pools
       ?steering_policy () =
@@ -243,25 +268,27 @@ module Pool_set = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pool_set"
-      (fun disabled fixed_response match_ name overrides ->
-        { disabled; fixed_response; match_; name; overrides })
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "fixed_response" (Jsont.option Fixed_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fixed_response)
-    |> Jsont.Object.mem "match" (Jsont.option Match.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "overrides" (Jsont.option Pool_set_overrides.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.overrides)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pool_set"
+           (fun disabled fixed_response match_ name overrides ->
+             { disabled; fixed_response; match_; name; overrides })
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "fixed_response" (Jsont.option Fixed_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fixed_response)
+        |> Jsont.Object.mem "match" (Jsont.option Match.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "overrides" (Jsont.option Pool_set_overrides.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overrides)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disabled ?fixed_response ?match_ ?name ?overrides () =
     { disabled; fixed_response; match_; name; overrides }
@@ -274,16 +301,18 @@ module Random_steering = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Random_steering" (fun default_weight pool_weights ->
-        { default_weight; pool_weights })
-    |> Jsont.Object.mem "default_weight" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_weight)
-    |> Jsont.Object.mem "pool_weights"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.number))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool_weights)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Random_steering"
+           (fun default_weight pool_weights -> { default_weight; pool_weights })
+        |> Jsont.Object.mem "default_weight" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_weight)
+        |> Jsont.Object.mem "pool_weights"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.number))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool_weights)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_weight ?pool_weights () = { default_weight; pool_weights }
 end
@@ -295,16 +324,18 @@ module Rule_overrides_random_steering = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_overrides_random_steering"
-      (fun default_weight pool_weights -> { default_weight; pool_weights })
-    |> Jsont.Object.mem "default_weight" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_weight)
-    |> Jsont.Object.mem "pool_weights"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.number))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool_weights)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_overrides_random_steering"
+           (fun default_weight pool_weights -> { default_weight; pool_weights })
+        |> Jsont.Object.mem "default_weight" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_weight)
+        |> Jsont.Object.mem "pool_weights"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.number))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool_weights)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_weight ?pool_weights () = { default_weight; pool_weights }
 end
@@ -327,8 +358,10 @@ module Session_affinity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Session_affinity" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Session_affinity" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Session_affinity_attributes_samesite = struct
@@ -349,8 +382,10 @@ module Session_affinity_attributes_samesite = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Session_affinity_attributes_samesite" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Session_affinity_attributes_samesite" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Session_affinity_attributes_secure = struct
@@ -369,8 +404,10 @@ module Session_affinity_attributes_secure = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Session_affinity_attributes_secure" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Session_affinity_attributes_secure" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Session_affinity_attributes_zero_downtime_failover = struct
@@ -389,8 +426,10 @@ module Session_affinity_attributes_zero_downtime_failover = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Session_affinity_attributes_zero_downtime_failover"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Session_affinity_attributes_zero_downtime_failover"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Session_affinity_attributes = struct
@@ -405,46 +444,49 @@ module Session_affinity_attributes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Session_affinity_attributes"
-      (fun
-        drain_duration
-        headers
-        require_all_headers
-        samesite
-        secure
-        zero_downtime_failover
-      ->
-        {
-          drain_duration;
-          headers;
-          require_all_headers;
-          samesite;
-          secure;
-          zero_downtime_failover;
-        })
-    |> Jsont.Object.mem "drain_duration" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.drain_duration)
-    |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "require_all_headers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_all_headers)
-    |> Jsont.Object.mem "samesite"
-         (Jsont.option Session_affinity_attributes_samesite.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.samesite)
-    |> Jsont.Object.mem "secure"
-         (Jsont.option Session_affinity_attributes_secure.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secure)
-    |> Jsont.Object.mem "zero_downtime_failover"
-         (Jsont.option Session_affinity_attributes_zero_downtime_failover.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zero_downtime_failover)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Session_affinity_attributes"
+           (fun
+             drain_duration
+             headers
+             require_all_headers
+             samesite
+             secure
+             zero_downtime_failover
+           ->
+             {
+               drain_duration;
+               headers;
+               require_all_headers;
+               samesite;
+               secure;
+               zero_downtime_failover;
+             })
+        |> Jsont.Object.mem "drain_duration" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.drain_duration)
+        |> Jsont.Object.mem "headers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.mem "require_all_headers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_all_headers)
+        |> Jsont.Object.mem "samesite"
+             (Jsont.option Session_affinity_attributes_samesite.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.samesite)
+        |> Jsont.Object.mem "secure"
+             (Jsont.option Session_affinity_attributes_secure.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secure)
+        |> Jsont.Object.mem "zero_downtime_failover"
+             (Jsont.option
+                Session_affinity_attributes_zero_downtime_failover.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zero_downtime_failover)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?drain_duration ?headers ?require_all_headers ?samesite ?secure
       ?zero_downtime_failover () =
@@ -479,101 +521,109 @@ module Rule_overrides = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_overrides"
-      (fun
-        adaptive_routing
-        country_pools
-        default_pools
-        fallback_pool
-        location_strategy
-        pool_default_weight
-        pool_weights
-        pools
-        pop_pools
-        random_steering
-        region_pools
-        session_affinity
-        session_affinity_attributes
-        session_affinity_ttl
-        steering_policy
-        ttl
-      ->
-        {
-          adaptive_routing;
-          country_pools;
-          default_pools;
-          fallback_pool;
-          location_strategy;
-          pool_default_weight;
-          pool_weights;
-          pools;
-          pop_pools;
-          random_steering;
-          region_pools;
-          session_affinity;
-          session_affinity_attributes;
-          session_affinity_ttl;
-          steering_policy;
-          ttl;
-        })
-    |> Jsont.Object.mem "adaptive_routing" (Jsont.option Adaptive_routing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.adaptive_routing)
-    |> Jsont.Object.mem "country_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country_pools)
-    |> Jsont.Object.mem "default_pools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_pools)
-    |> Jsont.Object.mem "fallback_pool" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fallback_pool)
-    |> Jsont.Object.mem "location_strategy"
-         (Jsont.option Location_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location_strategy)
-    |> Jsont.Object.mem "pool_default_weight" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool_default_weight)
-    |> Jsont.Object.mem "pool_weights"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.number))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool_weights)
-    |> Jsont.Object.mem "pools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pools)
-    |> Jsont.Object.mem "pop_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pop_pools)
-    |> Jsont.Object.mem "random_steering"
-         (Jsont.option Rule_overrides_random_steering.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.random_steering)
-    |> Jsont.Object.mem "region_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region_pools)
-    |> Jsont.Object.mem "session_affinity" (Jsont.option Session_affinity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity)
-    |> Jsont.Object.mem "session_affinity_attributes"
-         (Jsont.option Session_affinity_attributes.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity_attributes)
-    |> Jsont.Object.mem "session_affinity_ttl" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity_ttl)
-    |> Jsont.Object.mem "steering_policy" (Jsont.option Steering_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.steering_policy)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule_overrides"
+           (fun
+             adaptive_routing
+             country_pools
+             default_pools
+             fallback_pool
+             location_strategy
+             pool_default_weight
+             pool_weights
+             pools
+             pop_pools
+             random_steering
+             region_pools
+             session_affinity
+             session_affinity_attributes
+             session_affinity_ttl
+             steering_policy
+             ttl
+           ->
+             {
+               adaptive_routing;
+               country_pools;
+               default_pools;
+               fallback_pool;
+               location_strategy;
+               pool_default_weight;
+               pool_weights;
+               pools;
+               pop_pools;
+               random_steering;
+               region_pools;
+               session_affinity;
+               session_affinity_attributes;
+               session_affinity_ttl;
+               steering_policy;
+               ttl;
+             })
+        |> Jsont.Object.mem "adaptive_routing"
+             (Jsont.option Adaptive_routing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.adaptive_routing)
+        |> Jsont.Object.mem "country_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country_pools)
+        |> Jsont.Object.mem "default_pools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_pools)
+        |> Jsont.Object.mem "fallback_pool" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fallback_pool)
+        |> Jsont.Object.mem "location_strategy"
+             (Jsont.option Location_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location_strategy)
+        |> Jsont.Object.mem "pool_default_weight" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool_default_weight)
+        |> Jsont.Object.mem "pool_weights"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.number))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool_weights)
+        |> Jsont.Object.mem "pools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pools)
+        |> Jsont.Object.mem "pop_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pop_pools)
+        |> Jsont.Object.mem "random_steering"
+             (Jsont.option Rule_overrides_random_steering.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.random_steering)
+        |> Jsont.Object.mem "region_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region_pools)
+        |> Jsont.Object.mem "session_affinity"
+             (Jsont.option Session_affinity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity)
+        |> Jsont.Object.mem "session_affinity_attributes"
+             (Jsont.option Session_affinity_attributes.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity_attributes)
+        |> Jsont.Object.mem "session_affinity_ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity_ttl)
+        |> Jsont.Object.mem "steering_policy"
+             (Jsont.option Steering_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.steering_policy)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?adaptive_routing ?country_pools ?default_pools ?fallback_pool
       ?location_strategy ?pool_default_weight ?pool_weights ?pools ?pop_pools
@@ -612,40 +662,49 @@ module Rules_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rules_item"
-      (fun
-        condition disabled fixed_response name overrides priority terminates ->
-        {
-          condition;
-          disabled;
-          fixed_response;
-          name;
-          overrides;
-          priority;
-          terminates;
-        })
-    |> Jsont.Object.mem "condition" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "fixed_response" (Jsont.option Fixed_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fixed_response)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "overrides" (Jsont.option Rule_overrides.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.overrides)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "terminates" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.terminates)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rules_item"
+           (fun
+             condition
+             disabled
+             fixed_response
+             name
+             overrides
+             priority
+             terminates
+           ->
+             {
+               condition;
+               disabled;
+               fixed_response;
+               name;
+               overrides;
+               priority;
+               terminates;
+             })
+        |> Jsont.Object.mem "condition" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "fixed_response" (Jsont.option Fixed_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fixed_response)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "overrides" (Jsont.option Rule_overrides.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overrides)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "terminates" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.terminates)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?condition ?disabled ?fixed_response ?name ?overrides ?priority
       ?terminates () =
@@ -689,143 +748,152 @@ module Load_balancer = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Load_balancer"
-      (fun
-        adaptive_routing
-        country_pools
-        created_on
-        default_pools
-        description
-        enabled
-        fallback_pool
-        id
-        location_strategy
-        modified_on
-        name
-        networks
-        pool_sets
-        pop_pools
-        proxied
-        random_steering
-        region_pools
-        rules
-        session_affinity
-        session_affinity_attributes
-        session_affinity_ttl
-        steering_policy
-        ttl
-        zone_name
-      ->
-        {
-          adaptive_routing;
-          country_pools;
-          created_on;
-          default_pools;
-          description;
-          enabled;
-          fallback_pool;
-          id;
-          location_strategy;
-          modified_on;
-          name;
-          networks;
-          pool_sets;
-          pop_pools;
-          proxied;
-          random_steering;
-          region_pools;
-          rules;
-          session_affinity;
-          session_affinity_attributes;
-          session_affinity_ttl;
-          steering_policy;
-          ttl;
-          zone_name;
-        })
-    |> Jsont.Object.mem "adaptive_routing" (Jsont.option Adaptive_routing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.adaptive_routing)
-    |> Jsont.Object.mem "country_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country_pools)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "default_pools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_pools)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "fallback_pool" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fallback_pool)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "location_strategy"
-         (Jsont.option Location_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location_strategy)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.mem "pool_sets"
-         (Jsont.option (Jsont.list Pool_set.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool_sets)
-    |> Jsont.Object.mem "pop_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pop_pools)
-    |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.proxied)
-    |> Jsont.Object.mem "random_steering" (Jsont.option Random_steering.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.random_steering)
-    |> Jsont.Object.mem "region_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region_pools)
-    |> Jsont.Object.mem "rules"
-         (Jsont.option (Jsont.list Rules_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.mem "session_affinity" (Jsont.option Session_affinity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity)
-    |> Jsont.Object.mem "session_affinity_attributes"
-         (Jsont.option Session_affinity_attributes.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity_attributes)
-    |> Jsont.Object.mem "session_affinity_ttl" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity_ttl)
-    |> Jsont.Object.mem "steering_policy" (Jsont.option Steering_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.steering_policy)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.mem "zone_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zone_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Load_balancer"
+           (fun
+             adaptive_routing
+             country_pools
+             created_on
+             default_pools
+             description
+             enabled
+             fallback_pool
+             id
+             location_strategy
+             modified_on
+             name
+             networks
+             pool_sets
+             pop_pools
+             proxied
+             random_steering
+             region_pools
+             rules
+             session_affinity
+             session_affinity_attributes
+             session_affinity_ttl
+             steering_policy
+             ttl
+             zone_name
+           ->
+             {
+               adaptive_routing;
+               country_pools;
+               created_on;
+               default_pools;
+               description;
+               enabled;
+               fallback_pool;
+               id;
+               location_strategy;
+               modified_on;
+               name;
+               networks;
+               pool_sets;
+               pop_pools;
+               proxied;
+               random_steering;
+               region_pools;
+               rules;
+               session_affinity;
+               session_affinity_attributes;
+               session_affinity_ttl;
+               steering_policy;
+               ttl;
+               zone_name;
+             })
+        |> Jsont.Object.mem "adaptive_routing"
+             (Jsont.option Adaptive_routing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.adaptive_routing)
+        |> Jsont.Object.mem "country_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country_pools)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "default_pools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_pools)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "fallback_pool" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fallback_pool)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "location_strategy"
+             (Jsont.option Location_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location_strategy)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "pool_sets"
+             (Jsont.option (Jsont.list Pool_set.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool_sets)
+        |> Jsont.Object.mem "pop_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pop_pools)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "random_steering"
+             (Jsont.option Random_steering.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.random_steering)
+        |> Jsont.Object.mem "region_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region_pools)
+        |> Jsont.Object.mem "rules"
+             (Jsont.option (Jsont.list Rules_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.mem "session_affinity"
+             (Jsont.option Session_affinity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity)
+        |> Jsont.Object.mem "session_affinity_attributes"
+             (Jsont.option Session_affinity_attributes.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity_attributes)
+        |> Jsont.Object.mem "session_affinity_ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity_ttl)
+        |> Jsont.Object.mem "steering_policy"
+             (Jsont.option Steering_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.steering_policy)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "zone_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zone_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?adaptive_routing ?country_pools ?created_on ?default_pools
       ?description ?enabled ?fallback_pool ?id ?location_strategy ?modified_on
@@ -874,7 +942,10 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body = struct
@@ -902,120 +973,129 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        adaptive_routing
-        country_pools
-        default_pools
-        description
-        enabled
-        fallback_pool
-        location_strategy
-        name
-        networks
-        pool_sets
-        pop_pools
-        proxied
-        random_steering
-        region_pools
-        rules
-        session_affinity
-        session_affinity_attributes
-        session_affinity_ttl
-        steering_policy
-        ttl
-      ->
-        {
-          adaptive_routing;
-          country_pools;
-          default_pools;
-          description;
-          enabled;
-          fallback_pool;
-          location_strategy;
-          name;
-          networks;
-          pool_sets;
-          pop_pools;
-          proxied;
-          random_steering;
-          region_pools;
-          rules;
-          session_affinity;
-          session_affinity_attributes;
-          session_affinity_ttl;
-          steering_policy;
-          ttl;
-        })
-    |> Jsont.Object.mem "adaptive_routing" (Jsont.option Adaptive_routing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.adaptive_routing)
-    |> Jsont.Object.mem "country_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country_pools)
-    |> Jsont.Object.mem "default_pools"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.default_pools)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "fallback_pool"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.fallback_pool)
-    |> Jsont.Object.mem "location_strategy"
-         (Jsont.option Location_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location_strategy)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.mem "pool_sets"
-         (Jsont.option (Jsont.list Pool_set.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool_sets)
-    |> Jsont.Object.mem "pop_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pop_pools)
-    |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.proxied)
-    |> Jsont.Object.mem "random_steering" (Jsont.option Random_steering.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.random_steering)
-    |> Jsont.Object.mem "region_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region_pools)
-    |> Jsont.Object.mem "rules"
-         (Jsont.option (Jsont.list Rules_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.mem "session_affinity" (Jsont.option Session_affinity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity)
-    |> Jsont.Object.mem "session_affinity_attributes"
-         (Jsont.option Session_affinity_attributes.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity_attributes)
-    |> Jsont.Object.mem "session_affinity_ttl" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity_ttl)
-    |> Jsont.Object.mem "steering_policy" (Jsont.option Steering_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.steering_policy)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             adaptive_routing
+             country_pools
+             default_pools
+             description
+             enabled
+             fallback_pool
+             location_strategy
+             name
+             networks
+             pool_sets
+             pop_pools
+             proxied
+             random_steering
+             region_pools
+             rules
+             session_affinity
+             session_affinity_attributes
+             session_affinity_ttl
+             steering_policy
+             ttl
+           ->
+             {
+               adaptive_routing;
+               country_pools;
+               default_pools;
+               description;
+               enabled;
+               fallback_pool;
+               location_strategy;
+               name;
+               networks;
+               pool_sets;
+               pop_pools;
+               proxied;
+               random_steering;
+               region_pools;
+               rules;
+               session_affinity;
+               session_affinity_attributes;
+               session_affinity_ttl;
+               steering_policy;
+               ttl;
+             })
+        |> Jsont.Object.mem "adaptive_routing"
+             (Jsont.option Adaptive_routing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.adaptive_routing)
+        |> Jsont.Object.mem "country_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country_pools)
+        |> Jsont.Object.mem "default_pools"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.default_pools)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "fallback_pool"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.fallback_pool)
+        |> Jsont.Object.mem "location_strategy"
+             (Jsont.option Location_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location_strategy)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "pool_sets"
+             (Jsont.option (Jsont.list Pool_set.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool_sets)
+        |> Jsont.Object.mem "pop_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pop_pools)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "random_steering"
+             (Jsont.option Random_steering.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.random_steering)
+        |> Jsont.Object.mem "region_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region_pools)
+        |> Jsont.Object.mem "rules"
+             (Jsont.option (Jsont.list Rules_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.mem "session_affinity"
+             (Jsont.option Session_affinity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity)
+        |> Jsont.Object.mem "session_affinity_attributes"
+             (Jsont.option Session_affinity_attributes.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity_attributes)
+        |> Jsont.Object.mem "session_affinity_ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity_ttl)
+        |> Jsont.Object.mem "steering_policy"
+             (Jsont.option Steering_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.steering_policy)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?adaptive_routing ?country_pools ~default_pools ?description ?enabled
       ~fallback_pool ?location_strategy ~name ?networks ?pool_sets ?pop_pools
@@ -1073,121 +1153,130 @@ module Load_balancer_editable = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Load_balancer_editable"
-      (fun
-        adaptive_routing
-        country_pools
-        default_pools
-        description
-        enabled
-        fallback_pool
-        location_strategy
-        name
-        networks
-        pool_sets
-        pop_pools
-        proxied
-        random_steering
-        region_pools
-        rules
-        session_affinity
-        session_affinity_attributes
-        session_affinity_ttl
-        steering_policy
-        ttl
-      ->
-        {
-          adaptive_routing;
-          country_pools;
-          default_pools;
-          description;
-          enabled;
-          fallback_pool;
-          location_strategy;
-          name;
-          networks;
-          pool_sets;
-          pop_pools;
-          proxied;
-          random_steering;
-          region_pools;
-          rules;
-          session_affinity;
-          session_affinity_attributes;
-          session_affinity_ttl;
-          steering_policy;
-          ttl;
-        })
-    |> Jsont.Object.mem "adaptive_routing" (Jsont.option Adaptive_routing.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.adaptive_routing)
-    |> Jsont.Object.mem "country_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country_pools)
-    |> Jsont.Object.mem "default_pools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_pools)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "fallback_pool" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fallback_pool)
-    |> Jsont.Object.mem "location_strategy"
-         (Jsont.option Location_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location_strategy)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.mem "pool_sets"
-         (Jsont.option (Jsont.list Pool_set.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool_sets)
-    |> Jsont.Object.mem "pop_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pop_pools)
-    |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.proxied)
-    |> Jsont.Object.mem "random_steering" (Jsont.option Random_steering.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.random_steering)
-    |> Jsont.Object.mem "region_pools"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region_pools)
-    |> Jsont.Object.mem "rules"
-         (Jsont.option (Jsont.list Rules_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.mem "session_affinity" (Jsont.option Session_affinity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity)
-    |> Jsont.Object.mem "session_affinity_attributes"
-         (Jsont.option Session_affinity_attributes.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity_attributes)
-    |> Jsont.Object.mem "session_affinity_ttl" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_affinity_ttl)
-    |> Jsont.Object.mem "steering_policy" (Jsont.option Steering_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.steering_policy)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Load_balancer_editable"
+           (fun
+             adaptive_routing
+             country_pools
+             default_pools
+             description
+             enabled
+             fallback_pool
+             location_strategy
+             name
+             networks
+             pool_sets
+             pop_pools
+             proxied
+             random_steering
+             region_pools
+             rules
+             session_affinity
+             session_affinity_attributes
+             session_affinity_ttl
+             steering_policy
+             ttl
+           ->
+             {
+               adaptive_routing;
+               country_pools;
+               default_pools;
+               description;
+               enabled;
+               fallback_pool;
+               location_strategy;
+               name;
+               networks;
+               pool_sets;
+               pop_pools;
+               proxied;
+               random_steering;
+               region_pools;
+               rules;
+               session_affinity;
+               session_affinity_attributes;
+               session_affinity_ttl;
+               steering_policy;
+               ttl;
+             })
+        |> Jsont.Object.mem "adaptive_routing"
+             (Jsont.option Adaptive_routing.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.adaptive_routing)
+        |> Jsont.Object.mem "country_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country_pools)
+        |> Jsont.Object.mem "default_pools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_pools)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "fallback_pool" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fallback_pool)
+        |> Jsont.Object.mem "location_strategy"
+             (Jsont.option Location_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location_strategy)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "networks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.networks)
+        |> Jsont.Object.mem "pool_sets"
+             (Jsont.option (Jsont.list Pool_set.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool_sets)
+        |> Jsont.Object.mem "pop_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pop_pools)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "random_steering"
+             (Jsont.option Random_steering.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.random_steering)
+        |> Jsont.Object.mem "region_pools"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region_pools)
+        |> Jsont.Object.mem "rules"
+             (Jsont.option (Jsont.list Rules_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.mem "session_affinity"
+             (Jsont.option Session_affinity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity)
+        |> Jsont.Object.mem "session_affinity_attributes"
+             (Jsont.option Session_affinity_attributes.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity_attributes)
+        |> Jsont.Object.mem "session_affinity_ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_affinity_ttl)
+        |> Jsont.Object.mem "steering_policy"
+             (Jsont.option Steering_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.steering_policy)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?adaptive_routing ?country_pools ?default_pools ?description ?enabled
       ?fallback_pool ?location_strategy ?name ?networks ?pool_sets ?pop_pools
@@ -1222,11 +1311,13 @@ module Delete_result = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end

@@ -12,25 +12,28 @@ module List_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item"
-      (fun created_at id updated_at user_id description ->
-        { created_at; id; updated_at; user_id; description })
-    |> Jsont.Object.mem "createdAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updatedAt"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "userId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_item"
+           (fun created_at id updated_at user_id description ->
+             { created_at; id; updated_at; user_id; description })
+        |> Jsont.Object.mem "createdAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "updatedAt"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "userId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~id ?updated_at ~user_id ~description () =
     { created_at; id; updated_at; user_id; description }
@@ -62,7 +65,10 @@ module List_sort_field = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_field" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_field" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_sort_order = struct
@@ -72,7 +78,10 @@ module List_sort_order = struct
   let to_string = function DESC -> "DESC" | ASC -> "ASC" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Zaraz_config_return_analytics = struct
@@ -83,19 +92,21 @@ module Zaraz_config_return_analytics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zaraz_config_return_analytics"
-      (fun default_purpose enabled session_exp_time ->
-        { default_purpose; enabled; session_exp_time })
-    |> Jsont.Object.mem "defaultPurpose" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_purpose)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "sessionExpTime" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_exp_time)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zaraz_config_return_analytics"
+           (fun default_purpose enabled session_exp_time ->
+             { default_purpose; enabled; session_exp_time })
+        |> Jsont.Object.mem "defaultPurpose" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_purpose)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "sessionExpTime" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_exp_time)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_purpose ?enabled ?session_exp_time () =
     { default_purpose; enabled; session_exp_time }
@@ -109,26 +120,28 @@ module Zaraz_config_return_consent_button_text_translations = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Zaraz_config_return_consent_button_text_translations"
-      (fun accept_all confirm_my_choices reject_all ->
-        { accept_all; confirm_my_choices; reject_all })
-    |> Jsont.Object.mem "accept_all"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.accept_all)
-    |> Jsont.Object.mem "confirm_my_choices"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.confirm_my_choices)
-    |> Jsont.Object.mem "reject_all"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.reject_all)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Zaraz_config_return_consent_button_text_translations"
+           (fun accept_all confirm_my_choices reject_all ->
+             { accept_all; confirm_my_choices; reject_all })
+        |> Jsont.Object.mem "accept_all"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.accept_all)
+        |> Jsont.Object.mem "confirm_my_choices"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.confirm_my_choices)
+        |> Jsont.Object.mem "reject_all"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.reject_all)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accept_all ~confirm_my_choices ~reject_all () =
     { accept_all; confirm_my_choices; reject_all }
@@ -138,14 +151,16 @@ module Zaraz_config_return_consent_purposes_value = struct
   type t = { description : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zaraz_config_return_consent_purposes_value"
-      (fun description name -> { description; name })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zaraz_config_return_consent_purposes_value"
+           (fun description name -> { description; name })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~name () = { description; name }
 end
@@ -158,22 +173,24 @@ module Zaraz_config_return_consent_purposes_with_translations_value = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Zaraz_config_return_consent_purposes_with_translations_value"
-      (fun description name order -> { description; name; order })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "order" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.order)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Zaraz_config_return_consent_purposes_with_translations_value"
+           (fun description name order -> { description; name; order })
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "order" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.order)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~name ~order () = { description; name; order }
 end
@@ -206,97 +223,100 @@ module Zaraz_config_return_consent = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zaraz_config_return_consent"
-      (fun
-        button_text_translations
-        company_email
-        company_name
-        company_street_address
-        consent_modal_intro_html
-        consent_modal_intro_html_with_translations
-        cookie_name
-        custom_css
-        custom_intro_disclaimer_dismissed
-        default_language
-        enabled
-        hide_modal
-        purposes
-        purposes_with_translations
-        tcf_compliant
-      ->
-        {
-          button_text_translations;
-          company_email;
-          company_name;
-          company_street_address;
-          consent_modal_intro_html;
-          consent_modal_intro_html_with_translations;
-          cookie_name;
-          custom_css;
-          custom_intro_disclaimer_dismissed;
-          default_language;
-          enabled;
-          hide_modal;
-          purposes;
-          purposes_with_translations;
-          tcf_compliant;
-        })
-    |> Jsont.Object.mem "buttonTextTranslations"
-         (Jsont.option
-            Zaraz_config_return_consent_button_text_translations.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.button_text_translations)
-    |> Jsont.Object.mem "companyEmail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.company_email)
-    |> Jsont.Object.mem "companyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.company_name)
-    |> Jsont.Object.mem "companyStreetAddress" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.company_street_address)
-    |> Jsont.Object.mem "consentModalIntroHTML" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consent_modal_intro_html)
-    |> Jsont.Object.mem "consentModalIntroHTMLWithTranslations"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consent_modal_intro_html_with_translations)
-    |> Jsont.Object.mem "cookieName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cookie_name)
-    |> Jsont.Object.mem "customCSS" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_css)
-    |> Jsont.Object.mem "customIntroDisclaimerDismissed"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_intro_disclaimer_dismissed)
-    |> Jsont.Object.mem "defaultLanguage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_language)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "hideModal" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_modal)
-    |> Jsont.Object.mem "purposes"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Zaraz_config_return_consent_purposes_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.purposes)
-    |> Jsont.Object.mem "purposesWithTranslations"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Zaraz_config_return_consent_purposes_with_translations_value
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.purposes_with_translations)
-    |> Jsont.Object.mem "tcfCompliant" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tcf_compliant)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zaraz_config_return_consent"
+           (fun
+             button_text_translations
+             company_email
+             company_name
+             company_street_address
+             consent_modal_intro_html
+             consent_modal_intro_html_with_translations
+             cookie_name
+             custom_css
+             custom_intro_disclaimer_dismissed
+             default_language
+             enabled
+             hide_modal
+             purposes
+             purposes_with_translations
+             tcf_compliant
+           ->
+             {
+               button_text_translations;
+               company_email;
+               company_name;
+               company_street_address;
+               consent_modal_intro_html;
+               consent_modal_intro_html_with_translations;
+               cookie_name;
+               custom_css;
+               custom_intro_disclaimer_dismissed;
+               default_language;
+               enabled;
+               hide_modal;
+               purposes;
+               purposes_with_translations;
+               tcf_compliant;
+             })
+        |> Jsont.Object.mem "buttonTextTranslations"
+             (Jsont.option
+                Zaraz_config_return_consent_button_text_translations.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.button_text_translations)
+        |> Jsont.Object.mem "companyEmail" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.company_email)
+        |> Jsont.Object.mem "companyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.company_name)
+        |> Jsont.Object.mem "companyStreetAddress" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.company_street_address)
+        |> Jsont.Object.mem "consentModalIntroHTML" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consent_modal_intro_html)
+        |> Jsont.Object.mem "consentModalIntroHTMLWithTranslations"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consent_modal_intro_html_with_translations)
+        |> Jsont.Object.mem "cookieName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cookie_name)
+        |> Jsont.Object.mem "customCSS" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_css)
+        |> Jsont.Object.mem "customIntroDisclaimerDismissed"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.custom_intro_disclaimer_dismissed)
+        |> Jsont.Object.mem "defaultLanguage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_language)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "hideModal" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_modal)
+        |> Jsont.Object.mem "purposes"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Zaraz_config_return_consent_purposes_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.purposes)
+        |> Jsont.Object.mem "purposesWithTranslations"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Zaraz_config_return_consent_purposes_with_translations_value
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.purposes_with_translations)
+        |> Jsont.Object.mem "tcfCompliant" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tcf_compliant)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?button_text_translations ?company_email ?company_name
       ?company_street_address ?consent_modal_intro_html
@@ -326,15 +346,18 @@ module Zaraz_config_return_settings_context_enricher = struct
   type t = { escaped_worker_name : string; worker_tag : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zaraz_config_return_settings_context_enricher"
-      (fun escaped_worker_name worker_tag ->
-        { escaped_worker_name; worker_tag })
-    |> Jsont.Object.mem "escapedWorkerName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.escaped_worker_name)
-    |> Jsont.Object.mem "workerTag" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zaraz_config_return_settings_context_enricher"
+           (fun escaped_worker_name worker_tag ->
+             { escaped_worker_name; worker_tag })
+        |> Jsont.Object.mem "escapedWorkerName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.escaped_worker_name)
+        |> Jsont.Object.mem "workerTag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.worker_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~escaped_worker_name ~worker_tag () =
     { escaped_worker_name; worker_tag }
@@ -360,89 +383,91 @@ module Zaraz_config_return_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zaraz_config_return_settings"
-      (fun
-        auto_inject_script
-        bot_score_threshold
-        context_enricher
-        cookie_domain
-        ecommerce
-        events_api_path
-        hide_external_referer
-        hide_ip_address
-        hide_query_params
-        hide_user_agent
-        init_path
-        inject_iframes
-        mc_root_path
-        script_path
-        track_path
-      ->
-        {
-          auto_inject_script;
-          bot_score_threshold;
-          context_enricher;
-          cookie_domain;
-          ecommerce;
-          events_api_path;
-          hide_external_referer;
-          hide_ip_address;
-          hide_query_params;
-          hide_user_agent;
-          init_path;
-          inject_iframes;
-          mc_root_path;
-          script_path;
-          track_path;
-        })
-    |> Jsont.Object.mem "autoInjectScript"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.auto_inject_script)
-    |> Jsont.Object.mem "botScoreThreshold"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bot_score_threshold)
-    |> Jsont.Object.mem "contextEnricher"
-         (Jsont.option Zaraz_config_return_settings_context_enricher.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context_enricher)
-    |> Jsont.Object.mem "cookieDomain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cookie_domain)
-    |> Jsont.Object.mem "ecommerce" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ecommerce)
-    |> Jsont.Object.mem "eventsApiPath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.events_api_path)
-    |> Jsont.Object.mem "hideExternalReferer" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_external_referer)
-    |> Jsont.Object.mem "hideIPAddress" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_ip_address)
-    |> Jsont.Object.mem "hideQueryParams" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_query_params)
-    |> Jsont.Object.mem "hideUserAgent" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hide_user_agent)
-    |> Jsont.Object.mem "initPath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.init_path)
-    |> Jsont.Object.mem "injectIframes" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inject_iframes)
-    |> Jsont.Object.mem "mcRootPath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mc_root_path)
-    |> Jsont.Object.mem "scriptPath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.script_path)
-    |> Jsont.Object.mem "trackPath" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.track_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zaraz_config_return_settings"
+           (fun
+             auto_inject_script
+             bot_score_threshold
+             context_enricher
+             cookie_domain
+             ecommerce
+             events_api_path
+             hide_external_referer
+             hide_ip_address
+             hide_query_params
+             hide_user_agent
+             init_path
+             inject_iframes
+             mc_root_path
+             script_path
+             track_path
+           ->
+             {
+               auto_inject_script;
+               bot_score_threshold;
+               context_enricher;
+               cookie_domain;
+               ecommerce;
+               events_api_path;
+               hide_external_referer;
+               hide_ip_address;
+               hide_query_params;
+               hide_user_agent;
+               init_path;
+               inject_iframes;
+               mc_root_path;
+               script_path;
+               track_path;
+             })
+        |> Jsont.Object.mem "autoInjectScript"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.auto_inject_script)
+        |> Jsont.Object.mem "botScoreThreshold"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bot_score_threshold)
+        |> Jsont.Object.mem "contextEnricher"
+             (Jsont.option Zaraz_config_return_settings_context_enricher.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context_enricher)
+        |> Jsont.Object.mem "cookieDomain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cookie_domain)
+        |> Jsont.Object.mem "ecommerce" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ecommerce)
+        |> Jsont.Object.mem "eventsApiPath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.events_api_path)
+        |> Jsont.Object.mem "hideExternalReferer" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_external_referer)
+        |> Jsont.Object.mem "hideIPAddress" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_ip_address)
+        |> Jsont.Object.mem "hideQueryParams" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_query_params)
+        |> Jsont.Object.mem "hideUserAgent" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hide_user_agent)
+        |> Jsont.Object.mem "initPath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.init_path)
+        |> Jsont.Object.mem "injectIframes" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inject_iframes)
+        |> Jsont.Object.mem "mcRootPath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mc_root_path)
+        |> Jsont.Object.mem "scriptPath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.script_path)
+        |> Jsont.Object.mem "trackPath" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.track_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~auto_inject_script ?bot_score_threshold ?context_enricher
       ?cookie_domain ?ecommerce ?events_api_path ?hide_external_referer
@@ -508,23 +533,28 @@ module Load_rule_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Load_rule_op" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Load_rule_op" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Load_rule = struct
   type t = { id : string; match_ : string; op : Load_rule_op.t; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Load_rule" (fun id match_ op value ->
-        { id; match_; op; value })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "match" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.match_)
-    |> Jsont.Object.mem "op" Load_rule_op.jsont ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Load_rule" (fun id match_ op value ->
+             { id; match_; op; value })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "match" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.match_)
+        |> Jsont.Object.mem "op" Load_rule_op.jsont ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~match_ ~op ~value () = { id; match_; op; value }
 end
@@ -536,8 +566,10 @@ module Click_listener_rule_settings_type = struct
   let to_string = function Xpath -> "xpath" | Css -> "css" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Click_listener_rule_settings_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Click_listener_rule_settings_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Click_listener_rule_settings = struct
@@ -548,15 +580,20 @@ module Click_listener_rule_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Click_listener_rule_settings"
-      (fun selector type_ wait_for_tags -> { selector; type_; wait_for_tags })
-    |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
-    |> Jsont.Object.mem "type" Click_listener_rule_settings_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "waitForTags" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.wait_for_tags)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Click_listener_rule_settings"
+           (fun selector type_ wait_for_tags ->
+             { selector; type_; wait_for_tags })
+        |> Jsont.Object.mem "selector"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.selector)
+        |> Jsont.Object.mem "type" Click_listener_rule_settings_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "waitForTags"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.wait_for_tags)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selector ~type_ ~wait_for_tags () =
     { selector; type_; wait_for_tags }
@@ -570,15 +607,18 @@ module Click_listener_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Click_listener_rule" (fun action id settings ->
-        { action; id; settings })
-    |> Jsont.Object.mem "action" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "settings" Click_listener_rule_settings.jsont
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Click_listener_rule" (fun action id settings ->
+             { action; id; settings })
+        |> Jsont.Object.mem "action"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "settings" Click_listener_rule_settings.jsont
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~settings () = { action = "clickListener"; id; settings }
 end
@@ -587,13 +627,15 @@ module Timer_rule_settings = struct
   type t = { interval : int; limit : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timer_rule_settings" (fun interval limit ->
-        { interval; limit })
-    |> Jsont.Object.mem "interval" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timer_rule_settings" (fun interval limit ->
+             { interval; limit })
+        |> Jsont.Object.mem "interval" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~interval ~limit () = { interval; limit }
 end
@@ -602,15 +644,18 @@ module Timer_rule = struct
   type t = { action : string; id : string; settings : Timer_rule_settings.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timer_rule" (fun action id settings ->
-        { action; id; settings })
-    |> Jsont.Object.mem "action" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "settings" Timer_rule_settings.jsont
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timer_rule" (fun action id settings ->
+             { action; id; settings })
+        |> Jsont.Object.mem "action"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "settings" Timer_rule_settings.jsont
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~settings () = { action = "timer"; id; settings }
 end
@@ -619,13 +664,17 @@ module Form_submission_rule_settings = struct
   type t = { selector : string; validate : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Form_submission_rule_settings"
-      (fun selector validate -> { selector; validate })
-    |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
-    |> Jsont.Object.mem "validate" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.validate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Form_submission_rule_settings"
+           (fun selector validate -> { selector; validate })
+        |> Jsont.Object.mem "selector"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.selector)
+        |> Jsont.Object.mem "validate"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.validate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selector ~validate () = { selector; validate }
 end
@@ -638,15 +687,18 @@ module Form_submission_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Form_submission_rule" (fun action id settings ->
-        { action; id; settings })
-    |> Jsont.Object.mem "action" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "settings" Form_submission_rule_settings.jsont
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Form_submission_rule"
+           (fun action id settings -> { action; id; settings })
+        |> Jsont.Object.mem "action"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "settings" Form_submission_rule_settings.jsont
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~settings () = { action = "formSubmission"; id; settings }
 end
@@ -655,13 +707,16 @@ module Variable_match_rule_settings = struct
   type t = { match_ : string; variable : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Variable_match_rule_settings"
-      (fun match_ variable -> { match_; variable })
-    |> Jsont.Object.mem "match" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.match_)
-    |> Jsont.Object.mem "variable" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.variable)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Variable_match_rule_settings"
+           (fun match_ variable -> { match_; variable })
+        |> Jsont.Object.mem "match" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.match_)
+        |> Jsont.Object.mem "variable"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.variable)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~match_ ~variable () = { match_; variable }
 end
@@ -674,15 +729,18 @@ module Variable_match_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Variable_match_rule" (fun action id settings ->
-        { action; id; settings })
-    |> Jsont.Object.mem "action" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "settings" Variable_match_rule_settings.jsont
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Variable_match_rule" (fun action id settings ->
+             { action; id; settings })
+        |> Jsont.Object.mem "action"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "settings" Variable_match_rule_settings.jsont
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~settings () = { action = "variableMatch"; id; settings }
 end
@@ -691,11 +749,14 @@ module Scroll_depth_rule_settings = struct
   type t = { positions : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scroll_depth_rule_settings" (fun positions ->
-        { positions })
-    |> Jsont.Object.mem "positions" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.positions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scroll_depth_rule_settings" (fun positions ->
+             { positions })
+        |> Jsont.Object.mem "positions"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.positions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~positions () = { positions }
 end
@@ -708,15 +769,18 @@ module Scroll_depth_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scroll_depth_rule" (fun action id settings ->
-        { action; id; settings })
-    |> Jsont.Object.mem "action" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "settings" Scroll_depth_rule_settings.jsont
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scroll_depth_rule" (fun action id settings ->
+             { action; id; settings })
+        |> Jsont.Object.mem "action"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "settings" Scroll_depth_rule_settings.jsont
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~settings () = { action = "scrollDepth"; id; settings }
 end
@@ -725,11 +789,14 @@ module Element_visibility_rule_settings = struct
   type t = { selector : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Element_visibility_rule_settings" (fun selector ->
-        { selector })
-    |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Element_visibility_rule_settings"
+           (fun selector -> { selector })
+        |> Jsont.Object.mem "selector"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.selector)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selector () = { selector }
 end
@@ -742,15 +809,18 @@ module Element_visibility_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Element_visibility_rule" (fun action id settings ->
-        { action; id; settings })
-    |> Jsont.Object.mem "action" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "settings" Element_visibility_rule_settings.jsont
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Element_visibility_rule"
+           (fun action id settings -> { action; id; settings })
+        |> Jsont.Object.mem "action"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "settings" Element_visibility_rule_settings.jsont
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~settings () = { action = "elementVisibility"; id; settings }
 end
@@ -767,65 +837,75 @@ module Zaraz_config_return_triggers_value_load_rules_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "id"; "match"; "op"; "value" ],
-                 [ "id"; "match"; "op"; "value" ] ))
-            Load_rule.jsont
-            (fun x -> Load_rule x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "action"; "id"; "settings" ], [ "id"; "action"; "settings" ]))
-            Click_listener_rule.jsont
-            (fun x -> Click_listener_rule x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "action"; "id"; "settings" ], [ "id"; "action"; "settings" ]))
-            Timer_rule.jsont
-            (fun x -> Timer_rule x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "action"; "id"; "settings" ], [ "id"; "action"; "settings" ]))
-            Form_submission_rule.jsont
-            (fun x -> Form_submission_rule x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "action"; "id"; "settings" ], [ "id"; "action"; "settings" ]))
-            Variable_match_rule.jsont
-            (fun x -> Variable_match_rule x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "action"; "id"; "settings" ], [ "id"; "action"; "settings" ]))
-            Scroll_depth_rule.jsont
-            (fun x -> Scroll_depth_rule x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "action"; "id"; "settings" ], [ "id"; "action"; "settings" ]))
-            Element_visibility_rule.jsont
-            (fun x -> Element_visibility_rule x);
-        ]
-    in
-    let enc = function
-      | Load_rule x -> Cloudflare_runtime.Untagged.encode Load_rule.jsont x
-      | Click_listener_rule x ->
-          Cloudflare_runtime.Untagged.encode Click_listener_rule.jsont x
-      | Timer_rule x -> Cloudflare_runtime.Untagged.encode Timer_rule.jsont x
-      | Form_submission_rule x ->
-          Cloudflare_runtime.Untagged.encode Form_submission_rule.jsont x
-      | Variable_match_rule x ->
-          Cloudflare_runtime.Untagged.encode Variable_match_rule.jsont x
-      | Scroll_depth_rule x ->
-          Cloudflare_runtime.Untagged.encode Scroll_depth_rule.jsont x
-      | Element_visibility_rule x ->
-          Cloudflare_runtime.Untagged.encode Element_visibility_rule.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Zaraz_config_return_triggers_value_load_rules_item" ~dec
-      ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "id"; "match"; "op"; "value" ],
+                      [ "id"; "match"; "op"; "value" ] ))
+                 Load_rule.jsont
+                 (fun x -> Load_rule x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "action"; "id"; "settings" ],
+                      [ "id"; "action"; "settings" ] ))
+                 Click_listener_rule.jsont
+                 (fun x -> Click_listener_rule x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "action"; "id"; "settings" ],
+                      [ "id"; "action"; "settings" ] ))
+                 Timer_rule.jsont
+                 (fun x -> Timer_rule x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "action"; "id"; "settings" ],
+                      [ "id"; "action"; "settings" ] ))
+                 Form_submission_rule.jsont
+                 (fun x -> Form_submission_rule x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "action"; "id"; "settings" ],
+                      [ "id"; "action"; "settings" ] ))
+                 Variable_match_rule.jsont
+                 (fun x -> Variable_match_rule x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "action"; "id"; "settings" ],
+                      [ "id"; "action"; "settings" ] ))
+                 Scroll_depth_rule.jsont
+                 (fun x -> Scroll_depth_rule x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "action"; "id"; "settings" ],
+                      [ "id"; "action"; "settings" ] ))
+                 Element_visibility_rule.jsont
+                 (fun x -> Element_visibility_rule x);
+             ]
+         in
+         let enc = function
+           | Load_rule x -> Cloudflare_runtime.Untagged.encode Load_rule.jsont x
+           | Click_listener_rule x ->
+               Cloudflare_runtime.Untagged.encode Click_listener_rule.jsont x
+           | Timer_rule x ->
+               Cloudflare_runtime.Untagged.encode Timer_rule.jsont x
+           | Form_submission_rule x ->
+               Cloudflare_runtime.Untagged.encode Form_submission_rule.jsont x
+           | Variable_match_rule x ->
+               Cloudflare_runtime.Untagged.encode Variable_match_rule.jsont x
+           | Scroll_depth_rule x ->
+               Cloudflare_runtime.Untagged.encode Scroll_depth_rule.jsont x
+           | Element_visibility_rule x ->
+               Cloudflare_runtime.Untagged.encode Element_visibility_rule.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Zaraz_config_return_triggers_value_load_rules_item"
+           ~dec ~enc Jsont.json))
 end
 
 module Zaraz_config_return_triggers_value = struct
@@ -838,28 +918,32 @@ module Zaraz_config_return_triggers_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zaraz_config_return_triggers_value"
-      (fun description exclude_rules load_rules name system ->
-        { description; exclude_rules; load_rules; name; system })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "excludeRules"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Zaraz_config_return_triggers_value_load_rules_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.exclude_rules)
-    |> Jsont.Object.mem "loadRules"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Zaraz_config_return_triggers_value_load_rules_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.load_rules)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "system" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.system)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zaraz_config_return_triggers_value"
+           (fun description exclude_rules load_rules name system ->
+             { description; exclude_rules; load_rules; name; system })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "excludeRules"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Zaraz_config_return_triggers_value_load_rules_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.exclude_rules)
+        |> Jsont.Object.mem "loadRules"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Zaraz_config_return_triggers_value_load_rules_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.load_rules)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "system" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.system)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~exclude_rules ~load_rules ~name ?system () =
     { description; exclude_rules; load_rules; name; system }
@@ -869,10 +953,12 @@ module String_variable = struct
   type t = { value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"String_variable" (fun value -> { value })
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"String_variable" (fun value -> { value })
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -881,10 +967,12 @@ module Secret_variable = struct
   type t = { value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_variable" (fun value -> { value })
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_variable" (fun value -> { value })
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -893,15 +981,18 @@ module Worker_variable_value = struct
   type t = { escaped_worker_name : string; worker_tag : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_variable_value"
-      (fun escaped_worker_name worker_tag ->
-        { escaped_worker_name; worker_tag })
-    |> Jsont.Object.mem "escapedWorkerName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.escaped_worker_name)
-    |> Jsont.Object.mem "workerTag" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Worker_variable_value"
+           (fun escaped_worker_name worker_tag ->
+             { escaped_worker_name; worker_tag })
+        |> Jsont.Object.mem "escapedWorkerName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.escaped_worker_name)
+        |> Jsont.Object.mem "workerTag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.worker_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~escaped_worker_name ~worker_tag () =
     { escaped_worker_name; worker_tag }
@@ -911,10 +1002,12 @@ module Worker_variable = struct
   type t = { value : Worker_variable_value.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_variable" (fun value -> { value })
-    |> Jsont.Object.mem "value" Worker_variable_value.jsont ~enc:(fun (r : t) ->
-        r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Worker_variable" (fun value -> { value })
+        |> Jsont.Object.mem "value" Worker_variable_value.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~value () = { value }
 end
@@ -929,51 +1022,60 @@ module Zaraz_config_return_variables_value = struct
   type t = { name : string; type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "string"; "secret"; "worker" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_String =
-      Jsont.Object.Case.map (Stdlib.Option.Some "string") String_variable.jsont
-        ~dec:(fun x -> String x)
-    in
-    let case_Secret =
-      Jsont.Object.Case.map (Stdlib.Option.Some "secret") Secret_variable.jsont
-        ~dec:(fun x -> Secret x)
-    in
-    let case_Worker =
-      Jsont.Object.Case.map (Stdlib.Option.Some "worker") Worker_variable.jsont
-        ~dec:(fun x -> Worker x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Zaraz_config_return_variables_value"
-      (fun name type_ -> { name; type_ })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | String x -> Jsont.Object.Case.value case_String x
-           | Secret x -> Jsont.Object.Case.value case_Secret x
-           | Worker x -> Jsont.Object.Case.value case_Worker x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_String;
-             make case_Secret;
-             make case_Worker;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "string"; "secret"; "worker" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_String =
+           Jsont.Object.Case.map (Stdlib.Option.Some "string")
+             (object_codec String_variable.jsont) ~dec:(fun x -> String x)
+         in
+         let case_Secret =
+           Jsont.Object.Case.map (Stdlib.Option.Some "secret")
+             (object_codec Secret_variable.jsont) ~dec:(fun x -> Secret x)
+         in
+         let case_Worker =
+           Jsont.Object.Case.map (Stdlib.Option.Some "worker")
+             (object_codec Worker_variable.jsont) ~dec:(fun x -> Worker x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Zaraz_config_return_variables_value"
+           (fun name type_ -> { name; type_ })
+         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | String x -> Jsont.Object.Case.value case_String x
+                | Secret x -> Jsont.Object.Case.value case_Secret x
+                | Worker x -> Jsont.Object.Case.value case_Worker x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_String;
+                  make case_Secret;
+                  make case_Worker;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~name ~type_ () = { name; type_ }
 end
@@ -982,23 +1084,26 @@ module Zaraz_config_return_tools_value_default_fields_value = struct
   type t = String of string | Bool of bool | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Zaraz_config_return_tools_value_default_fields_value" ~dec
-      ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Zaraz_config_return_tools_value_default_fields_value"
+           ~dec ~enc Jsont.json))
 end
 
 module Zaraz_config_return_tools_value_actions_value = struct
@@ -1010,22 +1115,24 @@ module Zaraz_config_return_tools_value_actions_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zaraz_config_return_tools_value_actions_value"
-      (fun action_type blocking_triggers data firing_triggers ->
-        { action_type; blocking_triggers; data; firing_triggers })
-    |> Jsont.Object.mem "actionType"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.action_type)
-    |> Jsont.Object.mem "blockingTriggers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.blocking_triggers)
-    |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "firingTriggers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.firing_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zaraz_config_return_tools_value_actions_value"
+           (fun action_type blocking_triggers data firing_triggers ->
+             { action_type; blocking_triggers; data; firing_triggers })
+        |> Jsont.Object.mem "actionType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action_type)
+        |> Jsont.Object.mem "blockingTriggers"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.blocking_triggers)
+        |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "firingTriggers"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.firing_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action_type ~blocking_triggers ~data ~firing_triggers () =
     { action_type; blocking_triggers; data; firing_triggers }
@@ -1035,23 +1142,26 @@ module Zaraz_config_return_tools_value_settings_value = struct
   type t = String of string | Bool of bool | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Zaraz_config_return_tools_value_settings_value" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Zaraz_config_return_tools_value_settings_value" ~dec
+           ~enc Jsont.json))
 end
 
 module Custom_managed_component_worker = struct
@@ -1062,18 +1172,21 @@ module Custom_managed_component_worker = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_managed_component_worker"
-      (fun escaped_worker_name mutable_id worker_tag ->
-        { escaped_worker_name; mutable_id; worker_tag })
-    |> Jsont.Object.mem "escapedWorkerName"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.escaped_worker_name)
-    |> Jsont.Object.mem "mutableId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mutable_id)
-    |> Jsont.Object.mem "workerTag" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_managed_component_worker"
+           (fun escaped_worker_name mutable_id worker_tag ->
+             { escaped_worker_name; mutable_id; worker_tag })
+        |> Jsont.Object.mem "escapedWorkerName"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.escaped_worker_name)
+        |> Jsont.Object.mem "mutableId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mutable_id)
+        |> Jsont.Object.mem "workerTag"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.worker_tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~escaped_worker_name ?mutable_id ~worker_tag () =
     { escaped_worker_name; mutable_id; worker_tag }
@@ -1083,10 +1196,13 @@ module Custom_managed_component = struct
   type t = { worker : Custom_managed_component_worker.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_managed_component" (fun worker -> { worker })
-    |> Jsont.Object.mem "worker" Custom_managed_component_worker.jsont
-         ~enc:(fun (r : t) -> r.worker)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_managed_component" (fun worker ->
+             { worker })
+        |> Jsont.Object.mem "worker" Custom_managed_component_worker.jsont
+             ~enc:(fun (r : t) -> r.worker)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~worker () = { worker }
 end
@@ -1121,116 +1237,128 @@ module Zaraz_config_return_tools_value = struct
   }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "component"; "custom-mc" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Component =
-      Jsont.Object.Case.map (Stdlib.Option.Some "component")
-        (Jsont.Object.map ~kind:"component" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Component)
-    in
-    let case_Custom_mc =
-      Jsont.Object.Case.map (Stdlib.Option.Some "custom-mc")
-        Custom_managed_component.jsont ~dec:(fun x -> Custom_mc x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Zaraz_config_return_tools_value"
-      (fun
-        blocking_triggers
-        default_fields
-        default_purpose
-        enabled
-        name
-        vendor_name
-        vendor_policy_url
-        actions
-        component
-        neo_events
-        permissions
-        settings
-        type_
-      ->
-        {
-          blocking_triggers;
-          default_fields;
-          default_purpose;
-          enabled;
-          name;
-          vendor_name;
-          vendor_policy_url;
-          actions;
-          component;
-          neo_events;
-          permissions;
-          settings;
-          type_;
-        })
-    |> Jsont.Object.mem "blockingTriggers"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.blocking_triggers)
-    |> Jsont.Object.mem "defaultFields"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               Zaraz_config_return_tools_value_default_fields_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.default_fields)
-    |> Jsont.Object.mem "defaultPurpose" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_purpose)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "vendorName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vendor_name)
-    |> Jsont.Object.mem "vendorPolicyUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vendor_policy_url)
-    |> Jsont.Object.mem "actions"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Zaraz_config_return_tools_value_actions_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.mem "component" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.component)
-    |> Jsont.Object.mem "neoEvents"
-         (Jsont.option
-            (Jsont.list Zaraz_config_return_tools_value_actions_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.neo_events)
-    |> Jsont.Object.mem "permissions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "settings"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               Zaraz_config_return_tools_value_settings_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Component -> Jsont.Object.Case.value case_Component ()
-           | Custom_mc x -> Jsont.Object.Case.value case_Custom_mc x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Component; make case_Custom_mc; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "component"; "custom-mc" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Component =
+           Jsont.Object.Case.map (Stdlib.Option.Some "component")
+             (Jsont.Object.map ~kind:"component" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Component)
+         in
+         let case_Custom_mc =
+           Jsont.Object.Case.map (Stdlib.Option.Some "custom-mc")
+             (object_codec Custom_managed_component.jsont) ~dec:(fun x ->
+               Custom_mc x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Zaraz_config_return_tools_value"
+           (fun
+             blocking_triggers
+             default_fields
+             default_purpose
+             enabled
+             name
+             vendor_name
+             vendor_policy_url
+             actions
+             component
+             neo_events
+             permissions
+             settings
+             type_
+           ->
+             {
+               blocking_triggers;
+               default_fields;
+               default_purpose;
+               enabled;
+               name;
+               vendor_name;
+               vendor_policy_url;
+               actions;
+               component;
+               neo_events;
+               permissions;
+               settings;
+               type_;
+             })
+         |> Jsont.Object.mem "blockingTriggers"
+              (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+              ~dec_absent:[]
+              ~enc:(fun (r : t) -> r.blocking_triggers)
+         |> Jsont.Object.mem "defaultFields"
+              (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                 (Jsont.Object.as_string_map
+                    Zaraz_config_return_tools_value_default_fields_value.jsont))
+              ~dec_absent:Cloudflare_runtime.String_map.empty
+              ~enc:(fun (r : t) -> r.default_fields)
+         |> Jsont.Object.mem "defaultPurpose" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.default_purpose)
+         |> Jsont.Object.mem "enabled"
+              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+              ~enc:(fun (r : t) -> r.enabled)
+         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+         |> Jsont.Object.mem "vendorName" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.vendor_name)
+         |> Jsont.Object.mem "vendorPolicyUrl" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.vendor_policy_url)
+         |> Jsont.Object.mem "actions"
+              (Jsont.option
+                 (Jsont.Object.as_string_map
+                    Zaraz_config_return_tools_value_actions_value.jsont))
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.actions)
+         |> Jsont.Object.mem "component"
+              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.component)
+         |> Jsont.Object.mem "neoEvents"
+              (Jsont.option
+                 (Jsont.list Zaraz_config_return_tools_value_actions_value.jsont))
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.neo_events)
+         |> Jsont.Object.mem "permissions"
+              (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+              ~dec_absent:[]
+              ~enc:(fun (r : t) -> r.permissions)
+         |> Jsont.Object.mem "settings"
+              (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                 (Jsont.Object.as_string_map
+                    Zaraz_config_return_tools_value_settings_value.jsont))
+              ~dec_absent:Cloudflare_runtime.String_map.empty
+              ~enc:(fun (r : t) -> r.settings)
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Component -> Jsont.Object.Case.value case_Component ()
+                | Custom_mc x -> Jsont.Object.Case.value case_Custom_mc x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Component; make case_Custom_mc; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~blocking_triggers ~default_fields ?default_purpose ~enabled ~name
       ?vendor_name ?vendor_policy_url ?actions ~component ?neo_events
@@ -1269,68 +1397,74 @@ module Zaraz_config_return = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zaraz_config_return"
-      (fun
-        analytics
-        consent
-        data_layer
-        debug_key
-        history_change
-        settings
-        triggers
-        variables
-        zaraz_version
-        tools
-      ->
-        {
-          analytics;
-          consent;
-          data_layer;
-          debug_key;
-          history_change;
-          settings;
-          triggers;
-          variables;
-          zaraz_version;
-          tools;
-        })
-    |> Jsont.Object.mem "analytics"
-         (Jsont.option Zaraz_config_return_analytics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.analytics)
-    |> Jsont.Object.mem "consent"
-         (Jsont.option Zaraz_config_return_consent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consent)
-    |> Jsont.Object.mem "dataLayer"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.data_layer)
-    |> Jsont.Object.mem "debugKey" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.debug_key)
-    |> Jsont.Object.mem "historyChange" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.history_change)
-    |> Jsont.Object.mem "settings" Zaraz_config_return_settings.jsont
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "triggers"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Zaraz_config_return_triggers_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.triggers)
-    |> Jsont.Object.mem "variables"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               Zaraz_config_return_variables_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.variables)
-    |> Jsont.Object.mem "zarazVersion" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.zaraz_version)
-    |> Jsont.Object.mem "tools"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Zaraz_config_return_tools_value.jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Zaraz_config_return"
+           (fun
+             analytics
+             consent
+             data_layer
+             debug_key
+             history_change
+             settings
+             triggers
+             variables
+             zaraz_version
+             tools
+           ->
+             {
+               analytics;
+               consent;
+               data_layer;
+               debug_key;
+               history_change;
+               settings;
+               triggers;
+               variables;
+               zaraz_version;
+               tools;
+             })
+        |> Jsont.Object.mem "analytics"
+             (Jsont.option Zaraz_config_return_analytics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.analytics)
+        |> Jsont.Object.mem "consent"
+             (Jsont.option Zaraz_config_return_consent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consent)
+        |> Jsont.Object.mem "dataLayer"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.data_layer)
+        |> Jsont.Object.mem "debugKey"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.debug_key)
+        |> Jsont.Object.mem "historyChange" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.history_change)
+        |> Jsont.Object.mem "settings" Zaraz_config_return_settings.jsont
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "triggers"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Zaraz_config_return_triggers_value.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.triggers)
+        |> Jsont.Object.mem "variables"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Zaraz_config_return_variables_value.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.variables)
+        |> Jsont.Object.mem "zarazVersion"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.zaraz_version)
+        |> Jsont.Object.mem "tools"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Zaraz_config_return_tools_value.jsont))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?analytics ?consent ~data_layer ~debug_key ?history_change ~settings
       ~triggers ~variables ~zaraz_version ~tools () =

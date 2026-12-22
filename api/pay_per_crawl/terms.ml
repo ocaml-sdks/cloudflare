@@ -6,11 +6,13 @@ module Signature_link_response = struct
   type t = { link : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Signature_link_response" (fun link -> { link })
-    |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.link)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Signature_link_response" (fun link -> { link })
+        |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.link)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?link () = { link }
 end
@@ -19,14 +21,17 @@ module Iron_clad_contract = struct
   type t = { body : string option; id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Iron_clad_contract" (fun body id -> { body; id })
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Iron_clad_contract" (fun body id ->
+             { body; id })
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?body ?id () = { body; id }
 end
@@ -45,8 +50,10 @@ module Send_signature_event_event_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Send_signature_event_event_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Send_signature_event_event_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 let get_signature_link ~account_id () =

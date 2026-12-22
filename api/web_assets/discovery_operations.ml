@@ -10,19 +10,22 @@ module Traffic_stats_traffic_stats = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Traffic_stats_traffic_stats"
-      (fun last_updated period_seconds requests ->
-        { last_updated; period_seconds; requests })
-    |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "period_seconds"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.period_seconds)
-    |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.requests)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Traffic_stats_traffic_stats"
+           (fun last_updated period_seconds requests ->
+             { last_updated; period_seconds; requests })
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "period_seconds"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.period_seconds)
+        |> Jsont.Object.mem "requests"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.requests)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?last_updated ?(period_seconds = 0) ?(requests = 0.) () =
     { last_updated; period_seconds; requests }
@@ -32,13 +35,15 @@ module Traffic_stats = struct
   type t = { traffic_stats : Traffic_stats_traffic_stats.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Traffic_stats" (fun traffic_stats ->
-        { traffic_stats })
-    |> Jsont.Object.mem "traffic_stats"
-         (Jsont.option Traffic_stats_traffic_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.traffic_stats)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Traffic_stats" (fun traffic_stats ->
+             { traffic_stats })
+        |> Jsont.Object.mem "traffic_stats"
+             (Jsont.option Traffic_stats_traffic_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.traffic_stats)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?traffic_stats () = { traffic_stats }
 end
@@ -59,8 +64,10 @@ module Api_discovery_origin = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Api_discovery_origin" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Api_discovery_origin" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Api_discovery_state = struct
@@ -79,8 +86,10 @@ module Api_discovery_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Api_discovery_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Api_discovery_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Method = struct
@@ -121,7 +130,9 @@ module Method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Method" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Method" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Discovery_operation = struct
@@ -137,30 +148,44 @@ module Discovery_operation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Discovery_operation"
-      (fun features id last_updated origin state endpoint host method_ ->
-        { features; id; last_updated; origin; state; endpoint; host; method_ })
-    |> Jsont.Object.mem "features" (Jsont.option Traffic_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "origin"
-         (Cloudflare_runtime.lenient [] (Jsont.list Api_discovery_origin.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "state" Api_discovery_state.jsont ~enc:(fun (r : t) ->
-        r.state)
-    |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Discovery_operation"
+           (fun features id last_updated origin state endpoint host method_ ->
+             {
+               features;
+               id;
+               last_updated;
+               origin;
+               state;
+               endpoint;
+               host;
+               method_;
+             })
+        |> Jsont.Object.mem "features" (Jsont.option Traffic_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "origin"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Api_discovery_origin.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "state" Api_discovery_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) ->
+            r.method_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?features ~id ?last_updated ~origin ~state ~endpoint ~host ~method_
       () =
@@ -174,7 +199,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_order = struct
@@ -203,7 +231,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Api_discovery_state_patch = struct
@@ -220,20 +250,25 @@ module Api_discovery_state_patch = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Api_discovery_state_patch" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Api_discovery_state_patch" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Api_discovery_patch_multiple_request_entry = struct
   type t = { state : Api_discovery_state_patch.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Api_discovery_patch_multiple_request_entry"
-      (fun state -> { state })
-    |> Jsont.Object.mem "state" (Jsont.option Api_discovery_state_patch.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Api_discovery_patch_multiple_request_entry"
+           (fun state -> { state })
+        |> Jsont.Object.mem "state"
+             (Jsont.option Api_discovery_state_patch.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state () = { state }
 end
@@ -242,11 +277,14 @@ module Edit_body = struct
   type t = { state : Api_discovery_state_patch.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun state -> { state })
-    |> Jsont.Object.mem "state" (Jsont.option Api_discovery_state_patch.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun state -> { state })
+        |> Jsont.Object.mem "state"
+             (Jsont.option Api_discovery_state_patch.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state () = { state }
 end
@@ -255,11 +293,13 @@ module Edit_result = struct
   type t = { state : Api_discovery_state.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_result" (fun state -> { state })
-    |> Jsont.Object.mem "state" (Jsont.option Api_discovery_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_result" (fun state -> { state })
+        |> Jsont.Object.mem "state" (Jsont.option Api_discovery_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state () = { state }
 end

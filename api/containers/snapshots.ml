@@ -16,8 +16,10 @@ module Snapshot_snapshot_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Snapshot_snapshot_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Snapshot_snapshot_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Snapshot = struct
@@ -34,52 +36,54 @@ module Snapshot = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot"
-      (fun
-        application_id
-        blob_size_bytes
-        created_at
-        dir_id
-        id
-        image_digest
-        image_ref
-        parent_snapshot_id
-        snapshot_type
-      ->
-        {
-          application_id;
-          blob_size_bytes;
-          created_at;
-          dir_id;
-          id;
-          image_digest;
-          image_ref;
-          parent_snapshot_id;
-          snapshot_type;
-        })
-    |> Jsont.Object.mem "application_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.application_id)
-    |> Jsont.Object.mem "blob_size_bytes"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.blob_size_bytes)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dir_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dir_id)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "image_digest" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.image_digest)
-    |> Jsont.Object.mem "image_ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.image_ref)
-    |> Jsont.Object.mem "parent_snapshot_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.parent_snapshot_id)
-    |> Jsont.Object.mem "snapshot_type" Snapshot_snapshot_type.jsont
-         ~enc:(fun (r : t) -> r.snapshot_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot"
+           (fun
+             application_id
+             blob_size_bytes
+             created_at
+             dir_id
+             id
+             image_digest
+             image_ref
+             parent_snapshot_id
+             snapshot_type
+           ->
+             {
+               application_id;
+               blob_size_bytes;
+               created_at;
+               dir_id;
+               id;
+               image_digest;
+               image_ref;
+               parent_snapshot_id;
+               snapshot_type;
+             })
+        |> Jsont.Object.mem "application_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.application_id)
+        |> Jsont.Object.mem "blob_size_bytes"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.blob_size_bytes)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "dir_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dir_id)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "image_digest" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.image_digest)
+        |> Jsont.Object.mem "image_ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.image_ref)
+        |> Jsont.Object.mem "parent_snapshot_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.parent_snapshot_id)
+        |> Jsont.Object.mem "snapshot_type" Snapshot_snapshot_type.jsont
+             ~enc:(fun (r : t) -> r.snapshot_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~application_id ~blob_size_bytes ~created_at ?dir_id ~id
       ?image_digest ?image_ref ?parent_snapshot_id ~snapshot_type () =
@@ -112,22 +116,26 @@ module Snapshot_registry_jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Snapshot_registry_jurisdiction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Snapshot_registry_jurisdiction" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Deleted_snapshot = struct
   type t = { bytes_reclaimed : int; id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_snapshot" (fun bytes_reclaimed id ->
-        { bytes_reclaimed; id })
-    |> Jsont.Object.mem "bytes_reclaimed"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.bytes_reclaimed)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_snapshot" (fun bytes_reclaimed id ->
+             { bytes_reclaimed; id })
+        |> Jsont.Object.mem "bytes_reclaimed"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.bytes_reclaimed)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bytes_reclaimed ~id () = { bytes_reclaimed; id }
 end

@@ -22,8 +22,10 @@ module Jit_request_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Jit_request_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Jit_request_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Jit_request_log = struct
@@ -41,65 +43,67 @@ module Jit_request_log = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Jit_request_log"
-      (fun
-        app_aud
-        app_hostname
-        approvals_received
-        approver_emails
-        created_at
-        expires_at
-        knock_request_id
-        purpose_justification
-        requester_email
-        status
-      ->
-        {
-          app_aud;
-          app_hostname;
-          approvals_received;
-          approver_emails;
-          created_at;
-          expires_at;
-          knock_request_id;
-          purpose_justification;
-          requester_email;
-          status;
-        })
-    |> Jsont.Object.mem "app_aud" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_aud)
-    |> Jsont.Object.mem "app_hostname" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_hostname)
-    |> Jsont.Object.mem "approvals_received" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.approvals_received)
-    |> Jsont.Object.mem "approver_emails"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.approver_emails)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "knock_request_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.knock_request_id)
-    |> Jsont.Object.mem "purpose_justification" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.purpose_justification)
-    |> Jsont.Object.mem "requester_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requester_email)
-    |> Jsont.Object.mem "status" (Jsont.option Jit_request_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Jit_request_log"
+           (fun
+             app_aud
+             app_hostname
+             approvals_received
+             approver_emails
+             created_at
+             expires_at
+             knock_request_id
+             purpose_justification
+             requester_email
+             status
+           ->
+             {
+               app_aud;
+               app_hostname;
+               approvals_received;
+               approver_emails;
+               created_at;
+               expires_at;
+               knock_request_id;
+               purpose_justification;
+               requester_email;
+               status;
+             })
+        |> Jsont.Object.mem "app_aud" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.app_aud)
+        |> Jsont.Object.mem "app_hostname" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.app_hostname)
+        |> Jsont.Object.mem "approvals_received" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.approvals_received)
+        |> Jsont.Object.mem "approver_emails"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.approver_emails)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "expires_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "knock_request_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.knock_request_id)
+        |> Jsont.Object.mem "purpose_justification" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.purpose_justification)
+        |> Jsont.Object.mem "requester_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requester_email)
+        |> Jsont.Object.mem "status" (Jsont.option Jit_request_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?app_aud ?app_hostname ?approvals_received ?approver_emails
       ?created_at ?expires_at ?knock_request_id ?purpose_justification
@@ -147,8 +151,10 @@ module Jit_request_event_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Jit_request_event_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Jit_request_event_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Jit_request_event = struct
@@ -165,58 +171,60 @@ module Jit_request_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Jit_request_event"
-      (fun
-        actor_email
-        actor_idp
-        actor_uuid
-        decision_outcome
-        ray_id
-        session_duration_seconds
-        success
-        timestamp
-        type_
-      ->
-        {
-          actor_email;
-          actor_idp;
-          actor_uuid;
-          decision_outcome;
-          ray_id;
-          session_duration_seconds;
-          success;
-          timestamp;
-          type_;
-        })
-    |> Jsont.Object.mem "actor_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_email)
-    |> Jsont.Object.mem "actor_idp" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_idp)
-    |> Jsont.Object.mem "actor_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_uuid)
-    |> Jsont.Object.mem "decision_outcome" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.decision_outcome)
-    |> Jsont.Object.mem "ray_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ray_id)
-    |> Jsont.Object.mem "session_duration_seconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_duration_seconds)
-    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.mem "timestamp"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "type" (Jsont.option Jit_request_event_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Jit_request_event"
+           (fun
+             actor_email
+             actor_idp
+             actor_uuid
+             decision_outcome
+             ray_id
+             session_duration_seconds
+             success
+             timestamp
+             type_
+           ->
+             {
+               actor_email;
+               actor_idp;
+               actor_uuid;
+               decision_outcome;
+               ray_id;
+               session_duration_seconds;
+               success;
+               timestamp;
+               type_;
+             })
+        |> Jsont.Object.mem "actor_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_email)
+        |> Jsont.Object.mem "actor_idp" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_idp)
+        |> Jsont.Object.mem "actor_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor_uuid)
+        |> Jsont.Object.mem "decision_outcome" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.decision_outcome)
+        |> Jsont.Object.mem "ray_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ray_id)
+        |> Jsont.Object.mem "session_duration_seconds" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_duration_seconds)
+        |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp)
+        |> Jsont.Object.mem "type" (Jsont.option Jit_request_event_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?actor_email ?actor_idp ?actor_uuid ?decision_outcome ?ray_id
       ?session_duration_seconds ?success ?timestamp ?type_ () =
@@ -249,71 +257,73 @@ module Jit_request_log_detail = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Jit_request_log_detail"
-      (fun
-        app_aud
-        app_hostname
-        approvals_received
-        approver_emails
-        created_at
-        expires_at
-        knock_request_id
-        purpose_justification
-        requester_email
-        status
-        events
-      ->
-        {
-          app_aud;
-          app_hostname;
-          approvals_received;
-          approver_emails;
-          created_at;
-          expires_at;
-          knock_request_id;
-          purpose_justification;
-          requester_email;
-          status;
-          events;
-        })
-    |> Jsont.Object.mem "app_aud" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_aud)
-    |> Jsont.Object.mem "app_hostname" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.app_hostname)
-    |> Jsont.Object.mem "approvals_received" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.approvals_received)
-    |> Jsont.Object.mem "approver_emails"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.approver_emails)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "knock_request_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.knock_request_id)
-    |> Jsont.Object.mem "purpose_justification" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.purpose_justification)
-    |> Jsont.Object.mem "requester_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requester_email)
-    |> Jsont.Object.mem "status" (Jsont.option Jit_request_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "events"
-         (Jsont.option (Jsont.list Jit_request_event.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Jit_request_log_detail"
+           (fun
+             app_aud
+             app_hostname
+             approvals_received
+             approver_emails
+             created_at
+             expires_at
+             knock_request_id
+             purpose_justification
+             requester_email
+             status
+             events
+           ->
+             {
+               app_aud;
+               app_hostname;
+               approvals_received;
+               approver_emails;
+               created_at;
+               expires_at;
+               knock_request_id;
+               purpose_justification;
+               requester_email;
+               status;
+               events;
+             })
+        |> Jsont.Object.mem "app_aud" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.app_aud)
+        |> Jsont.Object.mem "app_hostname" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.app_hostname)
+        |> Jsont.Object.mem "approvals_received" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.approvals_received)
+        |> Jsont.Object.mem "approver_emails"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.approver_emails)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "expires_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "knock_request_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.knock_request_id)
+        |> Jsont.Object.mem "purpose_justification" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.purpose_justification)
+        |> Jsont.Object.mem "requester_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requester_email)
+        |> Jsont.Object.mem "status" (Jsont.option Jit_request_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "events"
+             (Jsont.option (Jsont.list Jit_request_event.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?app_aud ?app_hostname ?approvals_received ?approver_emails
       ?created_at ?expires_at ?knock_request_id ?purpose_justification

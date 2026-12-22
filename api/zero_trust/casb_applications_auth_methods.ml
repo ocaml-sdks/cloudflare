@@ -6,10 +6,13 @@ module Instructions = struct
   type t = { markdown : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Instructions" (fun markdown -> { markdown })
-    |> Jsont.Object.mem "markdown" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.markdown)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Instructions" (fun markdown -> { markdown })
+        |> Jsont.Object.mem "markdown"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.markdown)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~markdown () = { markdown }
 end
@@ -26,42 +29,46 @@ module Auth_method_detail = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_method_detail"
-      (fun
-        display_name
-        human_interaction_required
-        id
-        instructions
-        payload_example
-        payload_schema
-        redirect_url
-      ->
-        {
-          display_name;
-          human_interaction_required;
-          id;
-          instructions;
-          payload_example;
-          payload_schema;
-          redirect_url;
-        })
-    |> Jsont.Object.mem "display_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "human_interaction_required"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.human_interaction_required)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "instructions" Instructions.jsont ~enc:(fun (r : t) ->
-        r.instructions)
-    |> Jsont.Object.mem "payload_example" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payload_example)
-    |> Jsont.Object.mem "payload_schema" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payload_schema)
-    |> Jsont.Object.mem "redirect_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.redirect_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_method_detail"
+           (fun
+             display_name
+             human_interaction_required
+             id
+             instructions
+             payload_example
+             payload_schema
+             redirect_url
+           ->
+             {
+               display_name;
+               human_interaction_required;
+               id;
+               instructions;
+               payload_example;
+               payload_schema;
+               redirect_url;
+             })
+        |> Jsont.Object.mem "display_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "human_interaction_required"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.human_interaction_required)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "instructions" Instructions.jsont
+             ~enc:(fun (r : t) -> r.instructions)
+        |> Jsont.Object.mem "payload_example" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.payload_example)
+        |> Jsont.Object.mem "payload_schema" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.payload_schema)
+        |> Jsont.Object.mem "redirect_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.redirect_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~display_name ~human_interaction_required ~id ~instructions
       ?payload_example ?payload_schema ?redirect_url () =
@@ -135,8 +142,10 @@ module List_application_id = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_application_id" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_application_id" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_environment = struct
@@ -153,8 +162,10 @@ module List_environment = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_environment" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_environment" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ~application_id ?environment ?page ?page_size () =

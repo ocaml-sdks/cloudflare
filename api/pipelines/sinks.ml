@@ -20,8 +20,10 @@ module R2_table_file_naming_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"R2_table_file_naming_strategy" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"R2_table_file_naming_strategy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module R2_table_file_naming = struct
@@ -32,19 +34,21 @@ module R2_table_file_naming = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_table_file_naming" (fun prefix strategy suffix ->
-        { prefix; strategy; suffix })
-    |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.mem "strategy"
-         (Jsont.option R2_table_file_naming_strategy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strategy)
-    |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suffix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_table_file_naming"
+           (fun prefix strategy suffix -> { prefix; strategy; suffix })
+        |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.mem "strategy"
+             (Jsont.option R2_table_file_naming_strategy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strategy)
+        |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suffix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?prefix ?strategy ?suffix () = { prefix; strategy; suffix }
 end
@@ -53,12 +57,14 @@ module R2_table_partitioning = struct
   type t = { time_pattern : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_table_partitioning" (fun time_pattern ->
-        { time_pattern })
-    |> Jsont.Object.mem "time_pattern" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_pattern)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_table_partitioning" (fun time_pattern ->
+             { time_pattern })
+        |> Jsont.Object.mem "time_pattern" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_pattern)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?time_pattern () = { time_pattern }
 end
@@ -71,22 +77,24 @@ module Sink_rolling_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sink_rolling_policy"
-      (fun file_size_bytes inactivity_seconds interval_seconds ->
-        { file_size_bytes; inactivity_seconds; interval_seconds })
-    |> Jsont.Object.mem "file_size_bytes"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_size_bytes)
-    |> Jsont.Object.mem "inactivity_seconds"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inactivity_seconds)
-    |> Jsont.Object.mem "interval_seconds"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval_seconds)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sink_rolling_policy"
+           (fun file_size_bytes inactivity_seconds interval_seconds ->
+             { file_size_bytes; inactivity_seconds; interval_seconds })
+        |> Jsont.Object.mem "file_size_bytes"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_size_bytes)
+        |> Jsont.Object.mem "inactivity_seconds"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inactivity_seconds)
+        |> Jsont.Object.mem "interval_seconds"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval_seconds)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?file_size_bytes ?inactivity_seconds ?interval_seconds () =
     { file_size_bytes; inactivity_seconds; interval_seconds }
@@ -104,48 +112,52 @@ module R2_table_public = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_table_public"
-      (fun
-        account_id
-        bucket
-        file_naming
-        jurisdiction
-        partitioning
-        path
-        rolling_policy
-      ->
-        {
-          account_id;
-          bucket;
-          file_naming;
-          jurisdiction;
-          partitioning;
-          path;
-          rolling_policy;
-        })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "file_naming" (Jsont.option R2_table_file_naming.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_naming)
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "partitioning"
-         (Jsont.option R2_table_partitioning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.partitioning)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "rolling_policy"
-         (Jsont.option Sink_rolling_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rolling_policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_table_public"
+           (fun
+             account_id
+             bucket
+             file_naming
+             jurisdiction
+             partitioning
+             path
+             rolling_policy
+           ->
+             {
+               account_id;
+               bucket;
+               file_naming;
+               jurisdiction;
+               partitioning;
+               path;
+               rolling_policy;
+             })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "file_naming"
+             (Jsont.option R2_table_file_naming.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_naming)
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "partitioning"
+             (Jsont.option R2_table_partitioning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.partitioning)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "rolling_policy"
+             (Jsont.option Sink_rolling_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rolling_policy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~bucket ?file_naming ?jurisdiction ?partitioning ?path
       ?rolling_policy () =
@@ -170,25 +182,28 @@ module R2_data_catalog_table_public = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_data_catalog_table_public"
-      (fun account_id bucket namespace rolling_policy table_name ->
-        { account_id; bucket; namespace; rolling_policy; table_name })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "rolling_policy"
-         (Jsont.option Sink_rolling_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rolling_policy)
-    |> Jsont.Object.mem "table_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.table_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_data_catalog_table_public"
+           (fun account_id bucket namespace rolling_policy table_name ->
+             { account_id; bucket; namespace; rolling_policy; table_name })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "rolling_policy"
+             (Jsont.option Sink_rolling_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rolling_policy)
+        |> Jsont.Object.mem "table_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.table_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~bucket ?namespace ?rolling_policy ~table_name () =
     { account_id; bucket; namespace; rolling_policy; table_name }
@@ -201,47 +216,49 @@ module Sink_config = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "account_id";
-                   "bucket";
-                   "file_naming";
-                   "jurisdiction";
-                   "partitioning";
-                   "path";
-                   "rolling_policy";
-                 ],
-                 [ "account_id"; "bucket" ] ))
-            R2_table_public.jsont
-            (fun x -> R2_table_public x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "account_id";
-                   "bucket";
-                   "namespace";
-                   "rolling_policy";
-                   "table_name";
-                 ],
-                 [ "account_id"; "bucket"; "table_name" ] ))
-            R2_data_catalog_table_public.jsont
-            (fun x -> R2_data_catalog_table_public x);
-        ]
-    in
-    let enc = function
-      | R2_table_public x ->
-          Cloudflare_runtime.Untagged.encode R2_table_public.jsont x
-      | R2_data_catalog_table_public x ->
-          Cloudflare_runtime.Untagged.encode R2_data_catalog_table_public.jsont
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Sink_config" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "account_id";
+                        "bucket";
+                        "file_naming";
+                        "jurisdiction";
+                        "partitioning";
+                        "path";
+                        "rolling_policy";
+                      ],
+                      [ "account_id"; "bucket" ] ))
+                 R2_table_public.jsont
+                 (fun x -> R2_table_public x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "account_id";
+                        "bucket";
+                        "namespace";
+                        "rolling_policy";
+                        "table_name";
+                      ],
+                      [ "account_id"; "bucket"; "table_name" ] ))
+                 R2_data_catalog_table_public.jsont
+                 (fun x -> R2_data_catalog_table_public x);
+             ]
+         in
+         let enc = function
+           | R2_table_public x ->
+               Cloudflare_runtime.Untagged.encode R2_table_public.jsont x
+           | R2_data_catalog_table_public x ->
+               Cloudflare_runtime.Untagged.encode
+                 R2_data_catalog_table_public.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Sink_config" ~dec ~enc Jsont.json))
 end
 
 module Decimal_encoding = struct
@@ -260,8 +277,10 @@ module Decimal_encoding = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Decimal_encoding" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Decimal_encoding" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Timestamp_format = struct
@@ -278,8 +297,10 @@ module Timestamp_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timestamp_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Timestamp_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Json_compression = struct
@@ -296,8 +317,10 @@ module Json_compression = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Json_compression" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Json_compression" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sink_json_format = struct
@@ -309,22 +332,26 @@ module Sink_json_format = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sink_json_format"
-      (fun decimal_encoding timestamp_format unstructured compression ->
-        { decimal_encoding; timestamp_format; unstructured; compression })
-    |> Jsont.Object.mem "decimal_encoding" (Jsont.option Decimal_encoding.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.decimal_encoding)
-    |> Jsont.Object.mem "timestamp_format" (Jsont.option Timestamp_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timestamp_format)
-    |> Jsont.Object.mem "unstructured" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unstructured)
-    |> Jsont.Object.mem "compression" (Jsont.option Json_compression.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compression)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sink_json_format"
+           (fun decimal_encoding timestamp_format unstructured compression ->
+             { decimal_encoding; timestamp_format; unstructured; compression })
+        |> Jsont.Object.mem "decimal_encoding"
+             (Jsont.option Decimal_encoding.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.decimal_encoding)
+        |> Jsont.Object.mem "timestamp_format"
+             (Jsont.option Timestamp_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timestamp_format)
+        |> Jsont.Object.mem "unstructured" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unstructured)
+        |> Jsont.Object.mem "compression" (Jsont.option Json_compression.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.compression)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?decimal_encoding ?timestamp_format ?unstructured ?compression () =
     { decimal_encoding; timestamp_format; unstructured; compression }
@@ -350,8 +377,10 @@ module Parquet_compression = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Parquet_compression" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Parquet_compression" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Sink_parquet_format = struct
@@ -361,16 +390,19 @@ module Sink_parquet_format = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sink_parquet_format"
-      (fun compression row_group_bytes -> { compression; row_group_bytes })
-    |> Jsont.Object.mem "compression" (Jsont.option Parquet_compression.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compression)
-    |> Jsont.Object.mem "row_group_bytes"
-         (Cloudflare_runtime.nullable Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.row_group_bytes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sink_parquet_format"
+           (fun compression row_group_bytes -> { compression; row_group_bytes })
+        |> Jsont.Object.mem "compression"
+             (Jsont.option Parquet_compression.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.compression)
+        |> Jsont.Object.mem "row_group_bytes"
+             (Cloudflare_runtime.nullable Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.row_group_bytes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?compression ?row_group_bytes () =
     {
@@ -388,38 +420,47 @@ module Sink_format = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "json"; "parquet" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Json =
-      Jsont.Object.Case.map (Stdlib.Option.Some "json") Sink_json_format.jsont
-        ~dec:(fun x -> Json x)
-    in
-    let case_Parquet =
-      Jsont.Object.Case.map (Stdlib.Option.Some "parquet")
-        Sink_parquet_format.jsont ~dec:(fun x -> Parquet x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Sink_format" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Json x -> Jsont.Object.Case.value case_Json x
-           | Parquet x -> Jsont.Object.Case.value case_Parquet x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Json; make case_Parquet; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+         let known = [ "json"; "parquet" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Json =
+           Jsont.Object.Case.map (Stdlib.Option.Some "json")
+             (object_codec Sink_json_format.jsont) ~dec:(fun x -> Json x)
+         in
+         let case_Parquet =
+           Jsont.Object.Case.map (Stdlib.Option.Some "parquet")
+             (object_codec Sink_parquet_format.jsont) ~dec:(fun x -> Parquet x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Sink_format" (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Json x -> Jsont.Object.Case.value case_Json x
+                | Parquet x -> Jsont.Object.Case.value case_Parquet x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Cloudflare_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Json; make case_Parquet; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -442,18 +483,23 @@ module Timestamp_unit = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timestamp_unit" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Timestamp_unit" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Source_field_Timestamp = struct
   type t = { unit : Timestamp_unit.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Source_field_Timestamp" (fun unit -> { unit })
-    |> Jsont.Object.mem "unit" (Jsont.option Timestamp_unit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Source_field_Timestamp" (fun unit -> { unit })
+        |> Jsont.Object.mem "unit" (Jsont.option Timestamp_unit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?unit () = { unit }
 end
@@ -557,6 +603,13 @@ end = struct
          ]
        in
        let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+       let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+        fun t ->
+         match Jsont.Repr.of_t t with
+         | Jsont.Repr.Rec l ->
+             object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+         | _ -> t
+       in
        let case_Int32 =
          Jsont.Object.Case.map (Stdlib.Option.Some "int32")
            (Jsont.Object.map ~kind:"int32" ()
@@ -601,7 +654,8 @@ end = struct
        in
        let case_Timestamp =
          Jsont.Object.Case.map (Stdlib.Option.Some "timestamp")
-           Source_field_Timestamp.jsont ~dec:(fun x -> Timestamp x)
+           (object_codec Source_field_Timestamp.jsont) ~dec:(fun x ->
+             Timestamp x)
        in
        let case_Json =
          Jsont.Object.Case.map (Stdlib.Option.Some "json")
@@ -680,21 +734,21 @@ end
 module Source_field_Struct = struct
   include Source_field_Struct_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~fields () = { fields }
 end
 
 module Source_field_List = struct
   include Source_field_List_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
   let make ~items () = { items }
 end
 
 module Source_field = struct
   include Source_field_rec
 
-  let jsont = Stdlib.Lazy.force self
+  let jsont = Jsont.rec' self
 
   let make ?metadata_key ~name ?required ?sql_name ~type_ () =
     {
@@ -713,16 +767,18 @@ module Connection_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Connection_schema" (fun fields inferred ->
-        { fields; inferred })
-    |> Jsont.Object.mem "fields"
-         (Jsont.option (Jsont.list Source_field.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "inferred" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inferred)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Connection_schema" (fun fields inferred ->
+             { fields; inferred })
+        |> Jsont.Object.mem "fields"
+             (Jsont.option (Jsont.list Source_field.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "inferred" (Cloudflare_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inferred)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fields ?inferred () =
     { fields; inferred = Stdlib.Option.map Stdlib.Option.some inferred }
@@ -744,7 +800,9 @@ module Sink_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sink_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sink_type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_item = struct
@@ -760,32 +818,43 @@ module List_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item"
-      (fun config created_at format id modified_at name schema type_ ->
-        { config; created_at; format; id; modified_at; name; schema; type_ })
-    |> Jsont.Object.mem "config" (Jsont.option Sink_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item"
+           (fun config created_at format id modified_at name schema type_ ->
+             {
+               config;
+               created_at;
+               format;
+               id;
+               modified_at;
+               name;
+               schema;
+               type_;
+             })
+        |> Jsont.Object.mem "config" (Jsont.option Sink_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ?created_at ?format ~id ?modified_at ~name ?schema ~type_ ()
       =
@@ -806,7 +875,10 @@ module List_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_direction = struct
@@ -816,23 +888,28 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module R2_table_credentials = struct
   type t = { access_key_id : string; secret_access_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_table_credentials"
-      (fun access_key_id secret_access_key ->
-        { access_key_id; secret_access_key })
-    |> Jsont.Object.mem "access_key_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_key_id)
-    |> Jsont.Object.mem "secret_access_key"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.secret_access_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_table_credentials"
+           (fun access_key_id secret_access_key ->
+             { access_key_id; secret_access_key })
+        |> Jsont.Object.mem "access_key_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.access_key_id)
+        |> Jsont.Object.mem "secret_access_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.secret_access_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~access_key_id ~secret_access_key () =
     { access_key_id; secret_access_key }
@@ -851,52 +928,56 @@ module R2_table = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_table"
-      (fun
-        account_id
-        bucket
-        credentials
-        file_naming
-        jurisdiction
-        partitioning
-        path
-        rolling_policy
-      ->
-        {
-          account_id;
-          bucket;
-          credentials;
-          file_naming;
-          jurisdiction;
-          partitioning;
-          path;
-          rolling_policy;
-        })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "credentials" R2_table_credentials.jsont
-         ~enc:(fun (r : t) -> r.credentials)
-    |> Jsont.Object.mem "file_naming" (Jsont.option R2_table_file_naming.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_naming)
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jurisdiction)
-    |> Jsont.Object.mem "partitioning"
-         (Jsont.option R2_table_partitioning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.partitioning)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "rolling_policy"
-         (Jsont.option Sink_rolling_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rolling_policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_table"
+           (fun
+             account_id
+             bucket
+             credentials
+             file_naming
+             jurisdiction
+             partitioning
+             path
+             rolling_policy
+           ->
+             {
+               account_id;
+               bucket;
+               credentials;
+               file_naming;
+               jurisdiction;
+               partitioning;
+               path;
+               rolling_policy;
+             })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "credentials" R2_table_credentials.jsont
+             ~enc:(fun (r : t) -> r.credentials)
+        |> Jsont.Object.mem "file_naming"
+             (Jsont.option R2_table_file_naming.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_naming)
+        |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "partitioning"
+             (Jsont.option R2_table_partitioning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.partitioning)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "rolling_policy"
+             (Jsont.option Sink_rolling_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rolling_policy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~bucket ~credentials ?file_naming ?jurisdiction
       ?partitioning ?path ?rolling_policy () =
@@ -923,27 +1004,37 @@ module R2_data_catalog_table = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_data_catalog_table"
-      (fun account_id bucket namespace rolling_policy table_name token ->
-        { account_id; bucket; namespace; rolling_policy; table_name; token })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "rolling_policy"
-         (Jsont.option Sink_rolling_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rolling_policy)
-    |> Jsont.Object.mem "table_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.table_name)
-    |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_data_catalog_table"
+           (fun account_id bucket namespace rolling_policy table_name token ->
+             {
+               account_id;
+               bucket;
+               namespace;
+               rolling_policy;
+               table_name;
+               token;
+             })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "rolling_policy"
+             (Jsont.option Sink_rolling_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rolling_policy)
+        |> Jsont.Object.mem "table_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.table_name)
+        |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~bucket ?namespace ?rolling_policy ~table_name ~token ()
       =
@@ -957,47 +1048,49 @@ module Create_body_config = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "account_id";
-                   "bucket";
-                   "credentials";
-                   "file_naming";
-                   "jurisdiction";
-                   "partitioning";
-                   "path";
-                   "rolling_policy";
-                 ],
-                 [ "account_id"; "bucket"; "credentials" ] ))
-            R2_table.jsont
-            (fun x -> R2_table x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "account_id";
-                   "bucket";
-                   "namespace";
-                   "rolling_policy";
-                   "table_name";
-                   "token";
-                 ],
-                 [ "account_id"; "bucket"; "token"; "table_name" ] ))
-            R2_data_catalog_table.jsont
-            (fun x -> R2_data_catalog_table x);
-        ]
-    in
-    let enc = function
-      | R2_table x -> Cloudflare_runtime.Untagged.encode R2_table.jsont x
-      | R2_data_catalog_table x ->
-          Cloudflare_runtime.Untagged.encode R2_data_catalog_table.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_config" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "account_id";
+                        "bucket";
+                        "credentials";
+                        "file_naming";
+                        "jurisdiction";
+                        "partitioning";
+                        "path";
+                        "rolling_policy";
+                      ],
+                      [ "account_id"; "bucket"; "credentials" ] ))
+                 R2_table.jsont
+                 (fun x -> R2_table x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "account_id";
+                        "bucket";
+                        "namespace";
+                        "rolling_policy";
+                        "table_name";
+                        "token";
+                      ],
+                      [ "account_id"; "bucket"; "token"; "table_name" ] ))
+                 R2_data_catalog_table.jsont
+                 (fun x -> R2_data_catalog_table x);
+             ]
+         in
+         let enc = function
+           | R2_table x -> Cloudflare_runtime.Untagged.encode R2_table.jsont x
+           | R2_data_catalog_table x ->
+               Cloudflare_runtime.Untagged.encode R2_data_catalog_table.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body_config" ~dec ~enc Jsont.json))
 end
 
 module Create_body = struct
@@ -1010,21 +1103,24 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun config format name schema type_ ->
-        { config; format; name; schema; type_ })
-    |> Jsont.Object.mem "config" (Jsont.option Create_body_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun config format name schema type_ ->
+             { config; format; name; schema; type_ })
+        |> Jsont.Object.mem "config" (Jsont.option Create_body_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ?format ~name ?schema ~type_ () =
     { config; format; name; schema; type_ }
@@ -1037,47 +1133,49 @@ module Create_result_config = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "account_id";
-                   "bucket";
-                   "credentials";
-                   "file_naming";
-                   "jurisdiction";
-                   "partitioning";
-                   "path";
-                   "rolling_policy";
-                 ],
-                 [ "account_id"; "bucket"; "credentials" ] ))
-            R2_table.jsont
-            (fun x -> R2_table x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "account_id";
-                   "bucket";
-                   "namespace";
-                   "rolling_policy";
-                   "table_name";
-                   "token";
-                 ],
-                 [ "account_id"; "bucket"; "token"; "table_name" ] ))
-            R2_data_catalog_table.jsont
-            (fun x -> R2_data_catalog_table x);
-        ]
-    in
-    let enc = function
-      | R2_table x -> Cloudflare_runtime.Untagged.encode R2_table.jsont x
-      | R2_data_catalog_table x ->
-          Cloudflare_runtime.Untagged.encode R2_data_catalog_table.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_result_config" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "account_id";
+                        "bucket";
+                        "credentials";
+                        "file_naming";
+                        "jurisdiction";
+                        "partitioning";
+                        "path";
+                        "rolling_policy";
+                      ],
+                      [ "account_id"; "bucket"; "credentials" ] ))
+                 R2_table.jsont
+                 (fun x -> R2_table x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "account_id";
+                        "bucket";
+                        "namespace";
+                        "rolling_policy";
+                        "table_name";
+                        "token";
+                      ],
+                      [ "account_id"; "bucket"; "token"; "table_name" ] ))
+                 R2_data_catalog_table.jsont
+                 (fun x -> R2_data_catalog_table x);
+             ]
+         in
+         let enc = function
+           | R2_table x -> Cloudflare_runtime.Untagged.encode R2_table.jsont x
+           | R2_data_catalog_table x ->
+               Cloudflare_runtime.Untagged.encode R2_data_catalog_table.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_result_config" ~dec ~enc Jsont.json))
 end
 
 module Create_result = struct
@@ -1093,32 +1191,43 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
-      (fun config created_at format id modified_at name schema type_ ->
-        { config; created_at; format; id; modified_at; name; schema; type_ })
-    |> Jsont.Object.mem "config" (Jsont.option Create_result_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result"
+           (fun config created_at format id modified_at name schema type_ ->
+             {
+               config;
+               created_at;
+               format;
+               id;
+               modified_at;
+               name;
+               schema;
+               type_;
+             })
+        |> Jsont.Object.mem "config" (Jsont.option Create_result_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ?created_at ?format ~id ?modified_at ~name ?schema ~type_ ()
       =
@@ -1129,15 +1238,17 @@ module Sink_used_by_item = struct
   type t = { href : string; id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sink_used_by_item" (fun href id type_ ->
-        { href; id; type_ })
-    |> Jsont.Object.mem "href" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.href)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sink_used_by_item" (fun href id type_ ->
+             { href; id; type_ })
+        |> Jsont.Object.mem "href" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.href)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~href ~id () = { href; id; type_ = "pipeline" }
 end
@@ -1158,64 +1269,66 @@ module Sink = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sink"
-      (fun
-        config
-        created_at
-        format
-        id
-        latest
-        modified_at
-        name
-        schema
-        type_
-        used_by
-        version
-      ->
-        {
-          config;
-          created_at;
-          format;
-          id;
-          latest;
-          modified_at;
-          name;
-          schema;
-          type_;
-          used_by;
-          version;
-        })
-    |> Jsont.Object.mem "config" (Jsont.option Sink_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "latest" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.latest)
-    |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_at)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "used_by"
-         (Jsont.option (Jsont.list Sink_used_by_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.used_by)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sink"
+           (fun
+             config
+             created_at
+             format
+             id
+             latest
+             modified_at
+             name
+             schema
+             type_
+             used_by
+             version
+           ->
+             {
+               config;
+               created_at;
+               format;
+               id;
+               latest;
+               modified_at;
+               name;
+               schema;
+               type_;
+               used_by;
+               version;
+             })
+        |> Jsont.Object.mem "config" (Jsont.option Sink_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "latest" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.latest)
+        |> Jsont.Object.mem "modified_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_at)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "used_by"
+             (Jsont.option (Jsont.list Sink_used_by_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.used_by)
+        |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ?created_at ?format ~id ~latest ?modified_at ~name ?schema
       ~type_ ?used_by ~version () =
@@ -1238,16 +1351,18 @@ module R2_table_update_credentials = struct
   type t = { access_key_id : string option; secret_access_key : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_table_update_credentials"
-      (fun access_key_id secret_access_key ->
-        { access_key_id; secret_access_key })
-    |> Jsont.Object.mem "access_key_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access_key_id)
-    |> Jsont.Object.mem "secret_access_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_access_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_table_update_credentials"
+           (fun access_key_id secret_access_key ->
+             { access_key_id; secret_access_key })
+        |> Jsont.Object.mem "access_key_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access_key_id)
+        |> Jsont.Object.mem "secret_access_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_access_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?access_key_id ?secret_access_key () =
     { access_key_id; secret_access_key }
@@ -1260,17 +1375,19 @@ module R2_table_update = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_table_update" (fun credentials rolling_policy ->
-        { credentials; rolling_policy })
-    |> Jsont.Object.mem "credentials"
-         (Jsont.option R2_table_update_credentials.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.credentials)
-    |> Jsont.Object.mem "rolling_policy"
-         (Jsont.option Sink_rolling_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rolling_policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"R2_table_update"
+           (fun credentials rolling_policy -> { credentials; rolling_policy })
+        |> Jsont.Object.mem "credentials"
+             (Jsont.option R2_table_update_credentials.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.credentials)
+        |> Jsont.Object.mem "rolling_policy"
+             (Jsont.option Sink_rolling_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rolling_policy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?credentials ?rolling_policy () = { credentials; rolling_policy }
 end
@@ -1282,16 +1399,18 @@ module Basin_catalog_table_update = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Basin_catalog_table_update"
-      (fun rolling_policy token -> { rolling_policy; token })
-    |> Jsont.Object.mem "rolling_policy"
-         (Jsont.option Sink_rolling_policy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rolling_policy)
-    |> Jsont.Object.mem "token" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Basin_catalog_table_update"
+           (fun rolling_policy token -> { rolling_policy; token })
+        |> Jsont.Object.mem "rolling_policy"
+             (Jsont.option Sink_rolling_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rolling_policy)
+        |> Jsont.Object.mem "token" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?rolling_policy ?token () = { rolling_policy; token }
 end
@@ -1303,40 +1422,45 @@ module Update_body_config = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "credentials"; "rolling_policy" ], []))
-            R2_table_update.jsont
-            (fun x -> R2_table_update x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "rolling_policy"; "token" ], []))
-            Basin_catalog_table_update.jsont
-            (fun x -> Basin_catalog_table_update x);
-        ]
-    in
-    let enc = function
-      | R2_table_update x ->
-          Cloudflare_runtime.Untagged.encode R2_table_update.jsont x
-      | Basin_catalog_table_update x ->
-          Cloudflare_runtime.Untagged.encode Basin_catalog_table_update.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_config" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "credentials"; "rolling_policy" ], []))
+                 R2_table_update.jsont
+                 (fun x -> R2_table_update x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "rolling_policy"; "token" ], []))
+                 Basin_catalog_table_update.jsont
+                 (fun x -> Basin_catalog_table_update x);
+             ]
+         in
+         let enc = function
+           | R2_table_update x ->
+               Cloudflare_runtime.Untagged.encode R2_table_update.jsont x
+           | Basin_catalog_table_update x ->
+               Cloudflare_runtime.Untagged.encode
+                 Basin_catalog_table_update.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_body_config" ~dec ~enc Jsont.json))
 end
 
 module Update_body = struct
   type t = { config : Update_body_config.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun config -> { config })
-    |> Jsont.Object.mem "config" Update_body_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun config -> { config })
+        |> Jsont.Object.mem "config" Update_body_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config () = { config }
 end

@@ -15,46 +15,50 @@ module List_result_indicators_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_indicators_item"
-      (fun
-        article_id
-        article_title
-        dataset_id
-        feed_display_name
-        feed_id
-        id
-        type_
-        value
-      ->
-        {
-          article_id;
-          article_title;
-          dataset_id;
-          feed_display_name;
-          feed_id;
-          id;
-          type_;
-          value;
-        })
-    |> Jsont.Object.mem "article_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.article_id)
-    |> Jsont.Object.mem "article_title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.article_title)
-    |> Jsont.Object.mem "dataset_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "feed_display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.feed_display_name)
-    |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_indicators_item"
+           (fun
+             article_id
+             article_title
+             dataset_id
+             feed_display_name
+             feed_id
+             id
+             type_
+             value
+           ->
+             {
+               article_id;
+               article_title;
+               dataset_id;
+               feed_display_name;
+               feed_id;
+               id;
+               type_;
+               value;
+             })
+        |> Jsont.Object.mem "article_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.article_id)
+        |> Jsont.Object.mem "article_title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.article_title)
+        |> Jsont.Object.mem "dataset_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dataset_id)
+        |> Jsont.Object.mem "feed_display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.feed_display_name)
+        |> Jsont.Object.mem "feed_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.feed_id)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~article_id ?article_title ?dataset_id ?feed_display_name ~feed_id
       ~id ~type_ ~value () =
@@ -82,34 +86,44 @@ module List_result_pagination = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_pagination"
-      (fun
-        count cursor has_more page per_page total_count total_count_is_exact ->
-        {
-          count;
-          cursor;
-          has_more;
-          page;
-          per_page;
-          total_count;
-          total_count_is_exact;
-        })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.mem "has_more" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_more)
-    |> Jsont.Object.mem "page" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.page)
-    |> Jsont.Object.mem "per_page" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.per_page)
-    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "total_count_is_exact"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.total_count_is_exact)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_pagination"
+           (fun
+             count
+             cursor
+             has_more
+             page
+             per_page
+             total_count
+             total_count_is_exact
+           ->
+             {
+               count;
+               cursor;
+               has_more;
+               page;
+               per_page;
+               total_count;
+               total_count_is_exact;
+             })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.mem "has_more"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_more)
+        |> Jsont.Object.mem "page" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.page)
+        |> Jsont.Object.mem "per_page" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.per_page)
+        |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "total_count_is_exact"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.total_count_is_exact)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ?cursor ~has_more ~page ~per_page ?total_count
       ~total_count_is_exact () =
@@ -131,16 +145,18 @@ module List_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun indicators pagination ->
-        { indicators; pagination })
-    |> Jsont.Object.mem "indicators"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_indicators_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.indicators)
-    |> Jsont.Object.mem "pagination" List_result_pagination.jsont
-         ~enc:(fun (r : t) -> r.pagination)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun indicators pagination ->
+             { indicators; pagination })
+        |> Jsont.Object.mem "indicators"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_indicators_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.indicators)
+        |> Jsont.Object.mem "pagination" List_result_pagination.jsont
+             ~enc:(fun (r : t) -> r.pagination)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~indicators ~pagination () = { indicators; pagination }
 end

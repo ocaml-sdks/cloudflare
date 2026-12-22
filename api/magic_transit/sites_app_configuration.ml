@@ -6,12 +6,14 @@ module App_config_account_app = struct
   type t = { account_app_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"App_config_account_app" (fun account_app_id ->
-        { account_app_id })
-    |> Jsont.Object.mem "account_app_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_app_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"App_config_account_app" (fun account_app_id ->
+             { account_app_id })
+        |> Jsont.Object.mem "account_app_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_app_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_app_id () = { account_app_id }
 end
@@ -20,12 +22,14 @@ module App_config_managed_app = struct
   type t = { managed_app_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"App_config_managed_app" (fun managed_app_id ->
-        { managed_app_id })
-    |> Jsont.Object.mem "managed_app_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.managed_app_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"App_config_managed_app" (fun managed_app_id ->
+             { managed_app_id })
+        |> Jsont.Object.mem "managed_app_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.managed_app_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~managed_app_id () = { managed_app_id }
 end
@@ -37,30 +41,32 @@ module App_config = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "account_app_id" ], [ "account_app_id" ]))
-            App_config_account_app.jsont
-            (fun x -> Account_app x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "managed_app_id" ], [ "managed_app_id" ]))
-            App_config_managed_app.jsont
-            (fun x -> Managed_app x);
-        ]
-    in
-    let enc = function
-      | Account_app x ->
-          Cloudflare_runtime.Untagged.encode App_config_account_app.jsont x
-      | Managed_app x ->
-          Cloudflare_runtime.Untagged.encode App_config_managed_app.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"App_config" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "account_app_id" ], [ "account_app_id" ]))
+                 App_config_account_app.jsont
+                 (fun x -> Account_app x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "managed_app_id" ], [ "managed_app_id" ]))
+                 App_config_managed_app.jsont
+                 (fun x -> Managed_app x);
+             ]
+         in
+         let enc = function
+           | Account_app x ->
+               Cloudflare_runtime.Untagged.encode App_config_account_app.jsont x
+           | Managed_app x ->
+               Cloudflare_runtime.Untagged.encode App_config_managed_app.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"App_config" ~dec ~enc Jsont.json))
 end
 
 module App_config_add_single_request = struct
@@ -70,30 +76,32 @@ module App_config_add_single_request = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "account_app_id" ], [ "account_app_id" ]))
-            App_config_account_app.jsont
-            (fun x -> Account_app x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "managed_app_id" ], [ "managed_app_id" ]))
-            App_config_managed_app.jsont
-            (fun x -> Managed_app x);
-        ]
-    in
-    let enc = function
-      | Account_app x ->
-          Cloudflare_runtime.Untagged.encode App_config_account_app.jsont x
-      | Managed_app x ->
-          Cloudflare_runtime.Untagged.encode App_config_managed_app.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"App_config_add_single_request" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "account_app_id" ], [ "account_app_id" ]))
+                 App_config_account_app.jsont
+                 (fun x -> Account_app x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "managed_app_id" ], [ "managed_app_id" ]))
+                 App_config_managed_app.jsont
+                 (fun x -> Managed_app x);
+             ]
+         in
+         let enc = function
+           | Account_app x ->
+               Cloudflare_runtime.Untagged.encode App_config_account_app.jsont x
+           | Managed_app x ->
+               Cloudflare_runtime.Untagged.encode App_config_managed_app.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"App_config_add_single_request" ~dec ~enc Jsont.json))
 end
 
 module App_config_update_request = struct
@@ -106,26 +114,35 @@ module App_config_update_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"App_config_update_request"
-      (fun account_app_id breakout managed_app_id preferred_wans priority ->
-        { account_app_id; breakout; managed_app_id; preferred_wans; priority })
-    |> Jsont.Object.mem "account_app_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_app_id)
-    |> Jsont.Object.mem "breakout" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.breakout)
-    |> Jsont.Object.mem "managed_app_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.managed_app_id)
-    |> Jsont.Object.mem "preferred_wans"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preferred_wans)
-    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"App_config_update_request"
+           (fun
+             account_app_id breakout managed_app_id preferred_wans priority ->
+             {
+               account_app_id;
+               breakout;
+               managed_app_id;
+               preferred_wans;
+               priority;
+             })
+        |> Jsont.Object.mem "account_app_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_app_id)
+        |> Jsont.Object.mem "breakout" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.breakout)
+        |> Jsont.Object.mem "managed_app_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.managed_app_id)
+        |> Jsont.Object.mem "preferred_wans"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preferred_wans)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?account_app_id ?breakout ?managed_app_id ?preferred_wans ?priority
       () =

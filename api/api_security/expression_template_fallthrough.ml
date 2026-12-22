@@ -6,13 +6,15 @@ module Request_expression_templates_fallthrough = struct
   type t = { hosts : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Request_expression_templates_fallthrough"
-      (fun hosts -> { hosts })
-    |> Jsont.Object.mem "hosts"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.hosts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Request_expression_templates_fallthrough"
+           (fun hosts -> { hosts })
+        |> Jsont.Object.mem "hosts"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.hosts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~hosts () = { hosts }
 end
@@ -21,14 +23,16 @@ module Response_expression_templates_fallthrough = struct
   type t = { expression : string; title : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Response_expression_templates_fallthrough"
-      (fun expression title -> { expression; title })
-    |> Jsont.Object.mem "expression"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Response_expression_templates_fallthrough"
+           (fun expression title -> { expression; title })
+        |> Jsont.Object.mem "expression"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~expression ~title () = { expression; title }
 end

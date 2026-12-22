@@ -6,17 +6,19 @@ module Participant_token_validity = struct
   type t = { expires_on : Ptime.t option; not_before : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Participant_token_validity"
-      (fun expires_on not_before -> { expires_on; not_before })
-    |> Jsont.Object.mem "expires_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_on)
-    |> Jsont.Object.mem "not_before"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.not_before)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Participant_token_validity"
+           (fun expires_on not_before -> { expires_on; not_before })
+        |> Jsont.Object.mem "expires_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_on)
+        |> Jsont.Object.mem "not_before"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.not_before)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expires_on ?not_before () = { expires_on; not_before }
 end
@@ -31,25 +33,28 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun custom_participant_id name picture preset_name token ->
-        { custom_participant_id; name; picture; preset_name; token })
-    |> Jsont.Object.mem "custom_participant_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.custom_participant_id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "picture" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.picture)
-    |> Jsont.Object.mem "preset_name"
-         (Cloudflare_runtime.lenient "group_call_host" Jsont.string)
-         ~dec_absent:"group_call_host" ~enc:(fun (r : t) -> r.preset_name)
-    |> Jsont.Object.mem "token" (Jsont.option Participant_token_validity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun custom_participant_id name picture preset_name token ->
+             { custom_participant_id; name; picture; preset_name; token })
+        |> Jsont.Object.mem "custom_participant_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.custom_participant_id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "picture" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.picture)
+        |> Jsont.Object.mem "preset_name"
+             (Cloudflare_runtime.lenient "group_call_host" Jsont.string)
+             ~dec_absent:"group_call_host" ~enc:(fun (r : t) -> r.preset_name)
+        |> Jsont.Object.mem "token"
+             (Jsont.option Participant_token_validity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~custom_participant_id ?name ?picture
       ?(preset_name = "group_call_host") ?token () =
@@ -71,22 +76,24 @@ module Replace_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Replace_body"
-      (fun custom_participant_id name picture preset_name ->
-        { custom_participant_id; name; picture; preset_name })
-    |> Jsont.Object.mem "custom_participant_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.custom_participant_id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "picture" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.picture)
-    |> Jsont.Object.mem "preset_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.preset_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Replace_body"
+           (fun custom_participant_id name picture preset_name ->
+             { custom_participant_id; name; picture; preset_name })
+        |> Jsont.Object.mem "custom_participant_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.custom_participant_id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "picture" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.picture)
+        |> Jsont.Object.mem "preset_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.preset_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~custom_participant_id ?name ?picture ~preset_name () =
     {
@@ -105,18 +112,21 @@ module Edit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun name picture preset_name ->
-        { name; picture; preset_name })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "picture" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.picture)
-    |> Jsont.Object.mem "preset_name" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preset_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun name picture preset_name ->
+             { name; picture; preset_name })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "picture" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.picture)
+        |> Jsont.Object.mem "preset_name"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preset_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?picture ?preset_name () =
     {

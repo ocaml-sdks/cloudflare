@@ -28,7 +28,9 @@ module R2_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"R2_action" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"R2_action" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Queues_config_rules_item = struct
@@ -42,29 +44,31 @@ module Queues_config_rules_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Queues_config_rules_item"
-      (fun actions description prefix suffix created_at rule_id ->
-        { actions; description; prefix; suffix; created_at; rule_id })
-    |> Jsont.Object.mem "actions"
-         (Cloudflare_runtime.lenient [] (Jsont.list R2_action.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suffix)
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "ruleId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rule_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Queues_config_rules_item"
+           (fun actions description prefix suffix created_at rule_id ->
+             { actions; description; prefix; suffix; created_at; rule_id })
+        |> Jsont.Object.mem "actions"
+             (Cloudflare_runtime.lenient [] (Jsont.list R2_action.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.actions)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suffix)
+        |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "ruleId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rule_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actions ?description ?prefix ?suffix ?created_at ?rule_id () =
     { actions; description; prefix; suffix; created_at; rule_id }
@@ -78,19 +82,21 @@ module Queues_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Queues_config" (fun queue_id queue_name rules ->
-        { queue_id; queue_name; rules })
-    |> Jsont.Object.mem "queueId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queue_id)
-    |> Jsont.Object.mem "queueName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queue_name)
-    |> Jsont.Object.mem "rules"
-         (Jsont.option (Jsont.list Queues_config_rules_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Queues_config"
+           (fun queue_id queue_name rules -> { queue_id; queue_name; rules })
+        |> Jsont.Object.mem "queueId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queue_id)
+        |> Jsont.Object.mem "queueName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queue_name)
+        |> Jsont.Object.mem "rules"
+             (Jsont.option (Jsont.list Queues_config_rules_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?queue_id ?queue_name ?rules () = { queue_id; queue_name; rules }
 end
@@ -99,16 +105,18 @@ module Bucket_config = struct
   type t = { bucket_name : string option; queues : Queues_config.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bucket_config" (fun bucket_name queues ->
-        { bucket_name; queues })
-    |> Jsont.Object.mem "bucketName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "queues"
-         (Jsont.option (Jsont.list Queues_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queues)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bucket_config" (fun bucket_name queues ->
+             { bucket_name; queues })
+        |> Jsont.Object.mem "bucketName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "queues"
+             (Jsont.option (Jsont.list Queues_config.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queues)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bucket_name ?queues () = { bucket_name; queues }
 end
@@ -133,8 +141,10 @@ module Cf_r2_jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Rule = struct
@@ -146,22 +156,24 @@ module Rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule" (fun actions description prefix suffix ->
-        { actions; description; prefix; suffix })
-    |> Jsont.Object.mem "actions"
-         (Cloudflare_runtime.lenient [] (Jsont.list R2_action.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suffix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rule" (fun actions description prefix suffix ->
+             { actions; description; prefix; suffix })
+        |> Jsont.Object.mem "actions"
+             (Cloudflare_runtime.lenient [] (Jsont.list R2_action.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.actions)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suffix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actions ?description ?prefix ?suffix () =
     { actions; description; prefix; suffix }
@@ -171,12 +183,14 @@ module Create_body = struct
   type t = { rules : Rule.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun rules -> { rules })
-    |> Jsont.Object.mem "rules"
-         (Cloudflare_runtime.lenient [] (Jsont.list Rule.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun rules -> { rules })
+        |> Jsont.Object.mem "rules"
+             (Cloudflare_runtime.lenient [] (Jsont.list Rule.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~rules () = { rules }
 end
@@ -185,12 +199,14 @@ module Delete_body = struct
   type t = { rule_ids : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_body" (fun rule_ids -> { rule_ids })
-    |> Jsont.Object.mem "ruleIds"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rule_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_body" (fun rule_ids -> { rule_ids })
+        |> Jsont.Object.mem "ruleIds"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rule_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?rule_ids () = { rule_ids }
 end

@@ -9,8 +9,10 @@ module Sending_limits_properties_quota_unit = struct
   let to_string = function Day -> "day" | Hour -> "hour" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sending_limits_properties_quota_unit" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sending_limits_properties_quota_unit" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Sending_limits_properties_quota = struct
@@ -20,16 +22,18 @@ module Sending_limits_properties_quota = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sending_limits_properties_quota" (fun unit value ->
-        { unit; value })
-    |> Jsont.Object.mem "unit"
-         (Jsont.option Sending_limits_properties_quota_unit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unit)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sending_limits_properties_quota"
+           (fun unit value -> { unit; value })
+        |> Jsont.Object.mem "unit"
+             (Jsont.option Sending_limits_properties_quota_unit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unit)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?unit ?value () = { unit; value }
 end
@@ -48,8 +52,10 @@ module Sending_limits_properties_recipient_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sending_limits_properties_recipient_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Sending_limits_properties_recipient_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Sending_limits_properties_usage = struct
@@ -60,19 +66,21 @@ module Sending_limits_properties_usage = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sending_limits_properties_usage"
-      (fun over_quota resets_at sent -> { over_quota; resets_at; sent })
-    |> Jsont.Object.mem "over_quota" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.over_quota)
-    |> Jsont.Object.mem "resets_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resets_at)
-    |> Jsont.Object.mem "sent" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sending_limits_properties_usage"
+           (fun over_quota resets_at sent -> { over_quota; resets_at; sent })
+        |> Jsont.Object.mem "over_quota" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.over_quota)
+        |> Jsont.Object.mem "resets_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resets_at)
+        |> Jsont.Object.mem "sent" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?over_quota ?resets_at ?sent () = { over_quota; resets_at; sent }
 end
@@ -85,21 +93,23 @@ module Sending_limits_properties = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sending_limits_properties"
-      (fun quota recipient_mode usage -> { quota; recipient_mode; usage })
-    |> Jsont.Object.mem "quota"
-         (Jsont.option Sending_limits_properties_quota.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quota)
-    |> Jsont.Object.mem "recipient_mode"
-         (Jsont.option Sending_limits_properties_recipient_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recipient_mode)
-    |> Jsont.Object.mem "usage"
-         (Jsont.option Sending_limits_properties_usage.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.usage)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sending_limits_properties"
+           (fun quota recipient_mode usage -> { quota; recipient_mode; usage })
+        |> Jsont.Object.mem "quota"
+             (Jsont.option Sending_limits_properties_quota.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quota)
+        |> Jsont.Object.mem "recipient_mode"
+             (Jsont.option Sending_limits_properties_recipient_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recipient_mode)
+        |> Jsont.Object.mem "usage"
+             (Jsont.option Sending_limits_properties_usage.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.usage)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?quota ?recipient_mode ?usage () = { quota; recipient_mode; usage }
 end

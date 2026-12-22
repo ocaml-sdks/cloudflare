@@ -100,16 +100,20 @@ module Event_k = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Event_k" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Event_k" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Event = struct
   type t = { k : Event_k.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Event" (fun k -> { k })
-    |> Jsont.Object.mem "k" Event_k.jsont ~enc:(fun (r : t) -> r.k)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Event" (fun k -> { k })
+        |> Jsont.Object.mem "k" Event_k.jsont ~enc:(fun (r : t) -> r.k)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~k () = { k }
 end
@@ -118,16 +122,18 @@ module Recorded_event = struct
   type t = { e : Event.t; n : float; t : float; v : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Recorded_event" (fun e n t v -> { e; n; t; v })
-    |> Jsont.Object.mem "e" Event.jsont ~enc:(fun (r : t) -> r.e)
-    |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.n)
-    |> Jsont.Object.mem "t" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.t)
-    |> Jsont.Object.mem "v" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.v)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Recorded_event" (fun e n t v -> { e; n; t; v })
+        |> Jsont.Object.mem "e" Event.jsont ~enc:(fun (r : t) -> r.e)
+        |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.n)
+        |> Jsont.Object.mem "t" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.t)
+        |> Jsont.Object.mem "v" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.v)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~e ~n ~t ?v () = { e; n; t; v }
 end
@@ -136,15 +142,17 @@ module Customer_events_latest_get_result = struct
   type t = { count : float; items : Recorded_event.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Customer_events_latest_get_result"
-      (fun count items -> { count; items })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "items"
-         (Cloudflare_runtime.lenient [] (Jsont.list Recorded_event.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Customer_events_latest_get_result"
+           (fun count items -> { count; items })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.mem "items"
+             (Cloudflare_runtime.lenient [] (Jsont.list Recorded_event.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count ~items () = { count; items }
 end

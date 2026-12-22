@@ -31,8 +31,10 @@ module Dataset_upload_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dataset_upload_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dataset_upload_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Dataset_column = struct
@@ -44,20 +46,23 @@ module Dataset_column = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dataset_column"
-      (fun entry_id header_name num_cells upload_status ->
-        { entry_id; header_name; num_cells; upload_status })
-    |> Jsont.Object.mem "entry_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.entry_id)
-    |> Jsont.Object.mem "header_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.header_name)
-    |> Jsont.Object.mem "num_cells"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.num_cells)
-    |> Jsont.Object.mem "upload_status" Dataset_upload_status.jsont
-         ~enc:(fun (r : t) -> r.upload_status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dataset_column"
+           (fun entry_id header_name num_cells upload_status ->
+             { entry_id; header_name; num_cells; upload_status })
+        |> Jsont.Object.mem "entry_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.entry_id)
+        |> Jsont.Object.mem "header_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.header_name)
+        |> Jsont.Object.mem "num_cells"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.num_cells)
+        |> Jsont.Object.mem "upload_status" Dataset_upload_status.jsont
+             ~enc:(fun (r : t) -> r.upload_status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~entry_id ~header_name ~num_cells ~upload_status () =
     { entry_id; header_name; num_cells; upload_status }
@@ -71,17 +76,19 @@ module Dataset_upload = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dataset_upload" (fun num_cells status version ->
-        { num_cells; status; version })
-    |> Jsont.Object.mem "num_cells"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.num_cells)
-    |> Jsont.Object.mem "status" Dataset_upload_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "version"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dataset_upload"
+           (fun num_cells status version -> { num_cells; status; version })
+        |> Jsont.Object.mem "num_cells"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.num_cells)
+        |> Jsont.Object.mem "status" Dataset_upload_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~num_cells ~status ~version () = { num_cells; status; version }
 end
@@ -103,72 +110,75 @@ module Dataset = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dataset"
-      (fun
-        case_sensitive
-        columns
-        created_at
-        description
-        encoding_version
-        id
-        name
-        num_cells
-        secret
-        status
-        updated_at
-        uploads
-      ->
-        {
-          case_sensitive;
-          columns;
-          created_at;
-          description;
-          encoding_version;
-          id;
-          name;
-          num_cells;
-          secret;
-          status;
-          updated_at;
-          uploads;
-        })
-    |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.case_sensitive)
-    |> Jsont.Object.mem "columns"
-         (Cloudflare_runtime.lenient [] (Jsont.list Dataset_column.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.columns)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "encoding_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.encoding_version)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "num_cells"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.num_cells)
-    |> Jsont.Object.mem "secret" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.mem "status" Dataset_upload_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "uploads"
-         (Cloudflare_runtime.lenient [] (Jsont.list Dataset_upload.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.uploads)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dataset"
+           (fun
+             case_sensitive
+             columns
+             created_at
+             description
+             encoding_version
+             id
+             name
+             num_cells
+             secret
+             status
+             updated_at
+             uploads
+           ->
+             {
+               case_sensitive;
+               columns;
+               created_at;
+               description;
+               encoding_version;
+               id;
+               name;
+               num_cells;
+               secret;
+               status;
+               updated_at;
+               uploads;
+             })
+        |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.case_sensitive)
+        |> Jsont.Object.mem "columns"
+             (Cloudflare_runtime.lenient [] (Jsont.list Dataset_column.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.columns)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "encoding_version"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.encoding_version)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "num_cells"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.num_cells)
+        |> Jsont.Object.mem "secret"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "status" Dataset_upload_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "uploads"
+             (Cloudflare_runtime.lenient [] (Jsont.list Dataset_upload.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.uploads)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?case_sensitive ~columns ?created_at ?description ~encoding_version
       ~id ~name ~num_cells ~secret ~status ?updated_at ~uploads () =
@@ -198,24 +208,27 @@ module New_dataset = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"New_dataset"
-      (fun case_sensitive description encoding_version name secret ->
-        { case_sensitive; description; encoding_version; name; secret })
-    |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.case_sensitive)
-    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "encoding_version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encoding_version)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "secret" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"New_dataset"
+           (fun case_sensitive description encoding_version name secret ->
+             { case_sensitive; description; encoding_version; name; secret })
+        |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.case_sensitive)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "encoding_version" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encoding_version)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "secret" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?case_sensitive ?description ?encoding_version ~name ?secret () =
     {
@@ -237,23 +250,26 @@ module Dataset_creation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dataset_creation"
-      (fun dataset encoding_version max_cells secret version ->
-        { dataset; encoding_version; max_cells; secret; version })
-    |> Jsont.Object.mem "dataset" Dataset.jsont ~enc:(fun (r : t) -> r.dataset)
-    |> Jsont.Object.mem "encoding_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.encoding_version)
-    |> Jsont.Object.mem "max_cells"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.max_cells)
-    |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.mem "version"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dataset_creation"
+           (fun dataset encoding_version max_cells secret version ->
+             { dataset; encoding_version; max_cells; secret; version })
+        |> Jsont.Object.mem "dataset" Dataset.jsont ~enc:(fun (r : t) ->
+            r.dataset)
+        |> Jsont.Object.mem "encoding_version"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.encoding_version)
+        |> Jsont.Object.mem "max_cells"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.max_cells)
+        |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~dataset ~encoding_version ~max_cells ?secret ~version () =
     { dataset; encoding_version; max_cells; secret; version }
@@ -267,19 +283,22 @@ module Dataset_update = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dataset_update"
-      (fun case_sensitive description name ->
-        { case_sensitive; description; name })
-    |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.case_sensitive)
-    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dataset_update"
+           (fun case_sensitive description name ->
+             { case_sensitive; description; name })
+        |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.case_sensitive)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?case_sensitive ?description ?name () =
     {
@@ -300,36 +319,39 @@ module Dataset_new_version = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dataset_new_version"
-      (fun case_sensitive columns encoding_version max_cells secret version ->
-        {
-          case_sensitive;
-          columns;
-          encoding_version;
-          max_cells;
-          secret;
-          version;
-        })
-    |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.case_sensitive)
-    |> Jsont.Object.mem "columns"
-         (Jsont.option (Jsont.list Dataset_column.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.columns)
-    |> Jsont.Object.mem "encoding_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.encoding_version)
-    |> Jsont.Object.mem "max_cells"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.max_cells)
-    |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.mem "version"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dataset_new_version"
+           (fun
+             case_sensitive columns encoding_version max_cells secret version ->
+             {
+               case_sensitive;
+               columns;
+               encoding_version;
+               max_cells;
+               secret;
+               version;
+             })
+        |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.case_sensitive)
+        |> Jsont.Object.mem "columns"
+             (Jsont.option (Jsont.list Dataset_column.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.columns)
+        |> Jsont.Object.mem "encoding_version"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.encoding_version)
+        |> Jsont.Object.mem "max_cells"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.max_cells)
+        |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?case_sensitive ?columns ~encoding_version ~max_cells ?secret
       ~version () =
@@ -340,11 +362,14 @@ module New_dataset_column_existing_column = struct
   type t = { entry_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"New_dataset_column_existing_column" (fun entry_id ->
-        { entry_id })
-    |> Jsont.Object.mem "entry_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.entry_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"New_dataset_column_existing_column"
+           (fun entry_id -> { entry_id })
+        |> Jsont.Object.mem "entry_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.entry_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~entry_id () = { entry_id }
 end
@@ -353,12 +378,14 @@ module New_dataset_column_new_column = struct
   type t = { entry_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"New_dataset_column_new_column" (fun entry_name ->
-        { entry_name })
-    |> Jsont.Object.mem "entry_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.entry_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"New_dataset_column_new_column"
+           (fun entry_name -> { entry_name })
+        |> Jsont.Object.mem "entry_name"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.entry_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~entry_name () = { entry_name }
 end
@@ -370,31 +397,34 @@ module New_dataset_column = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "entry_id" ], [ "entry_id" ]))
-            New_dataset_column_existing_column.jsont
-            (fun x -> Existing_column x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "entry_name" ], [ "entry_name" ]))
-            New_dataset_column_new_column.jsont
-            (fun x -> New_column x);
-        ]
-    in
-    let enc = function
-      | Existing_column x ->
-          Cloudflare_runtime.Untagged.encode
-            New_dataset_column_existing_column.jsont x
-      | New_column x ->
-          Cloudflare_runtime.Untagged.encode New_dataset_column_new_column.jsont
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"New_dataset_column" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "entry_id" ], [ "entry_id" ]))
+                 New_dataset_column_existing_column.jsont
+                 (fun x -> Existing_column x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "entry_name" ], [ "entry_name" ]))
+                 New_dataset_column_new_column.jsont
+                 (fun x -> New_column x);
+             ]
+         in
+         let enc = function
+           | Existing_column x ->
+               Cloudflare_runtime.Untagged.encode
+                 New_dataset_column_existing_column.jsont x
+           | New_column x ->
+               Cloudflare_runtime.Untagged.encode
+                 New_dataset_column_new_column.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"New_dataset_column" ~dec ~enc Jsont.json))
 end
 
 let list ~account_id () =

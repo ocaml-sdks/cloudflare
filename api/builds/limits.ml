@@ -9,18 +9,20 @@ module Get_account_limit_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_account_limit_response"
-      (fun build_minutes_refresh_on has_reached_build_minutes_limit ->
-        { build_minutes_refresh_on; has_reached_build_minutes_limit })
-    |> Jsont.Object.mem "build_minutes_refresh_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_minutes_refresh_on)
-    |> Jsont.Object.mem "has_reached_build_minutes_limit"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.has_reached_build_minutes_limit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_account_limit_response"
+           (fun build_minutes_refresh_on has_reached_build_minutes_limit ->
+             { build_minutes_refresh_on; has_reached_build_minutes_limit })
+        |> Jsont.Object.mem "build_minutes_refresh_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_minutes_refresh_on)
+        |> Jsont.Object.mem "has_reached_build_minutes_limit"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.has_reached_build_minutes_limit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?build_minutes_refresh_on ?has_reached_build_minutes_limit () =
     { build_minutes_refresh_on; has_reached_build_minutes_limit }

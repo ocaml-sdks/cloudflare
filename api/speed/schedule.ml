@@ -16,8 +16,10 @@ module Schedule_frequency = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Schedule_frequency" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Schedule_frequency" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Region = struct
@@ -94,7 +96,9 @@ module Region = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Region" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Region" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Schedule = struct
@@ -105,18 +109,20 @@ module Schedule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schedule" (fun frequency region url ->
-        { frequency; region; url })
-    |> Jsont.Object.mem "frequency" (Jsont.option Schedule_frequency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.frequency)
-    |> Jsont.Object.mem "region" (Jsont.option Region.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schedule" (fun frequency region url ->
+             { frequency; region; url })
+        |> Jsont.Object.mem "frequency" (Jsont.option Schedule_frequency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.frequency)
+        |> Jsont.Object.mem "region" (Jsont.option Region.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?frequency ?region ?url () = { frequency; region; url }
 end
@@ -195,7 +201,9 @@ module Get_region = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_region" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_region" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Device_type = struct
@@ -212,7 +220,10 @@ module Device_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Device_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Device_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Lighthouse_error_code = struct
@@ -241,8 +252,10 @@ module Lighthouse_error_code = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Lighthouse_error_code" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Lighthouse_error_code" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Lighthouse_report_error = struct
@@ -253,19 +266,21 @@ module Lighthouse_report_error = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Lighthouse_report_error"
-      (fun code detail final_displayed_url ->
-        { code; detail; final_displayed_url })
-    |> Jsont.Object.mem "code" (Jsont.option Lighthouse_error_code.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "detail" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.detail)
-    |> Jsont.Object.mem "finalDisplayedUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.final_displayed_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Lighthouse_report_error"
+           (fun code detail final_displayed_url ->
+             { code; detail; final_displayed_url })
+        |> Jsont.Object.mem "code" (Jsont.option Lighthouse_error_code.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code)
+        |> Jsont.Object.mem "detail" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.detail)
+        |> Jsont.Object.mem "finalDisplayedUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.final_displayed_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?code ?detail ?final_displayed_url () =
     { code; detail; final_displayed_url }
@@ -287,8 +302,10 @@ module Lighthouse_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Lighthouse_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Lighthouse_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Lighthouse_report = struct
@@ -308,72 +325,74 @@ module Lighthouse_report = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Lighthouse_report"
-      (fun
-        cls
-        device_type
-        error
-        fcp
-        json_report_url
-        lcp
-        performance_score
-        si
-        state
-        tbt
-        ttfb
-        tti
-      ->
-        {
-          cls;
-          device_type;
-          error;
-          fcp;
-          json_report_url;
-          lcp;
-          performance_score;
-          si;
-          state;
-          tbt;
-          ttfb;
-          tti;
-        })
-    |> Jsont.Object.mem "cls" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cls)
-    |> Jsont.Object.mem "deviceType" (Jsont.option Device_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_type)
-    |> Jsont.Object.mem "error" (Jsont.option Lighthouse_report_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "fcp" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fcp)
-    |> Jsont.Object.mem "jsonReportUrl" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.json_report_url)
-    |> Jsont.Object.mem "lcp" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lcp)
-    |> Jsont.Object.mem "performanceScore" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performance_score)
-    |> Jsont.Object.mem "si" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.si)
-    |> Jsont.Object.mem "state" (Jsont.option Lighthouse_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "tbt" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tbt)
-    |> Jsont.Object.mem "ttfb" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ttfb)
-    |> Jsont.Object.mem "tti" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tti)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Lighthouse_report"
+           (fun
+             cls
+             device_type
+             error
+             fcp
+             json_report_url
+             lcp
+             performance_score
+             si
+             state
+             tbt
+             ttfb
+             tti
+           ->
+             {
+               cls;
+               device_type;
+               error;
+               fcp;
+               json_report_url;
+               lcp;
+               performance_score;
+               si;
+               state;
+               tbt;
+               ttfb;
+               tti;
+             })
+        |> Jsont.Object.mem "cls" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cls)
+        |> Jsont.Object.mem "deviceType" (Jsont.option Device_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_type)
+        |> Jsont.Object.mem "error" (Jsont.option Lighthouse_report_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "fcp" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fcp)
+        |> Jsont.Object.mem "jsonReportUrl" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.json_report_url)
+        |> Jsont.Object.mem "lcp" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lcp)
+        |> Jsont.Object.mem "performanceScore" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.performance_score)
+        |> Jsont.Object.mem "si" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.si)
+        |> Jsont.Object.mem "state" (Jsont.option Lighthouse_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "tbt" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tbt)
+        |> Jsont.Object.mem "ttfb" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttfb)
+        |> Jsont.Object.mem "tti" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tti)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cls ?device_type ?error ?fcp ?json_report_url ?lcp
       ?performance_score ?si ?state ?tbt ?ttfb ?tti () =
@@ -397,15 +416,17 @@ module Labeled_region = struct
   type t = { label : string option; value : Region.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Labeled_region" (fun label value ->
-        { label; value })
-    |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "value" (Jsont.option Region.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Labeled_region" (fun label value ->
+             { label; value })
+        |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "value" (Jsont.option Region.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?label ?value () = { label; value }
 end
@@ -422,41 +443,53 @@ module Page_test = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Page_test"
-      (fun date desktop_report id mobile_report region schedule_frequency url ->
-        {
-          date;
-          desktop_report;
-          id;
-          mobile_report;
-          region;
-          schedule_frequency;
-          url;
-        })
-    |> Jsont.Object.mem "date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "desktopReport" (Jsont.option Lighthouse_report.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.desktop_report)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "mobileReport" (Jsont.option Lighthouse_report.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mobile_report)
-    |> Jsont.Object.mem "region" (Jsont.option Labeled_region.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "scheduleFrequency"
-         (Jsont.option Schedule_frequency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schedule_frequency)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Page_test"
+           (fun
+             date
+             desktop_report
+             id
+             mobile_report
+             region
+             schedule_frequency
+             url
+           ->
+             {
+               date;
+               desktop_report;
+               id;
+               mobile_report;
+               region;
+               schedule_frequency;
+               url;
+             })
+        |> Jsont.Object.mem "date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "desktopReport"
+             (Jsont.option Lighthouse_report.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.desktop_report)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "mobileReport"
+             (Jsont.option Lighthouse_report.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mobile_report)
+        |> Jsont.Object.mem "region" (Jsont.option Labeled_region.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "scheduleFrequency"
+             (Jsont.option Schedule_frequency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schedule_frequency)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?date ?desktop_report ?id ?mobile_report ?region ?schedule_frequency
       ?url () =
@@ -467,15 +500,17 @@ module Create_result = struct
   type t = { schedule : Schedule.t option; test : Page_test.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun schedule test ->
-        { schedule; test })
-    |> Jsont.Object.mem "schedule" (Jsont.option Schedule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schedule)
-    |> Jsont.Object.mem "test" (Jsont.option Page_test.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.test)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_result" (fun schedule test ->
+             { schedule; test })
+        |> Jsont.Object.mem "schedule" (Jsont.option Schedule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schedule)
+        |> Jsont.Object.mem "test" (Jsont.option Page_test.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.test)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?schedule ?test () = { schedule; test }
 end
@@ -484,11 +519,13 @@ module Delete_result = struct
   type t = { count : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun count -> { count })
-    |> Jsont.Object.mem "count" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun count -> { count })
+        |> Jsont.Object.mem "count" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?count () = { count }
 end

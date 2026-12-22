@@ -11,23 +11,27 @@ module Managed_transforms_managed_request_headers_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Managed_transforms_managed_request_headers_item"
-      (fun conflicts_with enabled has_conflict id ->
-        { conflicts_with; enabled; has_conflict; id })
-    |> Jsont.Object.mem "conflicts_with"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conflicts_with)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "has_conflict"
-         (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.has_conflict)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Managed_transforms_managed_request_headers_item"
+           (fun conflicts_with enabled has_conflict id ->
+             { conflicts_with; enabled; has_conflict; id })
+        |> Jsont.Object.mem "conflicts_with"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.conflicts_with)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "has_conflict"
+             (Cloudflare_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.has_conflict)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?conflicts_with ~enabled ?(has_conflict = false) ~id () =
     { conflicts_with; enabled; has_conflict; id }
@@ -42,23 +46,27 @@ module Managed_transforms_managed_response_headers_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Managed_transforms_managed_response_headers_item"
-      (fun conflicts_with enabled has_conflict id ->
-        { conflicts_with; enabled; has_conflict; id })
-    |> Jsont.Object.mem "conflicts_with"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conflicts_with)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "has_conflict"
-         (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false
-         ~enc_omit:(fun v -> v = false)
-         ~enc:(fun (r : t) -> r.has_conflict)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Managed_transforms_managed_response_headers_item"
+           (fun conflicts_with enabled has_conflict id ->
+             { conflicts_with; enabled; has_conflict; id })
+        |> Jsont.Object.mem "conflicts_with"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.conflicts_with)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "has_conflict"
+             (Cloudflare_runtime.lenient false Jsont.bool)
+             ~dec_absent:false
+             ~enc_omit:(fun v -> v = false)
+             ~enc:(fun (r : t) -> r.has_conflict)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?conflicts_with ~enabled ?(has_conflict = false) ~id () =
     { conflicts_with; enabled; has_conflict; id }
@@ -73,20 +81,24 @@ module Managed_transforms = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Managed_transforms"
-      (fun managed_request_headers managed_response_headers ->
-        { managed_request_headers; managed_response_headers })
-    |> Jsont.Object.mem "managed_request_headers"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Managed_transforms_managed_request_headers_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.managed_request_headers)
-    |> Jsont.Object.mem "managed_response_headers"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Managed_transforms_managed_response_headers_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.managed_response_headers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Managed_transforms"
+           (fun managed_request_headers managed_response_headers ->
+             { managed_request_headers; managed_response_headers })
+        |> Jsont.Object.mem "managed_request_headers"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Managed_transforms_managed_request_headers_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.managed_request_headers)
+        |> Jsont.Object.mem "managed_response_headers"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Managed_transforms_managed_response_headers_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.managed_response_headers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~managed_request_headers ~managed_response_headers () =
     { managed_request_headers; managed_response_headers }
@@ -101,20 +113,24 @@ module Managed_transforms_patch = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Managed_transforms_patch"
-      (fun managed_request_headers managed_response_headers ->
-        { managed_request_headers; managed_response_headers })
-    |> Jsont.Object.mem "managed_request_headers"
-         (Jsont.option
-            (Jsont.list Managed_transforms_managed_request_headers_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.managed_request_headers)
-    |> Jsont.Object.mem "managed_response_headers"
-         (Jsont.option
-            (Jsont.list Managed_transforms_managed_response_headers_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.managed_response_headers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Managed_transforms_patch"
+           (fun managed_request_headers managed_response_headers ->
+             { managed_request_headers; managed_response_headers })
+        |> Jsont.Object.mem "managed_request_headers"
+             (Jsont.option
+                (Jsont.list
+                   Managed_transforms_managed_request_headers_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.managed_request_headers)
+        |> Jsont.Object.mem "managed_response_headers"
+             (Jsont.option
+                (Jsont.list
+                   Managed_transforms_managed_response_headers_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.managed_response_headers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?managed_request_headers ?managed_response_headers () =
     { managed_request_headers; managed_response_headers }

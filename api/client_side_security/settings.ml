@@ -11,31 +11,34 @@ module Get_zone_settings_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_zone_settings_response"
-      (fun
-        enabled
-        updated_at
-        use_cloudflare_reporting_endpoint
-        use_connection_url_path
-      ->
-        {
-          enabled;
-          updated_at;
-          use_cloudflare_reporting_endpoint;
-          use_connection_url_path;
-        })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "use_cloudflare_reporting_endpoint"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.use_cloudflare_reporting_endpoint)
-    |> Jsont.Object.mem "use_connection_url_path"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.use_connection_url_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_zone_settings_response"
+           (fun
+             enabled
+             updated_at
+             use_cloudflare_reporting_endpoint
+             use_connection_url_path
+           ->
+             {
+               enabled;
+               updated_at;
+               use_cloudflare_reporting_endpoint;
+               use_connection_url_path;
+             })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "use_cloudflare_reporting_endpoint"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.use_cloudflare_reporting_endpoint)
+        |> Jsont.Object.mem "use_connection_url_path"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.use_connection_url_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~updated_at ~use_cloudflare_reporting_endpoint
       ~use_connection_url_path () =
@@ -55,20 +58,30 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun enabled use_cloudflare_reporting_endpoint use_connection_url_path ->
-        { enabled; use_cloudflare_reporting_endpoint; use_connection_url_path })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "use_cloudflare_reporting_endpoint"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.use_cloudflare_reporting_endpoint)
-    |> Jsont.Object.mem "use_connection_url_path" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_connection_url_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body"
+           (fun
+             enabled
+             use_cloudflare_reporting_endpoint
+             use_connection_url_path
+           ->
+             {
+               enabled;
+               use_cloudflare_reporting_endpoint;
+               use_connection_url_path;
+             })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "use_cloudflare_reporting_endpoint"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.use_cloudflare_reporting_endpoint)
+        |> Jsont.Object.mem "use_connection_url_path" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_connection_url_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?use_cloudflare_reporting_endpoint ?use_connection_url_path
       () =
@@ -84,31 +97,34 @@ module Update_zone_settings_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_zone_settings_response"
-      (fun
-        enabled
-        updated_at
-        use_cloudflare_reporting_endpoint
-        use_connection_url_path
-      ->
-        {
-          enabled;
-          updated_at;
-          use_cloudflare_reporting_endpoint;
-          use_connection_url_path;
-        })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "use_cloudflare_reporting_endpoint"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.use_cloudflare_reporting_endpoint)
-    |> Jsont.Object.mem "use_connection_url_path"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.use_connection_url_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_zone_settings_response"
+           (fun
+             enabled
+             updated_at
+             use_cloudflare_reporting_endpoint
+             use_connection_url_path
+           ->
+             {
+               enabled;
+               updated_at;
+               use_cloudflare_reporting_endpoint;
+               use_connection_url_path;
+             })
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "use_cloudflare_reporting_endpoint"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.use_cloudflare_reporting_endpoint)
+        |> Jsont.Object.mem "use_connection_url_path"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.use_connection_url_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~updated_at ~use_cloudflare_reporting_endpoint
       ~use_connection_url_path () =

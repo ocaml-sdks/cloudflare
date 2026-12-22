@@ -6,15 +6,17 @@ module List_result_asn_info_value = struct
   type t = { asn : int; country : string option; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_asn_info_value" (fun asn country name ->
-        { asn; country; name })
-    |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_asn_info_value"
+           (fun asn country name -> { asn; country; name })
+        |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~asn ?country ?name () = { asn; country; name }
 end
@@ -28,23 +30,26 @@ module List_result_meta = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_meta"
-      (fun data_time effective_collector query_time stale ->
-        { data_time; effective_collector; query_time; stale })
-    |> Jsont.Object.mem "dataTime"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.data_time)
-    |> Jsont.Object.mem "effectiveCollector" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.effective_collector)
-    |> Jsont.Object.mem "queryTime"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query_time)
-    |> Jsont.Object.mem "stale" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.stale)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_meta"
+           (fun data_time effective_collector query_time stale ->
+             { data_time; effective_collector; query_time; stale })
+        |> Jsont.Object.mem "dataTime"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data_time)
+        |> Jsont.Object.mem "effectiveCollector" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.effective_collector)
+        |> Jsont.Object.mem "queryTime"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query_time)
+        |> Jsont.Object.mem "stale"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.stale)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?data_time ?effective_collector ?query_time ~stale () =
     { data_time; effective_collector; query_time; stale }
@@ -59,22 +64,26 @@ module List_result_paths_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_paths_item"
-      (fun collectors paths_count peers_count segment ->
-        { collectors; paths_count; peers_count; segment })
-    |> Jsont.Object.mem "collectors"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.collectors)
-    |> Jsont.Object.mem "pathsCount" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.paths_count)
-    |> Jsont.Object.mem "peersCount" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.peers_count)
-    |> Jsont.Object.mem "segment"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.segment)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result_paths_item"
+           (fun collectors paths_count peers_count segment ->
+             { collectors; paths_count; peers_count; segment })
+        |> Jsont.Object.mem "collectors"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.collectors)
+        |> Jsont.Object.mem "pathsCount"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.paths_count)
+        |> Jsont.Object.mem "peersCount"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.peers_count)
+        |> Jsont.Object.mem "segment"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.segment)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~collectors ~paths_count ~peers_count ~segment () =
     { collectors; paths_count; peers_count; segment }
@@ -90,25 +99,28 @@ module List_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun asn_info collectors meta paths ->
-        { asn_info; collectors; meta; paths })
-    |> Jsont.Object.mem "asnInfo"
-         (Jsont.option
-            (Jsont.Object.as_string_map List_result_asn_info_value.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.asn_info)
-    |> Jsont.Object.mem "collectors"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.collectors)
-    |> Jsont.Object.mem "meta" List_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
-    |> Jsont.Object.mem "paths"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_paths_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.paths)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result"
+           (fun asn_info collectors meta paths ->
+             { asn_info; collectors; meta; paths })
+        |> Jsont.Object.mem "asnInfo"
+             (Jsont.option
+                (Jsont.Object.as_string_map List_result_asn_info_value.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.asn_info)
+        |> Jsont.Object.mem "collectors"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.collectors)
+        |> Jsont.Object.mem "meta" List_result_meta.jsont ~enc:(fun (r : t) ->
+            r.meta)
+        |> Jsont.Object.mem "paths"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list List_result_paths_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.paths)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?asn_info ~collectors ~meta ~paths () =
     { asn_info; collectors; meta; paths }
@@ -121,7 +133,10 @@ module List_ip_version = struct
   let to_string = function Ipv4 -> "IPv4" | Ipv6 -> "IPv6" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_ip_version" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_ip_version" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_format = struct
@@ -131,7 +146,10 @@ module List_format = struct
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~asn ?ip_version ?collector ?format () =

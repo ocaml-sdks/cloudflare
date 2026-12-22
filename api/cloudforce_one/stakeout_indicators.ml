@@ -6,11 +6,13 @@ module Aggregate_response_aggregations_item = struct
   type t = { count : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_response_aggregations_item" (fun count ->
-        { count })
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_response_aggregations_item"
+           (fun count -> { count })
+        |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count () = { count }
 end
@@ -24,23 +26,25 @@ module Aggregate_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_response"
-      (fun aggregate_by aggregations failed_datasets total ->
-        { aggregate_by; aggregations; failed_datasets; total })
-    |> Jsont.Object.mem "aggregateBy"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.aggregate_by)
-    |> Jsont.Object.mem "aggregations"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Aggregate_response_aggregations_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.aggregations)
-    |> Jsont.Object.mem "failedDatasets"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.failed_datasets)
-    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aggregate_response"
+           (fun aggregate_by aggregations failed_datasets total ->
+             { aggregate_by; aggregations; failed_datasets; total })
+        |> Jsont.Object.mem "aggregateBy"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.aggregate_by)
+        |> Jsont.Object.mem "aggregations"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Aggregate_response_aggregations_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.aggregations)
+        |> Jsont.Object.mem "failedDatasets"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.failed_datasets)
+        |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~aggregate_by ~aggregations ~failed_datasets ~total () =
     { aggregate_by; aggregations; failed_datasets; total }
@@ -60,8 +64,10 @@ module Aggregate_measure = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Aggregate_measure" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Aggregate_measure" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let aggregate ~account_id ~aggregate_by ?measure ?tag_uuid ?dataset_ids

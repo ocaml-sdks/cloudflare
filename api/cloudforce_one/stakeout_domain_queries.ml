@@ -6,11 +6,14 @@ module Create_body_string_matches_item = struct
   type t = { pattern : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_string_matches_item" (fun pattern ->
-        { pattern })
-    |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_string_matches_item"
+           (fun pattern -> { pattern })
+        |> Jsont.Object.mem "pattern"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pattern)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pattern () = { pattern }
 end
@@ -27,48 +30,50 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        max_time
-        min_time
-        scan
-        scan_matches
-        search_lookback
-        string_matches
-        tag
-      ->
-        {
-          max_time;
-          min_time;
-          scan;
-          scan_matches;
-          search_lookback;
-          string_matches;
-          tag;
-        })
-    |> Jsont.Object.mem "max_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_time)
-    |> Jsont.Object.mem "min_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_time)
-    |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scan)
-    |> Jsont.Object.mem "scan_matches" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scan_matches)
-    |> Jsont.Object.mem "search_lookback" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search_lookback)
-    |> Jsont.Object.mem "string_matches"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Create_body_string_matches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.string_matches)
-    |> Jsont.Object.mem "tag" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             max_time
+             min_time
+             scan
+             scan_matches
+             search_lookback
+             string_matches
+             tag
+           ->
+             {
+               max_time;
+               min_time;
+               scan;
+               scan_matches;
+               search_lookback;
+               string_matches;
+               tag;
+             })
+        |> Jsont.Object.mem "max_time" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_time)
+        |> Jsont.Object.mem "min_time" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_time)
+        |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scan)
+        |> Jsont.Object.mem "scan_matches" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scan_matches)
+        |> Jsont.Object.mem "search_lookback" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search_lookback)
+        |> Jsont.Object.mem "string_matches"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Create_body_string_matches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.string_matches)
+        |> Jsont.Object.mem "tag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_time ?min_time ?scan ?scan_matches ?search_lookback
       ~string_matches ~tag () =

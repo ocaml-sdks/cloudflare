@@ -16,7 +16,10 @@ module Policy_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Policy_action" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Policy_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Policy_audit_entry_source = struct
@@ -33,8 +36,10 @@ module Policy_audit_entry_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Policy_audit_entry_source" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Policy_audit_entry_source" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Policy_audit_entry = struct
@@ -52,61 +57,65 @@ module Policy_audit_entry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Policy_audit_entry"
-      (fun
-        action
-        balance_cents
-        billing_period_end
-        billing_period_start
-        created_at
-        policy_version
-        reason
-        source
-        threshold_cents
-        trigger
-      ->
-        {
-          action;
-          balance_cents;
-          billing_period_end;
-          billing_period_start;
-          created_at;
-          policy_version;
-          reason;
-          source;
-          threshold_cents;
-          trigger;
-        })
-    |> Jsont.Object.mem "action" Policy_action.jsont ~enc:(fun (r : t) ->
-        r.action)
-    |> Jsont.Object.mem "balance_cents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.balance_cents)
-    |> Jsont.Object.mem "billing_period_end"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_period_end)
-    |> Jsont.Object.mem "billing_period_start"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_period_start)
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "policy_version"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.policy_version)
-    |> Jsont.Object.mem "reason" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "source" Policy_audit_entry_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "threshold_cents"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.threshold_cents)
-    |> Jsont.Object.mem "trigger" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.trigger)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Policy_audit_entry"
+           (fun
+             action
+             balance_cents
+             billing_period_end
+             billing_period_start
+             created_at
+             policy_version
+             reason
+             source
+             threshold_cents
+             trigger
+           ->
+             {
+               action;
+               balance_cents;
+               billing_period_end;
+               billing_period_start;
+               created_at;
+               policy_version;
+               reason;
+               source;
+               threshold_cents;
+               trigger;
+             })
+        |> Jsont.Object.mem "action" Policy_action.jsont ~enc:(fun (r : t) ->
+            r.action)
+        |> Jsont.Object.mem "balance_cents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.balance_cents)
+        |> Jsont.Object.mem "billing_period_end"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_period_end)
+        |> Jsont.Object.mem "billing_period_start"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_period_start)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "policy_version"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.policy_version)
+        |> Jsont.Object.mem "reason"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "source" Policy_audit_entry_source.jsont
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "threshold_cents"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.threshold_cents)
+        |> Jsont.Object.mem "trigger"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.trigger)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action ~balance_cents ?billing_period_end ?billing_period_start
       ?created_at ~policy_version ~reason ~source ~threshold_cents ~trigger () =
@@ -138,7 +147,10 @@ module List_period = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_period" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_period" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ~policy_id ?limit ?period () =

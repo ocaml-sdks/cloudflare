@@ -6,10 +6,14 @@ module Access_check_result = struct
   type t = { allowed : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Access_check_result" (fun allowed -> { allowed })
-    |> Jsont.Object.mem "allowed" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.allowed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Access_check_result" (fun allowed ->
+             { allowed })
+        |> Jsont.Object.mem "allowed"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.allowed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed () = { allowed }
 end

@@ -16,56 +16,59 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun
-        anniversary_date
-        annual_allocation
-        annual_remaining
-        annual_used
-        quarter_end
-        quarter_start
-        quota
-        remaining
-        used
-      ->
-        {
-          anniversary_date;
-          annual_allocation;
-          annual_remaining;
-          annual_used;
-          quarter_end;
-          quarter_start;
-          quota;
-          remaining;
-          used;
-        })
-    |> Jsont.Object.mem "anniversary_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.anniversary_date)
-    |> Jsont.Object.mem "annual_allocation"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.annual_allocation)
-    |> Jsont.Object.mem "annual_remaining"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.annual_remaining)
-    |> Jsont.Object.mem "annual_used" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.annual_used)
-    |> Jsont.Object.mem "quarter_end"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quarter_end)
-    |> Jsont.Object.mem "quarter_start"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quarter_start)
-    |> Jsont.Object.mem "quota" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.quota)
-    |> Jsont.Object.mem "remaining" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.remaining)
-    |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun
+             anniversary_date
+             annual_allocation
+             annual_remaining
+             annual_used
+             quarter_end
+             quarter_start
+             quota
+             remaining
+             used
+           ->
+             {
+               anniversary_date;
+               annual_allocation;
+               annual_remaining;
+               annual_used;
+               quarter_end;
+               quarter_start;
+               quota;
+               remaining;
+               used;
+             })
+        |> Jsont.Object.mem "anniversary_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.anniversary_date)
+        |> Jsont.Object.mem "annual_allocation"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.annual_allocation)
+        |> Jsont.Object.mem "annual_remaining"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.annual_remaining)
+        |> Jsont.Object.mem "annual_used"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.annual_used)
+        |> Jsont.Object.mem "quarter_end"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quarter_end)
+        |> Jsont.Object.mem "quarter_start"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quarter_start)
+        |> Jsont.Object.mem "quota" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.quota)
+        |> Jsont.Object.mem "remaining" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.remaining)
+        |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?anniversary_date ~annual_allocation ~annual_remaining ~annual_used
       ?quarter_end ?quarter_start ~quota ~remaining ~used () =
@@ -129,8 +132,10 @@ module Get_project_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_project_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_project_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_id ~project_type () =

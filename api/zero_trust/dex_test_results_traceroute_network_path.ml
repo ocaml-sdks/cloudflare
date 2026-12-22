@@ -22,27 +22,32 @@ module Execution_context = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Execution_context" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Execution_context" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Traceroute_test_result_network_path_response_hops_item_location = struct
   type t = { city : string option; state : string option; zip : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Traceroute_test_result_network_path_response_hops_item_location"
-      (fun city state zip -> { city; state; zip })
-    |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "zip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zip)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Traceroute_test_result_network_path_response_hops_item_location"
+           (fun city state zip -> { city; state; zip })
+        |> Jsont.Object.mem "city" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "zip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zip)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ?state ?zip () = { city; state; zip }
 end
@@ -70,9 +75,11 @@ module Traceroute_test_result_network_path_response_hops_item_mile = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Traceroute_test_result_network_path_response_hops_item_mile"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Traceroute_test_result_network_path_response_hops_item_mile"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Traceroute_test_result_network_path_response_hops_item = struct
@@ -90,52 +97,56 @@ module Traceroute_test_result_network_path_response_hops_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Traceroute_test_result_network_path_response_hops_item"
-      (fun asn aso ip_address location mile name packet_loss_pct rtt_ms ttl ->
-        {
-          asn;
-          aso;
-          ip_address;
-          location;
-          mile;
-          name;
-          packet_loss_pct;
-          rtt_ms;
-          ttl;
-        })
-    |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "aso" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aso)
-    |> Jsont.Object.mem "ipAddress" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "location"
-         (Jsont.option
-            Traceroute_test_result_network_path_response_hops_item_location
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "mile"
-         (Jsont.option
-            Traceroute_test_result_network_path_response_hops_item_mile.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mile)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "packetLossPct" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.packet_loss_pct)
-    |> Jsont.Object.mem "rttMs" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rtt_ms)
-    |> Jsont.Object.mem "ttl" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Traceroute_test_result_network_path_response_hops_item"
+           (fun
+             asn aso ip_address location mile name packet_loss_pct rtt_ms ttl ->
+             {
+               asn;
+               aso;
+               ip_address;
+               location;
+               mile;
+               name;
+               packet_loss_pct;
+               rtt_ms;
+               ttl;
+             })
+        |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.asn)
+        |> Jsont.Object.mem "aso" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aso)
+        |> Jsont.Object.mem "ipAddress" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip_address)
+        |> Jsont.Object.mem "location"
+             (Jsont.option
+                Traceroute_test_result_network_path_response_hops_item_location
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "mile"
+             (Jsont.option
+                Traceroute_test_result_network_path_response_hops_item_mile
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mile)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "packetLossPct" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.packet_loss_pct)
+        |> Jsont.Object.mem "rttMs" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rtt_ms)
+        |> Jsont.Object.mem "ttl" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?asn ?aso ?ip_address ?location ?mile ?name ?packet_loss_pct ?rtt_ms
       ~ttl () =
@@ -156,60 +167,63 @@ module Traceroute_test_result_network_path_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Traceroute_test_result_network_path_response"
-      (fun
-        colo
-        device_name
-        execution_context
-        hops
-        result_id
-        test_id
-        test_name
-        time_start
-        tunnel_type
-      ->
-        {
-          colo;
-          device_name;
-          execution_context;
-          hops;
-          result_id;
-          test_id;
-          test_name;
-          time_start;
-          tunnel_type;
-        })
-    |> Jsont.Object.mem "colo" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.colo)
-    |> Jsont.Object.mem "deviceName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.device_name)
-    |> Jsont.Object.mem "execution_context"
-         (Jsont.option Execution_context.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.execution_context)
-    |> Jsont.Object.mem "hops"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Traceroute_test_result_network_path_response_hops_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.hops)
-    |> Jsont.Object.mem "resultId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.result_id)
-    |> Jsont.Object.mem "testId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.test_id)
-    |> Jsont.Object.mem "testName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.test_name)
-    |> Jsont.Object.mem "time_start" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.time_start)
-    |> Jsont.Object.mem "tunnel_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tunnel_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Traceroute_test_result_network_path_response"
+           (fun
+             colo
+             device_name
+             execution_context
+             hops
+             result_id
+             test_id
+             test_name
+             time_start
+             tunnel_type
+           ->
+             {
+               colo;
+               device_name;
+               execution_context;
+               hops;
+               result_id;
+               test_id;
+               test_name;
+               time_start;
+               tunnel_type;
+             })
+        |> Jsont.Object.mem "colo" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.colo)
+        |> Jsont.Object.mem "deviceName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.device_name)
+        |> Jsont.Object.mem "execution_context"
+             (Jsont.option Execution_context.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.execution_context)
+        |> Jsont.Object.mem "hops"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list
+                   Traceroute_test_result_network_path_response_hops_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.hops)
+        |> Jsont.Object.mem "resultId"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.result_id)
+        |> Jsont.Object.mem "testId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.test_id)
+        |> Jsont.Object.mem "testName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.test_name)
+        |> Jsont.Object.mem "time_start" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.time_start)
+        |> Jsont.Object.mem "tunnel_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tunnel_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?colo ?device_name ?execution_context ~hops ~result_id ?test_id
       ?test_name ?time_start ?tunnel_type () =

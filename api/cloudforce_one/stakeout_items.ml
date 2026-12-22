@@ -11,19 +11,21 @@ module Query_result_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_result_item"
-      (fun created_at data id updated_at ->
-        { created_at; data; id; updated_at })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Query_result_item"
+           (fun created_at data id updated_at ->
+             { created_at; data; id; updated_at })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~data ~id ~updated_at () =
     { created_at; data; id; updated_at }
@@ -33,9 +35,11 @@ module Create_body_1 = struct
   type t = { data : Jsont.json }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1" (fun data -> { data })
-    |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_1" (fun data -> { data })
+        |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data () = { data }
 end
@@ -44,12 +48,14 @@ module Create_body_2 = struct
   type t = { data : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_2" (fun data -> { data })
-    |> Jsont.Object.mem "data"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_2" (fun data -> { data })
+        |> Jsont.Object.mem "data"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data () = { data }
 end
@@ -61,28 +67,30 @@ module Create_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "data" ], [ "data" ]))
-            Create_body_1.jsont
-            (fun x -> Create_body_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "data" ], [ "data" ]))
-            Create_body_2.jsont
-            (fun x -> Create_body_2 x);
-        ]
-    in
-    let enc = function
-      | Create_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Create_body_1.jsont x
-      | Create_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Create_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "data" ], [ "data" ]))
+                 Create_body_1.jsont
+                 (fun x -> Create_body_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "data" ], [ "data" ]))
+                 Create_body_2.jsont
+                 (fun x -> Create_body_2 x);
+             ]
+         in
+         let enc = function
+           | Create_body_1 x ->
+               Cloudflare_runtime.Untagged.encode Create_body_1.jsont x
+           | Create_body_2 x ->
+               Cloudflare_runtime.Untagged.encode Create_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body" ~dec ~enc Jsont.json))
 end
 
 module Create_response_1_result = struct
@@ -94,19 +102,21 @@ module Create_response_1_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_1_result"
-      (fun created_at data id updated_at ->
-        { created_at; data; id; updated_at })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_1_result"
+           (fun created_at data id updated_at ->
+             { created_at; data; id; updated_at })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~data ~id ~updated_at () =
     { created_at; data; id; updated_at }
@@ -116,13 +126,16 @@ module Create_response_1 = struct
   type t = { result : Create_response_1_result.t; success : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_1" (fun result success ->
-        { result; success })
-    |> Jsont.Object.mem "result" Create_response_1_result.jsont
-         ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_1" (fun result success ->
+             { result; success })
+        |> Jsont.Object.mem "result" Create_response_1_result.jsont
+             ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~result ~success () = { result; success }
 end
@@ -131,14 +144,16 @@ module Create_response_2_result_errors_item = struct
   type t = { data : Jsont.json; error : string; index : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_2_result_errors_item"
-      (fun data error index -> { data; error; index })
-    |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "error" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "index" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_2_result_errors_item"
+           (fun data error index -> { data; error; index })
+        |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "error" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "index" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.index)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data ~error ~index () = { data; error; index }
 end
@@ -151,18 +166,22 @@ module Create_response_2_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_2_result"
-      (fun errors failed inserted -> { errors; failed; inserted })
-    |> Jsont.Object.mem "errors"
-         (Jsont.option (Jsont.list Create_response_2_result_errors_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "failed" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failed)
-    |> Jsont.Object.mem "inserted" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.inserted)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_2_result"
+           (fun errors failed inserted -> { errors; failed; inserted })
+        |> Jsont.Object.mem "errors"
+             (Jsont.option
+                (Jsont.list Create_response_2_result_errors_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "failed" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failed)
+        |> Jsont.Object.mem "inserted"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.inserted)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?errors ?failed ~inserted () = { errors; failed; inserted }
 end
@@ -171,13 +190,16 @@ module Create_response_2 = struct
   type t = { result : Create_response_2_result.t; success : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_2" (fun result success ->
-        { result; success })
-    |> Jsont.Object.mem "result" Create_response_2_result.jsont
-         ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_response_2" (fun result success ->
+             { result; success })
+        |> Jsont.Object.mem "result" Create_response_2_result.jsont
+             ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.mem "success"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.success)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~result ~success () = { result; success }
 end
@@ -189,30 +211,32 @@ module Create_response = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "result"; "success" ], [ "success"; "result" ]))
-            Create_response_1.jsont
-            (fun x -> Create_response_1 x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "result"; "success" ], [ "success"; "result" ]))
-            Create_response_2.jsont
-            (fun x -> Create_response_2 x);
-        ]
-    in
-    let enc = function
-      | Create_response_1 x ->
-          Cloudflare_runtime.Untagged.encode Create_response_1.jsont x
-      | Create_response_2 x ->
-          Cloudflare_runtime.Untagged.encode Create_response_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_response" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "result"; "success" ], [ "success"; "result" ]))
+                 Create_response_1.jsont
+                 (fun x -> Create_response_1 x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "result"; "success" ], [ "success"; "result" ]))
+                 Create_response_2.jsont
+                 (fun x -> Create_response_2 x);
+             ]
+         in
+         let enc = function
+           | Create_response_1 x ->
+               Cloudflare_runtime.Untagged.encode Create_response_1.jsont x
+           | Create_response_2 x ->
+               Cloudflare_runtime.Untagged.encode Create_response_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_response" ~dec ~enc Jsont.json))
 end
 
 module Get_result = Create_response_1_result
@@ -221,9 +245,11 @@ module Update_body = struct
   type t = { data : Jsont.json }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun data -> { data })
-    |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun data -> { data })
+        |> Jsont.Object.mem "data" Jsont.json ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data () = { data }
 end
@@ -234,10 +260,13 @@ module Delete_result = struct
   type t = { deleted : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun deleted -> { deleted })
-    |> Jsont.Object.mem "deleted" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun deleted -> { deleted })
+        |> Jsont.Object.mem "deleted"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~deleted () = { deleted }
 end
@@ -280,8 +309,10 @@ module Search_body_filter_with_field_op = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Search_body_filter_with_field_op" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Search_body_filter_with_field_op" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Search_body_filter_with_field_value_4_item = struct
@@ -293,29 +324,34 @@ module Search_body_filter_with_field_value_4_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-        ]
-    in
-    let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Search_body_filter_with_field_value_4_item" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+                   Json x);
+             ]
+         in
+         let enc = function
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Search_body_filter_with_field_value_4_item" ~dec ~enc
+           Jsont.json))
 end
 
 module Search_body_filter_with_field_value = struct
@@ -332,17 +368,19 @@ module Search_body_filter_with_field = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_body_filter_with_field"
-      (fun field op value -> { field; op; value })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "op" Search_body_filter_with_field_op.jsont
-         ~enc:(fun (r : t) -> r.op)
-    |> Jsont.Object.mem "value"
-         (Jsont.option Search_body_filter_with_field_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_body_filter_with_field"
+           (fun field op value -> { field; op; value })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "op" Search_body_filter_with_field_op.jsont
+             ~enc:(fun (r : t) -> r.op)
+        |> Jsont.Object.mem "value"
+             (Jsont.option Search_body_filter_with_field_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~field ~op ?value () = { field; op; value }
 end
@@ -351,12 +389,15 @@ module Search_body_filter_with_and = struct
   type t = { and_ : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_body_filter_with_and" (fun and_ -> { and_ })
-    |> Jsont.Object.mem "and"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.and_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_body_filter_with_and" (fun and_ ->
+             { and_ })
+        |> Jsont.Object.mem "and"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.and_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~and_ () = { and_ }
 end
@@ -365,12 +406,15 @@ module Search_body_filter_with_or = struct
   type t = { or_ : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_body_filter_with_or" (fun or_ -> { or_ })
-    |> Jsont.Object.mem "or"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.or_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_body_filter_with_or" (fun or_ ->
+             { or_ })
+        |> Jsont.Object.mem "or"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.or_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~or_ () = { or_ }
 end
@@ -383,36 +427,40 @@ module Search_body_filter = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "field"; "op"; "value" ], [ "field"; "op" ]))
-            Search_body_filter_with_field.jsont
-            (fun x -> With_field x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "and" ], [ "and" ]))
-            Search_body_filter_with_and.jsont
-            (fun x -> With_and x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "or" ], [ "or" ]))
-            Search_body_filter_with_or.jsont
-            (fun x -> With_or x);
-        ]
-    in
-    let enc = function
-      | With_field x ->
-          Cloudflare_runtime.Untagged.encode Search_body_filter_with_field.jsont
-            x
-      | With_and x ->
-          Cloudflare_runtime.Untagged.encode Search_body_filter_with_and.jsont x
-      | With_or x ->
-          Cloudflare_runtime.Untagged.encode Search_body_filter_with_or.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Search_body_filter" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "field"; "op"; "value" ], [ "field"; "op" ]))
+                 Search_body_filter_with_field.jsont
+                 (fun x -> With_field x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "and" ], [ "and" ]))
+                 Search_body_filter_with_and.jsont
+                 (fun x -> With_and x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "or" ], [ "or" ]))
+                 Search_body_filter_with_or.jsont
+                 (fun x -> With_or x);
+             ]
+         in
+         let enc = function
+           | With_field x ->
+               Cloudflare_runtime.Untagged.encode
+                 Search_body_filter_with_field.jsont x
+           | With_and x ->
+               Cloudflare_runtime.Untagged.encode
+                 Search_body_filter_with_and.jsont x
+           | With_or x ->
+               Cloudflare_runtime.Untagged.encode
+                 Search_body_filter_with_or.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Search_body_filter" ~dec ~enc Jsont.json))
 end
 
 module Search_body_sort_order = struct
@@ -422,22 +470,26 @@ module Search_body_sort_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Search_body_sort_order" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Search_body_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Search_body_sort = struct
   type t = { field : string; order : Search_body_sort_order.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_body_sort" (fun field order ->
-        { field; order })
-    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "order" (Jsont.option Search_body_sort_order.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.order)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_body_sort" (fun field order ->
+             { field; order })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.mem "order" (Jsont.option Search_body_sort_order.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.order)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~field ?order () = { field; order }
 end
@@ -452,24 +504,26 @@ module Search_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Search_body" (fun cursor filter limit q sort ->
-        { cursor; filter; limit; q; sort })
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.mem "filter" (Jsont.option Search_body_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "q" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.q)
-    |> Jsont.Object.mem "sort" (Jsont.option Search_body_sort.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Search_body" (fun cursor filter limit q sort ->
+             { cursor; filter; limit; q; sort })
+        |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.mem "filter" (Jsont.option Search_body_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "q" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.q)
+        |> Jsont.Object.mem "sort" (Jsont.option Search_body_sort.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cursor ?filter ?limit ?q ?sort () =
     { cursor; filter; limit; q; sort }

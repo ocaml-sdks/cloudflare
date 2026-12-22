@@ -11,18 +11,21 @@ module Asset_category = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Asset_category" (fun id service type_ vendor ->
-        { id; service; type_; vendor })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Asset_category" (fun id service type_ vendor ->
+             { id; service; type_; vendor })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "vendor"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.vendor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?service ~type_ ?(vendor = "") () =
     { id; service; type_; vendor }
@@ -32,16 +35,18 @@ module Asset_field = struct
   type t = { link : string option; name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Asset_field" (fun link name value ->
-        { link; name; value })
-    |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.link)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Asset_field" (fun link name value ->
+             { link; name; value })
+        |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.link)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?link ~name ~value () = { link; name; value }
 end
@@ -58,31 +63,33 @@ module Asset = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Asset"
-      (fun category external_id fields id link name updated ->
-        { category; external_id; fields; id; link; name; updated })
-    |> Jsont.Object.mem "category" Asset_category.jsont ~enc:(fun (r : t) ->
-        r.category)
-    |> Jsont.Object.mem "external_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.external_id)
-    |> Jsont.Object.mem "fields"
-         (Cloudflare_runtime.lenient [] (Jsont.list Asset_field.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.link)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "updated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Asset"
+           (fun category external_id fields id link name updated ->
+             { category; external_id; fields; id; link; name; updated })
+        |> Jsont.Object.mem "category" Asset_category.jsont ~enc:(fun (r : t) ->
+            r.category)
+        |> Jsont.Object.mem "external_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.external_id)
+        |> Jsont.Object.mem "fields"
+             (Cloudflare_runtime.lenient [] (Jsont.list Asset_field.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.link)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~category ~external_id ?(fields = []) ?id ?link ~name ?updated () =
     { category; external_id; fields; id; link; name; updated }
@@ -102,63 +109,65 @@ module Dlp_context = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dlp_context"
-      (fun
-        created
-        deleted
-        entry_ids
-        id
-        match_context_max_extent
-        match_context_min_extent
-        match_context_payload
-        profile_id
-        updated
-      ->
-        {
-          created;
-          deleted;
-          entry_ids;
-          id;
-          match_context_max_extent;
-          match_context_min_extent;
-          match_context_payload;
-          profile_id;
-          updated;
-        })
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "deleted"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "entry_ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.entry_ids)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "match_context_max_extent"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_context_max_extent)
-    |> Jsont.Object.mem "match_context_min_extent"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_context_min_extent)
-    |> Jsont.Object.mem "match_context_payload" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_context_payload)
-    |> Jsont.Object.mem "profile_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.profile_id)
-    |> Jsont.Object.mem "updated"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dlp_context"
+           (fun
+             created
+             deleted
+             entry_ids
+             id
+             match_context_max_extent
+             match_context_min_extent
+             match_context_payload
+             profile_id
+             updated
+           ->
+             {
+               created;
+               deleted;
+               entry_ids;
+               id;
+               match_context_max_extent;
+               match_context_min_extent;
+               match_context_payload;
+               profile_id;
+               updated;
+             })
+        |> Jsont.Object.mem "created"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "deleted"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "entry_ids"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.entry_ids)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "match_context_max_extent"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_context_max_extent)
+        |> Jsont.Object.mem "match_context_min_extent"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_context_min_extent)
+        |> Jsont.Object.mem "match_context_payload" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_context_payload)
+        |> Jsont.Object.mem "profile_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.profile_id)
+        |> Jsont.Object.mem "updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created ?deleted ~entry_ids ?id ?match_context_max_extent
       ?match_context_min_extent ?match_context_payload ~profile_id ?updated () =
@@ -201,8 +210,10 @@ module Remediation_job_status_enum = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Remediation_job_status_enum" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Remediation_job_status_enum" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Remediation_job_summary = struct
@@ -214,19 +225,22 @@ module Remediation_job_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Remediation_job_summary"
-      (fun created_at id stale status -> { created_at; id; stale; status })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "stale" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.stale)
-    |> Jsont.Object.mem "status" Remediation_job_status_enum.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Remediation_job_summary"
+           (fun created_at id stale status -> { created_at; id; stale; status })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "stale"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.stale)
+        |> Jsont.Object.mem "status" Remediation_job_status_enum.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~id ~stale ~status () = { created_at; id; stale; status }
 end
@@ -247,8 +261,10 @@ module Webhook_invocation_summary_latest_job_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_invocation_summary_latest_job_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_invocation_summary_latest_job_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Webhook_invocation_summary_latest_job = struct
@@ -260,20 +276,23 @@ module Webhook_invocation_summary_latest_job = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_invocation_summary_latest_job"
-      (fun created_at id stale status -> { created_at; id; stale; status })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "stale" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.stale)
-    |> Jsont.Object.mem "status"
-         Webhook_invocation_summary_latest_job_status.jsont ~enc:(fun (r : t) ->
-           r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_invocation_summary_latest_job"
+           (fun created_at id stale status -> { created_at; id; stale; status })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "stale"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.stale)
+        |> Jsont.Object.mem "status"
+             Webhook_invocation_summary_latest_job_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~id ~stale ~status () = { created_at; id; stale; status }
 end
@@ -286,18 +305,21 @@ module Webhook_invocation_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_invocation_summary"
-      (fun latest_job webhook_id webhook_label ->
-        { latest_job; webhook_id; webhook_label })
-    |> Jsont.Object.mem "latest_job" Webhook_invocation_summary_latest_job.jsont
-         ~enc:(fun (r : t) -> r.latest_job)
-    |> Jsont.Object.mem "webhook_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.webhook_id)
-    |> Jsont.Object.mem "webhook_label"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.webhook_label)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_invocation_summary"
+           (fun latest_job webhook_id webhook_label ->
+             { latest_job; webhook_id; webhook_label })
+        |> Jsont.Object.mem "latest_job"
+             Webhook_invocation_summary_latest_job.jsont ~enc:(fun (r : t) ->
+               r.latest_job)
+        |> Jsont.Object.mem "webhook_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.webhook_id)
+        |> Jsont.Object.mem "webhook_label"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.webhook_label)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~latest_job ~webhook_id ~webhook_label () =
     { latest_job; webhook_id; webhook_label }
@@ -315,51 +337,53 @@ module Finding_instance = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Finding_instance"
-      (fun
-        affliction_date
-        asset
-        dlp_contexts
-        id
-        is_archived
-        remediations
-        webhooks
-      ->
-        {
-          affliction_date;
-          asset;
-          dlp_contexts;
-          id;
-          is_archived;
-          remediations;
-          webhooks;
-        })
-    |> Jsont.Object.mem "affliction_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.affliction_date)
-    |> Jsont.Object.mem "asset" Asset.jsont ~enc:(fun (r : t) -> r.asset)
-    |> Jsont.Object.mem "dlp_contexts"
-         (Cloudflare_runtime.lenient [] (Jsont.list Dlp_context.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.dlp_contexts)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_archived" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_archived)
-    |> Jsont.Object.mem "remediations"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Remediation_job_summary.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.remediations)
-    |> Jsont.Object.mem "webhooks"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Webhook_invocation_summary.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.webhooks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Finding_instance"
+           (fun
+             affliction_date
+             asset
+             dlp_contexts
+             id
+             is_archived
+             remediations
+             webhooks
+           ->
+             {
+               affliction_date;
+               asset;
+               dlp_contexts;
+               id;
+               is_archived;
+               remediations;
+               webhooks;
+             })
+        |> Jsont.Object.mem "affliction_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.affliction_date)
+        |> Jsont.Object.mem "asset" Asset.jsont ~enc:(fun (r : t) -> r.asset)
+        |> Jsont.Object.mem "dlp_contexts"
+             (Cloudflare_runtime.lenient [] (Jsont.list Dlp_context.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.dlp_contexts)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_archived" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_archived)
+        |> Jsont.Object.mem "remediations"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Remediation_job_summary.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.remediations)
+        |> Jsont.Object.mem "webhooks"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Webhook_invocation_summary.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.webhooks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?affliction_date ~asset ?(dlp_contexts = []) ?id ?is_archived
       ~remediations ~webhooks () =
@@ -381,7 +405,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_order = struct
@@ -400,7 +427,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_remediation_statuses_item = struct
@@ -432,21 +461,25 @@ module List_remediation_statuses_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_remediation_statuses_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_remediation_statuses_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Finding_instance_bulk_action_request = struct
   type t = { check_instances : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Finding_instance_bulk_action_request"
-      (fun check_instances -> { check_instances })
-    |> Jsont.Object.mem "check_instances"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.check_instances)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Finding_instance_bulk_action_request"
+           (fun check_instances -> { check_instances })
+        |> Jsont.Object.mem "check_instances"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.check_instances)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~check_instances () = { check_instances }
 end
@@ -458,7 +491,10 @@ module Direction_enum = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Direction_enum" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Direction_enum" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Finding_instance_export_order_filter_request_name = struct
@@ -475,8 +511,10 @@ module Finding_instance_export_order_filter_request_name = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Finding_instance_export_order_filter_request_name"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Finding_instance_export_order_filter_request_name"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Finding_instance_export_order_filter_request = struct
@@ -486,14 +524,16 @@ module Finding_instance_export_order_filter_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Finding_instance_export_order_filter_request"
-      (fun direction name -> { direction; name })
-    |> Jsont.Object.mem "direction" Direction_enum.jsont ~enc:(fun (r : t) ->
-        r.direction)
-    |> Jsont.Object.mem "name"
-         Finding_instance_export_order_filter_request_name.jsont
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Finding_instance_export_order_filter_request"
+           (fun direction name -> { direction; name })
+        |> Jsont.Object.mem "direction" Direction_enum.jsont
+             ~enc:(fun (r : t) -> r.direction)
+        |> Jsont.Object.mem "name"
+             Finding_instance_export_order_filter_request_name.jsont
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~direction ~name () = { direction; name }
 end
@@ -508,29 +548,38 @@ module Finding_instance_export_filter_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Finding_instance_export_filter_request"
-      (fun archived max_affliction_date min_affliction_date orders search ->
-        { archived; max_affliction_date; min_affliction_date; orders; search })
-    |> Jsont.Object.mem "archived" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived)
-    |> Jsont.Object.mem "max_affliction_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_affliction_date)
-    |> Jsont.Object.mem "min_affliction_date"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_affliction_date)
-    |> Jsont.Object.mem "orders"
-         (Jsont.option
-            (Jsont.list Finding_instance_export_order_filter_request.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.orders)
-    |> Jsont.Object.mem "search" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.search)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Finding_instance_export_filter_request"
+           (fun
+             archived max_affliction_date min_affliction_date orders search ->
+             {
+               archived;
+               max_affliction_date;
+               min_affliction_date;
+               orders;
+               search;
+             })
+        |> Jsont.Object.mem "archived" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived)
+        |> Jsont.Object.mem "max_affliction_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_affliction_date)
+        |> Jsont.Object.mem "min_affliction_date"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_affliction_date)
+        |> Jsont.Object.mem "orders"
+             (Jsont.option
+                (Jsont.list Finding_instance_export_order_filter_request.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.orders)
+        |> Jsont.Object.mem "search" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.search)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?archived ?max_affliction_date ?min_affliction_date ?orders ?search
       () =
@@ -563,7 +612,10 @@ module Status_enum = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status_enum" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status_enum" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Export_job_type_enum = struct
@@ -589,8 +641,10 @@ module Export_job_type_enum = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Export_job_type_enum" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Export_job_type_enum" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Export_job = struct
@@ -606,39 +660,43 @@ module Export_job = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Export_job"
-      (fun download_url errors file_name file_path id status type_ user_id ->
-        {
-          download_url;
-          errors;
-          file_name;
-          file_path;
-          id;
-          status;
-          type_;
-          user_id;
-        })
-    |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "errors" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "file_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_name)
-    |> Jsont.Object.mem "file_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_path)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "status" Status_enum.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "type" Export_job_type_enum.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.mem "user_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Export_job"
+           (fun
+             download_url errors file_name file_path id status type_ user_id ->
+             {
+               download_url;
+               errors;
+               file_name;
+               file_path;
+               id;
+               status;
+               type_;
+               user_id;
+             })
+        |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.download_url)
+        |> Jsont.Object.mem "errors" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "file_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_name)
+        |> Jsont.Object.mem "file_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_path)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "status" Status_enum.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.mem "type" Export_job_type_enum.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "user_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?download_url ?errors ?file_name ?file_path ~id ~status ~type_
       ~user_id () =

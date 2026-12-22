@@ -18,8 +18,10 @@ module Image_registry_permissions = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Image_registry_permissions" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Image_registry_permissions" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Image_registry_credentials_configuration = struct
@@ -29,17 +31,19 @@ module Image_registry_credentials_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Image_registry_credentials_configuration"
-      (fun expiration_minutes permissions ->
-        { expiration_minutes; permissions })
-    |> Jsont.Object.mem "expiration_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiration_minutes)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option (Jsont.list Image_registry_permissions.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Image_registry_credentials_configuration"
+           (fun expiration_minutes permissions ->
+             { expiration_minutes; permissions })
+        |> Jsont.Object.mem "expiration_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiration_minutes)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option (Jsont.list Image_registry_permissions.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expiration_minutes ?permissions () =
     { expiration_minutes; permissions }
@@ -54,20 +58,24 @@ module Containers_account_registry_token = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Containers_account_registry_token"
-      (fun account_id password registry_host username ->
-        { account_id; password; registry_host; username })
-    |> Jsont.Object.mem "account_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "password" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.password)
-    |> Jsont.Object.mem "registry_host"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.registry_host)
-    |> Jsont.Object.mem "username" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.username)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Containers_account_registry_token"
+           (fun account_id password registry_host username ->
+             { account_id; password; registry_host; username })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "password"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.password)
+        |> Jsont.Object.mem "registry_host"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.registry_host)
+        |> Jsont.Object.mem "username"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.username)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~password ~registry_host ~username () =
     { account_id; password; registry_host; username }

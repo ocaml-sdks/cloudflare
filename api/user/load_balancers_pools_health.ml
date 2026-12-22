@@ -11,22 +11,24 @@ module Origin_health_ip = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Origin_health_ip"
-      (fun failure_reason healthy response_code rtt ->
-        { failure_reason; healthy; response_code; rtt })
-    |> Jsont.Object.mem "failure_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failure_reason)
-    |> Jsont.Object.mem "healthy" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.healthy)
-    |> Jsont.Object.mem "response_code" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response_code)
-    |> Jsont.Object.mem "rtt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rtt)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Origin_health_ip"
+           (fun failure_reason healthy response_code rtt ->
+             { failure_reason; healthy; response_code; rtt })
+        |> Jsont.Object.mem "failure_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failure_reason)
+        |> Jsont.Object.mem "healthy" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.healthy)
+        |> Jsont.Object.mem "response_code" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response_code)
+        |> Jsont.Object.mem "rtt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rtt)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?failure_reason ?healthy ?response_code ?rtt () =
     { failure_reason; healthy; response_code; rtt }
@@ -36,11 +38,13 @@ module Origin_health = struct
   type t = { ip : Origin_health_ip.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Origin_health" (fun ip -> { ip })
-    |> Jsont.Object.mem "ip" (Jsont.option Origin_health_ip.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ip)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Origin_health" (fun ip -> { ip })
+        |> Jsont.Object.mem "ip" (Jsont.option Origin_health_ip.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ip)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ip () = { ip }
 end
@@ -49,16 +53,18 @@ module Get_result_pop_health = struct
   type t = { healthy : bool option; origins : Origin_health.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_pop_health" (fun healthy origins ->
-        { healthy; origins })
-    |> Jsont.Object.mem "healthy" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.healthy)
-    |> Jsont.Object.mem "origins"
-         (Jsont.option (Jsont.list Origin_health.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result_pop_health" (fun healthy origins ->
+             { healthy; origins })
+        |> Jsont.Object.mem "healthy" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.healthy)
+        |> Jsont.Object.mem "origins"
+             (Jsont.option (Jsont.list Origin_health.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.origins)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?healthy ?origins () = { healthy; origins }
 end
@@ -70,15 +76,18 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun pool_id pop_health ->
-        { pool_id; pop_health })
-    |> Jsont.Object.mem "pool_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pool_id)
-    |> Jsont.Object.mem "pop_health" (Jsont.option Get_result_pop_health.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pop_health)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun pool_id pop_health ->
+             { pool_id; pop_health })
+        |> Jsont.Object.mem "pool_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pool_id)
+        |> Jsont.Object.mem "pop_health"
+             (Jsont.option Get_result_pop_health.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pop_health)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?pool_id ?pop_health () = { pool_id; pop_health }
 end

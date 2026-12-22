@@ -18,68 +18,70 @@ module Responses = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Responses"
-      (fun
-        cf_resource_id
-        error_description
-        idp_id
-        idp_resource_id
-        logged_at
-        request_body
-        request_method
-        resource_group_name
-        resource_type
-        resource_user_email
-        status
-      ->
-        {
-          cf_resource_id;
-          error_description;
-          idp_id;
-          idp_resource_id;
-          logged_at;
-          request_body;
-          request_method;
-          resource_group_name;
-          resource_type;
-          resource_user_email;
-          status;
-        })
-    |> Jsont.Object.mem "cf_resource_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cf_resource_id)
-    |> Jsont.Object.mem "error_description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error_description)
-    |> Jsont.Object.mem "idp_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.idp_id)
-    |> Jsont.Object.mem "idp_resource_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.idp_resource_id)
-    |> Jsont.Object.mem "logged_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.logged_at)
-    |> Jsont.Object.mem "request_body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_body)
-    |> Jsont.Object.mem "request_method" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.request_method)
-    |> Jsont.Object.mem "resource_group_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_group_name)
-    |> Jsont.Object.mem "resource_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.mem "resource_user_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_user_email)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Responses"
+           (fun
+             cf_resource_id
+             error_description
+             idp_id
+             idp_resource_id
+             logged_at
+             request_body
+             request_method
+             resource_group_name
+             resource_type
+             resource_user_email
+             status
+           ->
+             {
+               cf_resource_id;
+               error_description;
+               idp_id;
+               idp_resource_id;
+               logged_at;
+               request_body;
+               request_method;
+               resource_group_name;
+               resource_type;
+               resource_user_email;
+               status;
+             })
+        |> Jsont.Object.mem "cf_resource_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cf_resource_id)
+        |> Jsont.Object.mem "error_description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error_description)
+        |> Jsont.Object.mem "idp_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.idp_id)
+        |> Jsont.Object.mem "idp_resource_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.idp_resource_id)
+        |> Jsont.Object.mem "logged_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logged_at)
+        |> Jsont.Object.mem "request_body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_body)
+        |> Jsont.Object.mem "request_method" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.request_method)
+        |> Jsont.Object.mem "resource_group_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_group_name)
+        |> Jsont.Object.mem "resource_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.mem "resource_user_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_user_email)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cf_resource_id ?error_description ?idp_id ?idp_resource_id
       ?logged_at ?request_body ?request_method ?resource_group_name
@@ -106,7 +108,9 @@ module Direction = struct
   let to_string = function Desc -> "desc" | Asc -> "asc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Status_2_item = struct
@@ -123,7 +127,10 @@ module Status_2_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status_2_item" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status_2_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Resource_type_item = struct
@@ -133,8 +140,10 @@ module Resource_type_item = struct
   let to_string = function USER -> "USER" | GROUP -> "GROUP" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Resource_type_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Resource_type_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Request_method_item = struct
@@ -155,8 +164,10 @@ module Request_method_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Request_method_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Request_method_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ?limit ?direction ?since ?until ~idp_id ?status

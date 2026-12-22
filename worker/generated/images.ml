@@ -15,45 +15,55 @@ module Metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Metadata"
-      (fun
-        id filename uploaded require_signed_urls meta variants draft creator ->
-        {
-          id;
-          filename;
-          uploaded;
-          require_signed_urls;
-          meta;
-          variants;
-          draft;
-          creator;
-        })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "uploaded" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.uploaded)
-    |> Jsont.Object.mem "requireSignedURLs"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.require_signed_urls)
-    |> Jsont.Object.mem "meta"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "variants"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.variants)
-    |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.draft)
-    |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Metadata"
+           (fun
+             id
+             filename
+             uploaded
+             require_signed_urls
+             meta
+             variants
+             draft
+             creator
+           ->
+             {
+               id;
+               filename;
+               uploaded;
+               require_signed_urls;
+               meta;
+               variants;
+               draft;
+               creator;
+             })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "uploaded" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.uploaded)
+        |> Jsont.Object.mem "requireSignedURLs"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.require_signed_urls)
+        |> Jsont.Object.mem "meta"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.meta)
+        |> Jsont.Object.mem "variants"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.variants)
+        |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.draft)
+        |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?filename ?uploaded ~require_signed_urls ?meta ~variants ?draft
       ?creator () =
@@ -77,17 +87,21 @@ module Signed_url_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Signed_url_options"
-      (fun variant expires_in key_name -> { variant; expires_in; key_name })
-    |> Jsont.Object.mem "variant" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.variant)
-    |> Jsont.Object.mem "expiresIn" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_in)
-    |> Jsont.Object.mem "keyName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Signed_url_options"
+           (fun variant expires_in key_name ->
+             { variant; expires_in; key_name })
+        |> Jsont.Object.mem "variant"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.variant)
+        |> Jsont.Object.mem "expiresIn" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_in)
+        |> Jsont.Object.mem "keyName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~variant ?expires_in ?key_name () = { variant; expires_in; key_name }
 end
@@ -100,20 +114,22 @@ module Update_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_options"
-      (fun require_signed_urls metadata creator ->
-        { require_signed_urls; metadata; creator })
-    |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_urls)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_options"
+           (fun require_signed_urls metadata creator ->
+             { require_signed_urls; metadata; creator })
+        |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_signed_urls)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?require_signed_urls ?metadata ?creator () =
     { require_signed_urls; metadata; creator }
@@ -130,29 +146,31 @@ module Upload_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Upload_options"
-      (fun id filename require_signed_urls metadata creator encoding ->
-        { id; filename; require_signed_urls; metadata; creator; encoding })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_urls)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encoding)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Upload_options"
+           (fun id filename require_signed_urls metadata creator encoding ->
+             { id; filename; require_signed_urls; metadata; creator; encoding })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_signed_urls)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encoding)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?filename ?require_signed_urls ?metadata ?creator ?encoding () =
     { id; filename; require_signed_urls; metadata; creator; encoding }
@@ -165,8 +183,10 @@ module List_options_sort_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_options_sort_order" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_options_sort_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Metadata_filter_operators_eq = struct
@@ -177,48 +197,57 @@ module Metadata_filter_operators_eq = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Metadata_filter_operators_eq" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Metadata_filter_operators_eq" ~dec ~enc Jsont.json))
 end
 
 module Metadata_filter_operators_in = struct
   type t = List of float list | List_2 of string list | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Jsont.number) (fun x -> List x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List_2 x);
-        ]
-    in
-    let enc = function
-      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.number) x
-      | List_2 x ->
-          Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Metadata_filter_operators_in" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array (Jsont.list Jsont.number)
+                 (fun x -> List x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Array (Jsont.list Jsont.string)
+                 (fun x -> List_2 x);
+             ]
+         in
+         let enc = function
+           | List x ->
+               Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.number) x
+           | List_2 x ->
+               Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Metadata_filter_operators_in" ~dec ~enc Jsont.json))
 end
 
 module Metadata_filter_operators = struct
@@ -232,27 +261,31 @@ module Metadata_filter_operators = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Metadata_filter_operators"
-      (fun eq in_ gt gte lt lte -> { eq; in_; gt; gte; lt; lte })
-    |> Jsont.Object.mem "eq" (Jsont.option Metadata_filter_operators_eq.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eq)
-    |> Jsont.Object.mem "in" (Jsont.option Metadata_filter_operators_in.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.in_)
-    |> Jsont.Object.mem "gt" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gt)
-    |> Jsont.Object.mem "gte" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gte)
-    |> Jsont.Object.mem "lt" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lt)
-    |> Jsont.Object.mem "lte" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lte)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Metadata_filter_operators"
+           (fun eq in_ gt gte lt lte -> { eq; in_; gt; gte; lt; lte })
+        |> Jsont.Object.mem "eq"
+             (Jsont.option Metadata_filter_operators_eq.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eq)
+        |> Jsont.Object.mem "in"
+             (Jsont.option Metadata_filter_operators_in.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.in_)
+        |> Jsont.Object.mem "gt" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gt)
+        |> Jsont.Object.mem "gte" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gte)
+        |> Jsont.Object.mem "lt" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lt)
+        |> Jsont.Object.mem "lte" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lte)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?eq ?in_ ?gt ?gte ?lt ?lte () = { eq; in_; gt; gte; lt; lte }
 end
@@ -266,32 +299,37 @@ module Metadata_filter_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "eq"; "in"; "gt"; "gte"; "lt"; "lte" ], []))
-            Metadata_filter_operators.jsont
-            (fun x -> Metadata_filter_operators x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Metadata_filter_operators x ->
-          Cloudflare_runtime.Untagged.encode Metadata_filter_operators.jsont x
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Metadata_filter_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "eq"; "in"; "gt"; "gte"; "lt"; "lte" ], []))
+                 Metadata_filter_operators.jsont
+                 (fun x -> Metadata_filter_operators x);
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.Number Jsont.number (fun x ->
+                   Number x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Metadata_filter_operators x ->
+               Cloudflare_runtime.Untagged.encode
+                 Metadata_filter_operators.jsont x
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Metadata_filter_value" ~dec ~enc Jsont.json))
 end
 
 module List_filter = struct
@@ -300,12 +338,15 @@ module List_filter = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_filter" (fun metadata -> { metadata })
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Metadata_filter_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_filter" (fun metadata -> { metadata })
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option
+                (Jsont.Object.as_string_map Metadata_filter_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?metadata () = { metadata }
 end
@@ -320,25 +361,28 @@ module List_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_options"
-      (fun limit cursor sort_order creator filter ->
-        { limit; cursor; sort_order; creator; filter })
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.mem "sortOrder" (Jsont.option List_options_sort_order.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort_order)
-    |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "filter" (Jsont.option List_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_options"
+           (fun limit cursor sort_order creator filter ->
+             { limit; cursor; sort_order; creator; filter })
+        |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.mem "sortOrder"
+             (Jsont.option List_options_sort_order.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort_order)
+        |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "filter" (Jsont.option List_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?limit ?cursor ?sort_order ?creator ?filter () =
     { limit; cursor; sort_order; creator; filter }
@@ -352,19 +396,21 @@ module List = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List" (fun images cursor list_complete ->
-        { images; cursor; list_complete })
-    |> Jsont.Object.mem "images"
-         (Cloudflare_runtime.lenient [] (Jsont.list Metadata.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.images)
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cursor)
-    |> Jsont.Object.mem "listComplete"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.list_complete)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List" (fun images cursor list_complete ->
+             { images; cursor; list_complete })
+        |> Jsont.Object.mem "images"
+             (Cloudflare_runtime.lenient [] (Jsont.list Metadata.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.images)
+        |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cursor)
+        |> Jsont.Object.mem "listComplete"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.list_complete)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~images ?cursor ~list_complete () = { images; cursor; list_complete }
 end
@@ -379,26 +425,28 @@ module Direct_upload_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Direct_upload_options"
-      (fun id require_signed_urls metadata creator expires_in ->
-        { id; require_signed_urls; metadata; creator; expires_in })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_urls)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "expiresIn" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_in)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Direct_upload_options"
+           (fun id require_signed_urls metadata creator expires_in ->
+             { id; require_signed_urls; metadata; creator; expires_in })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_signed_urls)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "expiresIn" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_in)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?require_signed_urls ?metadata ?creator ?expires_in () =
     { id; require_signed_urls; metadata; creator; expires_in }
@@ -408,13 +456,16 @@ module Direct_upload_result = struct
   type t = { id : string; upload_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Direct_upload_result" (fun id upload_url ->
-        { id; upload_url })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "uploadURL" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.upload_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Direct_upload_result" (fun id upload_url ->
+             { id; upload_url })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "uploadURL"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.upload_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~upload_url () = { id; upload_url }
 end
@@ -423,12 +474,14 @@ module Transformation_response_options = struct
   type t = { headers : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transformation_response_options" (fun headers ->
-        { headers })
-    |> Jsont.Object.mem "headers" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transformation_response_options"
+           (fun headers -> { headers })
+        |> Jsont.Object.mem "headers" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.headers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?headers () = { headers }
 end
@@ -437,12 +490,14 @@ module Transformation_output_options = struct
   type t = { encoding : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transformation_output_options" (fun encoding ->
-        { encoding })
-    |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encoding)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transformation_output_options" (fun encoding ->
+             { encoding })
+        |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encoding)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?encoding () = { encoding }
 end
@@ -451,15 +506,17 @@ module Transform_border_with_color = struct
   type t = { color : string option; width : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_border_with_color" (fun color width ->
-        { color; width })
-    |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transform_border_with_color"
+           (fun color width -> { color; width })
+        |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?color ?width () = { color; width }
 end
@@ -473,21 +530,23 @@ module Transform_border_with_top = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_border_with_top"
-      (fun top bottom left right -> { top; bottom; left; right })
-    |> Jsont.Object.mem "top" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.top)
-    |> Jsont.Object.mem "bottom" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bottom)
-    |> Jsont.Object.mem "left" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left)
-    |> Jsont.Object.mem "right" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.right)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transform_border_with_top"
+           (fun top bottom left right -> { top; bottom; left; right })
+        |> Jsont.Object.mem "top" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.top)
+        |> Jsont.Object.mem "bottom" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bottom)
+        |> Jsont.Object.mem "left" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left)
+        |> Jsont.Object.mem "right" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.right)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?top ?bottom ?left ?right () = { top; bottom; left; right }
 end
@@ -499,29 +558,33 @@ module Transform_border = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "color"; "width" ], []))
-            Transform_border_with_color.jsont
-            (fun x -> With_color x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "top"; "bottom"; "left"; "right" ], []))
-            Transform_border_with_top.jsont
-            (fun x -> With_top x);
-        ]
-    in
-    let enc = function
-      | With_color x ->
-          Cloudflare_runtime.Untagged.encode Transform_border_with_color.jsont x
-      | With_top x ->
-          Cloudflare_runtime.Untagged.encode Transform_border_with_top.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Transform_border" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "color"; "width" ], []))
+                 Transform_border_with_color.jsont
+                 (fun x -> With_color x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "top"; "bottom"; "left"; "right" ], []))
+                 Transform_border_with_top.jsont
+                 (fun x -> With_top x);
+             ]
+         in
+         let enc = function
+           | With_color x ->
+               Cloudflare_runtime.Untagged.encode
+                 Transform_border_with_color.jsont x
+           | With_top x ->
+               Cloudflare_runtime.Untagged.encode
+                 Transform_border_with_top.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Transform_border" ~dec ~enc Jsont.json))
 end
 
 module Transform_fit = struct
@@ -553,7 +616,10 @@ module Transform_fit = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transform_fit" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Transform_fit" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Transform_flip = struct
@@ -563,7 +629,10 @@ module Transform_flip = struct
   let to_string = function H -> "h" | V -> "v" | Hv -> "hv" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transform_flip" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Transform_flip" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Transform_gravity_with_mode_mode = struct
@@ -580,8 +649,10 @@ module Transform_gravity_with_mode_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transform_gravity_with_mode_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Transform_gravity_with_mode_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Transform_gravity_with_mode = struct
@@ -592,17 +663,19 @@ module Transform_gravity_with_mode = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_gravity_with_mode" (fun x y mode ->
-        { x; y; mode })
-    |> Jsont.Object.mem "x" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.x)
-    |> Jsont.Object.mem "y" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.y)
-    |> Jsont.Object.mem "mode" Transform_gravity_with_mode_mode.jsont
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transform_gravity_with_mode" (fun x y mode ->
+             { x; y; mode })
+        |> Jsont.Object.mem "x" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.x)
+        |> Jsont.Object.mem "y" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.y)
+        |> Jsont.Object.mem "mode" Transform_gravity_with_mode_mode.jsont
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?x ?y ~mode () = { x; y; mode }
 end
@@ -642,8 +715,10 @@ module Transform_gravity_2 = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transform_gravity_2" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Transform_gravity_2" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Transform_gravity = struct
@@ -653,39 +728,42 @@ module Transform_gravity = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "x"; "y"; "mode" ], [ "mode" ]))
-            Transform_gravity_with_mode.jsont
-            (fun x -> With_mode x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum
-               [
-                 "auto";
-                 "bottom";
-                 "center";
-                 "entropy";
-                 "face";
-                 "left";
-                 "right";
-                 "top";
-               ])
-            Transform_gravity_2.jsont
-            (fun x -> Transform_gravity_2 x);
-        ]
-    in
-    let enc = function
-      | With_mode x ->
-          Cloudflare_runtime.Untagged.encode Transform_gravity_with_mode.jsont x
-      | Transform_gravity_2 x ->
-          Cloudflare_runtime.Untagged.encode Transform_gravity_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Transform_gravity" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "x"; "y"; "mode" ], [ "mode" ]))
+                 Transform_gravity_with_mode.jsont
+                 (fun x -> With_mode x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum
+                    [
+                      "auto";
+                      "bottom";
+                      "center";
+                      "entropy";
+                      "face";
+                      "left";
+                      "right";
+                      "top";
+                    ])
+                 Transform_gravity_2.jsont
+                 (fun x -> Transform_gravity_2 x);
+             ]
+         in
+         let enc = function
+           | With_mode x ->
+               Cloudflare_runtime.Untagged.encode
+                 Transform_gravity_with_mode.jsont x
+           | Transform_gravity_2 x ->
+               Cloudflare_runtime.Untagged.encode Transform_gravity_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Transform_gravity" ~dec ~enc Jsont.json))
 end
 
 module Transform_trim_with_top_border_with_color = struct
@@ -696,18 +774,20 @@ module Transform_trim_with_top_border_with_color = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_trim_with_top_border_with_color"
-      (fun color tolerance keep -> { color; tolerance; keep })
-    |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "tolerance" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tolerance)
-    |> Jsont.Object.mem "keep" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.keep)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transform_trim_with_top_border_with_color"
+           (fun color tolerance keep -> { color; tolerance; keep })
+        |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "tolerance" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tolerance)
+        |> Jsont.Object.mem "keep" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.keep)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?color ?tolerance ?keep () = { color; tolerance; keep }
 end
@@ -719,27 +799,29 @@ module Transform_trim_with_top_border = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "color"; "tolerance"; "keep" ], []))
-            Transform_trim_with_top_border_with_color.jsont
-            (fun x -> With_color x);
-        ]
-    in
-    let enc = function
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | With_color x ->
-          Cloudflare_runtime.Untagged.encode
-            Transform_trim_with_top_border_with_color.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Transform_trim_with_top_border" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "color"; "tolerance"; "keep" ], []))
+                 Transform_trim_with_top_border_with_color.jsont
+                 (fun x -> With_color x);
+             ]
+         in
+         let enc = function
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | With_color x ->
+               Cloudflare_runtime.Untagged.encode
+                 Transform_trim_with_top_border_with_color.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Transform_trim_with_top_border" ~dec ~enc Jsont.json))
 end
 
 module Transform_trim_with_top = struct
@@ -754,32 +836,34 @@ module Transform_trim_with_top = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_trim_with_top"
-      (fun top bottom left right width height border ->
-        { top; bottom; left; right; width; height; border })
-    |> Jsont.Object.mem "top" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.top)
-    |> Jsont.Object.mem "bottom" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bottom)
-    |> Jsont.Object.mem "left" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left)
-    |> Jsont.Object.mem "right" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.right)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "border"
-         (Jsont.option Transform_trim_with_top_border.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.border)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transform_trim_with_top"
+           (fun top bottom left right width height border ->
+             { top; bottom; left; right; width; height; border })
+        |> Jsont.Object.mem "top" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.top)
+        |> Jsont.Object.mem "bottom" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bottom)
+        |> Jsont.Object.mem "left" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left)
+        |> Jsont.Object.mem "right" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.right)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.mem "border"
+             (Jsont.option Transform_trim_with_top_border.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.border)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?top ?bottom ?left ?right ?width ?height ?border () =
     { top; bottom; left; right; width; height; border }
@@ -792,30 +876,39 @@ module Transform_trim = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "top"; "bottom"; "left"; "right"; "width"; "height"; "border";
-                 ],
-                 [] ))
-            Transform_trim_with_top.jsont
-            (fun x -> With_top x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "border" ]) Jsont.string
-            (fun _ -> Border);
-        ]
-    in
-    let enc = function
-      | With_top x ->
-          Cloudflare_runtime.Untagged.encode Transform_trim_with_top.jsont x
-      | Border -> Cloudflare_runtime.Untagged.encode Jsont.string "border"
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Transform_trim" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [
+                        "top";
+                        "bottom";
+                        "left";
+                        "right";
+                        "width";
+                        "height";
+                        "border";
+                      ],
+                      [] ))
+                 Transform_trim_with_top.jsont
+                 (fun x -> With_top x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Enum [ "border" ]) Jsont.string
+                 (fun _ -> Border);
+             ]
+         in
+         let enc = function
+           | With_top x ->
+               Cloudflare_runtime.Untagged.encode Transform_trim_with_top.jsont
+                 x
+           | Border -> Cloudflare_runtime.Untagged.encode Jsont.string "border"
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Transform_trim" ~dec ~enc Jsont.json))
 end
 
 module Transform = struct
@@ -839,92 +932,94 @@ module Transform = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform"
-      (fun
-        width
-        height
-        background
-        blur
-        border
-        brightness
-        contrast
-        fit
-        flip
-        gamma
-        segment
-        gravity
-        rotate
-        saturation
-        sharpen
-        trim
-      ->
-        {
-          width;
-          height;
-          background;
-          blur;
-          border;
-          brightness;
-          contrast;
-          fit;
-          flip;
-          gamma;
-          segment;
-          gravity;
-          rotate;
-          saturation;
-          sharpen;
-          trim;
-        })
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "background" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background)
-    |> Jsont.Object.mem "blur" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blur)
-    |> Jsont.Object.mem "border" (Jsont.option Transform_border.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.border)
-    |> Jsont.Object.mem "brightness" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.brightness)
-    |> Jsont.Object.mem "contrast" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.contrast)
-    |> Jsont.Object.mem "fit" (Jsont.option Transform_fit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fit)
-    |> Jsont.Object.mem "flip" (Jsont.option Transform_flip.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.flip)
-    |> Jsont.Object.mem "gamma" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gamma)
-    |> Jsont.Object.mem "segment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.segment)
-    |> Jsont.Object.mem "gravity" (Jsont.option Transform_gravity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gravity)
-    |> Jsont.Object.mem "rotate" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rotate)
-    |> Jsont.Object.mem "saturation" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saturation)
-    |> Jsont.Object.mem "sharpen" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sharpen)
-    |> Jsont.Object.mem "trim" (Jsont.option Transform_trim.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trim)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transform"
+           (fun
+             width
+             height
+             background
+             blur
+             border
+             brightness
+             contrast
+             fit
+             flip
+             gamma
+             segment
+             gravity
+             rotate
+             saturation
+             sharpen
+             trim
+           ->
+             {
+               width;
+               height;
+               background;
+               blur;
+               border;
+               brightness;
+               contrast;
+               fit;
+               flip;
+               gamma;
+               segment;
+               gravity;
+               rotate;
+               saturation;
+               sharpen;
+               trim;
+             })
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.mem "background" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background)
+        |> Jsont.Object.mem "blur" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blur)
+        |> Jsont.Object.mem "border" (Jsont.option Transform_border.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.border)
+        |> Jsont.Object.mem "brightness" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.brightness)
+        |> Jsont.Object.mem "contrast" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.contrast)
+        |> Jsont.Object.mem "fit" (Jsont.option Transform_fit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fit)
+        |> Jsont.Object.mem "flip" (Jsont.option Transform_flip.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.flip)
+        |> Jsont.Object.mem "gamma" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gamma)
+        |> Jsont.Object.mem "segment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.segment)
+        |> Jsont.Object.mem "gravity" (Jsont.option Transform_gravity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gravity)
+        |> Jsont.Object.mem "rotate" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rotate)
+        |> Jsont.Object.mem "saturation" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saturation)
+        |> Jsont.Object.mem "sharpen" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sharpen)
+        |> Jsont.Object.mem "trim" (Jsont.option Transform_trim.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trim)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?width ?height ?background ?blur ?border ?brightness ?contrast ?fit
       ?flip ?gamma ?segment ?gravity ?rotate ?saturation ?sharpen ?trim () =
@@ -952,22 +1047,25 @@ module Draw_options_repeat = struct
   type t = Bool of bool | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
-            Jsont.bool (fun x -> Bool x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Draw_options_repeat" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Draw_options_repeat" ~dec ~enc Jsont.json))
 end
 
 module Composite_mode = struct
@@ -992,7 +1090,10 @@ module Composite_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Composite_mode" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Composite_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Draw_options = struct
@@ -1007,31 +1108,33 @@ module Draw_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Draw_options"
-      (fun opacity repeat composite top left bottom right ->
-        { opacity; repeat; composite; top; left; bottom; right })
-    |> Jsont.Object.mem "opacity" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.opacity)
-    |> Jsont.Object.mem "repeat" (Jsont.option Draw_options_repeat.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repeat)
-    |> Jsont.Object.mem "composite" (Jsont.option Composite_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.composite)
-    |> Jsont.Object.mem "top" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.top)
-    |> Jsont.Object.mem "left" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left)
-    |> Jsont.Object.mem "bottom" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bottom)
-    |> Jsont.Object.mem "right" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.right)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Draw_options"
+           (fun opacity repeat composite top left bottom right ->
+             { opacity; repeat; composite; top; left; bottom; right })
+        |> Jsont.Object.mem "opacity" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.opacity)
+        |> Jsont.Object.mem "repeat" (Jsont.option Draw_options_repeat.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repeat)
+        |> Jsont.Object.mem "composite" (Jsont.option Composite_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.composite)
+        |> Jsont.Object.mem "top" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.top)
+        |> Jsont.Object.mem "left" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left)
+        |> Jsont.Object.mem "bottom" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bottom)
+        |> Jsont.Object.mem "right" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.right)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?opacity ?repeat ?composite ?top ?left ?bottom ?right () =
     { opacity; repeat; composite; top; left; bottom; right }
@@ -1069,8 +1172,10 @@ module Output_options_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Output_options_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Output_options_format" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Output_options = struct
@@ -1082,21 +1187,23 @@ module Output_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Output_options"
-      (fun format quality background anim ->
-        { format; quality; background; anim })
-    |> Jsont.Object.mem "format" Output_options_format.jsont
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "quality" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.quality)
-    |> Jsont.Object.mem "background" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.background)
-    |> Jsont.Object.mem "anim" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.anim)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Output_options"
+           (fun format quality background anim ->
+             { format; quality; background; anim })
+        |> Jsont.Object.mem "format" Output_options_format.jsont
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "quality" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.quality)
+        |> Jsont.Object.mem "background" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.background)
+        |> Jsont.Object.mem "anim" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.anim)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~format ?quality ?background ?anim () =
     { format; quality; background; anim }
@@ -1106,11 +1213,13 @@ module Input_options = struct
   type t = { encoding : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Input_options" (fun encoding -> { encoding })
-    |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encoding)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Input_options" (fun encoding -> { encoding })
+        |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encoding)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?encoding () = { encoding }
 end
@@ -1119,18 +1228,23 @@ module Info_response_with_file_size = struct
   type t = { format : string; file_size : float; width : float; height : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Info_response_with_file_size"
-      (fun format file_size width height ->
-        { format; file_size; width; height })
-    |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "fileSize" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.file_size)
-    |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.mem "height" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Info_response_with_file_size"
+           (fun format file_size width height ->
+             { format; file_size; width; height })
+        |> Jsont.Object.mem "format"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.mem "fileSize"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.file_size)
+        |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.mem "height"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~format ~file_size ~width ~height () =
     { format; file_size; width; height }
@@ -1140,11 +1254,14 @@ module Info_response_with_format = struct
   type t = { format : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Info_response_with_format" (fun format ->
-        { format })
-    |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Info_response_with_format" (fun format ->
+             { format })
+        |> Jsont.Object.mem "format"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.format)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make () = { format = "image/svg+xml" }
 end
@@ -1156,41 +1273,46 @@ module Info_response = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "format"; "fileSize"; "width"; "height" ],
-                 [ "format"; "fileSize"; "width"; "height" ] ))
-            Info_response_with_file_size.jsont
-            (fun x -> With_file_size x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "format" ], [ "format" ]))
-            Info_response_with_format.jsont
-            (fun x -> With_format x);
-        ]
-    in
-    let enc = function
-      | With_file_size x ->
-          Cloudflare_runtime.Untagged.encode Info_response_with_file_size.jsont
-            x
-      | With_format x ->
-          Cloudflare_runtime.Untagged.encode Info_response_with_format.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Info_response" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ( [ "format"; "fileSize"; "width"; "height" ],
+                      [ "format"; "fileSize"; "width"; "height" ] ))
+                 Info_response_with_file_size.jsont
+                 (fun x -> With_file_size x);
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object ([ "format" ], [ "format" ]))
+                 Info_response_with_format.jsont
+                 (fun x -> With_format x);
+             ]
+         in
+         let enc = function
+           | With_file_size x ->
+               Cloudflare_runtime.Untagged.encode
+                 Info_response_with_file_size.jsont x
+           | With_format x ->
+               Cloudflare_runtime.Untagged.encode
+                 Info_response_with_format.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Info_response" ~dec ~enc Jsont.json))
 end
 
 module Text_options_font = struct
   type t = { url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Text_options_font" (fun url -> { url })
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Text_options_font" (fun url -> { url })
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url () = { url }
 end
@@ -1203,17 +1325,19 @@ module Text_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Text_options" (fun font size color ->
-        { font; size; color })
-    |> Jsont.Object.mem "font" Text_options_font.jsont ~enc:(fun (r : t) ->
-        r.font)
-    |> Jsont.Object.mem "size" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Text_options" (fun font size color ->
+             { font; size; color })
+        |> Jsont.Object.mem "font" Text_options_font.jsont ~enc:(fun (r : t) ->
+            r.font)
+        |> Jsont.Object.mem "size" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~font ?size ?color () = { font; size; color }
 end

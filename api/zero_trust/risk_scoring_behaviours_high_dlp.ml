@@ -6,15 +6,17 @@ module Dlp_behavior_config = struct
   type t = { duration_secs : int64; hits : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dlp_behavior_config" (fun duration_secs hits ->
-        { duration_secs; hits })
-    |> Jsont.Object.mem "duration_secs"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.duration_secs)
-    |> Jsont.Object.mem "hits"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.hits)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dlp_behavior_config" (fun duration_secs hits ->
+             { duration_secs; hits })
+        |> Jsont.Object.mem "duration_secs"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.duration_secs)
+        |> Jsont.Object.mem "hits"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.hits)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~duration_secs ~hits () = { duration_secs; hits }
 end
@@ -37,7 +39,9 @@ module Risk_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Risk_level" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Risk_level" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module High_dlp_behavior = struct
@@ -51,23 +55,26 @@ module High_dlp_behavior = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"High_dlp_behavior"
-      (fun config description enabled name points risk_level ->
-        { config; description; enabled; name; points; risk_level })
-    |> Jsont.Object.mem "config" Dlp_behavior_config.jsont ~enc:(fun (r : t) ->
-        r.config)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "points" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.points)
-    |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
-        r.risk_level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"High_dlp_behavior"
+           (fun config description enabled name points risk_level ->
+             { config; description; enabled; name; points; risk_level })
+        |> Jsont.Object.mem "config" Dlp_behavior_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "points" (Cloudflare_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.points)
+        |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
+            r.risk_level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~config ~description ~enabled ~name ~points ~risk_level () =
     { config; description; enabled; name; points; risk_level }
@@ -82,22 +89,25 @@ module Update_high_dlp_behavior = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_high_dlp_behavior"
-      (fun config enabled points risk_level ->
-        { config; enabled; points; risk_level })
-    |> Jsont.Object.mem "config"
-         (Cloudflare_runtime.nullable Dlp_behavior_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "points" (Cloudflare_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.points)
-    |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.risk_level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_high_dlp_behavior"
+           (fun config enabled points risk_level ->
+             { config; enabled; points; risk_level })
+        |> Jsont.Object.mem "config"
+             (Cloudflare_runtime.nullable Dlp_behavior_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "enabled"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "points" (Cloudflare_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.points)
+        |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.risk_level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?config ~enabled ?points ?risk_level () =
     {

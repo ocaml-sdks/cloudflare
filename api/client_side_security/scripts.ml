@@ -28,120 +28,123 @@ module Script = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Script"
-      (fun
-        added_at
-        cryptomining_score
-        dataflow_score
-        domain_reported_malicious
-        fetched_at
-        first_page_url
-        first_seen_at
-        hash
-        host
-        id
-        js_integrity_score
-        last_seen_at
-        magecart_score
-        malicious_domain_categories
-        malicious_url_categories
-        malware_score
-        obfuscation_score
-        page_urls
-        url
-        url_contains_cdn_cgi_path
-        url_reported_malicious
-      ->
-        {
-          added_at;
-          cryptomining_score;
-          dataflow_score;
-          domain_reported_malicious;
-          fetched_at;
-          first_page_url;
-          first_seen_at;
-          hash;
-          host;
-          id;
-          js_integrity_score;
-          last_seen_at;
-          magecart_score;
-          malicious_domain_categories;
-          malicious_url_categories;
-          malware_score;
-          obfuscation_score;
-          page_urls;
-          url;
-          url_contains_cdn_cgi_path;
-          url_reported_malicious;
-        })
-    |> Jsont.Object.mem "added_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.added_at)
-    |> Jsont.Object.mem "cryptomining_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cryptomining_score)
-    |> Jsont.Object.mem "dataflow_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dataflow_score)
-    |> Jsont.Object.mem "domain_reported_malicious" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain_reported_malicious)
-    |> Jsont.Object.mem "fetched_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fetched_at)
-    |> Jsont.Object.mem "first_page_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_page_url)
-    |> Jsont.Object.mem "first_seen_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_seen_at)
-    |> Jsont.Object.mem "hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hash)
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "js_integrity_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.js_integrity_score)
-    |> Jsont.Object.mem "last_seen_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_seen_at)
-    |> Jsont.Object.mem "magecart_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.magecart_score)
-    |> Jsont.Object.mem "malicious_domain_categories"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.malicious_domain_categories)
-    |> Jsont.Object.mem "malicious_url_categories"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.malicious_url_categories)
-    |> Jsont.Object.mem "malware_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.malware_score)
-    |> Jsont.Object.mem "obfuscation_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.obfuscation_score)
-    |> Jsont.Object.mem "page_urls"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.page_urls)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "url_contains_cdn_cgi_path"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.url_contains_cdn_cgi_path)
-    |> Jsont.Object.mem "url_reported_malicious" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url_reported_malicious)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Script"
+           (fun
+             added_at
+             cryptomining_score
+             dataflow_score
+             domain_reported_malicious
+             fetched_at
+             first_page_url
+             first_seen_at
+             hash
+             host
+             id
+             js_integrity_score
+             last_seen_at
+             magecart_score
+             malicious_domain_categories
+             malicious_url_categories
+             malware_score
+             obfuscation_score
+             page_urls
+             url
+             url_contains_cdn_cgi_path
+             url_reported_malicious
+           ->
+             {
+               added_at;
+               cryptomining_score;
+               dataflow_score;
+               domain_reported_malicious;
+               fetched_at;
+               first_page_url;
+               first_seen_at;
+               hash;
+               host;
+               id;
+               js_integrity_score;
+               last_seen_at;
+               magecart_score;
+               malicious_domain_categories;
+               malicious_url_categories;
+               malware_score;
+               obfuscation_score;
+               page_urls;
+               url;
+               url_contains_cdn_cgi_path;
+               url_reported_malicious;
+             })
+        |> Jsont.Object.mem "added_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.added_at)
+        |> Jsont.Object.mem "cryptomining_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cryptomining_score)
+        |> Jsont.Object.mem "dataflow_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dataflow_score)
+        |> Jsont.Object.mem "domain_reported_malicious"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.domain_reported_malicious)
+        |> Jsont.Object.mem "fetched_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fetched_at)
+        |> Jsont.Object.mem "first_page_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_page_url)
+        |> Jsont.Object.mem "first_seen_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_seen_at)
+        |> Jsont.Object.mem "hash" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hash)
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "js_integrity_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.js_integrity_score)
+        |> Jsont.Object.mem "last_seen_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_seen_at)
+        |> Jsont.Object.mem "magecart_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.magecart_score)
+        |> Jsont.Object.mem "malicious_domain_categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.malicious_domain_categories)
+        |> Jsont.Object.mem "malicious_url_categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.malicious_url_categories)
+        |> Jsont.Object.mem "malware_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.malware_score)
+        |> Jsont.Object.mem "obfuscation_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.obfuscation_score)
+        |> Jsont.Object.mem "page_urls"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.page_urls)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "url_contains_cdn_cgi_path"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.url_contains_cdn_cgi_path)
+        |> Jsont.Object.mem "url_reported_malicious" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url_reported_malicious)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?added_at ?cryptomining_score ?dataflow_score
       ?domain_reported_malicious ?fetched_at ?first_page_url ?first_seen_at
@@ -188,7 +191,10 @@ module List_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_direction = struct
@@ -198,7 +204,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Version = struct
@@ -214,52 +223,54 @@ module Version = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Version"
-      (fun
-        cryptomining_score
-        dataflow_score
-        fetched_at
-        hash
-        js_integrity_score
-        magecart_score
-        malware_score
-        obfuscation_score
-      ->
-        {
-          cryptomining_score;
-          dataflow_score;
-          fetched_at;
-          hash;
-          js_integrity_score;
-          magecart_score;
-          malware_score;
-          obfuscation_score;
-        })
-    |> Jsont.Object.mem "cryptomining_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cryptomining_score)
-    |> Jsont.Object.mem "dataflow_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dataflow_score)
-    |> Jsont.Object.mem "fetched_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fetched_at)
-    |> Jsont.Object.mem "hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hash)
-    |> Jsont.Object.mem "js_integrity_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.js_integrity_score)
-    |> Jsont.Object.mem "magecart_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.magecart_score)
-    |> Jsont.Object.mem "malware_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.malware_score)
-    |> Jsont.Object.mem "obfuscation_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.obfuscation_score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Version"
+           (fun
+             cryptomining_score
+             dataflow_score
+             fetched_at
+             hash
+             js_integrity_score
+             magecart_score
+             malware_score
+             obfuscation_score
+           ->
+             {
+               cryptomining_score;
+               dataflow_score;
+               fetched_at;
+               hash;
+               js_integrity_score;
+               magecart_score;
+               malware_score;
+               obfuscation_score;
+             })
+        |> Jsont.Object.mem "cryptomining_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cryptomining_score)
+        |> Jsont.Object.mem "dataflow_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dataflow_score)
+        |> Jsont.Object.mem "fetched_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fetched_at)
+        |> Jsont.Object.mem "hash" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hash)
+        |> Jsont.Object.mem "js_integrity_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.js_integrity_score)
+        |> Jsont.Object.mem "magecart_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.magecart_score)
+        |> Jsont.Object.mem "malware_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.malware_score)
+        |> Jsont.Object.mem "obfuscation_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.obfuscation_score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cryptomining_score ?dataflow_score ?fetched_at ?hash
       ?js_integrity_score ?magecart_score ?malware_score ?obfuscation_score () =
@@ -302,126 +313,129 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
-      (fun
-        added_at
-        cryptomining_score
-        dataflow_score
-        domain_reported_malicious
-        fetched_at
-        first_page_url
-        first_seen_at
-        hash
-        host
-        id
-        js_integrity_score
-        last_seen_at
-        magecart_score
-        malicious_domain_categories
-        malicious_url_categories
-        malware_score
-        obfuscation_score
-        page_urls
-        url
-        url_contains_cdn_cgi_path
-        url_reported_malicious
-        versions
-      ->
-        {
-          added_at;
-          cryptomining_score;
-          dataflow_score;
-          domain_reported_malicious;
-          fetched_at;
-          first_page_url;
-          first_seen_at;
-          hash;
-          host;
-          id;
-          js_integrity_score;
-          last_seen_at;
-          magecart_score;
-          malicious_domain_categories;
-          malicious_url_categories;
-          malware_score;
-          obfuscation_score;
-          page_urls;
-          url;
-          url_contains_cdn_cgi_path;
-          url_reported_malicious;
-          versions;
-        })
-    |> Jsont.Object.mem "added_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.added_at)
-    |> Jsont.Object.mem "cryptomining_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cryptomining_score)
-    |> Jsont.Object.mem "dataflow_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dataflow_score)
-    |> Jsont.Object.mem "domain_reported_malicious" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain_reported_malicious)
-    |> Jsont.Object.mem "fetched_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fetched_at)
-    |> Jsont.Object.mem "first_page_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_page_url)
-    |> Jsont.Object.mem "first_seen_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.first_seen_at)
-    |> Jsont.Object.mem "hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hash)
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "js_integrity_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.js_integrity_score)
-    |> Jsont.Object.mem "last_seen_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_seen_at)
-    |> Jsont.Object.mem "magecart_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.magecart_score)
-    |> Jsont.Object.mem "malicious_domain_categories"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.malicious_domain_categories)
-    |> Jsont.Object.mem "malicious_url_categories"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.malicious_url_categories)
-    |> Jsont.Object.mem "malware_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.malware_score)
-    |> Jsont.Object.mem "obfuscation_score" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.obfuscation_score)
-    |> Jsont.Object.mem "page_urls"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.page_urls)
-    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "url_contains_cdn_cgi_path"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.url_contains_cdn_cgi_path)
-    |> Jsont.Object.mem "url_reported_malicious" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url_reported_malicious)
-    |> Jsont.Object.mem "versions"
-         (Jsont.option (Jsont.list Version.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.versions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result"
+           (fun
+             added_at
+             cryptomining_score
+             dataflow_score
+             domain_reported_malicious
+             fetched_at
+             first_page_url
+             first_seen_at
+             hash
+             host
+             id
+             js_integrity_score
+             last_seen_at
+             magecart_score
+             malicious_domain_categories
+             malicious_url_categories
+             malware_score
+             obfuscation_score
+             page_urls
+             url
+             url_contains_cdn_cgi_path
+             url_reported_malicious
+             versions
+           ->
+             {
+               added_at;
+               cryptomining_score;
+               dataflow_score;
+               domain_reported_malicious;
+               fetched_at;
+               first_page_url;
+               first_seen_at;
+               hash;
+               host;
+               id;
+               js_integrity_score;
+               last_seen_at;
+               magecart_score;
+               malicious_domain_categories;
+               malicious_url_categories;
+               malware_score;
+               obfuscation_score;
+               page_urls;
+               url;
+               url_contains_cdn_cgi_path;
+               url_reported_malicious;
+               versions;
+             })
+        |> Jsont.Object.mem "added_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.added_at)
+        |> Jsont.Object.mem "cryptomining_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cryptomining_score)
+        |> Jsont.Object.mem "dataflow_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dataflow_score)
+        |> Jsont.Object.mem "domain_reported_malicious"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.domain_reported_malicious)
+        |> Jsont.Object.mem "fetched_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fetched_at)
+        |> Jsont.Object.mem "first_page_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_page_url)
+        |> Jsont.Object.mem "first_seen_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.first_seen_at)
+        |> Jsont.Object.mem "hash" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hash)
+        |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "js_integrity_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.js_integrity_score)
+        |> Jsont.Object.mem "last_seen_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_seen_at)
+        |> Jsont.Object.mem "magecart_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.magecart_score)
+        |> Jsont.Object.mem "malicious_domain_categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.malicious_domain_categories)
+        |> Jsont.Object.mem "malicious_url_categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.malicious_url_categories)
+        |> Jsont.Object.mem "malware_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.malware_score)
+        |> Jsont.Object.mem "obfuscation_score" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.obfuscation_score)
+        |> Jsont.Object.mem "page_urls"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.page_urls)
+        |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "url_contains_cdn_cgi_path"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.url_contains_cdn_cgi_path)
+        |> Jsont.Object.mem "url_reported_malicious" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url_reported_malicious)
+        |> Jsont.Object.mem "versions"
+             (Jsont.option (Jsont.list Version.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.versions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?added_at ?cryptomining_score ?dataflow_score
       ?domain_reported_malicious ?fetched_at ?first_page_url ?first_seen_at

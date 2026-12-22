@@ -22,7 +22,10 @@ module Max_risk_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Max_risk_level" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Max_risk_level" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module User_risk_info = struct
@@ -36,24 +39,28 @@ module User_risk_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_risk_info"
-      (fun email event_count last_event max_risk_level name user_id ->
-        { email; event_count; last_event; max_risk_level; name; user_id })
-    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "event_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.event_count)
-    |> Jsont.Object.mem "last_event"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_event)
-    |> Jsont.Object.mem "max_risk_level" Max_risk_level.jsont
-         ~enc:(fun (r : t) -> r.max_risk_level)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "user_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_risk_info"
+           (fun email event_count last_event max_risk_level name user_id ->
+             { email; event_count; last_event; max_risk_level; name; user_id })
+        |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "event_count"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.event_count)
+        |> Jsont.Object.mem "last_event"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_event)
+        |> Jsont.Object.mem "max_risk_level" Max_risk_level.jsont
+             ~enc:(fun (r : t) -> r.max_risk_level)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "user_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~email ~event_count ?last_event ~max_risk_level ~name ~user_id () =
     { email; event_count; last_event; max_risk_level; name; user_id }
@@ -63,12 +70,14 @@ module Risk_summary = struct
   type t = { users : User_risk_info.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Risk_summary" (fun users -> { users })
-    |> Jsont.Object.mem "users"
-         (Cloudflare_runtime.lenient [] (Jsont.list User_risk_info.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.users)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Risk_summary" (fun users -> { users })
+        |> Jsont.Object.mem "users"
+             (Cloudflare_runtime.lenient [] (Jsont.list User_risk_info.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.users)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~users () = { users }
 end
@@ -89,7 +98,10 @@ module Get_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_order_by" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_direction = struct
@@ -99,7 +111,10 @@ module Get_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let get ~account_id ?page ?per_page ?order_by ?direction () =

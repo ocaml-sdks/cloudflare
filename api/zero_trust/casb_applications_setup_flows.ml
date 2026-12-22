@@ -10,17 +10,20 @@ module Feature_auth_override = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Feature_auth_override"
-      (fun authorization_url client_id feature ->
-        { authorization_url; client_id; feature })
-    |> Jsont.Object.mem "authorization_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.authorization_url)
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "feature" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.feature)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Feature_auth_override"
+           (fun authorization_url client_id feature ->
+             { authorization_url; client_id; feature })
+        |> Jsont.Object.mem "authorization_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.authorization_url)
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "feature"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.feature)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authorization_url ?client_id ~feature () =
     { authorization_url; client_id; feature }
@@ -37,45 +40,47 @@ module Auth_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auth_config"
-      (fun
-        authorization_url
-        client_id
-        feature_overrides
-        requires_pkce
-        scopes
-        url_placeholders
-      ->
-        {
-          authorization_url;
-          client_id;
-          feature_overrides;
-          requires_pkce;
-          scopes;
-          url_placeholders;
-        })
-    |> Jsont.Object.mem "authorization_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.authorization_url)
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "feature_overrides"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Feature_auth_override.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.feature_overrides)
-    |> Jsont.Object.mem "requires_pkce"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.requires_pkce)
-    |> Jsont.Object.mem "scopes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "url_placeholders"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.url_placeholders)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auth_config"
+           (fun
+             authorization_url
+             client_id
+             feature_overrides
+             requires_pkce
+             scopes
+             url_placeholders
+           ->
+             {
+               authorization_url;
+               client_id;
+               feature_overrides;
+               requires_pkce;
+               scopes;
+               url_placeholders;
+             })
+        |> Jsont.Object.mem "authorization_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.authorization_url)
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "feature_overrides"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Feature_auth_override.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.feature_overrides)
+        |> Jsont.Object.mem "requires_pkce"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.requires_pkce)
+        |> Jsont.Object.mem "scopes"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "url_placeholders"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.url_placeholders)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?authorization_url ?client_id ~feature_overrides ~requires_pkce
       ~scopes ~url_placeholders () =
@@ -103,8 +108,10 @@ module Dynamic_content_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dynamic_content_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dynamic_content_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Dynamic_content = struct
@@ -116,20 +123,22 @@ module Dynamic_content = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dynamic_content"
-      (fun label type_ url_template value_from ->
-        { label; type_; url_template; value_from })
-    |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "type" Dynamic_content_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.mem "url_template" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url_template)
-    |> Jsont.Object.mem "value_from" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value_from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dynamic_content"
+           (fun label type_ url_template value_from ->
+             { label; type_; url_template; value_from })
+        |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "type" Dynamic_content_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url_template" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url_template)
+        |> Jsont.Object.mem "value_from" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value_from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~label ~type_ ?url_template ?value_from () =
     { label; type_; url_template; value_from }
@@ -153,7 +162,10 @@ module Form_field_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Form_field_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Form_field_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Form_field = struct
@@ -172,63 +184,66 @@ module Form_field = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Form_field"
-      (fun
-        default_value
-        description
-        is_used_in_create
-        is_used_in_update
-        label
-        name
-        placeholder
-        readonly
-        required
-        supported_file_types
-        type_
-      ->
-        {
-          default_value;
-          description;
-          is_used_in_create;
-          is_used_in_update;
-          label;
-          name;
-          placeholder;
-          readonly;
-          required;
-          supported_file_types;
-          type_;
-        })
-    |> Jsont.Object.mem "default_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_value)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "is_used_in_create"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_used_in_create)
-    |> Jsont.Object.mem "is_used_in_update"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_used_in_update)
-    |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "placeholder" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.placeholder)
-    |> Jsont.Object.mem "readonly" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.readonly)
-    |> Jsont.Object.mem "required" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "supported_file_types"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.supported_file_types)
-    |> Jsont.Object.mem "type" Form_field_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Form_field"
+           (fun
+             default_value
+             description
+             is_used_in_create
+             is_used_in_update
+             label
+             name
+             placeholder
+             readonly
+             required
+             supported_file_types
+             type_
+           ->
+             {
+               default_value;
+               description;
+               is_used_in_create;
+               is_used_in_update;
+               label;
+               name;
+               placeholder;
+               readonly;
+               required;
+               supported_file_types;
+               type_;
+             })
+        |> Jsont.Object.mem "default_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_value)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "is_used_in_create"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_used_in_create)
+        |> Jsont.Object.mem "is_used_in_update"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_used_in_update)
+        |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "placeholder" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.placeholder)
+        |> Jsont.Object.mem "readonly" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.readonly)
+        |> Jsont.Object.mem "required"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.required)
+        |> Jsont.Object.mem "supported_file_types"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.supported_file_types)
+        |> Jsont.Object.mem "type" Form_field_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_value ?description ~is_used_in_create ~is_used_in_update
       ~label ~name ?placeholder ?readonly ~required ?supported_file_types ~type_
@@ -271,8 +286,10 @@ module Setup_flow_step_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Setup_flow_step_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Setup_flow_step_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Setup_flow_step = struct
@@ -291,69 +308,71 @@ module Setup_flow_step = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Setup_flow_step"
-      (fun
-        component_id
-        description
-        dynamic_content
-        form_fields
-        is_required
-        is_used_in_create
-        is_used_in_update
-        is_used_in_use_case_update
-        parameters
-        title
-        type_
-      ->
-        {
-          component_id;
-          description;
-          dynamic_content;
-          form_fields;
-          is_required;
-          is_used_in_create;
-          is_used_in_update;
-          is_used_in_use_case_update;
-          parameters;
-          title;
-          type_;
-        })
-    |> Jsont.Object.mem "component_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.component_id)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "dynamic_content"
-         (Jsont.option (Jsont.list Dynamic_content.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dynamic_content)
-    |> Jsont.Object.mem "form_fields"
-         (Jsont.option (Jsont.list Form_field.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.form_fields)
-    |> Jsont.Object.mem "is_required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_required)
-    |> Jsont.Object.mem "is_used_in_create"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_used_in_create)
-    |> Jsont.Object.mem "is_used_in_update"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_used_in_update)
-    |> Jsont.Object.mem "is_used_in_use_case_update"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_used_in_use_case_update)
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "type" Setup_flow_step_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Setup_flow_step"
+           (fun
+             component_id
+             description
+             dynamic_content
+             form_fields
+             is_required
+             is_used_in_create
+             is_used_in_update
+             is_used_in_use_case_update
+             parameters
+             title
+             type_
+           ->
+             {
+               component_id;
+               description;
+               dynamic_content;
+               form_fields;
+               is_required;
+               is_used_in_create;
+               is_used_in_update;
+               is_used_in_use_case_update;
+               parameters;
+               title;
+               type_;
+             })
+        |> Jsont.Object.mem "component_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.component_id)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "dynamic_content"
+             (Jsont.option (Jsont.list Dynamic_content.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dynamic_content)
+        |> Jsont.Object.mem "form_fields"
+             (Jsont.option (Jsont.list Form_field.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.form_fields)
+        |> Jsont.Object.mem "is_required" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_required)
+        |> Jsont.Object.mem "is_used_in_create"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_used_in_create)
+        |> Jsont.Object.mem "is_used_in_update"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_used_in_update)
+        |> Jsont.Object.mem "is_used_in_use_case_update"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_used_in_use_case_update)
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "type" Setup_flow_step_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?component_id ?description ?dynamic_content ?form_fields ?is_required
       ~is_used_in_create ~is_used_in_update ~is_used_in_use_case_update
@@ -385,39 +404,49 @@ module Setup_flow = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Setup_flow"
-      (fun
-        auth_config default description id name steps supported_environments ->
-        {
-          auth_config;
-          default;
-          description;
-          id;
-          name;
-          steps;
-          supported_environments;
-        })
-    |> Jsont.Object.mem "auth_config" (Jsont.option Auth_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_config)
-    |> Jsont.Object.mem "default" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "steps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Setup_flow_step.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.steps)
-    |> Jsont.Object.mem "supported_environments"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.supported_environments)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Setup_flow"
+           (fun
+             auth_config
+             default
+             description
+             id
+             name
+             steps
+             supported_environments
+           ->
+             {
+               auth_config;
+               default;
+               description;
+               id;
+               name;
+               steps;
+               supported_environments;
+             })
+        |> Jsont.Object.mem "auth_config" (Jsont.option Auth_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_config)
+        |> Jsont.Object.mem "default"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "description"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "steps"
+             (Cloudflare_runtime.lenient [] (Jsont.list Setup_flow_step.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.steps)
+        |> Jsont.Object.mem "supported_environments"
+             (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.supported_environments)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auth_config ~default ~description ~id ~name ~steps
       ~supported_environments () =
@@ -491,8 +520,10 @@ module List_application_id = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_application_id" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_application_id" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_environment = struct
@@ -509,8 +540,10 @@ module List_environment = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_environment" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_environment" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_id ~application_id ?auth_method ?environment ?page ?page_size

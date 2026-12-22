@@ -15,53 +15,55 @@ module Interconnect_bgp_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interconnect_bgp_config"
-      (fun
-        as_no
-        cloudflare_endpoint
-        customer_asn
-        customer_endpoint
-        export_filter_id
-        extra_prefixes
-        import_filter_id
-        md5_key
-      ->
-        {
-          as_no;
-          cloudflare_endpoint;
-          customer_asn;
-          customer_endpoint;
-          export_filter_id;
-          extra_prefixes;
-          import_filter_id;
-          md5_key;
-        })
-    |> Jsont.Object.mem "as_no" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.as_no)
-    |> Jsont.Object.mem "cloudflare_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloudflare_endpoint)
-    |> Jsont.Object.mem "customer_asn" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_asn)
-    |> Jsont.Object.mem "customer_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_endpoint)
-    |> Jsont.Object.mem "export_filter_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.export_filter_id)
-    |> Jsont.Object.mem "extra_prefixes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.extra_prefixes)
-    |> Jsont.Object.mem "import_filter_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.import_filter_id)
-    |> Jsont.Object.mem "md5_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.md5_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interconnect_bgp_config"
+           (fun
+             as_no
+             cloudflare_endpoint
+             customer_asn
+             customer_endpoint
+             export_filter_id
+             extra_prefixes
+             import_filter_id
+             md5_key
+           ->
+             {
+               as_no;
+               cloudflare_endpoint;
+               customer_asn;
+               customer_endpoint;
+               export_filter_id;
+               extra_prefixes;
+               import_filter_id;
+               md5_key;
+             })
+        |> Jsont.Object.mem "as_no" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.as_no)
+        |> Jsont.Object.mem "cloudflare_endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cloudflare_endpoint)
+        |> Jsont.Object.mem "customer_asn" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_asn)
+        |> Jsont.Object.mem "customer_endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_endpoint)
+        |> Jsont.Object.mem "export_filter_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.export_filter_id)
+        |> Jsont.Object.mem "extra_prefixes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.extra_prefixes)
+        |> Jsont.Object.mem "import_filter_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.import_filter_id)
+        |> Jsont.Object.mem "md5_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.md5_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?as_no ?cloudflare_endpoint ?customer_asn ?customer_endpoint
       ?export_filter_id ?extra_prefixes ?import_filter_id ?md5_key () =
@@ -81,12 +83,14 @@ module Interconnect_gre = struct
   type t = { cloudflare_endpoint : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interconnect_gre" (fun cloudflare_endpoint ->
-        { cloudflare_endpoint })
-    |> Jsont.Object.mem "cloudflare_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloudflare_endpoint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interconnect_gre" (fun cloudflare_endpoint ->
+             { cloudflare_endpoint })
+        |> Jsont.Object.mem "cloudflare_endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cloudflare_endpoint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cloudflare_endpoint () = { cloudflare_endpoint }
 end
@@ -107,23 +111,27 @@ module Interconnect_health_check_rate = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Interconnect_health_check_rate" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Interconnect_health_check_rate" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Health_check_target = struct
   type t = { effective : string option; saved : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Health_check_target" (fun effective saved ->
-        { effective; saved })
-    |> Jsont.Object.mem "effective" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective)
-    |> Jsont.Object.mem "saved" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saved)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Health_check_target" (fun effective saved ->
+             { effective; saved })
+        |> Jsont.Object.mem "effective" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective)
+        |> Jsont.Object.mem "saved" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saved)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective ?saved () = { effective; saved }
 end
@@ -135,25 +143,29 @@ module Interconnect_health_check_target = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "effective"; "saved" ], []))
-            Health_check_target.jsont
-            (fun x -> Health_check_target x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Health_check_target x ->
-          Cloudflare_runtime.Untagged.encode Health_check_target.jsont x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Interconnect_health_check_target" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "effective"; "saved" ], []))
+                 Health_check_target.jsont
+                 (fun x -> Health_check_target x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Health_check_target x ->
+               Cloudflare_runtime.Untagged.encode Health_check_target.jsont x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Interconnect_health_check_target" ~dec ~enc Jsont.json))
 end
 
 module Interconnect_health_check_type = struct
@@ -170,8 +182,10 @@ module Interconnect_health_check_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Interconnect_health_check_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Interconnect_health_check_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Interconnect_health_check_direction = struct
@@ -188,8 +202,10 @@ module Interconnect_health_check_direction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Interconnect_health_check_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Interconnect_health_check_direction" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Interconnect_health_check = struct
@@ -203,32 +219,34 @@ module Interconnect_health_check = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interconnect_health_check"
-      (fun enabled rate target type_ direction source ->
-        { enabled; rate; target; type_; direction; source })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "rate"
-         (Jsont.option Interconnect_health_check_rate.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate)
-    |> Jsont.Object.mem "target"
-         (Jsont.option Interconnect_health_check_target.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Interconnect_health_check_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "direction"
-         (Jsont.option Interconnect_health_check_direction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.direction)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interconnect_health_check"
+           (fun enabled rate target type_ direction source ->
+             { enabled; rate; target; type_; direction; source })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "rate"
+             (Jsont.option Interconnect_health_check_rate.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate)
+        |> Jsont.Object.mem "target"
+             (Jsont.option Interconnect_health_check_target.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Interconnect_health_check_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "direction"
+             (Jsont.option Interconnect_health_check_direction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.direction)
+        |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?rate ?target ?type_ ?direction ?source () =
     { enabled; rate; target; type_; direction; source }
@@ -254,91 +272,93 @@ module Interconnect = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interconnect"
-      (fun
-        automatic_return_routing
-        bgp
-        colo_name
-        created_on
-        description
-        gre
-        health_check
-        id
-        interface_address
-        interface_address6
-        modified_on
-        mtu
-        name
-        version
-        virtual_port_reservation_id
-      ->
-        {
-          automatic_return_routing;
-          bgp;
-          colo_name;
-          created_on;
-          description;
-          gre;
-          health_check;
-          id;
-          interface_address;
-          interface_address6;
-          modified_on;
-          mtu;
-          name;
-          version;
-          virtual_port_reservation_id;
-        })
-    |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automatic_return_routing)
-    |> Jsont.Object.mem "bgp" (Jsont.option Interconnect_bgp_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp)
-    |> Jsont.Object.mem "colo_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.colo_name)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "gre" (Jsont.option Interconnect_gre.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gre)
-    |> Jsont.Object.mem "health_check"
-         (Jsont.option Interconnect_health_check.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_check)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "interface_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interface_address)
-    |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interface_address6)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtu)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "virtual_port_reservation_id"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.virtual_port_reservation_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interconnect"
+           (fun
+             automatic_return_routing
+             bgp
+             colo_name
+             created_on
+             description
+             gre
+             health_check
+             id
+             interface_address
+             interface_address6
+             modified_on
+             mtu
+             name
+             version
+             virtual_port_reservation_id
+           ->
+             {
+               automatic_return_routing;
+               bgp;
+               colo_name;
+               created_on;
+               description;
+               gre;
+               health_check;
+               id;
+               interface_address;
+               interface_address6;
+               modified_on;
+               mtu;
+               name;
+               version;
+               virtual_port_reservation_id;
+             })
+        |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.automatic_return_routing)
+        |> Jsont.Object.mem "bgp" (Jsont.option Interconnect_bgp_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp)
+        |> Jsont.Object.mem "colo_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.colo_name)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "gre" (Jsont.option Interconnect_gre.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gre)
+        |> Jsont.Object.mem "health_check"
+             (Jsont.option Interconnect_health_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_check)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "interface_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interface_address)
+        |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interface_address6)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtu)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "virtual_port_reservation_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.virtual_port_reservation_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?automatic_return_routing ?bgp ?colo_name ?created_on ?description
       ?gre ?health_check ?id ?interface_address ?interface_address6 ?modified_on
@@ -366,13 +386,15 @@ module List_result = struct
   type t = { interconnects : Interconnect.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun interconnects ->
-        { interconnects })
-    |> Jsont.Object.mem "interconnects"
-         (Jsont.option (Jsont.list Interconnect.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interconnects)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun interconnects ->
+             { interconnects })
+        |> Jsont.Object.mem "interconnects"
+             (Jsont.option (Jsont.list Interconnect.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interconnects)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?interconnects () = { interconnects }
 end
@@ -384,17 +406,19 @@ module Bulk_update_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_update_result"
-      (fun modified modified_interconnects ->
-        { modified; modified_interconnects })
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "modified_interconnects"
-         (Jsont.option (Jsont.list Interconnect.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_interconnects)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_update_result"
+           (fun modified modified_interconnects ->
+             { modified; modified_interconnects })
+        |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "modified_interconnects"
+             (Jsont.option (Jsont.list Interconnect.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_interconnects)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?modified ?modified_interconnects () =
     { modified; modified_interconnects }
@@ -404,11 +428,14 @@ module Get_result = struct
   type t = { interconnect : Interconnect.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun interconnect -> { interconnect })
-    |> Jsont.Object.mem "interconnect" (Jsont.option Interconnect.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interconnect)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun interconnect ->
+             { interconnect })
+        |> Jsont.Object.mem "interconnect" (Jsont.option Interconnect.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interconnect)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?interconnect () = { interconnect }
 end
@@ -417,12 +444,14 @@ module Interconnect_tunnel_update_request_gre = struct
   type t = { cloudflare_endpoint : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interconnect_tunnel_update_request_gre"
-      (fun cloudflare_endpoint -> { cloudflare_endpoint })
-    |> Jsont.Object.mem "cloudflare_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cloudflare_endpoint)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interconnect_tunnel_update_request_gre"
+           (fun cloudflare_endpoint -> { cloudflare_endpoint })
+        |> Jsont.Object.mem "cloudflare_endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cloudflare_endpoint)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cloudflare_endpoint () = { cloudflare_endpoint }
 end
@@ -441,59 +470,61 @@ module Interconnect_tunnel_update_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interconnect_tunnel_update_request"
-      (fun
-        automatic_return_routing
-        bgp
-        description
-        gre
-        health_check
-        interface_address
-        interface_address6
-        mtu
-        name
-      ->
-        {
-          automatic_return_routing;
-          bgp;
-          description;
-          gre;
-          health_check;
-          interface_address;
-          interface_address6;
-          mtu;
-          name;
-        })
-    |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automatic_return_routing)
-    |> Jsont.Object.mem "bgp" (Jsont.option Interconnect_bgp_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "gre"
-         (Jsont.option Interconnect_tunnel_update_request_gre.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gre)
-    |> Jsont.Object.mem "health_check"
-         (Jsont.option Interconnect_health_check.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_check)
-    |> Jsont.Object.mem "interface_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interface_address)
-    |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interface_address6)
-    |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mtu)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interconnect_tunnel_update_request"
+           (fun
+             automatic_return_routing
+             bgp
+             description
+             gre
+             health_check
+             interface_address
+             interface_address6
+             mtu
+             name
+           ->
+             {
+               automatic_return_routing;
+               bgp;
+               description;
+               gre;
+               health_check;
+               interface_address;
+               interface_address6;
+               mtu;
+               name;
+             })
+        |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.automatic_return_routing)
+        |> Jsont.Object.mem "bgp" (Jsont.option Interconnect_bgp_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "gre"
+             (Jsont.option Interconnect_tunnel_update_request_gre.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gre)
+        |> Jsont.Object.mem "health_check"
+             (Jsont.option Interconnect_health_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_check)
+        |> Jsont.Object.mem "interface_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interface_address)
+        |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interface_address6)
+        |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mtu)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?automatic_return_routing ?bgp ?description ?gre ?health_check
       ?interface_address ?interface_address6 ?mtu ?name () =
@@ -517,17 +548,19 @@ module Update_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_result"
-      (fun modified modified_interconnect ->
-        { modified; modified_interconnect })
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "modified_interconnect"
-         (Jsont.option Interconnect.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_interconnect)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_result"
+           (fun modified modified_interconnect ->
+             { modified; modified_interconnect })
+        |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "modified_interconnect"
+             (Jsont.option Interconnect.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_interconnect)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?modified ?modified_interconnect () =
     { modified; modified_interconnect }

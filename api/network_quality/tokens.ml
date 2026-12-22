@@ -10,19 +10,22 @@ module Token_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Token_request" (fun bytes eyeball_id source_ips ->
-        { bytes; eyeball_id; source_ips })
-    |> Jsont.Object.mem "bytes"
-         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.bytes)
-    |> Jsont.Object.mem "eyeball_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.eyeball_id)
-    |> Jsont.Object.mem "source_ips"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_ips)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Token_request"
+           (fun bytes eyeball_id source_ips ->
+             { bytes; eyeball_id; source_ips })
+        |> Jsont.Object.mem "bytes"
+             (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
+             ~dec_absent:0L ~enc:(fun (r : t) -> r.bytes)
+        |> Jsont.Object.mem "eyeball_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.eyeball_id)
+        |> Jsont.Object.mem "source_ips"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_ips)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bytes ~eyeball_id ?source_ips () = { bytes; eyeball_id; source_ips }
 end
@@ -31,10 +34,12 @@ module Token_result = struct
   type t = { token : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Token_result" (fun token -> { token })
-    |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Token_result" (fun token -> { token })
+        |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~token () = { token }
 end

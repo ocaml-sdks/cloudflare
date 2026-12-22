@@ -18,8 +18,10 @@ module Monetization_eligibility_result_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Monetization_eligibility_result_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Monetization_eligibility_result_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Monetization_eligibility_result = struct
@@ -29,15 +31,18 @@ module Monetization_eligibility_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Monetization_eligibility_result"
-      (fun reasons status -> { reasons; status })
-    |> Jsont.Object.mem "reasons"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reasons)
-    |> Jsont.Object.mem "status" Monetization_eligibility_result_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Monetization_eligibility_result"
+           (fun reasons status -> { reasons; status })
+        |> Jsont.Object.mem "reasons"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reasons)
+        |> Jsont.Object.mem "status"
+             Monetization_eligibility_result_status.jsont ~enc:(fun (r : t) ->
+               r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?reasons ~status () = { reasons; status }
 end
@@ -56,19 +61,24 @@ module Account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Monetization_account_eligibility_check_input = struct
   type t = { accepted_terms_of_service : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Monetization_account_eligibility_check_input"
-      (fun accepted_terms_of_service -> { accepted_terms_of_service })
-    |> Jsont.Object.mem "acceptedTermsOfService"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.accepted_terms_of_service)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Monetization_account_eligibility_check_input"
+           (fun accepted_terms_of_service -> { accepted_terms_of_service })
+        |> Jsont.Object.mem "acceptedTermsOfService"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.accepted_terms_of_service)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accepted_terms_of_service () = { accepted_terms_of_service }
 end

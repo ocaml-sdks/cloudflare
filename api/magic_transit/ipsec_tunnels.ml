@@ -12,32 +12,40 @@ module Bgp_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bgp_config"
-      (fun
-        customer_asn export_filter_id extra_prefixes import_filter_id md5_key ->
-        {
-          customer_asn;
-          export_filter_id;
-          extra_prefixes;
-          import_filter_id;
-          md5_key;
-        })
-    |> Jsont.Object.mem "customer_asn" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.customer_asn)
-    |> Jsont.Object.mem "export_filter_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.export_filter_id)
-    |> Jsont.Object.mem "extra_prefixes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.extra_prefixes)
-    |> Jsont.Object.mem "import_filter_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.import_filter_id)
-    |> Jsont.Object.mem "md5_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.md5_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bgp_config"
+           (fun
+             customer_asn
+             export_filter_id
+             extra_prefixes
+             import_filter_id
+             md5_key
+           ->
+             {
+               customer_asn;
+               export_filter_id;
+               extra_prefixes;
+               import_filter_id;
+               md5_key;
+             })
+        |> Jsont.Object.mem "customer_asn"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.customer_asn)
+        |> Jsont.Object.mem "export_filter_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.export_filter_id)
+        |> Jsont.Object.mem "extra_prefixes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.extra_prefixes)
+        |> Jsont.Object.mem "import_filter_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.import_filter_id)
+        |> Jsont.Object.mem "md5_key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.md5_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~customer_asn ?export_filter_id ?extra_prefixes ?import_filter_id
       ?md5_key () =
@@ -66,8 +74,10 @@ module Bgp_status_with_state_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bgp_status_with_state_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Bgp_status_with_state_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Bgp_status_with_state = struct
@@ -83,52 +93,54 @@ module Bgp_status_with_state = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bgp_status_with_state"
-      (fun
-        bgp_state
-        cf_speaker_ip
-        cf_speaker_port
-        customer_speaker_ip
-        customer_speaker_port
-        state
-        tcp_established
-        updated_at
-      ->
-        {
-          bgp_state;
-          cf_speaker_ip;
-          cf_speaker_port;
-          customer_speaker_ip;
-          customer_speaker_port;
-          state;
-          tcp_established;
-          updated_at;
-        })
-    |> Jsont.Object.mem "bgp_state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp_state)
-    |> Jsont.Object.mem "cf_speaker_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cf_speaker_ip)
-    |> Jsont.Object.mem "cf_speaker_port" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cf_speaker_port)
-    |> Jsont.Object.mem "customer_speaker_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_speaker_ip)
-    |> Jsont.Object.mem "customer_speaker_port" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_speaker_port)
-    |> Jsont.Object.mem "state" Bgp_status_with_state_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "tcp_established"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.tcp_established)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bgp_status_with_state"
+           (fun
+             bgp_state
+             cf_speaker_ip
+             cf_speaker_port
+             customer_speaker_ip
+             customer_speaker_port
+             state
+             tcp_established
+             updated_at
+           ->
+             {
+               bgp_state;
+               cf_speaker_ip;
+               cf_speaker_port;
+               customer_speaker_ip;
+               customer_speaker_port;
+               state;
+               tcp_established;
+               updated_at;
+             })
+        |> Jsont.Object.mem "bgp_state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp_state)
+        |> Jsont.Object.mem "cf_speaker_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cf_speaker_ip)
+        |> Jsont.Object.mem "cf_speaker_port" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cf_speaker_port)
+        |> Jsont.Object.mem "customer_speaker_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_speaker_ip)
+        |> Jsont.Object.mem "customer_speaker_port" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_speaker_port)
+        |> Jsont.Object.mem "state" Bgp_status_with_state_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "tcp_established"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.tcp_established)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?bgp_state ?cf_speaker_ip ?cf_speaker_port ?customer_speaker_ip
       ?customer_speaker_port ~state ~tcp_established ?updated_at () =
@@ -148,12 +160,14 @@ module Custom_remote_identities = struct
   type t = { fqdn_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_remote_identities" (fun fqdn_id ->
-        { fqdn_id })
-    |> Jsont.Object.mem "fqdn_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fqdn_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_remote_identities" (fun fqdn_id ->
+             { fqdn_id })
+        |> Jsont.Object.mem "fqdn_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fqdn_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?fqdn_id () = { fqdn_id }
 end
@@ -174,23 +188,27 @@ module Tunnel_health_check_rate = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tunnel_health_check_rate" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tunnel_health_check_rate" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Health_check_target = struct
   type t = { effective : string option; saved : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Health_check_target" (fun effective saved ->
-        { effective; saved })
-    |> Jsont.Object.mem "effective" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective)
-    |> Jsont.Object.mem "saved" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.saved)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Health_check_target" (fun effective saved ->
+             { effective; saved })
+        |> Jsont.Object.mem "effective" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective)
+        |> Jsont.Object.mem "saved" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.saved)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective ?saved () = { effective; saved }
 end
@@ -202,25 +220,29 @@ module Tunnel_health_check_target = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "effective"; "saved" ], []))
-            Health_check_target.jsont
-            (fun x -> Health_check_target x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Health_check_target x ->
-          Cloudflare_runtime.Untagged.encode Health_check_target.jsont x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Tunnel_health_check_target" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Cloudflare_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Cloudflare_runtime.Untagged.case
+                 (Cloudflare_runtime.Untagged.Object
+                    ([ "effective"; "saved" ], []))
+                 Health_check_target.jsont
+                 (fun x -> Health_check_target x);
+               Cloudflare_runtime.Untagged.case
+                 Cloudflare_runtime.Untagged.String Jsont.string (fun x ->
+                   String x);
+             ]
+         in
+         let enc = function
+           | Health_check_target x ->
+               Cloudflare_runtime.Untagged.encode Health_check_target.jsont x
+           | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Tunnel_health_check_target" ~dec ~enc Jsont.json))
 end
 
 module Tunnel_health_check_type = struct
@@ -237,8 +259,10 @@ module Tunnel_health_check_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tunnel_health_check_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tunnel_health_check_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tunnel_health_check_direction = struct
@@ -255,8 +279,10 @@ module Tunnel_health_check_direction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tunnel_health_check_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tunnel_health_check_direction" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tunnel_health_check = struct
@@ -269,26 +295,29 @@ module Tunnel_health_check = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tunnel_health_check"
-      (fun enabled rate target type_ direction ->
-        { enabled; rate; target; type_; direction })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "rate" (Jsont.option Tunnel_health_check_rate.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rate)
-    |> Jsont.Object.mem "target" (Jsont.option Tunnel_health_check_target.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "type" (Jsont.option Tunnel_health_check_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "direction"
-         (Jsont.option Tunnel_health_check_direction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.direction)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tunnel_health_check"
+           (fun enabled rate target type_ direction ->
+             { enabled; rate; target; type_; direction })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "rate" (Jsont.option Tunnel_health_check_rate.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rate)
+        |> Jsont.Object.mem "target"
+             (Jsont.option Tunnel_health_check_target.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.mem "type" (Jsont.option Tunnel_health_check_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "direction"
+             (Jsont.option Tunnel_health_check_direction.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.direction)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?rate ?target ?type_ ?direction () =
     { enabled; rate; target; type_; direction }
@@ -298,13 +327,15 @@ module Psk_metadata = struct
   type t = { last_generated_on : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Psk_metadata" (fun last_generated_on ->
-        { last_generated_on })
-    |> Jsont.Object.mem "last_generated_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_generated_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Psk_metadata" (fun last_generated_on ->
+             { last_generated_on })
+        |> Jsont.Object.mem "last_generated_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_generated_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?last_generated_on () = { last_generated_on }
 end
@@ -331,98 +362,102 @@ module Ipsec_tunnel = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipsec_tunnel"
-      (fun
-        allow_null_cipher
-        automatic_return_routing
-        bgp
-        bgp_status
-        cloudflare_endpoint
-        created_on
-        custom_remote_identities
-        customer_endpoint
-        description
-        health_check
-        id
-        interface_address
-        interface_address6
-        modified_on
-        name
-        psk_metadata
-        replay_protection
-      ->
-        {
-          allow_null_cipher;
-          automatic_return_routing;
-          bgp;
-          bgp_status;
-          cloudflare_endpoint;
-          created_on;
-          custom_remote_identities;
-          customer_endpoint;
-          description;
-          health_check;
-          id;
-          interface_address;
-          interface_address6;
-          modified_on;
-          name;
-          psk_metadata;
-          replay_protection;
-        })
-    |> Jsont.Object.mem "allow_null_cipher" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_null_cipher)
-    |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automatic_return_routing)
-    |> Jsont.Object.mem "bgp" (Jsont.option Bgp_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp)
-    |> Jsont.Object.mem "bgp_status" (Jsont.option Bgp_status_with_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp_status)
-    |> Jsont.Object.mem "cloudflare_endpoint"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.cloudflare_endpoint)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "custom_remote_identities"
-         (Jsont.option Custom_remote_identities.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_remote_identities)
-    |> Jsont.Object.mem "customer_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_endpoint)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "health_check" (Jsont.option Tunnel_health_check.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_check)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "interface_address"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.interface_address)
-    |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interface_address6)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "psk_metadata" (Jsont.option Psk_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.psk_metadata)
-    |> Jsont.Object.mem "replay_protection" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replay_protection)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipsec_tunnel"
+           (fun
+             allow_null_cipher
+             automatic_return_routing
+             bgp
+             bgp_status
+             cloudflare_endpoint
+             created_on
+             custom_remote_identities
+             customer_endpoint
+             description
+             health_check
+             id
+             interface_address
+             interface_address6
+             modified_on
+             name
+             psk_metadata
+             replay_protection
+           ->
+             {
+               allow_null_cipher;
+               automatic_return_routing;
+               bgp;
+               bgp_status;
+               cloudflare_endpoint;
+               created_on;
+               custom_remote_identities;
+               customer_endpoint;
+               description;
+               health_check;
+               id;
+               interface_address;
+               interface_address6;
+               modified_on;
+               name;
+               psk_metadata;
+               replay_protection;
+             })
+        |> Jsont.Object.mem "allow_null_cipher" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_null_cipher)
+        |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.automatic_return_routing)
+        |> Jsont.Object.mem "bgp" (Jsont.option Bgp_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp)
+        |> Jsont.Object.mem "bgp_status"
+             (Jsont.option Bgp_status_with_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp_status)
+        |> Jsont.Object.mem "cloudflare_endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cloudflare_endpoint)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "custom_remote_identities"
+             (Jsont.option Custom_remote_identities.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_remote_identities)
+        |> Jsont.Object.mem "customer_endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_endpoint)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "health_check"
+             (Jsont.option Tunnel_health_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_check)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "interface_address"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.interface_address)
+        |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interface_address6)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "psk_metadata" (Jsont.option Psk_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.psk_metadata)
+        |> Jsont.Object.mem "replay_protection" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replay_protection)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_null_cipher ?automatic_return_routing ?bgp ?bgp_status
       ~cloudflare_endpoint ?created_on ?custom_remote_identities
@@ -454,13 +489,15 @@ module List_result = struct
   type t = { ipsec_tunnels : Ipsec_tunnel.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun ipsec_tunnels ->
-        { ipsec_tunnels })
-    |> Jsont.Object.mem "ipsec_tunnels"
-         (Jsont.option (Jsont.list Ipsec_tunnel.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipsec_tunnels)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_result" (fun ipsec_tunnels ->
+             { ipsec_tunnels })
+        |> Jsont.Object.mem "ipsec_tunnels"
+             (Jsont.option (Jsont.list Ipsec_tunnel.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipsec_tunnels)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ipsec_tunnels () = { ipsec_tunnels }
 end
@@ -482,72 +519,75 @@ module Ipsec_tunnel_add_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipsec_tunnel_add_request"
-      (fun
-        automatic_return_routing
-        bgp
-        cloudflare_endpoint
-        custom_remote_identities
-        customer_endpoint
-        description
-        health_check
-        interface_address
-        interface_address6
-        name
-        psk
-        replay_protection
-      ->
-        {
-          automatic_return_routing;
-          bgp;
-          cloudflare_endpoint;
-          custom_remote_identities;
-          customer_endpoint;
-          description;
-          health_check;
-          interface_address;
-          interface_address6;
-          name;
-          psk;
-          replay_protection;
-        })
-    |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automatic_return_routing)
-    |> Jsont.Object.mem "bgp" (Jsont.option Bgp_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp)
-    |> Jsont.Object.mem "cloudflare_endpoint"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.cloudflare_endpoint)
-    |> Jsont.Object.mem "custom_remote_identities"
-         (Jsont.option Custom_remote_identities.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_remote_identities)
-    |> Jsont.Object.mem "customer_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_endpoint)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "health_check" (Jsont.option Tunnel_health_check.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_check)
-    |> Jsont.Object.mem "interface_address"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.interface_address)
-    |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interface_address6)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "psk" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.psk)
-    |> Jsont.Object.mem "replay_protection" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replay_protection)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipsec_tunnel_add_request"
+           (fun
+             automatic_return_routing
+             bgp
+             cloudflare_endpoint
+             custom_remote_identities
+             customer_endpoint
+             description
+             health_check
+             interface_address
+             interface_address6
+             name
+             psk
+             replay_protection
+           ->
+             {
+               automatic_return_routing;
+               bgp;
+               cloudflare_endpoint;
+               custom_remote_identities;
+               customer_endpoint;
+               description;
+               health_check;
+               interface_address;
+               interface_address6;
+               name;
+               psk;
+               replay_protection;
+             })
+        |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.automatic_return_routing)
+        |> Jsont.Object.mem "bgp" (Jsont.option Bgp_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp)
+        |> Jsont.Object.mem "cloudflare_endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cloudflare_endpoint)
+        |> Jsont.Object.mem "custom_remote_identities"
+             (Jsont.option Custom_remote_identities.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_remote_identities)
+        |> Jsont.Object.mem "customer_endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_endpoint)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "health_check"
+             (Jsont.option Tunnel_health_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_check)
+        |> Jsont.Object.mem "interface_address"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.interface_address)
+        |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interface_address6)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "psk" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.psk)
+        |> Jsont.Object.mem "replay_protection" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replay_protection)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?automatic_return_routing ?bgp ~cloudflare_endpoint
       ?custom_remote_identities ?customer_endpoint ?description ?health_check
@@ -575,17 +615,19 @@ module Bulk_update_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_update_result"
-      (fun modified modified_ipsec_tunnels ->
-        { modified; modified_ipsec_tunnels })
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "modified_ipsec_tunnels"
-         (Jsont.option (Jsont.list Ipsec_tunnel.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_ipsec_tunnels)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_update_result"
+           (fun modified modified_ipsec_tunnels ->
+             { modified; modified_ipsec_tunnels })
+        |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "modified_ipsec_tunnels"
+             (Jsont.option (Jsont.list Ipsec_tunnel.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_ipsec_tunnels)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?modified ?modified_ipsec_tunnels () =
     { modified; modified_ipsec_tunnels }
@@ -595,11 +637,14 @@ module Get_result = struct
   type t = { ipsec_tunnel : Ipsec_tunnel.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun ipsec_tunnel -> { ipsec_tunnel })
-    |> Jsont.Object.mem "ipsec_tunnel" (Jsont.option Ipsec_tunnel.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipsec_tunnel)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_result" (fun ipsec_tunnel ->
+             { ipsec_tunnel })
+        |> Jsont.Object.mem "ipsec_tunnel" (Jsont.option Ipsec_tunnel.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ipsec_tunnel)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ipsec_tunnel () = { ipsec_tunnel }
 end
@@ -621,72 +666,75 @@ module Ipsec_tunnel_add_single_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ipsec_tunnel_add_single_request"
-      (fun
-        automatic_return_routing
-        bgp
-        cloudflare_endpoint
-        custom_remote_identities
-        customer_endpoint
-        description
-        health_check
-        interface_address
-        interface_address6
-        name
-        psk
-        replay_protection
-      ->
-        {
-          automatic_return_routing;
-          bgp;
-          cloudflare_endpoint;
-          custom_remote_identities;
-          customer_endpoint;
-          description;
-          health_check;
-          interface_address;
-          interface_address6;
-          name;
-          psk;
-          replay_protection;
-        })
-    |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automatic_return_routing)
-    |> Jsont.Object.mem "bgp" (Jsont.option Bgp_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bgp)
-    |> Jsont.Object.mem "cloudflare_endpoint"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.cloudflare_endpoint)
-    |> Jsont.Object.mem "custom_remote_identities"
-         (Jsont.option Custom_remote_identities.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_remote_identities)
-    |> Jsont.Object.mem "customer_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.customer_endpoint)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "health_check" (Jsont.option Tunnel_health_check.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.health_check)
-    |> Jsont.Object.mem "interface_address"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.interface_address)
-    |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interface_address6)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "psk" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.psk)
-    |> Jsont.Object.mem "replay_protection" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replay_protection)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ipsec_tunnel_add_single_request"
+           (fun
+             automatic_return_routing
+             bgp
+             cloudflare_endpoint
+             custom_remote_identities
+             customer_endpoint
+             description
+             health_check
+             interface_address
+             interface_address6
+             name
+             psk
+             replay_protection
+           ->
+             {
+               automatic_return_routing;
+               bgp;
+               cloudflare_endpoint;
+               custom_remote_identities;
+               customer_endpoint;
+               description;
+               health_check;
+               interface_address;
+               interface_address6;
+               name;
+               psk;
+               replay_protection;
+             })
+        |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.automatic_return_routing)
+        |> Jsont.Object.mem "bgp" (Jsont.option Bgp_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bgp)
+        |> Jsont.Object.mem "cloudflare_endpoint"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cloudflare_endpoint)
+        |> Jsont.Object.mem "custom_remote_identities"
+             (Jsont.option Custom_remote_identities.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_remote_identities)
+        |> Jsont.Object.mem "customer_endpoint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.customer_endpoint)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "health_check"
+             (Jsont.option Tunnel_health_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.health_check)
+        |> Jsont.Object.mem "interface_address"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.interface_address)
+        |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interface_address6)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "psk" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.psk)
+        |> Jsont.Object.mem "replay_protection" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replay_protection)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?automatic_return_routing ?bgp ~cloudflare_endpoint
       ?custom_remote_identities ?customer_endpoint ?description ?health_check
@@ -714,17 +762,19 @@ module Update_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_result"
-      (fun modified modified_ipsec_tunnel ->
-        { modified; modified_ipsec_tunnel })
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
-    |> Jsont.Object.mem "modified_ipsec_tunnel"
-         (Jsont.option Ipsec_tunnel.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_ipsec_tunnel)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_result"
+           (fun modified modified_ipsec_tunnel ->
+             { modified; modified_ipsec_tunnel })
+        |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified)
+        |> Jsont.Object.mem "modified_ipsec_tunnel"
+             (Jsont.option Ipsec_tunnel.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_ipsec_tunnel)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?modified ?modified_ipsec_tunnel () =
     { modified; modified_ipsec_tunnel }
@@ -737,15 +787,19 @@ module Delete_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun deleted deleted_ipsec_tunnel ->
-        { deleted; deleted_ipsec_tunnel })
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "deleted_ipsec_tunnel" (Jsont.option Ipsec_tunnel.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_ipsec_tunnel)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result"
+           (fun deleted deleted_ipsec_tunnel ->
+             { deleted; deleted_ipsec_tunnel })
+        |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "deleted_ipsec_tunnel"
+             (Jsont.option Ipsec_tunnel.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_ipsec_tunnel)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?deleted ?deleted_ipsec_tunnel () = { deleted; deleted_ipsec_tunnel }
 end

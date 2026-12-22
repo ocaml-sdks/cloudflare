@@ -10,19 +10,21 @@ module Queue_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Queue_metrics"
-      (fun backlog_bytes backlog_count oldest_message_timestamp_ms ->
-        { backlog_bytes; backlog_count; oldest_message_timestamp_ms })
-    |> Jsont.Object.mem "backlog_bytes"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.backlog_bytes)
-    |> Jsont.Object.mem "backlog_count"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.backlog_count)
-    |> Jsont.Object.mem "oldest_message_timestamp_ms"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.oldest_message_timestamp_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Queue_metrics"
+           (fun backlog_bytes backlog_count oldest_message_timestamp_ms ->
+             { backlog_bytes; backlog_count; oldest_message_timestamp_ms })
+        |> Jsont.Object.mem "backlog_bytes"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.backlog_bytes)
+        |> Jsont.Object.mem "backlog_count"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.backlog_count)
+        |> Jsont.Object.mem "oldest_message_timestamp_ms"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.oldest_message_timestamp_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~backlog_bytes ~backlog_count ~oldest_message_timestamp_ms () =
     { backlog_bytes; backlog_count; oldest_message_timestamp_ms }

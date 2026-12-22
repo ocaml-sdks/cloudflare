@@ -11,22 +11,24 @@ module Preview_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preview_summary"
-      (fun auto_build auto_delete branch preview_id ->
-        { auto_build; auto_delete; branch; preview_id })
-    |> Jsont.Object.mem "auto_build" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_build)
-    |> Jsont.Object.mem "auto_delete" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_delete)
-    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "preview_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preview_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preview_summary"
+           (fun auto_build auto_delete branch preview_id ->
+             { auto_build; auto_delete; branch; preview_id })
+        |> Jsont.Object.mem "auto_build" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_build)
+        |> Jsont.Object.mem "auto_delete" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_delete)
+        |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "preview_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preview_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auto_build ?auto_delete ?branch ?preview_id () =
     { auto_build; auto_delete; branch; preview_id }
@@ -40,19 +42,21 @@ module Environment_variables_response_value = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Environment_variables_response_value"
-      (fun created_on is_secret value -> { created_on; is_secret; value })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "is_secret"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_secret)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Environment_variables_response_value"
+           (fun created_on is_secret value -> { created_on; is_secret; value })
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "is_secret"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_secret)
+        |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_on ~is_secret ?value () = { created_on; is_secret; value }
 end
@@ -73,62 +77,65 @@ module Worker_build_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_build_settings"
-      (fun
-        build_caching_enabled
-        build_command
-        build_token_uuid
-        deploy_command
-        environment_variables
-        path_excludes
-        path_includes
-        proposed_deploy_command
-        root_directory
-      ->
-        {
-          build_caching_enabled;
-          build_command;
-          build_token_uuid;
-          deploy_command;
-          environment_variables;
-          path_excludes;
-          path_includes;
-          proposed_deploy_command;
-          root_directory;
-        })
-    |> Jsont.Object.mem "build_caching_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_caching_enabled)
-    |> Jsont.Object.mem "build_command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_command)
-    |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_token_uuid)
-    |> Jsont.Object.mem "deploy_command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_command)
-    |> Jsont.Object.mem "environment_variables"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Environment_variables_response_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.environment_variables)
-    |> Jsont.Object.mem "path_excludes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path_excludes)
-    |> Jsont.Object.mem "path_includes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path_includes)
-    |> Jsont.Object.mem "proposed_deploy_command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.proposed_deploy_command)
-    |> Jsont.Object.mem "root_directory" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.root_directory)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Worker_build_settings"
+           (fun
+             build_caching_enabled
+             build_command
+             build_token_uuid
+             deploy_command
+             environment_variables
+             path_excludes
+             path_includes
+             proposed_deploy_command
+             root_directory
+           ->
+             {
+               build_caching_enabled;
+               build_command;
+               build_token_uuid;
+               deploy_command;
+               environment_variables;
+               path_excludes;
+               path_includes;
+               proposed_deploy_command;
+               root_directory;
+             })
+        |> Jsont.Object.mem "build_caching_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_caching_enabled)
+        |> Jsont.Object.mem "build_command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_command)
+        |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_token_uuid)
+        |> Jsont.Object.mem "deploy_command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_command)
+        |> Jsont.Object.mem "environment_variables"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Environment_variables_response_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.environment_variables)
+        |> Jsont.Object.mem "path_excludes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path_excludes)
+        |> Jsont.Object.mem "path_includes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path_includes)
+        |> Jsont.Object.mem "proposed_deploy_command"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proposed_deploy_command)
+        |> Jsont.Object.mem "root_directory" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.root_directory)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?build_caching_enabled ?build_command ?build_token_uuid
       ?deploy_command ?environment_variables ?path_excludes ?path_includes
@@ -156,25 +163,28 @@ module Preview_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Preview_response"
-      (fun auto_build auto_delete branch preview_id settings ->
-        { auto_build; auto_delete; branch; preview_id; settings })
-    |> Jsont.Object.mem "auto_build" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_build)
-    |> Jsont.Object.mem "auto_delete" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_delete)
-    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "preview_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preview_id)
-    |> Jsont.Object.mem "settings" (Jsont.option Worker_build_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Preview_response"
+           (fun auto_build auto_delete branch preview_id settings ->
+             { auto_build; auto_delete; branch; preview_id; settings })
+        |> Jsont.Object.mem "auto_build" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_build)
+        |> Jsont.Object.mem "auto_delete" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_delete)
+        |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "preview_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preview_id)
+        |> Jsont.Object.mem "settings"
+             (Jsont.option Worker_build_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auto_build ?auto_delete ?branch ?preview_id ?settings () =
     { auto_build; auto_delete; branch; preview_id; settings }
@@ -184,15 +194,18 @@ module Update_worker_build_settings_input_environment_variables_value = struct
   type t = { is_secret : bool; value : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Update_worker_build_settings_input_environment_variables_value"
-      (fun is_secret value -> { is_secret; value })
-    |> Jsont.Object.mem "is_secret"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_secret)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_worker_build_settings_input_environment_variables_value"
+           (fun is_secret value -> { is_secret; value })
+        |> Jsont.Object.mem "is_secret"
+             (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_secret)
+        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~is_secret ~value () = { is_secret; value }
 end
@@ -213,59 +226,61 @@ module Update_worker_build_settings_input = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_worker_build_settings_input"
-      (fun
-        build_caching_enabled
-        build_command
-        build_token_uuid
-        deploy_command
-        environment_variables
-        path_excludes
-        path_includes
-        root_directory
-      ->
-        {
-          build_caching_enabled;
-          build_command;
-          build_token_uuid;
-          deploy_command;
-          environment_variables;
-          path_excludes;
-          path_includes;
-          root_directory;
-        })
-    |> Jsont.Object.mem "build_caching_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_caching_enabled)
-    |> Jsont.Object.mem "build_command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_command)
-    |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_token_uuid)
-    |> Jsont.Object.mem "deploy_command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_command)
-    |> Jsont.Object.mem "environment_variables"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               (Jsont.option
-                  Update_worker_build_settings_input_environment_variables_value
-                  .jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.environment_variables)
-    |> Jsont.Object.mem "path_excludes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path_excludes)
-    |> Jsont.Object.mem "path_includes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path_includes)
-    |> Jsont.Object.mem "root_directory" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.root_directory)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_worker_build_settings_input"
+           (fun
+             build_caching_enabled
+             build_command
+             build_token_uuid
+             deploy_command
+             environment_variables
+             path_excludes
+             path_includes
+             root_directory
+           ->
+             {
+               build_caching_enabled;
+               build_command;
+               build_token_uuid;
+               deploy_command;
+               environment_variables;
+               path_excludes;
+               path_includes;
+               root_directory;
+             })
+        |> Jsont.Object.mem "build_caching_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_caching_enabled)
+        |> Jsont.Object.mem "build_command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_command)
+        |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_token_uuid)
+        |> Jsont.Object.mem "deploy_command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_command)
+        |> Jsont.Object.mem "environment_variables"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   (Jsont.option
+                      Update_worker_build_settings_input_environment_variables_value
+                      .jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.environment_variables)
+        |> Jsont.Object.mem "path_excludes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path_excludes)
+        |> Jsont.Object.mem "path_includes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path_includes)
+        |> Jsont.Object.mem "root_directory" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.root_directory)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?build_caching_enabled ?build_command ?build_token_uuid
       ?deploy_command ?environment_variables ?path_excludes ?path_includes
@@ -291,23 +306,25 @@ module Update_preview_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_preview_request"
-      (fun auto_build auto_delete branch settings ->
-        { auto_build; auto_delete; branch; settings })
-    |> Jsont.Object.mem "auto_build" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_build)
-    |> Jsont.Object.mem "auto_delete" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_delete)
-    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "settings"
-         (Jsont.option Update_worker_build_settings_input.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_preview_request"
+           (fun auto_build auto_delete branch settings ->
+             { auto_build; auto_delete; branch; settings })
+        |> Jsont.Object.mem "auto_build" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_build)
+        |> Jsont.Object.mem "auto_delete" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_delete)
+        |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "settings"
+             (Jsont.option Update_worker_build_settings_input.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auto_build ?auto_delete ?branch ?settings () =
     { auto_build; auto_delete; branch; settings }
@@ -333,7 +350,10 @@ module Build_outcome = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Build_outcome" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Build_outcome" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Build_trigger_source = struct
@@ -354,8 +374,10 @@ module Build_trigger_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Build_trigger_source" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Build_trigger_source" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Scm_provider_type = struct
@@ -376,8 +398,10 @@ module Scm_provider_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Scm_provider_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Scm_provider_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Build_trigger_metadata_response = struct
@@ -399,84 +423,87 @@ module Build_trigger_metadata_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Build_trigger_metadata_response"
-      (fun
-        author
-        branch
-        build_command
-        build_token_name
-        build_token_uuid
-        build_trigger_source
-        commit_hash
-        commit_message
-        deploy_command
-        environment_variables
-        provider_account_name
-        provider_type
-        repo_name
-        root_directory
-      ->
-        {
-          author;
-          branch;
-          build_command;
-          build_token_name;
-          build_token_uuid;
-          build_trigger_source;
-          commit_hash;
-          commit_message;
-          deploy_command;
-          environment_variables;
-          provider_account_name;
-          provider_type;
-          repo_name;
-          root_directory;
-        })
-    |> Jsont.Object.mem "author" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.author)
-    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "build_command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_command)
-    |> Jsont.Object.mem "build_token_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_token_name)
-    |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_token_uuid)
-    |> Jsont.Object.mem "build_trigger_source"
-         (Jsont.option Build_trigger_source.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_trigger_source)
-    |> Jsont.Object.mem "commit_hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commit_hash)
-    |> Jsont.Object.mem "commit_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commit_message)
-    |> Jsont.Object.mem "deploy_command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_command)
-    |> Jsont.Object.mem "environment_variables"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.environment_variables)
-    |> Jsont.Object.mem "provider_account_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider_account_name)
-    |> Jsont.Object.mem "provider_type" (Jsont.option Scm_provider_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider_type)
-    |> Jsont.Object.mem "repo_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_name)
-    |> Jsont.Object.mem "root_directory" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.root_directory)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Build_trigger_metadata_response"
+           (fun
+             author
+             branch
+             build_command
+             build_token_name
+             build_token_uuid
+             build_trigger_source
+             commit_hash
+             commit_message
+             deploy_command
+             environment_variables
+             provider_account_name
+             provider_type
+             repo_name
+             root_directory
+           ->
+             {
+               author;
+               branch;
+               build_command;
+               build_token_name;
+               build_token_uuid;
+               build_trigger_source;
+               commit_hash;
+               commit_message;
+               deploy_command;
+               environment_variables;
+               provider_account_name;
+               provider_type;
+               repo_name;
+               root_directory;
+             })
+        |> Jsont.Object.mem "author" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.author)
+        |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "build_command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_command)
+        |> Jsont.Object.mem "build_token_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_token_name)
+        |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_token_uuid)
+        |> Jsont.Object.mem "build_trigger_source"
+             (Jsont.option Build_trigger_source.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_trigger_source)
+        |> Jsont.Object.mem "commit_hash" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commit_hash)
+        |> Jsont.Object.mem "commit_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commit_message)
+        |> Jsont.Object.mem "deploy_command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_command)
+        |> Jsont.Object.mem "environment_variables"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.environment_variables)
+        |> Jsont.Object.mem "provider_account_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider_account_name)
+        |> Jsont.Object.mem "provider_type"
+             (Jsont.option Scm_provider_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider_type)
+        |> Jsont.Object.mem "repo_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repo_name)
+        |> Jsont.Object.mem "root_directory" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.root_directory)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?author ?branch ?build_command ?build_token_name ?build_token_uuid
       ?build_trigger_source ?commit_hash ?commit_message ?deploy_command
@@ -504,12 +531,14 @@ module Build_response_deploy_hook = struct
   type t = { deploy_hook_name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Build_response_deploy_hook" (fun deploy_hook_name ->
-        { deploy_hook_name })
-    |> Jsont.Object.mem "deploy_hook_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_hook_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Build_response_deploy_hook"
+           (fun deploy_hook_name -> { deploy_hook_name })
+        |> Jsont.Object.mem "deploy_hook_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_hook_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?deploy_hook_name () = { deploy_hook_name }
 end
@@ -522,21 +551,23 @@ module Build_response_pull_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Build_response_pull_request"
-      (fun closed_on created_on pull_request_url ->
-        { closed_on; created_on; pull_request_url })
-    |> Jsont.Object.mem "closed_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.closed_on)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "pull_request_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Build_response_pull_request"
+           (fun closed_on created_on pull_request_url ->
+             { closed_on; created_on; pull_request_url })
+        |> Jsont.Object.mem "closed_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.closed_on)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "pull_request_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?closed_on ?created_on ?pull_request_url () =
     { closed_on; created_on; pull_request_url }
@@ -560,7 +591,10 @@ module Build_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Build_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Build_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Upsert_repo_connection_response = struct
@@ -577,60 +611,63 @@ module Upsert_repo_connection_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Upsert_repo_connection_response"
-      (fun
-        created_on
-        deleted_on
-        modified_on
-        provider_account_id
-        provider_account_name
-        provider_type
-        repo_connection_uuid
-        repo_id
-        repo_name
-      ->
-        {
-          created_on;
-          deleted_on;
-          modified_on;
-          provider_account_id;
-          provider_account_name;
-          provider_type;
-          repo_connection_uuid;
-          repo_id;
-          repo_name;
-        })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deleted_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_on)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "provider_account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider_account_id)
-    |> Jsont.Object.mem "provider_account_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider_account_name)
-    |> Jsont.Object.mem "provider_type" (Jsont.option Scm_provider_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider_type)
-    |> Jsont.Object.mem "repo_connection_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_connection_uuid)
-    |> Jsont.Object.mem "repo_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_id)
-    |> Jsont.Object.mem "repo_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Upsert_repo_connection_response"
+           (fun
+             created_on
+             deleted_on
+             modified_on
+             provider_account_id
+             provider_account_name
+             provider_type
+             repo_connection_uuid
+             repo_id
+             repo_name
+           ->
+             {
+               created_on;
+               deleted_on;
+               modified_on;
+               provider_account_id;
+               provider_account_name;
+               provider_type;
+               repo_connection_uuid;
+               repo_id;
+               repo_name;
+             })
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "deleted_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_on)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "provider_account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider_account_id)
+        |> Jsont.Object.mem "provider_account_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider_account_name)
+        |> Jsont.Object.mem "provider_type"
+             (Jsont.option Scm_provider_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider_type)
+        |> Jsont.Object.mem "repo_connection_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repo_connection_uuid)
+        |> Jsont.Object.mem "repo_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repo_id)
+        |> Jsont.Object.mem "repo_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repo_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_on ?deleted_on ?modified_on ?provider_account_id
       ?provider_account_name ?provider_type ?repo_connection_uuid ?repo_id
@@ -668,95 +705,97 @@ module Build_response_trigger = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Build_response_trigger"
-      (fun
-        branch_excludes
-        branch_includes
-        build_caching_enabled
-        build_command
-        created_on
-        deleted_on
-        deploy_command
-        external_script_id
-        modified_on
-        path_excludes
-        path_includes
-        repo_connection
-        root_directory
-        trigger_name
-        trigger_uuid
-      ->
-        {
-          branch_excludes;
-          branch_includes;
-          build_caching_enabled;
-          build_command;
-          created_on;
-          deleted_on;
-          deploy_command;
-          external_script_id;
-          modified_on;
-          path_excludes;
-          path_includes;
-          repo_connection;
-          root_directory;
-          trigger_name;
-          trigger_uuid;
-        })
-    |> Jsont.Object.mem "branch_excludes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch_excludes)
-    |> Jsont.Object.mem "branch_includes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch_includes)
-    |> Jsont.Object.mem "build_caching_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_caching_enabled)
-    |> Jsont.Object.mem "build_command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_command)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deleted_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_on)
-    |> Jsont.Object.mem "deploy_command" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_command)
-    |> Jsont.Object.mem "external_script_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_script_id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "path_excludes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path_excludes)
-    |> Jsont.Object.mem "path_includes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path_includes)
-    |> Jsont.Object.mem "repo_connection"
-         (Jsont.option Upsert_repo_connection_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_connection)
-    |> Jsont.Object.mem "root_directory" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.root_directory)
-    |> Jsont.Object.mem "trigger_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trigger_name)
-    |> Jsont.Object.mem "trigger_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trigger_uuid)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Build_response_trigger"
+           (fun
+             branch_excludes
+             branch_includes
+             build_caching_enabled
+             build_command
+             created_on
+             deleted_on
+             deploy_command
+             external_script_id
+             modified_on
+             path_excludes
+             path_includes
+             repo_connection
+             root_directory
+             trigger_name
+             trigger_uuid
+           ->
+             {
+               branch_excludes;
+               branch_includes;
+               build_caching_enabled;
+               build_command;
+               created_on;
+               deleted_on;
+               deploy_command;
+               external_script_id;
+               modified_on;
+               path_excludes;
+               path_includes;
+               repo_connection;
+               root_directory;
+               trigger_name;
+               trigger_uuid;
+             })
+        |> Jsont.Object.mem "branch_excludes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch_excludes)
+        |> Jsont.Object.mem "branch_includes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch_includes)
+        |> Jsont.Object.mem "build_caching_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_caching_enabled)
+        |> Jsont.Object.mem "build_command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_command)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "deleted_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_on)
+        |> Jsont.Object.mem "deploy_command" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_command)
+        |> Jsont.Object.mem "external_script_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_script_id)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "path_excludes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path_excludes)
+        |> Jsont.Object.mem "path_includes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path_includes)
+        |> Jsont.Object.mem "repo_connection"
+             (Jsont.option Upsert_repo_connection_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repo_connection)
+        |> Jsont.Object.mem "root_directory" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.root_directory)
+        |> Jsont.Object.mem "trigger_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trigger_name)
+        |> Jsont.Object.mem "trigger_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trigger_uuid)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?branch_excludes ?branch_includes ?build_caching_enabled
       ?build_command ?created_on ?deleted_on ?deploy_command ?external_script_id
@@ -799,85 +838,88 @@ module Build_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Build_response"
-      (fun
-        build_outcome
-        build_trigger_metadata
-        build_uuid
-        created_on
-        deploy_hook
-        initializing_on
-        modified_on
-        preview_url
-        pull_request
-        running_on
-        status
-        stopped_on
-        trigger
-      ->
-        {
-          build_outcome;
-          build_trigger_metadata;
-          build_uuid;
-          created_on;
-          deploy_hook;
-          initializing_on;
-          modified_on;
-          preview_url;
-          pull_request;
-          running_on;
-          status;
-          stopped_on;
-          trigger;
-        })
-    |> Jsont.Object.mem "build_outcome" (Jsont.option Build_outcome.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_outcome)
-    |> Jsont.Object.mem "build_trigger_metadata"
-         (Jsont.option Build_trigger_metadata_response.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_trigger_metadata)
-    |> Jsont.Object.mem "build_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.build_uuid)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deploy_hook"
-         (Jsont.option Build_response_deploy_hook.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deploy_hook)
-    |> Jsont.Object.mem "initializing_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.initializing_on)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "preview_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.preview_url)
-    |> Jsont.Object.mem "pull_request"
-         (Jsont.option Build_response_pull_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "running_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.running_on)
-    |> Jsont.Object.mem "status" (Jsont.option Build_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "stopped_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stopped_on)
-    |> Jsont.Object.mem "trigger" (Jsont.option Build_response_trigger.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trigger)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Build_response"
+           (fun
+             build_outcome
+             build_trigger_metadata
+             build_uuid
+             created_on
+             deploy_hook
+             initializing_on
+             modified_on
+             preview_url
+             pull_request
+             running_on
+             status
+             stopped_on
+             trigger
+           ->
+             {
+               build_outcome;
+               build_trigger_metadata;
+               build_uuid;
+               created_on;
+               deploy_hook;
+               initializing_on;
+               modified_on;
+               preview_url;
+               pull_request;
+               running_on;
+               status;
+               stopped_on;
+               trigger;
+             })
+        |> Jsont.Object.mem "build_outcome" (Jsont.option Build_outcome.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_outcome)
+        |> Jsont.Object.mem "build_trigger_metadata"
+             (Jsont.option Build_trigger_metadata_response.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_trigger_metadata)
+        |> Jsont.Object.mem "build_uuid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.build_uuid)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "deploy_hook"
+             (Jsont.option Build_response_deploy_hook.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deploy_hook)
+        |> Jsont.Object.mem "initializing_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.initializing_on)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "preview_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.preview_url)
+        |> Jsont.Object.mem "pull_request"
+             (Jsont.option Build_response_pull_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request)
+        |> Jsont.Object.mem "running_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.running_on)
+        |> Jsont.Object.mem "status" (Jsont.option Build_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "stopped_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stopped_on)
+        |> Jsont.Object.mem "trigger"
+             (Jsont.option Build_response_trigger.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trigger)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?build_outcome ?build_trigger_metadata ?build_uuid ?created_on
       ?deploy_hook ?initializing_on ?modified_on ?preview_url ?pull_request
@@ -908,20 +950,24 @@ module Build_seed_repo_input_file = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Build_seed_repo_input_file"
-      (fun content filename is_base64 replace ->
-        { content; filename; is_base64; replace })
-    |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "filename" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "isBase64" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_base64)
-    |> Jsont.Object.mem "replace" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replace)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Build_seed_repo_input_file"
+           (fun content filename is_base64 replace ->
+             { content; filename; is_base64; replace })
+        |> Jsont.Object.mem "content"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "filename"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "isBase64" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_base64)
+        |> Jsont.Object.mem "replace" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replace)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content ~filename ?is_base64 ?replace () =
     { content; filename; is_base64; replace }
@@ -941,8 +987,10 @@ module Build_seed_repo_input_provider = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Build_seed_repo_input_provider" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Build_seed_repo_input_provider" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Build_seed_repo_input = struct
@@ -956,27 +1004,29 @@ module Build_seed_repo_input = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Build_seed_repo_input"
-      (fun branch files owner path provider repository ->
-        { branch; files; owner; path; provider; repository })
-    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "files"
-         (Jsont.option (Jsont.list Build_seed_repo_input_file.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.mem "owner" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "provider" Build_seed_repo_input_provider.jsont
-         ~enc:(fun (r : t) -> r.provider)
-    |> Jsont.Object.mem "repository"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Build_seed_repo_input"
+           (fun branch files owner path provider repository ->
+             { branch; files; owner; path; provider; repository })
+        |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "files"
+             (Jsont.option (Jsont.list Build_seed_repo_input_file.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.files)
+        |> Jsont.Object.mem "owner" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "provider" Build_seed_repo_input_provider.jsont
+             ~enc:(fun (r : t) -> r.provider)
+        |> Jsont.Object.mem "repository"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?branch ?files ~owner ?path ~provider ~repository () =
     { branch; files; owner; path; provider; repository }
@@ -990,18 +1040,22 @@ module Create_build_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_build_request"
-      (fun branch commit_hash seed_repo -> { branch; commit_hash; seed_repo })
-    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "commit_hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commit_hash)
-    |> Jsont.Object.mem "seed_repo" (Jsont.option Build_seed_repo_input.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.seed_repo)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_build_request"
+           (fun branch commit_hash seed_repo ->
+             { branch; commit_hash; seed_repo })
+        |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "commit_hash" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commit_hash)
+        |> Jsont.Object.mem "seed_repo"
+             (Jsont.option Build_seed_repo_input.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.seed_repo)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?branch ?commit_hash ?seed_repo () =
     { branch; commit_hash; seed_repo }

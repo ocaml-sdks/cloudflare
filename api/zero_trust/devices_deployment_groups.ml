@@ -6,14 +6,17 @@ module Version_config = struct
   type t = { target_environment : string option; version : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Version_config" (fun target_environment version ->
-        { target_environment; version })
-    |> Jsont.Object.mem "target_environment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.target_environment)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Version_config"
+           (fun target_environment version -> { target_environment; version })
+        |> Jsont.Object.mem "target_environment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.target_environment)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?target_environment ~version () = { target_environment; version }
 end
@@ -29,28 +32,30 @@ module Deployment_group = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deployment_group"
-      (fun created_at id name policy_ids updated_at version_config ->
-        { created_at; id; name; policy_ids; updated_at; version_config })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "policy_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_ids)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "version_config"
-         (Cloudflare_runtime.lenient [] (Jsont.list Version_config.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.version_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deployment_group"
+           (fun created_at id name policy_ids updated_at version_config ->
+             { created_at; id; name; policy_ids; updated_at; version_config })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "policy_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_ids)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "version_config"
+             (Cloudflare_runtime.lenient [] (Jsont.list Version_config.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.version_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created_at ~id ~name ?policy_ids ~updated_at ~version_config () =
     { created_at; id; name; policy_ids; updated_at; version_config }
@@ -64,20 +69,22 @@ module Deployment_group_create_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deployment_group_create_request"
-      (fun name policy_ids version_config ->
-        { name; policy_ids; version_config })
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "policy_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_ids)
-    |> Jsont.Object.mem "version_config"
-         (Cloudflare_runtime.lenient [] (Jsont.list Version_config.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.version_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deployment_group_create_request"
+           (fun name policy_ids version_config ->
+             { name; policy_ids; version_config })
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "policy_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_ids)
+        |> Jsont.Object.mem "version_config"
+             (Cloudflare_runtime.lenient [] (Jsont.list Version_config.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.version_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?policy_ids ~version_config () =
     { name; policy_ids; version_config }
@@ -91,21 +98,23 @@ module Deployment_group_update_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deployment_group_update_request"
-      (fun name policy_ids version_config ->
-        { name; policy_ids; version_config })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "policy_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_ids)
-    |> Jsont.Object.mem "version_config"
-         (Jsont.option (Jsont.list Version_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deployment_group_update_request"
+           (fun name policy_ids version_config ->
+             { name; policy_ids; version_config })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "policy_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_ids)
+        |> Jsont.Object.mem "version_config"
+             (Jsont.option (Jsont.list Version_config.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?policy_ids ?version_config () =
     { name; policy_ids; version_config }
@@ -115,11 +124,13 @@ module Delete_result = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end

@@ -6,15 +6,17 @@ module Additional_routes_item = struct
   type t = { host : string option; path : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Additional_routes_item" (fun host path ->
-        { host; path })
-    |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Additional_routes_item" (fun host path ->
+             { host; path })
+        |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?host ?path () = { host; path }
 end
@@ -37,8 +39,10 @@ module Cookie_attributes_samesite = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cookie_attributes_samesite" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cookie_attributes_samesite" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Cookie_attributes_secure = struct
@@ -57,8 +61,10 @@ module Cookie_attributes_secure = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cookie_attributes_secure" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Cookie_attributes_secure" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Cookie_attributes = struct
@@ -68,16 +74,19 @@ module Cookie_attributes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cookie_attributes" (fun samesite secure ->
-        { samesite; secure })
-    |> Jsont.Object.mem "samesite"
-         (Jsont.option Cookie_attributes_samesite.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.samesite)
-    |> Jsont.Object.mem "secure" (Jsont.option Cookie_attributes_secure.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secure)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cookie_attributes" (fun samesite secure ->
+             { samesite; secure })
+        |> Jsont.Object.mem "samesite"
+             (Jsont.option Cookie_attributes_samesite.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.samesite)
+        |> Jsont.Object.mem "secure"
+             (Jsont.option Cookie_attributes_secure.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secure)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?samesite ?secure () = { samesite; secure }
 end
@@ -210,8 +219,10 @@ module Default_template_language = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Default_template_language" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Default_template_language" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Queueing_method = struct
@@ -232,7 +243,10 @@ module Queueing_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Queueing_method" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Queueing_method" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Turnstile_action = struct
@@ -249,8 +263,10 @@ module Turnstile_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Turnstile_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Turnstile_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Turnstile_mode = struct
@@ -276,7 +292,10 @@ module Turnstile_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Turnstile_mode" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Turnstile_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Waitingroom = struct
@@ -310,151 +329,155 @@ module Waitingroom = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Waitingroom"
-      (fun
-        additional_routes
-        cookie_attributes
-        cookie_suffix
-        created_on
-        custom_page_html
-        default_template_language
-        description
-        disable_session_renewal
-        enabled_origin_commands
-        host
-        id
-        json_response_enabled
-        modified_on
-        name
-        new_users_per_minute
-        next_event_prequeue_start_time
-        next_event_start_time
-        path
-        queue_all
-        queueing_method
-        queueing_status_code
-        session_duration
-        suspended
-        total_active_users
-        turnstile_action
-        turnstile_mode
-      ->
-        {
-          additional_routes;
-          cookie_attributes;
-          cookie_suffix;
-          created_on;
-          custom_page_html;
-          default_template_language;
-          description;
-          disable_session_renewal;
-          enabled_origin_commands;
-          host;
-          id;
-          json_response_enabled;
-          modified_on;
-          name;
-          new_users_per_minute;
-          next_event_prequeue_start_time;
-          next_event_start_time;
-          path;
-          queue_all;
-          queueing_method;
-          queueing_status_code;
-          session_duration;
-          suspended;
-          total_active_users;
-          turnstile_action;
-          turnstile_mode;
-        })
-    |> Jsont.Object.mem "additional_routes"
-         (Jsont.option (Jsont.list Additional_routes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.additional_routes)
-    |> Jsont.Object.mem "cookie_attributes"
-         (Jsont.option Cookie_attributes.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cookie_attributes)
-    |> Jsont.Object.mem "cookie_suffix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cookie_suffix)
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "custom_page_html" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_page_html)
-    |> Jsont.Object.mem "default_template_language"
-         (Jsont.option Default_template_language.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_template_language)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disable_session_renewal" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable_session_renewal)
-    |> Jsont.Object.mem "enabled_origin_commands"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled_origin_commands)
-    |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "json_response_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.json_response_enabled)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "new_users_per_minute"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.new_users_per_minute)
-    |> Jsont.Object.mem "next_event_prequeue_start_time"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_event_prequeue_start_time)
-    |> Jsont.Object.mem "next_event_start_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_event_start_time)
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "queue_all" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queue_all)
-    |> Jsont.Object.mem "queueing_method" (Jsont.option Queueing_method.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queueing_method)
-    |> Jsont.Object.mem "queueing_status_code" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.queueing_status_code)
-    |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_duration)
-    |> Jsont.Object.mem "suspended" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suspended)
-    |> Jsont.Object.mem "total_active_users"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_active_users)
-    |> Jsont.Object.mem "turnstile_action" (Jsont.option Turnstile_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.turnstile_action)
-    |> Jsont.Object.mem "turnstile_mode" (Jsont.option Turnstile_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.turnstile_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Waitingroom"
+           (fun
+             additional_routes
+             cookie_attributes
+             cookie_suffix
+             created_on
+             custom_page_html
+             default_template_language
+             description
+             disable_session_renewal
+             enabled_origin_commands
+             host
+             id
+             json_response_enabled
+             modified_on
+             name
+             new_users_per_minute
+             next_event_prequeue_start_time
+             next_event_start_time
+             path
+             queue_all
+             queueing_method
+             queueing_status_code
+             session_duration
+             suspended
+             total_active_users
+             turnstile_action
+             turnstile_mode
+           ->
+             {
+               additional_routes;
+               cookie_attributes;
+               cookie_suffix;
+               created_on;
+               custom_page_html;
+               default_template_language;
+               description;
+               disable_session_renewal;
+               enabled_origin_commands;
+               host;
+               id;
+               json_response_enabled;
+               modified_on;
+               name;
+               new_users_per_minute;
+               next_event_prequeue_start_time;
+               next_event_start_time;
+               path;
+               queue_all;
+               queueing_method;
+               queueing_status_code;
+               session_duration;
+               suspended;
+               total_active_users;
+               turnstile_action;
+               turnstile_mode;
+             })
+        |> Jsont.Object.mem "additional_routes"
+             (Jsont.option (Jsont.list Additional_routes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.additional_routes)
+        |> Jsont.Object.mem "cookie_attributes"
+             (Jsont.option Cookie_attributes.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cookie_attributes)
+        |> Jsont.Object.mem "cookie_suffix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cookie_suffix)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "custom_page_html" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_page_html)
+        |> Jsont.Object.mem "default_template_language"
+             (Jsont.option Default_template_language.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_template_language)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "disable_session_renewal" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disable_session_renewal)
+        |> Jsont.Object.mem "enabled_origin_commands"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled_origin_commands)
+        |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.host)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "json_response_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.json_response_enabled)
+        |> Jsont.Object.mem "modified_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_on)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "new_users_per_minute"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.new_users_per_minute)
+        |> Jsont.Object.mem "next_event_prequeue_start_time"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_event_prequeue_start_time)
+        |> Jsont.Object.mem "next_event_start_time" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_event_start_time)
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "queue_all" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queue_all)
+        |> Jsont.Object.mem "queueing_method"
+             (Jsont.option Queueing_method.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queueing_method)
+        |> Jsont.Object.mem "queueing_status_code" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queueing_status_code)
+        |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_duration)
+        |> Jsont.Object.mem "suspended" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suspended)
+        |> Jsont.Object.mem "total_active_users"
+             (Jsont.option Cloudflare_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_active_users)
+        |> Jsont.Object.mem "turnstile_action"
+             (Jsont.option Turnstile_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.turnstile_action)
+        |> Jsont.Object.mem "turnstile_mode" (Jsont.option Turnstile_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.turnstile_mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?additional_routes ?cookie_attributes ?cookie_suffix ?created_on
       ?custom_page_html ?default_template_language ?description
@@ -507,8 +530,10 @@ module List_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_account_or_zone" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ~account_or_zone ~account_or_zone_id ?page ?per_page () =

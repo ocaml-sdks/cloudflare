@@ -7,7 +7,10 @@ module Mode = struct
 
   let of_string = function "on" -> On | "off" -> Off | s -> Other s
   let to_string = function On -> "on" | Off -> "off" | Other s -> s
-  let jsont = Jsont.map ~kind:"Mode" ~dec:of_string ~enc:to_string Jsont.string
+
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Mode" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Schemas_group = struct
@@ -23,49 +26,51 @@ module Schemas_group = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Schemas_group"
-      (fun
-        description
-        id
-        modified_rules_count
-        name
-        package_id
-        rules_count
-        allowed_modes
-        mode
-      ->
-        {
-          description;
-          id;
-          modified_rules_count;
-          name;
-          package_id;
-          rules_count;
-          allowed_modes;
-          mode;
-        })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_rules_count" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified_rules_count)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "package_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.package_id)
-    |> Jsont.Object.mem "rules_count"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.rules_count)
-    |> Jsont.Object.mem "allowed_modes"
-         (Jsont.option (Jsont.list Mode.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_modes)
-    |> Jsont.Object.mem "mode" Mode.jsont ~dec_absent:Mode.On
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Schemas_group"
+           (fun
+             description
+             id
+             modified_rules_count
+             name
+             package_id
+             rules_count
+             allowed_modes
+             mode
+           ->
+             {
+               description;
+               id;
+               modified_rules_count;
+               name;
+               package_id;
+               rules_count;
+               allowed_modes;
+               mode;
+             })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "modified_rules_count" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.modified_rules_count)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "package_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.package_id)
+        |> Jsont.Object.mem "rules_count"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.rules_count)
+        |> Jsont.Object.mem "allowed_modes"
+             (Jsont.option (Jsont.list Mode.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_modes)
+        |> Jsont.Object.mem "mode" Mode.jsont ~dec_absent:Mode.On
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?(id = "") ?modified_rules_count ?(name = "")
       ?package_id ?(rules_count = 0.) ?allowed_modes ?(mode = Mode.On) () =
@@ -95,7 +100,9 @@ module List_order = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_direction = struct
@@ -105,7 +112,10 @@ module List_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_match = struct
@@ -115,18 +125,22 @@ module List_match = struct
   let to_string = function Any -> "any" | All -> "all" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_match" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_match" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Edit_body = struct
   type t = { mode : Mode.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun mode -> { mode })
-    |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_body" (fun mode -> { mode })
+        |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode () = { mode }
 end

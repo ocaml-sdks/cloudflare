@@ -9,7 +9,10 @@ module List_item_scope = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_scope" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_item_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_item_state = struct
@@ -28,7 +31,10 @@ module List_item_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_item_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_item = struct
@@ -41,24 +47,26 @@ module List_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_item"
-      (fun created_at expires_at id scope state ->
-        { created_at; expires_at; id; scope; state })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "scope" List_item_scope.jsont ~enc:(fun (r : t) ->
-        r.scope)
-    |> Jsont.Object.mem "state" List_item_state.jsont ~enc:(fun (r : t) ->
-        r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_item"
+           (fun created_at expires_at id scope state ->
+             { created_at; expires_at; id; scope; state })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "expires_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "scope" List_item_scope.jsont ~enc:(fun (r : t) ->
+            r.scope)
+        |> Jsont.Object.mem "state" List_item_state.jsont ~enc:(fun (r : t) ->
+            r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?expires_at ~id ~scope ~state () =
     { created_at; expires_at; id; scope; state }
@@ -82,7 +90,9 @@ module List_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_state" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let list ~account_id ~namespace ~name ?state ?page ?per_page () =
