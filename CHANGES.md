@@ -31,6 +31,9 @@ Workers written in OCaml.
   connections, over HTTP/1.1 or HTTP/2. Lwt can use libcurl or cohttp
   instead, and runs in Workers with `fetch`. With Eio,
   `Cloudflare_eio.make` takes a switch, which holds the connections.
+  Plain http only goes to this machine and its local link, unless the
+  client is made with `~allow_http:true`, as for a mock server on
+  another host.
 - A codec is built when it is first used, so that a Worker links only
   the codecs that it uses.
 - Lists are followed page by page, whatever the operation's kind of

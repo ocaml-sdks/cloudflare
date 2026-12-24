@@ -20,13 +20,13 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#6500e74e1eb2d4e3d7faf2043a581631e4a426bb
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#f022f7c9e58011c129b589cb6ee635fcd76be64d
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
       - run: |
           for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
-            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#c6aaab2bcca2656af711fd644020076b22a693fb
           done
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       - run: >
@@ -100,13 +100,13 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#6500e74e1eb2d4e3d7faf2043a581631e4a426bb
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#f022f7c9e58011c129b589cb6ee635fcd76be64d
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
       - run: |
           for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
-            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#c6aaab2bcca2656af711fd644020076b22a693fb
           done
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       - run: >
@@ -132,13 +132,13 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#6500e74e1eb2d4e3d7faf2043a581631e4a426bb
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#f022f7c9e58011c129b589cb6ee635fcd76be64d
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
       - run: |
           for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
-            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#c6aaab2bcca2656af711fd644020076b22a693fb
           done
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       - run: >
@@ -166,13 +166,13 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#6500e74e1eb2d4e3d7faf2043a581631e4a426bb
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#f022f7c9e58011c129b589cb6ee635fcd76be64d
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
       - run: |
           for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
-            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#c6aaab2bcca2656af711fd644020076b22a693fb
           done
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       # All the packages' dependencies (dune build @install builds them

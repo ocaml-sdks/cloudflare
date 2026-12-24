@@ -128,8 +128,9 @@ end
 module Config = struct
   include Config
 
-  let make ?base_url ?timeout ?retry ?log ?user_agent auth =
-    make ?base_url ?timeout ?retry ?log:(Log.resolve log) ?user_agent auth
+  let make ?base_url ?timeout ?retry ?log ?user_agent ?allow_http auth =
+    make ?base_url ?timeout ?retry ?log:(Log.resolve log) ?user_agent
+      ?allow_http auth
 
   let from_env ?(getenv = Sys.getenv_opt) ?(timeout = 60.)
       ?(retry = Retry.default) ?log ?user_agent () =
@@ -148,7 +149,7 @@ module Config = struct
         let log =
           match log with Some _ -> log | None -> Log.from_env ~getenv ()
         in
-        { auth; base_url; timeout; retry; log; user_agent }
+        { auth; base_url; timeout; retry; log; user_agent; allow_http = false }
 end
 
 module Api = struct

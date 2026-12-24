@@ -154,11 +154,14 @@ module Config : sig
     ?retry:Retry.t ->
     ?log:(Log.event -> unit) ->
     ?user_agent:string ->
+    ?allow_http:bool ->
     auth ->
     t
   (** [make auth] is the settings with the credentials [auth] and the
       values given. Without [log], the logger is the one that
-      [CLOUDFLARE_LOG] asks for ({!Log.resolve}). *)
+      [CLOUDFLARE_LOG] asks for ({!Log.resolve}). [allow_http] lets
+      requests go in plain http to any host, such as a mock server on
+      another machine, rather than only to this one and its local link. *)
 
   val from_env :
     ?getenv:(string -> string option) ->
