@@ -2,7 +2,7 @@
 
     This is the runner of [Openapi_async], made for Cloudflare's API
     ({!Cloudflare_runtime.module-Api}): its functions return Async
-    deferreds, it sends requests with libcurl, and [Openapi_async.S]
+    deferreds, it sends requests with httpc, and [Openapi_async.S]
     documents its functions. What Cloudflare adds is its base URL, its
     retry rules, which retry every method, its [User-Agent], and its
     environment variables. {!Client.from_env} reads the credentials in

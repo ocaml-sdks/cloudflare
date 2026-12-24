@@ -17,14 +17,17 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#951d0c0a4acb628be089f53a879d8fe93b10cf80
-      # navette-kit, which the runtime depends on, is not released either:
-      # pinned to a commit, as the version 0.1 that the runtime asks for.
-      - run: opam pin add -n --yes navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git#8d679b129b5ed3a31637a7dc789bb6cb89d4b86b
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#6500e74e1eb2d4e3d7faf2043a581631e4a426bb
+      # navette's packages, which the runtime and the runners depend on
+      # (httpc sends the requests), are not released either: pinned to a
+      # commit, as the version 0.1 that they ask for.
+      - run: |
+          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a
+          done
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       - run: >
           opam install --deps-only --with-test ./cloudflare-api.opam
@@ -34,10 +37,9 @@ jobs:
           ./cloudflare-services-async.opam ./cloudflare-gen.opam
       # Not dependencies of any package (--deps-only above would only
       # install their dependencies): gen/gen-api.sh and gen/gen-workers.sh
-      # format their output; eio_main runs the Eio checks; the examples and
-      # checks link the curl and cohttp backends, and the Async checks
-      # openapi-async's curl backend.
-      - run: opam install ocamlformat.0.30.0 eio_main openapi-lwt-curl openapi-lwt-cohttp openapi-async-curl
+      # format their output; eio_main runs the Eio checks; some examples and
+      # checks link the cohttp backend too.
+      - run: opam install ocamlformat.0.30.0 eio_main openapi-lwt-cohttp
       # The opam files (generated from dune-project) as opam-repository
       # checks them.
       - run: opam lint *.opam
@@ -95,14 +97,17 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#951d0c0a4acb628be089f53a879d8fe93b10cf80
-      # navette-kit, which the runtime depends on, is not released either:
-      # pinned to a commit, as the version 0.1 that the runtime asks for.
-      - run: opam pin add -n --yes navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git#8d679b129b5ed3a31637a7dc789bb6cb89d4b86b
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#6500e74e1eb2d4e3d7faf2043a581631e4a426bb
+      # navette's packages, which the runtime and the runners depend on
+      # (httpc sends the requests), are not released either: pinned to a
+      # commit, as the version 0.1 that they ask for.
+      - run: |
+          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a
+          done
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       - run: >
           opam install ./cloudflare-api.opam ./cloudflare-api-lwt.opam
@@ -124,14 +129,17 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#951d0c0a4acb628be089f53a879d8fe93b10cf80
-      # navette-kit, which the runtime depends on, is not released either:
-      # pinned to a commit, as the version 0.1 that the runtime asks for.
-      - run: opam pin add -n --yes navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git#8d679b129b5ed3a31637a7dc789bb6cb89d4b86b
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#6500e74e1eb2d4e3d7faf2043a581631e4a426bb
+      # navette's packages, which the runtime and the runners depend on
+      # (httpc sends the requests), are not released either: pinned to a
+      # commit, as the version 0.1 that they ask for.
+      - run: |
+          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a
+          done
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       - run: >
           opam install --deps-only ./cloudflare-api.opam ./cloudflare-api-lwt.opam
@@ -155,14 +163,17 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#951d0c0a4acb628be089f53a879d8fe93b10cf80
-      # navette-kit, which the runtime depends on, is not released either:
-      # pinned to a commit, as the version 0.1 that the runtime asks for.
-      - run: opam pin add -n --yes navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git#8d679b129b5ed3a31637a7dc789bb6cb89d4b86b
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#6500e74e1eb2d4e3d7faf2043a581631e4a426bb
+      # navette's packages, which the runtime and the runners depend on
+      # (httpc sends the requests), are not released either: pinned to a
+      # commit, as the version 0.1 that they ask for.
+      - run: |
+          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a
+          done
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       # All the packages' dependencies (dune build @install builds them
       # all).
@@ -202,9 +213,9 @@ jobs:
           opam exec -- dune build @doc 2>&1 | grep -v 'openapi_lwt__Openapi_http.cmt' | tee doc-warnings.log
           test ! -s doc-warnings.log
       # The guides' OCaml examples type-check (mdx; definitions only, no
-      # request is sent). They also use the libcurl backends, Async,
-      # eio_main and logs, which this job's packages do not need.
-      - run: opam install mdx openapi-lwt-curl openapi-async-curl async eio_main logs
+      # request is sent). They also use Async, eio_main and logs, which this
+      # job's packages do not need.
+      - run: opam install mdx async eio_main logs
       - run: opam exec -- dune build @doc/runtest
       # The site: the API documentation, whose top page leads to
       # cloudflare-api's page, which links the guides and the areas.

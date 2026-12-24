@@ -2,7 +2,7 @@
 
 Sends the operations of
 {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/index.html}cloudflare-api} with Async, natively,
-with libcurl. This lists the names of the zones:
+with httpc. This lists the names of the zones:
 
 {[
 let client = Cloudflare_async.Client.make (Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN"))

@@ -23,15 +23,17 @@ which works with any OpenAPI specification.
 ## Getting started
 
 The packages are not released yet. Pin them from this repository, from
-openapi-gen and graphql-gen, and from navette, whose `navette-kit`
-openapi-gen's runtime uses:
+openapi-gen and graphql-gen, and from navette, whose httpc sends the
+requests:
 
 ```sh
-opam pin add -n navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git
+for p in navette-kit navette-wire httpc httpd navette-lwt navette-eio navette-async; do
+  opam pin add -n $p.0.1 git+https://github.com/ocaml-sdks/navette.git
+done
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/cloudflare.git
-opam install cloudflare-api-lwt openapi-lwt-curl
+opam install cloudflare-api-lwt
 ```
 
 ### Calling the REST API
@@ -41,7 +43,7 @@ This program lists your zones. Its `dune` file:
 ```dune
 (executable
  (name main)
- (libraries cloudflare-api-lwt openapi-lwt-curl cloudflare-api.zones lwt.unix))
+ (libraries cloudflare-api-lwt cloudflare-api.zones lwt.unix))
 ```
 
 and `main.ml`:
@@ -58,7 +60,7 @@ let () =
 Run it with `CLOUDFLARE_API_TOKEN=... dune exec ./main.exe`.
 `Cloudflare_api_zones.list` describes the request, and
 `Cloudflare_lwt.all` sends it, following the pages of the list.
-`openapi-lwt-curl` sends requests with libcurl. Each area of the API is a
+The requests go through httpc. Each area of the API is a
 library: `cloudflare-api.dns`, `cloudflare-api.workers`, and so on.
 [The REST API guide](doc/rest-api.md) shows the rest.
 
@@ -136,9 +138,9 @@ npx wrangler dev                                # or: npx wrangler deploy
 | Package | What it has |
 |---|---|
 | `cloudflare-api` | The REST API: one library per area, such as `cloudflare-api.dns` (module `Cloudflare_api_dns`), and `Cloudflare_runtime` |
-| `cloudflare-api-lwt` | `Cloudflare_lwt`, which runs operations with Lwt. Link a backend with it: `openapi-lwt-curl` or `openapi-lwt-cohttp` natively, `openapi-lwt-js` in a Worker |
+| `cloudflare-api-lwt` | `Cloudflare_lwt`, which runs operations with Lwt. Natively, it sends them with httpc; link `openapi-lwt-js` with it in a Worker |
 | `cloudflare-api-eio` | `Cloudflare_eio`, which runs operations with Eio, natively |
-| `cloudflare-api-async` | `Cloudflare_async`, which runs operations with Async. Link its backend with it: `openapi-async-curl` |
+| `cloudflare-api-async` | `Cloudflare_async`, which runs operations with Async |
 | `cloudflare-services` | The interfaces of KV, R2, D1, Queues and Workers AI |
 | `cloudflare-services-lwt`, `-eio`, `-async` | Their implementations over the REST API, one library per service (`cloudflare-services-lwt.kv` and so on) |
 | `cloudflare-worker` | Workers in OCaml, their bindings, and `worker-bundle` |

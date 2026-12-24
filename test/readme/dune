@@ -2,7 +2,7 @@
 (executable
  (name quick_rest)
  (modules quick_rest)
- (libraries cloudflare_api_zones cloudflare_lwt openapi-lwt-curl cloudflare_runtime lwt lwt.unix))
+ (libraries cloudflare_api_zones cloudflare_lwt cloudflare_runtime lwt lwt.unix))
 
 (executable
  (name quick_worker)

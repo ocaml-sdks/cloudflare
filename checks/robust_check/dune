@@ -1,5 +1,5 @@
 ; Cloudflare's instances of the runners against a local fault-injection
-; server: natively (curl, cohttp, Eio, Async) and in a Worker (fetch): its
+; server: natively (httpc, cohttp, Eio, Async) and in a Worker (fetch): its
 ; envelope, Client.from_env (CLOUDFLARE_*) and User-Agent, and the services
 ; (KV, R2 streams) through a client. Retries, timeouts and streamed bodies
 ; are checked in openapi-gen (checks/robust).
@@ -12,7 +12,7 @@
 (executable
  (name native)
  (modules native)
- (libraries robust_check openapi-lwt-curl lwt.unix unix))
+ (libraries robust_check lwt.unix unix))
 
 (rule (copy native.ml native_cohttp.ml))
 
@@ -53,5 +53,5 @@
  (modules native_async)
  (libraries cloudflare_runtime jsont unix
   (select native_async.ml from
-   (cloudflare_async openapi-async-curl cloudflare_kv_async cloudflare_r2_async async_kernel async_unix core -> native_async.real.ml)
+   (cloudflare_async cloudflare_kv_async cloudflare_r2_async async_kernel async_unix core -> native_async.real.ml)
    (-> native_async.missing.ml))))

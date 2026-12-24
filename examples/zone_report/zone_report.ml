@@ -32,8 +32,9 @@ let count_by_type records =
 let () =
   try
     Eio_main.run @@ fun env ->
+    Eio.Switch.run @@ fun sw ->
     let conn =
-      Cloudflare_eio.make ~net:(Eio.Stdenv.net env)
+      Cloudflare_eio.make ~sw ~net:(Eio.Stdenv.net env)
         ~clock:(Eio.Stdenv.clock env) ()
     in
     let client = C.Client.from_env ~user_agent:"zone-report/1.0" conn in

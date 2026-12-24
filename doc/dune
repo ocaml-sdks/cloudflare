@@ -13,10 +13,10 @@
  (enabled_if (= %{profile} dev))
  (preludes mdx_prelude.ml)
  (libraries openapi-runtime openapi-runtime.runner openapi-lwt openapi-eio
-  openapi-async openapi-async-curl cloudflare-api.runtime cloudflare-api.zones cloudflare-api.dns
+  openapi-async cloudflare-api.runtime cloudflare-api.zones cloudflare-api.dns
   cloudflare-api.workers cloudflare-api.r2 cloudflare-api.d1
-  cloudflare-api-lwt openapi-lwt-curl cloudflare-api-eio cloudflare-api-async
+  cloudflare-api-lwt cloudflare-api-eio cloudflare-api-async
   cloudflare-services-lwt.kv cloudflare-services-lwt.r2 cloudflare-services-lwt.d1 cloudflare-services-lwt.queues
   cloudflare-services-lwt.ai cloudflare-services-eio.kv cloudflare-services.kv cloudflare-services.r2
   cloudflare-services.d1 cloudflare-services.queues cloudflare-services.ai cloudflare-services.rest
-  cloudflare-api.kv cloudflare-api.rulesets cloudflare-api.graphql cloudflare-api.graphql-schema graphql-select graphql-select-openapi ptime jsont lwt lwt.unix eio eio.unix eio_main async async_kernel logs unix))
+  cloudflare-api.kv cloudflare-api.rulesets cloudflare-api.graphql cloudflare-api.graphql-schema graphql-select graphql-select-openapi ptime jsont lwt lwt.unix eio eio.core eio.unix eio_main async async_kernel logs unix))

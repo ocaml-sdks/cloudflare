@@ -2,6 +2,7 @@
 
 let () =
   Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
   let module C =
     Check.Make
       (Cloudflare_queues_eio)
@@ -9,8 +10,8 @@ let () =
         let sleep d = Eio.Time.sleep (Eio.Stdenv.clock env) d
       end) in
   let client =
-    Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
-      ()
+    Cloudflare_eio.make ~sw ~net:(Eio.Stdenv.net env)
+      ~clock:(Eio.Stdenv.clock env) ()
   in
   let q =
     Cloudflare_queues_eio.v ~account_id:Sys.argv.(1) ~queue_id:Sys.argv.(2)

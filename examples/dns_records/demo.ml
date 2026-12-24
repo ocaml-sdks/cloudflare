@@ -1,5 +1,5 @@
-(* Shared by the native program and the Worker: the same code, linked with
-   openapi-lwt-curl, openapi-lwt-cohttp or openapi-lwt-js. *)
+(* Shared by the native program and the Worker: the same code, run with
+   httpc (openapi-lwt's default), openapi-lwt-cohttp or openapi-lwt-js. *)
 
 module R = Cloudflare_runtime
 module Dns = Cloudflare_api_dns.Records

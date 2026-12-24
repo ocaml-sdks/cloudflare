@@ -27,7 +27,7 @@ What has been checked, how, and when. The programs are in `checks/`,
 - **Runners against failures.** openapi-gen's `checks/robust`, in its
   own CI, checks retries, `Retry-After`, timeouts, streamed bodies and
   early answers against a fault-injection server, with every runner:
-  curl, cohttp, fetch in node, Eio and Async. Here,
+  httpc, curl, cohttp, fetch in node, Eio and Async. Here,
   `checks/robust_check` checks Cloudflare's instances of the runners: the
   response envelope, the `CLOUDFLARE_*` settings, and services through a
   client. CI runs it natively, with all four native runners, and checks

@@ -1,5 +1,5 @@
-(* native ZONE [PER_PAGE]: the demo, natively (curl; native_cohttp uses
-   cohttp-lwt-unix). Credentials from the environment: CLOUDFLARE_API_TOKEN
+(* native ZONE [PER_PAGE]: the demo, natively (httpc, openapi-lwt's default;
+   native_cohttp uses cohttp-lwt-unix). Credentials from the environment: CLOUDFLARE_API_TOKEN
    (Zone: Read and DNS: Read), or the other variables of
    Cloudflare_lwt.Client.from_env; CLOUDFLARE_LOG=debug shows the
    requests. *)

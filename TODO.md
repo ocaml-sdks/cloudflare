@@ -30,7 +30,7 @@ and [graphql-gen](https://github.com/ocaml-sdks/graphql-gen/blob/main/TODO.md).
   has one (an item of
   [openapi-gen's list](https://github.com/ocaml-sdks/openapi-gen/blob/main/TODO.md)),
   if the SDK ever talks to that endpoint: today R2's objects go through
-  the REST API. The HTTP versions need nothing: libcurl negotiates
+  the REST API. The HTTP versions need nothing: httpc negotiates
   HTTP/2 with the REST API and HTTP/1.1 with R2's S3 endpoint, by ALPN.
 
 ## Checks

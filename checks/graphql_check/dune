@@ -3,5 +3,5 @@
 ; the account's id (CLOUDFLARE_ACCOUNT_ID). Prints counts only.
 (executable
  (name main)
- (libraries cloudflare_graphql cloudflare_lwt cloudflare_runtime openapi-lwt-curl graphql-select
+ (libraries cloudflare_graphql cloudflare_lwt cloudflare_runtime graphql-select
   graphql-select-openapi ptime unix lwt lwt.unix))

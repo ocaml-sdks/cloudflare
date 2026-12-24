@@ -19,19 +19,19 @@
 (package
  (name cloudflare-api-lwt)
  (synopsis "Run Cloudflare API operations with Lwt, natively and in Cloudflare Workers")
- (description "openapi-lwt with Cloudflare's base URL, credentials and settings. openapi-lwt is a dune virtual library: link one of openapi-lwt-curl, openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml).")
+ (description "openapi-lwt with Cloudflare's base URL, credentials and settings. Natively, openapi-lwt sends the requests with httpc; a program compiled with js_of_ocaml or wasm_of_ocaml links openapi-lwt-js.")
  (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-lwt (>= 0.1.0)) (lwt (>= 5.7.0))))
 
 (package
  (name cloudflare-api-eio)
  (synopsis "Run Cloudflare API operations with Eio (natively)")
- (description "openapi-eio (cohttp-eio, with TLS from tls-eio and the system's CA certificates) with Cloudflare's base URL, credentials and settings.")
+ (description "openapi-eio (httpc, with TLS from ocaml-tls and the system's CA certificates) with Cloudflare's base URL, credentials and settings.")
  (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-eio (>= 0.1.0))))
 
 (package
  (name cloudflare-api-async)
  (synopsis "Run Cloudflare API operations with Async")
- (description "openapi-async with Cloudflare's base URL, credentials and settings. A program links openapi-async's backend too: openapi-async-curl, with libcurl.")
+ (description "openapi-async with Cloudflare's base URL, credentials and settings. openapi-async sends the requests with httpc.")
  (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-async (>= 0.1.0))))
 
 (package
@@ -44,7 +44,7 @@
  (name cloudflare-services-lwt)
  (synopsis "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Lwt")
  (description "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-lwt: natively, or in Workers. One library per service: cloudflare-services-lwt.kv (Cloudflare_kv_lwt), .r2, .d1, .queues and .ai.")
- (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-services (= :version)) (cloudflare-api-lwt (= :version)) (lwt (>= 5.7.0)) (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0)) (openapi-lwt-curl :with-test)))
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-services (= :version)) (cloudflare-api-lwt (= :version)) (lwt (>= 5.7.0)) (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))))
 
 (package
  (name cloudflare-services-eio)

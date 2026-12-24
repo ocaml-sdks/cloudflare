@@ -6,7 +6,7 @@ Cloudflare's REST API. Calling such a function sends nothing: it returns an
 response. A **runner** sends it. There is one runner per I/O library:
 
 - `Cloudflare_lwt` (package `cloudflare-api-lwt`), for Lwt, natively
-  (with libcurl or cohttp) or in a Worker (with `fetch`);
+  (with httpc, or libcurl or cohttp) or in a Worker (with `fetch`);
 - `Cloudflare_eio` (`cloudflare-api-eio`), for Eio;
 - `Cloudflare_async` (`cloudflare-api-async`), for Async.
 
@@ -37,9 +37,10 @@ the operations. `Cloudflare_lwt.all` sends them, and keeps requesting
 pages until it has the whole list. A zone or a DNS record is an OCaml
 record, so `zone.id` and `r.name` are ordinary field accesses.
 
-To build a native program, link one of the two native backends,
-`openapi-lwt-curl` or `openapi-lwt-cohttp`. In a Worker, link
-`openapi-lwt-js`, which uses `fetch`.
+A native program needs no other library: the requests go through httpc
+([navette](https://github.com/ocaml-sdks/navette)), unless the program
+links another backend, `openapi-lwt-curl` or `openapi-lwt-cohttp`. In a
+Worker, link `openapi-lwt-js`, which uses `fetch`.
 
 ## Finding an operation
 
@@ -317,30 +318,38 @@ each retry (`~on_retry`).
 
 How connections are reused depends on the backend:
 
-- The libcurl backends (`openapi-lwt-curl`, and Async's) share a pool of
-  connections within a program, and send concurrent requests to the same
-  host over one HTTP/2 connection. Requests that must not be sent twice
-  (see [Retries and timeouts](#retries-and-timeouts)) and streamed
+- httpc, which sends the native requests of the three runners by
+  default, keeps a pool of connections within a program, over HTTP/1.1
+  or HTTP/2, and sends concurrent requests to the same host over one
+  HTTP/2 connection. A request that must not be sent twice (see
+  [Retries and timeouts](#retries-and-timeouts)) reuses an HTTP/1.1
+  connection only if that connection was used a moment ago.
+- The libcurl backends (`openapi-lwt-curl`, and Async's
+  `openapi-async-curl`), which a program may link instead, share a pool
+  of connections too. Requests that must not be sent twice and streamed
   uploads get a connection of their own.
 - In a Worker, `fetch` manages its own connections.
-- The cohttp and Eio backends open a connection for each request.
+- The cohttp backend opens a connection for each request.
 
 ## Eio
 
 `Cloudflare_eio` runs the same operations in direct style. Its clients
-hold a connection value made from Eio's network and clock:
+hold a connection value made from a switch, which holds its connections,
+and Eio's network and clock:
 
 ```ocaml
 let print_zone_names () =
   Eio_main.run @@ fun env ->
-  let conn = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+  Eio.Switch.run @@ fun sw ->
+  let conn = Cloudflare_eio.make ~sw ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
   let client = Cloudflare_eio.Client.make auth conn in
   let zones = Cloudflare_eio.all client (Cloudflare_api_zones.list ()) in
   List.iter (fun (z : Cloudflare_api_zones.Zone.t) -> print_endline z.name) zones
 ```
 
-TLS is done by tls-eio, in OCaml, and certificates are checked against
-the system's CA certificates (`?authenticator` changes that).
+The requests go through httpc. TLS is done by ocaml-tls, and
+certificates are checked against the system's CA certificates
+(`?authenticator` changes that).
 
 At the debug level of [Logs](https://erratique.ch/software/logs), the
 `tls` library's source `tls.tracing` dumps the data that goes through
@@ -355,13 +364,14 @@ let quiet_tls_tracing () =
 ```
 
 With
-`download`, you read the body inside the function you pass, which is
-cancelled if nothing is read for `timeout` seconds. `upload` reads its
+`download`, you read the body inside the function you pass; if nothing
+is read for `timeout` seconds, the body is aborted, and reading it
+raises. `upload` reads its
 body from any `Eio.Flow.source`.
 
 ## Async
 
-`Cloudflare_async` returns Async deferreds, and uses libcurl:
+`Cloudflare_async` returns Async deferreds, and uses httpc:
 
 ```ocaml
 let zone_names () =

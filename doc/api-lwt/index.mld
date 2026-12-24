@@ -14,10 +14,11 @@ let count_records ~zone_id =
     (Cloudflare_api_dns.Records.list ~zone_id ())
 ]}
 
-A program links one of openapi-lwt's backends too:
+Natively, the requests go through httpc, openapi-lwt's default backend,
+unless the program links another one:
 {{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-curl/index.html}openapi-lwt-curl} or
-{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-cohttp/index.html}openapi-lwt-cohttp} natively, and
-{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-js/index.html}openapi-lwt-js} in a Worker.
+{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-cohttp/index.html}openapi-lwt-cohttp}. A Worker links
+{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-js/index.html}openapi-lwt-js}.
 
 {1 Where to start}
 

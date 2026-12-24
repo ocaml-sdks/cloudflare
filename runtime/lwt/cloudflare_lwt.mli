@@ -11,10 +11,11 @@
     {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/rest_api.html}The
     REST API} shows how to use it.
 
-    The same code runs natively and in a Worker or a browser. The program
-    links one backend: [openapi-lwt-curl] or [openapi-lwt-cohttp]
-    natively, [openapi-lwt-js], which uses [fetch], when compiled with
-    js_of_ocaml or wasm_of_ocaml.
+    The same code runs natively and in a Worker or a browser. Natively,
+    the requests go through httpc, openapi-lwt's default backend, unless
+    the program links another one, [openapi-lwt-curl] or
+    [openapi-lwt-cohttp]. Compiled with js_of_ocaml or wasm_of_ocaml, the
+    program links [openapi-lwt-js], which uses [fetch].
 
     A request that fails makes its promise fail with {!Error}, which is
     {!Cloudflare_runtime.exception-Error}. The Worker bindings of

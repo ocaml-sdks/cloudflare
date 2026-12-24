@@ -1,4 +1,4 @@
-; Streaming uploads and downloads through R2's REST API: natively (curl,
+; Streaming uploads and downloads through R2's REST API: natively (httpc,
 ; cohttp) and in a Worker (fetch).
 (library
  (name stream_rest_check)
@@ -9,7 +9,7 @@
 (executable
  (name native)
  (modules native)
- (libraries stream_rest_check cloudflare_r2_lwt openapi-lwt-curl lwt.unix))
+ (libraries stream_rest_check cloudflare_r2_lwt lwt.unix))
 
 (rule (copy native.ml native_cohttp.ml))
 

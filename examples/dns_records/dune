@@ -8,7 +8,7 @@
 (executable
  (name native)
  (modules native)
- (libraries dns_records openapi-lwt-curl cloudflare-api.zones lwt.unix))
+ (libraries dns_records cloudflare-api.zones lwt.unix))
 
 ; The same program with the cohttp-lwt-unix backend.
 (rule (copy native.ml native_cohttp.ml))

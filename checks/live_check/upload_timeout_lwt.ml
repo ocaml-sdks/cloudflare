@@ -1,5 +1,5 @@
 (* upload_timeout_lwt ACCOUNT_ID BUCKET MIB: the upload timeout of
-   Cloudflare_lwt (curl backend), as in live_eio.ml. *)
+   Cloudflare_lwt (httpc), as in live_eio.ml. *)
 module R = Cloudflare_runtime
 module Objects = Cloudflare_api_r2.Objects
 open Live_common
