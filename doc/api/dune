@@ -1,7 +1,9 @@
 ; The odoc pages of cloudflare-api: index.mld, and the guides from ../*.md
 ; (all the guides: references across packages do not resolve). The guides'
 ; .mld files are generated in dev builds and promoted (committed), so that
-; release builds (dune build -p) need neither md2mld nor cmarkit.
+; release builds (dune build -p) need neither openapi-gen-guide nor
+; cmarkit. guide.args gives the guides, which link to each other, and the
+; repository, where other relative links lead.
 (documentation
  (package cloudflare-api)
  (mld_files index areas rest_api services workers workers_eio durable_objects generated_bindings generator checks))
@@ -11,53 +13,53 @@
  (deps ../rest-api.md)
  (mode promote)
  (enabled_if (= %{profile} dev))
- (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../rest-api.md))))
+ (action (with-stdout-to %{target} (run %{bin:openapi-gen-guide} %{read-lines:guide.args} ../rest-api.md))))
 
 (rule
  (target services.mld)
  (deps ../services.md)
  (mode promote)
  (enabled_if (= %{profile} dev))
- (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../services.md))))
+ (action (with-stdout-to %{target} (run %{bin:openapi-gen-guide} %{read-lines:guide.args} ../services.md))))
 
 (rule
  (target workers.mld)
  (deps ../workers.md)
  (mode promote)
  (enabled_if (= %{profile} dev))
- (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../workers.md))))
+ (action (with-stdout-to %{target} (run %{bin:openapi-gen-guide} %{read-lines:guide.args} ../workers.md))))
 
 (rule
  (target workers_eio.mld)
  (deps ../workers-eio.md)
  (mode promote)
  (enabled_if (= %{profile} dev))
- (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../workers-eio.md))))
+ (action (with-stdout-to %{target} (run %{bin:openapi-gen-guide} %{read-lines:guide.args} ../workers-eio.md))))
 
 (rule
  (target durable_objects.mld)
  (deps ../durable-objects.md)
  (mode promote)
  (enabled_if (= %{profile} dev))
- (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../durable-objects.md))))
+ (action (with-stdout-to %{target} (run %{bin:openapi-gen-guide} %{read-lines:guide.args} ../durable-objects.md))))
 
 (rule
  (target generated_bindings.mld)
  (deps ../generated-bindings.md)
  (mode promote)
  (enabled_if (= %{profile} dev))
- (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../generated-bindings.md))))
+ (action (with-stdout-to %{target} (run %{bin:openapi-gen-guide} %{read-lines:guide.args} ../generated-bindings.md))))
 
 (rule
  (target generator.mld)
  (deps ../generator.md)
  (mode promote)
  (enabled_if (= %{profile} dev))
- (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../generator.md))))
+ (action (with-stdout-to %{target} (run %{bin:openapi-gen-guide} %{read-lines:guide.args} ../generator.md))))
 
 (rule
  (target checks.mld)
  (deps ../checks.md)
  (mode promote)
  (enabled_if (= %{profile} dev))
- (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../checks.md))))
+ (action (with-stdout-to %{target} (run %{bin:openapi-gen-guide} %{read-lines:guide.args} ../checks.md))))
