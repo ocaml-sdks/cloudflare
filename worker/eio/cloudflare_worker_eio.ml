@@ -13,6 +13,17 @@ module Io = struct
     | v -> v
     | exception (Eio.Cancel.Cancelled _ as e) -> raise e
     | exception e -> h e
+
+  (* [finally] also runs when the fibre is cancelled: it does not wait. *)
+  let protect f ~finally =
+    match f () with
+    | v ->
+        finally ();
+        v
+    | exception e ->
+        let bt = Printexc.get_raw_backtrace () in
+        finally ();
+        Printexc.raise_with_backtrace e bt
 end
 
 let await p = P.await p
@@ -429,6 +440,7 @@ module Runner = struct
   type client = Cloudflare_lwt.Client.t
 
   let run client op = await_lwt (Cloudflare_lwt.Runner.run client op)
+  let with_ = Cloudflare_lwt.Runner.with_
 end
 
 let run_op client op =

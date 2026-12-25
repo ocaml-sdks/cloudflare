@@ -40,7 +40,9 @@ Workers written in OCaml.
   pagination: cursor, page token, page number, offset or `Link` header.
 - Failed requests are retried as Cloudflare's SDKs do, rate limits
   included, with `Retry-After` honoured. Requests time out, and redirects
-  are followed.
+  are followed. A request that failed without leaving the machine gives
+  a `Not_sent` error, which a program can send again whatever its
+  method.
 - Request and response bodies can be streamed. A body that stalls is
   aborted, never cut short silently.
 - Errors decode Cloudflare's error bodies, and print as one line, in

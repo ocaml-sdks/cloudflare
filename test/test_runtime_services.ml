@@ -322,6 +322,7 @@ module Mock_io : R.IO with type 'a t = 'a = struct
   let map f x = f x
   let fail = raise
   let catch f h = try f () with e -> h e
+  let protect f ~finally = Fun.protect ~finally f
 end
 
 module Mock_runner :
@@ -337,6 +338,8 @@ struct
     let req = R.to_http ~auth:(R.Token "MOCK") op in
     let status, headers, body = handler req in
     R.of_http ~headers op ~status body
+
+  let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?base_url:_ h = h
 end
 
 module Kv = Cloudflare_services_rest.Kv.Make (Mock_runner)
