@@ -8,7 +8,8 @@ and [graphql-gen](https://github.com/ocaml-sdks/graphql-gen/blob/main/TODO.md).
 
 ## Release
 
-- **Release 0.1.0**, with openapi-gen and graphql-gen. It no longer
+- **Release 0.1.0**, with openapi-gen and graphql-gen, after navette's
+  packages, on which openapi-gen's runners depend. It no longer
   waits for wasm_of_ocaml: Lwt Workers build with `--effects=disabled`
   and Eio Workers with `--effects=cps`, with the released compilers.
   Once a release accepts `--effects=double-translation`, move the Eio
@@ -26,12 +27,6 @@ and [graphql-gen](https://github.com/ocaml-sdks/graphql-gen/blob/main/TODO.md).
 - **R2's `object_key`** has `allowReserved` in Cloudflare's
   specification, but `/` is sent as `%2F`. Check against R2 before
   honouring it, since it changes `api/`.
-- **A cap on the connections to R2's S3 endpoint**, once the transport
-  has one (an item of
-  [openapi-gen's list](https://github.com/ocaml-sdks/openapi-gen/blob/main/TODO.md)),
-  if the SDK ever talks to that endpoint: today R2's objects go through
-  the REST API. The HTTP versions need nothing: httpc negotiates
-  HTTP/2 with the REST API and HTTP/1.1 with R2's S3 endpoint, by ALPN.
 
 ## Checks
 
