@@ -31,7 +31,7 @@ jobs:
           ocaml-compiler: "5.4"
       # What the generator needs (openapi-gen, not released yet), and the
       # formatter CI checks with.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#3f902fe3ab894228e86054adce6033b1cbdeb76d
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
@@ -39,7 +39,7 @@ jobs:
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#d46cc048e2d8cc9460f99e288507e29528568437
           done
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#382e434d7c744c74b92e948f29c22da5fdb8fcdc
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#2806547e71092804a78b968ef85d6471c20051b9
       - run: opam install dune openapi-gen graphql-gen cmarkit yojson ocamlformat.0.30.0
       - env:
           GH_TOKEN: ${{ github.token }}

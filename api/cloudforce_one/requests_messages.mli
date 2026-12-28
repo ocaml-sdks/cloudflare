@@ -323,6 +323,8 @@ Creates a customer dashboard message on an RFI request. Messages are always publ
 
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
+{b Idempotency:} with [idempotency_key], the server performs the request once however many times it gets it, so a runner sends it again after a failure, as it would a [GET].
+
 @param idempotency_key Client command key. Required when publishing a message for a workflow-enabled project; trimmed and limited to 255 characters. *)
 
 val get :
@@ -356,5 +358,7 @@ Updates an existing message, typically to publish a draft by setting publish=tru
 {b Request:} [PUT /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/messages/{message_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+
+{b Idempotency:} with [idempotency_key], the server performs the request once however many times it gets it, so a runner sends it again after a failure, as it would a [GET].
 
 @param idempotency_key Client command key. Required when publishing a message for a workflow-enabled project; trimmed and limited to 255 characters. *)

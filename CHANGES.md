@@ -42,7 +42,8 @@ Workers written in OCaml.
   included, with `Retry-After` honoured. Requests time out, and redirects
   are followed. A request that failed without leaving the machine gives
   a `Not_sent` error, which a program can send again whatever its
-  method.
+  method. An operation that takes an idempotency key, such as creating a
+  Stream live input, is retried like a `GET` when it is given one.
 - Request and response bodies can be streamed. A body that stalls is
   aborted, never cut short silently.
 - Errors decode Cloudflare's error bodies, and print as one line, in

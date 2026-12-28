@@ -564,6 +564,7 @@ let create ~account_id ~project_type ~request_id ?idempotency_key ~body () =
              idempotency_key;
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ?idempotent:(Stdlib.Option.map (fun _ -> true) idempotency_key)
     ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
 
 let get ~account_id ~project_type ~request_id ~message_id () =
@@ -604,4 +605,5 @@ let update ~account_id ~project_type ~request_id ~message_id ?idempotency_key
              idempotency_key;
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ?idempotent:(Stdlib.Option.map (fun _ -> true) idempotency_key)
     ~response:(Cloudflare_runtime.Json Update_response.jsont) ()

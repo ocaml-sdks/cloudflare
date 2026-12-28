@@ -371,6 +371,7 @@ let create ?idempotency_key ~body () =
              idempotency_key;
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_account.jsont, body))
+    ?idempotent:(Stdlib.Option.map (fun _ -> true) idempotency_key)
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Account.jsont))
     ()

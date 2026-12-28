@@ -339,7 +339,12 @@ struct
     let status, headers, body = handler req in
     R.of_http ~headers op ~status body
 
-  let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?base_url:_ h = h
+  let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?base_url:_
+      ?on_response:_ h =
+    h
+
+  let now () = 0.
+  let sleep _ _ = Io.return ()
 end
 
 module Kv = Cloudflare_services_rest.Kv.Make (Mock_runner)

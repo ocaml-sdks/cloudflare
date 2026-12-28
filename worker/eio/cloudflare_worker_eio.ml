@@ -441,6 +441,8 @@ module Runner = struct
 
   let run client op = await_lwt (Cloudflare_lwt.Runner.run client op)
   let with_ = Cloudflare_lwt.Runner.with_
+  let now = Cloudflare_lwt.Runner.now
+  let sleep client d = await_lwt (Cloudflare_lwt.Runner.sleep client d)
 end
 
 let run_op client op =

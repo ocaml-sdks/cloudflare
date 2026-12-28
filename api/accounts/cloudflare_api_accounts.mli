@@ -334,6 +334,8 @@ Create an Account. To create the Account within an Organization, provide [unit.i
 
 {b Request:} [POST /accounts]
 
+{b Idempotency:} with [idempotency_key], the server performs the request once however many times it gets it, so a runner sends it again after a failure, as it would a [GET].
+
 @param idempotency_key Optional key that identifies an Account-creation request. Free Account creation can require exactly one valid key, so API clients should send a key with every Account-creation request. Reuse the same key when retrying the same request.
 
 @param body Parameters for account creation *)

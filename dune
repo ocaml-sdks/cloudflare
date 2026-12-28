@@ -1,1 +1,5 @@
 (dirs :standard \ node_modules)
+
+; graphql-gen's checkout for development, without its own openapi-gen
+; link and its checks.
+(subdir graphql-gen (dirs :standard \ openapi-gen checks))

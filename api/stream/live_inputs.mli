@@ -496,6 +496,8 @@ Creates a live input, and returns credentials that you or your users can use to 
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
+{b Idempotency:} with [idempotency_key], the server performs the request once however many times it gets it, so a runner sends it again after a failure, as it would a [GET].
+
 @param account_id Identifier.
 
 @param idempotency_key Prevents duplicate live inputs from being created when retrying this request. The key is scoped to the account, may contain up to 255 bytes, and expires six hours after the live input is created. Reusing a key for a deleted input before expiry returns a 409 Conflict response. *)
