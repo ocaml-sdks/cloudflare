@@ -97,6 +97,26 @@ Example: [2a95132c15732412d22c1476fa83f27a]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Response of {!val-rotate_secret}. *)
+module Rotate_secret_result : sig
+  type t = {
+    id : string;
+        (** A Cloudflare-generated unique identifier for a item.
+
+Example: [2a95132c15732412d22c1476fa83f27a]. *)
+    secret : string;
+        (** Bearer token
+
+Example: [66bcf64aa8907b9f9d90ac17746a77ce394c393b92b3916633dc02846e608ad4]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : id:string -> secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
@@ -158,6 +178,21 @@ val delete :
 Deletes a Realtime SFU app.
 
 {b Request:} [DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}]
+
+@param account_id The account identifier tag.
+
+@param app_id A Cloudflare-generated unique identifier for a item. *)
+
+val rotate_secret :
+  account_id:string ->
+  app_id:string ->
+  unit ->
+  Rotate_secret_result.t Cloudflare_runtime.op
+(** Rotate an SFU app secret.
+
+Issues a new secret without changing the app ID. Store the returned secret securely; it cannot be retrieved later. The previous secret remains valid for up to seven days. Rotating again replaces that previous secret, so do not automatically retry this request.
+
+{b Request:} [POST /accounts/{account_id}/realtime/sfu_apps/{app_id}/secrets/rotate]
 
 @param account_id The account identifier tag.
 

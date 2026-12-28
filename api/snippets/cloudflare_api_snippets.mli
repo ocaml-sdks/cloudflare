@@ -10,11 +10,11 @@ module Snippet : sig
     created_on : Ptime.t option;
         (** Indicates when the snippet was created.
 
-Example: [2000-01-01T00:00:00Z]. *)
+Example: [2000-01-01T00:00:00.000000Z]. *)
     modified_on : Ptime.t option;
         (** Indicates when the snippet was last modified.
 
-Example: [2000-01-01T00:00:00Z]. *)
+Example: [2000-01-01T00:00:00.000000Z]. *)
     snippet_name : string;  (** Identify the snippet.
 
 Example: [my_snippet]. *)

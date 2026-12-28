@@ -503,7 +503,7 @@ Retrieves the top attacks from origin to target location. Values are percentages
 
 {b Request:} [GET /radar/attacks/layer7/top/attacks]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -555,7 +555,7 @@ This endpoint is deprecated. To continue getting this data, switch to the summar
 
 {b Request:} [GET /radar/attacks/layer7/top/industry]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -609,7 +609,7 @@ This endpoint is deprecated. To continue getting this data, switch to the summar
 
 {b Request:} [GET /radar/attacks/layer7/top/vertical]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

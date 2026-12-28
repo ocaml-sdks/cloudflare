@@ -4,13 +4,17 @@
 
 (** {1 Types} *)
 
-(** Type of the [guardrails] member of {!Create_body.t}. *)
-module Create_body_guardrails : sig
+(** Type of the [guardrails] member of {!Create_browser_rendering_deprecated_body.t}. *)
+module Create_browser_rendering_deprecated_body_guardrails : sig
   type t = {
     allowed_domain_sets : string list option;
         (** Max 4 entries: curated preset names (common-cdns) and/or https URLs of newline-separated hostname lists. *)
     allowed_domains : string list option;
         (** Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com. *)
+    denied_domain_sets : string list option;
+        (** Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains. *)
+    denied_domains : string list option;
+        (** Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains. *)
   }
 
   val jsont : t Jsont.t
@@ -19,24 +23,31 @@ module Create_body_guardrails : sig
   val make :
     ?allowed_domain_sets:string list ->
     ?allowed_domains:string list ->
+    ?denied_domain_sets:string list ->
+    ?denied_domains:string list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-create}. *)
-module Create_body : sig
-  type t = { guardrails : Create_body_guardrails.t option }
+(** Request body of {!val-create_browser_rendering_deprecated}. *)
+module Create_browser_rendering_deprecated_body : sig
+  type t = {
+    guardrails : Create_browser_rendering_deprecated_body_guardrails.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?guardrails:Create_body_guardrails.t -> unit -> t
+  val make :
+    ?guardrails:Create_browser_rendering_deprecated_body_guardrails.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
-module Create_response : sig
+(** Response of {!val-create_browser_rendering_deprecated}. *)
+module Create_browser_rendering_deprecated_response : sig
   type t = {
     session_id : string;  (** Browser session ID. *)
     web_socket_debugger_url : string option;
@@ -50,8 +61,8 @@ module Create_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [status] member of {!Delete_response.t}. *)
-module Delete_response_status : sig
+(** Type of the [status] member of {!Delete_browser_rendering_deprecated_response.t}. *)
+module Delete_browser_rendering_deprecated_response_status : sig
   type t =
     | Closing
     | Closed
@@ -67,19 +78,20 @@ module Delete_response_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-delete}. *)
-module Delete_response : sig
-  type t = { status : Delete_response_status.t }
+(** Response of {!val-delete_browser_rendering_deprecated}. *)
+module Delete_browser_rendering_deprecated_response : sig
+  type t = { status : Delete_browser_rendering_deprecated_response_status.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : status:Delete_response_status.t -> unit -> t
+  val make :
+    status:Delete_browser_rendering_deprecated_response_status.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [domains] member of {!Protocol_response.t}. *)
-module Protocol_response_domains_item : sig
+(** Type of the [domains] member of {!Protocol_browser_rendering_deprecated_response.t}. *)
+module Protocol_browser_rendering_deprecated_response_domains_item : sig
   type t = {
     commands : Jsont.json option Cloudflare_runtime.String_map.t list option;
         (** Available commands. *)
@@ -108,7 +120,7 @@ module Protocol_response_domains_item : sig
 end
 
 (** Protocol version. *)
-module Protocol_response_version : sig
+module Protocol_browser_rendering_deprecated_response_version : sig
   type t = {
     major : string;  (** Major version. *)
     minor : string;  (** Minor version. *)
@@ -121,27 +133,29 @@ module Protocol_response_version : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-protocol}. *)
-module Protocol_response : sig
+(** Response of {!val-protocol_browser_rendering_deprecated}. *)
+module Protocol_browser_rendering_deprecated_response : sig
   type t = {
-    domains : Protocol_response_domains_item.t list;
+    domains :
+      Protocol_browser_rendering_deprecated_response_domains_item.t list;
         (** List of protocol domains. *)
-    version : Protocol_response_version.t option;  (** Protocol version. *)
+    version : Protocol_browser_rendering_deprecated_response_version.t option;
+        (** Protocol version. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    domains:Protocol_response_domains_item.t list ->
-    ?version:Protocol_response_version.t ->
+    domains:Protocol_browser_rendering_deprecated_response_domains_item.t list ->
+    ?version:Protocol_browser_rendering_deprecated_response_version.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-version}. *)
-module Version_response : sig
+(** Response of {!val-version_browser_rendering_deprecated}. *)
+module Version_browser_rendering_deprecated_response : sig
   type t = {
     browser : string;  (** Browser name and version. *)
     protocol_version : string;  (** Chrome DevTools Protocol version. *)
@@ -167,9 +181,119 @@ module Version_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
+module Create_body = Create_browser_rendering_deprecated_body
+(** Request body of {!val-create}. *)
+
+module Create_response = Create_browser_rendering_deprecated_response
+(** Response of {!val-create}. *)
+
+module Delete_response = Delete_browser_rendering_deprecated_response
+(** Response of {!val-delete}. *)
+
+module Protocol_response = Protocol_browser_rendering_deprecated_response
+(** Response of {!val-protocol}. *)
+
+module Version_response = Version_browser_rendering_deprecated_response
+(** Response of {!val-version}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val create_browser_rendering_deprecated :
+  account_id:string ->
+  ?keep_alive:float ->
+  ?lab:bool ->
+  ?targets:bool ->
+  ?live_view_url_expires_in_ms:float ->
+  ?recording:bool ->
+  body:Create_browser_rendering_deprecated_body.t ->
+  unit ->
+  Create_browser_rendering_deprecated_response.t Cloudflare_runtime.op
+(** Get a browser session ID.
+
+Acquires a browser and returns its session ID and websocket URL. Optionally accepts a JSON body with session guardrails to restrict outbound HTTP/S traffic.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/devtools/browser]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param keep_alive Keep-alive time in milliseconds.
+
+@param lab Use experimental browser.
+
+@param targets Include browser targets in response.
+
+@param live_view_url_expires_in_ms How long the live view URL remains valid, in milliseconds (max 60 minutes). Only used when targets is true. *)
+
+val delete_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  unit ->
+  Delete_browser_rendering_deprecated_response.t Cloudflare_runtime.op
+(** Close browser session.
+
+Closes an existing browser session.
+
+{b Request:} [DELETE /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID to close. *)
+
+val protocol_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  unit ->
+  Protocol_browser_rendering_deprecated_response.t Cloudflare_runtime.op
+(** Get Chrome DevTools Protocol schema.
+
+Returns the complete Chrome DevTools Protocol schema including all domains, commands, events, and types. This schema describes the entire CDP API surface.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID. *)
+
+val version_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  unit ->
+  Version_browser_rendering_deprecated_response.t Cloudflare_runtime.op
+(** Get browser version metadata.
+
+Get browser version metadata.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID. *)
 
 val create :
   account_id:string ->
@@ -185,9 +309,7 @@ val create :
 
 Acquires a browser and returns its session ID and websocket URL. Optionally accepts a JSON body with session guardrails to restrict outbound HTTP/S traffic.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/devtools/browser]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/devtools/browser]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -210,9 +332,7 @@ val delete :
 
 Closes an existing browser session.
 
-{b Request:} [DELETE /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [DELETE /accounts/{account_id}/browser-run/devtools/browser/{session_id}]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -229,9 +349,7 @@ val protocol :
 
 Returns the complete Chrome DevTools Protocol schema including all domains, commands, events, and types. This schema describes the entire CDP API surface.
 
-{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/protocol]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -248,9 +366,7 @@ val version :
 
 Get browser version metadata.
 
-{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/version]
 
 {b Plans:} business, enterprise, free, pro.
 

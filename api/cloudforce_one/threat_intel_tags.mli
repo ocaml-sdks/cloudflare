@@ -240,7 +240,7 @@ module List_response_tags_item : sig
 
 Example: [8]. *)
     created_at : string option;
-    date_of_discovery : string option;  (** Example: [2024-01-15T00:00:00Z]. *)
+    date_of_discovery : string option;  (** Example: [2024-01-15]. *)
     description : string option;
     external_reference_links : string list option;
     external_references : Edit_body_external_references_item.t list option;
@@ -522,7 +522,7 @@ Example: [8]. *)
     date_of_discovery : string option;
         (** Date of discovery (ISO YYYY-MM-DD). Optional.
 
-Example: [2024-01-15T00:00:00Z]. *)
+Example: [2024-01-15]. *)
     description : string option;
         (** Example: [A suspected state-sponsored group.]. *)
     external_reference_links : string list option;
@@ -601,7 +601,7 @@ module Create_response : sig
 
 Example: [8]. *)
     created_at : string option;
-    date_of_discovery : string option;  (** Example: [2024-01-15T00:00:00Z]. *)
+    date_of_discovery : string option;  (** Example: [2024-01-15]. *)
     description : string option;
     external_reference_links : string list option;
     external_references : Edit_body_external_references_item.t list option;
@@ -729,7 +729,7 @@ Example: [8]. *)
     date_of_discovery : string option;
         (** Date of discovery (ISO YYYY-MM-DD). Omit to preserve existing.
 
-Example: [2024-01-15T00:00:00Z]. *)
+Example: [2024-01-15]. *)
     description : string option;
     external_reference_links : string list option;
     external_references : Edit_body_external_references_item.t list option;

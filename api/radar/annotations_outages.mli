@@ -451,7 +451,7 @@ Retrieves the latest Internet outages and anomalies.
 
 {b Request:} [GET /radar/annotations/outages]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -507,7 +507,7 @@ Retrieves the number of outages by location.
 
 {b Request:} [GET /radar/annotations/outages/locations]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

@@ -462,7 +462,7 @@ Retrieves the top origin locations of layer 7 attacks. Values are percentages of
 
 {b Request:} [GET /radar/attacks/layer7/top/locations/origin]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -509,7 +509,7 @@ Retrieves the top target locations of and by layer 7 attacks. Values are a perce
 
 {b Request:} [GET /radar/attacks/layer7/top/locations/target]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

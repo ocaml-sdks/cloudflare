@@ -105,7 +105,7 @@ val list :
   account_id:string -> unit -> Turn_key_object.t list Cloudflare_runtime.op
 (** List TURN keys (deprecated endpoint).
 
-Deprecated. Use [GET /accounts/{account_id}/realtime/turn_keys] instead.
+Lists all TURN keys in the Cloudflare account. Deprecated. Use [GET /accounts/{account_id}/realtime/turn_keys] instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 {b Request:} [GET /accounts/{account_id}/calls/turn_keys]
 
@@ -122,7 +122,7 @@ val create :
   Turn_key_with_key.t Cloudflare_runtime.op
 (** Create a TURN key (deprecated endpoint).
 
-Deprecated. Use [POST /accounts/{account_id}/realtime/turn_keys] instead.
+Creates a new Realtime TURN key. Deprecated. Use [POST /accounts/{account_id}/realtime/turn_keys] instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 {b Request:} [POST /accounts/{account_id}/calls/turn_keys]
 
@@ -139,7 +139,7 @@ val get :
   Turn_key_object.t Cloudflare_runtime.op
 (** Retrieve TURN key details (deprecated endpoint).
 
-Deprecated. Use [GET /accounts/{account_id}/realtime/turn_keys/{key_id}] instead.
+Fetches details for a single TURN key. Deprecated. Use [GET /accounts/{account_id}/realtime/turn_keys/{key_id}] instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 {b Request:} [GET /accounts/{account_id}/calls/turn_keys/{key_id}]
 
@@ -159,7 +159,7 @@ val update :
   Turn_key_object.t Cloudflare_runtime.op
 (** Update TURN key details (deprecated endpoint).
 
-Deprecated. Use [PUT /accounts/{account_id}/realtime/turn_keys/{key_id}] instead.
+Updates details for a single TURN key. Deprecated. Use [PUT /accounts/{account_id}/realtime/turn_keys/{key_id}] instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 {b Request:} [PUT /accounts/{account_id}/calls/turn_keys/{key_id}]
 
@@ -178,7 +178,7 @@ val delete :
   Turn_key_object.t Cloudflare_runtime.op
 (** Delete TURN key (deprecated endpoint).
 
-Deprecated. Use [DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}] instead.
+Deletes a Realtime TURN key. Deprecated. Use [DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}] instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 {b Request:} [DELETE /accounts/{account_id}/calls/turn_keys/{key_id}]
 

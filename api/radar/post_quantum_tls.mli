@@ -63,7 +63,7 @@ Tests whether a hostname or IP address supports Post-Quantum (PQ) TLS key exchan
 
 {b Request:} [GET /radar/post_quantum/tls/support]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

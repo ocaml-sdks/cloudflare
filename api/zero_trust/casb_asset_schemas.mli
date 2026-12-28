@@ -194,3 +194,7 @@ Returns the fields and related attributes a custom finding type may reference fo
 @param account_id Cloudflare account ID for the user making the request.
 
 @param asset_class Asset class identifier (PascalCase), e.g. AnthropicApiKey. *)
+
+(** {1 Subgroups} *)
+
+module Action_types = Casb_asset_schemas_action_types

@@ -532,6 +532,16 @@ let origin_tls_handshake_duration_ms : (int, t) Selection.t =
     Field.(non_null named)
     Jsont.int
 
+(** TLS key exchange group negotiated between Cloudflare and the origin (for
+    example, 'X25519MLKEM768'). 'UNK' means that the group could not be
+    determined or that Cloudflare did not connect to the origin (for example, a
+    cache hit). 'NONE' means that RSA key exchange was used or that TLS was not
+    used. *)
+let origin_tls_key_exchange_group : (string, t) Selection.t =
+  Field.scalar "originTlsKeyExchangeGroup" "string"
+    Field.(non_null named)
+    Jsont.string
+
 (** Pay Per Crawl outcome, when applicable (e.g. request enabled for charging
     and not blocked by a WAF rule) *)
 let pay_per_crawl_status : (string, t) Selection.t =

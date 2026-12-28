@@ -498,7 +498,7 @@ Retrieves the distribution of layer 3 attacks by the specified dimension.
 
 {b Request:} [GET /radar/attacks/layer3/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -549,7 +549,7 @@ Retrieves layer 3 attacks over time.
 
 {b Request:} [GET /radar/attacks/layer3/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -604,7 +604,7 @@ Retrieves the distribution of layer 3 attacks grouped by dimension over time.
 
 {b Request:} [GET /radar/attacks/layer3/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

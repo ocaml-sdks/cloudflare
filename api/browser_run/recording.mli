@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-get}. *)
-module Get_result : sig
+(** Response of {!val-get_browser_rendering_deprecated}. *)
+module Get_browser_rendering_deprecated_result : sig
   type t = {
     duration : float;  (** Recording duration in milliseconds. *)
     events :
@@ -29,9 +29,33 @@ module Get_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
+module Get_result = Get_browser_rendering_deprecated_result
+(** Response of {!val-get}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val get_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  unit ->
+  Get_browser_rendering_deprecated_result.t Cloudflare_runtime.op
+(** Get recording data.
+
+Returns the recording data for a given session as a dictionary of events per targetId.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/recording/{session_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Session ID. *)
 
 val get :
   account_id:string ->
@@ -42,9 +66,7 @@ val get :
 
 Returns the recording data for a given session as a dictionary of events per targetId.
 
-{b Request:} [GET /accounts/{account_id}/browser-rendering/recording/{session_id}]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Request:} [GET /accounts/{account_id}/browser-run/recording/{session_id}]
 
 {b Plans:} business, enterprise, free, pro.
 

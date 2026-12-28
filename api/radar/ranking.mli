@@ -239,7 +239,7 @@ module Timeseries_groups_result : sig
   type t = {
     meta : Timeseries_groups_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Timeseries_groups_result_serie_0.t;
-        (** Example: [{"google.com":[2],"timestamps":["2022-09-02T00:00:00Z"]}]. *)
+        (** Example: [{"google.com":[2],"timestamps":["2022-09-02"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -421,7 +421,7 @@ Retrieves domains rank over time.
 
 {b Request:} [GET /radar/ranking/timeseries_groups]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -461,7 +461,7 @@ Retrieves the top or trending domains based on their rank. Popular domains are d
 
 {b Request:} [GET /radar/ranking/top]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

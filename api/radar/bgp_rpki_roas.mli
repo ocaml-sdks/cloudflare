@@ -105,7 +105,7 @@ Retrieves RPKI ROA (Route Origin Authorization) validation ratios over time. Ret
 
 {b Request:} [GET /radar/bgp/rpki/roas/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

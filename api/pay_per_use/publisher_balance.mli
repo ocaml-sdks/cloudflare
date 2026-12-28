@@ -105,7 +105,7 @@ module Ppu_publisher_balance_statement : sig
         (** Full gross value of usage in the month, in USD microcents. 1 USD = 100,000,000 microcents. *)
     month : string;  (** Complete UTC month in YYYY-MM form. *)
     net_usd_microcents : int64;
-        (** Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut. *)
+        (** Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross. *)
     payout_id : string option;
         (** Identifier of the active payout containing this statement, or null when it has not entered a payout. *)
   }

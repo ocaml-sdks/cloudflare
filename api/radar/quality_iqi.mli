@@ -396,7 +396,7 @@ Retrieves a summary (percentiles) of bandwidth, latency, or DNS response time fr
 
 {b Request:} [GET /radar/quality/iqi/summary]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -438,7 +438,7 @@ Retrieves a time series (percentiles) of bandwidth, latency, or DNS response tim
 
 {b Request:} [GET /radar/quality/iqi/timeseries_groups]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

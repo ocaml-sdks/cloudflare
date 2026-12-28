@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-activate}. *)
-module Activate_response : sig
+(** Response of {!val-activate_browser_rendering_deprecated}. *)
+module Activate_browser_rendering_deprecated_response : sig
   type t = { message : string  (** Target activated. *) }
 
   val jsont : t Jsont.t
@@ -15,8 +15,8 @@ module Activate_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-close}. *)
-module Close_response : sig
+(** Response of {!val-close_browser_rendering_deprecated}. *)
+module Close_browser_rendering_deprecated_response : sig
   type t = { message : string  (** Target is closing. *) }
 
   val jsont : t Jsont.t
@@ -26,7 +26,7 @@ module Close_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An item of the response of {!val-list}. *)
+(** An item of the response of {!val-list_browser_rendering_deprecated}. *)
 module List_response_item : sig
   type t = {
     description : string option;  (** Target description. *)
@@ -55,8 +55,8 @@ module List_response_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
-module Get_response : sig
+(** Response of {!val-get_browser_rendering_deprecated}. *)
+module Get_browser_rendering_deprecated_response : sig
   type t = {
     description : string option;  (** Target description. *)
     devtools_frontend_url : string option;  (** DevTools frontend URL. *)
@@ -84,12 +84,144 @@ module Get_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-module Create_response = Get_response
+module Create_browser_rendering_deprecated_response =
+  Get_browser_rendering_deprecated_response
+(** Response of {!val-create_browser_rendering_deprecated}. *)
+
+module Activate_response = Activate_browser_rendering_deprecated_response
+(** Response of {!val-activate}. *)
+
+module Close_response = Close_browser_rendering_deprecated_response
+(** Response of {!val-close}. *)
+
+module Get_response = Get_browser_rendering_deprecated_response
+(** Response of {!val-get}. *)
+
+module Create_response = Get_browser_rendering_deprecated_response
 (** Response of {!val-create}. *)
 
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val activate_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  target_id:string ->
+  unit ->
+  Activate_browser_rendering_deprecated_response.t Cloudflare_runtime.op
+(** Activate a browser target.
+
+Activates (brings to front) a specific browser target by its ID.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/activate/{target_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID.
+
+@param target_id Target ID to activate. *)
+
+val close_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  target_id:string ->
+  unit ->
+  Close_browser_rendering_deprecated_response.t Cloudflare_runtime.op
+(** Close a browser target.
+
+Closes a specific browser target (tab, page, etc.) by its ID. Returns 'Target is closing' on success or an error if the target is not found.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/close/{target_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID.
+
+@param target_id Target ID to close. *)
+
+val list_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  ?live_view_url_expires_in_ms:float ->
+  unit ->
+  List_response_item.t list Cloudflare_runtime.op
+(** List targets.
+
+Returns a list of all debuggable targets including tabs, pages, service workers, and other browser contexts.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID.
+
+@param live_view_url_expires_in_ms How long the live view URLs remain valid, in milliseconds (max 60 minutes) *)
+
+val get_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  target_id:string ->
+  unit ->
+  Get_browser_rendering_deprecated_response.t Cloudflare_runtime.op
+(** Get a target by ID.
+
+Returns the debuggable target with the given ID.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list/{target_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID.
+
+@param target_id Target ID. *)
+
+val create_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  ?url:string ->
+  ?live_view_url_expires_in_ms:float ->
+  unit ->
+  Create_browser_rendering_deprecated_response.t Cloudflare_runtime.op
+(** Open a new browser tab.
+
+Opens a new tab in the browser. Optionally specify a URL to navigate to.
+
+{b Request:} [PUT /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/new]
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID.
+
+@param live_view_url_expires_in_ms How long the live view URL remains valid, in milliseconds (max 60 minutes) *)
 
 val activate :
   account_id:string ->
@@ -101,9 +233,7 @@ val activate :
 
 Activates (brings to front) a specific browser target by its ID.
 
-{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/activate/{target_id}]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/activate/{target_id}]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -123,9 +253,7 @@ val close :
 
 Closes a specific browser target (tab, page, etc.) by its ID. Returns 'Target is closing' on success or an error if the target is not found.
 
-{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/close/{target_id}]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/close/{target_id}]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -145,9 +273,7 @@ val list :
 
 Returns a list of all debuggable targets including tabs, pages, service workers, and other browser contexts.
 
-{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/list]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -167,9 +293,7 @@ val get :
 
 Returns the debuggable target with the given ID.
 
-{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list/{target_id}]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/list/{target_id}]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -190,7 +314,7 @@ val create :
 
 Opens a new tab in the browser. Optionally specify a URL to navigate to.
 
-{b Request:} [PUT /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/new]
+{b Request:} [PUT /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/new]
 
 {b Plans:} business, enterprise, free, pro.
 

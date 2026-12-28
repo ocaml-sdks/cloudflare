@@ -449,7 +449,7 @@ Retrieves the top autonomous systems, by HTTP requests, of the requested HTTP pr
 
 {b Request:} [GET /radar/http/top/ases/http_protocol/{http_protocol}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

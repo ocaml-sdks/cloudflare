@@ -2,7 +2,8 @@
 
 [@@@warning "-30"]
 
-let get ~account_id ~session_id ?format ~target () =
+let get_browser_rendering_deprecated ~account_id ~session_id ?format ~target ()
+    =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -10,6 +11,28 @@ let get ~account_id ~session_id ?format ~target () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/browser-rendering/recording/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+           "/network";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "format" Stdlib.Fun.id format;
+           [ ("target", Stdlib.Fun.id target) ];
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Jsont.Object.as_string_map (Jsont.option Jsont.json)))
+    ()
+
+let get ~account_id ~session_id ?format ~target () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/recording/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
            "/network";
          ])

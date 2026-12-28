@@ -221,9 +221,7 @@ val list :
 
 Returns a list of all watermarks for the specified account. Optionally include base64-encoded logos.
 
-{b Request:} [GET /accounts/{account_id}/browser-isolation/watermarks]
-
-{b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
+{b Request:} [GET /accounts/{account_id}/browser/watermarks]
 
 @param account_id Account identifier tag
 
@@ -238,9 +236,7 @@ val create :
 
 Creates a new watermark with text and/or a logo image. Logo must be PNG format, 200KB max, 100-700px dimensions.
 
-{b Request:} [POST /accounts/{account_id}/browser-isolation/watermarks]
-
-{b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
+{b Request:} [POST /accounts/{account_id}/browser/watermarks]
 
 @param account_id Account identifier tag *)
 
@@ -254,9 +250,7 @@ val get :
 
 Returns details for a specific watermark including the base64-encoded logo.
 
-{b Request:} [GET /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}]
-
-{b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
+{b Request:} [GET /accounts/{account_id}/browser/watermarks/{watermarkId}]
 
 @param account_id Account identifier tag
 
@@ -274,9 +268,7 @@ val replace :
 
 Replaces a watermark with the provided state. All metadata fields are required. Logo field absent means keep the existing logo; logo field present but empty/null means remove the logo; logo field present with a file means replace the logo. The watermark must have at least a logo or text.
 
-{b Request:} [PUT /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}]
-
-{b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
+{b Request:} [PUT /accounts/{account_id}/browser/watermarks/{watermarkId}]
 
 @param account_id Account identifier tag
 
@@ -291,10 +283,12 @@ val delete :
 
 Permanently delete a watermark. Fails with 409 if any Gateway isolate rule still references it.
 
-{b Request:} [DELETE /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}]
-
-{b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
+{b Request:} [DELETE /accounts/{account_id}/browser/watermarks/{watermarkId}]
 
 @param account_id Account identifier tag
 
 @param watermark_id Watermark UUID *)
+
+(** {1 Subgroups} *)
+
+module Legacy = Watermarks_legacy

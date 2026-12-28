@@ -75,7 +75,7 @@ Example: [85]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply both, points must be in the range of risk_level. An omitted or null config keeps the stored configuration. *)
+(** Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply both and points fall outside the range of risk_level, the server replaces points with the default for risk_level. An omitted or null config keeps the stored configuration. *)
 module Update_high_dlp_behavior : sig
   type t = {
     config : Dlp_behavior_config.t option option;

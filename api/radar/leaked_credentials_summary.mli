@@ -345,7 +345,7 @@ Retrieves the distribution of HTTP authentication requests by bot class.
 
 {b Request:} [GET /radar/leaked_credential_checks/summary/bot_class]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -378,7 +378,7 @@ Retrieves the distribution of HTTP authentication requests by compromised creden
 
 {b Request:} [GET /radar/leaked_credential_checks/summary/compromised]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

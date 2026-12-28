@@ -654,7 +654,7 @@ Retrieves a list of bots.
 
 {b Request:} [GET /radar/bots]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -696,7 +696,7 @@ Retrieves an aggregated summary of bots HTTP requests grouped by the specified d
 
 {b Request:} [GET /radar/bots/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -753,7 +753,7 @@ Retrieves bots HTTP request volume over time.
 
 {b Request:} [GET /radar/bots/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -810,7 +810,7 @@ Retrieves the distribution of HTTP requests from bots, grouped by the specified 
 
 {b Request:} [GET /radar/bots/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -857,7 +857,7 @@ Retrieves the requested bot information.
 
 {b Request:} [GET /radar/bots/{bot_slug}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

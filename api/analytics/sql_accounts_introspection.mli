@@ -245,7 +245,9 @@ Example: [HTTP Traffic]. *)
     columns : Introspection_column.t list option;
         (** Present when [include_columns] is true, which also defaults to true when [dataset_name] is supplied. *)
     custom_attributes : Custom_attribute.t list option;
-        (** Present when [include_custom_attributes] is true and the dataset supports custom attributes. Deprecated in favor of [attributes]. *)
+        (** Deprecated. Use [attributes] instead. Present when [include_custom_attributes] is true and the dataset supports custom attributes.
+
+{b Deprecated.} *)
     description : string;  (** Human-readable description of the dataset. *)
     hidden : bool;
         (** Whether the dataset is de-emphasised in catalogue listings. A presentation hint only: a hidden dataset is still returned here and is just as queryable as any other. *)
@@ -309,7 +311,7 @@ val get :
   Introspection_response.t Cloudflare_runtime.op
 (** List available analytics datasets.
 
-Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.
+Returns the dataset catalogue for the account in the path. Dataset and column discovery options are identical to the legacy introspection endpoint.
 
 {b Request:} [GET /accounts/{account_id}/analytics/sql/introspection]
 
@@ -319,7 +321,7 @@ Returns the dataset catalogue for the account in the path. The account_tag query
 
 @param include_columns Include column metadata for each returned dataset. Defaults to true when [dataset_name] is supplied, false otherwise.
 
-@param include_custom_attributes Include a capped set of custom attribute names and types observed during the preceding seven days, as [custom_attributes]. Requires a nonempty dataset_name. Deprecated in favor of [include_attributes].
+@param include_custom_attributes Deprecated. Use [include_attributes] instead. Include a capped set of custom attribute names and types observed during the preceding seven days, as [custom_attributes]. Requires a nonempty dataset_name.
 
 @param include_attributes Include a capped set of attribute names and types observed during the preceding seven days, as [attributes]. Requires a nonempty dataset_name. Replaces [include_custom_attributes], which is deprecated.
 

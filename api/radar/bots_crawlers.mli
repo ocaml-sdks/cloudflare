@@ -442,7 +442,7 @@ Retrieves an aggregated summary of HTTP requests from crawlers, grouped by the s
 
 {b Request:} [GET /radar/bots/crawlers/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -496,7 +496,7 @@ Retrieves the distribution of HTTP requests from crawlers, grouped by the specif
 
 {b Request:} [GET /radar/bots/crawlers/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

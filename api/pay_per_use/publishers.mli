@@ -67,7 +67,7 @@ module List_result : sig
     cursor : string option;
         (** Cursor of the next page, or null on the last page. *)
     publishers : Ppu_catalog_publisher.t list;
-        (** One page of publishers, ordered by name and then publisher_id. *)
+        (** One page of publishers, ranked publishers first, then unranked publishers by publisher_name and publisher_id. *)
   }
 
   val jsont : t Jsont.t
@@ -90,7 +90,7 @@ val list :
   List_result.t Cloudflare_runtime.op
 (** List the pay-per-use publisher catalog.
 
-Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.
+Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered with ranked publishers first, then unranked publishers alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed or re-ranked while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.
 
 {b Request:} [GET /accounts/{account_id}/pay-per-use/publishers]
 

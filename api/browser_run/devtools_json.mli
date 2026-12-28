@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** An item of the response of {!val-get}. *)
+(** An item of the response of {!val-get_browser_rendering_deprecated}. *)
 module Get_response_item : sig
   type t = {
     description : string option;  (** Target description. *)
@@ -37,7 +37,7 @@ end
 
     Each function returns an operation, which a runner sends. *)
 
-val get :
+val get_browser_rendering_deprecated :
   account_id:string ->
   session_id:string ->
   ?live_view_url_expires_in_ms:float ->
@@ -50,6 +50,28 @@ Returns a list of all debuggable targets including tabs, pages, service workers,
 {b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json]
 
 {b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID.
+
+@param live_view_url_expires_in_ms How long the live view URLs remain valid, in milliseconds (max 60 minutes) *)
+
+val get :
+  account_id:string ->
+  session_id:string ->
+  ?live_view_url_expires_in_ms:float ->
+  unit ->
+  Get_response_item.t list Cloudflare_runtime.op
+(** List targets.
+
+Returns a list of all debuggable targets including tabs, pages, service workers, and other browser contexts.
+
+{b Request:} [GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json]
 
 {b Plans:} business, enterprise, free, pro.
 

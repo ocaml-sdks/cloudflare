@@ -3289,6 +3289,7 @@ module Set_config_rule_action_parameters = struct
     server_side_excludes : bool option;
     ssl : Set_config_rule_action_parameters_ssl.t option;
     sxg : bool option;
+    webmcp_default_packs : bool option;
     webmcp_enabled : bool option;
     webmcp_packs : string list option;
   }
@@ -3321,6 +3322,7 @@ module Set_config_rule_action_parameters = struct
              server_side_excludes
              ssl
              sxg
+             webmcp_default_packs
              webmcp_enabled
              webmcp_packs
            ->
@@ -3348,6 +3350,7 @@ module Set_config_rule_action_parameters = struct
                server_side_excludes;
                ssl;
                sxg;
+               webmcp_default_packs;
                webmcp_enabled;
                webmcp_packs;
              })
@@ -3431,6 +3434,9 @@ module Set_config_rule_action_parameters = struct
         |> Jsont.Object.mem "sxg" (Jsont.option Jsont.bool)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.sxg)
+        |> Jsont.Object.mem "webmcp_default_packs" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.webmcp_default_packs)
         |> Jsont.Object.mem "webmcp_enabled" (Jsont.option Jsont.bool)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.webmcp_enabled)
@@ -3445,8 +3451,8 @@ module Set_config_rule_action_parameters = struct
       ?disable_rum ?disable_zaraz ?email_obfuscation ?fonts ?hotlink_protection
       ?mirage ?opportunistic_encryption ?polish ?redirects_for_ai_training
       ?request_body_buffering ?response_body_buffering ?rocket_loader
-      ?security_level ?server_side_excludes ?ssl ?sxg ?webmcp_enabled
-      ?webmcp_packs () =
+      ?security_level ?server_side_excludes ?ssl ?sxg ?webmcp_default_packs
+      ?webmcp_enabled ?webmcp_packs () =
     {
       automatic_https_rewrites;
       autominify;
@@ -3471,6 +3477,7 @@ module Set_config_rule_action_parameters = struct
       server_side_excludes;
       ssl;
       sxg;
+      webmcp_default_packs;
       webmcp_enabled;
       webmcp_packs;
     }

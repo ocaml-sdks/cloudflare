@@ -58,6 +58,23 @@ module Ip_info : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The type of target: [ip] or [hostname]. Only IP targets have [ip]. *)
+module Target_target_type : sig
+  type t =
+    | Ip
+    | Hostname
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** An item of the response of {!val-list}. *)
 module Target : sig
   type t = {
@@ -66,14 +83,14 @@ module Target : sig
 
 Example: [2019-08-24T14:15:22Z]. *)
     hostname : string;
-        (** A non-unique field that refers to a target
+        (** For an IP target, a non-unique label for the target. For a hostname target, the canonical fully qualified domain name that identifies the target.
 
 Example: [infra-access-target]. *)
     id : string;
         (** Target identifier
 
 Example: [0191dce4-9ab4-7fce-b660-8e5dec5172da]. *)
-    ip : Ip_info.t;
+    ip : Ip_info.t option;
         (** The IPv4/IPv6 address that identifies where to reach a target *)
     modified_at : Ptime.t option;
         (** Date and time at which the target was modified
@@ -81,6 +98,10 @@ Example: [0191dce4-9ab4-7fce-b660-8e5dec5172da]. *)
 Example: [2019-08-24T14:15:22Z]. *)
     tags : string Cloudflare_runtime.String_map.t option;
         (** Tags assigned to the target. Empty when no tags are assigned. *)
+    target_type : Target_target_type.t;
+        (** The type of target: [ip] or [hostname]. Only IP targets have [ip].
+
+Example: [ip]. *)
   }
 
   val jsont : t Jsont.t
@@ -90,12 +111,31 @@ Example: [2019-08-24T14:15:22Z]. *)
     ?created_at:Ptime.t ->
     hostname:string ->
     id:string ->
-    ip:Ip_info.t ->
+    ?ip:Ip_info.t ->
     ?modified_at:Ptime.t ->
     ?tags:string Cloudflare_runtime.String_map.t ->
+    target_type:Target_target_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [target_type] parameter of {!val-list}. *)
+module List_target_type : sig
+  type t =
+    | Ip
+    | Hostname
+    | All
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -132,19 +172,42 @@ module Sorting_direction : sig
   (** JSON codec. *)
 end
 
+(** The type of target. [ip] (the default) targets a server by its IP addresses and requires [ip]. [hostname] targets a server by its fully qualified domain name, which a Cloudflare Tunnel hostname route makes reachable, and must not include [ip]. The type of an existing target cannot be changed. *)
+module Create_body_target_type : sig
+  type t =
+    | Ip
+    | Hostname
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
     hostname : string;
-        (** A non-unique field that refers to a target. Case insensitive, maximum length of 255 characters, supports the use of special characters dash and period, does not support spaces, and must start and end with an alphanumeric character.
+        (** For an IP target, a non-unique label for the target. Case insensitive, maximum length of 255 characters, supports the use of special characters dash and period, does not support spaces, and must start and end with an alphanumeric character.
+
+For a hostname target, the fully qualified domain name that identifies the target, unique in the account. It must be in canonical form: lowercase, without a trailing dot, with internationalized names in Punycode, and without wildcards. A name that is not canonical is rejected, and the error includes its canonical form.
 
 Example: [infra-access-target]. *)
-    ip : Ip_info.t;
+    ip : Ip_info.t option;
         (** The IPv4/IPv6 address that identifies where to reach a target *)
     tags : string Cloudflare_runtime.String_map.t option option;
         (** Optional tags to associate with the target. Keys and values are user-defined strings.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
+    target_type : Create_body_target_type.t option;
+        (** The type of target. [ip] (the default) targets a server by its IP addresses and requires [ip]. [hostname] targets a server by its fully qualified domain name, which a Cloudflare Tunnel hostname route makes reachable, and must not include [ip]. The type of an existing target cannot be changed.
+
+Example: [ip]. *)
   }
 
   val jsont : t Jsont.t
@@ -152,8 +215,9 @@ Example: [infra-access-target]. *)
 
   val make :
     hostname:string ->
-    ip:Ip_info.t ->
+    ?ip:Ip_info.t ->
     ?tags:string Cloudflare_runtime.String_map.t ->
+    ?target_type:Create_body_target_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -163,15 +227,21 @@ end
 module Bulk_create_body_item : sig
   type t = {
     hostname : string;
-        (** A non-unique field that refers to a target. Case insensitive, maximum length of 255 characters, supports the use of special characters dash and period, does not support spaces, and must start and end with an alphanumeric character.
+        (** For an IP target, a non-unique label for the target. Case insensitive, maximum length of 255 characters, supports the use of special characters dash and period, does not support spaces, and must start and end with an alphanumeric character.
+
+For a hostname target, the fully qualified domain name that identifies the target, unique in the account. It must be in canonical form: lowercase, without a trailing dot, with internationalized names in Punycode, and without wildcards. A name that is not canonical is rejected, and the error includes its canonical form.
 
 Example: [infra-access-target]. *)
-    ip : Ip_info.t;
+    ip : Ip_info.t option;
         (** The IPv4/IPv6 address that identifies where to reach a target *)
     tags : string Cloudflare_runtime.String_map.t option option;
         (** Optional tags to associate with the target. Keys and values are user-defined strings.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
+    target_type : Create_body_target_type.t option;
+        (** The type of target. [ip] (the default) targets a server by its IP addresses and requires [ip]. [hostname] targets a server by its fully qualified domain name, which a Cloudflare Tunnel hostname route makes reachable, and must not include [ip]. The type of an existing target cannot be changed.
+
+Example: [ip]. *)
   }
 
   val jsont : t Jsont.t
@@ -179,8 +249,9 @@ Example: [infra-access-target]. *)
 
   val make :
     hostname:string ->
-    ip:Ip_info.t ->
+    ?ip:Ip_info.t ->
     ?tags:string Cloudflare_runtime.String_map.t ->
+    ?target_type:Create_body_target_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -257,6 +328,8 @@ val list :
   ?ipv6_start:string ->
   ?ipv6_end:string ->
   ?tag:string list ->
+  ?target_type:List_target_type.t ->
+  ?hostname_suffix:string ->
   ?page:int ->
   ?per_page:int ->
   ?order:List_order.t ->
@@ -306,6 +379,10 @@ Lists and sorts an account's targets. Filters are optional and are ANDed togethe
 @param ipv6_end Defines an IPv6 filter range's ending value (inclusive). Requires [ipv6_start] to be specified as well.
 
 @param tag Filter by tag key:value pairs. Multiple [tag] params are AND'd. Format: [tag=key:value] (e.g., [tag=environment:production]). Key and value must both be non-empty; [tag=:value] and [tag=key:] return 400.
+
+@param target_type Filters by target type: [ip], [hostname], or [all] (the default).
+
+@param hostname_suffix Filters for targets whose hostname is this name or one of its subdomains, on label boundaries ([acme.com] matches [acme.com] and [ssh.acme.com], not [notacme.com]). Matches the hostnames of hostname targets and the hostname labels of IP targets; combine it with [target_type=hostname] to list only hostname targets.
 
 @param page Current page in the response
 

@@ -219,7 +219,7 @@ module Create_result_servers_item_auth_config_summary_registration_info : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
+(** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. *)
 module Create_result_servers_item_auth_config_summary : sig
   type t = {
     auth_mode :
@@ -364,12 +364,48 @@ module List_result_item_servers_item_updated_tools_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. *)
+module Create_result_servers_item_xaa_mode : sig
+  type t =
+    | Automatic
+    | Allow_unadvertised
+    | Off
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Whether the authorization server advertises Cross App Access (XAA) support. *)
+module Create_result_servers_item_xaa_support : sig
+  type t =
+    | Unknown
+    | Advertised
+    | Not_advertised
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [servers] member of {!List_result_item.t}. *)
 module Create_result_servers_item : sig
   type t = {
     auth_config_summary :
       Create_result_servers_item_auth_config_summary.t option;
-        (** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
+        (** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. *)
     auth_type : Create_result_servers_item_auth_type.t;
         (** Authentication method used to connect to the upstream MCP server.
 
@@ -377,6 +413,8 @@ Example: [unauthenticated]. *)
     authentication_status :
       Create_result_servers_item_authentication_status.t option;
         (** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. *)
+    automatic_xaa_enabled : bool option;
+        (** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. *)
     created_at : Ptime.t option;
     created_by : string option;
     default_disabled : bool option;
@@ -426,6 +464,12 @@ Example: [ready]. *)
       List_result_item_servers_item_updated_tools_item.t list option;
     updated_tools :
       List_result_item_servers_item_updated_tools_item.t list option;
+    xaa_last_checked_at : Ptime.t option;
+        (** Time of the last successful XAA discovery for this registration. *)
+    xaa_mode : Create_result_servers_item_xaa_mode.t option;
+        (** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. *)
+    xaa_support : Create_result_servers_item_xaa_support.t option;
+        (** Whether the authorization server advertises Cross App Access (XAA) support. *)
   }
 
   val jsont : t Jsont.t
@@ -435,6 +479,7 @@ Example: [ready]. *)
     ?auth_config_summary:Create_result_servers_item_auth_config_summary.t ->
     auth_type:Create_result_servers_item_auth_type.t ->
     ?authentication_status:Create_result_servers_item_authentication_status.t ->
+    ?automatic_xaa_enabled:bool ->
     ?created_at:Ptime.t ->
     ?created_by:string ->
     ?default_disabled:bool ->
@@ -458,6 +503,9 @@ Example: [ready]. *)
     ?tools:Jsont.json list ->
     ?updated_prompts:List_result_item_servers_item_updated_tools_item.t list ->
     ?updated_tools:List_result_item_servers_item_updated_tools_item.t list ->
+    ?xaa_last_checked_at:Ptime.t ->
+    ?xaa_mode:Create_result_servers_item_xaa_mode.t ->
+    ?xaa_support:Create_result_servers_item_xaa_support.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

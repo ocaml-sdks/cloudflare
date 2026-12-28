@@ -102,6 +102,26 @@ module List_type_item : sig
   (** JSON codec. *)
 end
 
+(** Regional key-wrapping policy for the uploaded private key. For a custom Gateway inspection CA, this applies to the CA private key and does not set the account's Gateway traffic processing region. Requires [private_key] and a Data Localization Suite Regional Services entitlement. Not supported in FedRAMP High. Omit [geo_key_policy] for Earth (default). The policy cannot be changed after upload and is not returned in mTLS certificate responses. *)
+module Geo_key_policy : sig
+  type t = {
+    region : string;
+        (** Region to restrict the private key to. Use a [region_key] returned by the {{:/api/resources/zero_trust/subresources/regions/methods/list/} List Zero Trust regions endpoint}.
+
+Example: [ca]. *)
+    use_case : string;
+        (** Use-case identifier for the key-wrapping policy. Use [gateway] for a Gateway inspection CA.
+
+Example: [gateway]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : region:string -> use_case:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
@@ -111,12 +131,14 @@ module Create_body : sig
 Example: [true]. *)
     certificates : string;
         (** The uploaded root CA certificate. Responses return the certificates as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each certificate block ends with a newline, base64 lines are wrapped at 64 characters, text between blocks is dropped, and a chain may be reordered. Compare certificates by their decoded content rather than as strings. *)
+    geo_key_policy : Geo_key_policy.t option;
+        (** Regional key-wrapping policy for the uploaded private key. For a custom Gateway inspection CA, this applies to the CA private key and does not set the account's Gateway traffic processing region. Requires [private_key] and a Data Localization Suite Regional Services entitlement. Not supported in FedRAMP High. Omit [geo_key_policy] for Earth (default). The policy cannot be changed after upload and is not returned in mTLS certificate responses. *)
     name : string option;
         (** Optional unique name for the certificate. Only used for human readability.
 
 Example: [example_ca_cert]. *)
     private_key : string option;
-        (** The private key for the certificate. This field is only needed for specific use cases such as using a custom certificate with Zero Trust's block page. *)
+        (** The private key for the certificate. Required for leaf certificates ([ca: false]) and whenever [geo_key_policy] is provided. Also needed for specific use cases such as using a custom certificate with Zero Trust's block page. *)
   }
 
   val jsont : t Jsont.t
@@ -125,6 +147,7 @@ Example: [example_ca_cert]. *)
   val make :
     ca:bool ->
     certificates:string ->
+    ?geo_key_policy:Geo_key_policy.t ->
     ?name:string ->
     ?private_key:string ->
     unit ->

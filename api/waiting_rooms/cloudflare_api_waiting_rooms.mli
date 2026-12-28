@@ -572,11 +572,11 @@ Example: [production_webinar]. *)
     next_event_prequeue_start_time : string option;
         (** An ISO 8601 timestamp that marks when the next event will begin queueing.
 
-Example: [2021-09-28T15:00:00Z]. *)
+Example: [2021-09-28T15:00:00.000Z]. *)
     next_event_start_time : string option;
         (** An ISO 8601 timestamp that marks when the next event will start.
 
-Example: [2021-09-28T15:00:00Z]. *)
+Example: [2021-09-28T15:00:00.000Z]. *)
     path : string option;
         (** Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported.
 

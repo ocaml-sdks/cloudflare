@@ -61,7 +61,7 @@ Example: [block]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Enable rule to block AI Scrapers and Crawlers. *)
+(** Deprecated. Use ai_training, ai_search, and ai_user instead. *)
 module Ai_bots_protection : sig
   type t =
     | Block
@@ -134,7 +134,7 @@ module Ai_user : sig
   (** JSON codec. *)
 end
 
-(** Specifies the Robots Access Control License variant to use. *)
+(** Deprecated Robots Access Control License variant used for managed robots.txt content. *)
 module Cf_robots_variant : sig
   type t =
     | Off
@@ -222,10 +222,18 @@ module Bot_fight_mode_config : sig
   type t = {
     ai_agents : Ai_agents.t option;
         (** Configure blocking behavior for supported personal AI agents. *)
-    ai_bots_protection : Ai_bots_protection.t option;
-        (** Enable rule to block AI Scrapers and Crawlers.
+    ai_bots_migration_opt_out : bool option;
+        (** Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.
 
-Example: [block]. *)
+Example: [false].
+
+{b Deprecated.} *)
+    ai_bots_protection : Ai_bots_protection.t option;
+        (** Deprecated. Use ai_training, ai_search, and ai_user instead.
+
+Example: [block].
+
+{b Deprecated.} *)
     ai_search : Ai_search.t option;
         (** Configure robots.txt policy for AI search bots.
 
@@ -243,9 +251,11 @@ Example: [only_on_ad_pages]. *)
 
 Example: [true]. *)
     cf_robots_variant : Cf_robots_variant.t option;
-        (** Specifies the Robots Access Control License variant to use.
+        (** Deprecated Robots Access Control License variant used for managed robots.txt content.
 
-Example: [policy_only]. *)
+Example: [policy_only].
+
+{b Deprecated.} *)
     content_bots_protection : Content_bots_protection.t option;
         (** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules.
 
@@ -259,9 +269,11 @@ Example: [enabled]. *)
 
 Example: [true]. *)
     is_robots_txt_managed : bool option;
-        (** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.
+        (** Deprecated. Use bot_preference_sync_enabled instead.
 
-Example: [false]. *)
+Example: [false].
+
+{b Deprecated.} *)
     jsd_api_results_enabled : bool option;
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
@@ -284,6 +296,7 @@ Example: [true]. *)
 
   val make :
     ?ai_agents:Ai_agents.t ->
+    ?ai_bots_migration_opt_out:bool ->
     ?ai_bots_protection:Ai_bots_protection.t ->
     ?ai_search:Ai_search.t ->
     ?ai_training:Ai_training.t ->
@@ -359,10 +372,18 @@ module Sbfm_definitely_config : sig
   type t = {
     ai_agents : Ai_agents.t option;
         (** Configure blocking behavior for supported personal AI agents. *)
-    ai_bots_protection : Ai_bots_protection.t option;
-        (** Enable rule to block AI Scrapers and Crawlers.
+    ai_bots_migration_opt_out : bool option;
+        (** Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.
 
-Example: [block]. *)
+Example: [false].
+
+{b Deprecated.} *)
+    ai_bots_protection : Ai_bots_protection.t option;
+        (** Deprecated. Use ai_training, ai_search, and ai_user instead.
+
+Example: [block].
+
+{b Deprecated.} *)
     ai_search : Ai_search.t option;
         (** Configure robots.txt policy for AI search bots.
 
@@ -380,9 +401,11 @@ Example: [only_on_ad_pages]. *)
 
 Example: [true]. *)
     cf_robots_variant : Cf_robots_variant.t option;
-        (** Specifies the Robots Access Control License variant to use.
+        (** Deprecated Robots Access Control License variant used for managed robots.txt content.
 
-Example: [policy_only]. *)
+Example: [policy_only].
+
+{b Deprecated.} *)
     content_bots_protection : Content_bots_protection.t option;
         (** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules.
 
@@ -396,9 +419,11 @@ Example: [enabled]. *)
 
 Example: [true]. *)
     is_robots_txt_managed : bool option;
-        (** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.
+        (** Deprecated. Use bot_preference_sync_enabled instead.
 
-Example: [false]. *)
+Example: [false].
+
+{b Deprecated.} *)
     jsd_api_results_enabled : bool option;
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
@@ -433,6 +458,7 @@ Example: [allow]. *)
 
   val make :
     ?ai_agents:Ai_agents.t ->
+    ?ai_bots_migration_opt_out:bool ->
     ?ai_bots_protection:Ai_bots_protection.t ->
     ?ai_search:Ai_search.t ->
     ?ai_training:Ai_training.t ->
@@ -492,10 +518,18 @@ module Sbfm_likely_config : sig
   type t = {
     ai_agents : Ai_agents.t option;
         (** Configure blocking behavior for supported personal AI agents. *)
-    ai_bots_protection : Ai_bots_protection.t option;
-        (** Enable rule to block AI Scrapers and Crawlers.
+    ai_bots_migration_opt_out : bool option;
+        (** Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.
 
-Example: [block]. *)
+Example: [false].
+
+{b Deprecated.} *)
+    ai_bots_protection : Ai_bots_protection.t option;
+        (** Deprecated. Use ai_training, ai_search, and ai_user instead.
+
+Example: [block].
+
+{b Deprecated.} *)
     ai_search : Ai_search.t option;
         (** Configure robots.txt policy for AI search bots.
 
@@ -513,9 +547,11 @@ Example: [only_on_ad_pages]. *)
 
 Example: [true]. *)
     cf_robots_variant : Cf_robots_variant.t option;
-        (** Specifies the Robots Access Control License variant to use.
+        (** Deprecated Robots Access Control License variant used for managed robots.txt content.
 
-Example: [policy_only]. *)
+Example: [policy_only].
+
+{b Deprecated.} *)
     content_bots_protection : Content_bots_protection.t option;
         (** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules.
 
@@ -529,9 +565,11 @@ Example: [enabled]. *)
 
 Example: [true]. *)
     is_robots_txt_managed : bool option;
-        (** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.
+        (** Deprecated. Use bot_preference_sync_enabled instead.
 
-Example: [false]. *)
+Example: [false].
+
+{b Deprecated.} *)
     jsd_api_results_enabled : bool option;
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
@@ -570,6 +608,7 @@ Example: [allow]. *)
 
   val make :
     ?ai_agents:Ai_agents.t ->
+    ?ai_bots_migration_opt_out:bool ->
     ?ai_bots_protection:Ai_bots_protection.t ->
     ?ai_search:Ai_search.t ->
     ?ai_training:Ai_training.t ->
@@ -630,10 +669,18 @@ module Bm_subscription_config : sig
   type t = {
     ai_agents : Ai_agents.t option;
         (** Configure blocking behavior for supported personal AI agents. *)
-    ai_bots_protection : Ai_bots_protection.t option;
-        (** Enable rule to block AI Scrapers and Crawlers.
+    ai_bots_migration_opt_out : bool option;
+        (** Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.
 
-Example: [block]. *)
+Example: [false].
+
+{b Deprecated.} *)
+    ai_bots_protection : Ai_bots_protection.t option;
+        (** Deprecated. Use ai_training, ai_search, and ai_user instead.
+
+Example: [block].
+
+{b Deprecated.} *)
     ai_search : Ai_search.t option;
         (** Configure robots.txt policy for AI search bots.
 
@@ -651,9 +698,11 @@ Example: [only_on_ad_pages]. *)
 
 Example: [true]. *)
     cf_robots_variant : Cf_robots_variant.t option;
-        (** Specifies the Robots Access Control License variant to use.
+        (** Deprecated Robots Access Control License variant used for managed robots.txt content.
 
-Example: [policy_only]. *)
+Example: [policy_only].
+
+{b Deprecated.} *)
     content_bots_protection : Content_bots_protection.t option;
         (** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules.
 
@@ -667,9 +716,11 @@ Example: [enabled]. *)
 
 Example: [true]. *)
     is_robots_txt_managed : bool option;
-        (** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.
+        (** Deprecated. Use bot_preference_sync_enabled instead.
 
-Example: [false]. *)
+Example: [false].
+
+{b Deprecated.} *)
     jsd_api_results_enabled : bool option;
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
@@ -700,6 +751,7 @@ Example: [false]. *)
 
   val make :
     ?ai_agents:Ai_agents.t ->
+    ?ai_bots_migration_opt_out:bool ->
     ?ai_bots_protection:Ai_bots_protection.t ->
     ?ai_search:Ai_search.t ->
     ?ai_training:Ai_training.t ->

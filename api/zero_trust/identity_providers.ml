@@ -28,6 +28,7 @@ module Azure_ad_config = struct
   type t = {
     client_id : string option;
     client_secret : string option;
+    scopes : string list option;
     claims : string list option;
     email_claim_name : string option;
     conditional_access_enabled : bool option;
@@ -43,6 +44,7 @@ module Azure_ad_config = struct
            (fun
              client_id
              client_secret
+             scopes
              claims
              email_claim_name
              conditional_access_enabled
@@ -53,6 +55,7 @@ module Azure_ad_config = struct
              {
                client_id;
                client_secret;
+               scopes;
                claims;
                email_claim_name;
                conditional_access_enabled;
@@ -66,6 +69,10 @@ module Azure_ad_config = struct
         |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
         |> Jsont.Object.mem "claims"
              (Jsont.option (Jsont.list Jsont.string))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -88,11 +95,12 @@ module Azure_ad_config = struct
              ~enc:(fun (r : t) -> r.support_groups)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?client_id ?client_secret ?claims ?email_claim_name
+  let make ?client_id ?client_secret ?scopes ?claims ?email_claim_name
       ?conditional_access_enabled ?directory_id ?prompt ?support_groups () =
     {
       client_id;
       client_secret;
+      scopes;
       claims;
       email_claim_name;
       conditional_access_enabled;
@@ -424,6 +432,7 @@ module Centrify_config = struct
   type t = {
     client_id : string option;
     client_secret : string option;
+    scopes : string list option;
     claims : string list option;
     email_claim_name : string option;
     centrify_account : string option;
@@ -437,6 +446,7 @@ module Centrify_config = struct
            (fun
              client_id
              client_secret
+             scopes
              claims
              email_claim_name
              centrify_account
@@ -445,6 +455,7 @@ module Centrify_config = struct
              {
                client_id;
                client_secret;
+               scopes;
                claims;
                email_claim_name;
                centrify_account;
@@ -456,6 +467,10 @@ module Centrify_config = struct
         |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
         |> Jsont.Object.mem "claims"
              (Jsont.option (Jsont.list Jsont.string))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -471,11 +486,12 @@ module Centrify_config = struct
              ~enc:(fun (r : t) -> r.centrify_app_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?client_id ?client_secret ?claims ?email_claim_name ?centrify_account
-      ?centrify_app_id () =
+  let make ?client_id ?client_secret ?scopes ?claims ?email_claim_name
+      ?centrify_account ?centrify_app_id () =
     {
       client_id;
       client_secret;
+      scopes;
       claims;
       email_claim_name;
       centrify_account;
@@ -1081,6 +1097,7 @@ module Oidc_config = struct
     auth_url : string option;
     certs_url : string option;
     pkce_enabled : bool option;
+    public_client : bool option;
     scopes : string list option;
     token_url : string option;
   }
@@ -1097,6 +1114,7 @@ module Oidc_config = struct
              auth_url
              certs_url
              pkce_enabled
+             public_client
              scopes
              token_url
            ->
@@ -1108,6 +1126,7 @@ module Oidc_config = struct
                auth_url;
                certs_url;
                pkce_enabled;
+               public_client;
                scopes;
                token_url;
              })
@@ -1133,6 +1152,9 @@ module Oidc_config = struct
         |> Jsont.Object.mem "pkce_enabled" (Jsont.option Jsont.bool)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.pkce_enabled)
+        |> Jsont.Object.mem "public_client" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_client)
         |> Jsont.Object.mem "scopes"
              (Jsont.option (Jsont.list Jsont.string))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1143,7 +1165,7 @@ module Oidc_config = struct
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ?client_secret ?claims ?email_claim_name ?auth_url
-      ?certs_url ?pkce_enabled ?scopes ?token_url () =
+      ?certs_url ?pkce_enabled ?public_client ?scopes ?token_url () =
     {
       client_id;
       client_secret;
@@ -1152,6 +1174,7 @@ module Oidc_config = struct
       auth_url;
       certs_url;
       pkce_enabled;
+      public_client;
       scopes;
       token_url;
     }
@@ -1338,6 +1361,7 @@ module Okta_config = struct
   type t = {
     client_id : string option;
     client_secret : string option;
+    scopes : string list option;
     claims : string list option;
     email_claim_name : string option;
     authorization_server_id : string option;
@@ -1351,6 +1375,7 @@ module Okta_config = struct
            (fun
              client_id
              client_secret
+             scopes
              claims
              email_claim_name
              authorization_server_id
@@ -1359,6 +1384,7 @@ module Okta_config = struct
              {
                client_id;
                client_secret;
+               scopes;
                claims;
                email_claim_name;
                authorization_server_id;
@@ -1370,6 +1396,10 @@ module Okta_config = struct
         |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
         |> Jsont.Object.mem "claims"
              (Jsont.option (Jsont.list Jsont.string))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1386,11 +1416,12 @@ module Okta_config = struct
              ~enc:(fun (r : t) -> r.okta_account)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?client_id ?client_secret ?claims ?email_claim_name
+  let make ?client_id ?client_secret ?scopes ?claims ?email_claim_name
       ?authorization_server_id ?okta_account () =
     {
       client_id;
       client_secret;
+      scopes;
       claims;
       email_claim_name;
       authorization_server_id;
@@ -1476,6 +1507,7 @@ module Onelogin_config = struct
   type t = {
     client_id : string option;
     client_secret : string option;
+    scopes : string list option;
     claims : string list option;
     email_claim_name : string option;
     onelogin_account : string option;
@@ -1486,10 +1518,17 @@ module Onelogin_config = struct
       (lazy
         (Jsont.Object.map ~kind:"Onelogin_config"
            (fun
-             client_id client_secret claims email_claim_name onelogin_account ->
+             client_id
+             client_secret
+             scopes
+             claims
+             email_claim_name
+             onelogin_account
+           ->
              {
                client_id;
                client_secret;
+               scopes;
                claims;
                email_claim_name;
                onelogin_account;
@@ -1500,6 +1539,10 @@ module Onelogin_config = struct
         |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
         |> Jsont.Object.mem "claims"
              (Jsont.option (Jsont.list Jsont.string))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1512,9 +1555,16 @@ module Onelogin_config = struct
              ~enc:(fun (r : t) -> r.onelogin_account)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?client_id ?client_secret ?claims ?email_claim_name ?onelogin_account
-      () =
-    { client_id; client_secret; claims; email_claim_name; onelogin_account }
+  let make ?client_id ?client_secret ?scopes ?claims ?email_claim_name
+      ?onelogin_account () =
+    {
+      client_id;
+      client_secret;
+      scopes;
+      claims;
+      email_claim_name;
+      onelogin_account;
+    }
 end
 
 module Onelogin = struct
@@ -1595,6 +1645,7 @@ module Pingone_config = struct
   type t = {
     client_id : string option;
     client_secret : string option;
+    scopes : string list option;
     claims : string list option;
     email_claim_name : string option;
     ping_env_id : string option;
@@ -1604,14 +1655,32 @@ module Pingone_config = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Pingone_config"
-           (fun client_id client_secret claims email_claim_name ping_env_id ->
-             { client_id; client_secret; claims; email_claim_name; ping_env_id })
+           (fun
+             client_id
+             client_secret
+             scopes
+             claims
+             email_claim_name
+             ping_env_id
+           ->
+             {
+               client_id;
+               client_secret;
+               scopes;
+               claims;
+               email_claim_name;
+               ping_env_id;
+             })
         |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.client_id)
         |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.client_secret)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scopes)
         |> Jsont.Object.mem "claims"
              (Jsont.option (Jsont.list Jsont.string))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1624,8 +1693,9 @@ module Pingone_config = struct
              ~enc:(fun (r : t) -> r.ping_env_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?client_id ?client_secret ?claims ?email_claim_name ?ping_env_id () =
-    { client_id; client_secret; claims; email_claim_name; ping_env_id }
+  let make ?client_id ?client_secret ?scopes ?claims ?email_claim_name
+      ?ping_env_id () =
+    { client_id; client_secret; scopes; claims; email_claim_name; ping_env_id }
 end
 
 module Pingone = struct

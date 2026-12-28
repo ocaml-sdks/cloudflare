@@ -114,6 +114,8 @@ Lists the account's snapshots in a managed registry, by application and newest f
 
 {b Request:} [GET /accounts/{account_id}/containers/snapshots]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Containers Write, Workers Containers Read.
+
 @param account_id Account identifier.
 
 @param application_id Only list the snapshots of this application.

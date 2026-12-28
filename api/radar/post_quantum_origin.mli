@@ -335,7 +335,7 @@ Returns a summary of origin post-quantum data grouped by the specified dimension
 
 {b Request:} [GET /radar/post_quantum/origin/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -366,7 +366,7 @@ Returns a timeseries of origin post-quantum data grouped by the specified dimens
 
 {b Request:} [GET /radar/post_quantum/origin/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

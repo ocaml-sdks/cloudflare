@@ -22,7 +22,7 @@ module Caption_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-get}. *)
+(** Response of {!val-get_media_alias}. *)
 module Captions : sig
   type t = {
     generated : bool option;
@@ -53,10 +53,10 @@ Example: [tr]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-upload}.
+(** Request body of {!val-upload_media_alias}.
 
 Sent as [multipart/form-data]: one part per field, named after it (unless stated otherwise), text and JSON parts before files; an absent optional field sends no part, an empty list none. *)
-module Upload_body : sig
+module Upload_media_alias_body : sig
   type t = {
     file : Cloudflare_runtime.Multipart.file;
         (** File part [file].
@@ -74,6 +74,85 @@ end
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val get_media_alias :
+  account_id:string ->
+  identifier:string ->
+  language:string ->
+  unit ->
+  Captions.t Cloudflare_runtime.op
+(** List captions or subtitles for a provided language.
+
+Lists the captions or subtitles for provided language.
+
+{b Request:} [GET /accounts/{account_id}/media/{identifier}/captions/{language}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+
+@param account_id Identifier.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
+
+@param language The language tag in BCP 47 format. *)
+
+val upload_media_alias :
+  account_id:string ->
+  identifier:string ->
+  language:string ->
+  body:Upload_media_alias_body.t ->
+  unit ->
+  Captions.t Cloudflare_runtime.op
+(** Upload captions or subtitles.
+
+Uploads the caption or subtitle file to the endpoint for a specific BCP47 language. One caption or subtitle file per language is allowed.
+
+{b Request:} [PUT /accounts/{account_id}/media/{identifier}/captions/{language}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id Identifier.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
+
+@param language The language tag in BCP 47 format. *)
+
+val delete_media_alias :
+  account_id:string ->
+  identifier:string ->
+  language:string ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Delete captions or subtitles.
+
+Removes the captions or subtitles from a video.
+
+{b Request:} [DELETE /accounts/{account_id}/media/{identifier}/captions/{language}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id Identifier.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
+
+@param language The language tag in BCP 47 format. *)
+
+val generate_media_alias :
+  account_id:string ->
+  identifier:string ->
+  language:string ->
+  unit ->
+  Captions.t Cloudflare_runtime.op
+(** Generate captions or subtitles for a provided language via AI.
+
+Generate captions or subtitles for provided language via AI.
+
+{b Request:} [POST /accounts/{account_id}/media/{identifier}/captions/{language}/generate]
+
+@param account_id Identifier.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
+
+@param language The language tag in BCP 47 format. *)
 
 val get :
   account_id:string ->
@@ -99,7 +178,7 @@ val upload :
   account_id:string ->
   identifier:string ->
   language:string ->
-  body:Upload_body.t ->
+  body:Upload_media_alias_body.t ->
   unit ->
   Captions.t Cloudflare_runtime.op
 (** Upload captions or subtitles.

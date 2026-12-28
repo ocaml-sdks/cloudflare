@@ -18,6 +18,7 @@ module Access = struct
   (** The groups under [zero-trust.access.logs]. *)
   module Logs = struct
     module Access_requests = Access_logs_access_requests
+    module Idp_diagnostics = Access_logs_idp_diagnostics
     module Jit_requests = Access_logs_jit_requests
 
     (** The groups under [zero-trust.access.logs.scim]. *)
@@ -53,6 +54,11 @@ end
 
 (** The groups under [zero-trust.casb]. *)
 module Casb = struct
+  (** The groups under [zero-trust.casb.actions]. *)
+  module Actions = struct
+    module Jobs = Casb_actions_jobs
+  end
+
   module Applications = Casb_applications
   module Asset_schemas = Casb_asset_schemas
   module Content = Casb_content
@@ -60,6 +66,7 @@ module Casb = struct
   module Finding_types = Casb_finding_types
   module Findings = Casb_findings
   module Integrations = Casb_integrations
+  module Oauth_apps = Casb_oauth_apps
   module Policies = Casb_policies
 
   (** The groups under [zero-trust.casb.remediations]. *)

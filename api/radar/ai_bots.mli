@@ -468,7 +468,7 @@ Retrieves an aggregated summary of AI bots HTTP requests grouped by the specifie
 
 {b Request:} [GET /radar/ai/bots/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -532,7 +532,7 @@ Retrieves AI bots HTTP request volume over time.
 
 {b Request:} [GET /radar/ai/bots/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -598,7 +598,7 @@ Retrieves the distribution of HTTP requests from AI bots, grouped by the specifi
 
 {b Request:} [GET /radar/ai/bots/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

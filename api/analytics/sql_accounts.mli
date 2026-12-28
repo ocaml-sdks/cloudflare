@@ -152,9 +152,11 @@ end
 module Sql_query_account_scope : sig
   type t = {
     account_tag : string;
-        (** Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string.
+        (** Deprecated. Use the account-scoped SQL endpoint, which takes the account from the URL path, and omit this field. During the migration period it remains accepted and must be a 32-character lowercase hex string; on an account-scoped request it must match the path account.
 
-Example: [0123456789abcdef0123456789abcdef]. *)
+Example: [0123456789abcdef0123456789abcdef].
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t
@@ -300,7 +302,7 @@ val post :
   Post_response.t Cloudflare_runtime.op
 (** Query analytics datasets.
 
-Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
 
 {b Request:} [POST /accounts/{account_id}/analytics/sql]
 
@@ -317,7 +319,7 @@ val post_ndjson :
 
 Asks for the response as [application/x-ndjson] (the request's [Accept]).
 
-Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
 
 {b Request:} [POST /accounts/{account_id}/analytics/sql]
 
@@ -334,7 +336,7 @@ val post_tab_separated_values :
 
 Asks for the response as [text/tab-separated-values] (the request's [Accept]).
 
-Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
 
 {b Request:} [POST /accounts/{account_id}/analytics/sql]
 

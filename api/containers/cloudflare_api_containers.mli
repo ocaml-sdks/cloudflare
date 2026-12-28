@@ -84,6 +84,8 @@ Get current live resource usage and maximum limits for your account. Usage inclu
 
 {b Request:} [GET /accounts/{account_id}/containers/usage]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Containers Write, Workers Containers Read.
+
 @param account_id Account identifier. *)
 
 (** {1 Subgroups} *)

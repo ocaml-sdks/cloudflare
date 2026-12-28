@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** An item of the response of {!val-list}. *)
+(** An item of the response of {!val-list_browser_rendering_deprecated}. *)
 module List_response_item : sig
   type t = {
     close_reason : float option;  (** Reason code for session closure. *)
@@ -41,8 +41,8 @@ module List_response_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
-module Get_response : sig
+(** Response of {!val-get_browser_rendering_deprecated}. *)
+module Get_browser_rendering_deprecated_response : sig
   type t = {
     close_reason : float option;  (** Reason code for session closure. *)
     close_reason_text : string option;  (** Human-readable close reason. *)
@@ -78,11 +78,14 @@ module Get_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
+module Get_response = Get_browser_rendering_deprecated_response
+(** Response of {!val-get}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
 
-val list :
+val list_browser_rendering_deprecated :
   account_id:string ->
   ?limit:float ->
   ?offset:float ->
@@ -98,6 +101,45 @@ List active browser sessions.
 
 {b Plans:} business, enterprise, free, pro.
 
+@deprecated
+
+@param account_id Account ID. *)
+
+val get_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  unit ->
+  Get_browser_rendering_deprecated_response.t option Cloudflare_runtime.op
+(** Get session details.
+
+Get details for a specific browser session.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/session/{session_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Session ID. *)
+
+val list :
+  account_id:string ->
+  ?limit:float ->
+  ?offset:float ->
+  unit ->
+  List_response_item.t list Cloudflare_runtime.op
+(** List sessions.
+
+List active browser sessions.
+
+{b Request:} [GET /accounts/{account_id}/browser-run/devtools/session]
+
+{b Plans:} business, enterprise, free, pro.
+
 @param account_id Account ID. *)
 
 val get :
@@ -109,9 +151,7 @@ val get :
 
 Get details for a specific browser session.
 
-{b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/session/{session_id}]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [GET /accounts/{account_id}/browser-run/devtools/session/{session_id}]
 
 {b Plans:} business, enterprise, free, pro.
 

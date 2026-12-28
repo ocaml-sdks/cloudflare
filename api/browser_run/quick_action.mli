@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** An alternative of {!Accessibility_tree_body.t}. *)
-module Pdf_body_1 : sig
+(** An alternative of {!Accessibility_tree_browser_rendering_deprecated_body.t}. *)
+module Pdf_browser_rendering_deprecated_body_1 : sig
   type t = { html : string option; url : string }
 
   val jsont : t Jsont.t
@@ -15,8 +15,8 @@ module Pdf_body_1 : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Accessibility_tree_body.t}. *)
-module Pdf_body_2 : sig
+(** An alternative of {!Accessibility_tree_browser_rendering_deprecated_body.t}. *)
+module Pdf_browser_rendering_deprecated_body_2 : sig
   type t = { html : string; url : string option }
 
   val jsont : t Jsont.t
@@ -26,11 +26,13 @@ module Pdf_body_2 : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-accessibility_tree}. *)
-module Accessibility_tree_body : sig
+(** Request body of {!val-accessibility_tree_browser_rendering_deprecated}. *)
+module Accessibility_tree_browser_rendering_deprecated_body : sig
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -126,7 +128,7 @@ module Serialized_ax_node : sig
 end
 
 (** Accessibility tree node *)
-module Accessibility_tree_result_accessibility_tree : sig
+module Accessibility_tree_browser_rendering_deprecated_result_accessibility_tree : sig
   type t = {
     autocomplete : string option;
     checked : Serialized_ax_node_checked.t option;
@@ -191,74 +193,89 @@ module Accessibility_tree_result_accessibility_tree : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-accessibility_tree}. *)
-module Accessibility_tree_result : sig
+(** Response of {!val-accessibility_tree_browser_rendering_deprecated}. *)
+module Accessibility_tree_browser_rendering_deprecated_result : sig
   type t = {
-    accessibility_tree : Accessibility_tree_result_accessibility_tree.t;
+    accessibility_tree :
+      Accessibility_tree_browser_rendering_deprecated_result_accessibility_tree
+      .t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    accessibility_tree:Accessibility_tree_result_accessibility_tree.t ->
+    accessibility_tree:
+      Accessibility_tree_browser_rendering_deprecated_result_accessibility_tree
+      .t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-content}. *)
-module Content_body : sig
+(** Request body of {!val-content_browser_rendering_deprecated}. *)
+module Content_browser_rendering_deprecated_body : sig
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** Request body of {!val-json}. *)
-module Json_body : sig
+(** Request body of {!val-json_browser_rendering_deprecated}. *)
+module Json_browser_rendering_deprecated_body : sig
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** Request body of {!val-links}. *)
-module Links_body : sig
+(** Request body of {!val-links_browser_rendering_deprecated}. *)
+module Links_browser_rendering_deprecated_body : sig
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-module Markdown_body = Content_body
-(** Request body of {!val-markdown}. *)
+module Markdown_browser_rendering_deprecated_body =
+  Content_browser_rendering_deprecated_body
+(** Request body of {!val-markdown_browser_rendering_deprecated}. *)
 
-(** Request body of {!val-pdf}. *)
-module Pdf_body : sig
+(** Request body of {!val-pdf_browser_rendering_deprecated}. *)
+module Pdf_browser_rendering_deprecated_body : sig
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** Request body of {!val-scrape}. *)
-module Scrape_body : sig
+(** Request body of {!val-scrape_browser_rendering_deprecated}. *)
+module Scrape_browser_rendering_deprecated_body : sig
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -307,7 +324,7 @@ module Scrape_result_item_results : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An item of the response of {!val-scrape}. *)
+(** An item of the response of {!val-scrape_browser_rendering_deprecated}. *)
 module Scrape_result_item : sig
   type t = {
     results : Scrape_result_item_results.t;
@@ -322,22 +339,26 @@ module Scrape_result_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-screenshot}. *)
-module Screenshot_body : sig
+(** Request body of {!val-screenshot_browser_rendering_deprecated}. *)
+module Screenshot_browser_rendering_deprecated_body : sig
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** Request body of {!val-snapshot}. *)
-module Snapshot_body : sig
+(** Request body of {!val-snapshot_browser_rendering_deprecated}. *)
+module Snapshot_browser_rendering_deprecated_body : sig
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -345,7 +366,7 @@ module Snapshot_body : sig
 end
 
 (** Data extracted from the page HTML by the requested prompt. *)
-module Snapshot_result_json : sig
+module Snapshot_browser_rendering_deprecated_result_json : sig
   type t =
     | Json of Jsont.json
     | List of Jsont.json option list
@@ -355,8 +376,9 @@ module Snapshot_result_json : sig
   (** JSON codec. *)
 end
 
-(** Type of the [attributes] member of {!Snapshot_result_scrape_item_results_item.t}. *)
-module Snapshot_result_scrape_item_results_item_attributes_item : sig
+(** Type of the [attributes] member of {!Snapshot_browser_rendering_deprecated_result_scrape_item_results_item.t}. *)
+module
+  Snapshot_browser_rendering_deprecated_result_scrape_item_results_item_attributes_item : sig
   type t = { name : string; value : string }
 
   val jsont : t Jsont.t
@@ -366,11 +388,13 @@ module Snapshot_result_scrape_item_results_item_attributes_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [results] member of {!Snapshot_result_scrape_item.t}. *)
-module Snapshot_result_scrape_item_results_item : sig
+(** Type of the [results] member of {!Snapshot_browser_rendering_deprecated_result_scrape_item.t}. *)
+module Snapshot_browser_rendering_deprecated_result_scrape_item_results_item : sig
   type t = {
     attributes :
-      Snapshot_result_scrape_item_results_item_attributes_item.t list;
+      Snapshot_browser_rendering_deprecated_result_scrape_item_results_item_attributes_item
+      .t
+      list;
     height : float option;
     html : string;
     left : float;
@@ -383,7 +407,10 @@ module Snapshot_result_scrape_item_results_item : sig
   (** JSON codec. *)
 
   val make :
-    attributes:Snapshot_result_scrape_item_results_item_attributes_item.t list ->
+    attributes:
+      Snapshot_browser_rendering_deprecated_result_scrape_item_results_item_attributes_item
+      .t
+      list ->
     ?height:float ->
     html:string ->
     left:float ->
@@ -395,10 +422,12 @@ module Snapshot_result_scrape_item_results_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [scrape] member of {!Snapshot_result.t}. *)
-module Snapshot_result_scrape_item : sig
+(** Type of the [scrape] member of {!Snapshot_browser_rendering_deprecated_result.t}. *)
+module Snapshot_browser_rendering_deprecated_result_scrape_item : sig
   type t = {
-    results : Snapshot_result_scrape_item_results_item.t list;
+    results :
+      Snapshot_browser_rendering_deprecated_result_scrape_item_results_item.t
+      list;
     selector : string;
   }
 
@@ -406,26 +435,29 @@ module Snapshot_result_scrape_item : sig
   (** JSON codec. *)
 
   val make :
-    results:Snapshot_result_scrape_item_results_item.t list ->
+    results:
+      Snapshot_browser_rendering_deprecated_result_scrape_item_results_item.t
+      list ->
     selector:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-snapshot}. *)
-module Snapshot_result : sig
+(** Response of {!val-snapshot_browser_rendering_deprecated}. *)
+module Snapshot_browser_rendering_deprecated_result : sig
   type t = {
     accessibility_tree : Serialized_ax_node.t option;
         (** Accessibility tree node *)
     content : string option;  (** HTML content. *)
-    json : Snapshot_result_json.t option;
+    json : Snapshot_browser_rendering_deprecated_result_json.t option;
         (** Data extracted from the page HTML by the requested prompt. *)
     links : string list option;  (** Links found on the page. *)
     markdown : string option;
         (** Markdown content. Prefixed with YAML frontmatter (e.g. [title]) when the page provides that metadata. *)
     pdf : string option;  (** Base64 encoded PDF. *)
-    scrape : Snapshot_result_scrape_item.t list option;
+    scrape :
+      Snapshot_browser_rendering_deprecated_result_scrape_item.t list option;
         (** Elements matched by the requested selectors. *)
     screenshot : string option;  (** Base64 encoded image. *)
   }
@@ -436,20 +468,388 @@ module Snapshot_result : sig
   val make :
     ?accessibility_tree:Serialized_ax_node.t ->
     ?content:string ->
-    ?json:Snapshot_result_json.t ->
+    ?json:Snapshot_browser_rendering_deprecated_result_json.t ->
     ?links:string list ->
     ?markdown:string ->
     ?pdf:string ->
-    ?scrape:Snapshot_result_scrape_item.t list ->
+    ?scrape:Snapshot_browser_rendering_deprecated_result_scrape_item.t list ->
     ?screenshot:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
+module Accessibility_tree_body =
+  Accessibility_tree_browser_rendering_deprecated_body
+(** Request body of {!val-accessibility_tree}. *)
+
+module Accessibility_tree_result =
+  Accessibility_tree_browser_rendering_deprecated_result
+(** Response of {!val-accessibility_tree}. *)
+
+module Content_body = Content_browser_rendering_deprecated_body
+(** Request body of {!val-content}. *)
+
+module Json_body = Json_browser_rendering_deprecated_body
+(** Request body of {!val-json}. *)
+
+module Links_body = Links_browser_rendering_deprecated_body
+(** Request body of {!val-links}. *)
+
+module Markdown_body = Content_browser_rendering_deprecated_body
+(** Request body of {!val-markdown}. *)
+
+module Pdf_body = Pdf_browser_rendering_deprecated_body
+(** Request body of {!val-pdf}. *)
+
+module Scrape_body = Scrape_browser_rendering_deprecated_body
+(** Request body of {!val-scrape}. *)
+
+module Screenshot_body = Screenshot_browser_rendering_deprecated_body
+(** Request body of {!val-screenshot}. *)
+
+module Snapshot_body = Snapshot_browser_rendering_deprecated_body
+(** Request body of {!val-snapshot}. *)
+
+module Snapshot_result = Snapshot_browser_rendering_deprecated_result
+(** Response of {!val-snapshot}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val accessibility_tree_browser_rendering_deprecated :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Accessibility_tree_browser_rendering_deprecated_body.t ->
+  unit ->
+  Accessibility_tree_browser_rendering_deprecated_result.t Cloudflare_runtime.op
+(** Get accessibility tree page.
+
+Returns the page's accessibility tree. Use [interestingOnly] to only return semantically meaningful nodes; use [root] to scope the tree to a CSS-selector-anchored subtree. Control page loading with [gotoOptions] and [waitFor*] options.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/accessibilityTree]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val content_browser_rendering_deprecated :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Content_browser_rendering_deprecated_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get HTML content.
+
+Fetches rendered HTML content from provided URL or HTML. Check available options like [gotoOptions] and [waitFor*] to control page load behaviour.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/content]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val json_browser_rendering_deprecated :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Json_browser_rendering_deprecated_body.t ->
+  unit ->
+  Jsont.json option Cloudflare_runtime.String_map.t Cloudflare_runtime.op
+(** Get json.
+
+Gets json from a webpage from a provided URL or HTML. Pass [prompt] or [schema] in the body. Control page loading with [gotoOptions] and [waitFor*] options.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/json]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val links_browser_rendering_deprecated :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Links_browser_rendering_deprecated_body.t ->
+  unit ->
+  string list Cloudflare_runtime.op
+(** Get Links.
+
+Get links from a web page.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/links]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val markdown_browser_rendering_deprecated :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Markdown_browser_rendering_deprecated_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get markdown.
+
+Gets markdown of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/markdown]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val pdf_browser_rendering_deprecated :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Pdf_browser_rendering_deprecated_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get PDF.
+
+Fetches rendered PDF from provided URL or HTML. Check available options like [gotoOptions] and [waitFor*] to control page load behaviour.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/pdf]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val scrape_browser_rendering_deprecated :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Scrape_browser_rendering_deprecated_body.t ->
+  unit ->
+  Scrape_result_item.t list Cloudflare_runtime.op
+(** Scrape elements.
+
+Get meta attributes like height, width, text and others of selected elements.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/scrape]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val screenshot_browser_rendering_deprecated :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Screenshot_browser_rendering_deprecated_body.t ->
+  unit ->
+  unit Cloudflare_runtime.op
+(** Get screenshot.
+
+Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val screenshot_browser_rendering_deprecated_jpeg :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Screenshot_browser_rendering_deprecated_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get screenshot.
+
+Asks for the response as [image/jpeg] (the request's [Accept]).
+
+Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val screenshot_browser_rendering_deprecated_png :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Screenshot_browser_rendering_deprecated_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get screenshot.
+
+Asks for the response as [image/png] (the request's [Accept]).
+
+Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val screenshot_browser_rendering_deprecated_webp :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Screenshot_browser_rendering_deprecated_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get screenshot.
+
+Asks for the response as [image/webp] (the request's [Accept]).
+
+Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val screenshot_browser_rendering_deprecated_text :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Screenshot_browser_rendering_deprecated_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get screenshot.
+
+Asks for the response as [text/plain] (the request's [Accept]).
+
+Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val snapshot_browser_rendering_deprecated :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Snapshot_browser_rendering_deprecated_body.t ->
+  unit ->
+  Snapshot_browser_rendering_deprecated_result.t Cloudflare_runtime.op
+(** Capture multiple page formats.
+
+Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/snapshot]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
 
 val accessibility_tree :
   account_id:string ->
@@ -462,9 +862,7 @@ val accessibility_tree :
 
 Returns the page's accessibility tree. Use [interestingOnly] to only return semantically meaningful nodes; use [root] to scope the tree to a CSS-selector-anchored subtree. Control page loading with [gotoOptions] and [waitFor*] options.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/accessibilityTree]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/accessibilityTree]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -485,9 +883,7 @@ val content :
 
 Fetches rendered HTML content from provided URL or HTML. Check available options like [gotoOptions] and [waitFor*] to control page load behaviour.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/content]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/content]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -508,9 +904,7 @@ val json :
 
 Gets json from a webpage from a provided URL or HTML. Pass [prompt] or [schema] in the body. Control page loading with [gotoOptions] and [waitFor*] options.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/json]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/json]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -531,9 +925,7 @@ val links :
 
 Get links from a web page.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/links]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/links]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -554,9 +946,7 @@ val markdown :
 
 Gets markdown of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/markdown]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/markdown]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -577,9 +967,7 @@ val pdf :
 
 Fetches rendered PDF from provided URL or HTML. Check available options like [gotoOptions] and [waitFor*] to control page load behaviour.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/pdf]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/pdf]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -600,9 +988,7 @@ val scrape :
 
 Get meta attributes like height, width, text and others of selected elements.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/scrape]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/scrape]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -623,9 +1009,7 @@ val screenshot :
 
 Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/screenshot]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -648,9 +1032,7 @@ Asks for the response as [image/jpeg] (the request's [Accept]).
 
 Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/screenshot]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -673,9 +1055,7 @@ Asks for the response as [image/png] (the request's [Accept]).
 
 Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/screenshot]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -698,9 +1078,7 @@ Asks for the response as [image/webp] (the request's [Accept]).
 
 Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/screenshot]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -723,9 +1101,7 @@ Asks for the response as [text/plain] (the request's [Accept]).
 
 Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/screenshot]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -746,9 +1122,7 @@ val snapshot :
 
 Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/snapshot]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/snapshot]
 
 {b Plans:} business, enterprise, free, pro.
 

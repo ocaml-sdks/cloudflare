@@ -726,6 +726,8 @@ Creates a rollout to update the application's configuration across instances wit
 
 {b Request:} [POST /accounts/{account_id}/containers/applications/{application_id}/rollouts]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Containers Write.
+
 @param account_id Account identifier.
 
 @param application_id An Application ID represents an identifier of an application. *)

@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** An item of the response of {!val-list}. *)
+(** An item of the response of {!val-list_media_alias}. *)
 module Output : sig
   type t = {
     enabled : bool option;
@@ -38,7 +38,7 @@ Example: [rtmp://a.rtmp.youtube.com/live2]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-create}. *)
+(** Request body of {!val-create_media_alias}. *)
 module Create_output_request : sig
   type t = {
     enabled : bool option;
@@ -62,7 +62,7 @@ Example: [rtmp://a.rtmp.youtube.com/live2]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
+(** Request body of {!val-update_media_alias}. *)
 module Update_output_request : sig
   type t = {
     enabled : bool;
@@ -83,6 +83,80 @@ end
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val list_media_alias :
+  account_id:string ->
+  live_input_identifier:string ->
+  unit ->
+  Output.t list Cloudflare_runtime.op
+(** List all outputs associated with a specified live input.
+
+Retrieves all outputs associated with a specified live input.
+
+{b Request:} [GET /accounts/{account_id}/media/live_inputs/{live_input_identifier}/outputs]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, Stream Write, Stream Read.
+
+@param account_id Identifier.
+
+@param live_input_identifier A unique identifier for a live input. *)
+
+val create_media_alias :
+  account_id:string ->
+  live_input_identifier:string ->
+  body:Create_output_request.t ->
+  unit ->
+  Output.t Cloudflare_runtime.op
+(** Create a new output, connected to a live input.
+
+Creates a new output that can be used to simulcast or restream live video to other RTMP or SRT destinations. Outputs are always linked to a specific live input — one live input can have many outputs.
+
+{b Request:} [POST /accounts/{account_id}/media/live_inputs/{live_input_identifier}/outputs]
+
+@param account_id Identifier.
+
+@param live_input_identifier A unique identifier for a live input. *)
+
+val update_media_alias :
+  account_id:string ->
+  live_input_identifier:string ->
+  output_identifier:string ->
+  body:Update_output_request.t ->
+  unit ->
+  Output.t Cloudflare_runtime.op
+(** Update an output.
+
+Updates the state of an output.
+
+{b Request:} [PUT /accounts/{account_id}/media/live_inputs/{live_input_identifier}/outputs/{output_identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id Identifier.
+
+@param live_input_identifier A unique identifier for a live input.
+
+@param output_identifier A unique identifier for the output. *)
+
+val delete_media_alias :
+  account_id:string ->
+  live_input_identifier:string ->
+  output_identifier:string ->
+  unit ->
+  Jsont.json Cloudflare_runtime.op
+(** Delete an output.
+
+Deletes an output and removes it from the associated live input.
+
+{b Request:} [DELETE /accounts/{account_id}/media/live_inputs/{live_input_identifier}/outputs/{output_identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id Identifier.
+
+@param live_input_identifier A unique identifier for a live input.
+
+@param output_identifier A unique identifier for the output. *)
 
 val list :
   account_id:string ->

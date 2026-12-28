@@ -518,7 +518,7 @@ Retrieves the distribution of layer 7 attacks by HTTP method.
 
 {b Request:} [GET /radar/attacks/layer7/summary/http_method]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -568,7 +568,7 @@ Retrieves the distribution of layer 7 attacks by HTTP version.
 
 {b Request:} [GET /radar/attacks/layer7/summary/http_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -618,7 +618,7 @@ Retrieves the distribution of layer 7 attacks by targeted industry.
 
 {b Request:} [GET /radar/attacks/layer7/summary/industry]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -670,7 +670,7 @@ Retrieves the distribution of layer 7 attacks by IP version.
 
 {b Request:} [GET /radar/attacks/layer7/summary/ip_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -720,7 +720,7 @@ Retrieves the distribution of layer 7 attacks by managed rules.
 
 {b Request:} [GET /radar/attacks/layer7/summary/managed_rules]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -773,7 +773,7 @@ Retrieves the distribution of layer 7 attacks by mitigation product.
 
 {b Request:} [GET /radar/attacks/layer7/summary/mitigation_product]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -825,7 +825,7 @@ Retrieves the distribution of layer 7 attacks by targeted vertical.
 
 {b Request:} [GET /radar/attacks/layer7/summary/vertical]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

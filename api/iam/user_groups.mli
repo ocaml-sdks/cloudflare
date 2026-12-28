@@ -195,7 +195,7 @@ module User_group : sig
     created_on : Ptime.t option;
         (** Timestamp for the creation of the user group
 
-Example: [2024-03-01T12:21:02Z]. *)
+Example: [2024-03-01T12:21:02.0000Z]. *)
     id : string;
         (** Identifier of the user group.
 
@@ -203,7 +203,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     modified_on : Ptime.t option;
         (** Last time the user group was modified.
 
-Example: [2024-03-01T12:21:02Z]. *)
+Example: [2024-03-01T12:21:02.0000Z]. *)
     name : string;
         (** Name of the user group.
 

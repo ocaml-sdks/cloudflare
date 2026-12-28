@@ -316,8 +316,8 @@ module Create_body_retry_backoff : sig
   (** JSON codec. *)
 end
 
-(** The naming scheme of the Secrets Store secrets this gateway reads. [id]: names start with the gateway's [id] and [_], for example [my-gateway_openai_default]. [internal_id]: names start with [cf-aig-], the gateway's internal ID and [-], for example [cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default], and a custom provider's keys are named by its [id]. Set on create only. Without it, a new gateway gets the account's default. [internal_id] is not available to every account yet. *)
-module Create_body_secret_name_format : sig
+(** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. [id]: names start with the gateway's [id] and [_], for example [my-gateway_openai_default]. [internal_id]: names start with [cf-aig-], the gateway's internal ID and [-], for example [cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default], and a custom provider's keys are named by its [id]. An account that created gateways before [internal_id] existed keeps [id]; a new account can start on [internal_id]. *)
+module Create_result_secret_name_format : sig
   type t =
     | Id
     | Internal_id
@@ -535,8 +535,8 @@ Example: [my-gateway]. *)
         (** Delay between retry attempts in milliseconds (0-60000) *)
     retry_max_attempts : int option;
         (** Maximum number of retry attempts for failed requests (1-5) *)
-    secret_name_format : Create_body_secret_name_format.t;
-        (** The naming scheme of the Secrets Store secrets this gateway reads. [id]: names start with the gateway's [id] and [_], for example [my-gateway_openai_default]. [internal_id]: names start with [cf-aig-], the gateway's internal ID and [-], for example [cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default], and a custom provider's keys are named by its [id]. Set on create only. Without it, a new gateway gets the account's default. [internal_id] is not available to every account yet. *)
+    secret_name_format : Create_result_secret_name_format.t;
+        (** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. [id]: names start with the gateway's [id] and [_], for example [my-gateway_openai_default]. [internal_id]: names start with [cf-aig-], the gateway's internal ID and [-], for example [cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default], and a custom provider's keys are named by its [id]. An account that created gateways before [internal_id] existed keeps [id]; a new account can start on [internal_id]. *)
     secret_name_prefix : string option;
         (** What every Secrets Store secret name this gateway reads starts with: [<id>_] on [secret_name_format] [id], [cf-aig-<internal_id>-] on [internal_id]. The rest of a name also depends on [secret_name_format]. *)
     spend_limits : Create_body_spend_limits.t option;
@@ -579,7 +579,7 @@ Example: [my-gateway]. *)
     ?retry_backoff:Create_body_retry_backoff.t ->
     ?retry_delay:int ->
     ?retry_max_attempts:int ->
-    secret_name_format:Create_body_secret_name_format.t ->
+    secret_name_format:Create_result_secret_name_format.t ->
     ?secret_name_prefix:string ->
     ?spend_limits:Create_body_spend_limits.t ->
     ?store_id:string ->
@@ -638,8 +638,6 @@ Example: [my-gateway]. *)
         (** Maximum number of retry attempts for failed requests (1-5)
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retry_max_attempts = Some None }]. *)
-    secret_name_format : Create_body_secret_name_format.t option;
-        (** The naming scheme of the Secrets Store secrets this gateway reads. [id]: names start with the gateway's [id] and [_], for example [my-gateway_openai_default]. [internal_id]: names start with [cf-aig-], the gateway's internal ID and [-], for example [cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default], and a custom provider's keys are named by its [id]. Set on create only. Without it, a new gateway gets the account's default. [internal_id] is not available to every account yet. *)
     spend_limits : Create_body_spend_limits.t option option;
         (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with spend_limits = Some None }]. *)
     store_id : string option option;
@@ -678,7 +676,6 @@ Example: [my-gateway]. *)
     ?retry_backoff:Create_body_retry_backoff.t ->
     ?retry_delay:int ->
     ?retry_max_attempts:int ->
-    ?secret_name_format:Create_body_secret_name_format.t ->
     ?spend_limits:Create_body_spend_limits.t ->
     ?store_id:string ->
     ?stripe:Create_body_stripe.t ->
@@ -731,8 +728,8 @@ Example: [my-gateway]. *)
         (** Delay between retry attempts in milliseconds (0-60000) *)
     retry_max_attempts : int option;
         (** Maximum number of retry attempts for failed requests (1-5) *)
-    secret_name_format : Create_body_secret_name_format.t;
-        (** The naming scheme of the Secrets Store secrets this gateway reads. [id]: names start with the gateway's [id] and [_], for example [my-gateway_openai_default]. [internal_id]: names start with [cf-aig-], the gateway's internal ID and [-], for example [cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default], and a custom provider's keys are named by its [id]. Set on create only. Without it, a new gateway gets the account's default. [internal_id] is not available to every account yet. *)
+    secret_name_format : Create_result_secret_name_format.t;
+        (** The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. [id]: names start with the gateway's [id] and [_], for example [my-gateway_openai_default]. [internal_id]: names start with [cf-aig-], the gateway's internal ID and [-], for example [cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default], and a custom provider's keys are named by its [id]. An account that created gateways before [internal_id] existed keeps [id]; a new account can start on [internal_id]. *)
     secret_name_prefix : string option;
         (** What every Secrets Store secret name this gateway reads starts with: [<id>_] on [secret_name_format] [id], [cf-aig-<internal_id>-] on [internal_id]. The rest of a name also depends on [secret_name_format]. *)
     spend_limits : Create_body_spend_limits.t option;
@@ -775,7 +772,7 @@ Example: [my-gateway]. *)
     ?retry_backoff:Create_body_retry_backoff.t ->
     ?retry_delay:int ->
     ?retry_max_attempts:int ->
-    secret_name_format:Create_body_secret_name_format.t ->
+    secret_name_format:Create_result_secret_name_format.t ->
     ?secret_name_prefix:string ->
     ?spend_limits:Create_body_spend_limits.t ->
     ?store_id:string ->

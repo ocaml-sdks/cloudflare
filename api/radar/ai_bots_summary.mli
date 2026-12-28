@@ -262,7 +262,7 @@ Retrieves the distribution of traffic by AI user agent.
 
 {b Request:} [GET /radar/ai/bots/summary/user_agent]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

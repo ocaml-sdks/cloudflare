@@ -118,7 +118,7 @@ module Account : sig
     created_on : Ptime.t option;
         (** Timestamp for the creation of the account
 
-Example: [2014-03-01T12:21:02Z]. *)
+Example: [2014-03-01T12:21:02.0000Z]. *)
     id : string;
         (** Identifier
 
@@ -215,7 +215,7 @@ module Components_schemas_account : sig
     created_on : Ptime.t option;
         (** Timestamp for the creation of the account
 
-Example: [2014-03-01T12:21:02Z]. *)
+Example: [2014-03-01T12:21:02.0000Z]. *)
     id : string;
         (** Identifier
 

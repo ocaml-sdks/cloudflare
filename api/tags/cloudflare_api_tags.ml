@@ -6,5 +6,6 @@
 module Account_resources = Account_resources
 module Keys = Keys
 module Resources = Resources
+module Suggestions = Suggestions
 module Summary = Summary
 module Values = Values

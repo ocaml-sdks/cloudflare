@@ -111,6 +111,7 @@ end
 
 module Event_source = struct
   type case =
+    | Browser_run
     | Images
     | Kv
     | R2
@@ -130,6 +131,7 @@ module Event_source = struct
         (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
          let known =
            [
+             "browserRun";
              "images";
              "kv";
              "r2";
@@ -148,6 +150,12 @@ module Event_source = struct
            | Jsont.Repr.Rec l ->
                object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
            | _ -> t
+         in
+         let case_Browser_run =
+           Jsont.Object.Case.map (Stdlib.Option.Some "browserRun")
+             (Jsont.Object.map ~kind:"browserRun" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Browser_run)
          in
          let case_Images =
            Jsont.Object.Case.map (Stdlib.Option.Some "images")
@@ -212,6 +220,7 @@ module Event_source = struct
               ~tag_compare
               ~enc:(fun (r : t) -> r.type_)
               ~enc_case:(function
+                | Browser_run -> Jsont.Object.Case.value case_Browser_run ()
                 | Images -> Jsont.Object.Case.value case_Images ()
                 | Kv -> Jsont.Object.Case.value case_Kv ()
                 | R2 -> Jsont.Object.Case.value case_R2 ()
@@ -230,6 +239,7 @@ module Event_source = struct
                       (Cloudflare_runtime.Tagged.encode_other tagged j))
               Jsont.Object.Case.
                 [
+                  make case_Browser_run;
                   make case_Images;
                   make case_Kv;
                   make case_R2;

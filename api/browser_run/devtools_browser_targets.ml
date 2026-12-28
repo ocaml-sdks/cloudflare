@@ -2,13 +2,14 @@
 
 [@@@warning "-30"]
 
-module Activate_response = struct
+module Activate_browser_rendering_deprecated_response = struct
   type t = { message : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Activate_response" (fun message -> { message })
+        (Jsont.Object.map ~kind:"Activate_browser_rendering_deprecated_response"
+           (fun message -> { message })
         |> Jsont.Object.mem "message"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.message)
@@ -17,13 +18,14 @@ module Activate_response = struct
   let make ~message () = { message }
 end
 
-module Close_response = struct
+module Close_browser_rendering_deprecated_response = struct
   type t = { message : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Close_response" (fun message -> { message })
+        (Jsont.Object.map ~kind:"Close_browser_rendering_deprecated_response"
+           (fun message -> { message })
         |> Jsont.Object.mem "message"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.message)
@@ -98,7 +100,7 @@ module List_response_item = struct
     }
 end
 
-module Get_response = struct
+module Get_browser_rendering_deprecated_response = struct
   type t = {
     description : string option;
     devtools_frontend_url : string option;
@@ -112,7 +114,7 @@ module Get_response = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Get_response"
+        (Jsont.Object.map ~kind:"Get_browser_rendering_deprecated_response"
            (fun
              description
              devtools_frontend_url
@@ -164,9 +166,16 @@ module Get_response = struct
     }
 end
 
-module Create_response = Get_response
+module Create_browser_rendering_deprecated_response =
+  Get_browser_rendering_deprecated_response
 
-let activate ~account_id ~session_id ~target_id () =
+module Activate_response = Activate_browser_rendering_deprecated_response
+module Close_response = Close_browser_rendering_deprecated_response
+module Get_response = Get_browser_rendering_deprecated_response
+module Create_response = Get_browser_rendering_deprecated_response
+
+let activate_browser_rendering_deprecated ~account_id ~session_id ~target_id ()
+    =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -178,9 +187,12 @@ let activate ~account_id ~session_id ~target_id () =
            "/json/activate/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id target_id);
          ])
-    ~response:(Cloudflare_runtime.Json Activate_response.jsont) ()
+    ~response:
+      (Cloudflare_runtime.Json
+         Activate_browser_rendering_deprecated_response.jsont)
+    ()
 
-let close ~account_id ~session_id ~target_id () =
+let close_browser_rendering_deprecated ~account_id ~session_id ~target_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -192,9 +204,12 @@ let close ~account_id ~session_id ~target_id () =
            "/json/close/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id target_id);
          ])
-    ~response:(Cloudflare_runtime.Json Close_response.jsont) ()
+    ~response:
+      (Cloudflare_runtime.Json Close_browser_rendering_deprecated_response.jsont)
+    ()
 
-let list ~account_id ~session_id ?live_view_url_expires_in_ms () =
+let list_browser_rendering_deprecated ~account_id ~session_id
+    ?live_view_url_expires_in_ms () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -214,7 +229,7 @@ let list ~account_id ~session_id ?live_view_url_expires_in_ms () =
     ~response:(Cloudflare_runtime.Json (Jsont.list List_response_item.jsont))
     ()
 
-let get ~account_id ~session_id ~target_id () =
+let get_browser_rendering_deprecated ~account_id ~session_id ~target_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -222,6 +237,93 @@ let get ~account_id ~session_id ~target_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/browser-rendering/devtools/browser/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+           "/json/list/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id target_id);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json Get_browser_rendering_deprecated_response.jsont)
+    ()
+
+let create_browser_rendering_deprecated ~account_id ~session_id ?url
+    ?live_view_url_expires_in_ms () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/devtools/browser/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+           "/json/new";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "url" Stdlib.Fun.id url;
+           Cloudflare_runtime.Query.opt "liveViewUrlExpiresInMs"
+             Cloudflare_runtime.Query.float live_view_url_expires_in_ms;
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         Create_browser_rendering_deprecated_response.jsont) ()
+
+let activate ~account_id ~session_id ~target_id () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/devtools/browser/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+           "/json/activate/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id target_id);
+         ])
+    ~response:(Cloudflare_runtime.Json Activate_response.jsont) ()
+
+let close ~account_id ~session_id ~target_id () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/devtools/browser/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+           "/json/close/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id target_id);
+         ])
+    ~response:(Cloudflare_runtime.Json Close_response.jsont) ()
+
+let list ~account_id ~session_id ?live_view_url_expires_in_ms () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/devtools/browser/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+           "/json/list";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "liveViewUrlExpiresInMs"
+             Cloudflare_runtime.Query.float live_view_url_expires_in_ms;
+         ])
+    ~response:(Cloudflare_runtime.Json (Jsont.list List_response_item.jsont))
+    ()
+
+let get ~account_id ~session_id ~target_id () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/devtools/browser/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
            "/json/list/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id target_id);
@@ -235,7 +337,7 @@ let create ~account_id ~session_id ?url ?live_view_url_expires_in_ms () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/devtools/browser/";
+           "/browser-run/devtools/browser/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
            "/json/new";
          ])

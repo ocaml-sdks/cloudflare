@@ -1315,7 +1315,7 @@ Example: [CWE-502]. *)
     modified : string option;
         (** When MITRE last changed it, [YYYY-MM-DD].
 
-Example: [2025-04-03T00:00:00Z]. *)
+Example: [2025-04-03]. *)
     name : string option;
         (** MITRE's name; left out for IDs its catalog doesn't list.
 
@@ -1336,7 +1336,7 @@ Example: [Deserialization of Untrusted Data]. *)
     submitted : string option;
         (** When MITRE added it, [YYYY-MM-DD].
 
-Example: [2006-07-19T00:00:00Z]. *)
+Example: [2006-07-19]. *)
     taxonomy_mappings :
       Get_result_cve_weaknesses_item_taxonomy_mappings_item.t list option;
         (** Entries in other taxonomies it maps to. *)
@@ -1506,7 +1506,7 @@ Retrieves CVEs, newest first by default, from the CVE List and NVD, with CISA KE
 
 {b Request:} [GET /radar/cves]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1564,7 +1564,7 @@ Retrieves the distribution of CVEs published in the date range by the specified 
 
 {b Request:} [GET /radar/cves/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1614,7 +1614,7 @@ Retrieves the number of CVEs published over time, by publication date (UTC). Cou
 
 {b Request:} [GET /radar/cves/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1663,7 +1663,7 @@ Retrieves the distribution of CVEs published over time by the specified dimensio
 
 {b Request:} [GET /radar/cves/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1706,7 +1706,7 @@ Retrieves a CVE from the CVE List and NVD, with its CVSS scores, CWE weaknesses 
 
 {b Request:} [GET /radar/cves/{cve_id}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

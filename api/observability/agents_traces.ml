@@ -4,6 +4,7 @@
 
 module Agent_trace_summary = struct
   type t = {
+    cached_input_tokens : float option;
     error_count : int;
     errors : string list option;
     input_tokens : float option;
@@ -33,6 +34,7 @@ module Agent_trace_summary = struct
       (lazy
         (Jsont.Object.map ~kind:"Agent_trace_summary"
            (fun
+             cached_input_tokens
              error_count
              errors
              input_tokens
@@ -57,6 +59,7 @@ module Agent_trace_summary = struct
              last_activity_ms
            ->
              {
+               cached_input_tokens;
                error_count;
                errors;
                input_tokens;
@@ -80,6 +83,9 @@ module Agent_trace_summary = struct
                conversation_ids;
                last_activity_ms;
              })
+        |> Jsont.Object.mem "cachedInputTokens" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cached_input_tokens)
         |> Jsont.Object.mem "errorCount"
              (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
              ~enc:(fun (r : t) -> r.error_count)
@@ -151,12 +157,13 @@ module Agent_trace_summary = struct
              ~enc:(fun (r : t) -> r.last_activity_ms)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~error_count ?errors ?input_tokens ~llm_call_count ~llm_error_count
-      ~models ?output_tokens ~providers ~root_span_name ~root_transaction_name
-      ~services ~spans ~tool_call_count ~tool_error_count ?total_tokens
-      ~trace_duration_ms ~trace_end_ms ~trace_id ~trace_start_ms ~agents
-      ~conversation_ids ~last_activity_ms () =
+  let make ?cached_input_tokens ~error_count ?errors ?input_tokens
+      ~llm_call_count ~llm_error_count ~models ?output_tokens ~providers
+      ~root_span_name ~root_transaction_name ~services ~spans ~tool_call_count
+      ~tool_error_count ?total_tokens ~trace_duration_ms ~trace_end_ms ~trace_id
+      ~trace_start_ms ~agents ~conversation_ids ~last_activity_ms () =
     {
+      cached_input_tokens;
       error_count;
       errors;
       input_tokens;
@@ -1120,20 +1127,23 @@ module Telemetry_event = struct
     { containers; metadata; workers; dataset; links; source; timestamp }
 end
 
-let list ~account_id ?service ?agent ?from ?to_ ?per_page ?cursor () =
+let list ~account_id ?service ?agent ?conversation_id ?from ?to_ ?per_page
+    ?cursor () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/workers/observability/agents/traces";
+           "/observability/agents/traces";
          ])
     ~query:
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "service" Stdlib.Fun.id service;
            Cloudflare_runtime.Query.opt "agent" Stdlib.Fun.id agent;
+           Cloudflare_runtime.Query.opt "conversation_id" Stdlib.Fun.id
+             conversation_id;
            Cloudflare_runtime.Query.opt "from" Stdlib.string_of_int from;
            Cloudflare_runtime.Query.opt "to" Stdlib.string_of_int to_;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
@@ -1158,7 +1168,7 @@ let get ~account_id ~trace_id ?from ?to_ () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/workers/observability/agents/traces/";
+           "/observability/agents/traces/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id trace_id);
          ])
     ~query:
@@ -1179,7 +1189,7 @@ let events ~account_id ~trace_id ?from ?to_ ?per_page ?cursor () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/workers/observability/agents/traces/";
+           "/observability/agents/traces/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id trace_id);
            "/events";
          ])

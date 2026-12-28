@@ -73,4 +73,6 @@ Idempotently starts or observes preparation of the runtime artifacts required to
 
 {b Request:} [POST /accounts/{account_id}/containers/image-preparations]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Containers Write.
+
 @param account_id Account identifier. *)

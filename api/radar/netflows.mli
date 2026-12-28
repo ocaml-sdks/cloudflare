@@ -516,7 +516,7 @@ Retrieves the distribution of network traffic (NetFlows) by HTTP vs other protoc
 
 {b Request:} [GET /radar/netflows/summary]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -562,7 +562,7 @@ Retrieves the distribution of network traffic (NetFlows) by the specified dimens
 
 {b Request:} [GET /radar/netflows/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -614,7 +614,7 @@ Retrieves network traffic (NetFlows) over time.
 
 {b Request:} [GET /radar/netflows/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -668,7 +668,7 @@ Retrieves the distribution of NetFlows traffic, grouped by the specified dimensi
 
 {b Request:} [GET /radar/netflows/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

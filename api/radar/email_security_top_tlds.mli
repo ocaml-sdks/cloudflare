@@ -327,7 +327,7 @@ Retrieves the top TLDs by number of email messages.
 
 {b Request:} [GET /radar/email/security/top/tlds]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
