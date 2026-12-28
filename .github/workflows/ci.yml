@@ -20,7 +20,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
@@ -28,7 +28,7 @@ jobs:
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#d46cc048e2d8cc9460f99e288507e29528568437
           done
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#2806547e71092804a78b968ef85d6471c20051b9
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/graphql-gen.git#2806547e71092804a78b968ef85d6471c20051b9
       - run: >
           opam install --deps-only --with-test ./cloudflare-api.opam
           ./cloudflare-api-lwt.opam ./cloudflare-api-eio.opam
@@ -98,7 +98,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
@@ -106,7 +106,7 @@ jobs:
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#d46cc048e2d8cc9460f99e288507e29528568437
           done
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#2806547e71092804a78b968ef85d6471c20051b9
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/graphql-gen.git#2806547e71092804a78b968ef85d6471c20051b9
       - run: >
           opam install ./cloudflare-api.opam ./cloudflare-api-lwt.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
@@ -130,7 +130,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
@@ -138,7 +138,7 @@ jobs:
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#d46cc048e2d8cc9460f99e288507e29528568437
           done
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#2806547e71092804a78b968ef85d6471c20051b9
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/graphql-gen.git#2806547e71092804a78b968ef85d6471c20051b9
       - run: >
           opam install --deps-only ./cloudflare-api.opam ./cloudflare-api-lwt.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
@@ -164,7 +164,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
@@ -172,7 +172,7 @@ jobs:
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#d46cc048e2d8cc9460f99e288507e29528568437
           done
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#2806547e71092804a78b968ef85d6471c20051b9
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/graphql-gen.git#2806547e71092804a78b968ef85d6471c20051b9
       # All the packages' dependencies (dune build @install builds them
       # all).
       - run: opam install --deps-only ./*.opam
