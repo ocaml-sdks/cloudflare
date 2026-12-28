@@ -199,7 +199,7 @@ Example: [CAPEC-586]. *)
     modified : string option;
         (** When MITRE last changed it, [YYYY-MM-DD].
 
-Example: [2025-04-03T00:00:00Z]. *)
+Example: [2025-04-03]. *)
     name : string;  (** MITRE's name.
 
 Example: [Object Injection]. *)
@@ -219,7 +219,7 @@ Example: [Object Injection]. *)
     submitted : string option;
         (** When MITRE added it, [YYYY-MM-DD].
 
-Example: [2006-07-19T00:00:00Z]. *)
+Example: [2006-07-19]. *)
     taxonomy_mappings : Get_result_capec_taxonomy_mappings_item.t list option;
         (** Entries in other taxonomies it maps to. *)
   }
@@ -300,7 +300,7 @@ Retrieves everything MITRE's CAPEC catalog says about an attack pattern, synced 
 
 {b Request:} [GET /radar/cves/capecs/{capec_id}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

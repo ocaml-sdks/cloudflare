@@ -158,7 +158,7 @@ Retrieves domain rank details. Cloudflare provides an ordered rank for the top 1
 
 {b Request:} [GET /radar/ranking/domain/{domain}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

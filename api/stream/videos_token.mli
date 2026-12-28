@@ -83,7 +83,7 @@ module Signed_token_request_flags : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-create}. *)
+(** Request body of {!val-create_media_alias}. *)
 module Signed_token_request : sig
   type t = {
     access_rules : Access_rules.t list option;
@@ -120,8 +120,8 @@ Example: [ab0d4ef71g4425f8dcba9041231813000]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
-module Create_result : sig
+(** Response of {!val-create_media_alias}. *)
+module Create_media_alias_result : sig
   type t = {
     token : string option;
         (** The signed token used with the signed URLs feature. *)
@@ -134,9 +134,28 @@ module Create_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
+module Create_result = Create_media_alias_result
+(** Response of {!val-create}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val create_media_alias :
+  account_id:string ->
+  identifier:string ->
+  body:Signed_token_request.t ->
+  unit ->
+  Create_media_alias_result.t Cloudflare_runtime.op
+(** Create signed URL tokens for videos.
+
+Creates a signed URL token for a video. If a body is not provided in the request, a token is created with default values.
+
+{b Request:} [POST /accounts/{account_id}/media/{identifier}/token]
+
+@param account_id The account identifier tag.
+
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
 
 val create :
   account_id:string ->

@@ -538,7 +538,7 @@ Retrieves the distribution of layer 3 attacks by bitrate.
 
 {b Request:} [GET /radar/attacks/layer3/summary/bitrate]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -583,7 +583,7 @@ Retrieves the distribution of layer 3 attacks by duration.
 
 {b Request:} [GET /radar/attacks/layer3/summary/duration]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -629,7 +629,7 @@ Retrieves the distribution of layer 3 attacks by targeted industry.
 
 {b Request:} [GET /radar/attacks/layer3/summary/industry]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -675,7 +675,7 @@ Retrieves the distribution of layer 3 attacks by IP version.
 
 {b Request:} [GET /radar/attacks/layer3/summary/ip_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -717,7 +717,7 @@ Retrieves the distribution of layer 3 attacks by protocol.
 
 {b Request:} [GET /radar/attacks/layer3/summary/protocol]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -761,7 +761,7 @@ Retrieves the distribution of layer 3 attacks by vector.
 
 {b Request:} [GET /radar/attacks/layer3/summary/vector]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -809,7 +809,7 @@ Retrieves the distribution of layer 3 attacks by targeted vertical.
 
 {b Request:} [GET /radar/attacks/layer3/summary/vertical]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

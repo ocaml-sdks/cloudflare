@@ -245,7 +245,7 @@ module List_response_tags_item : sig
 
 Example: [8]. *)
     created_at : string option;
-    date_of_discovery : string option;  (** Example: [2024-01-15T00:00:00Z]. *)
+    date_of_discovery : string option;  (** Example: [2024-01-15]. *)
     description : string option;
     external_reference_links : string list option;
     external_references :

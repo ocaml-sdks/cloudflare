@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [keyType] member of {!Query_parameters_calculations_item_1.t}. *)
-module Query_parameters_group_bys_item_type : sig
+module Query_parameters_calculations_item_1_key_type : sig
   type t =
     | String
     | Number
@@ -44,7 +44,7 @@ module Query_parameters_calculations_item_1 : sig
   type t = {
     alias : string option;
     key : string option;
-    key_type : Query_parameters_group_bys_item_type.t option;
+    key_type : Query_parameters_calculations_item_1_key_type.t option;
     operator : Query_parameters_calculations_item_1_operator.t;
   }
 
@@ -54,7 +54,7 @@ module Query_parameters_calculations_item_1 : sig
   val make :
     ?alias:string ->
     ?key:string ->
-    ?key_type:Query_parameters_group_bys_item_type.t ->
+    ?key_type:Query_parameters_calculations_item_1_key_type.t ->
     operator:Query_parameters_calculations_item_1_operator.t ->
     unit ->
     t
@@ -117,7 +117,7 @@ module Query_parameters_calculations_item_2 : sig
   type t = {
     alias : string option;
     key : string;
-    key_type : Query_parameters_group_bys_item_type.t option;
+    key_type : Query_parameters_calculations_item_1_key_type.t option;
     operator : Query_parameters_calculations_item_2_operator.t;
   }
 
@@ -127,7 +127,7 @@ module Query_parameters_calculations_item_2 : sig
   val make :
     ?alias:string ->
     key:string ->
-    ?key_type:Query_parameters_group_bys_item_type.t ->
+    ?key_type:Query_parameters_calculations_item_1_key_type.t ->
     operator:Query_parameters_calculations_item_2_operator.t ->
     unit ->
     t
@@ -322,9 +322,32 @@ and Filter_node : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Data type of the group-by field. *)
+module Query_parameters_group_bys_item_type : sig
+  type t =
+    | String
+    | Number
+    | Boolean
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [groupBys] member of {!Query_parameters.t}. *)
 module Query_parameters_group_bys_item : sig
-  type t = { type_ : Query_parameters_group_bys_item_type.t; value : string }
+  type t = {
+    type_ : Query_parameters_group_bys_item_type.t;
+        (** Data type of the group-by field. *)
+    value : string;
+        (** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with [value], not [key] as filters, calculations and havings do. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)

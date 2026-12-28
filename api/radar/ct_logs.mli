@@ -332,7 +332,7 @@ Retrieves a list of certificate logs.
 
 {b Request:} [GET /radar/ct/logs]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -353,7 +353,7 @@ Retrieves the requested certificate log information.
 
 {b Request:} [GET /radar/ct/logs/{log_slug}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

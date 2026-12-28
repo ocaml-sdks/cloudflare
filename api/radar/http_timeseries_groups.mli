@@ -731,7 +731,7 @@ Retrieves the distribution of HTTP requests classified as automated or human ove
 
 {b Request:} [GET /radar/http/timeseries_groups/bot_class]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -799,7 +799,7 @@ Retrieves the distribution of HTTP requests by user agent over time.
 
 {b Request:} [GET /radar/http/timeseries_groups/browser]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -870,7 +870,7 @@ Retrieves the distribution of HTTP requests by user agent family over time.
 
 {b Request:} [GET /radar/http/timeseries_groups/browser_family]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -938,7 +938,7 @@ Retrieves the distribution of HTTP requests by device type over time.
 
 {b Request:} [GET /radar/http/timeseries_groups/device_type]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1004,7 +1004,7 @@ Retrieves the distribution of HTTP requests by HTTP protocol (HTTP vs. HTTPS) ov
 
 {b Request:} [GET /radar/http/timeseries_groups/http_protocol]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1070,7 +1070,7 @@ Retrieves the distribution of HTTP requests by HTTP version over time.
 
 {b Request:} [GET /radar/http/timeseries_groups/http_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1136,7 +1136,7 @@ Retrieves the distribution of HTTP requests by IP version over time.
 
 {b Request:} [GET /radar/http/timeseries_groups/ip_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1202,7 +1202,7 @@ Retrieves the distribution of HTTP requests by operating system over time.
 
 {b Request:} [GET /radar/http/timeseries_groups/os]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1269,7 +1269,7 @@ Retrieves the distribution of HTTP requests by post-quantum support over time.
 
 {b Request:} [GET /radar/http/timeseries_groups/post_quantum]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1337,7 +1337,7 @@ Retrieves the distribution of HTTP requests by TLS version over time.
 
 {b Request:} [GET /radar/http/timeseries_groups/tls_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

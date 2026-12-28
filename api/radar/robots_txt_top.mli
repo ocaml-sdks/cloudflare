@@ -277,7 +277,7 @@ Retrieves the top domain categories by the number of robots.txt files parsed.
 
 {b Request:} [GET /radar/robots_txt/top/domain_categories]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

@@ -197,7 +197,7 @@ module Create_result_auth_config_summary_registration_info : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
+(** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. *)
 module Create_result_auth_config_summary : sig
   type t = {
     auth_mode : Create_result_auth_config_summary_auth_mode.t option;
@@ -332,17 +332,55 @@ Example: [my-custom-alias]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. *)
+module Create_body_xaa_mode : sig
+  type t =
+    | Automatic
+    | Allow_unadvertised
+    | Off
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Whether the authorization server advertises Cross App Access (XAA) support. *)
+module Create_result_xaa_support : sig
+  type t =
+    | Unknown
+    | Advertised
+    | Not_advertised
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     auth_config_summary : Create_result_auth_config_summary.t option;
-        (** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
+        (** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. *)
     auth_type : Create_body_auth_type.t;
         (** Authentication method used to connect to the upstream MCP server.
 
 Example: [unauthenticated]. *)
     authentication_status : Create_result_authentication_status.t option;
         (** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. *)
+    automatic_xaa_enabled : bool option;
+        (** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. *)
     created_at : Ptime.t option;
     created_by : string option;
     description : string option;
@@ -385,6 +423,12 @@ Example: [ready]. *)
         (** Server-wide prompt capability overrides. *)
     updated_tools : Create_body_updated_tools_item.t list option;
         (** Server-wide tool capability overrides. *)
+    xaa_last_checked_at : Ptime.t option;
+        (** Time of the last successful XAA discovery for this registration. *)
+    xaa_mode : Create_body_xaa_mode.t option;
+        (** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. *)
+    xaa_support : Create_result_xaa_support.t option;
+        (** Whether the authorization server advertises Cross App Access (XAA) support. *)
   }
 
   val jsont : t Jsont.t
@@ -394,6 +438,7 @@ Example: [ready]. *)
     ?auth_config_summary:Create_result_auth_config_summary.t ->
     auth_type:Create_body_auth_type.t ->
     ?authentication_status:Create_result_authentication_status.t ->
+    ?automatic_xaa_enabled:bool ->
     ?created_at:Ptime.t ->
     ?created_by:string ->
     ?description:string ->
@@ -414,6 +459,9 @@ Example: [ready]. *)
     ?tools:Jsont.json list ->
     ?updated_prompts:Create_body_updated_tools_item.t list ->
     ?updated_tools:Create_body_updated_tools_item.t list ->
+    ?xaa_last_checked_at:Ptime.t ->
+    ?xaa_mode:Create_body_xaa_mode.t ->
+    ?xaa_support:Create_result_xaa_support.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -430,6 +478,8 @@ Example: [sk-my-bearer-token]. *)
         (** Authentication method used to connect to the upstream MCP server.
 
 Example: [unauthenticated]. *)
+    automatic_xaa_enabled : bool option;
+        (** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. *)
     client_secret : string option;
         (** Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests. *)
     description : string option option;
@@ -460,6 +510,8 @@ Example: [false]. *)
         (** Server-wide prompt capability overrides. *)
     updated_tools : Create_body_updated_tools_item.t list option;
         (** Server-wide tool capability overrides. *)
+    xaa_mode : Create_body_xaa_mode.t option;
+        (** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. *)
   }
 
   val jsont : t Jsont.t
@@ -468,6 +520,7 @@ Example: [false]. *)
   val make :
     ?auth_credentials:string ->
     auth_type:Create_body_auth_type.t ->
+    ?automatic_xaa_enabled:bool ->
     ?client_secret:string ->
     ?description:string ->
     hostname:string ->
@@ -477,6 +530,7 @@ Example: [false]. *)
     ?secure_web_gateway:bool ->
     ?updated_prompts:Create_body_updated_tools_item.t list ->
     ?updated_tools:Create_body_updated_tools_item.t list ->
+    ?xaa_mode:Create_body_xaa_mode.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -486,13 +540,15 @@ end
 module Create_result : sig
   type t = {
     auth_config_summary : Create_result_auth_config_summary.t option;
-        (** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
+        (** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. *)
     auth_type : Create_body_auth_type.t;
         (** Authentication method used to connect to the upstream MCP server.
 
 Example: [unauthenticated]. *)
     authentication_status : Create_result_authentication_status.t option;
         (** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. *)
+    automatic_xaa_enabled : bool option;
+        (** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. *)
     created_at : Ptime.t option;
     created_by : string option;
     description : string option;
@@ -535,6 +591,12 @@ Example: [ready]. *)
         (** Server-wide prompt capability overrides. *)
     updated_tools : Create_body_updated_tools_item.t list option;
         (** Server-wide tool capability overrides. *)
+    xaa_last_checked_at : Ptime.t option;
+        (** Time of the last successful XAA discovery for this registration. *)
+    xaa_mode : Create_body_xaa_mode.t option;
+        (** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. *)
+    xaa_support : Create_result_xaa_support.t option;
+        (** Whether the authorization server advertises Cross App Access (XAA) support. *)
   }
 
   val jsont : t Jsont.t
@@ -544,6 +606,7 @@ Example: [ready]. *)
     ?auth_config_summary:Create_result_auth_config_summary.t ->
     auth_type:Create_body_auth_type.t ->
     ?authentication_status:Create_result_authentication_status.t ->
+    ?automatic_xaa_enabled:bool ->
     ?created_at:Ptime.t ->
     ?created_by:string ->
     ?description:string ->
@@ -564,6 +627,9 @@ Example: [ready]. *)
     ?tools:Jsont.json list ->
     ?updated_prompts:Create_body_updated_tools_item.t list ->
     ?updated_tools:Create_body_updated_tools_item.t list ->
+    ?xaa_last_checked_at:Ptime.t ->
+    ?xaa_mode:Create_body_xaa_mode.t ->
+    ?xaa_support:Create_result_xaa_support.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -579,6 +645,8 @@ module Update_body : sig
         (** Credential configuration for the upstream MCP server. For auth_type "bearer", either a raw token string (e.g. "sk-abc123"), which is wrapped server-side as [Authorization: Bearer <token>], or a JSON-encoded object of the form [{"headers":{"Header-Name":"value",...}}] for custom or multiple static headers (e.g. Cloudflare Access service tokens: [{"headers":{"cf-access-client-id":"...","cf-access-client-secret":"..."}}]). For auth_type "oauth" with a pre-registered client, send a JSON-encoded object containing [auth_mode:"manual"], [config.authorization_endpoint], [config.token_endpoint], and [registration_info.client_id]. Also provide [registration_info.redirect_uris] unless [is_shared_oauth_callback_enabled] is true. Optional fields include [config.issuer], [config.revocation_endpoint], [registration_info.scope], and [registration_info.token_endpoint_auth_method]. Send the client secret in the separate [client_secret] field. Omit [auth_credentials] on update to preserve the existing configuration.
 
 Example: [sk-my-bearer-token]. *)
+    automatic_xaa_enabled : bool option;
+        (** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. *)
     client_secret : string option;
         (** Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests. *)
     description : string option option;
@@ -605,6 +673,8 @@ Example: [false]. *)
         (** Tool overrides. Omit to preserve, send \[\] to clear, or null to reset the field to absence.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with updated_tools = Some None }]. *)
+    xaa_mode : Create_body_xaa_mode.t option;
+        (** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. *)
   }
 
   val jsont : t Jsont.t
@@ -612,6 +682,7 @@ Example: [false]. *)
 
   val make :
     ?auth_credentials:string ->
+    ?automatic_xaa_enabled:bool ->
     ?client_secret:string ->
     ?description:string ->
     ?is_shared_oauth_callback_enabled:bool ->
@@ -619,6 +690,7 @@ Example: [false]. *)
     ?secure_web_gateway:bool ->
     ?updated_prompts:Create_body_updated_tools_item.t list ->
     ?updated_tools:Create_body_updated_tools_item.t list ->
+    ?xaa_mode:Create_body_xaa_mode.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

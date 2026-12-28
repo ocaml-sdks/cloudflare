@@ -482,7 +482,7 @@ Retrieves all ASes in the current global routing tables with routing statistics.
 
 {b Request:} [GET /radar/bgp/routes/ases]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -509,7 +509,7 @@ Retrieves all Multi-Origin AS (MOAS) prefixes in the global routing tables.
 
 {b Request:} [GET /radar/bgp/routes/moas]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -533,7 +533,7 @@ Retrieves the prefix-to-ASN mapping from global routing tables.
 
 {b Request:} [GET /radar/bgp/routes/pfx2as]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -556,7 +556,7 @@ Retrieves real-time BGP routes for a prefix, using public real-time data collect
 
 {b Request:} [GET /radar/bgp/routes/realtime]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -574,7 +574,7 @@ Retrieves the BGP routing table stats.
 
 {b Request:} [GET /radar/bgp/routes/stats]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

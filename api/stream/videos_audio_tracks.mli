@@ -22,7 +22,7 @@ module Audio_state : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-copy}. *)
+(** Response of {!val-copy_media_alias}. *)
 module Additional_audio : sig
   type t = {
     default : bool option;
@@ -52,8 +52,8 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
-module List_result : sig
+(** Response of {!val-list_media_alias}. *)
+module List_media_alias_result : sig
   type t = {
     audio : Additional_audio.t list option;
         (** Array of audio tracks for the video. *)
@@ -66,7 +66,7 @@ module List_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-copy}. *)
+(** Request body of {!val-copy_media_alias}. *)
 module Copy_audio_track : sig
   type t = {
     label : string;
@@ -86,7 +86,7 @@ Example: [https://www.examplestorage.com/audio_file.mp3]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-edit}. *)
+(** Request body of {!val-edit_media_alias}. *)
 module Edit_audio_track : sig
   type t = {
     default : bool option;
@@ -104,9 +104,86 @@ Example: [director commentary]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+module List_result = List_media_alias_result
+(** Response of {!val-list}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val list_media_alias :
+  account_id:string ->
+  identifier:string ->
+  unit ->
+  List_media_alias_result.t Cloudflare_runtime.op
+(** List additional audio tracks on a video.
+
+Lists additional audio tracks on a video. Note this API will not return information for audio attached to the video upload.
+
+{b Request:} [GET /accounts/{account_id}/media/{identifier}/audio]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+
+@param account_id The account identifier tag.
+
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
+
+val copy_media_alias :
+  account_id:string ->
+  identifier:string ->
+  body:Copy_audio_track.t ->
+  unit ->
+  Additional_audio.t Cloudflare_runtime.op
+(** Add audio tracks to a video.
+
+Adds an additional audio track to a video using the provided audio track URL.
+
+{b Request:} [POST /accounts/{account_id}/media/{identifier}/audio/copy]
+
+@param account_id The account identifier tag.
+
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
+
+val edit_media_alias :
+  account_id:string ->
+  identifier:string ->
+  audio_identifier:string ->
+  body:Edit_audio_track.t ->
+  unit ->
+  Additional_audio.t Cloudflare_runtime.op
+(** Edit additional audio tracks on a video.
+
+Edits additional audio tracks on a video. Editing the default status of an audio track to [true] will mark all other audio tracks on the video default status to [false].
+
+{b Request:} [PATCH /accounts/{account_id}/media/{identifier}/audio/{audio_identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
+
+@param audio_identifier The unique identifier for an additional audio track. *)
+
+val delete_media_alias :
+  account_id:string ->
+  identifier:string ->
+  audio_identifier:string ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Delete additional audio tracks on a video.
+
+Deletes additional audio tracks on a video. Deleting a default audio track is not allowed. You must assign another audio track as default prior to deletion.
+
+{b Request:} [DELETE /accounts/{account_id}/media/{identifier}/audio/{audio_identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
+
+@param audio_identifier The unique identifier for an additional audio track. *)
 
 val list :
   account_id:string ->

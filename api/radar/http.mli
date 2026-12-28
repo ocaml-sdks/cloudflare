@@ -661,7 +661,7 @@ Retrieves the distribution of HTTP requests by the specified dimension.
 
 {b Request:} [GET /radar/http/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -738,7 +738,7 @@ Retrieves the HTTP requests over time.
 
 {b Request:} [GET /radar/http/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -818,7 +818,7 @@ Retrieves the distribution of HTTP requests grouped by dimension.
 
 {b Request:} [GET /radar/http/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

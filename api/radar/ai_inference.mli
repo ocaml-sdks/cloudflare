@@ -392,7 +392,7 @@ Retrieves an aggregated summary of the number of inferences run on Workers AI, g
 
 {b Request:} [GET /radar/ai/inference/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -437,7 +437,7 @@ Retrieves the distribution of the number of inferences run on Workers AI, groupe
 
 {b Request:} [GET /radar/ai/inference/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

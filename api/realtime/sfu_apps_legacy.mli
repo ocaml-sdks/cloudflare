@@ -97,6 +97,26 @@ Example: [2a95132c15732412d22c1476fa83f27a]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Response of {!val-rotate_secret}. *)
+module Rotate_secret_result : sig
+  type t = {
+    id : string;
+        (** A Cloudflare-generated unique identifier for a item.
+
+Example: [2a95132c15732412d22c1476fa83f27a]. *)
+    secret : string;
+        (** Bearer token
+
+Example: [66bcf64aa8907b9f9d90ac17746a77ce394c393b92b3916633dc02846e608ad4]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : id:string -> secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
@@ -104,7 +124,7 @@ end
 val list : account_id:string -> unit -> App.t list Cloudflare_runtime.op
 (** List apps (deprecated endpoint).
 
-Deprecated. Use [GET /accounts/{account_id}/realtime/sfu_apps] instead.
+Lists all Realtime SFU apps in the Cloudflare account. Deprecated. Use [GET /accounts/{account_id}/realtime/sfu_apps] instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 {b Request:} [GET /accounts/{account_id}/calls/apps]
 
@@ -121,7 +141,7 @@ val create :
   App_with_secret.t Cloudflare_runtime.op
 (** Create an SFU app (deprecated endpoint).
 
-Deprecated. Use [POST /accounts/{account_id}/realtime/sfu_apps] instead.
+Creates a Realtime SFU app. Deprecated. Use [POST /accounts/{account_id}/realtime/sfu_apps] instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 {b Request:} [POST /accounts/{account_id}/calls/apps]
 
@@ -135,7 +155,7 @@ val get :
   account_id:string -> app_id:string -> unit -> App.t Cloudflare_runtime.op
 (** Retrieve SFU app details (deprecated endpoint).
 
-Deprecated. Use [GET /accounts/{account_id}/realtime/sfu_apps/{app_id}] instead.
+Fetches details for a single Realtime SFU app. Deprecated. Use [GET /accounts/{account_id}/realtime/sfu_apps/{app_id}] instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 {b Request:} [GET /accounts/{account_id}/calls/apps/{app_id}]
 
@@ -155,7 +175,7 @@ val update :
   App.t Cloudflare_runtime.op
 (** Update SFU app details (deprecated endpoint).
 
-Deprecated. Use [PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}] instead.
+Updates details for a single Realtime SFU app. Deprecated. Use [PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}] instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 {b Request:} [PUT /accounts/{account_id}/calls/apps/{app_id}]
 
@@ -171,11 +191,28 @@ val delete :
   account_id:string -> app_id:string -> unit -> App.t Cloudflare_runtime.op
 (** Delete an SFU app (deprecated endpoint).
 
-Deprecated. Use [DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}] instead.
+Deletes a Realtime SFU app. Deprecated. Use [DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}] instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 {b Request:} [DELETE /accounts/{account_id}/calls/apps/{app_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
+
+@deprecated
+
+@param account_id The account identifier tag.
+
+@param app_id A Cloudflare-generated unique identifier for a item. *)
+
+val rotate_secret :
+  account_id:string ->
+  app_id:string ->
+  unit ->
+  Rotate_secret_result.t Cloudflare_runtime.op
+(** Rotate an SFU app secret (deprecated endpoint).
+
+Deprecated. Use [POST /accounts/{account_id}/realtime/sfu_apps/{app_id}/secrets/rotate] instead.
+
+{b Request:} [POST /accounts/{account_id}/calls/apps/{app_id}/secrets/rotate]
 
 @deprecated
 

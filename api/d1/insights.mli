@@ -211,11 +211,11 @@ module Insights_recommendation_query_window : sig
     from : Ptime.t option;
         (** Start of the window (inclusive).
 
-Example: [2026-11-19T10:00:00Z]. *)
+Example: [2026-11-19T10:00:00.000Z]. *)
     to_ : Ptime.t option;
         (** End of the window (exclusive).
 
-Example: [2026-11-20T10:00:00Z]. *)
+Example: [2026-11-20T10:00:00.000Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -259,7 +259,7 @@ Example: [orders-prod]. *)
     generated_at : Ptime.t option;
         (** When D1 generated the recommendation.
 
-Example: [2026-11-20T10:32:00Z]. *)
+Example: [2026-11-20T10:32:00.000Z]. *)
     id : string;
         (** Recommendation identifier.
 

@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** An item of the response of {!val-list}. *)
+(** An item of the response of {!val-list_media_alias}. *)
 module Watermarks : sig
   type t = {
     created : Ptime.t option;
@@ -67,8 +67,8 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-create}. *)
-module Create_body : sig
+(** Request body of {!val-create_media_alias}. *)
+module Create_media_alias_body : sig
   type t = {
     name : string option;
         (** A short description of the watermark profile.
@@ -108,10 +108,13 @@ Example: [0.1]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-create_multipart}.
+module Create_body = Create_media_alias_body
+(** Request body of {!val-create}. *)
+
+(** Request body of {!val-create_media_alias_multipart}.
 
 Sent as [multipart/form-data]: one part per field, named after it (unless stated otherwise), text and JSON parts before files; an absent optional field sends no part, an empty list none. *)
-module Create_multipart_body : sig
+module Create_media_alias_multipart_body : sig
   type t = {
     file : Cloudflare_runtime.Multipart.file;
         (** File part [file].
@@ -168,6 +171,81 @@ end
 
     Each function returns an operation, which a runner sends. *)
 
+val list_media_alias :
+  account_id:string -> unit -> Watermarks.t list Cloudflare_runtime.op
+(** List watermark profiles.
+
+Lists all watermark profiles for an account.
+
+{b Request:} [GET /accounts/{account_id}/media/watermarks]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, Stream Write, Stream Read.
+
+@param account_id The account identifier tag. *)
+
+val create_media_alias :
+  account_id:string ->
+  body:Create_media_alias_body.t ->
+  unit ->
+  Watermarks.t Cloudflare_runtime.op
+(** Create watermark profiles via basic upload.
+
+Creates watermark profiles using a single [HTTP POST multipart/form-data] request.
+
+{b Request:} [POST /accounts/{account_id}/media/watermarks]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag. *)
+
+val create_media_alias_multipart :
+  account_id:string ->
+  body:Create_media_alias_multipart_body.t ->
+  unit ->
+  Watermarks.t Cloudflare_runtime.op
+(** Create watermark profiles via basic upload.
+
+Sends the request body as [multipart/form-data].
+
+Creates watermark profiles using a single [HTTP POST multipart/form-data] request.
+
+{b Request:} [POST /accounts/{account_id}/media/watermarks]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag. *)
+
+val get_media_alias :
+  account_id:string ->
+  identifier:string ->
+  unit ->
+  Watermarks.t Cloudflare_runtime.op
+(** Watermark profile details.
+
+Retrieves details for a single watermark profile.
+
+{b Request:} [GET /accounts/{account_id}/media/watermarks/{identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, Stream Write, Stream Read.
+
+@param account_id The account identifier tag.
+
+@param identifier The unique identifier for a watermark profile. *)
+
+val delete_media_alias :
+  account_id:string -> identifier:string -> unit -> string Cloudflare_runtime.op
+(** Delete watermark profiles.
+
+Deletes a watermark profile.
+
+{b Request:} [DELETE /accounts/{account_id}/media/watermarks/{identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag.
+
+@param identifier The unique identifier for a watermark profile. *)
+
 val list : account_id:string -> unit -> Watermarks.t list Cloudflare_runtime.op
 (** List watermark profiles.
 
@@ -196,7 +274,7 @@ Creates watermark profiles using a single [HTTP POST multipart/form-data] reques
 
 val create_multipart :
   account_id:string ->
-  body:Create_multipart_body.t ->
+  body:Create_media_alias_multipart_body.t ->
   unit ->
   Watermarks.t Cloudflare_runtime.op
 (** Create watermark profiles via basic upload.

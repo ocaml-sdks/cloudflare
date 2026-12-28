@@ -824,7 +824,7 @@ Retrieves an aggregated summary of certificates grouped by the specified dimensi
 
 {b Request:} [GET /radar/ct/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -904,7 +904,7 @@ Retrieves certificate volume over time.
 
 {b Request:} [GET /radar/ct/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -983,7 +983,7 @@ Retrieves the distribution of certificates grouped by the specified dimension ov
 
 {b Request:} [GET /radar/ct/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

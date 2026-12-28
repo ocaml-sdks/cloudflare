@@ -2,6 +2,21 @@
 
 [@@@warning "-30"]
 
+let get_media_alias ~account_id ~identifier ~language () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/captions/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id language);
+           "/vtt";
+         ])
+    ~response:Cloudflare_runtime.Text ()
+
 let get ~account_id ~identifier ~language () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

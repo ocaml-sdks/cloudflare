@@ -8,7 +8,7 @@
 module Get_result : sig
   type t = {
     hold : bool option;  (** Example: [true]. *)
-    hold_after : string option;  (** Example: [2023-01-31T15:56:36Z]. *)
+    hold_after : string option;  (** Example: [2023-01-31T15:56:36+00:00]. *)
     include_subdomains : bool option;  (** Example: [false]. *)
   }
 
@@ -24,7 +24,7 @@ end
 module Create_result : sig
   type t = {
     hold : bool option;  (** Example: [true]. *)
-    hold_after : string option;  (** Example: [2023-01-31T15:56:36Z]. *)
+    hold_after : string option;  (** Example: [2023-01-31T15:56:36+00:00]. *)
     include_subdomains : bool option;  (** Example: [true]. *)
   }
 
@@ -42,7 +42,7 @@ module Edit_body : sig
     hold_after : string option option;
         (** If [hold_after] is provided and future-dated, the hold will be temporarily disabled, then automatically re-enabled by the system at the time specified in this RFC3339-formatted timestamp. A past-dated [hold_after] value will have no effect on an existing, enabled hold. Providing an empty string will set its value to the current time. Providing [null] will disable the hold indefinitely.
 
-Example: [2023-01-31T15:56:36Z].
+Example: [2023-01-31T15:56:36+00:00].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with hold_after = Some None }]. *)
     include_subdomains : bool option;

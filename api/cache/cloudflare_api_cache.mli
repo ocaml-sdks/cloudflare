@@ -159,6 +159,12 @@ module Purge_environment_body = Invalidate_environment_body
 module Purge_environment_result = Invalidate_environment_result
 (** Response of {!val-purge_environment}. *)
 
+module Purge_environment_delete_body = Invalidate_environment_body
+(** Request body of {!val-purge_environment_delete}. *)
+
+module Purge_environment_delete_result = Invalidate_environment_result
+(** Response of {!val-purge_environment_delete}. *)
+
 module Invalidate_body = Invalidate_environment_body
 (** Request body of {!val-invalidate}. *)
 
@@ -170,6 +176,12 @@ module Purge_body = Invalidate_environment_body
 
 module Purge_result = Invalidate_environment_result
 (** Response of {!val-purge}. *)
+
+module Purge_delete_body = Invalidate_environment_body
+(** Request body of {!val-purge_delete}. *)
+
+module Purge_delete_result = Invalidate_environment_result
+(** Response of {!val-purge_delete}. *)
 
 (** {1 Operations}
 
@@ -222,6 +234,28 @@ Rate limits and the number of items you can send in one request depend on your p
 {b Request:} [POST /zones/{zone_id}/environments/{environment_id}/purge_cache]
 
 {b Accepted API token permissions} (at least one required){b :} Cache Purge.
+
+@param zone_id The zone ID.
+
+@param environment_id The environment ID, from Version Management. *)
+
+val purge_environment_delete :
+  zone_id:string ->
+  environment_id:string ->
+  body:Purge_environment_delete_body.t ->
+  unit ->
+  Purge_environment_delete_result.t option Cloudflare_runtime.op
+(** Purge Cached Content by Environment (DELETE, deprecated).
+
+Deprecated. Use [POST /zones/{zone_id}/environments/{environment_id}/purge_cache] instead.
+
+This is the same operation as [POST /zones/{zone_id}/environments/{environment_id}/purge_cache], sent with the [DELETE] method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.
+
+{b Request:} [DELETE /zones/{zone_id}/environments/{environment_id}/purge_cache]
+
+{b Accepted API token permissions} (at least one required){b :} Cache Purge.
+
+@deprecated
 
 @param zone_id The zone ID.
 
@@ -310,6 +344,25 @@ Rate limits and the number of items you can send in one request depend on your p
 {b Request:} [POST /zones/{zone_id}/purge_cache]
 
 {b Accepted API token permissions} (at least one required){b :} Cache Purge.
+
+@param zone_id The zone ID. *)
+
+val purge_delete :
+  zone_id:string ->
+  body:Purge_delete_body.t ->
+  unit ->
+  Purge_delete_result.t option Cloudflare_runtime.op
+(** Purge Cached Content (DELETE, deprecated).
+
+Deprecated. Use [POST /zones/{zone_id}/purge_cache] instead.
+
+This is the same operation as [POST /zones/{zone_id}/purge_cache], sent with the [DELETE] method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.
+
+{b Request:} [DELETE /zones/{zone_id}/purge_cache]
+
+{b Accepted API token permissions} (at least one required){b :} Cache Purge.
+
+@deprecated
 
 @param zone_id The zone ID. *)
 

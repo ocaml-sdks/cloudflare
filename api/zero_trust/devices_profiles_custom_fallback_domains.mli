@@ -61,13 +61,19 @@ end
 val get :
   account_id:string ->
   policy_id:string ->
+  ?page:int ->
+  ?per_page:int ->
   unit ->
   Fallback_domain.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Get the Local Domain Fallback list for a device settings profile.
 
 Fetches the list of domains to bypass Gateway DNS resolution from a specified device settings profile. These domains will use the specified local DNS resolver instead.
 
-{b Request:} [GET /accounts/{account_id}/devices/policy/{policy_id}/fallback_domains] *)
+{b Request:} [GET /accounts/{account_id}/devices/policy/{policy_id}/fallback_domains]
+
+@param page Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+
+@param per_page Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries. *)
 
 val update :
   account_id:string ->

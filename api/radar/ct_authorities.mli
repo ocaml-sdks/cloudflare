@@ -303,7 +303,7 @@ Retrieves a list of certificate authorities.
 
 {b Request:} [GET /radar/ct/authorities]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -324,7 +324,7 @@ Retrieves the requested CA information.
 
 {b Request:} [GET /radar/ct/authorities/{ca_slug}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

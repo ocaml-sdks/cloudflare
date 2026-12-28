@@ -845,6 +845,8 @@ Lists all the applications that are associated with your account.
 
 {b Request:} [GET /accounts/{account_id}/containers/applications]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Containers Write, Workers Containers Read.
+
 @param account_id Account identifier.
 
 @param per_page Maximum number of applications to return per page. Defaults to all, or 100 when [page_token] is set.
@@ -869,6 +871,8 @@ Use [scheduling_policy: "default"] for a scheduler-backed application. The Conta
 Use [scheduling_policy: "durable_object"] for a Durable Object-managed application. Each Durable Object creates and manages the lifecycle of its container instance. Supply [name], [scheduling_policy], and [durable_objects], with optional [configuration] and optional top-level [observability] settings. Deployment configuration, scaling, constraints, versions, and rollouts do not apply.
 
 {b Request:} [POST /accounts/{account_id}/containers/applications]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Containers Write.
 
 @param account_id Account identifier. *)
 

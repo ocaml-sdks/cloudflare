@@ -2921,7 +2921,7 @@ module Query_results_events = struct
   let make ?count ?events ?fields ?series () = { count; events; fields; series }
 end
 
-module Query_run_query_parameters_group_bys_item_type = struct
+module Query_run_query_parameters_calculations_item_1_key_type = struct
   type t = String | Number | Boolean | Other of string
 
   let of_string = function
@@ -2939,7 +2939,8 @@ module Query_run_query_parameters_group_bys_item_type = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.map ~kind:"Query_run_query_parameters_group_bys_item_type"
+        (Jsont.map
+           ~kind:"Query_run_query_parameters_calculations_item_1_key_type"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
@@ -2961,7 +2962,7 @@ module Query_run_query_parameters_calculations_item_1 = struct
   type t = {
     alias : string option;
     key : string option;
-    key_type : Query_run_query_parameters_group_bys_item_type.t option;
+    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
     operator : Query_run_query_parameters_calculations_item_1_operator.t;
   }
 
@@ -2978,7 +2979,8 @@ module Query_run_query_parameters_calculations_item_1 = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.key)
         |> Jsont.Object.mem "keyType"
-             (Jsont.option Query_run_query_parameters_group_bys_item_type.jsont)
+             (Jsont.option
+                Query_run_query_parameters_calculations_item_1_key_type.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.key_type)
         |> Jsont.Object.mem "operator"
@@ -3120,7 +3122,7 @@ module Query_run_query_parameters_calculations_item_2 = struct
   type t = {
     alias : string option;
     key : string;
-    key_type : Query_run_query_parameters_group_bys_item_type.t option;
+    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
     operator : Query_run_query_parameters_calculations_item_2_operator.t;
   }
 
@@ -3136,7 +3138,8 @@ module Query_run_query_parameters_calculations_item_2 = struct
         |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
         |> Jsont.Object.mem "keyType"
-             (Jsont.option Query_run_query_parameters_group_bys_item_type.jsont)
+             (Jsont.option
+                Query_run_query_parameters_calculations_item_1_key_type.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.key_type)
         |> Jsont.Object.mem "operator"
@@ -3211,27 +3214,6 @@ module Query_run_query_parameters_filter_combination = struct
       (lazy
         (Jsont.map ~kind:"Query_run_query_parameters_filter_combination"
            ~dec:of_string ~enc:to_string Jsont.string))
-end
-
-module Query_run_query_parameters_group_bys_item = struct
-  type t = {
-    type_ : Query_run_query_parameters_group_bys_item_type.t;
-    value : string;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Query_run_query_parameters_group_bys_item"
-           (fun type_ value -> { type_; value })
-        |> Jsont.Object.mem "type"
-             Query_run_query_parameters_group_bys_item_type.jsont
-             ~enc:(fun (r : t) -> r.type_)
-        |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~type_ ~value () = { type_; value }
 end
 
 module Query_run_query_parameters_havings_item_operation = struct
@@ -3387,7 +3369,7 @@ module Query_run_query_parameters = struct
     datasets : string list option;
     filter_combination : Query_run_query_parameters_filter_combination.t option;
     filters : Filter_node.t list option;
-    group_bys : Query_run_query_parameters_group_bys_item.t list option;
+    group_bys : Query_body_parameters_group_bys_item.t list option;
     havings : Query_run_query_parameters_havings_item.t list option;
     limit : int option;
     needle : Query_run_query_parameters_needle.t option;
@@ -3439,7 +3421,7 @@ module Query_run_query_parameters = struct
              ~enc:(fun (r : t) -> r.filters)
         |> Jsont.Object.mem "groupBys"
              (Jsont.option
-                (Jsont.list Query_run_query_parameters_group_bys_item.jsont))
+                (Jsont.list Query_body_parameters_group_bys_item.jsont))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.group_bys)
         |> Jsont.Object.mem "havings"

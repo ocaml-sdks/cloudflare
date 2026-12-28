@@ -108,15 +108,13 @@ Example: [default]. *)
     url : string;
         (** The URL associated with the custom page.
 
-Example: [http://www.example.com].
-
-Default: [""]. *)
+Example: [http://www.example.com]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : state:State.t -> ?url:string -> unit -> t
+  val make : state:State.t -> url:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

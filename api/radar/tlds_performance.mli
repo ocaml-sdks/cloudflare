@@ -396,7 +396,7 @@ Returns a summary of TLD authoritative nameserver performance grouped by the spe
 
 {b Request:} [GET /radar/tlds/performance/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -443,7 +443,7 @@ Returns a timeseries of TLD authoritative nameserver performance grouped by the 
 
 {b Request:} [GET /radar/tlds/performance/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

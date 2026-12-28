@@ -2604,7 +2604,7 @@ end
 (** Type of the [task] member of {!List_response_results_item.t}. *)
 module List_response_results_item_task : sig
   type t = {
-    time : string;  (** Example: [2024-09-30T23:54:02.881Z]. *)
+    time : string;  (** Example: [2024-09-30T23:54:02.881000+00:00]. *)
     url : string;  (** Example: [https://example.com]. *)
     uuid : string;  (** Example: [9626f773-9ffb-4cfb-89d3-30b120fc8011]. *)
     visibility : string;  (** Example: [public]. *)

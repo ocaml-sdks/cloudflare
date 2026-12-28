@@ -4,6 +4,12 @@
     group. *)
 
 module Billing = Billing
+
+(** The groups under [ai-gateway.catalog]. *)
+module Catalog = struct
+  module Models = Catalog_models
+end
+
 module Custom_domains = Custom_domains
 module Custom_providers = Custom_providers
 module Datasets = Datasets
@@ -14,5 +20,6 @@ module Gateways = Gateways
 module Logging_state = Logging_state
 module Logs = Logs
 module Model_aliases = Model_aliases
+module Models = Models
 module Policies = Policies
 module Policy_drafts = Policy_drafts

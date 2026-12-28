@@ -2483,12 +2483,14 @@ Example: [off]. *)
 Example: [true].
 
 {b Deprecated.} *)
+    webmcp_default_packs : bool option;
+        (** Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself. *)
     webmcp_enabled : bool option;
         (** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.
 
 Example: [true]. *)
     webmcp_packs : string list option;
-        (** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.
+        (** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.
 
 Example: [["c2pa","mcp-server-client"]]. *)
   }
@@ -2522,6 +2524,7 @@ Example: [["c2pa","mcp-server-client"]]. *)
     ?server_side_excludes:bool ->
     ?ssl:Set_config_rule_action_parameters_ssl.t ->
     ?sxg:bool ->
+    ?webmcp_default_packs:bool ->
     ?webmcp_enabled:bool ->
     ?webmcp_packs:string list ->
     unit ->
@@ -2735,7 +2738,7 @@ module Response_rule : sig
     last_updated : Ptime.t option;
         (** The timestamp of when the rule was last modified.
 
-Example: [2000-01-01T00:00:00Z]. *)
+Example: [2000-01-01T00:00:00.000000Z]. *)
     logging : Rule_logging.t option;
         (** An object configuring the rule's logging behavior. *)
     ratelimit : Rule_ratelimit.t option;
@@ -2777,7 +2780,7 @@ Example: [A description for my ruleset.]. *)
     last_updated : Ptime.t option;
         (** The timestamp of when the ruleset was last modified.
 
-Example: [2000-01-01T00:00:00Z]. *)
+Example: [2000-01-01T00:00:00.000000Z]. *)
     name : string;
     version : string;
     kind : Ruleset_kind.t;  (** The kind of the ruleset.

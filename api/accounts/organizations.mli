@@ -140,4 +140,6 @@ The returned list will be in order from "root" to "leaf", where the "leaf" will 
 
 {b Request:} [GET /accounts/{account_id}/organizations]
 
-{b Accepted API token permissions} (at least one required){b :} Account Settings Read. *)
+{b Accepted API token permissions} (at least one required){b :} Account Settings Read.
+
+@param account_id The ID of the account whose organizations to list. *)

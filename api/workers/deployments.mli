@@ -12,7 +12,7 @@ module Deployment_annotations : sig
 
 Example: [Deploy bug fix.]. *)
     workers_triggered_by : string option;
-        (** Operation that triggered the creation of the deployment.
+        (** Operation that triggered the creation of the deployment. This is read-only and set by the server.
 
 Example: [deployment]. *)
   }

@@ -163,7 +163,7 @@ Retrieves the top autonomous systems by BGP updates (announcements only).
 
 {b Request:} [GET /radar/bgp/top/ases]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -197,7 +197,7 @@ Retrieves the full list of autonomous systems on the global routing table ordere
 
 {b Request:} [GET /radar/bgp/top/ases/prefixes]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

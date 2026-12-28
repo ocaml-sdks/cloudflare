@@ -3,6 +3,7 @@
 (** The operations of the Cloudflare API under [browser-run], one submodule per
     group. *)
 
+module Batch = Batch
 module Crawl = Crawl
 
 (** The groups under [browser-run.devtools]. *)

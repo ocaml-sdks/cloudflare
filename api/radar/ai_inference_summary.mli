@@ -273,7 +273,7 @@ Retrieves the distribution of the number of inferences by model.
 
 {b Request:} [GET /radar/ai/inference/summary/model]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -306,7 +306,7 @@ Retrieves the distribution of the number of inferences by task.
 
 {b Request:} [GET /radar/ai/inference/summary/task]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

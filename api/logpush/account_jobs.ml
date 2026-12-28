@@ -42,6 +42,7 @@ module Dataset = struct
     | Workers_trace_events
     | Zaraz_events
     | Zero_trust_network_sessions
+    | Zero_trust_risk_events
     | Other of string
 
   let of_string = function
@@ -84,6 +85,7 @@ module Dataset = struct
     | "workers_trace_events" -> Workers_trace_events
     | "zaraz_events" -> Zaraz_events
     | "zero_trust_network_sessions" -> Zero_trust_network_sessions
+    | "zero_trust_risk_events" -> Zero_trust_risk_events
     | s -> Other s
 
   let to_string = function
@@ -126,6 +128,7 @@ module Dataset = struct
     | Workers_trace_events -> "workers_trace_events"
     | Zaraz_events -> "zaraz_events"
     | Zero_trust_network_sessions -> "zero_trust_network_sessions"
+    | Zero_trust_risk_events -> "zero_trust_risk_events"
     | Other s -> s
 
   let jsont =

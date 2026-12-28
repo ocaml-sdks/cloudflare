@@ -13,6 +13,8 @@ module Mitigated_entity_type : sig
     | Domain
     | Workers_script
     | Custom_expression
+    | R2_bucket
+    | R2_object
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

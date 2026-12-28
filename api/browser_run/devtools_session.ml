@@ -100,7 +100,7 @@ module List_response_item = struct
     }
 end
 
-module Get_response = struct
+module Get_browser_rendering_deprecated_response = struct
   type t = {
     close_reason : float option;
     close_reason_text : string option;
@@ -118,7 +118,7 @@ module Get_response = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Get_response"
+        (Jsont.Object.map ~kind:"Get_browser_rendering_deprecated_response"
            (fun
              close_reason
              close_reason_text
@@ -198,7 +198,9 @@ module Get_response = struct
     }
 end
 
-let list ~account_id ?limit ?offset () =
+module Get_response = Get_browser_rendering_deprecated_response
+
+let list_browser_rendering_deprecated ~account_id ?limit ?offset () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -218,7 +220,7 @@ let list ~account_id ?limit ?offset () =
     ~response:(Cloudflare_runtime.Json (Jsont.list List_response_item.jsont))
     ()
 
-let get ~account_id ~session_id () =
+let get_browser_rendering_deprecated ~account_id ~session_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -226,6 +228,41 @@ let get ~account_id ~session_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/browser-rendering/devtools/session/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Jsont.option Get_browser_rendering_deprecated_response.jsont))
+    ()
+
+let list ~account_id ?limit ?offset () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/devtools/session";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "limit" Cloudflare_runtime.Query.float
+             limit;
+           Cloudflare_runtime.Query.opt "offset" Cloudflare_runtime.Query.float
+             offset;
+         ])
+    ~response:(Cloudflare_runtime.Json (Jsont.list List_response_item.jsont))
+    ()
+
+let get ~account_id ~session_id () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/devtools/session/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
          ])
     ~response:(Cloudflare_runtime.Json (Jsont.option Get_response.jsont))

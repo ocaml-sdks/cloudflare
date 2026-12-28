@@ -157,12 +157,22 @@ end
 
 (** Type of the [member] member of {!Create_member_request.t}. *)
 module Create_single_member : sig
-  type t = { user : Create_single_member_user.t }
+  type t = {
+    policies : Member_policy.t list option option;
+        (** Custom policies can be supplied only for eligible users. Omitted or null policies use the default organization-scoped policy. Policies supplied for an already-active membership do not replace its existing policies. Use [PUT /organizations/{organization_id}/members/{member_id}] to update an existing member's policies.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with policies = Some None }]. *)
+    user : Create_single_member_user.t;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : user:Create_single_member_user.t -> unit -> t
+  val make :
+    ?policies:Member_policy.t list ->
+    user:Create_single_member_user.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -174,6 +184,20 @@ module Create_member_request : sig
   (** JSON codec. *)
 
   val make : member:Create_single_member.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-replace}. *)
+module Update_member_request : sig
+  type t = {
+    policies : Member_policy.t list;
+        (** The complete desired policy assignment. An empty array removes every policy. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : policies:Member_policy.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -224,6 +248,8 @@ val list :
 List memberships for an Organization.
 
 {b Request:} [GET /organizations/{organization_id}/members]
+
+@param organization_id The ID of the organization whose members to list.
 
 @param status Filter the list of memberships by membership status. Defaults to [active], [pending], and [rejected]; pass [canceled] explicitly to include canceled memberships.
 
@@ -277,7 +303,9 @@ Example response for an invalid email:
 }
 ]}
 
-{b Request:} [POST /organizations/{organization_id}/members] *)
+{b Request:} [POST /organizations/{organization_id}/members]
+
+@param organization_id The ID of the organization to add a member to. *)
 
 val get :
   organization_id:string ->
@@ -290,7 +318,27 @@ Retrieve a single membership from an Organization.
 
 {b Request:} [GET /organizations/{organization_id}/members/{member_id}]
 
-@param member_id Organization Member ID *)
+@param organization_id The ID of the organization containing the membership.
+
+@param member_id The ID of the organization membership to retrieve. *)
+
+val replace :
+  organization_id:string ->
+  member_id:string ->
+  body:Update_member_request.t ->
+  unit ->
+  Member.t Cloudflare_runtime.op
+(** Replace organization member policies.
+
+Replace an active organization member's policies.
+
+{b Access Control:} Availability depends on the organization's capabilities. Organization Roles must be available for the member, and actors cannot update their own membership.
+
+{b Request:} [PUT /organizations/{organization_id}/members/{member_id}]
+
+@param organization_id The ID of the organization containing the membership.
+
+@param member_id The ID of the organization membership to update. *)
 
 val delete :
   organization_id:string ->
@@ -303,7 +351,9 @@ Delete a membership to a particular Organization.
 
 {b Request:} [DELETE /organizations/{organization_id}/members/{member_id}]
 
-@param member_id Organization Member ID *)
+@param organization_id The ID of the organization containing the membership.
+
+@param member_id The ID of the organization membership to delete. *)
 
 val bulk_create :
   organization_id:string ->
@@ -350,4 +400,6 @@ If any entry fails validation, no invitations are sent. Correct or remove the in
 }
 ]}
 
-{b Request:} [POST /organizations/{organization_id}/members:batchCreate] *)
+{b Request:} [POST /organizations/{organization_id}/members:batchCreate]
+
+@param organization_id The ID of the organization to add members to. *)

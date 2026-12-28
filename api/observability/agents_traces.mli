@@ -7,6 +7,8 @@
 (** An item of the response of {!val-list}. *)
 module Agent_trace_summary : sig
   type t = {
+    cached_input_tokens : float option;
+        (** Input tokens read from the provider's prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call's count is ignored when it exceeds that call's input tokens or the call reports none; null when no call has a usable count. Informational, not billing data. *)
     error_count : int;  (** Agent spans that recorded an error. *)
     errors : string list option;
         (** Distinct error messages from the Trace's Agent spans. *)
@@ -53,6 +55,7 @@ module Agent_trace_summary : sig
   (** JSON codec. *)
 
   val make :
+    ?cached_input_tokens:float ->
     error_count:int ->
     ?errors:string list ->
     ?input_tokens:float ->
@@ -484,6 +487,7 @@ val list :
   account_id:string ->
   ?service:string ->
   ?agent:string ->
+  ?conversation_id:string ->
   ?from:int ->
   ?to_:int ->
   ?per_page:int ->
@@ -492,9 +496,9 @@ val list :
   Agent_trace_summary.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List Agent Traces.
 
-Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
+Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. Optionally filter by Conversation ID. The window defaults to the last 24 hours. Each summary covers all of the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
 
-{b Request:} [GET /accounts/{account_id}/workers/observability/agents/traces]
+{b Request:} [GET /accounts/{account_id}/observability/agents/traces]
 
 {b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
@@ -503,6 +507,8 @@ Lists Traces with Agent activity in the window, newest activity first, including
 @param service Only include work in which an Agent of this Worker service took part.
 
 @param agent Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.
+
+@param conversation_id Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace.
 
 @param from Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.
 
@@ -523,7 +529,7 @@ val get :
 
 Returns the summary of one Trace with Agent activity, with the same fields as the Trace list. Searches the full 7-day retention unless from or to narrow it. List the Trace's Agent spans with /agents/traces/\{traceId\}/events.
 
-{b Request:} [GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}]
+{b Request:} [GET /accounts/{account_id}/observability/agents/traces/{traceId}]
 
 {b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
@@ -546,9 +552,9 @@ val events :
   Telemetry_event.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List Agent Trace events.
 
-Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
+Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool), its MCP client spans and their events, newest first. The Trace's summary doesn't count MCP client spans that aren't Agent spans, such as initialize. Trace and span IDs are the same as in the Worker's trace, and a span's parentSpanId links it into the Agent tree when its parent is among these spans. A span whose parent is elsewhere is a root, such as an Agent run started inside an MCP server's tool. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
 
-{b Request:} [GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}/events]
+{b Request:} [GET /accounts/{account_id}/observability/agents/traces/{traceId}/events]
 
 {b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 

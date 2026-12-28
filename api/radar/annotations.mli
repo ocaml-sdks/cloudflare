@@ -500,7 +500,7 @@ Retrieves the latest annotations.
 
 {b Request:} [GET /radar/annotations]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -552,7 +552,7 @@ Retrieves a single annotation by ID.
 
 {b Request:} [GET /radar/annotations/{id}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

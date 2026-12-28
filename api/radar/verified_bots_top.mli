@@ -312,7 +312,7 @@ Retrieves the top verified bots by HTTP requests, with owner and category.
 
 {b Request:} [GET /radar/verified_bots/top/bots]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -354,7 +354,7 @@ Retrieves the top verified bot categories by HTTP requests, along with their cor
 
 {b Request:} [GET /radar/verified_bots/top/categories]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

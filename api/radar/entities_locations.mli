@@ -150,7 +150,7 @@ Retrieves a list of locations.
 
 {b Request:} [GET /radar/entities/locations]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -179,7 +179,7 @@ Retrieves the requested location information. (A confidence level below [5] indi
 
 {b Request:} [GET /radar/entities/locations/{location}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

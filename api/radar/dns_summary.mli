@@ -736,7 +736,7 @@ Retrieves the distribution of DNS queries by cache status.
 
 {b Request:} [GET /radar/dns/summary/cache_hit]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -790,7 +790,7 @@ Retrieves the distribution of DNS responses by DNSSEC (DNS Security Extensions) 
 
 {b Request:} [GET /radar/dns/summary/dnssec]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -844,7 +844,7 @@ Retrieves the distribution of DNS queries by DNSSEC (DNS Security Extensions) cl
 
 {b Request:} [GET /radar/dns/summary/dnssec_aware]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -898,7 +898,7 @@ Retrieves the distribution of DNSSEC-validated answers by end-to-end security st
 
 {b Request:} [GET /radar/dns/summary/dnssec_e2e]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -952,7 +952,7 @@ Retrieves the distribution of DNS queries by IP version.
 
 {b Request:} [GET /radar/dns/summary/ip_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1006,7 +1006,7 @@ Retrieves the distribution of DNS queries by matching answers.
 
 {b Request:} [GET /radar/dns/summary/matching_answer]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1059,7 +1059,7 @@ Retrieves the distribution of DNS queries by DNS transport protocol.
 
 {b Request:} [GET /radar/dns/summary/protocol]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1111,7 +1111,7 @@ Retrieves the distribution of DNS queries by type.
 
 {b Request:} [GET /radar/dns/summary/query_type]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1165,7 +1165,7 @@ Retrieves the distribution of DNS queries by response code.
 
 {b Request:} [GET /radar/dns/summary/response_code]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1219,7 +1219,7 @@ Retrieves the distribution of DNS queries by minimum response TTL.
 
 {b Request:} [GET /radar/dns/summary/response_ttl]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

@@ -39,3 +39,15 @@ let datetime_six_hours : (Ptime.t, t) Selection.t =
 (** The ID of the Queue *)
 let queue_id : (string, t) Selection.t =
   Field.scalar "queueId" "string" Field.(non_null named) Jsont.string
+
+(** Beta. Value of a specific resource tag on the queue when the message
+    operation was recorded. Returns an empty string when the tag is absent or
+    its value is empty. Requires the name argument. Grouping by tag without
+    queueId averages the backlog over every sampled message operation from all
+    queues with that tag value, so queues with more sampled rows carry more
+    weight. The result is not a total across queues. *)
+let tag ?name () : (string, t) Selection.t =
+  Field.scalar "tag" "string"
+    Field.(non_null named)
+    ~args:[ Field.opt "name" "string" Jsont.string name ]
+    Jsont.string

@@ -553,7 +553,7 @@ Retrieves the distribution of DNS queries to AS112 by DNSSEC (DNS Security Exten
 
 {b Request:} [GET /radar/as112/summary/dnssec]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -598,7 +598,7 @@ Retrieves the distribution of DNS queries to AS112 by EDNS (Extension Mechanisms
 
 {b Request:} [GET /radar/as112/summary/edns]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -643,7 +643,7 @@ Retrieves the distribution of DNS queries to AS112 by IP version.
 
 {b Request:} [GET /radar/as112/summary/ip_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -687,7 +687,7 @@ Retrieves the distribution of DNS queries to AS112 by protocol.
 
 {b Request:} [GET /radar/as112/summary/protocol]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -730,7 +730,7 @@ Retrieves the distribution of DNS queries to AS112 by type.
 
 {b Request:} [GET /radar/as112/summary/query_type]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -775,7 +775,7 @@ Retrieves the distribution of AS112 DNS requests classified by response code.
 
 {b Request:} [GET /radar/as112/summary/response_codes]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

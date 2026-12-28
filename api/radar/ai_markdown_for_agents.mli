@@ -350,7 +350,7 @@ Retrieves the overall median HTML-to-markdown reduction ratio for AI agent reque
 
 {b Request:} [GET /radar/ai/markdown_for_agents/summary]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -379,7 +379,7 @@ Retrieves the median HTML-to-markdown reduction ratio over time for AI agent req
 
 {b Request:} [GET /radar/ai/markdown_for_agents/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

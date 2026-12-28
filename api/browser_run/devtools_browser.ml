@@ -2,18 +2,31 @@
 
 [@@@warning "-30"]
 
-module Create_body_guardrails = struct
+module Create_browser_rendering_deprecated_body_guardrails = struct
   type t = {
     allowed_domain_sets : string list option;
     allowed_domains : string list option;
+    denied_domain_sets : string list option;
+    denied_domains : string list option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Create_body_guardrails"
-           (fun allowed_domain_sets allowed_domains ->
-             { allowed_domain_sets; allowed_domains })
+        (Jsont.Object.map
+           ~kind:"Create_browser_rendering_deprecated_body_guardrails"
+           (fun
+             allowed_domain_sets
+             allowed_domains
+             denied_domain_sets
+             denied_domains
+           ->
+             {
+               allowed_domain_sets;
+               allowed_domains;
+               denied_domain_sets;
+               denied_domains;
+             })
         |> Jsont.Object.mem "allowedDomainSets"
              (Jsont.option (Jsont.list Jsont.string))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -22,21 +35,34 @@ module Create_body_guardrails = struct
              (Jsont.option (Jsont.list Jsont.string))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.allowed_domains)
+        |> Jsont.Object.mem "deniedDomainSets"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.denied_domain_sets)
+        |> Jsont.Object.mem "deniedDomains"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.denied_domains)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?allowed_domain_sets ?allowed_domains () =
-    { allowed_domain_sets; allowed_domains }
+  let make ?allowed_domain_sets ?allowed_domains ?denied_domain_sets
+      ?denied_domains () =
+    { allowed_domain_sets; allowed_domains; denied_domain_sets; denied_domains }
 end
 
-module Create_body = struct
-  type t = { guardrails : Create_body_guardrails.t option }
+module Create_browser_rendering_deprecated_body = struct
+  type t = {
+    guardrails : Create_browser_rendering_deprecated_body_guardrails.t option;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Create_body" (fun guardrails -> { guardrails })
+        (Jsont.Object.map ~kind:"Create_browser_rendering_deprecated_body"
+           (fun guardrails -> { guardrails })
         |> Jsont.Object.mem "guardrails"
-             (Jsont.option Create_body_guardrails.jsont)
+             (Jsont.option
+                Create_browser_rendering_deprecated_body_guardrails.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.guardrails)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
@@ -44,13 +70,13 @@ module Create_body = struct
   let make ?guardrails () = { guardrails }
 end
 
-module Create_response = struct
+module Create_browser_rendering_deprecated_response = struct
   type t = { session_id : string; web_socket_debugger_url : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Create_response"
+        (Jsont.Object.map ~kind:"Create_browser_rendering_deprecated_response"
            (fun session_id web_socket_debugger_url ->
              { session_id; web_socket_debugger_url })
         |> Jsont.Object.mem "sessionId"
@@ -65,7 +91,7 @@ module Create_response = struct
     { session_id; web_socket_debugger_url }
 end
 
-module Delete_response_status = struct
+module Delete_browser_rendering_deprecated_response_status = struct
   type t = Closing | Closed | Other of string
 
   let of_string = function
@@ -81,25 +107,27 @@ module Delete_response_status = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.map ~kind:"Delete_response_status" ~dec:of_string ~enc:to_string
-           Jsont.string))
+        (Jsont.map ~kind:"Delete_browser_rendering_deprecated_response_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Delete_response = struct
-  type t = { status : Delete_response_status.t }
+module Delete_browser_rendering_deprecated_response = struct
+  type t = { status : Delete_browser_rendering_deprecated_response_status.t }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Delete_response" (fun status -> { status })
-        |> Jsont.Object.mem "status" Delete_response_status.jsont
+        (Jsont.Object.map ~kind:"Delete_browser_rendering_deprecated_response"
+           (fun status -> { status })
+        |> Jsont.Object.mem "status"
+             Delete_browser_rendering_deprecated_response_status.jsont
              ~enc:(fun (r : t) -> r.status)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status () = { status }
 end
 
-module Protocol_response_domains_item = struct
+module Protocol_browser_rendering_deprecated_response_domains_item = struct
   type t = {
     commands : Jsont.json option Cloudflare_runtime.String_map.t list option;
     dependencies : string list option;
@@ -112,7 +140,8 @@ module Protocol_response_domains_item = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Protocol_response_domains_item"
+        (Jsont.Object.map
+           ~kind:"Protocol_browser_rendering_deprecated_response_domains_item"
            (fun commands dependencies domain events experimental types ->
              { commands; dependencies; domain; events; experimental; types })
         |> Jsont.Object.mem "commands"
@@ -149,14 +178,15 @@ module Protocol_response_domains_item = struct
     { commands; dependencies; domain; events; experimental; types }
 end
 
-module Protocol_response_version = struct
+module Protocol_browser_rendering_deprecated_response_version = struct
   type t = { major : string; minor : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Protocol_response_version" (fun major minor ->
-             { major; minor })
+        (Jsont.Object.map
+           ~kind:"Protocol_browser_rendering_deprecated_response_version"
+           (fun major minor -> { major; minor })
         |> Jsont.Object.mem "major" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.major)
         |> Jsont.Object.mem "minor" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -166,24 +196,28 @@ module Protocol_response_version = struct
   let make ~major ~minor () = { major; minor }
 end
 
-module Protocol_response = struct
+module Protocol_browser_rendering_deprecated_response = struct
   type t = {
-    domains : Protocol_response_domains_item.t list;
-    version : Protocol_response_version.t option;
+    domains :
+      Protocol_browser_rendering_deprecated_response_domains_item.t list;
+    version : Protocol_browser_rendering_deprecated_response_version.t option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Protocol_response" (fun domains version ->
-             { domains; version })
+        (Jsont.Object.map ~kind:"Protocol_browser_rendering_deprecated_response"
+           (fun domains version -> { domains; version })
         |> Jsont.Object.mem "domains"
              (Cloudflare_runtime.lenient []
-                (Jsont.list Protocol_response_domains_item.jsont))
+                (Jsont.list
+                   Protocol_browser_rendering_deprecated_response_domains_item
+                   .jsont))
              ~dec_absent:[]
              ~enc:(fun (r : t) -> r.domains)
         |> Jsont.Object.mem "version"
-             (Jsont.option Protocol_response_version.jsont)
+             (Jsont.option
+                Protocol_browser_rendering_deprecated_response_version.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.version)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
@@ -191,7 +225,7 @@ module Protocol_response = struct
   let make ~domains ?version () = { domains; version }
 end
 
-module Version_response = struct
+module Version_browser_rendering_deprecated_response = struct
   type t = {
     browser : string;
     protocol_version : string;
@@ -204,7 +238,7 @@ module Version_response = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Version_response"
+        (Jsont.Object.map ~kind:"Version_browser_rendering_deprecated_response"
            (fun
              browser
              protocol_version
@@ -253,6 +287,87 @@ module Version_response = struct
     }
 end
 
+module Create_body = Create_browser_rendering_deprecated_body
+module Create_response = Create_browser_rendering_deprecated_response
+module Delete_response = Delete_browser_rendering_deprecated_response
+module Protocol_response = Protocol_browser_rendering_deprecated_response
+module Version_response = Version_browser_rendering_deprecated_response
+
+let create_browser_rendering_deprecated ~account_id ?keep_alive ?lab ?targets
+    ?live_view_url_expires_in_ms ?recording ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/devtools/browser";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "keep_alive"
+             Cloudflare_runtime.Query.float keep_alive;
+           Cloudflare_runtime.Query.opt "lab" Stdlib.string_of_bool lab;
+           Cloudflare_runtime.Query.opt "targets" Stdlib.string_of_bool targets;
+           Cloudflare_runtime.Query.opt "liveViewUrlExpiresInMs"
+             Cloudflare_runtime.Query.float live_view_url_expires_in_ms;
+           Cloudflare_runtime.Query.opt "recording" Stdlib.string_of_bool
+             recording;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Create_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         Create_browser_rendering_deprecated_response.jsont) ()
+
+let delete_browser_rendering_deprecated ~account_id ~session_id () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/devtools/browser/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         Delete_browser_rendering_deprecated_response.jsont) ()
+
+let protocol_browser_rendering_deprecated ~account_id ~session_id () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/devtools/browser/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+           "/json/protocol";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         Protocol_browser_rendering_deprecated_response.jsont)
+    ()
+
+let version_browser_rendering_deprecated ~account_id ~session_id () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/devtools/browser/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+           "/json/version";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         Version_browser_rendering_deprecated_response.jsont)
+    ()
+
 let create ~account_id ?keep_alive ?lab ?targets ?live_view_url_expires_in_ms
     ?recording ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -261,7 +376,7 @@ let create ~account_id ?keep_alive ?lab ?targets ?live_view_url_expires_in_ms
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/devtools/browser";
+           "/browser-run/devtools/browser";
          ])
     ~query:
       (Stdlib.List.concat
@@ -285,7 +400,7 @@ let delete ~account_id ~session_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/devtools/browser/";
+           "/browser-run/devtools/browser/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
          ])
     ~response:(Cloudflare_runtime.Json Delete_response.jsont) ()
@@ -297,7 +412,7 @@ let protocol ~account_id ~session_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/devtools/browser/";
+           "/browser-run/devtools/browser/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
            "/json/protocol";
          ])
@@ -310,7 +425,7 @@ let version ~account_id ~session_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/devtools/browser/";
+           "/browser-run/devtools/browser/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
            "/json/version";
          ])

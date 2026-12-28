@@ -123,6 +123,7 @@ end
 module Base_condition = struct
   type t = {
     attribute : string;
+    case_sensitive : bool option;
     operator : Base_condition_operator.t;
     value : Json_value.t;
   }
@@ -131,17 +132,22 @@ module Base_condition = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Base_condition"
-           (fun attribute operator value -> { attribute; operator; value })
+           (fun attribute case_sensitive operator value ->
+             { attribute; case_sensitive; operator; value })
         |> Jsont.Object.mem "attribute"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.attribute)
+        |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.case_sensitive)
         |> Jsont.Object.mem "operator" Base_condition_operator.jsont
              ~enc:(fun (r : t) -> r.operator)
         |> Jsont.Object.mem "value" Json_value.jsont ~enc:(fun (r : t) ->
             r.value)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~attribute ~operator ~value () = { attribute; operator; value }
+  let make ~attribute ?case_sensitive ~operator ~value () =
+    { attribute; case_sensitive; operator; value }
 end
 
 module Logical_condition_logical_operator = struct
@@ -195,7 +201,7 @@ module Condition4 = struct
              [
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
-                    ( [ "attribute"; "operator"; "value" ],
+                    ( [ "attribute"; "case_sensitive"; "operator"; "value" ],
                       [ "attribute"; "operator"; "value" ] ))
                  Base_condition.jsont
                  (fun x -> Base_condition x);
@@ -255,7 +261,7 @@ module Condition3 = struct
              [
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
-                    ( [ "attribute"; "operator"; "value" ],
+                    ( [ "attribute"; "case_sensitive"; "operator"; "value" ],
                       [ "attribute"; "operator"; "value" ] ))
                  Base_condition.jsont
                  (fun x -> Base_condition x);
@@ -315,7 +321,7 @@ module Condition2 = struct
              [
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
-                    ( [ "attribute"; "operator"; "value" ],
+                    ( [ "attribute"; "case_sensitive"; "operator"; "value" ],
                       [ "attribute"; "operator"; "value" ] ))
                  Base_condition.jsont
                  (fun x -> Base_condition x);
@@ -375,7 +381,7 @@ module Condition1 = struct
              [
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
-                    ( [ "attribute"; "operator"; "value" ],
+                    ( [ "attribute"; "case_sensitive"; "operator"; "value" ],
                       [ "attribute"; "operator"; "value" ] ))
                  Base_condition.jsont
                  (fun x -> Base_condition x);
@@ -435,7 +441,7 @@ module Condition = struct
              [
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
-                    ( [ "attribute"; "operator"; "value" ],
+                    ( [ "attribute"; "case_sensitive"; "operator"; "value" ],
                       [ "attribute"; "operator"; "value" ] ))
                  Base_condition.jsont
                  (fun x -> Base_condition x);

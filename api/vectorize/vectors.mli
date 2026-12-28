@@ -136,7 +136,7 @@ Example: [100]. *)
     cursor_expiration_timestamp : Ptime.t option;
         (** When the cursor expires as an ISO8601 string
 
-Example: [2025-08-12T20:32:52.469144957Z]. *)
+Example: [2025-08-12T20:32:52.469144957+00:00]. *)
     is_truncated : bool;
         (** Whether there are more vectors available beyond this response
 

@@ -86,7 +86,7 @@ module Usage_limit : sig
     resets_at : Ptime.t option;
         (** When a limited free account starts keeping events again, at the daily limit reset. null otherwise, including for paid accounts, which are brought back in stages.
 
-Example: [2026-10-30T00:00:00Z]. *)
+Example: [2026-10-30T00:00:00.000Z]. *)
     sample_rate : float;
         (** Share of the account's events being kept, from 0 to 1.
 

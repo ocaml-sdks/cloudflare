@@ -28,9 +28,8 @@ module Ppu_operator_configuration_result : sig
         (** How the operator pays for billable usage. manual until the account's Stripe onboarding is OK, then stripe, which it stays. Derived by DARIC and read-only. *)
     cf_verified : bool;
         (** Whether Cloudflare has verified the operator. Set by Cloudflare only. *)
-    default_price_usd_microcents : int64 option;
-        (** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one. *)
     enabled : bool;
+        (** Whether Cloudflare has enabled the operator. Set by Cloudflare only. *)
     id : string;
         (** Stable pay-per-use buyer identifier, which deals and the publisher's usage stats name. *)
     name : string;
@@ -42,8 +41,7 @@ module Ppu_operator_configuration_result : sig
   val make :
     billing_method:Ppu_operator_configuration_result_billing_method.t ->
     ?cf_verified:bool ->
-    ?default_price_usd_microcents:int64 ->
-    enabled:bool ->
+    ?enabled:bool ->
     id:string ->
     name:string ->
     unit ->
@@ -53,72 +51,40 @@ end
 
 (** Request body of {!val-replace}. *)
 module Ppu_operator_configuration : sig
-  type t = {
-    default_price_usd_microcents : int64 option option;
-        (** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. Optional: when omitted or null the operator has no default price, and one it had is cleared.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_price_usd_microcents = Some None }]. *)
-    enabled : bool option option;
-        (** Optional: when omitted or null the operator is disabled.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
-    name : string;
-  }
+  type t = { name : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?default_price_usd_microcents:int64 ->
-    ?enabled:bool ->
-    name:string ->
-    unit ->
-    t
+  val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** The operator configuration as write responses return it. Requests cannot set cf_verified. *)
+(** The operator configuration as write responses return it. Only Cloudflare sets enabled and cf_verified. *)
 module Ppu_operator_configuration_status : sig
   type t = {
     cf_verified : bool;
         (** Whether Cloudflare has verified the operator. Set by Cloudflare only. *)
-    default_price_usd_microcents : int64 option;
-        (** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one. *)
     enabled : bool;
+        (** Whether Cloudflare has enabled the operator. Set by Cloudflare only. *)
     name : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?cf_verified:bool ->
-    ?default_price_usd_microcents:int64 ->
-    enabled:bool ->
-    name:string ->
-    unit ->
-    t
+  val make : ?cf_verified:bool -> ?enabled:bool -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
 module Ppu_operator_configuration_update : sig
-  type t = {
-    default_price_usd_microcents : int64 option;
-        (** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. *)
-    enabled : bool option;
-    name : string option;
-  }
+  type t = { name : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?default_price_usd_microcents:int64 ->
-    ?enabled:bool ->
-    ?name:string ->
-    unit ->
-    t
+  val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -147,7 +113,7 @@ val replace :
   Ppu_operator_configuration_status.t Cloudflare_runtime.op
 (** Set pay-per-use operator configuration.
 
-Creates or updates the pay-per-use operator configuration for an account. The request replaces the whole configuration and only name is required: enabled is false and default_price_usd_microcents is unset when they are omitted or null, for an existing operator too. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.
+Creates or updates the pay-per-use buyer display name for an account while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer, and those read-only states are preserved on an existing buyer.
 
 {b Request:} [PUT /accounts/{account_id}/pay-per-use/buyer/configuration]
 
@@ -164,7 +130,7 @@ val edit :
   Ppu_operator_configuration_status.t Cloudflare_runtime.op
 (** Update pay-per-use operator configuration.
 
-Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.
+Updates the display name of an existing pay-per-use buyer configuration while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer.
 
 {b Request:} [PATCH /accounts/{account_id}/pay-per-use/buyer/configuration]
 

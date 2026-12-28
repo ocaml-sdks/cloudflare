@@ -79,4 +79,6 @@ val update :
 
 Partially updates the business profile (name, email, phone, address, and external metadata) associated with this organization's customer record, creating the profile if it does not exist. Changes apply to every account and organization sharing that profile. Omitted, empty, or null fields are left unchanged. Each profile field is limited to 1,000 UTF-8 bytes. Only available to members of the organization.
 
-{b Request:} [PUT /organizations/{organization_id}/profile] *)
+{b Request:} [PUT /organizations/{organization_id}/profile]
+
+@param organization_id The ID of the organization whose business profile to update. *)

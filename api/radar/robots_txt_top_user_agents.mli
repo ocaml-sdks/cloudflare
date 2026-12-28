@@ -292,7 +292,7 @@ Retrieves the top user agents on robots.txt files.
 
 {b Request:} [GET /radar/robots_txt/top/user_agents/directive]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

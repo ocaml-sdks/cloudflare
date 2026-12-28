@@ -47,7 +47,7 @@ module Feedback_diagnosis : sig
     prompt_version : string;
         (** Version of the prompt in [instructions].
 
-Example: [2026-11-24T00:00:00Z]. *)
+Example: [2026-11-24]. *)
     schema_version : int;  (** Version of this response format. *)
     submit : Feedback_diagnosis_submit.t;
         (** How to send the finished report. *)
@@ -506,14 +506,9 @@ Returns the Cloudflare team's whole-project feedback prompt. An agent follows [i
 {b Request:} [GET /feedback/diagnosis] *)
 
 val send :
-  user_agent:string ->
-  body:Feedback_submission.t ->
-  unit ->
-  Feedback_receipt.t Cloudflare_runtime.op
+  body:Feedback_submission.t -> unit -> Feedback_receipt.t Cloudflare_runtime.op
 (** Send feedback.
 
-Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the [submission_id].
+Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the [submission_id]. Only the cf CLI and the Cloudflare MCP server can send feedback ([User-Agent] starting with [cf-cli/<version>] or [cloudflare-mcp]); other clients receive 400 [missing_client_header].
 
-{b Request:} [POST /feedback/send]
-
-@param user_agent Identifies the client. Must start with [cf-cli/<version>] or [cloudflare-mcp]. *)
+{b Request:} [POST /feedback/send] *)

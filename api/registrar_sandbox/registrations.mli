@@ -426,7 +426,7 @@ module List_sort_by : sig
   (** JSON codec. *)
 end
 
-(** Physical mailing address for the registrant contact. *)
+(** Physical mailing address for the contact. *)
 module Registration_contact_address : sig
   type t = {
     city : string;  (** City or locality name.
@@ -467,7 +467,7 @@ end
 module Registration_contact_postal_info : sig
   type t = {
     address : Registration_contact_address.t;
-        (** Physical mailing address for the registrant contact. *)
+        (** Physical mailing address for the contact. *)
     name : string;
         (** Full legal name of the contact, including all required name components for an individual or authorized representative. Some registries require a complete personal name that includes a family or last name where applicable. Provide the complete name in this single field, for example [Ada Lovelace]; do not send separate first-name or last-name fields.
 
@@ -494,7 +494,7 @@ end
 module Registration_contact : sig
   type t = {
     email : string;
-        (** Email address for the registrant. Used for domain-related communications from the registry, including ownership verification and renewal notices.
+        (** Email address for the contact. Used for domain-related communications, such as ownership verification and renewal notices for the registrant.
 
 Example: [ada@example.com]. *)
     fax : string option;
@@ -636,7 +636,7 @@ Example: [1]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Provides error details when a workflow reaches the [failed] state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error [errors[].code] values in non-2xx responses. Surface [error.message] to the user for context. *)
+(** Provides error details when a workflow reaches the [failed] state, or [null] when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error [errors[].code] values in non-2xx responses. Surface [error.message] to the user for context. *)
 module Workflow_error : sig
   type t = {
     code : string;
@@ -660,7 +660,7 @@ end
 module Workflow_links : sig
   type t = {
     resource : string option;
-        (** URL to the domain resource.
+        (** URL to the resource affected by the workflow.
 
 Example: [/accounts/{account_id}/registrar/registrations/example.com]. *)
     self : string;
@@ -681,7 +681,7 @@ end
 {ul
 {- [pending]: The workflow awaits processing.}
 {- [in_progress]: Processing started. Continue polling [links.self]. An internal deadline limits the duration of this state.}
-{- [action_required]: The workflow pauses for user action. See [context.action] for details. Stop automated polling until the user completes the required action.}
+{- [action_required]: The workflow pauses for user action. See [context] for details. Stop automated polling until the user completes the required action.}
 {- [blocked]: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds.}
 {- [succeeded]: Terminal state. The operation completed successfully. [completed] equals [true]. For registrations, [context.registration] contains the resulting registration resource.}
 {- [failed]: Terminal state. The operation failed. [completed] equals [true]. See [error.code] and [error.message] for the reason. Require user review before retrying.}} *)
@@ -718,7 +718,7 @@ Example: [false]. *)
 For domain-centric workflows, [context.domain_name] identifies the workflow subject. *)
     created_at : Ptime.t option;
     error : Workflow_error.t option;
-        (** Provides error details when a workflow reaches the [failed] state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error [errors[].code] values in non-2xx responses. Surface [error.message] to the user for context. *)
+        (** Provides error details when a workflow reaches the [failed] state, or [null] when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error [errors[].code] values in non-2xx responses. Surface [error.message] to the user for context. *)
     links : Workflow_links.t;
     state : Workflow_status_state.t;
         (** Describes the workflow lifecycle state.
@@ -726,7 +726,7 @@ For domain-centric workflows, [context.domain_name] identifies the workflow subj
 {ul
 {- [pending]: The workflow awaits processing.}
 {- [in_progress]: Processing started. Continue polling [links.self]. An internal deadline limits the duration of this state.}
-{- [action_required]: The workflow pauses for user action. See [context.action] for details. Stop automated polling until the user completes the required action.}
+{- [action_required]: The workflow pauses for user action. See [context] for details. Stop automated polling until the user completes the required action.}
 {- [blocked]: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds.}
 {- [succeeded]: Terminal state. The operation completed successfully. [completed] equals [true]. For registrations, [context.registration] contains the resulting registration resource.}
 {- [failed]: Terminal state. The operation failed. [completed] equals [true]. See [error.code] and [error.message] for the reason. Require user review before retrying.}}
@@ -1066,3 +1066,7 @@ Use increasing backoff between polls. When the workflow remains blocked on a thi
 @param account_id Cloudflare account ID.
 
 @param domain_name Provides a fully qualified domain name (FQDN), including the extension (e.g., [example.com], [mybrand.app]). The domain name uniquely identifies a registration. Cloudflare permits only one registration per domain, making the domain name a natural idempotency key for registration requests. *)
+
+(** {1 Subgroups} *)
+
+module Contacts = Registrations_contacts

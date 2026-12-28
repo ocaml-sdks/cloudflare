@@ -408,7 +408,7 @@ Retrieves the distribution of connection stage by TCP connections terminated wit
 
 {b Request:} [GET /radar/tcp_resets_timeouts/summary]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -446,7 +446,7 @@ Retrieves the distribution of connection stage by TCP connections terminated wit
 
 {b Request:} [GET /radar/tcp_resets_timeouts/timeseries_groups]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

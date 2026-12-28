@@ -513,13 +513,13 @@ val arc :
   ?format:Format.t ->
   unit ->
   Arc_result.t Cloudflare_runtime.op
-(** Get email ARC validation summary.
+(** Get email security ARC validation summary.
 
 Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation.
 
 {b Request:} [GET /radar/email/security/summary/arc]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -555,13 +555,13 @@ val dkim :
   ?format:Format.t ->
   unit ->
   Dkim_result.t Cloudflare_runtime.op
-(** Get email DKIM validation summary.
+(** Get email security DKIM validation summary.
 
 Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation.
 
 {b Request:} [GET /radar/email/security/summary/dkim]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -597,13 +597,13 @@ val dmarc :
   ?format:Format.t ->
   unit ->
   Dmarc_result.t Cloudflare_runtime.op
-(** Get email DMARC validation summary.
+(** Get email security DMARC validation summary.
 
 Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation.
 
 {b Request:} [GET /radar/email/security/summary/dmarc]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -646,7 +646,7 @@ Retrieves the distribution of emails by malicious classification.
 
 {b Request:} [GET /radar/email/security/summary/malicious]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -691,7 +691,7 @@ Retrieves the proportion of emails by spam classification (spam vs. non-spam).
 
 {b Request:} [GET /radar/email/security/summary/spam]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -729,13 +729,13 @@ val spf :
   ?format:Format.t ->
   unit ->
   Spf_result.t Cloudflare_runtime.op
-(** Get email SPF validation summary.
+(** Get email security SPF validation summary.
 
 Retrieves the distribution of emails by SPF (Sender Policy Framework) validation.
 
 {b Request:} [GET /radar/email/security/summary/spf]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -778,7 +778,7 @@ Retrieves the proportion of emails by spoof classification (spoof vs. non-spoof)
 
 {b Request:} [GET /radar/email/security/summary/spoof]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -823,7 +823,7 @@ Retrieves the distribution of emails by threat categories.
 
 {b Request:} [GET /radar/email/security/summary/threat_category]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -867,7 +867,7 @@ Retrieves the distribution of emails by TLS version.
 
 {b Request:} [GET /radar/email/security/summary/tls_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

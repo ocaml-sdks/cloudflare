@@ -31,9 +31,11 @@ end
 module Sql_query_account_scope : sig
   type t = {
     account_tag : string;
-        (** Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string.
+        (** Deprecated. Use the account-scoped SQL endpoint, which takes the account from the URL path, and omit this field. During the migration period it remains accepted and must be a 32-character lowercase hex string; on an account-scoped request it must match the path account.
 
-Example: [0123456789abcdef0123456789abcdef]. *)
+Example: [0123456789abcdef0123456789abcdef].
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t
@@ -478,7 +480,9 @@ Example: [HTTP Traffic]. *)
     columns : Introspection_column.t list option;
         (** Present when [include_columns] is true, which also defaults to true when [dataset_name] is supplied. *)
     custom_attributes : Custom_attribute.t list option;
-        (** Present when [include_custom_attributes] is true and the dataset supports custom attributes. Deprecated in favor of [attributes]. *)
+        (** Deprecated. Use [attributes] instead. Present when [include_custom_attributes] is true and the dataset supports custom attributes.
+
+{b Deprecated.} *)
     description : string;  (** Human-readable description of the dataset. *)
     hidden : bool;
         (** Whether the dataset is de-emphasised in catalogue listings. A presentation hint only: a hidden dataset is still returned here and is just as queryable as any other. *)
@@ -538,7 +542,9 @@ Executes a SQL query against the analytics datasets available to the caller. Sen
 
 {b Request:} [POST /analytics/sql]
 
-{b Accepted API token permissions} (at least one required){b :} Account Analytics Read. *)
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@deprecated *)
 
 val query_ndjson :
   body:Sql_query_request.t -> unit -> string Cloudflare_runtime.op
@@ -550,7 +556,9 @@ Executes a SQL query against the analytics datasets available to the caller. Sen
 
 {b Request:} [POST /analytics/sql]
 
-{b Accepted API token permissions} (at least one required){b :} Account Analytics Read. *)
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@deprecated *)
 
 val query_tab_separated_values :
   body:Sql_query_request.t -> unit -> string Cloudflare_runtime.op
@@ -562,7 +570,9 @@ Executes a SQL query against the analytics datasets available to the caller. Sen
 
 {b Request:} [POST /analytics/sql]
 
-{b Accepted API token permissions} (at least one required){b :} Account Analytics Read. *)
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@deprecated *)
 
 val datasets :
   account_tag:string ->
@@ -588,11 +598,13 @@ Log Explorer datasets are listed only where the account has them, so they differ
 
 {b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
 
+@deprecated
+
 @param account_tag Account whose available analytics datasets are returned.
 
 @param include_columns Include column metadata for each returned dataset. Defaults to true when [dataset_name] is supplied, false otherwise.
 
-@param include_custom_attributes Include a capped set of custom attribute names and types observed during the preceding seven days, as [custom_attributes]. Requires a nonempty dataset_name. Deprecated in favor of [include_attributes].
+@param include_custom_attributes Deprecated. Use [include_attributes] instead. Include a capped set of custom attribute names and types observed during the preceding seven days, as [custom_attributes]. Requires a nonempty dataset_name.
 
 @param include_attributes Include a capped set of attribute names and types observed during the preceding seven days, as [attributes]. Requires a nonempty dataset_name. Replaces [include_custom_attributes], which is deprecated.
 

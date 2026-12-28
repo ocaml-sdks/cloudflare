@@ -333,7 +333,7 @@ Retrieves the top autonomous systems by network traffic (NetFlows).
 
 {b Request:} [GET /radar/netflows/top/ases]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -379,7 +379,7 @@ Retrieves the top locations by network traffic (NetFlows).
 
 {b Request:} [GET /radar/netflows/top/locations]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

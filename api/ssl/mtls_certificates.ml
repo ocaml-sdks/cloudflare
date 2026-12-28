@@ -137,10 +137,30 @@ module List_type_item = struct
            Jsont.string))
 end
 
+module Geo_key_policy = struct
+  type t = { region : string; use_case : string }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Geo_key_policy" (fun region use_case ->
+             { region; use_case })
+        |> Jsont.Object.mem "region"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "use_case"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.use_case)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~region ~use_case () = { region; use_case }
+end
+
 module Create_body = struct
   type t = {
     ca : bool;
     certificates : string;
+    geo_key_policy : Geo_key_policy.t option;
     name : string option;
     private_key : string option;
   }
@@ -149,13 +169,16 @@ module Create_body = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Create_body"
-           (fun ca certificates name private_key ->
-             { ca; certificates; name; private_key })
+           (fun ca certificates geo_key_policy name private_key ->
+             { ca; certificates; geo_key_policy; name; private_key })
         |> Jsont.Object.mem "ca" (Cloudflare_runtime.lenient false Jsont.bool)
              ~dec_absent:false ~enc:(fun (r : t) -> r.ca)
         |> Jsont.Object.mem "certificates"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.certificates)
+        |> Jsont.Object.mem "geo_key_policy" (Jsont.option Geo_key_policy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geo_key_policy)
         |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.name)
@@ -164,8 +187,8 @@ module Create_body = struct
              ~enc:(fun (r : t) -> r.private_key)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~ca ~certificates ?name ?private_key () =
-    { ca; certificates; name; private_key }
+  let make ~ca ~certificates ?geo_key_policy ?name ?private_key () =
+    { ca; certificates; geo_key_policy; name; private_key }
 end
 
 module Certificate_object_post = struct

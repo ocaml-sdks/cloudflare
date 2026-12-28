@@ -590,7 +590,7 @@ Retrieves the distribution of layer 3 attacks by bitrate over time.
 
 {b Request:} [GET /radar/attacks/layer3/timeseries_groups/bitrate]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -641,7 +641,7 @@ Retrieves the distribution of layer 3 attacks by duration over time.
 
 {b Request:} [GET /radar/attacks/layer3/timeseries_groups/duration]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -693,7 +693,7 @@ Retrieves the distribution of layer 3 attacks by targeted industry over time.
 
 {b Request:} [GET /radar/attacks/layer3/timeseries_groups/industry]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -745,7 +745,7 @@ Retrieves the distribution of layer 3 attacks by IP version over time.
 
 {b Request:} [GET /radar/attacks/layer3/timeseries_groups/ip_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -793,7 +793,7 @@ Retrieves the distribution of layer 3 attacks by protocol over time.
 
 {b Request:} [GET /radar/attacks/layer3/timeseries_groups/protocol]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -843,7 +843,7 @@ Retrieves the distribution of layer 3 attacks by vector over time.
 
 {b Request:} [GET /radar/attacks/layer3/timeseries_groups/vector]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -897,7 +897,7 @@ Retrieves the distribution of layer 3 attacks by targeted vertical over time.
 
 {b Request:} [GET /radar/attacks/layer3/timeseries_groups/vertical]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

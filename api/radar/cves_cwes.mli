@@ -326,7 +326,7 @@ Example: [CWE-502]. *)
     modified : string option;
         (** When MITRE last changed it, [YYYY-MM-DD].
 
-Example: [2025-04-03T00:00:00Z]. *)
+Example: [2025-04-03]. *)
     name : string;
         (** MITRE's name.
 
@@ -348,7 +348,7 @@ Example: [Deserialization of Untrusted Data]. *)
     submitted : string option;
         (** When MITRE added it, [YYYY-MM-DD].
 
-Example: [2006-07-19T00:00:00Z]. *)
+Example: [2006-07-19]. *)
     taxonomy_mappings : Get_result_cwe_taxonomy_mappings_item.t list option;
         (** Entries in other taxonomies it maps to. *)
     technical_nuance : string option;  (** Technical subtleties of it. *)
@@ -435,7 +435,7 @@ Retrieves everything MITRE's CWE catalog keeps about a weakness, category, group
 
 {b Request:} [GET /radar/cves/cwes/{cwe_id}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

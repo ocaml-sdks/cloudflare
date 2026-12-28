@@ -71,6 +71,7 @@ end
 (** Source configuration for the subscription *)
 module Event_source : sig
   type case =
+    | Browser_run
     | Images
     | Kv
     | R2

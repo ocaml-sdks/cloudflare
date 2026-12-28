@@ -138,6 +138,8 @@ Executes a SQL query against the analytics datasets available to the caller. SQL
 
 {b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
 
+@deprecated
+
 @param query SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. *)
 
 val get_ndjson : query:string -> unit -> string Cloudflare_runtime.op
@@ -150,6 +152,8 @@ Executes a SQL query against the analytics datasets available to the caller. SQL
 {b Request:} [GET /analytics/sql]
 
 {b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@deprecated
 
 @param query SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. *)
 
@@ -164,6 +168,8 @@ Executes a SQL query against the analytics datasets available to the caller. SQL
 {b Request:} [GET /analytics/sql]
 
 {b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@deprecated
 
 @param query SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. *)
 

@@ -37,7 +37,7 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-create}. *)
+(** Request body of {!val-create_media_alias}. *)
 module Direct_upload_request : sig
   type t = {
     allowed_origins : string list option;
@@ -51,7 +51,7 @@ Example: [creator-id_abcde12345]. *)
     encoding_mode : Encoding_mode.t option;
         (** Specifies whether to generate a preview rendition before the standard encoding ladder. [default] generates only the standard encoding ladder. [previewFirst] generates a preview rendition first. *)
     expiry : Ptime.t option;
-        (** The date and time after upload when videos will not be accepted.
+        (** The date and time after upload when videos will not be accepted. Defaults to 30 minutes from creation.
 
 Example: [2021-01-02T02:20:00Z]. *)
     max_duration_seconds : int;
@@ -96,7 +96,7 @@ Example: [0.529241]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [watermark] member of {!Create_result.t}. *)
+(** Type of the [watermark] member of {!Create_media_alias_result.t}. *)
 module Watermarks : sig
   type t = {
     created : Ptime.t option;
@@ -159,8 +159,8 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
-module Create_result : sig
+(** Response of {!val-create_media_alias}. *)
+module Create_media_alias_result : sig
   type t = {
     scheduled_deletion : Ptime.t option;
         (** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time.
@@ -190,9 +190,30 @@ Example: [www.example.com/samplepath]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+module Create_result = Create_media_alias_result
+(** Response of {!val-create}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val create_media_alias :
+  account_id:string ->
+  ?upload_creator:string ->
+  body:Direct_upload_request.t ->
+  unit ->
+  Create_media_alias_result.t Cloudflare_runtime.op
+(** Upload videos via direct upload URLs.
+
+Creates a direct upload endpoint that allows an end-user to upload a video without an API key. [encodingMode] is fixed when the upload URL is created and cannot be changed when the generated URL is used.
+
+{b Request:} [POST /accounts/{account_id}/media/direct_upload]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag.
+
+@param upload_creator A user-defined identifier for the media creator. *)
 
 val create :
   account_id:string ->
