@@ -135,9 +135,9 @@ module List_status : sig
   (** JSON codec. *)
 end
 
-(** Type of the [expected_type] member of {!Upload_result_warnings_item_Custom_metadata_value_not_indexed.t}. *)
+(** Type of the [expected_type] member of {!Upload_result_warnings_item_custom_metadata_value_not_indexed.t}. *)
 module
-  Upload_result_warnings_item_Custom_metadata_value_not_indexed_expected_type : sig
+  Upload_result_warnings_item_custom_metadata_value_not_indexed_expected_type : sig
   type t =
     | Text
     | Number
@@ -155,12 +155,13 @@ module
   (** JSON codec. *)
 end
 
-(** Members specific to [code = "custom_metadata_value_not_indexed"] in {!Upload_result_warnings_item.t}. *)
-module Upload_result_warnings_item_Custom_metadata_value_not_indexed : sig
+(** The members of [code = "custom_metadata_value_not_indexed"] in {!Upload_result_warnings_item.t}. *)
+module Upload_result_warnings_item_custom_metadata_value_not_indexed : sig
   type t = {
     expected_type :
-      Upload_result_warnings_item_Custom_metadata_value_not_indexed_expected_type
+      Upload_result_warnings_item_custom_metadata_value_not_indexed_expected_type
       .t;
+    field : string;
   }
 
   val jsont : t Jsont.t
@@ -168,33 +169,43 @@ module Upload_result_warnings_item_Custom_metadata_value_not_indexed : sig
 
   val make :
     expected_type:
-      Upload_result_warnings_item_Custom_metadata_value_not_indexed_expected_type
+      Upload_result_warnings_item_custom_metadata_value_not_indexed_expected_type
       .t ->
+    field:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [warnings] member of {!Upload_result.t}. *)
-module Upload_result_warnings_item : sig
-  type case =
-    | Custom_metadata_value_not_indexed of
-        Upload_result_warnings_item_Custom_metadata_value_not_indexed.t
-    | Custom_metadata_field_not_filterable
-    | Other of Jsont.json
-        (** A [code] that was not known when these bindings were generated: the
-            object's members other than the common ones, [code] included. *)
-
-  type t = {
-    field : string;
-    code : case;  (** The member [code] selects the case. *)
-  }
+(** The members of [code = "custom_metadata_field_not_filterable"] in {!Upload_result_warnings_item.t}. *)
+module Upload_result_warnings_item_custom_metadata_field_not_filterable : sig
+  type t = { field : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : field:string -> code:case -> unit -> t
+  val make : field:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [warnings] member of {!Upload_result.t}. *)
+module Upload_result_warnings_item : sig
+  type t =
+    | Custom_metadata_value_not_indexed of
+        Upload_result_warnings_item_custom_metadata_value_not_indexed.t
+        (** [code = "custom_metadata_value_not_indexed"] *)
+    | Custom_metadata_field_not_filterable of
+        Upload_result_warnings_item_custom_metadata_field_not_filterable.t
+        (** [code = "custom_metadata_field_not_filterable"] *)
+    | Other of Jsont.json
+        (** An object whose [code] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val field : t -> string
+  (** The member [field], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Response of {!val-upload}. *)

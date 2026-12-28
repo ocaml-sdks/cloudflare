@@ -469,7 +469,7 @@ module Export_result : sig
 end
 
 (** init *)
-module Import_body_Init : sig
+module Import_body_init : sig
   type t = {
     etag : string;
         (** Required when action is 'init' or 'ingest'. An md5 hash of the file you're uploading. Used to check if it already exists, and validate its contents before ingesting. *)
@@ -483,7 +483,7 @@ module Import_body_Init : sig
 end
 
 (** ingest *)
-module Import_body_Ingest : sig
+module Import_body_ingest : sig
   type t = {
     etag : string;
         (** An md5 hash of the file you're uploading. Used to check if it already exists, and validate its contents before ingesting. *)
@@ -498,7 +498,7 @@ module Import_body_Ingest : sig
 end
 
 (** poll *)
-module Import_body_Poll : sig
+module Import_body_poll : sig
   type t = {
     current_bookmark : string;
         (** This identifies the currently-running import, checking its status. *)
@@ -513,21 +513,16 @@ end
 
 (** Request body of {!val-import}. *)
 module Import_body : sig
-  type case =
-    | Init of Import_body_Init.t
-    | Ingest of Import_body_Ingest.t
-    | Poll of Import_body_Poll.t
+  type t =
+    | Init of Import_body_init.t  (** [action = "init"] *)
+    | Ingest of Import_body_ingest.t  (** [action = "ingest"] *)
+    | Poll of Import_body_poll.t  (** [action = "poll"] *)
     | Other of Jsont.json
-        (** A [action] that was not known when these bindings were generated: the
-            object's members other than the common ones, [action] included. *)
-
-  type t = { action : case  (** The member [action] selects the case. *) }
+        (** An object whose [action] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : action:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Region location hint of the database instance that handled the query. *)

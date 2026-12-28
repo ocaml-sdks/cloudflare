@@ -53,15 +53,50 @@ end
 
 module Worker_consumer_response = struct
   type t = {
+    consumer_id : string option;
+    created_on : Ptime.t option;
+    dead_letter_queue : string option;
+    queue_name : string option;
     script_name : string option;
     settings : Worker_consumer_request_settings.t option;
+    type_ : string option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Worker_consumer_response"
-           (fun script_name settings -> { script_name; settings })
+           (fun
+             consumer_id
+             created_on
+             dead_letter_queue
+             queue_name
+             script_name
+             settings
+             type_
+           ->
+             {
+               consumer_id;
+               created_on;
+               dead_letter_queue;
+               queue_name;
+               script_name;
+               settings;
+               type_;
+             })
+        |> Jsont.Object.mem "consumer_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumer_id)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dead_letter_queue)
+        |> Jsont.Object.mem "queue_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queue_name)
         |> Jsont.Object.mem "script_name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.script_name)
@@ -69,9 +104,22 @@ module Worker_consumer_response = struct
              (Jsont.option Worker_consumer_request_settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?script_name ?settings () = { script_name; settings }
+  let make ?consumer_id ?created_on ?dead_letter_queue ?queue_name ?script_name
+      ?settings ?type_ () =
+    {
+      consumer_id;
+      created_on;
+      dead_letter_queue;
+      queue_name;
+      script_name;
+      settings;
+      type_;
+    }
 end
 
 module Http_consumer_request_settings = struct
@@ -107,111 +155,161 @@ module Http_consumer_request_settings = struct
 end
 
 module Http_consumer_response = struct
-  type t = { settings : Http_consumer_request_settings.t option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Http_consumer_response" (fun settings ->
-             { settings })
-        |> Jsont.Object.mem "settings"
-             (Jsont.option Http_consumer_request_settings.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.settings)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?settings () = { settings }
-end
-
-module Consumer_response = struct
-  type case =
-    | Worker of Worker_consumer_response.t
-    | Http_pull of Http_consumer_response.t
-    | Other of Jsont.json
-
   type t = {
     consumer_id : string option;
     created_on : Ptime.t option;
     dead_letter_queue : string option;
     queue_name : string option;
-    type_ : case;
+    settings : Http_consumer_request_settings.t option;
+    type_ : string option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "worker"; "http_pull" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Worker =
-           Jsont.Object.Case.map (Stdlib.Option.Some "worker")
-             (object_codec Worker_consumer_response.jsont) ~dec:(fun x ->
-               Worker x)
-         in
-         let case_Http_pull =
-           Jsont.Object.Case.map (Stdlib.Option.Some "http_pull")
-             (object_codec Http_consumer_response.jsont) ~dec:(fun x ->
-               Http_pull x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Consumer_response"
-           (fun consumer_id created_on dead_letter_queue queue_name type_ ->
-             { consumer_id; created_on; dead_letter_queue; queue_name; type_ })
-         |> Jsont.Object.mem "consumer_id" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.consumer_id)
-         |> Jsont.Object.mem "created_on"
-              (Cloudflare_runtime.optional Openapi_runtime.date_time)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.created_on)
-         |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.dead_letter_queue)
-         |> Jsont.Object.mem "queue_name" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.queue_name)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Worker x -> Jsont.Object.Case.value case_Worker x
-                | Http_pull x -> Jsont.Object.Case.value case_Http_pull x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Worker; make case_Http_pull; make case_other ]
-         |> Jsont.Object.finish))
+        (Jsont.Object.map ~kind:"Http_consumer_response"
+           (fun
+             consumer_id
+             created_on
+             dead_letter_queue
+             queue_name
+             settings
+             type_
+           ->
+             {
+               consumer_id;
+               created_on;
+               dead_letter_queue;
+               queue_name;
+               settings;
+               type_;
+             })
+        |> Jsont.Object.mem "consumer_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumer_id)
+        |> Jsont.Object.mem "created_on"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dead_letter_queue)
+        |> Jsont.Object.mem "queue_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.queue_name)
+        |> Jsont.Object.mem "settings"
+             (Jsont.option Http_consumer_request_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?consumer_id ?created_on ?dead_letter_queue ?queue_name ~type_ () =
-    { consumer_id; created_on; dead_letter_queue; queue_name; type_ }
+  let make ?consumer_id ?created_on ?dead_letter_queue ?queue_name ?settings
+      ?type_ () =
+    { consumer_id; created_on; dead_letter_queue; queue_name; settings; type_ }
+end
+
+module Consumer_response = struct
+  type t =
+    | Worker of Worker_consumer_response.t
+    | Http_pull of Http_consumer_response.t
+    | Other of Jsont.json
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Cloudflare_runtime.Tagged.union ~kind:"Consumer_response" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "worker" ->
+                 Worker
+                   (Cloudflare_runtime.Tagged.case
+                      Worker_consumer_response.jsont j)
+             | Stdlib.Option.Some "http_pull" ->
+                 Http_pull
+                   (Cloudflare_runtime.Tagged.case Http_consumer_response.jsont
+                      j)
+             | _ -> Other j)
+           ~enc:(function
+             | Worker x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "worker"
+                   Worker_consumer_response.jsont x
+             | Http_pull x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "http_pull"
+                   Http_consumer_response.jsont x
+             | Other j -> j)))
+
+  module Shared__ = struct
+    type t = {
+      consumer_id : string option;
+      created_on : Ptime.t option;
+      dead_letter_queue : string option;
+      queue_name : string option;
+    }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Consumer_response"
+             (fun consumer_id created_on dead_letter_queue queue_name ->
+               { consumer_id; created_on; dead_letter_queue; queue_name })
+          |> Jsont.Object.mem "consumer_id" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.consumer_id)
+          |> Jsont.Object.mem "created_on"
+               (Cloudflare_runtime.optional Openapi_runtime.date_time)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.created_on)
+          |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.dead_letter_queue)
+          |> Jsont.Object.mem "queue_name" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.queue_name)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let consumer_id = function
+    | Worker x -> x.consumer_id
+    | Http_pull x -> x.consumer_id
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).consumer_id
+
+  let created_on = function
+    | Worker x -> x.created_on
+    | Http_pull x -> x.created_on
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).created_on
+
+  let dead_letter_queue = function
+    | Worker x -> x.dead_letter_queue
+    | Http_pull x -> x.dead_letter_queue
+    | Other j ->
+        (Cloudflare_runtime.Tagged.case Shared__.jsont j).dead_letter_queue
+
+  let queue_name = function
+    | Worker x -> x.queue_name
+    | Http_pull x -> x.queue_name
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).queue_name
 end
 
 module Worker_consumer_request = struct
   type t = {
+    dead_letter_queue : string option;
     script_name : string;
     settings : Worker_consumer_request_settings.t option;
+    type_ : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Worker_consumer_request"
-           (fun script_name settings -> { script_name; settings })
+           (fun dead_letter_queue script_name settings type_ ->
+             { dead_letter_queue; script_name; settings; type_ })
+        |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dead_letter_queue)
         |> Jsont.Object.mem "script_name"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.script_name)
@@ -219,86 +317,90 @@ module Worker_consumer_request = struct
              (Jsont.option Worker_consumer_request_settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~script_name ?settings () = { script_name; settings }
+  let make ?dead_letter_queue ~script_name ?settings () =
+    { dead_letter_queue; script_name; settings; type_ = "worker" }
 end
 
 module Http_consumer_request = struct
-  type t = { settings : Http_consumer_request_settings.t option }
+  type t = {
+    dead_letter_queue : string option;
+    settings : Http_consumer_request_settings.t option;
+    type_ : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Http_consumer_request" (fun settings ->
-             { settings })
+        (Jsont.Object.map ~kind:"Http_consumer_request"
+           (fun dead_letter_queue settings type_ ->
+             { dead_letter_queue; settings; type_ })
+        |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dead_letter_queue)
         |> Jsont.Object.mem "settings"
              (Jsont.option Http_consumer_request_settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?settings () = { settings }
+  let make ?dead_letter_queue ?settings () =
+    { dead_letter_queue; settings; type_ = "http_pull" }
 end
 
 module Consumer_request = struct
-  type case =
+  type t =
     | Worker of Worker_consumer_request.t
     | Http_pull of Http_consumer_request.t
     | Other of Jsont.json
 
-  type t = { dead_letter_queue : string option; type_ : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "worker"; "http_pull" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Worker =
-           Jsont.Object.Case.map (Stdlib.Option.Some "worker")
-             (object_codec Worker_consumer_request.jsont) ~dec:(fun x ->
-               Worker x)
-         in
-         let case_Http_pull =
-           Jsont.Object.Case.map (Stdlib.Option.Some "http_pull")
-             (object_codec Http_consumer_request.jsont) ~dec:(fun x ->
-               Http_pull x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Consumer_request"
-           (fun dead_letter_queue type_ -> { dead_letter_queue; type_ })
-         |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.dead_letter_queue)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Worker x -> Jsont.Object.Case.value case_Worker x
-                | Http_pull x -> Jsont.Object.Case.value case_Http_pull x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Worker; make case_Http_pull; make case_other ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Consumer_request" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "worker" ->
+                 Worker
+                   (Cloudflare_runtime.Tagged.case Worker_consumer_request.jsont
+                      j)
+             | Stdlib.Option.Some "http_pull" ->
+                 Http_pull
+                   (Cloudflare_runtime.Tagged.case Http_consumer_request.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Worker x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "worker"
+                   Worker_consumer_request.jsont x
+             | Http_pull x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "http_pull"
+                   Http_consumer_request.jsont x
+             | Other j -> j)))
 
-  let make ?dead_letter_queue ~type_ () = { dead_letter_queue; type_ }
+  module Shared__ = struct
+    type t = { dead_letter_queue : string option }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Consumer_request" (fun dead_letter_queue ->
+               { dead_letter_queue })
+          |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.dead_letter_queue)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let dead_letter_queue = function
+    | Worker x -> x.dead_letter_queue
+    | Http_pull x -> x.dead_letter_queue
+    | Other j ->
+        (Cloudflare_runtime.Tagged.case Shared__.jsont j).dead_letter_queue
 end
 
 let list ~account_id ~queue_id () =

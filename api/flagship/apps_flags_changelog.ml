@@ -607,13 +607,47 @@ module Flag = struct
     }
 end
 
-module Changelog_entry_Update_diff_value = struct
+module Changelog_entry_create = struct
+  type t = { after : Flag.t; flag_key : string }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Changelog_entry_create" (fun after flag_key ->
+             { after; flag_key })
+        |> Jsont.Object.mem "after" Flag.jsont ~enc:(fun (r : t) -> r.after)
+        |> Jsont.Object.mem "flag_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.flag_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~after ~flag_key () = { after; flag_key }
+end
+
+module Changelog_entry_delete = struct
+  type t = { after : Flag.t; flag_key : string }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Changelog_entry_delete" (fun after flag_key ->
+             { after; flag_key })
+        |> Jsont.Object.mem "after" Flag.jsont ~enc:(fun (r : t) -> r.after)
+        |> Jsont.Object.mem "flag_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.flag_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~after ~flag_key () = { after; flag_key }
+end
+
+module Changelog_entry_update_diff_value = struct
   type t = { from : Json_value.t option; to_ : Json_value.t option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Changelog_entry_Update_diff_value"
+        (Jsont.Object.map ~kind:"Changelog_entry_update_diff_value"
            (fun from to_ -> { from; to_ })
         |> Jsont.Object.mem "from" (Jsont.option Json_value.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -626,99 +660,97 @@ module Changelog_entry_Update_diff_value = struct
   let make ?from ?to_ () = { from; to_ }
 end
 
-module Changelog_entry_Update = struct
+module Changelog_entry_update = struct
   type t = {
-    diff : Changelog_entry_Update_diff_value.t Cloudflare_runtime.String_map.t;
+    after : Flag.t;
+    diff : Changelog_entry_update_diff_value.t Cloudflare_runtime.String_map.t;
+    flag_key : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Changelog_entry_Update" (fun diff -> { diff })
+        (Jsont.Object.map ~kind:"Changelog_entry_update"
+           (fun after diff flag_key -> { after; diff; flag_key })
+        |> Jsont.Object.mem "after" Flag.jsont ~enc:(fun (r : t) -> r.after)
         |> Jsont.Object.mem "diff"
              (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
                 (Jsont.Object.as_string_map
-                   Changelog_entry_Update_diff_value.jsont))
+                   Changelog_entry_update_diff_value.jsont))
              ~dec_absent:Cloudflare_runtime.String_map.empty
              ~enc:(fun (r : t) -> r.diff)
+        |> Jsont.Object.mem "flag_key"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.flag_key)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~diff () = { diff }
+  let make ~after ~diff ~flag_key () = { after; diff; flag_key }
 end
 
 module Changelog_entry = struct
-  type case =
-    | Create
-    | Delete
-    | Update of Changelog_entry_Update.t
+  type t =
+    | Create of Changelog_entry_create.t
+    | Delete of Changelog_entry_delete.t
+    | Update of Changelog_entry_update.t
     | Other of Jsont.json
-
-  type t = { after : Flag.t; flag_key : string; event : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"event" in
-         let known = [ "create"; "delete"; "update" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Create =
-           Jsont.Object.Case.map (Stdlib.Option.Some "create")
-             (Jsont.Object.map ~kind:"create" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Create)
-         in
-         let case_Delete =
-           Jsont.Object.Case.map (Stdlib.Option.Some "delete")
-             (Jsont.Object.map ~kind:"delete" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Delete)
-         in
-         let case_Update =
-           Jsont.Object.Case.map (Stdlib.Option.Some "update")
-             (object_codec Changelog_entry_Update.jsont) ~dec:(fun x ->
-               Update x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Changelog_entry" (fun after flag_key event ->
-             { after; flag_key; event })
-         |> Jsont.Object.mem "after" Flag.jsont ~enc:(fun (r : t) -> r.after)
-         |> Jsont.Object.mem "flag_key"
-              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-              ~enc:(fun (r : t) -> r.flag_key)
-         |> Jsont.Object.case_mem "event"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.event)
-              ~enc_case:(function
-                | Create -> Jsont.Object.Case.value case_Create ()
-                | Delete -> Jsont.Object.Case.value case_Delete ()
-                | Update x -> Jsont.Object.Case.value case_Update x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Create;
-                  make case_Delete;
-                  make case_Update;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Changelog_entry" ~tag:"event"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "create" ->
+                 Create
+                   (Cloudflare_runtime.Tagged.case Changelog_entry_create.jsont
+                      j)
+             | Stdlib.Option.Some "delete" ->
+                 Delete
+                   (Cloudflare_runtime.Tagged.case Changelog_entry_delete.jsont
+                      j)
+             | Stdlib.Option.Some "update" ->
+                 Update
+                   (Cloudflare_runtime.Tagged.case Changelog_entry_update.jsont
+                      j)
+             | _ -> Other j)
+           ~enc:(function
+             | Create x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"event" "create"
+                   Changelog_entry_create.jsont x
+             | Delete x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"event" "delete"
+                   Changelog_entry_delete.jsont x
+             | Update x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"event" "update"
+                   Changelog_entry_update.jsont x
+             | Other j -> j)))
 
-  let make ~after ~flag_key ~event () = { after; flag_key; event }
+  module Shared__ = struct
+    type t = { after : Flag.t; flag_key : string }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Changelog_entry" (fun after flag_key ->
+               { after; flag_key })
+          |> Jsont.Object.mem "after" Flag.jsont ~enc:(fun (r : t) -> r.after)
+          |> Jsont.Object.mem "flag_key"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.flag_key)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let after = function
+    | Create x -> x.after
+    | Delete x -> x.after
+    | Update x -> x.after
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).after
+
+  let flag_key = function
+    | Create x -> x.flag_key
+    | Delete x -> x.flag_key
+    | Update x -> x.flag_key
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).flag_key
 end
 
 let list ~account_id ~app_id ~flag_key ?limit ?cursor () =

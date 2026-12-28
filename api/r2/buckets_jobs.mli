@@ -4,26 +4,6 @@
 
 (** {1 Types} *)
 
-(** Lifecycle status of a bucket background job. *)
-module R2_bucket_job_status : sig
-  type t =
-    | ENQUEUED
-    | RUNNING
-    | COMPLETED
-    | FAILED
-    | CANCELLED
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Details specific to the prefix-delete job. *)
 module Prefix_delete_job_prefix_delete : sig
   type t = {
@@ -47,17 +27,54 @@ Example: [path/to/]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Lifecycle status of a bucket background job. *)
+module R2_bucket_job_status : sig
+  type t =
+    | ENQUEUED
+    | RUNNING
+    | COMPLETED
+    | FAILED
+    | CANCELLED
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Descriptor of a prefix-delete job. An empty prefix indicates a job that empties the whole bucket. *)
 module Prefix_delete_job : sig
   type t = {
+    end_time : Ptime.t option;
+        (** When the job finished. Absent while the job is still [ENQUEUED] or [RUNNING]. *)
+    id : string;  (** Unique identifier used to poll the job. *)
+    job_type : string;
+        (** The job kind.
+
+Always ["prefixDelete"]: [make] sets it. *)
     prefix_delete : Prefix_delete_job_prefix_delete.t;
         (** Details specific to the prefix-delete job. *)
+    start_time : Ptime.t option;  (** When the job was created. *)
+    status : R2_bucket_job_status.t;
+        (** Lifecycle status of a bucket background job. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : prefix_delete:Prefix_delete_job_prefix_delete.t -> unit -> t
+  val make :
+    ?end_time:Ptime.t ->
+    id:string ->
+    prefix_delete:Prefix_delete_job_prefix_delete.t ->
+    ?start_time:Ptime.t ->
+    status:R2_bucket_job_status.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -145,38 +162,18 @@ end
 (** Descriptor of a bucket-wide storage-class migration job. *)
 module Storage_class_migration_job : sig
   type t = {
-    storage_class_migration :
-      Storage_class_migration_job_storage_class_migration.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    storage_class_migration:
-      Storage_class_migration_job_storage_class_migration.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Descriptor of a bucket background job, discriminated by [jobType]. Returned by the Create Bucket Job, Get Bucket Job and List Bucket Jobs endpoints. A small operation can already be [COMPLETED] when it is returned. *)
-module R2_bucket_job : sig
-  type case =
-    | Prefix_delete of Prefix_delete_job.t
-    | Storage_class_migration of Storage_class_migration_job.t
-    | Other of Jsont.json
-        (** A [jobType] that was not known when these bindings were generated: the
-            object's members other than the common ones, [jobType] included. *)
-
-  type t = {
     end_time : Ptime.t option;
         (** When the job finished. Absent while the job is still [ENQUEUED] or [RUNNING]. *)
     id : string;  (** Unique identifier used to poll the job. *)
+    job_type : string;
+        (** The job kind.
+
+Always ["storageClassMigration"]: [make] sets it. *)
     start_time : Ptime.t option;  (** When the job was created. *)
     status : R2_bucket_job_status.t;
         (** Lifecycle status of a bucket background job. *)
-    job_type : case;  (** The member [jobType] selects the case. *)
+    storage_class_migration :
+      Storage_class_migration_job_storage_class_migration.t;
   }
 
   val jsont : t Jsont.t
@@ -187,10 +184,45 @@ module R2_bucket_job : sig
     id:string ->
     ?start_time:Ptime.t ->
     status:R2_bucket_job_status.t ->
-    job_type:case ->
+    storage_class_migration:
+      Storage_class_migration_job_storage_class_migration.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Descriptor of a bucket background job, discriminated by [jobType]. Returned by the Create Bucket Job, Get Bucket Job and List Bucket Jobs endpoints. A small operation can already be [COMPLETED] when it is returned. *)
+module R2_bucket_job : sig
+  type t =
+    | Prefix_delete of Prefix_delete_job.t  (** [jobType = "prefixDelete"] *)
+    | Storage_class_migration of Storage_class_migration_job.t
+        (** [jobType = "storageClassMigration"] *)
+    | Other of Jsont.json
+        (** An object whose [jobType] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val end_time : t -> Ptime.t option
+  (** The member [endTime], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+When the job finished. Absent while the job is still [ENQUEUED] or [RUNNING]. *)
+
+  val id : t -> string
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Unique identifier used to poll the job. *)
+
+  val start_time : t -> Ptime.t option
+  (** The member [startTime], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+When the job was created. *)
+
+  val status : t -> R2_bucket_job_status.t
+  (** The member [status], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Lifecycle status of a bucket background job. *)
 end
 
 (** Response of {!val-list}. *)
@@ -249,6 +281,7 @@ end
 (** Request body that creates a prefix-delete job. *)
 module Create_prefix_delete_job_request : sig
   type t = {
+    job_type : string;  (** Always ["prefixDelete"]: [make] sets it. *)
     prefix : string;
         (** Prefix matched against object keys. A non-empty value must end in [/]. An empty string empties the entire bucket.
 
@@ -284,6 +317,7 @@ module Create_storage_class_migration_job_request : sig
   type t = {
     destination_storage_class :
       Create_storage_class_migration_job_request_source_storage_class.t option;
+    job_type : string;  (** Always ["storageClassMigration"]: [make] sets it. *)
     source_storage_class :
       Create_storage_class_migration_job_request_source_storage_class.t option;
   }
@@ -303,20 +337,17 @@ end
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
-  type case =
+  type t =
     | Prefix_delete of Create_prefix_delete_job_request.t
+        (** [jobType = "prefixDelete"] *)
     | Storage_class_migration of Create_storage_class_migration_job_request.t
+        (** [jobType = "storageClassMigration"] *)
     | Other of Jsont.json
-        (** A [jobType] that was not known when these bindings were generated: the
-            object's members other than the common ones, [jobType] included. *)
-
-  type t = { job_type : case  (** The member [jobType] selects the case. *) }
+        (** An object whose [jobType] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : job_type:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

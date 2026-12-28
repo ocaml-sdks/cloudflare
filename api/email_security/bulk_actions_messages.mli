@@ -49,9 +49,10 @@ module Disposition_label : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "MOVE"] in {!Bulk_message_action_params.t}. *)
-module Bulk_message_action_params_MOVE : sig
+(** The members of [type = "MOVE"] in {!Bulk_message_action_params.t}. *)
+module Bulk_message_action_params_move : sig
   type t = {
+    client_recipient : string;
     destination : Mailbox_destination.t;
         (** The mailbox folder to move messages to. *)
     expected_disposition : Disposition_label.t option;
@@ -64,6 +65,7 @@ module Bulk_message_action_params_MOVE : sig
   (** JSON codec. *)
 
   val make :
+    client_recipient:string ->
     destination:Mailbox_destination.t ->
     ?expected_disposition:Disposition_label.t ->
     unit ->
@@ -71,25 +73,31 @@ module Bulk_message_action_params_MOVE : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [action_params] member of {!Bulk_action_message_detail.t}. *)
-module Bulk_message_action_params : sig
-  type case =
-    | MOVE of Bulk_message_action_params_MOVE.t
-    | RELEASE
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
-    client_recipient : string;
-    type_ : case;  (** The member [type] selects the case. *)
-  }
+(** The members of [type = "RELEASE"] in {!Bulk_message_action_params.t}. *)
+module Bulk_message_action_params_release : sig
+  type t = { client_recipient : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : client_recipient:string -> type_:case -> unit -> t
+  val make : client_recipient:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [action_params] member of {!Bulk_action_message_detail.t}. *)
+module Bulk_message_action_params : sig
+  type t =
+    | MOVE of Bulk_message_action_params_move.t  (** [type = "MOVE"] *)
+    | RELEASE of Bulk_message_action_params_release.t  (** [type = "RELEASE"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val client_recipient : t -> string
+  (** The member [client_recipient], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Type of the [action_type] member of {!Bulk_action_message_detail.t}. *)

@@ -351,13 +351,13 @@ module Reclassification_submission = struct
     { alert_id; escalated_submission_id; expected_disposition }
 end
 
-module Create_body_Reclassification = struct
+module Create_body_reclassification = struct
   type t = { messages : Reclassification_submission.t list }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Create_body_Reclassification" (fun messages ->
+        (Jsont.Object.map ~kind:"Create_body_reclassification" (fun messages ->
              { messages })
         |> Jsont.Object.mem "messages"
              (Cloudflare_runtime.lenient []
@@ -432,13 +432,13 @@ module Missed_detection_submission = struct
     }
 end
 
-module Create_body_Missed_detection = struct
+module Create_body_missed_detection = struct
   type t = { messages : Missed_detection_submission.t list }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Create_body_Missed_detection" (fun messages ->
+        (Jsont.Object.map ~kind:"Create_body_missed_detection" (fun messages ->
              { messages })
         |> Jsont.Object.mem "messages"
              (Cloudflare_runtime.lenient []
@@ -451,65 +451,34 @@ module Create_body_Missed_detection = struct
 end
 
 module Create_body = struct
-  type case =
-    | Reclassification of Create_body_Reclassification.t
-    | Missed_detection of Create_body_Missed_detection.t
+  type t =
+    | Reclassification of Create_body_reclassification.t
+    | Missed_detection of Create_body_missed_detection.t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "reclassification"; "missed_detection" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Reclassification =
-           Jsont.Object.Case.map (Stdlib.Option.Some "reclassification")
-             (object_codec Create_body_Reclassification.jsont) ~dec:(fun x ->
-               Reclassification x)
-         in
-         let case_Missed_detection =
-           Jsont.Object.Case.map (Stdlib.Option.Some "missed_detection")
-             (object_codec Create_body_Missed_detection.jsont) ~dec:(fun x ->
-               Missed_detection x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Create_body" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Reclassification x ->
-                    Jsont.Object.Case.value case_Reclassification x
-                | Missed_detection x ->
-                    Jsont.Object.Case.value case_Missed_detection x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Reclassification;
-                  make case_Missed_detection;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Create_body" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "reclassification" ->
+                 Reclassification
+                   (Cloudflare_runtime.Tagged.case
+                      Create_body_reclassification.jsont j)
+             | Stdlib.Option.Some "missed_detection" ->
+                 Missed_detection
+                   (Cloudflare_runtime.Tagged.case
+                      Create_body_missed_detection.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Reclassification x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "reclassification" Create_body_reclassification.jsont x
+             | Missed_detection x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "missed_detection" Create_body_missed_detection.jsont x
+             | Other j -> j)))
 end
 
 module Submission_result = struct

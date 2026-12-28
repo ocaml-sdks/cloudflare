@@ -4,13 +4,75 @@
 
 (** {1 Types} *)
 
+(** Response for access_application resources *)
+module Tagged_resource_object_access_application : sig
+  type t = {
+    type_ : string;  (** Always ["access_application"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Response for access_application_policy resources *)
 module Tagged_resource_object_access_application_policy : sig
   type t = {
+    type_ : string;
+        (** Always ["access_application_policy"]: [make] sets it. *)
     access_application_id : string;
         (** Access application ID is required only for access_application_policy resources
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
     zone_id : string;
         (** Identifier.
 
@@ -20,13 +82,403 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : access_application_id:string -> zone_id:string -> unit -> t
+  val make :
+    access_application_id:string ->
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for access_group resources *)
+module Tagged_resource_object_access_group : sig
+  type t = {
+    type_ : string;  (** Always ["access_group"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for access_service_token resources *)
+module Tagged_resource_object_access_service_token : sig
+  type t = {
+    type_ : string;  (** Always ["access_service_token"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for account resources *)
+module Tagged_resource_object_account : sig
+  type t = {
+    type_ : string;  (** Always ["account"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for account_ruleset resources *)
+module Tagged_resource_object_account_ruleset : sig
+  type t = {
+    type_ : string;  (** Always ["account_ruleset"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for ai_gateway resources *)
+module Tagged_resource_object_ai_gateway : sig
+  type t = {
+    type_ : string;  (** Always ["ai_gateway"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for ai_search_instance resources *)
+module Tagged_resource_object_ai_search_instance : sig
+  type t = {
+    type_ : string;  (** Always ["ai_search_instance"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for ai_search_namespace resources *)
+module Tagged_resource_object_ai_search_namespace : sig
+  type t = {
+    type_ : string;  (** Always ["ai_search_namespace"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for alerting_policy resources *)
+module Tagged_resource_object_alerting_policy : sig
+  type t = {
+    type_ : string;  (** Always ["alerting_policy"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for alerting_webhook resources *)
+module Tagged_resource_object_alerting_webhook : sig
+  type t = {
+    type_ : string;  (** Always ["alerting_webhook"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Response for api_gateway_operation resources *)
 module Tagged_resource_object_api_gateway_operation : sig
   type t = {
+    type_ : string;  (** Always ["api_gateway_operation"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
     zone_id : string;
         (** Identifier.
 
@@ -36,13 +488,122 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : zone_id:string -> unit -> t
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for app_library_application resources *)
+module Tagged_resource_object_app_library_application : sig
+  type t = {
+    type_ : string;  (** Always ["app_library_application"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for cloudflared_tunnel resources *)
+module Tagged_resource_object_cloudflared_tunnel : sig
+  type t = {
+    type_ : string;  (** Always ["cloudflared_tunnel"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Response for custom_certificate resources *)
 module Tagged_resource_object_custom_certificate : sig
   type t = {
+    type_ : string;  (** Always ["custom_certificate"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
     zone_id : string;
         (** Identifier.
 
@@ -52,13 +613,42 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : zone_id:string -> unit -> t
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Response for custom_hostname resources *)
 module Tagged_resource_object_custom_hostname : sig
   type t = {
+    type_ : string;  (** Always ["custom_hostname"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
     zone_id : string;
         (** Identifier.
 
@@ -68,13 +658,282 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : zone_id:string -> unit -> t
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for cws_deployment resources *)
+module Tagged_resource_object_cws_deployment : sig
+  type t = {
+    type_ : string;  (** Always ["cws_deployment"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for cws_policy resources *)
+module Tagged_resource_object_cws_policy : sig
+  type t = {
+    type_ : string;  (** Always ["cws_policy"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for cws_policy_set resources *)
+module Tagged_resource_object_cws_policy_set : sig
+  type t = {
+    type_ : string;  (** Always ["cws_policy_set"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for cws_workload resources *)
+module Tagged_resource_object_cws_workload : sig
+  type t = {
+    type_ : string;  (** Always ["cws_workload"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for d1_database resources *)
+module Tagged_resource_object_d1_database : sig
+  type t = {
+    type_ : string;  (** Always ["d1_database"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for device resources *)
+module Tagged_resource_object_device : sig
+  type t = {
+    type_ : string;  (** Always ["device"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Response for dns_record resources *)
 module Tagged_resource_object_dns_record : sig
   type t = {
+    type_ : string;  (** Always ["dns_record"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
     zone_id : string;
         (** Identifier.
 
@@ -84,13 +943,162 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : zone_id:string -> unit -> t
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for durable_object_namespace resources *)
+module Tagged_resource_object_durable_object_namespace : sig
+  type t = {
+    type_ : string;  (** Always ["durable_object_namespace"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for gateway_list resources *)
+module Tagged_resource_object_gateway_list : sig
+  type t = {
+    type_ : string;  (** Always ["gateway_list"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for gateway_rule resources *)
+module Tagged_resource_object_gateway_rule : sig
+  type t = {
+    type_ : string;  (** Always ["gateway_rule"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Response for healthcheck resources *)
 module Tagged_resource_object_healthcheck : sig
   type t = {
+    type_ : string;  (** Always ["healthcheck"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
     zone_id : string;
         (** Identifier.
 
@@ -100,13 +1108,162 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : zone_id:string -> unit -> t
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for image resources *)
+module Tagged_resource_object_image : sig
+  type t = {
+    type_ : string;  (** Always ["image"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for infrastructure_target resources *)
+module Tagged_resource_object_infrastructure_target : sig
+  type t = {
+    type_ : string;  (** Always ["infrastructure_target"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for kv_namespace resources *)
+module Tagged_resource_object_kv_namespace : sig
+  type t = {
+    type_ : string;  (** Always ["kv_namespace"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Response for load_balancer resources *)
 module Tagged_resource_object_load_balancer : sig
   type t = {
+    type_ : string;  (** Always ["load_balancer"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
     zone_id : string;
         (** Identifier.
 
@@ -116,13 +1273,123 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : zone_id:string -> unit -> t
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for load_balancer_monitor resources *)
+module Tagged_resource_object_load_balancer_monitor : sig
+  type t = {
+    type_ : string;  (** Always ["load_balancer_monitor"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for load_balancer_pool resources *)
+module Tagged_resource_object_load_balancer_pool : sig
+  type t = {
+    type_ : string;  (** Always ["load_balancer_pool"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Response for managed_client_certificate resources *)
 module Tagged_resource_object_managed_client_certificate : sig
   type t = {
+    type_ : string;
+        (** Always ["managed_client_certificate"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
     zone_id : string;
         (** Identifier.
 
@@ -132,7 +1399,15 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : zone_id:string -> unit -> t
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -161,136 +1436,7 @@ module Tagged_resource_object_namespace_worker : sig
   type t = {
     navigation : Namespace_worker_navigation.t option;
         (** Read-only routing metadata resolved from EWC using the account and immutable namespace Worker ID. Returned only by tagged-resource lists requested with include_navigation=true. Omitted when lookup is unavailable or the child has been deleted. Never supplied on tag writes or stored as extra_data. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?navigation:Namespace_worker_navigation.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Response for worker_route resources *)
-module Tagged_resource_object_worker_route : sig
-  type t = {
-    zone_id : string;
-        (** Identifier.
-
-Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : zone_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Response for worker_version resources *)
-module Tagged_resource_object_worker_version : sig
-  type t = {
-    worker_id : string;
-        (** Worker ID is required only for worker_version resources
-
-Example: [3f72a691-44b3-4c11-8642-c18a88ddaa5e]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : worker_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Response for zone resources *)
-module Tagged_resource_object_zone : sig
-  type t = {
-    zone_id : string;
-        (** Identifier.
-
-Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : zone_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Response for zone_ruleset resources *)
-module Tagged_resource_object_zone_ruleset : sig
-  type t = {
-    zone_id : string;
-        (** Identifier.
-
-Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : zone_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Response of {!val-get}. *)
-module Tagged_resource_object : sig
-  type case =
-    | Access_application
-    | Access_application_policy of
-        Tagged_resource_object_access_application_policy.t
-    | Access_group
-    | Access_service_token
-    | Account
-    | Account_ruleset
-    | Ai_gateway
-    | Ai_search_instance
-    | Ai_search_namespace
-    | Alerting_policy
-    | Alerting_webhook
-    | Api_gateway_operation of Tagged_resource_object_api_gateway_operation.t
-    | App_library_application
-    | Cloudflared_tunnel
-    | Custom_certificate of Tagged_resource_object_custom_certificate.t
-    | Custom_hostname of Tagged_resource_object_custom_hostname.t
-    | Cws_deployment
-    | Cws_policy
-    | Cws_policy_set
-    | Cws_workload
-    | D1_database
-    | Device
-    | Dns_record of Tagged_resource_object_dns_record.t
-    | Durable_object_namespace
-    | Gateway_list
-    | Gateway_rule
-    | Healthcheck of Tagged_resource_object_healthcheck.t
-    | Image
-    | Infrastructure_target
-    | Kv_namespace
-    | Load_balancer of Tagged_resource_object_load_balancer.t
-    | Load_balancer_monitor
-    | Load_balancer_pool
-    | Managed_client_certificate of
-        Tagged_resource_object_managed_client_certificate.t
-    | Namespace_worker of Tagged_resource_object_namespace_worker.t
-    | Pages_project
-    | Queue
-    | R2_bucket
-    | Resource_share
-    | Stream_live_input
-    | Stream_video
-    | Vectorize_index
-    | Worker
-    | Worker_route of Tagged_resource_object_worker_route.t
-    | Worker_version of Tagged_resource_object_worker_version.t
-    | Zone of Tagged_resource_object_zone.t
-    | Zone_ruleset of Tagged_resource_object_zone_ruleset.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
+    type_ : string;  (** Always ["namespace_worker"]: [make] sets it. *)
     etag : string;
         (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
 
@@ -311,7 +1457,47 @@ Example: [{"environment":"production","team":"engineering"}]. *)
         (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
 
 Example: [2024-01-15T10:30:00Z]. *)
-    type_ : case;  (** The member [type] selects the case. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?navigation:Namespace_worker_navigation.t ->
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for pages_project resources *)
+module Tagged_resource_object_pages_project : sig
+  type t = {
+    type_ : string;  (** Always ["pages_project"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -323,10 +1509,607 @@ Example: [2024-01-15T10:30:00Z]. *)
     name:string ->
     tags:string Cloudflare_runtime.String_map.t ->
     ?tags_updated_at:Ptime.t ->
-    type_:case ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Response for queue resources *)
+module Tagged_resource_object_queue : sig
+  type t = {
+    type_ : string;  (** Always ["queue"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for r2_bucket resources *)
+module Tagged_resource_object_r2_bucket : sig
+  type t = {
+    type_ : string;  (** Always ["r2_bucket"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for resource_share resources *)
+module Tagged_resource_object_resource_share : sig
+  type t = {
+    type_ : string;  (** Always ["resource_share"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for stream_live_input resources *)
+module Tagged_resource_object_stream_live_input : sig
+  type t = {
+    type_ : string;  (** Always ["stream_live_input"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for stream_video resources *)
+module Tagged_resource_object_stream_video : sig
+  type t = {
+    type_ : string;  (** Always ["stream_video"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for vectorize_index resources *)
+module Tagged_resource_object_vectorize_index : sig
+  type t = {
+    type_ : string;  (** Always ["vectorize_index"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for worker resources *)
+module Tagged_resource_object_worker : sig
+  type t = {
+    type_ : string;  (** Always ["worker"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for worker_route resources *)
+module Tagged_resource_object_worker_route : sig
+  type t = {
+    type_ : string;  (** Always ["worker_route"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+    zone_id : string;
+        (** Identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for worker_version resources *)
+module Tagged_resource_object_worker_version : sig
+  type t = {
+    type_ : string;  (** Always ["worker_version"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+    worker_id : string;
+        (** Worker ID is required only for worker_version resources
+
+Example: [3f72a691-44b3-4c11-8642-c18a88ddaa5e]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    worker_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for zone resources *)
+module Tagged_resource_object_zone : sig
+  type t = {
+    type_ : string;  (** Always ["zone"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+    zone_id : string;
+        (** Identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response for zone_ruleset resources *)
+module Tagged_resource_object_zone_ruleset : sig
+  type t = {
+    type_ : string;  (** Always ["zone_ruleset"]: [make] sets it. *)
+    etag : string;
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+    id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;
+        (** Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+    tags : string Cloudflare_runtime.String_map.t;
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+    tags_updated_at : Ptime.t option;
+        (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
+    zone_id : string;
+        (** Identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:Ptime.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-get}. *)
+module Tagged_resource_object : sig
+  type t =
+    | Access_application of Tagged_resource_object_access_application.t
+        (** [type = "access_application"] *)
+    | Access_application_policy of
+        Tagged_resource_object_access_application_policy.t
+        (** [type = "access_application_policy"] *)
+    | Access_group of Tagged_resource_object_access_group.t
+        (** [type = "access_group"] *)
+    | Access_service_token of Tagged_resource_object_access_service_token.t
+        (** [type = "access_service_token"] *)
+    | Account of Tagged_resource_object_account.t  (** [type = "account"] *)
+    | Account_ruleset of Tagged_resource_object_account_ruleset.t
+        (** [type = "account_ruleset"] *)
+    | Ai_gateway of Tagged_resource_object_ai_gateway.t
+        (** [type = "ai_gateway"] *)
+    | Ai_search_instance of Tagged_resource_object_ai_search_instance.t
+        (** [type = "ai_search_instance"] *)
+    | Ai_search_namespace of Tagged_resource_object_ai_search_namespace.t
+        (** [type = "ai_search_namespace"] *)
+    | Alerting_policy of Tagged_resource_object_alerting_policy.t
+        (** [type = "alerting_policy"] *)
+    | Alerting_webhook of Tagged_resource_object_alerting_webhook.t
+        (** [type = "alerting_webhook"] *)
+    | Api_gateway_operation of Tagged_resource_object_api_gateway_operation.t
+        (** [type = "api_gateway_operation"] *)
+    | App_library_application of
+        Tagged_resource_object_app_library_application.t
+        (** [type = "app_library_application"] *)
+    | Cloudflared_tunnel of Tagged_resource_object_cloudflared_tunnel.t
+        (** [type = "cloudflared_tunnel"] *)
+    | Custom_certificate of Tagged_resource_object_custom_certificate.t
+        (** [type = "custom_certificate"] *)
+    | Custom_hostname of Tagged_resource_object_custom_hostname.t
+        (** [type = "custom_hostname"] *)
+    | Cws_deployment of Tagged_resource_object_cws_deployment.t
+        (** [type = "cws_deployment"] *)
+    | Cws_policy of Tagged_resource_object_cws_policy.t
+        (** [type = "cws_policy"] *)
+    | Cws_policy_set of Tagged_resource_object_cws_policy_set.t
+        (** [type = "cws_policy_set"] *)
+    | Cws_workload of Tagged_resource_object_cws_workload.t
+        (** [type = "cws_workload"] *)
+    | D1_database of Tagged_resource_object_d1_database.t
+        (** [type = "d1_database"] *)
+    | Device of Tagged_resource_object_device.t  (** [type = "device"] *)
+    | Dns_record of Tagged_resource_object_dns_record.t
+        (** [type = "dns_record"] *)
+    | Durable_object_namespace of
+        Tagged_resource_object_durable_object_namespace.t
+        (** [type = "durable_object_namespace"] *)
+    | Gateway_list of Tagged_resource_object_gateway_list.t
+        (** [type = "gateway_list"] *)
+    | Gateway_rule of Tagged_resource_object_gateway_rule.t
+        (** [type = "gateway_rule"] *)
+    | Healthcheck of Tagged_resource_object_healthcheck.t
+        (** [type = "healthcheck"] *)
+    | Image of Tagged_resource_object_image.t  (** [type = "image"] *)
+    | Infrastructure_target of Tagged_resource_object_infrastructure_target.t
+        (** [type = "infrastructure_target"] *)
+    | Kv_namespace of Tagged_resource_object_kv_namespace.t
+        (** [type = "kv_namespace"] *)
+    | Load_balancer of Tagged_resource_object_load_balancer.t
+        (** [type = "load_balancer"] *)
+    | Load_balancer_monitor of Tagged_resource_object_load_balancer_monitor.t
+        (** [type = "load_balancer_monitor"] *)
+    | Load_balancer_pool of Tagged_resource_object_load_balancer_pool.t
+        (** [type = "load_balancer_pool"] *)
+    | Managed_client_certificate of
+        Tagged_resource_object_managed_client_certificate.t
+        (** [type = "managed_client_certificate"] *)
+    | Namespace_worker of Tagged_resource_object_namespace_worker.t
+        (** [type = "namespace_worker"] *)
+    | Pages_project of Tagged_resource_object_pages_project.t
+        (** [type = "pages_project"] *)
+    | Queue of Tagged_resource_object_queue.t  (** [type = "queue"] *)
+    | R2_bucket of Tagged_resource_object_r2_bucket.t
+        (** [type = "r2_bucket"] *)
+    | Resource_share of Tagged_resource_object_resource_share.t
+        (** [type = "resource_share"] *)
+    | Stream_live_input of Tagged_resource_object_stream_live_input.t
+        (** [type = "stream_live_input"] *)
+    | Stream_video of Tagged_resource_object_stream_video.t
+        (** [type = "stream_video"] *)
+    | Vectorize_index of Tagged_resource_object_vectorize_index.t
+        (** [type = "vectorize_index"] *)
+    | Worker of Tagged_resource_object_worker.t  (** [type = "worker"] *)
+    | Worker_route of Tagged_resource_object_worker_route.t
+        (** [type = "worker_route"] *)
+    | Worker_version of Tagged_resource_object_worker_version.t
+        (** [type = "worker_version"] *)
+    | Zone of Tagged_resource_object_zone.t  (** [type = "zone"] *)
+    | Zone_ruleset of Tagged_resource_object_zone_ruleset.t
+        (** [type = "zone_ruleset"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val etag : t -> string
+  (** The member [etag], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
+
+  val id : t -> string
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+
+  val name : t -> string
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Human-readable name of the resource.
+
+Example: [my-worker-script]. *)
+
+  val tags : t -> string Cloudflare_runtime.String_map.t
+  (** The member [tags], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
+
+  val tags_updated_at : t -> Ptime.t option
+  (** The member [tags_updated_at], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
+
+Example: [2024-01-15T10:30:00Z]. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}, {!val-update} and {!val-delete}. *)

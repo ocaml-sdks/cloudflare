@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Filter_node_Group_filter_combination = struct
+module Filter_node_group_filter_combination = struct
   type t = And | Or | AND | OR | Other of string
 
   let of_string = function
@@ -22,7 +22,7 @@ module Filter_node_Group_filter_combination = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.map ~kind:"Filter_node_Group_filter_combination" ~dec:of_string
+        (Jsont.map ~kind:"Filter_node_group_filter_combination" ~dec:of_string
            ~enc:to_string Jsont.string))
 end
 
@@ -191,6 +191,7 @@ end
 module Filter_leaf = struct
   type t = {
     key : string;
+    kind : string option;
     operation : Filter_leaf_operation.t;
     type_ : Filter_leaf_type.t;
     value : Filter_leaf_value.t option;
@@ -199,10 +200,14 @@ module Filter_leaf = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Filter_leaf" (fun key operation type_ value ->
-             { key; operation; type_; value })
+        (Jsont.Object.map ~kind:"Filter_leaf"
+           (fun key kind operation type_ value ->
+             { key; kind; operation; type_; value })
         |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.kind)
         |> Jsont.Object.mem "operation" Filter_leaf_operation.jsont
              ~enc:(fun (r : t) -> r.operation)
         |> Jsont.Object.mem "type" Filter_leaf_type.jsont ~enc:(fun (r : t) ->
@@ -212,28 +217,29 @@ module Filter_leaf = struct
              ~enc:(fun (r : t) -> r.value)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~key ~operation ~type_ ?value () = { key; operation; type_; value }
+  let make ~key ?kind ~operation ~type_ ?value () =
+    { key; kind; operation; type_; value }
 end
 
-module rec Filter_node_Group_rec : sig
+module rec Filter_node_group_rec : sig
   type t = {
-    filter_combination : Filter_node_Group_filter_combination.t;
+    filter_combination : Filter_node_group_filter_combination.t;
     filters : Filter_node_rec.t list;
   }
 
   val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
-    filter_combination : Filter_node_Group_filter_combination.t;
+    filter_combination : Filter_node_group_filter_combination.t;
     filters : Filter_node_rec.t list;
   }
 
   let self =
     lazy
-      (Jsont.Object.map ~kind:"Filter_node_Group"
+      (Jsont.Object.map ~kind:"Filter_node_group"
          (fun filter_combination filters -> { filter_combination; filters })
       |> Jsont.Object.mem "filterCombination"
-           Filter_node_Group_filter_combination.jsont ~enc:(fun (r : t) ->
+           Filter_node_group_filter_combination.jsont ~enc:(fun (r : t) ->
              r.filter_combination)
       |> Jsont.Object.mem "filters"
            (Cloudflare_runtime.lenient []
@@ -244,68 +250,44 @@ end = struct
 end
 
 and Filter_node_rec : sig
-  type case =
-    | Group of Filter_node_Group_rec.t
+  type t =
+    | Group of Filter_node_group_rec.t
     | Filter of Filter_leaf.t
     | Other of Jsont.json
-
-  type t = { kind : case }
 
   val self : t Jsont.t Stdlib.Lazy.t
 end = struct
-  type case =
-    | Group of Filter_node_Group_rec.t
+  type t =
+    | Group of Filter_node_group_rec.t
     | Filter of Filter_leaf.t
     | Other of Jsont.json
 
-  type t = { kind : case }
-
   let self =
     lazy
-      (let tagged = Cloudflare_runtime.Tagged.create ~name:"kind" in
-       let known = [ "group"; "filter" ] in
-       let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-       let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-        fun t ->
-         match Jsont.Repr.of_t t with
-         | Jsont.Repr.Rec l ->
-             object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-         | _ -> t
-       in
-       let case_Group =
-         Jsont.Object.Case.map (Stdlib.Option.Some "group")
-           (Stdlib.Lazy.force Filter_node_Group_rec.self) ~dec:(fun x ->
-             Group x)
-       in
-       let case_Filter =
-         Jsont.Object.Case.map (Stdlib.Option.Some "filter")
-           (object_codec Filter_leaf.jsont) ~dec:(fun x -> Filter x)
-       in
-       let case_other =
-         Jsont.Object.Case.map Stdlib.Option.None
-           (Jsont.Object.map Stdlib.Fun.id
-           |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-           |> Jsont.Object.finish)
-           ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-       in
-       Jsont.Object.map ~kind:"Filter_node" (fun kind -> { kind })
-       |> Jsont.Object.case_mem "kind"
-            (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-            ~tag_compare
-            ~enc:(fun (r : t) -> r.kind)
-            ~enc_case:(function
-              | Group x -> Jsont.Object.Case.value case_Group x
-              | Filter x -> Jsont.Object.Case.value case_Filter x
-              | Other j ->
-                  Jsont.Object.Case.value case_other
-                    (Cloudflare_runtime.Tagged.encode_other tagged j))
-            Jsont.Object.Case.
-              [ make case_Group; make case_Filter; make case_other ]
-       |> Jsont.Object.finish)
+      (Cloudflare_runtime.Tagged.union ~kind:"Filter_node" ~tag:"kind"
+         ~dec:(fun tag j ->
+           match tag with
+           | Stdlib.Option.Some "group" ->
+               Group
+                 (Cloudflare_runtime.Tagged.case
+                    (Jsont.rec' Filter_node_group_rec.self)
+                    j)
+           | Stdlib.Option.Some "filter" ->
+               Filter (Cloudflare_runtime.Tagged.case Filter_leaf.jsont j)
+           | _ -> Other j)
+         ~enc:(function
+           | Group x ->
+               Cloudflare_runtime.Tagged.encode_case ~tag:"kind" "group"
+                 (Jsont.rec' Filter_node_group_rec.self)
+                 x
+           | Filter x ->
+               Cloudflare_runtime.Tagged.encode_case ~tag:"kind" "filter"
+                 Filter_leaf.jsont x
+           | Other j -> j))
 end
 
-module Filter_node_Group = struct
-  include Filter_node_Group_rec
+module Filter_node_group = struct
+  include Filter_node_group_rec
 
   let jsont = Jsont.rec' self
   let make ~filter_combination ~filters () = { filter_combination; filters }
@@ -315,22 +297,21 @@ module Filter_node = struct
   include Filter_node_rec
 
   let jsont = Jsont.rec' self
-  let make ~kind () = { kind }
 end
 
-module Keys_body_filters_item_Group = struct
+module Keys_body_filters_item_group = struct
   type t = {
-    filter_combination : Filter_node_Group_filter_combination.t;
+    filter_combination : Filter_node_group_filter_combination.t;
     filters : Filter_node.t list;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Keys_body_filters_item_Group"
+        (Jsont.Object.map ~kind:"Keys_body_filters_item_group"
            (fun filter_combination filters -> { filter_combination; filters })
         |> Jsont.Object.mem "filterCombination"
-             Filter_node_Group_filter_combination.jsont ~enc:(fun (r : t) ->
+             Filter_node_group_filter_combination.jsont ~enc:(fun (r : t) ->
                r.filter_combination)
         |> Jsont.Object.mem "filters"
              (Cloudflare_runtime.lenient [] (Jsont.list Filter_node.jsont))
@@ -342,58 +323,33 @@ module Keys_body_filters_item_Group = struct
 end
 
 module Keys_body_filters_item = struct
-  type case =
-    | Group of Keys_body_filters_item_Group.t
+  type t =
+    | Group of Keys_body_filters_item_group.t
     | Filter of Filter_leaf.t
     | Other of Jsont.json
-
-  type t = { kind : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"kind" in
-         let known = [ "group"; "filter" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Group =
-           Jsont.Object.Case.map (Stdlib.Option.Some "group")
-             (object_codec Keys_body_filters_item_Group.jsont) ~dec:(fun x ->
-               Group x)
-         in
-         let case_Filter =
-           Jsont.Object.Case.map (Stdlib.Option.Some "filter")
-             (object_codec Filter_leaf.jsont) ~dec:(fun x -> Filter x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Keys_body_filters_item" (fun kind -> { kind })
-         |> Jsont.Object.case_mem "kind"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.kind)
-              ~enc_case:(function
-                | Group x -> Jsont.Object.Case.value case_Group x
-                | Filter x -> Jsont.Object.Case.value case_Filter x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Group; make case_Filter; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~kind () = { kind }
+        (Cloudflare_runtime.Tagged.union ~kind:"Keys_body_filters_item"
+           ~tag:"kind"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "group" ->
+                 Group
+                   (Cloudflare_runtime.Tagged.case
+                      Keys_body_filters_item_group.jsont j)
+             | Stdlib.Option.Some "filter" ->
+                 Filter (Cloudflare_runtime.Tagged.case Filter_leaf.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Group x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"kind" "group"
+                   Keys_body_filters_item_group.jsont x
+             | Filter x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"kind" "filter"
+                   Filter_leaf.jsont x
+             | Other j -> j)))
 end
 
 module Keys_body_needle_value = struct

@@ -218,28 +218,36 @@ module Version_assets = struct
 end
 
 module Binding_kind_ai = struct
-  type t = { name : string }
+  type t = { name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_ai" (fun name -> { name })
+        (Jsont.Object.map ~kind:"Binding_kind_ai" (fun name type_ ->
+             { name; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name () = { name }
+  let make ~name () = { name; type_ = "ai" }
 end
 
 module Binding_kind_ai_search = struct
-  type t = { instance_name : string; name : string; namespace : string option }
+  type t = {
+    instance_name : string;
+    name : string;
+    namespace : string option;
+    type_ : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_ai_search"
-           (fun instance_name name namespace ->
-             { instance_name; name; namespace })
+           (fun instance_name name namespace type_ ->
+             { instance_name; name; namespace; type_ })
         |> Jsont.Object.mem "instance_name"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.instance_name)
@@ -248,120 +256,142 @@ module Binding_kind_ai_search = struct
         |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~instance_name ~name ?namespace () =
-    { instance_name; name; namespace }
+    { instance_name; name; namespace; type_ = "ai_search" }
 end
 
 module Binding_kind_ai_search_namespace = struct
-  type t = { name : string; namespace : string }
+  type t = { name : string; namespace : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_ai_search_namespace"
-           (fun name namespace -> { name; namespace })
+           (fun name namespace type_ -> { name; namespace; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "namespace"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~namespace () = { name; namespace }
+  let make ~name ~namespace () =
+    { name; namespace; type_ = "ai_search_namespace" }
 end
 
 module Binding_kind_messaging = struct
-  type t = { name : string; namespace : string }
+  type t = { name : string; namespace : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_messaging" (fun name namespace ->
-             { name; namespace })
+        (Jsont.Object.map ~kind:"Binding_kind_messaging"
+           (fun name namespace type_ -> { name; namespace; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "namespace"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~namespace () = { name; namespace }
+  let make ~name ~namespace () = { name; namespace; type_ = "messaging" }
 end
 
 module Binding_kind_analytics_engine = struct
-  type t = { dataset : string; name : string }
+  type t = { dataset : string; name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_analytics_engine"
-           (fun dataset name -> { dataset; name })
+           (fun dataset name type_ -> { dataset; name; type_ })
         |> Jsont.Object.mem "dataset"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.dataset)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~dataset ~name () = { dataset; name }
+  let make ~dataset ~name () = { dataset; name; type_ = "analytics_engine" }
 end
 
 module Binding_kind_artifacts = struct
-  type t = { name : string; namespace : string }
+  type t = { name : string; namespace : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_artifacts" (fun name namespace ->
-             { name; namespace })
+        (Jsont.Object.map ~kind:"Binding_kind_artifacts"
+           (fun name namespace type_ -> { name; namespace; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "namespace"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~namespace () = { name; namespace }
+  let make ~name ~namespace () = { name; namespace; type_ = "artifacts" }
 end
 
 module Binding_kind_assets = struct
-  type t = { name : string }
+  type t = { name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_assets" (fun name -> { name })
+        (Jsont.Object.map ~kind:"Binding_kind_assets" (fun name type_ ->
+             { name; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name () = { name }
+  let make ~name () = { name; type_ = "assets" }
 end
 
 module Binding_kind_browser = struct
-  type t = { name : string }
+  type t = { name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_browser" (fun name -> { name })
+        (Jsont.Object.map ~kind:"Binding_kind_browser" (fun name type_ ->
+             { name; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name () = { name }
+  let make ~name () = { name; type_ = "browser" }
 end
 
 module Binding_kind_d1 = struct
-  type t = { database_id : string; id : string option; name : string }
+  type t = {
+    database_id : string;
+    id : string option;
+    name : string;
+    type_ : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_d1" (fun database_id id name ->
-             { database_id; id; name })
+        (Jsont.Object.map ~kind:"Binding_kind_d1"
+           (fun database_id id name type_ -> { database_id; id; name; type_ })
         |> Jsont.Object.mem "database_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.database_id)
@@ -370,26 +400,30 @@ module Binding_kind_d1 = struct
              ~enc:(fun (r : t) -> r.id)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~database_id ?id ~name () = { database_id; id; name }
+  let make ~database_id ?id ~name () = { database_id; id; name; type_ = "d1" }
 end
 
 module Binding_kind_data_blob = struct
-  type t = { name : string; part : string }
+  type t = { name : string; part : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_data_blob" (fun name part ->
-             { name; part })
+        (Jsont.Object.map ~kind:"Binding_kind_data_blob" (fun name part type_ ->
+             { name; part; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "part" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.part)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~part () = { name; part }
+  let make ~name ~part () = { name; part; type_ = "data_blob" }
 end
 
 module Binding_kind_dispatch_namespace_outbound_params_item = struct
@@ -468,13 +502,15 @@ module Binding_kind_dispatch_namespace = struct
     name : string;
     namespace : string;
     outbound : Binding_kind_dispatch_namespace_outbound.t option;
+    type_ : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_dispatch_namespace"
-           (fun name namespace outbound -> { name; namespace; outbound })
+           (fun name namespace outbound type_ ->
+             { name; namespace; outbound; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "namespace"
@@ -484,9 +520,12 @@ module Binding_kind_dispatch_namespace = struct
              (Jsont.option Binding_kind_dispatch_namespace_outbound.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.outbound)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~namespace ?outbound () = { name; namespace; outbound }
+  let make ~name ~namespace ?outbound () =
+    { name; namespace; outbound; type_ = "dispatch_namespace" }
 end
 
 module Binding_kind_durable_object_namespace = struct
@@ -497,6 +536,7 @@ module Binding_kind_durable_object_namespace = struct
     name : string;
     namespace_id : string option;
     script_name : string option;
+    type_ : string;
   }
 
   let jsont =
@@ -510,6 +550,7 @@ module Binding_kind_durable_object_namespace = struct
              name
              namespace_id
              script_name
+             type_
            ->
              {
                class_name;
@@ -518,6 +559,7 @@ module Binding_kind_durable_object_namespace = struct
                name;
                namespace_id;
                script_name;
+               type_;
              })
         |> Jsont.Object.mem "class_name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -536,6 +578,8 @@ module Binding_kind_durable_object_namespace = struct
         |> Jsont.Object.mem "script_name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.script_name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?class_name ?dispatch_namespace ?environment ~name ?namespace_id
@@ -547,30 +591,34 @@ module Binding_kind_durable_object_namespace = struct
       name;
       namespace_id;
       script_name;
+      type_ = "durable_object_namespace";
     }
 end
 
 module Binding_kind_hyperdrive = struct
-  type t = { id : string; name : string }
+  type t = { id : string; name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_hyperdrive" (fun id name ->
-             { id; name })
+        (Jsont.Object.map ~kind:"Binding_kind_hyperdrive" (fun id name type_ ->
+             { id; name; type_ })
         |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~id ~name () = { id; name }
+  let make ~id ~name () = { id; name; type_ = "hyperdrive" }
 end
 
 module Binding_kind_inherit = struct
   type t = {
     name : string;
     old_name : string option;
+    type_ : string;
     version_id : string option;
   }
 
@@ -578,169 +626,195 @@ module Binding_kind_inherit = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_inherit"
-           (fun name old_name version_id -> { name; old_name; version_id })
+           (fun name old_name type_ version_id ->
+             { name; old_name; type_; version_id })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "old_name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.old_name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "version_id" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.version_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ?old_name ?version_id () = { name; old_name; version_id }
+  let make ~name ?old_name ?version_id () =
+    { name; old_name; type_ = "inherit"; version_id }
 end
 
 module Binding_kind_images = struct
-  type t = { name : string }
+  type t = { name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_images" (fun name -> { name })
+        (Jsont.Object.map ~kind:"Binding_kind_images" (fun name type_ ->
+             { name; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name () = { name }
+  let make ~name () = { name; type_ = "images" }
 end
 
 module Binding_kind_json = struct
-  type t = { json : Jsont.json; name : string }
+  type t = { json : Jsont.json; name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_json" (fun json name ->
-             { json; name })
+        (Jsont.Object.map ~kind:"Binding_kind_json" (fun json name type_ ->
+             { json; name; type_ })
         |> Jsont.Object.mem "json" Jsont.json ~enc:(fun (r : t) -> r.json)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~json ~name () = { json; name }
+  let make ~json ~name () = { json; name; type_ = "json" }
 end
 
 module Binding_kind_kv_namespace = struct
-  type t = { name : string; namespace_id : string }
+  type t = { name : string; namespace_id : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_kv_namespace"
-           (fun name namespace_id -> { name; namespace_id })
+           (fun name namespace_id type_ -> { name; namespace_id; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "namespace_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.namespace_id)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~namespace_id () = { name; namespace_id }
+  let make ~name ~namespace_id () =
+    { name; namespace_id; type_ = "kv_namespace" }
 end
 
 module Binding_kind_media = struct
-  type t = { name : string }
+  type t = { name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_media" (fun name -> { name })
+        (Jsont.Object.map ~kind:"Binding_kind_media" (fun name type_ ->
+             { name; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name () = { name }
+  let make ~name () = { name; type_ = "media" }
 end
 
 module Binding_kind_mtls_certificate = struct
-  type t = { certificate_id : string; name : string }
+  type t = { certificate_id : string; name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_mtls_certificate"
-           (fun certificate_id name -> { certificate_id; name })
+           (fun certificate_id name type_ -> { certificate_id; name; type_ })
         |> Jsont.Object.mem "certificate_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.certificate_id)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~certificate_id ~name () = { certificate_id; name }
+  let make ~certificate_id ~name () =
+    { certificate_id; name; type_ = "mtls_certificate" }
 end
 
 module Binding_kind_plain_text = struct
-  type t = { name : string; text : string }
+  type t = { name : string; text : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_plain_text" (fun name text ->
-             { name; text })
+        (Jsont.Object.map ~kind:"Binding_kind_plain_text"
+           (fun name text type_ -> { name; text; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~text () = { name; text }
+  let make ~name ~text () = { name; text; type_ = "plain_text" }
 end
 
 module Binding_kind_pipelines = struct
-  type t = { name : string; pipeline : string }
+  type t = { name : string; pipeline : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_pipelines" (fun name pipeline ->
-             { name; pipeline })
+        (Jsont.Object.map ~kind:"Binding_kind_pipelines"
+           (fun name pipeline type_ -> { name; pipeline; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "pipeline"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.pipeline)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~pipeline () = { name; pipeline }
+  let make ~name ~pipeline () = { name; pipeline; type_ = "pipelines" }
 end
 
 module Binding_kind_k2 = struct
-  type t = { name : string; stream : string }
+  type t = { name : string; stream : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_k2" (fun name stream ->
-             { name; stream })
+        (Jsont.Object.map ~kind:"Binding_kind_k2" (fun name stream type_ ->
+             { name; stream; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "stream"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.stream)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~stream () = { name; stream }
+  let make ~name ~stream () = { name; stream; type_ = "k2" }
 end
 
 module Binding_kind_queue = struct
-  type t = { name : string; queue_name : string }
+  type t = { name : string; queue_name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_queue" (fun name queue_name ->
-             { name; queue_name })
+        (Jsont.Object.map ~kind:"Binding_kind_queue"
+           (fun name queue_name type_ -> { name; queue_name; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "queue_name"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.queue_name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~queue_name () = { name; queue_name }
+  let make ~name ~queue_name () = { name; queue_name; type_ = "queue" }
 end
 
 module Binding_kind_ratelimit_simple = struct
@@ -770,13 +844,15 @@ module Binding_kind_ratelimit = struct
     name : string;
     namespace_id : string;
     simple : Binding_kind_ratelimit_simple.t;
+    type_ : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_ratelimit"
-           (fun name namespace_id simple -> { name; namespace_id; simple })
+           (fun name namespace_id simple type_ ->
+             { name; namespace_id; simple; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "namespace_id"
@@ -784,9 +860,12 @@ module Binding_kind_ratelimit = struct
              ~enc:(fun (r : t) -> r.namespace_id)
         |> Jsont.Object.mem "simple" Binding_kind_ratelimit_simple.jsont
              ~enc:(fun (r : t) -> r.simple)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~namespace_id ~simple () = { name; namespace_id; simple }
+  let make ~name ~namespace_id ~simple () =
+    { name; namespace_id; simple; type_ = "ratelimit" }
 end
 
 module Binding_kind_r2_bucket_jurisdiction = struct
@@ -818,14 +897,15 @@ module Binding_kind_r2_bucket = struct
     bucket_name : string;
     jurisdiction : Binding_kind_r2_bucket_jurisdiction.t option;
     name : string;
+    type_ : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_r2_bucket"
-           (fun bucket_name jurisdiction name ->
-             { bucket_name; jurisdiction; name })
+           (fun bucket_name jurisdiction name type_ ->
+             { bucket_name; jurisdiction; name; type_ })
         |> Jsont.Object.mem "bucket_name"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.bucket_name)
@@ -835,27 +915,31 @@ module Binding_kind_r2_bucket = struct
              ~enc:(fun (r : t) -> r.jurisdiction)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bucket_name ?jurisdiction ~name () =
-    { bucket_name; jurisdiction; name }
+    { bucket_name; jurisdiction; name; type_ = "r2_bucket" }
 end
 
 module Binding_kind_secret_text = struct
-  type t = { name : string; text : string }
+  type t = { name : string; text : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_secret_text" (fun name text ->
-             { name; text })
+        (Jsont.Object.map ~kind:"Binding_kind_secret_text"
+           (fun name text type_ -> { name; text; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~text () = { name; text }
+  let make ~name ~text () = { name; text; type_ = "secret_text" }
 end
 
 module Binding_kind_send_email = struct
@@ -864,6 +948,7 @@ module Binding_kind_send_email = struct
     allowed_sender_addresses : string list option;
     destination_address : string option;
     name : string;
+    type_ : string;
   }
 
   let jsont =
@@ -875,12 +960,14 @@ module Binding_kind_send_email = struct
              allowed_sender_addresses
              destination_address
              name
+             type_
            ->
              {
                allowed_destination_addresses;
                allowed_sender_addresses;
                destination_address;
                name;
+               type_;
              })
         |> Jsont.Object.mem "allowed_destination_addresses"
              (Jsont.option (Jsont.list Jsont.string))
@@ -895,6 +982,8 @@ module Binding_kind_send_email = struct
              ~enc:(fun (r : t) -> r.destination_address)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_destination_addresses ?allowed_sender_addresses
@@ -904,6 +993,7 @@ module Binding_kind_send_email = struct
       allowed_sender_addresses;
       destination_address;
       name;
+      type_ = "send_email";
     }
 end
 
@@ -913,14 +1003,15 @@ module Binding_kind_service = struct
     environment : string option;
     name : string;
     service : string;
+    type_ : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_service"
-           (fun entrypoint environment name service ->
-             { entrypoint; environment; name; service })
+           (fun entrypoint environment name service type_ ->
+             { entrypoint; environment; name; service; type_ })
         |> Jsont.Object.mem "entrypoint" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.entrypoint)
@@ -932,70 +1023,84 @@ module Binding_kind_service = struct
         |> Jsont.Object.mem "service"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.service)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?entrypoint ?environment ~name ~service () =
-    { entrypoint; environment; name; service }
+    { entrypoint; environment; name; service; type_ = "service" }
 end
 
 module Binding_kind_text_blob = struct
-  type t = { name : string; part : string }
+  type t = { name : string; part : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_text_blob" (fun name part ->
-             { name; part })
+        (Jsont.Object.map ~kind:"Binding_kind_text_blob" (fun name part type_ ->
+             { name; part; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "part" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.part)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~part () = { name; part }
+  let make ~name ~part () = { name; part; type_ = "text_blob" }
 end
 
 module Binding_kind_vectorize = struct
-  type t = { index_name : string; name : string }
+  type t = { index_name : string; name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_vectorize" (fun index_name name ->
-             { index_name; name })
+        (Jsont.Object.map ~kind:"Binding_kind_vectorize"
+           (fun index_name name type_ -> { index_name; name; type_ })
         |> Jsont.Object.mem "index_name"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.index_name)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~index_name ~name () = { index_name; name }
+  let make ~index_name ~name () = { index_name; name; type_ = "vectorize" }
 end
 
 module Binding_kind_version_metadata = struct
-  type t = { name : string }
+  type t = { name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_version_metadata" (fun name ->
-             { name })
+        (Jsont.Object.map ~kind:"Binding_kind_version_metadata"
+           (fun name type_ -> { name; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name () = { name }
+  let make ~name () = { name; type_ = "version_metadata" }
 end
 
 module Binding_kind_secrets_store_secret = struct
-  type t = { name : string; secret_name : string; store_id : string }
+  type t = {
+    name : string;
+    secret_name : string;
+    store_id : string;
+    type_ : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_secrets_store_secret"
-           (fun name secret_name store_id -> { name; secret_name; store_id })
+           (fun name secret_name store_id type_ ->
+             { name; secret_name; store_id; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "secret_name"
@@ -1004,27 +1109,32 @@ module Binding_kind_secrets_store_secret = struct
         |> Jsont.Object.mem "store_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.store_id)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~secret_name ~store_id () = { name; secret_name; store_id }
+  let make ~name ~secret_name ~store_id () =
+    { name; secret_name; store_id; type_ = "secrets_store_secret" }
 end
 
 module Binding_kind_flagship = struct
-  type t = { app_id : string; name : string }
+  type t = { app_id : string; name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_flagship" (fun app_id name ->
-             { app_id; name })
+        (Jsont.Object.map ~kind:"Binding_kind_flagship"
+           (fun app_id name type_ -> { app_id; name; type_ })
         |> Jsont.Object.mem "app_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.app_id)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~app_id ~name () = { app_id; name }
+  let make ~app_id ~name () = { app_id; name; type_ = "flagship" }
 end
 
 module Binding_kind_secret_key_format = struct
@@ -1099,6 +1209,7 @@ module Binding_kind_secret_key = struct
     key_base64 : string option;
     key_jwk : Jsont.json option;
     name : string;
+    type_ : string;
     usages : Binding_kind_secret_key_usages_item.t list;
   }
 
@@ -1106,8 +1217,8 @@ module Binding_kind_secret_key = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_secret_key"
-           (fun algorithm format key_base64 key_jwk name usages ->
-             { algorithm; format; key_base64; key_jwk; name; usages })
+           (fun algorithm format key_base64 key_jwk name type_ usages ->
+             { algorithm; format; key_base64; key_jwk; name; type_; usages })
         |> Jsont.Object.mem "algorithm" Jsont.json ~enc:(fun (r : t) ->
             r.algorithm)
         |> Jsont.Object.mem "format" Binding_kind_secret_key_format.jsont
@@ -1120,6 +1231,8 @@ module Binding_kind_secret_key = struct
              ~enc:(fun (r : t) -> r.key_jwk)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "usages"
              (Cloudflare_runtime.lenient []
                 (Jsont.list Binding_kind_secret_key_usages_item.jsont))
@@ -1128,7 +1241,15 @@ module Binding_kind_secret_key = struct
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~algorithm ~format ?key_base64 ?key_jwk ~name ~usages () =
-    { algorithm; format; key_base64; key_jwk; name; usages }
+    {
+      algorithm;
+      format;
+      key_base64;
+      key_jwk;
+      name;
+      type_ = "secret_key";
+      usages;
+    }
 end
 
 module Binding_kind_workflow = struct
@@ -1136,6 +1257,7 @@ module Binding_kind_workflow = struct
     class_name : string option;
     name : string;
     script_name : string option;
+    type_ : string;
     workflow_name : string;
   }
 
@@ -1143,8 +1265,8 @@ module Binding_kind_workflow = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_workflow"
-           (fun class_name name script_name workflow_name ->
-             { class_name; name; script_name; workflow_name })
+           (fun class_name name script_name type_ workflow_name ->
+             { class_name; name; script_name; type_; workflow_name })
         |> Jsont.Object.mem "class_name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.class_name)
@@ -1153,48 +1275,54 @@ module Binding_kind_workflow = struct
         |> Jsont.Object.mem "script_name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.script_name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "workflow_name"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.workflow_name)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?class_name ~name ?script_name ~workflow_name () =
-    { class_name; name; script_name; workflow_name }
+    { class_name; name; script_name; type_ = "workflow"; workflow_name }
 end
 
 module Binding_kind_wasm_module = struct
-  type t = { name : string; part : string }
+  type t = { name : string; part : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_wasm_module" (fun name part ->
-             { name; part })
+        (Jsont.Object.map ~kind:"Binding_kind_wasm_module"
+           (fun name part type_ -> { name; part; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "part" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.part)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~part () = { name; part }
+  let make ~name ~part () = { name; part; type_ = "wasm_module" }
 end
 
 module Binding_kind_vpc_service = struct
-  type t = { name : string; service_id : string }
+  type t = { name : string; service_id : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_vpc_service"
-           (fun name service_id -> { name; service_id })
+           (fun name service_id type_ -> { name; service_id; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "service_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.service_id)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~service_id () = { name; service_id }
+  let make ~name ~service_id () = { name; service_id; type_ = "vpc_service" }
 end
 
 module Binding_kind_vpc_network = struct
@@ -1203,14 +1331,15 @@ module Binding_kind_vpc_network = struct
     name : string;
     network_id : string option;
     tunnel_id : string option;
+    type_ : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Binding_kind_vpc_network"
-           (fun identity name network_id tunnel_id ->
-             { identity; name; network_id; tunnel_id })
+           (fun identity name network_id tunnel_id type_ ->
+             { identity; name; network_id; tunnel_id; type_ })
         |> Jsont.Object.mem "identity" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.identity)
@@ -1222,29 +1351,33 @@ module Binding_kind_vpc_network = struct
         |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.tunnel_id)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?identity ~name ?network_id ?tunnel_id () =
-    { identity; name; network_id; tunnel_id }
+    { identity; name; network_id; tunnel_id; type_ = "vpc_network" }
 end
 
 module Binding_kind_worker_loader = struct
-  type t = { name : string }
+  type t = { name : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Binding_kind_worker_loader" (fun name ->
-             { name })
+        (Jsont.Object.map ~kind:"Binding_kind_worker_loader" (fun name type_ ->
+             { name; type_ })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name () = { name }
+  let make ~name () = { name; type_ = "worker_loader" }
 end
 
 module Binding_item = struct
-  type case =
+  type t =
     | Ai of Binding_kind_ai.t
     | Ai_search of Binding_kind_ai_search.t
     | Ai_search_namespace of Binding_kind_ai_search_namespace.t
@@ -1286,356 +1419,274 @@ module Binding_item = struct
     | Worker_loader of Binding_kind_worker_loader.t
     | Other of Jsont.json
 
-  type t = { type_ : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "ai";
-             "ai_search";
-             "ai_search_namespace";
-             "messaging";
-             "analytics_engine";
-             "artifacts";
-             "assets";
-             "browser";
-             "d1";
-             "data_blob";
-             "dispatch_namespace";
-             "durable_object_namespace";
-             "hyperdrive";
-             "inherit";
-             "images";
-             "json";
-             "kv_namespace";
-             "media";
-             "mtls_certificate";
-             "plain_text";
-             "pipelines";
-             "k2";
-             "queue";
-             "ratelimit";
-             "r2_bucket";
-             "secret_text";
-             "send_email";
-             "service";
-             "text_blob";
-             "vectorize";
-             "version_metadata";
-             "secrets_store_secret";
-             "flagship";
-             "secret_key";
-             "workflow";
-             "wasm_module";
-             "vpc_service";
-             "vpc_network";
-             "worker_loader";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Ai =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ai")
-             (object_codec Binding_kind_ai.jsont) ~dec:(fun x -> Ai x)
-         in
-         let case_Ai_search =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ai_search")
-             (object_codec Binding_kind_ai_search.jsont) ~dec:(fun x ->
-               Ai_search x)
-         in
-         let case_Ai_search_namespace =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ai_search_namespace")
-             (object_codec Binding_kind_ai_search_namespace.jsont)
-             ~dec:(fun x -> Ai_search_namespace x)
-         in
-         let case_Messaging =
-           Jsont.Object.Case.map (Stdlib.Option.Some "messaging")
-             (object_codec Binding_kind_messaging.jsont) ~dec:(fun x ->
-               Messaging x)
-         in
-         let case_Analytics_engine =
-           Jsont.Object.Case.map (Stdlib.Option.Some "analytics_engine")
-             (object_codec Binding_kind_analytics_engine.jsont) ~dec:(fun x ->
-               Analytics_engine x)
-         in
-         let case_Artifacts =
-           Jsont.Object.Case.map (Stdlib.Option.Some "artifacts")
-             (object_codec Binding_kind_artifacts.jsont) ~dec:(fun x ->
-               Artifacts x)
-         in
-         let case_Assets =
-           Jsont.Object.Case.map (Stdlib.Option.Some "assets")
-             (object_codec Binding_kind_assets.jsont) ~dec:(fun x -> Assets x)
-         in
-         let case_Browser =
-           Jsont.Object.Case.map (Stdlib.Option.Some "browser")
-             (object_codec Binding_kind_browser.jsont) ~dec:(fun x -> Browser x)
-         in
-         let case_D1 =
-           Jsont.Object.Case.map (Stdlib.Option.Some "d1")
-             (object_codec Binding_kind_d1.jsont) ~dec:(fun x -> D1 x)
-         in
-         let case_Data_blob =
-           Jsont.Object.Case.map (Stdlib.Option.Some "data_blob")
-             (object_codec Binding_kind_data_blob.jsont) ~dec:(fun x ->
-               Data_blob x)
-         in
-         let case_Dispatch_namespace =
-           Jsont.Object.Case.map (Stdlib.Option.Some "dispatch_namespace")
-             (object_codec Binding_kind_dispatch_namespace.jsont) ~dec:(fun x ->
-               Dispatch_namespace x)
-         in
-         let case_Durable_object_namespace =
-           Jsont.Object.Case.map (Stdlib.Option.Some "durable_object_namespace")
-             (object_codec Binding_kind_durable_object_namespace.jsont)
-             ~dec:(fun x -> Durable_object_namespace x)
-         in
-         let case_Hyperdrive =
-           Jsont.Object.Case.map (Stdlib.Option.Some "hyperdrive")
-             (object_codec Binding_kind_hyperdrive.jsont) ~dec:(fun x ->
-               Hyperdrive x)
-         in
-         let case_Inherit =
-           Jsont.Object.Case.map (Stdlib.Option.Some "inherit")
-             (object_codec Binding_kind_inherit.jsont) ~dec:(fun x -> Inherit x)
-         in
-         let case_Images =
-           Jsont.Object.Case.map (Stdlib.Option.Some "images")
-             (object_codec Binding_kind_images.jsont) ~dec:(fun x -> Images x)
-         in
-         let case_Json =
-           Jsont.Object.Case.map (Stdlib.Option.Some "json")
-             (object_codec Binding_kind_json.jsont) ~dec:(fun x -> Json x)
-         in
-         let case_Kv_namespace =
-           Jsont.Object.Case.map (Stdlib.Option.Some "kv_namespace")
-             (object_codec Binding_kind_kv_namespace.jsont) ~dec:(fun x ->
-               Kv_namespace x)
-         in
-         let case_Media =
-           Jsont.Object.Case.map (Stdlib.Option.Some "media")
-             (object_codec Binding_kind_media.jsont) ~dec:(fun x -> Media x)
-         in
-         let case_Mtls_certificate =
-           Jsont.Object.Case.map (Stdlib.Option.Some "mtls_certificate")
-             (object_codec Binding_kind_mtls_certificate.jsont) ~dec:(fun x ->
-               Mtls_certificate x)
-         in
-         let case_Plain_text =
-           Jsont.Object.Case.map (Stdlib.Option.Some "plain_text")
-             (object_codec Binding_kind_plain_text.jsont) ~dec:(fun x ->
-               Plain_text x)
-         in
-         let case_Pipelines =
-           Jsont.Object.Case.map (Stdlib.Option.Some "pipelines")
-             (object_codec Binding_kind_pipelines.jsont) ~dec:(fun x ->
-               Pipelines x)
-         in
-         let case_K2 =
-           Jsont.Object.Case.map (Stdlib.Option.Some "k2")
-             (object_codec Binding_kind_k2.jsont) ~dec:(fun x -> K2 x)
-         in
-         let case_Queue =
-           Jsont.Object.Case.map (Stdlib.Option.Some "queue")
-             (object_codec Binding_kind_queue.jsont) ~dec:(fun x -> Queue x)
-         in
-         let case_Ratelimit =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ratelimit")
-             (object_codec Binding_kind_ratelimit.jsont) ~dec:(fun x ->
-               Ratelimit x)
-         in
-         let case_R2_bucket =
-           Jsont.Object.Case.map (Stdlib.Option.Some "r2_bucket")
-             (object_codec Binding_kind_r2_bucket.jsont) ~dec:(fun x ->
-               R2_bucket x)
-         in
-         let case_Secret_text =
-           Jsont.Object.Case.map (Stdlib.Option.Some "secret_text")
-             (object_codec Binding_kind_secret_text.jsont) ~dec:(fun x ->
-               Secret_text x)
-         in
-         let case_Send_email =
-           Jsont.Object.Case.map (Stdlib.Option.Some "send_email")
-             (object_codec Binding_kind_send_email.jsont) ~dec:(fun x ->
-               Send_email x)
-         in
-         let case_Service =
-           Jsont.Object.Case.map (Stdlib.Option.Some "service")
-             (object_codec Binding_kind_service.jsont) ~dec:(fun x -> Service x)
-         in
-         let case_Text_blob =
-           Jsont.Object.Case.map (Stdlib.Option.Some "text_blob")
-             (object_codec Binding_kind_text_blob.jsont) ~dec:(fun x ->
-               Text_blob x)
-         in
-         let case_Vectorize =
-           Jsont.Object.Case.map (Stdlib.Option.Some "vectorize")
-             (object_codec Binding_kind_vectorize.jsont) ~dec:(fun x ->
-               Vectorize x)
-         in
-         let case_Version_metadata =
-           Jsont.Object.Case.map (Stdlib.Option.Some "version_metadata")
-             (object_codec Binding_kind_version_metadata.jsont) ~dec:(fun x ->
-               Version_metadata x)
-         in
-         let case_Secrets_store_secret =
-           Jsont.Object.Case.map (Stdlib.Option.Some "secrets_store_secret")
-             (object_codec Binding_kind_secrets_store_secret.jsont)
-             ~dec:(fun x -> Secrets_store_secret x)
-         in
-         let case_Flagship =
-           Jsont.Object.Case.map (Stdlib.Option.Some "flagship")
-             (object_codec Binding_kind_flagship.jsont) ~dec:(fun x ->
-               Flagship x)
-         in
-         let case_Secret_key =
-           Jsont.Object.Case.map (Stdlib.Option.Some "secret_key")
-             (object_codec Binding_kind_secret_key.jsont) ~dec:(fun x ->
-               Secret_key x)
-         in
-         let case_Workflow =
-           Jsont.Object.Case.map (Stdlib.Option.Some "workflow")
-             (object_codec Binding_kind_workflow.jsont) ~dec:(fun x ->
-               Workflow x)
-         in
-         let case_Wasm_module =
-           Jsont.Object.Case.map (Stdlib.Option.Some "wasm_module")
-             (object_codec Binding_kind_wasm_module.jsont) ~dec:(fun x ->
-               Wasm_module x)
-         in
-         let case_Vpc_service =
-           Jsont.Object.Case.map (Stdlib.Option.Some "vpc_service")
-             (object_codec Binding_kind_vpc_service.jsont) ~dec:(fun x ->
-               Vpc_service x)
-         in
-         let case_Vpc_network =
-           Jsont.Object.Case.map (Stdlib.Option.Some "vpc_network")
-             (object_codec Binding_kind_vpc_network.jsont) ~dec:(fun x ->
-               Vpc_network x)
-         in
-         let case_Worker_loader =
-           Jsont.Object.Case.map (Stdlib.Option.Some "worker_loader")
-             (object_codec Binding_kind_worker_loader.jsont) ~dec:(fun x ->
-               Worker_loader x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Binding_item" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Ai x -> Jsont.Object.Case.value case_Ai x
-                | Ai_search x -> Jsont.Object.Case.value case_Ai_search x
-                | Ai_search_namespace x ->
-                    Jsont.Object.Case.value case_Ai_search_namespace x
-                | Messaging x -> Jsont.Object.Case.value case_Messaging x
-                | Analytics_engine x ->
-                    Jsont.Object.Case.value case_Analytics_engine x
-                | Artifacts x -> Jsont.Object.Case.value case_Artifacts x
-                | Assets x -> Jsont.Object.Case.value case_Assets x
-                | Browser x -> Jsont.Object.Case.value case_Browser x
-                | D1 x -> Jsont.Object.Case.value case_D1 x
-                | Data_blob x -> Jsont.Object.Case.value case_Data_blob x
-                | Dispatch_namespace x ->
-                    Jsont.Object.Case.value case_Dispatch_namespace x
-                | Durable_object_namespace x ->
-                    Jsont.Object.Case.value case_Durable_object_namespace x
-                | Hyperdrive x -> Jsont.Object.Case.value case_Hyperdrive x
-                | Inherit x -> Jsont.Object.Case.value case_Inherit x
-                | Images x -> Jsont.Object.Case.value case_Images x
-                | Json x -> Jsont.Object.Case.value case_Json x
-                | Kv_namespace x -> Jsont.Object.Case.value case_Kv_namespace x
-                | Media x -> Jsont.Object.Case.value case_Media x
-                | Mtls_certificate x ->
-                    Jsont.Object.Case.value case_Mtls_certificate x
-                | Plain_text x -> Jsont.Object.Case.value case_Plain_text x
-                | Pipelines x -> Jsont.Object.Case.value case_Pipelines x
-                | K2 x -> Jsont.Object.Case.value case_K2 x
-                | Queue x -> Jsont.Object.Case.value case_Queue x
-                | Ratelimit x -> Jsont.Object.Case.value case_Ratelimit x
-                | R2_bucket x -> Jsont.Object.Case.value case_R2_bucket x
-                | Secret_text x -> Jsont.Object.Case.value case_Secret_text x
-                | Send_email x -> Jsont.Object.Case.value case_Send_email x
-                | Service x -> Jsont.Object.Case.value case_Service x
-                | Text_blob x -> Jsont.Object.Case.value case_Text_blob x
-                | Vectorize x -> Jsont.Object.Case.value case_Vectorize x
-                | Version_metadata x ->
-                    Jsont.Object.Case.value case_Version_metadata x
-                | Secrets_store_secret x ->
-                    Jsont.Object.Case.value case_Secrets_store_secret x
-                | Flagship x -> Jsont.Object.Case.value case_Flagship x
-                | Secret_key x -> Jsont.Object.Case.value case_Secret_key x
-                | Workflow x -> Jsont.Object.Case.value case_Workflow x
-                | Wasm_module x -> Jsont.Object.Case.value case_Wasm_module x
-                | Vpc_service x -> Jsont.Object.Case.value case_Vpc_service x
-                | Vpc_network x -> Jsont.Object.Case.value case_Vpc_network x
-                | Worker_loader x ->
-                    Jsont.Object.Case.value case_Worker_loader x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Ai;
-                  make case_Ai_search;
-                  make case_Ai_search_namespace;
-                  make case_Messaging;
-                  make case_Analytics_engine;
-                  make case_Artifacts;
-                  make case_Assets;
-                  make case_Browser;
-                  make case_D1;
-                  make case_Data_blob;
-                  make case_Dispatch_namespace;
-                  make case_Durable_object_namespace;
-                  make case_Hyperdrive;
-                  make case_Inherit;
-                  make case_Images;
-                  make case_Json;
-                  make case_Kv_namespace;
-                  make case_Media;
-                  make case_Mtls_certificate;
-                  make case_Plain_text;
-                  make case_Pipelines;
-                  make case_K2;
-                  make case_Queue;
-                  make case_Ratelimit;
-                  make case_R2_bucket;
-                  make case_Secret_text;
-                  make case_Send_email;
-                  make case_Service;
-                  make case_Text_blob;
-                  make case_Vectorize;
-                  make case_Version_metadata;
-                  make case_Secrets_store_secret;
-                  make case_Flagship;
-                  make case_Secret_key;
-                  make case_Workflow;
-                  make case_Wasm_module;
-                  make case_Vpc_service;
-                  make case_Vpc_network;
-                  make case_Worker_loader;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Binding_item" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "ai" ->
+                 Ai (Cloudflare_runtime.Tagged.case Binding_kind_ai.jsont j)
+             | Stdlib.Option.Some "ai_search" ->
+                 Ai_search
+                   (Cloudflare_runtime.Tagged.case Binding_kind_ai_search.jsont
+                      j)
+             | Stdlib.Option.Some "ai_search_namespace" ->
+                 Ai_search_namespace
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_ai_search_namespace.jsont j)
+             | Stdlib.Option.Some "messaging" ->
+                 Messaging
+                   (Cloudflare_runtime.Tagged.case Binding_kind_messaging.jsont
+                      j)
+             | Stdlib.Option.Some "analytics_engine" ->
+                 Analytics_engine
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_analytics_engine.jsont j)
+             | Stdlib.Option.Some "artifacts" ->
+                 Artifacts
+                   (Cloudflare_runtime.Tagged.case Binding_kind_artifacts.jsont
+                      j)
+             | Stdlib.Option.Some "assets" ->
+                 Assets
+                   (Cloudflare_runtime.Tagged.case Binding_kind_assets.jsont j)
+             | Stdlib.Option.Some "browser" ->
+                 Browser
+                   (Cloudflare_runtime.Tagged.case Binding_kind_browser.jsont j)
+             | Stdlib.Option.Some "d1" ->
+                 D1 (Cloudflare_runtime.Tagged.case Binding_kind_d1.jsont j)
+             | Stdlib.Option.Some "data_blob" ->
+                 Data_blob
+                   (Cloudflare_runtime.Tagged.case Binding_kind_data_blob.jsont
+                      j)
+             | Stdlib.Option.Some "dispatch_namespace" ->
+                 Dispatch_namespace
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_dispatch_namespace.jsont j)
+             | Stdlib.Option.Some "durable_object_namespace" ->
+                 Durable_object_namespace
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_durable_object_namespace.jsont j)
+             | Stdlib.Option.Some "hyperdrive" ->
+                 Hyperdrive
+                   (Cloudflare_runtime.Tagged.case Binding_kind_hyperdrive.jsont
+                      j)
+             | Stdlib.Option.Some "inherit" ->
+                 Inherit
+                   (Cloudflare_runtime.Tagged.case Binding_kind_inherit.jsont j)
+             | Stdlib.Option.Some "images" ->
+                 Images
+                   (Cloudflare_runtime.Tagged.case Binding_kind_images.jsont j)
+             | Stdlib.Option.Some "json" ->
+                 Json (Cloudflare_runtime.Tagged.case Binding_kind_json.jsont j)
+             | Stdlib.Option.Some "kv_namespace" ->
+                 Kv_namespace
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_kv_namespace.jsont j)
+             | Stdlib.Option.Some "media" ->
+                 Media
+                   (Cloudflare_runtime.Tagged.case Binding_kind_media.jsont j)
+             | Stdlib.Option.Some "mtls_certificate" ->
+                 Mtls_certificate
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_mtls_certificate.jsont j)
+             | Stdlib.Option.Some "plain_text" ->
+                 Plain_text
+                   (Cloudflare_runtime.Tagged.case Binding_kind_plain_text.jsont
+                      j)
+             | Stdlib.Option.Some "pipelines" ->
+                 Pipelines
+                   (Cloudflare_runtime.Tagged.case Binding_kind_pipelines.jsont
+                      j)
+             | Stdlib.Option.Some "k2" ->
+                 K2 (Cloudflare_runtime.Tagged.case Binding_kind_k2.jsont j)
+             | Stdlib.Option.Some "queue" ->
+                 Queue
+                   (Cloudflare_runtime.Tagged.case Binding_kind_queue.jsont j)
+             | Stdlib.Option.Some "ratelimit" ->
+                 Ratelimit
+                   (Cloudflare_runtime.Tagged.case Binding_kind_ratelimit.jsont
+                      j)
+             | Stdlib.Option.Some "r2_bucket" ->
+                 R2_bucket
+                   (Cloudflare_runtime.Tagged.case Binding_kind_r2_bucket.jsont
+                      j)
+             | Stdlib.Option.Some "secret_text" ->
+                 Secret_text
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_secret_text.jsont j)
+             | Stdlib.Option.Some "send_email" ->
+                 Send_email
+                   (Cloudflare_runtime.Tagged.case Binding_kind_send_email.jsont
+                      j)
+             | Stdlib.Option.Some "service" ->
+                 Service
+                   (Cloudflare_runtime.Tagged.case Binding_kind_service.jsont j)
+             | Stdlib.Option.Some "text_blob" ->
+                 Text_blob
+                   (Cloudflare_runtime.Tagged.case Binding_kind_text_blob.jsont
+                      j)
+             | Stdlib.Option.Some "vectorize" ->
+                 Vectorize
+                   (Cloudflare_runtime.Tagged.case Binding_kind_vectorize.jsont
+                      j)
+             | Stdlib.Option.Some "version_metadata" ->
+                 Version_metadata
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_version_metadata.jsont j)
+             | Stdlib.Option.Some "secrets_store_secret" ->
+                 Secrets_store_secret
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_secrets_store_secret.jsont j)
+             | Stdlib.Option.Some "flagship" ->
+                 Flagship
+                   (Cloudflare_runtime.Tagged.case Binding_kind_flagship.jsont j)
+             | Stdlib.Option.Some "secret_key" ->
+                 Secret_key
+                   (Cloudflare_runtime.Tagged.case Binding_kind_secret_key.jsont
+                      j)
+             | Stdlib.Option.Some "workflow" ->
+                 Workflow
+                   (Cloudflare_runtime.Tagged.case Binding_kind_workflow.jsont j)
+             | Stdlib.Option.Some "wasm_module" ->
+                 Wasm_module
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_wasm_module.jsont j)
+             | Stdlib.Option.Some "vpc_service" ->
+                 Vpc_service
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_vpc_service.jsont j)
+             | Stdlib.Option.Some "vpc_network" ->
+                 Vpc_network
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_vpc_network.jsont j)
+             | Stdlib.Option.Some "worker_loader" ->
+                 Worker_loader
+                   (Cloudflare_runtime.Tagged.case
+                      Binding_kind_worker_loader.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Ai x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "ai"
+                   Binding_kind_ai.jsont x
+             | Ai_search x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "ai_search"
+                   Binding_kind_ai_search.jsont x
+             | Ai_search_namespace x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "ai_search_namespace" Binding_kind_ai_search_namespace.jsont
+                   x
+             | Messaging x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "messaging"
+                   Binding_kind_messaging.jsont x
+             | Analytics_engine x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "analytics_engine" Binding_kind_analytics_engine.jsont x
+             | Artifacts x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "artifacts"
+                   Binding_kind_artifacts.jsont x
+             | Assets x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "assets"
+                   Binding_kind_assets.jsont x
+             | Browser x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "browser"
+                   Binding_kind_browser.jsont x
+             | D1 x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "d1"
+                   Binding_kind_d1.jsont x
+             | Data_blob x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "data_blob"
+                   Binding_kind_data_blob.jsont x
+             | Dispatch_namespace x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "dispatch_namespace" Binding_kind_dispatch_namespace.jsont x
+             | Durable_object_namespace x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "durable_object_namespace"
+                   Binding_kind_durable_object_namespace.jsont x
+             | Hyperdrive x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "hyperdrive"
+                   Binding_kind_hyperdrive.jsont x
+             | Inherit x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "inherit"
+                   Binding_kind_inherit.jsont x
+             | Images x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "images"
+                   Binding_kind_images.jsont x
+             | Json x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "json"
+                   Binding_kind_json.jsont x
+             | Kv_namespace x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "kv_namespace" Binding_kind_kv_namespace.jsont x
+             | Media x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "media"
+                   Binding_kind_media.jsont x
+             | Mtls_certificate x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "mtls_certificate" Binding_kind_mtls_certificate.jsont x
+             | Plain_text x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "plain_text"
+                   Binding_kind_plain_text.jsont x
+             | Pipelines x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "pipelines"
+                   Binding_kind_pipelines.jsont x
+             | K2 x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "k2"
+                   Binding_kind_k2.jsont x
+             | Queue x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "queue"
+                   Binding_kind_queue.jsont x
+             | Ratelimit x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "ratelimit"
+                   Binding_kind_ratelimit.jsont x
+             | R2_bucket x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "r2_bucket"
+                   Binding_kind_r2_bucket.jsont x
+             | Secret_text x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "secret_text"
+                   Binding_kind_secret_text.jsont x
+             | Send_email x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "send_email"
+                   Binding_kind_send_email.jsont x
+             | Service x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "service"
+                   Binding_kind_service.jsont x
+             | Text_blob x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "text_blob"
+                   Binding_kind_text_blob.jsont x
+             | Vectorize x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "vectorize"
+                   Binding_kind_vectorize.jsont x
+             | Version_metadata x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "version_metadata" Binding_kind_version_metadata.jsont x
+             | Secrets_store_secret x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "secrets_store_secret"
+                   Binding_kind_secrets_store_secret.jsont x
+             | Flagship x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "flagship"
+                   Binding_kind_flagship.jsont x
+             | Secret_key x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "secret_key"
+                   Binding_kind_secret_key.jsont x
+             | Workflow x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "workflow"
+                   Binding_kind_workflow.jsont x
+             | Wasm_module x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "wasm_module"
+                   Binding_kind_wasm_module.jsont x
+             | Vpc_service x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "vpc_service"
+                   Binding_kind_vpc_service.jsont x
+             | Vpc_network x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "vpc_network"
+                   Binding_kind_vpc_network.jsont x
+             | Worker_loader x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "worker_loader" Binding_kind_worker_loader.jsont x
+             | Other j -> j)))
 end
 
 module Cache_options = struct

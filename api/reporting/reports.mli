@@ -5,7 +5,8 @@
 (** {1 Types} *)
 
 (** Time range that the report covers *)
-module List_result_item_report_settings_value_time_range : sig
+module
+  List_result_item_report_settings_application_security_report_v1_value_time_range : sig
   type t = {
     end_time : Ptime.t option;
         (** End timestamp for the time range (exclusive). Must be after start_time. Accepts ISO 8601 date strings or Date objects.
@@ -24,10 +25,12 @@ Example: [2024-01-01T00:00:00Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [value] member of {!List_result_item_report_settings.t}. *)
-module List_result_item_report_settings_value : sig
+(** Type of the [value] member of {!List_result_item_report_settings_application_security_report_v1.t}. *)
+module List_result_item_report_settings_application_security_report_v1_value : sig
   type t = {
-    time_range : List_result_item_report_settings_value_time_range.t;
+    time_range :
+      List_result_item_report_settings_application_security_report_v1_value_time_range
+      .t;
         (** Time range that the report covers *)
   }
 
@@ -35,29 +38,44 @@ module List_result_item_report_settings_value : sig
   (** JSON codec. *)
 
   val make :
-    time_range:List_result_item_report_settings_value_time_range.t -> unit -> t
+    time_range:
+      List_result_item_report_settings_application_security_report_v1_value_time_range
+      .t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Configuration settings used to generate this report, including report type and parameters (may be missing for older reports) *)
-module List_result_item_report_settings : sig
-  type case =
-    | Application_security_report_v1
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
+(** Configuration for Application Security Report with time range analysis *)
+module List_result_item_report_settings_application_security_report_v1 : sig
   type t = {
-    value : List_result_item_report_settings_value.t;
-    type_ : case;  (** The member [type] selects the case. *)
+    value :
+      List_result_item_report_settings_application_security_report_v1_value.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    value:List_result_item_report_settings_value.t -> type_:case -> unit -> t
+    value:
+      List_result_item_report_settings_application_security_report_v1_value.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Configuration settings used to generate this report, including report type and parameters (may be missing for older reports) *)
+module List_result_item_report_settings : sig
+  type t =
+    | Application_security_report_v1 of
+        List_result_item_report_settings_application_security_report_v1.t
+        (** [type = "application_security_report_v1"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** An item of the response of {!val-list}. *)
@@ -352,7 +370,7 @@ Example: [23]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [value] member of {!Get_report_response_report.t}. *)
+(** Type of the [value] member of {!Get_report_response_report_application_security_report_v1.t}. *)
 module Application_security_report_v1 : sig
   type t = {
     input : Application_security_report_v1_input.t;
@@ -371,24 +389,32 @@ module Application_security_report_v1 : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The actual report data and findings *)
-module Get_report_response_report : sig
-  type case =
-    | Application_security_report_v1
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
-    value : Application_security_report_v1.t;
-    type_ : case;  (** The member [type] selects the case. *)
-  }
+(** The members of [type = "application_security_report_v1"] in {!Get_report_response_report.t}. *)
+module Get_report_response_report_application_security_report_v1 : sig
+  type t = { value : Application_security_report_v1.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : value:Application_security_report_v1.t -> type_:case -> unit -> t
+  val make : value:Application_security_report_v1.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** The actual report data and findings *)
+module Get_report_response_report : sig
+  type t =
+    | Application_security_report_v1 of
+        Get_report_response_report_application_security_report_v1.t
+        (** [type = "application_security_report_v1"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val value : t -> Application_security_report_v1.t
+  (** The member [value], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Response of {!val-get}. *)

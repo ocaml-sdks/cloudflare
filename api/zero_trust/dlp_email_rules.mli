@@ -4,25 +4,33 @@
 
 (** {1 Types} *)
 
-(** Type of the [action] member of {!Email_rule.t}. *)
-module Email_rule_action : sig
-  type case =
-    | Block
-    | Other of Jsont.json
-        (** A [action] that was not known when these bindings were generated: the
-            object's members other than the common ones, [action] included. *)
-
+(** The members of [action = "Block"] in {!Email_rule_action.t}. *)
+module Email_rule_action_block : sig
   type t = {
     message : string option option;
         (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with message = Some None }]. *)
-    action : case;  (** The member [action] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?message:string -> action:case -> unit -> t
+  val make : ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [action] member of {!Email_rule.t}. *)
+module Email_rule_action : sig
+  type t =
+    | Block of Email_rule_action_block.t  (** [action = "Block"] *)
+    | Other of Jsont.json
+        (** An object whose [action] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val message : t -> string option option
+  (** The member [message], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Type of the [operator] member of {!Email_rule_condition.t}. *)

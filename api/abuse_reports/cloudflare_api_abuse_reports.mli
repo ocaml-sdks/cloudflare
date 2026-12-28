@@ -453,9 +453,26 @@ module Submitted_abuse_report_detail : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [act = "abuse_dmca"] in {!Submit_report_request.t}. *)
 module Dmca_report : sig
   type t = {
+    act : string;  (** Always ["abuse_dmca"]: [make] sets it. *)
+    comments : string option;
+        (** Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full. *)
+    company : string option;
+        (** Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email : string;
+        (** A valid email of the abuse reporter. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email2 : string;  (** Should match the value provided in [email] *)
+    name : string;
+        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    reported_country : string option;  (** Text containing 2 characters *)
+    reported_user_agent : string option;
+        (** Text not exceeding 255 characters *)
+    tele : string option;
+        (** Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    title : string option;  (** Text not exceeding 255 characters *)
+    urls : string;
+        (** A list of valid URLs separated by ‘\n’ (new line character). The list of the URLs should not exceed 250 URLs. All URLs should have the same hostname. Each URL should be unique. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
     address1 : string;
         (** Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
     agent_name : string;
@@ -486,6 +503,16 @@ Always ["send"]: [make] sets it. *)
   (** JSON codec. *)
 
   val make :
+    ?comments:string ->
+    ?company:string ->
+    email:string ->
+    email2:string ->
+    name:string ->
+    ?reported_country:string ->
+    ?reported_user_agent:string ->
+    ?tele:string ->
+    ?title:string ->
+    urls:string ->
     address1:string ->
     agent_name:string ->
     agree:int ->
@@ -499,9 +526,26 @@ Always ["send"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [act = "abuse_trademark"] in {!Submit_report_request.t}. *)
 module Trademark_report : sig
   type t = {
+    act : string;  (** Always ["abuse_trademark"]: [make] sets it. *)
+    comments : string option;
+        (** Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full. *)
+    company : string option;
+        (** Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email : string;
+        (** A valid email of the abuse reporter. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email2 : string;  (** Should match the value provided in [email] *)
+    name : string;
+        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    reported_country : string option;  (** Text containing 2 characters *)
+    reported_user_agent : string option;
+        (** Text not exceeding 255 characters *)
+    tele : string option;
+        (** Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    title : string option;  (** Text not exceeding 255 characters *)
+    urls : string;
+        (** A list of valid URLs separated by ‘\n’ (new line character). The list of the URLs should not exceed 250 URLs. All URLs should have the same hostname. Each URL should be unique. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
     host_notification : string;
         (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.
 
@@ -521,6 +565,16 @@ Always ["send"]: [make] sets it. *)
   (** JSON codec. *)
 
   val make :
+    ?comments:string ->
+    ?company:string ->
+    email:string ->
+    email2:string ->
+    name:string ->
+    ?reported_country:string ->
+    ?reported_user_agent:string ->
+    ?tele:string ->
+    ?title:string ->
+    urls:string ->
     justification:string ->
     trademark_number:string ->
     trademark_office:string ->
@@ -547,9 +601,26 @@ module Csam_report_host_notification : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [act = "abuse_general"] in {!Submit_report_request.t}. *)
 module General_report : sig
   type t = {
+    act : string;  (** Always ["abuse_general"]: [make] sets it. *)
+    comments : string option;
+        (** Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full. *)
+    company : string option;
+        (** Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email : string;
+        (** A valid email of the abuse reporter. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email2 : string;  (** Should match the value provided in [email] *)
+    name : string;
+        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    reported_country : string option;  (** Text containing 2 characters *)
+    reported_user_agent : string option;
+        (** Text not exceeding 255 characters *)
+    tele : string option;
+        (** Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    title : string option;  (** Text not exceeding 255 characters *)
+    urls : string;
+        (** A list of valid URLs separated by ‘\n’ (new line character). The list of the URLs should not exceed 250 URLs. All URLs should have the same hostname. Each URL should be unique. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
     destination_ips : string option;
         (** A list of IP addresses separated by ‘\n’ (new line character). The list of destination IPs should not exceed 30 IP addresses. Each one of the IP addresses ought to be unique. *)
     host_notification : Csam_report_host_notification.t;
@@ -568,6 +639,16 @@ module General_report : sig
   (** JSON codec. *)
 
   val make :
+    ?comments:string ->
+    ?company:string ->
+    email:string ->
+    email2:string ->
+    name:string ->
+    ?reported_country:string ->
+    ?reported_user_agent:string ->
+    ?tele:string ->
+    ?title:string ->
+    urls:string ->
     ?destination_ips:string ->
     host_notification:Csam_report_host_notification.t ->
     justification:string ->
@@ -579,9 +660,26 @@ module General_report : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [act = "abuse_phishing"] in {!Submit_report_request.t}. *)
 module Phishing_report : sig
   type t = {
+    act : string;  (** Always ["abuse_phishing"]: [make] sets it. *)
+    comments : string option;
+        (** Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full. *)
+    company : string option;
+        (** Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email : string;
+        (** A valid email of the abuse reporter. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email2 : string;  (** Should match the value provided in [email] *)
+    name : string;
+        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    reported_country : string option;  (** Text containing 2 characters *)
+    reported_user_agent : string option;
+        (** Text not exceeding 255 characters *)
+    tele : string option;
+        (** Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    title : string option;  (** Text not exceeding 255 characters *)
+    urls : string;
+        (** A list of valid URLs separated by ‘\n’ (new line character). The list of the URLs should not exceed 250 URLs. All URLs should have the same hostname. Each URL should be unique. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
     host_notification : Csam_report_host_notification.t;
         (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
     justification : string;
@@ -596,6 +694,16 @@ module Phishing_report : sig
   (** JSON codec. *)
 
   val make :
+    ?comments:string ->
+    ?company:string ->
+    email:string ->
+    email2:string ->
+    name:string ->
+    ?reported_country:string ->
+    ?reported_user_agent:string ->
+    ?tele:string ->
+    ?title:string ->
+    urls:string ->
     host_notification:Csam_report_host_notification.t ->
     justification:string ->
     ?original_work:string ->
@@ -640,120 +748,9 @@ module Csam_report_owner_notification : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [act = "abuse_children"] in {!Submit_report_request.t}. *)
 module Csam_report : sig
   type t = {
-    country : string option;
-        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
-    host_notification : Csam_report_host_notification.t;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
-    justification : string;
-        (** A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters. *)
-    ncmec_notification : Csam_report_ncmec_notification.t;
-        (** Notification type based on the abuse type. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
-    owner_notification : Csam_report_owner_notification.t;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?country:string ->
-    host_notification:Csam_report_host_notification.t ->
-    justification:string ->
-    ncmec_notification:Csam_report_ncmec_notification.t ->
-    owner_notification:Csam_report_owner_notification.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Members specific to [act = "abuse_threat"] in {!Submit_report_request.t}. *)
-module Threat_report : sig
-  type t = {
-    host_notification : Csam_report_host_notification.t;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
-    justification : string;
-        (** A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters. *)
-    owner_notification : Csam_report_host_notification.t;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    host_notification:Csam_report_host_notification.t ->
-    justification:string ->
-    owner_notification:Csam_report_host_notification.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Members specific to [act = "abuse_registrar_whois"] in {!Submit_report_request.t}. *)
-module Registrar_whois_report : sig
-  type t = {
-    owner_notification : Csam_report_owner_notification.t;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
-    reg_who_request : Registrar_who_is_fields.t option;
-        (** RDP-mandated fields for registrar WHOIS data disclosure requests. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    owner_notification:Csam_report_owner_notification.t ->
-    ?reg_who_request:Registrar_who_is_fields.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Members specific to [act = "abuse_ncsei"] in {!Submit_report_request.t}. *)
-module Ncsei_report : sig
-  type t = {
-    country : string option;
-        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
-    host_notification : Csam_report_host_notification.t;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
-    ncsei_subject_representation : bool;
-        (** If the submitter is the target of NCSEI in the URLs of the abuse report. *)
-    owner_notification : Csam_report_owner_notification.t;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?country:string ->
-    host_notification:Csam_report_host_notification.t ->
-    ncsei_subject_representation:bool ->
-    owner_notification:Csam_report_owner_notification.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Request body of {!val-create}. *)
-module Submit_report_request : sig
-  type case =
-    | Abuse_dmca of Dmca_report.t
-    | Abuse_trademark of Trademark_report.t
-    | Abuse_general of General_report.t
-    | Abuse_phishing of Phishing_report.t
-    | Abuse_children of Csam_report.t
-    | Abuse_threat of Threat_report.t
-    | Abuse_registrar_whois of Registrar_whois_report.t
-    | Abuse_ncsei of Ncsei_report.t
-    | Other of Jsont.json
-        (** A [act] that was not known when these bindings were generated: the
-            object's members other than the common ones, [act] included. *)
-
-  type t = {
+    act : string;  (** Always ["abuse_children"]: [make] sets it. *)
     comments : string option;
         (** Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full. *)
     company : string option;
@@ -771,7 +768,16 @@ module Submit_report_request : sig
     title : string option;  (** Text not exceeding 255 characters *)
     urls : string;
         (** A list of valid URLs separated by ‘\n’ (new line character). The list of the URLs should not exceed 250 URLs. All URLs should have the same hostname. Each URL should be unique. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
-    act : case;  (** The member [act] selects the case. *)
+    country : string option;
+        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    host_notification : Csam_report_host_notification.t;
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+    justification : string;
+        (** A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters. *)
+    ncmec_notification : Csam_report_ncmec_notification.t;
+        (** Notification type based on the abuse type. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+    owner_notification : Csam_report_owner_notification.t;
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
   }
 
   val jsont : t Jsont.t
@@ -788,10 +794,234 @@ module Submit_report_request : sig
     ?tele:string ->
     ?title:string ->
     urls:string ->
-    act:case ->
+    ?country:string ->
+    host_notification:Csam_report_host_notification.t ->
+    justification:string ->
+    ncmec_notification:Csam_report_ncmec_notification.t ->
+    owner_notification:Csam_report_owner_notification.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+module Threat_report : sig
+  type t = {
+    act : string;  (** Always ["abuse_threat"]: [make] sets it. *)
+    comments : string option;
+        (** Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full. *)
+    company : string option;
+        (** Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email : string;
+        (** A valid email of the abuse reporter. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email2 : string;  (** Should match the value provided in [email] *)
+    name : string;
+        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    reported_country : string option;  (** Text containing 2 characters *)
+    reported_user_agent : string option;
+        (** Text not exceeding 255 characters *)
+    tele : string option;
+        (** Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    title : string option;  (** Text not exceeding 255 characters *)
+    urls : string;
+        (** A list of valid URLs separated by ‘\n’ (new line character). The list of the URLs should not exceed 250 URLs. All URLs should have the same hostname. Each URL should be unique. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    host_notification : Csam_report_host_notification.t;
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+    justification : string;
+        (** A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters. *)
+    owner_notification : Csam_report_host_notification.t;
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?company:string ->
+    email:string ->
+    email2:string ->
+    name:string ->
+    ?reported_country:string ->
+    ?reported_user_agent:string ->
+    ?tele:string ->
+    ?title:string ->
+    urls:string ->
+    host_notification:Csam_report_host_notification.t ->
+    justification:string ->
+    owner_notification:Csam_report_host_notification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Registrar_whois_report : sig
+  type t = {
+    act : string;  (** Always ["abuse_registrar_whois"]: [make] sets it. *)
+    comments : string option;
+        (** Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full. *)
+    company : string option;
+        (** Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email : string;
+        (** A valid email of the abuse reporter. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email2 : string;  (** Should match the value provided in [email] *)
+    name : string;
+        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    reported_country : string option;  (** Text containing 2 characters *)
+    reported_user_agent : string option;
+        (** Text not exceeding 255 characters *)
+    tele : string option;
+        (** Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    title : string option;  (** Text not exceeding 255 characters *)
+    urls : string;
+        (** A list of valid URLs separated by ‘\n’ (new line character). The list of the URLs should not exceed 250 URLs. All URLs should have the same hostname. Each URL should be unique. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    owner_notification : Csam_report_owner_notification.t;
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+    reg_who_request : Registrar_who_is_fields.t option;
+        (** RDP-mandated fields for registrar WHOIS data disclosure requests. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?company:string ->
+    email:string ->
+    email2:string ->
+    name:string ->
+    ?reported_country:string ->
+    ?reported_user_agent:string ->
+    ?tele:string ->
+    ?title:string ->
+    urls:string ->
+    owner_notification:Csam_report_owner_notification.t ->
+    ?reg_who_request:Registrar_who_is_fields.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Ncsei_report : sig
+  type t = {
+    act : string;  (** Always ["abuse_ncsei"]: [make] sets it. *)
+    comments : string option;
+        (** Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full. *)
+    company : string option;
+        (** Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email : string;
+        (** A valid email of the abuse reporter. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    email2 : string;  (** Should match the value provided in [email] *)
+    name : string;
+        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    reported_country : string option;  (** Text containing 2 characters *)
+    reported_user_agent : string option;
+        (** Text not exceeding 255 characters *)
+    tele : string option;
+        (** Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    title : string option;  (** Text not exceeding 255 characters *)
+    urls : string;
+        (** A list of valid URLs separated by ‘\n’ (new line character). The list of the URLs should not exceed 250 URLs. All URLs should have the same hostname. Each URL should be unique. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    country : string option;
+        (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+    host_notification : Csam_report_host_notification.t;
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+    ncsei_subject_representation : bool;
+        (** If the submitter is the target of NCSEI in the URLs of the abuse report. *)
+    owner_notification : Csam_report_owner_notification.t;
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?company:string ->
+    email:string ->
+    email2:string ->
+    name:string ->
+    ?reported_country:string ->
+    ?reported_user_agent:string ->
+    ?tele:string ->
+    ?title:string ->
+    urls:string ->
+    ?country:string ->
+    host_notification:Csam_report_host_notification.t ->
+    ncsei_subject_representation:bool ->
+    owner_notification:Csam_report_owner_notification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-create}. *)
+module Submit_report_request : sig
+  type t =
+    | Abuse_dmca of Dmca_report.t  (** [act = "abuse_dmca"] *)
+    | Abuse_trademark of Trademark_report.t  (** [act = "abuse_trademark"] *)
+    | Abuse_general of General_report.t  (** [act = "abuse_general"] *)
+    | Abuse_phishing of Phishing_report.t  (** [act = "abuse_phishing"] *)
+    | Abuse_children of Csam_report.t  (** [act = "abuse_children"] *)
+    | Abuse_threat of Threat_report.t  (** [act = "abuse_threat"] *)
+    | Abuse_registrar_whois of Registrar_whois_report.t
+        (** [act = "abuse_registrar_whois"] *)
+    | Abuse_ncsei of Ncsei_report.t  (** [act = "abuse_ncsei"] *)
+    | Other of Jsont.json
+        (** An object whose [act] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val comments : t -> string option
+  (** The member [comments], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full. *)
+
+  val company : t -> string option
+  (** The member [company], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+
+  val email : t -> string
+  (** The member [email], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+A valid email of the abuse reporter. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+
+  val email2 : t -> string
+  (** The member [email2], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Should match the value provided in [email] *)
+
+  val name : t -> string
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+
+  val reported_country : t -> string option
+  (** The member [reported_country], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Text containing 2 characters *)
+
+  val reported_user_agent : t -> string option
+  (** The member [reported_user_agent], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Text not exceeding 255 characters *)
+
+  val tele : t -> string option
+  (** The member [tele], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Text not exceeding 20 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
+
+  val title : t -> string option
+  (** The member [title], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Text not exceeding 255 characters *)
+
+  val urls : t -> string
+  (** The member [urls], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+A list of valid URLs separated by ‘\n’ (new line character). The list of the URLs should not exceed 250 URLs. All URLs should have the same hostname. Each URL should be unique. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
 end
 
 (** Type of the [request] member of {!Submit_report_response.t}. *)

@@ -450,14 +450,21 @@ end
 
 module Scheduled_application = struct
   type t = {
+    account_id : string;
+    active_rollout_id : string option;
     configuration : User_deployment_configuration.t;
     constraints : Application_constraints.t option;
+    created_at : string;
     durable_objects : Application_durable_objects_configuration.t option;
     health : Application_health.t option;
+    id : string;
     instances : int;
     max_instances : int option;
+    name : string;
     observability : Application_observability.t option;
     rollout_active_grace_period : int option;
+    scheduling_policy : string;
+    updated_at : string;
     version : int;
   }
 
@@ -466,33 +473,56 @@ module Scheduled_application = struct
       (lazy
         (Jsont.Object.map ~kind:"Scheduled_application"
            (fun
+             account_id
+             active_rollout_id
              configuration
              constraints
+             created_at
              durable_objects
              health
+             id
              instances
              max_instances
+             name
              observability
              rollout_active_grace_period
+             scheduling_policy
+             updated_at
              version
            ->
              {
+               account_id;
+               active_rollout_id;
                configuration;
                constraints;
+               created_at;
                durable_objects;
                health;
+               id;
                instances;
                max_instances;
+               name;
                observability;
                rollout_active_grace_period;
+               scheduling_policy;
+               updated_at;
                version;
              })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "active_rollout_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_rollout_id)
         |> Jsont.Object.mem "configuration" User_deployment_configuration.jsont
              ~enc:(fun (r : t) -> r.configuration)
         |> Jsont.Object.mem "constraints"
              (Jsont.option Application_constraints.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.constraints)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
         |> Jsont.Object.mem "durable_objects"
              (Jsont.option Application_durable_objects_configuration.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -500,11 +530,15 @@ module Scheduled_application = struct
         |> Jsont.Object.mem "health" (Jsont.option Application_health.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.health)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
         |> Jsont.Object.mem "instances" (Cloudflare_runtime.lenient 0 Jsont.int)
              ~dec_absent:0 ~enc:(fun (r : t) -> r.instances)
         |> Jsont.Object.mem "max_instances" (Jsont.option Jsont.int)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.max_instances)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "observability"
              (Jsont.option Application_observability.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -513,21 +547,35 @@ module Scheduled_application = struct
              (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
              ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
                r.rollout_active_grace_period)
+        |> Jsont.Object.mem "scheduling_policy"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.scheduling_policy)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
         |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
              ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~configuration ?constraints ?durable_objects ?health ~instances
-      ?max_instances ?observability ?rollout_active_grace_period ~version () =
+  let make ~account_id ?active_rollout_id ~configuration ?constraints
+      ~created_at ?durable_objects ?health ~id ~instances ?max_instances ~name
+      ?observability ?rollout_active_grace_period ~updated_at ~version () =
     {
+      account_id;
+      active_rollout_id;
       configuration;
       constraints;
+      created_at;
       durable_objects;
       health;
+      id;
       instances;
       max_instances;
+      name;
       observability;
       rollout_active_grace_period;
+      scheduling_policy = "default";
+      updated_at;
       version;
     }
 end
@@ -776,11 +824,18 @@ end
 
 module Durable_object_application = struct
   type t = {
+    account_id : string;
+    active_rollout_id : string option;
     configuration : Durable_object_application_configuration.t option;
     constraints : Durable_object_application_constraints.t option;
+    created_at : string;
     durable_objects : Durable_objects_configuration_namespace_id.t;
     health : Durable_object_application_health.t option;
+    id : string;
+    name : string;
     observability : Durable_object_application_observability.t option;
+    scheduling_policy : string;
+    updated_at : string;
     version : int option;
   }
 
@@ -789,21 +844,41 @@ module Durable_object_application = struct
       (lazy
         (Jsont.Object.map ~kind:"Durable_object_application"
            (fun
+             account_id
+             active_rollout_id
              configuration
              constraints
+             created_at
              durable_objects
              health
+             id
+             name
              observability
+             scheduling_policy
+             updated_at
              version
            ->
              {
+               account_id;
+               active_rollout_id;
                configuration;
                constraints;
+               created_at;
                durable_objects;
                health;
+               id;
+               name;
                observability;
+               scheduling_policy;
+               updated_at;
                version;
              })
+        |> Jsont.Object.mem "account_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "active_rollout_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.active_rollout_id)
         |> Jsont.Object.mem "configuration"
              (Jsont.option Durable_object_application_configuration.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -812,6 +887,9 @@ module Durable_object_application = struct
              (Jsont.option Durable_object_application_constraints.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.constraints)
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
         |> Jsont.Object.mem "durable_objects"
              Durable_objects_configuration_namespace_id.jsont
              ~enc:(fun (r : t) -> r.durable_objects)
@@ -819,136 +897,148 @@ module Durable_object_application = struct
              (Jsont.option Durable_object_application_health.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.health)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "observability"
              (Jsont.option Durable_object_application_observability.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.observability)
+        |> Jsont.Object.mem "scheduling_policy"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.scheduling_policy)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
         |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.version)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?configuration ?constraints ~durable_objects ?health ?observability
+  let make ~account_id ?active_rollout_id ?configuration ?constraints
+      ~created_at ~durable_objects ?health ~id ~name ?observability ~updated_at
       ?version () =
     {
+      account_id;
+      active_rollout_id;
       configuration;
       constraints;
+      created_at;
       durable_objects;
       health;
+      id;
+      name;
       observability;
+      scheduling_policy = "durable_object";
+      updated_at;
       version;
     }
 end
 
 module Containers_application_response = struct
-  type case =
+  type t =
     | Default of Scheduled_application.t
     | Durable_object of Durable_object_application.t
     | Other of Jsont.json
 
-  type t = {
-    account_id : string;
-    active_rollout_id : string option;
-    created_at : string;
-    id : string;
-    name : string;
-    updated_at : string;
-    scheduling_policy : case;
-  }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged =
-           Cloudflare_runtime.Tagged.create ~name:"scheduling_policy"
-         in
-         let known = [ "default"; "durable_object" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Default =
-           Jsont.Object.Case.map (Stdlib.Option.Some "default")
-             (object_codec Scheduled_application.jsont) ~dec:(fun x ->
-               Default x)
-         in
-         let case_Durable_object =
-           Jsont.Object.Case.map (Stdlib.Option.Some "durable_object")
-             (object_codec Durable_object_application.jsont) ~dec:(fun x ->
-               Durable_object x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Containers_application_response"
-           (fun
-             account_id
-             active_rollout_id
-             created_at
-             id
-             name
-             updated_at
-             scheduling_policy
-           ->
-             {
-               account_id;
-               active_rollout_id;
-               created_at;
-               id;
-               name;
-               updated_at;
-               scheduling_policy;
-             })
-         |> Jsont.Object.mem "account_id"
-              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-              ~enc:(fun (r : t) -> r.account_id)
-         |> Jsont.Object.mem "active_rollout_id" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.active_rollout_id)
-         |> Jsont.Object.mem "created_at"
-              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-              ~enc:(fun (r : t) -> r.created_at)
-         |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-         |> Jsont.Object.mem "updated_at"
-              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-              ~enc:(fun (r : t) -> r.updated_at)
-         |> Jsont.Object.case_mem "scheduling_policy"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.scheduling_policy)
-              ~enc_case:(function
-                | Default x -> Jsont.Object.Case.value case_Default x
-                | Durable_object x ->
-                    Jsont.Object.Case.value case_Durable_object x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Default; make case_Durable_object; make case_other ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Containers_application_response"
+           ~tag:"scheduling_policy"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "default" ->
+                 Default
+                   (Cloudflare_runtime.Tagged.case Scheduled_application.jsont j)
+             | Stdlib.Option.Some "durable_object" ->
+                 Durable_object
+                   (Cloudflare_runtime.Tagged.case
+                      Durable_object_application.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Default x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"scheduling_policy"
+                   "default" Scheduled_application.jsont x
+             | Durable_object x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"scheduling_policy"
+                   "durable_object" Durable_object_application.jsont x
+             | Other j -> j)))
 
-  let make ~account_id ?active_rollout_id ~created_at ~id ~name ~updated_at
-      ~scheduling_policy () =
-    {
-      account_id;
-      active_rollout_id;
-      created_at;
-      id;
-      name;
-      updated_at;
-      scheduling_policy;
+  module Shared__ = struct
+    type t = {
+      account_id : string;
+      active_rollout_id : string option;
+      created_at : string;
+      id : string;
+      name : string;
+      updated_at : string;
     }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Containers_application_response"
+             (fun account_id active_rollout_id created_at id name updated_at ->
+               {
+                 account_id;
+                 active_rollout_id;
+                 created_at;
+                 id;
+                 name;
+                 updated_at;
+               })
+          |> Jsont.Object.mem "account_id"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.account_id)
+          |> Jsont.Object.mem "active_rollout_id" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.active_rollout_id)
+          |> Jsont.Object.mem "created_at"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.created_at)
+          |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+               ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+          |> Jsont.Object.mem "name"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.name)
+          |> Jsont.Object.mem "updated_at"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.updated_at)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let account_id = function
+    | Default x -> x.account_id
+    | Durable_object x -> x.account_id
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).account_id
+
+  let active_rollout_id = function
+    | Default x -> x.active_rollout_id
+    | Durable_object x -> x.active_rollout_id
+    | Other j ->
+        (Cloudflare_runtime.Tagged.case Shared__.jsont j).active_rollout_id
+
+  let created_at = function
+    | Default x -> x.created_at
+    | Durable_object x -> x.created_at
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).created_at
+
+  let id = function
+    | Default x -> x.id
+    | Durable_object x -> x.id
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).id
+
+  let name = function
+    | Default x -> x.name
+    | Durable_object x -> x.name
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).name
+
+  let updated_at = function
+    | Default x -> x.updated_at
+    | Durable_object x -> x.updated_at
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).updated_at
 end
 
 module Durable_objects_configuration_script_and_class = struct
@@ -1017,8 +1107,10 @@ module Containers_create_scheduled_application_request = struct
     durable_objects : Durable_objects_configuration.t option;
     instances : int;
     max_instances : int;
+    name : string;
     observability : Application_observability.t option;
     rollout_active_grace_period : int option;
+    scheduling_policy : string;
   }
 
   let jsont =
@@ -1032,8 +1124,10 @@ module Containers_create_scheduled_application_request = struct
              durable_objects
              instances
              max_instances
+             name
              observability
              rollout_active_grace_period
+             scheduling_policy
            ->
              {
                configuration;
@@ -1041,8 +1135,10 @@ module Containers_create_scheduled_application_request = struct
                durable_objects;
                instances;
                max_instances;
+               name;
                observability;
                rollout_active_grace_period;
+               scheduling_policy;
              })
         |> Jsont.Object.mem "configuration" User_deployment_configuration.jsont
              ~enc:(fun (r : t) -> r.configuration)
@@ -1059,6 +1155,8 @@ module Containers_create_scheduled_application_request = struct
         |> Jsont.Object.mem "max_instances"
              (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
              ~enc:(fun (r : t) -> r.max_instances)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "observability"
              (Jsont.option Application_observability.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1067,18 +1165,23 @@ module Containers_create_scheduled_application_request = struct
              (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
              ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
                r.rollout_active_grace_period)
+        |> Jsont.Object.mem "scheduling_policy"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.scheduling_policy)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~configuration ?constraints ?durable_objects ~instances
-      ~max_instances ?observability ?rollout_active_grace_period () =
+      ~max_instances ~name ?observability ?rollout_active_grace_period () =
     {
       configuration;
       constraints;
       durable_objects;
       instances;
       max_instances;
+      name;
       observability;
       rollout_active_grace_period;
+      scheduling_policy = "default";
     }
 end
 
@@ -1087,7 +1190,9 @@ module Containers_create_durable_object_application_request = struct
     configuration : Durable_object_application_configuration.t option;
     constraints : Durable_object_application_constraints.t option;
     durable_objects : Durable_objects_configuration.t;
+    name : string;
     observability : Durable_object_application_observability.t option;
+    scheduling_policy : string;
   }
 
   let jsont =
@@ -1095,8 +1200,22 @@ module Containers_create_durable_object_application_request = struct
       (lazy
         (Jsont.Object.map
            ~kind:"Containers_create_durable_object_application_request"
-           (fun configuration constraints durable_objects observability ->
-             { configuration; constraints; durable_objects; observability })
+           (fun
+             configuration
+             constraints
+             durable_objects
+             name
+             observability
+             scheduling_policy
+           ->
+             {
+               configuration;
+               constraints;
+               durable_objects;
+               name;
+               observability;
+               scheduling_policy;
+             })
         |> Jsont.Object.mem "configuration"
              (Jsont.option Durable_object_application_configuration.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1108,77 +1227,82 @@ module Containers_create_durable_object_application_request = struct
         |> Jsont.Object.mem "durable_objects"
              Durable_objects_configuration.jsont ~enc:(fun (r : t) ->
                r.durable_objects)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "observability"
              (Jsont.option Durable_object_application_observability.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.observability)
+        |> Jsont.Object.mem "scheduling_policy"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.scheduling_policy)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?configuration ?constraints ~durable_objects ?observability () =
-    { configuration; constraints; durable_objects; observability }
+  let make ?configuration ?constraints ~durable_objects ~name ?observability ()
+      =
+    {
+      configuration;
+      constraints;
+      durable_objects;
+      name;
+      observability;
+      scheduling_policy = "durable_object";
+    }
 end
 
 module Containers_create_application_request = struct
-  type case =
+  type t =
     | Default of Containers_create_scheduled_application_request.t
     | Durable_object of Containers_create_durable_object_application_request.t
     | Other of Jsont.json
 
-  type t = { name : string; scheduling_policy : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged =
-           Cloudflare_runtime.Tagged.create ~name:"scheduling_policy"
-         in
-         let known = [ "default"; "durable_object" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Default =
-           Jsont.Object.Case.map (Stdlib.Option.Some "default")
-             (object_codec Containers_create_scheduled_application_request.jsont)
-             ~dec:(fun x -> Default x)
-         in
-         let case_Durable_object =
-           Jsont.Object.Case.map (Stdlib.Option.Some "durable_object")
-             (object_codec
-                Containers_create_durable_object_application_request.jsont)
-             ~dec:(fun x -> Durable_object x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Containers_create_application_request"
-           (fun name scheduling_policy -> { name; scheduling_policy })
-         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-         |> Jsont.Object.case_mem "scheduling_policy"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.scheduling_policy)
-              ~enc_case:(function
-                | Default x -> Jsont.Object.Case.value case_Default x
-                | Durable_object x ->
-                    Jsont.Object.Case.value case_Durable_object x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Default; make case_Durable_object; make case_other ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union
+           ~kind:"Containers_create_application_request"
+           ~tag:"scheduling_policy"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "default" ->
+                 Default
+                   (Cloudflare_runtime.Tagged.case
+                      Containers_create_scheduled_application_request.jsont j)
+             | Stdlib.Option.Some "durable_object" ->
+                 Durable_object
+                   (Cloudflare_runtime.Tagged.case
+                      Containers_create_durable_object_application_request.jsont
+                      j)
+             | _ -> Other j)
+           ~enc:(function
+             | Default x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"scheduling_policy"
+                   "default"
+                   Containers_create_scheduled_application_request.jsont x
+             | Durable_object x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"scheduling_policy"
+                   "durable_object"
+                   Containers_create_durable_object_application_request.jsont x
+             | Other j -> j)))
 
-  let make ~name ~scheduling_policy () = { name; scheduling_policy }
+  module Shared__ = struct
+    type t = { name : string }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Containers_create_application_request"
+             (fun name -> { name })
+          |> Jsont.Object.mem "name"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.name)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let name = function
+    | Default x -> x.name
+    | Durable_object x -> x.name
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).name
 end
 
 module Containers_modify_application_configuration = struct

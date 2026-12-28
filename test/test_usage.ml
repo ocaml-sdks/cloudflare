@@ -20,47 +20,29 @@ let () =
   show "dns create"
     (Dns.create ~zone_id:"z"
        ~body:
-         {
-           comment = None;
-           name = Some "www.example.com";
-           proxied = Some true;
-           tags = None;
-           ttl = Some 300.;
-           type_ =
-             A
-               {
-                 settings = None;
-                 content = Some "192.0.2.1";
-                 private_routing = None;
-               };
-         }
+         (A
+            {
+              comment = None;
+              name = Some "www.example.com";
+              proxied = Some true;
+              settings = None;
+              tags = None;
+              ttl = Some 300.;
+              content = Some "192.0.2.1";
+              private_routing = None;
+              type_ = None;
+            })
        ());
   (* Change its TTL *)
   show "dns edit ttl"
     (Dns.edit ~zone_id:"z" ~dns_record_id:"r"
-       ~body:
-         {
-           comment = None;
-           name = None;
-           proxied = None;
-           tags = None;
-           ttl = Some 60.;
-           type_ = A { settings = None; content = None; private_routing = None };
-         }
+       ~body:(A (Dns.A_record.make ~ttl:60. ()))
        ())
 
 let () =
   show "dns clear comment"
     (Dns.edit ~zone_id:"z" ~dns_record_id:"r"
-       ~body:
-         {
-           comment = Some None;
-           name = None;
-           proxied = None;
-           tags = None;
-           ttl = None;
-           type_ = A { settings = None; content = None; private_routing = None };
-         }
+       ~body:(A { (Dns.A_record.make ()) with comment = Some None })
        ())
 
 module Settings = Cloudflare_api_zones.Settings
@@ -85,11 +67,12 @@ let () =
                  bindings =
                    Some
                      [
-                       {
-                         type_ =
-                           Kv_namespace { name = "KV"; namespace_id = "ns" };
-                       };
-                       { type_ = Plain_text { name = "GREETING"; text = "hi" } };
+                       Kv_namespace
+                         (Ws.Binding_kind_kv_namespace.make ~name:"KV"
+                            ~namespace_id:"ns" ());
+                       Plain_text
+                         (Ws.Binding_kind_plain_text.make ~name:"GREETING"
+                            ~text:"hi" ());
                      ];
                  cache_options = None;
                  compatibility_date = None;
@@ -139,26 +122,18 @@ let () =
   show "dns create"
     (Dns.create ~zone_id:"z"
        ~body:
-         (Dns.Dns_record_post.make ~name:"www.example.com" ~proxied:true
-            ~ttl:300.
-            ~type_:(A (Dns.A_record.make ~content:"192.0.2.1" ()))
-            ())
+         (A
+            (Dns.A_record.make ~name:"www.example.com" ~proxied:true ~ttl:300.
+               ~content:"192.0.2.1" ()))
        ());
   show "dns edit ttl"
     (Dns.edit ~zone_id:"z" ~dns_record_id:"r"
-       ~body:
-         (Dns.Dns_record_patch.make ~ttl:60.
-            ~type_:(A (Dns.A_record.make ()))
-            ())
+       ~body:(A (Dns.A_record.make ~ttl:60. ()))
        ());
   (* Clear its comment: null, not left out *)
   show "dns clear comment"
     (Dns.edit ~zone_id:"z" ~dns_record_id:"r"
-       ~body:
-         {
-           (Dns.Dns_record_patch.make ~type_:(A (Dns.A_record.make ())) ()) with
-           comment = Some None;
-         }
+       ~body:(A { (Dns.A_record.make ()) with comment = Some None })
        ());
   show "zone setting"
     (Settings.edit ~zone_id:"z" ~setting_id:"always_online"
@@ -175,18 +150,12 @@ let () =
               (Ws.Script_and_version_settings_item.make
                  ~bindings:
                    [
-                     Ws.Binding_item.make
-                       ~type_:
-                         (Kv_namespace
-                            (Ws.Binding_kind_kv_namespace.make ~name:"KV"
-                               ~namespace_id:"ns" ()))
-                       ();
-                     Ws.Binding_item.make
-                       ~type_:
-                         (Plain_text
-                            (Ws.Binding_kind_plain_text.make ~name:"GREETING"
-                               ~text:"hi" ()))
-                       ();
+                     Ws.Binding_item.Kv_namespace
+                       (Ws.Binding_kind_kv_namespace.make ~name:"KV"
+                          ~namespace_id:"ns" ());
+                     Ws.Binding_item.Plain_text
+                       (Ws.Binding_kind_plain_text.make ~name:"GREETING"
+                          ~text:"hi" ());
                    ]
                  ())
             ())

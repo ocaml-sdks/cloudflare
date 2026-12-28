@@ -295,7 +295,7 @@ module Flag_type : sig
   (** JSON codec. *)
 end
 
-(** Type of the [after] member of {!Changelog_entry.t}. *)
+(** Type of the [after] member of {!Changelog_entry_create.t}. *)
 module Flag : sig
   type t = {
     default_variation : string;
@@ -340,8 +340,30 @@ module Flag : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [diff] member of {!Changelog_entry_Update.t}. *)
-module Changelog_entry_Update_diff_value : sig
+(** The members of [event = "create"] in {!Changelog_entry.t}. *)
+module Changelog_entry_create : sig
+  type t = { after : Flag.t; flag_key : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : after:Flag.t -> flag_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The members of [event = "delete"] in {!Changelog_entry.t}. *)
+module Changelog_entry_delete : sig
+  type t = { after : Flag.t; flag_key : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : after:Flag.t -> flag_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [diff] member of {!Changelog_entry_update.t}. *)
+module Changelog_entry_update_diff_value : sig
   type t = { from : Json_value.t option; to_ : Json_value.t option }
 
   val jsont : t Jsont.t
@@ -351,17 +373,21 @@ module Changelog_entry_Update_diff_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [event = "update"] in {!Changelog_entry.t}. *)
-module Changelog_entry_Update : sig
+(** The members of [event = "update"] in {!Changelog_entry.t}. *)
+module Changelog_entry_update : sig
   type t = {
-    diff : Changelog_entry_Update_diff_value.t Cloudflare_runtime.String_map.t;
+    after : Flag.t;
+    diff : Changelog_entry_update_diff_value.t Cloudflare_runtime.String_map.t;
+    flag_key : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    diff:Changelog_entry_Update_diff_value.t Cloudflare_runtime.String_map.t ->
+    after:Flag.t ->
+    diff:Changelog_entry_update_diff_value.t Cloudflare_runtime.String_map.t ->
+    flag_key:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -369,25 +395,22 @@ end
 
 (** An item of the response of {!val-list}. *)
 module Changelog_entry : sig
-  type case =
-    | Create
-    | Delete
-    | Update of Changelog_entry_Update.t
+  type t =
+    | Create of Changelog_entry_create.t  (** [event = "create"] *)
+    | Delete of Changelog_entry_delete.t  (** [event = "delete"] *)
+    | Update of Changelog_entry_update.t  (** [event = "update"] *)
     | Other of Jsont.json
-        (** A [event] that was not known when these bindings were generated: the
-            object's members other than the common ones, [event] included. *)
-
-  type t = {
-    after : Flag.t;
-    flag_key : string;
-    event : case;  (** The member [event] selects the case. *)
-  }
+        (** An object whose [event] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : after:Flag.t -> flag_key:string -> event:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
+  val after : t -> Flag.t
+  (** The member [after], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val flag_key : t -> string
+  (** The member [flag_key], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** {1 Operations}

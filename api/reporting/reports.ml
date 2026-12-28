@@ -2,14 +2,17 @@
 
 [@@@warning "-30"]
 
-module List_result_item_report_settings_value_time_range = struct
+module
+  List_result_item_report_settings_application_security_report_v1_value_time_range =
+struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"List_result_item_report_settings_value_time_range"
+           ~kind:
+             "List_result_item_report_settings_application_security_report_v1_value_time_range"
            (fun end_time start_time -> { end_time; start_time })
         |> Jsont.Object.mem "end_time"
              (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -24,67 +27,76 @@ module List_result_item_report_settings_value_time_range = struct
   let make ?end_time ?start_time () = { end_time; start_time }
 end
 
-module List_result_item_report_settings_value = struct
-  type t = { time_range : List_result_item_report_settings_value_time_range.t }
+module List_result_item_report_settings_application_security_report_v1_value =
+struct
+  type t = {
+    time_range :
+      List_result_item_report_settings_application_security_report_v1_value_time_range
+      .t;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"List_result_item_report_settings_value"
+        (Jsont.Object.map
+           ~kind:
+             "List_result_item_report_settings_application_security_report_v1_value"
            (fun time_range -> { time_range })
         |> Jsont.Object.mem "time_range"
-             List_result_item_report_settings_value_time_range.jsont
-             ~enc:(fun (r : t) -> r.time_range)
+             List_result_item_report_settings_application_security_report_v1_value_time_range
+             .jsont ~enc:(fun (r : t) -> r.time_range)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~time_range () = { time_range }
 end
 
-module List_result_item_report_settings = struct
-  type case = Application_security_report_v1 | Other of Jsont.json
-  type t = { value : List_result_item_report_settings_value.t; type_ : case }
+module List_result_item_report_settings_application_security_report_v1 = struct
+  type t = {
+    value :
+      List_result_item_report_settings_application_security_report_v1_value.t;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "application_security_report_v1" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let case_Application_security_report_v1 =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "application_security_report_v1")
-             (Jsont.Object.map ~kind:"application_security_report_v1" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Application_security_report_v1)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"List_result_item_report_settings"
-           (fun value type_ -> { value; type_ })
-         |> Jsont.Object.mem "value"
-              List_result_item_report_settings_value.jsont ~enc:(fun (r : t) ->
-                r.value)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Application_security_report_v1 ->
-                    Jsont.Object.Case.value case_Application_security_report_v1
-                      ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Application_security_report_v1; make case_other ]
-         |> Jsont.Object.finish))
+        (Jsont.Object.map
+           ~kind:
+             "List_result_item_report_settings_application_security_report_v1"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value"
+             List_result_item_report_settings_application_security_report_v1_value
+             .jsont ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~value ~type_ () = { value; type_ }
+  let make ~value () = { value }
+end
+
+module List_result_item_report_settings = struct
+  type t =
+    | Application_security_report_v1 of
+        List_result_item_report_settings_application_security_report_v1.t
+    | Other of Jsont.json
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Cloudflare_runtime.Tagged.union
+           ~kind:"List_result_item_report_settings" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "application_security_report_v1" ->
+                 Application_security_report_v1
+                   (Cloudflare_runtime.Tagged.case
+                      List_result_item_report_settings_application_security_report_v1
+                      .jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Application_security_report_v1 x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "application_security_report_v1"
+                   List_result_item_report_settings_application_security_report_v1
+                   .jsont x
+             | Other j -> j)))
 end
 
 module List_result_item = struct
@@ -491,50 +503,65 @@ module Application_security_report_v1 = struct
   let make ~input ~output () = { input; output }
 end
 
-module Get_report_response_report = struct
-  type case = Application_security_report_v1 | Other of Jsont.json
-  type t = { value : Application_security_report_v1.t; type_ : case }
+module Get_report_response_report_application_security_report_v1 = struct
+  type t = { value : Application_security_report_v1.t }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "application_security_report_v1" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let case_Application_security_report_v1 =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "application_security_report_v1")
-             (Jsont.Object.map ~kind:"application_security_report_v1" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Application_security_report_v1)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Get_report_response_report" (fun value type_ ->
-             { value; type_ })
-         |> Jsont.Object.mem "value" Application_security_report_v1.jsont
-              ~enc:(fun (r : t) -> r.value)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Application_security_report_v1 ->
-                    Jsont.Object.Case.value case_Application_security_report_v1
-                      ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Application_security_report_v1; make case_other ]
-         |> Jsont.Object.finish))
+        (Jsont.Object.map
+           ~kind:"Get_report_response_report_application_security_report_v1"
+           (fun value -> { value })
+        |> Jsont.Object.mem "value" Application_security_report_v1.jsont
+             ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~value ~type_ () = { value; type_ }
+  let make ~value () = { value }
+end
+
+module Get_report_response_report = struct
+  type t =
+    | Application_security_report_v1 of
+        Get_report_response_report_application_security_report_v1.t
+    | Other of Jsont.json
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Cloudflare_runtime.Tagged.union ~kind:"Get_report_response_report"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "application_security_report_v1" ->
+                 Application_security_report_v1
+                   (Cloudflare_runtime.Tagged.case
+                      Get_report_response_report_application_security_report_v1
+                      .jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Application_security_report_v1 x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "application_security_report_v1"
+                   Get_report_response_report_application_security_report_v1
+                   .jsont x
+             | Other j -> j)))
+
+  module Shared__ = struct
+    type t = { value : Application_security_report_v1.t }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Get_report_response_report" (fun value ->
+               { value })
+          |> Jsont.Object.mem "value" Application_security_report_v1.jsont
+               ~enc:(fun (r : t) -> r.value)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let value = function
+    | Application_security_report_v1 x -> x.value
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).value
 end
 
 module Get_report_response = struct

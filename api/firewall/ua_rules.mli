@@ -89,9 +89,12 @@ end
 module Get_result = Create_result
 (** Response of {!val-get}. *)
 
-(** An IP address configuration. *)
 module Ip_configuration : sig
   type t = {
+    target : string option;
+        (** The configuration target. You must set the target to [ip] when specifying an IP address in the rule.
+
+Example: [ip]. *)
     value : string option;
         (** The IP address to match. This address will be compared to the IP address of incoming requests.
 
@@ -101,13 +104,16 @@ Example: [198.51.100.4]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?target:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** An IPv6 address configuration. *)
 module Ipv6_configuration : sig
   type t = {
+    target : string option;
+        (** The configuration target. You must set the target to [ip6] when specifying an IPv6 address in the rule.
+
+Example: [ip6]. *)
     value : string option;
         (** The IPv6 address to match.
 
@@ -117,13 +123,16 @@ Example: [2001:DB8:100::CF]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?target:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** An IP address range configuration. *)
 module Cidr_configuration : sig
   type t = {
+    target : string option;
+        (** The configuration target. You must set the target to [ip_range] when specifying an IP address range in the rule.
+
+Example: [ip_range]. *)
     value : string option;
         (** The IP address range to match. You can only use prefix lengths [/16] and [/24] for IPv4 ranges, and prefix lengths [/32], [/48], and [/64] for IPv6 ranges.
 
@@ -133,13 +142,16 @@ Example: [198.51.100.4/16]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?target:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** An ASN configuration. *)
 module Asn_configuration : sig
   type t = {
+    target : string option;
+        (** The configuration target. You must set the target to [asn] when specifying an Autonomous System Number (ASN) in the rule.
+
+Example: [asn]. *)
     value : string option;  (** The AS number to match.
 
 Example: [AS12345]. *)
@@ -148,13 +160,16 @@ Example: [AS12345]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?target:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** A country configuration. *)
 module Country_configuration : sig
   type t = {
+    target : string option;
+        (** The configuration target. You must set the target to [country] when specifying a country code in the rule.
+
+Example: [country]. *)
     value : string option;
         (** The two-letter ISO-3166-1 alpha-2 code to match. For more information, refer to {{:https://developers.cloudflare.com/waf/tools/ip-access-rules/parameters/#country} IP Access rules: Parameters}.
 
@@ -164,29 +179,24 @@ Example: [US]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?target:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** The rule configuration. *)
 module Configuration : sig
-  type case =
-    | Ip of Ip_configuration.t
-    | Ip6 of Ipv6_configuration.t
-    | Ip_range of Cidr_configuration.t
-    | Asn of Asn_configuration.t
-    | Country of Country_configuration.t
+  type t =
+    | Ip of Ip_configuration.t  (** [target = "ip"] *)
+    | Ip6 of Ipv6_configuration.t  (** [target = "ip6"] *)
+    | Ip_range of Cidr_configuration.t  (** [target = "ip_range"] *)
+    | Asn of Asn_configuration.t  (** [target = "asn"] *)
+    | Country of Country_configuration.t  (** [target = "country"] *)
     | Other of Jsont.json
-        (** A [target] that was not known when these bindings were generated: the
-            object's members other than the common ones, [target] included. *)
-
-  type t = { target : case  (** The member [target] selects the case. *) }
+        (** An object whose [target] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : target:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)

@@ -383,13 +383,13 @@ module Default_name_response = struct
   let make ~name () = { name }
 end
 
-module Status_info_Down = struct
+module Status_info_down = struct
   type t = { reason : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Status_info_Down" (fun reason -> { reason })
+        (Jsont.Object.map ~kind:"Status_info_down" (fun reason -> { reason })
         |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.reason)
@@ -398,13 +398,13 @@ module Status_info_Down = struct
   let make ?reason () = { reason }
 end
 
-module Status_info_Unhealthy = struct
+module Status_info_unhealthy = struct
   type t = { reason : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Status_info_Unhealthy" (fun reason ->
+        (Jsont.Object.map ~kind:"Status_info_unhealthy" (fun reason ->
              { reason })
         |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -415,80 +415,39 @@ module Status_info_Unhealthy = struct
 end
 
 module Status_info = struct
-  type case =
+  type t =
     | Pending
-    | Down of Status_info_Down.t
-    | Unhealthy of Status_info_Unhealthy.t
+    | Down of Status_info_down.t
+    | Unhealthy of Status_info_unhealthy.t
     | Healthy
     | Other of Jsont.json
-
-  type t = { state : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"state" in
-         let known = [ "Pending"; "Down"; "Unhealthy"; "Healthy" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Pending =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Pending")
-             (Jsont.Object.map ~kind:"Pending" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Pending)
-         in
-         let case_Down =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Down")
-             (object_codec Status_info_Down.jsont) ~dec:(fun x -> Down x)
-         in
-         let case_Unhealthy =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Unhealthy")
-             (object_codec Status_info_Unhealthy.jsont) ~dec:(fun x ->
-               Unhealthy x)
-         in
-         let case_Healthy =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Healthy")
-             (Jsont.Object.map ~kind:"Healthy" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Healthy)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Status_info" (fun state -> { state })
-         |> Jsont.Object.case_mem "state"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.state)
-              ~enc_case:(function
-                | Pending -> Jsont.Object.Case.value case_Pending ()
-                | Down x -> Jsont.Object.Case.value case_Down x
-                | Unhealthy x -> Jsont.Object.Case.value case_Unhealthy x
-                | Healthy -> Jsont.Object.Case.value case_Healthy ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Pending;
-                  make case_Down;
-                  make case_Unhealthy;
-                  make case_Healthy;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~state () = { state }
+        (Cloudflare_runtime.Tagged.union ~kind:"Status_info" ~tag:"state"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "Pending" -> Pending
+             | Stdlib.Option.Some "Down" ->
+                 Down (Cloudflare_runtime.Tagged.case Status_info_down.jsont j)
+             | Stdlib.Option.Some "Unhealthy" ->
+                 Unhealthy
+                   (Cloudflare_runtime.Tagged.case Status_info_unhealthy.jsont j)
+             | Stdlib.Option.Some "Healthy" -> Healthy
+             | _ -> Other j)
+           ~enc:(function
+             | Pending ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"state" "Pending"
+             | Down x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"state" "Down"
+                   Status_info_down.jsont x
+             | Unhealthy x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"state" "Unhealthy"
+                   Status_info_unhealthy.jsont x
+             | Healthy ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"state" "Healthy"
+             | Other j -> j)))
 end
 
 let list ~account_id ?site ?type_ ?cursor ?limit () =

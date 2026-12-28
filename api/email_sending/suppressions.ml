@@ -2,13 +2,13 @@
 
 [@@@warning "-30"]
 
-module List_item_scope_Sending_domain = struct
+module List_item_scope_sending_domain = struct
   type t = { value : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"List_item_scope_Sending_domain" (fun value ->
+        (Jsont.Object.map ~kind:"List_item_scope_sending_domain" (fun value ->
              { value })
         |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
@@ -18,61 +18,30 @@ module List_item_scope_Sending_domain = struct
 end
 
 module List_item_scope = struct
-  type case =
+  type t =
     | Account
-    | Sending_domain of List_item_scope_Sending_domain.t
+    | Sending_domain of List_item_scope_sending_domain.t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "account"; "sending_domain" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Account =
-           Jsont.Object.Case.map (Stdlib.Option.Some "account")
-             (Jsont.Object.map ~kind:"account" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Account)
-         in
-         let case_Sending_domain =
-           Jsont.Object.Case.map (Stdlib.Option.Some "sending_domain")
-             (object_codec List_item_scope_Sending_domain.jsont) ~dec:(fun x ->
-               Sending_domain x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"List_item_scope" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Account -> Jsont.Object.Case.value case_Account ()
-                | Sending_domain x ->
-                    Jsont.Object.Case.value case_Sending_domain x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Account; make case_Sending_domain; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"List_item_scope" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "account" -> Account
+             | Stdlib.Option.Some "sending_domain" ->
+                 Sending_domain
+                   (Cloudflare_runtime.Tagged.case
+                      List_item_scope_sending_domain.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Account ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"type" "account"
+             | Sending_domain x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "sending_domain" List_item_scope_sending_domain.jsont x
+             | Other j -> j)))
 end
 
 module List_item = struct
@@ -185,13 +154,13 @@ module List_scope_type = struct
            Jsont.string))
 end
 
-module Create_body_scope_Sending_domain = struct
+module Create_body_scope_sending_domain = struct
   type t = { value : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Create_body_scope_Sending_domain" (fun value ->
+        (Jsont.Object.map ~kind:"Create_body_scope_sending_domain" (fun value ->
              { value })
         |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
@@ -201,61 +170,30 @@ module Create_body_scope_Sending_domain = struct
 end
 
 module Create_body_scope = struct
-  type case =
+  type t =
     | Account
-    | Sending_domain of Create_body_scope_Sending_domain.t
+    | Sending_domain of Create_body_scope_sending_domain.t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "account"; "sending_domain" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Account =
-           Jsont.Object.Case.map (Stdlib.Option.Some "account")
-             (Jsont.Object.map ~kind:"account" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Account)
-         in
-         let case_Sending_domain =
-           Jsont.Object.Case.map (Stdlib.Option.Some "sending_domain")
-             (object_codec Create_body_scope_Sending_domain.jsont)
-             ~dec:(fun x -> Sending_domain x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Create_body_scope" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Account -> Jsont.Object.Case.value case_Account ()
-                | Sending_domain x ->
-                    Jsont.Object.Case.value case_Sending_domain x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Account; make case_Sending_domain; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Create_body_scope" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "account" -> Account
+             | Stdlib.Option.Some "sending_domain" ->
+                 Sending_domain
+                   (Cloudflare_runtime.Tagged.case
+                      Create_body_scope_sending_domain.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Account ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"type" "account"
+             | Sending_domain x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "sending_domain" Create_body_scope_sending_domain.jsont x
+             | Other j -> j)))
 end
 
 module Create_body = struct

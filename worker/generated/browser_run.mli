@@ -1375,6 +1375,10 @@ end
 (** Data about the incoming request's TLS certificate *)
 module Incoming_request_cf_properties_tls_client_auth : sig
   type t = {
+    cert_presented : string;
+        (** Always ["1"], indicating that the certificate was presented
+
+            Always ["1"]: [make] sets it. *)
     cert_verified :
       Incoming_request_cf_properties_tls_client_auth_cert_verified.t;
         (** Result of certificate verification. *)
@@ -1476,6 +1480,7 @@ end
 (** Placeholder values for TLS Client Authorization *)
 module Incoming_request_cf_properties_tls_client_auth_placeholder : sig
   type t = {
+    cert_presented : string;  (** Always ["0"]: [make] sets it. *)
     cert_verified : string;  (** Always ["NONE"]: [make] sets it. *)
     cert_revoked : string;  (** Always ["0"]: [make] sets it. *)
     cert_issuer_dn : string;  (** Always [""]: [make] sets it. *)
@@ -1522,23 +1527,17 @@ end
     The property [certPresented] will be set to ["1"] when the object is
     populated (i.e. the above conditions were met). *)
 module Fetch_init_cf_with_colo_tls_client_auth : sig
-  type case =
+  type t =
     | M1 of Incoming_request_cf_properties_tls_client_auth.t
+        (** [certPresented = "1"] *)
     | M0 of Incoming_request_cf_properties_tls_client_auth_placeholder.t
+        (** [certPresented = "0"] *)
     | Other of Jsont.json
-        (** A [certPresented] that was not known when these bindings were
-            generated: the object's members other than the common ones,
-            [certPresented] included. *)
-
-  type t = {
-    cert_presented : case;  (** The member [certPresented] selects the case. *)
-  }
+        (** An object whose [certPresented] was not known when these bindings
+            were generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : cert_presented:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 module Fetch_init_cf_with_colo : sig

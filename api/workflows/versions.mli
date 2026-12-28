@@ -158,7 +158,7 @@ module Dag_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [functions] member of {!Graph_result_graph_workflow_nodes_item_Start.t}. *)
+(** Type of the [functions] member of {!Graph_result_graph_workflow_nodes_item_start.t}. *)
 module Graph_result_graph_workflow_functions_value : sig
   type t = {
     name : string;
@@ -174,7 +174,7 @@ module Graph_result_graph_workflow_functions_value : sig
 end
 
 (** Duration as milliseconds (number) or human-readable string. *)
-module Graph_result_graph_workflow_nodes_item_Step_sleep_duration : sig
+module Graph_result_graph_workflow_nodes_item_step_sleep_duration : sig
   type t =
     | Number of float
     | String of string
@@ -184,10 +184,10 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep_duration : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "step_sleep"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Step_sleep : sig
+(** The members of [type = "step_sleep"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_step_sleep : sig
   type t = {
-    duration : Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t;
+    duration : Graph_result_graph_workflow_nodes_item_step_sleep_duration.t;
         (** Duration as milliseconds (number) or human-readable string. *)
     name : string;
     resolves : float option;
@@ -198,7 +198,7 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep : sig
   (** JSON codec. *)
 
   val make :
-    duration:Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t ->
+    duration:Graph_result_graph_workflow_nodes_item_step_sleep_duration.t ->
     name:string ->
     ?resolves:float ->
     ?starts:float ->
@@ -208,7 +208,7 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep : sig
 end
 
 (** Backoff strategy for step retries. *)
-module Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff : sig
+module Graph_result_graph_workflow_nodes_item_step_do_config_retries_backoff : sig
   type t =
     | Constant
     | Linear
@@ -226,12 +226,12 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff : s
 end
 
 (** Retry policy for a step. *)
-module Graph_result_graph_workflow_nodes_item_Step_do_config_retries : sig
+module Graph_result_graph_workflow_nodes_item_step_do_config_retries : sig
   type t = {
     backoff :
-      Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff.t;
+      Graph_result_graph_workflow_nodes_item_step_do_config_retries_backoff.t;
         (** Backoff strategy for step retries. *)
-    delay : Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t;
+    delay : Graph_result_graph_workflow_nodes_item_step_sleep_duration.t;
         (** Duration as milliseconds (number) or human-readable string. *)
     limit : float;
   }
@@ -241,8 +241,8 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config_retries : sig
 
   val make :
     backoff:
-      Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff.t ->
-    delay:Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t ->
+      Graph_result_graph_workflow_nodes_item_step_do_config_retries_backoff.t ->
+    delay:Graph_result_graph_workflow_nodes_item_step_sleep_duration.t ->
     limit:float ->
     unit ->
     t
@@ -250,11 +250,11 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config_retries : sig
 end
 
 (** Configuration for a step (retries and timeout). *)
-module Graph_result_graph_workflow_nodes_item_Step_do_config : sig
+module Graph_result_graph_workflow_nodes_item_step_do_config : sig
   type t = {
-    retries : Graph_result_graph_workflow_nodes_item_Step_do_config_retries.t;
+    retries : Graph_result_graph_workflow_nodes_item_step_do_config_retries.t;
         (** Retry policy for a step. *)
-    timeout : Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t;
+    timeout : Graph_result_graph_workflow_nodes_item_step_sleep_duration.t;
         (** Duration as milliseconds (number) or human-readable string. *)
   }
 
@@ -262,17 +262,17 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config : sig
   (** JSON codec. *)
 
   val make :
-    retries:Graph_result_graph_workflow_nodes_item_Step_do_config_retries.t ->
-    timeout:Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t ->
+    retries:Graph_result_graph_workflow_nodes_item_step_do_config_retries.t ->
+    timeout:Graph_result_graph_workflow_nodes_item_step_sleep_duration.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "step_do"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Step_do : sig
+(** The members of [type = "step_do"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_step_do : sig
   type t = {
-    config : Graph_result_graph_workflow_nodes_item_Step_do_config.t;
+    config : Graph_result_graph_workflow_nodes_item_step_do_config.t;
         (** Configuration for a step (retries and timeout). *)
     name : string;
     nodes : Jsont.json list;  (** Child nodes (recursive). *)
@@ -284,7 +284,7 @@ module Graph_result_graph_workflow_nodes_item_Step_do : sig
   (** JSON codec. *)
 
   val make :
-    config:Graph_result_graph_workflow_nodes_item_Step_do_config.t ->
+    config:Graph_result_graph_workflow_nodes_item_step_do_config.t ->
     name:string ->
     nodes:Jsont.json list ->
     ?resolves:float ->
@@ -295,10 +295,10 @@ module Graph_result_graph_workflow_nodes_item_Step_do : sig
 end
 
 (** Options for a waitForEvent step. *)
-module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options : sig
+module Graph_result_graph_workflow_nodes_item_step_wait_for_event_options : sig
   type t = {
     event_type : string;
-    timeout : Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t;
+    timeout : Graph_result_graph_workflow_nodes_item_step_sleep_duration.t;
         (** Duration as milliseconds (number) or human-readable string. *)
   }
 
@@ -307,14 +307,14 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options : sig
 
   val make :
     event_type:string ->
-    timeout:Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t ->
+    timeout:Graph_result_graph_workflow_nodes_item_step_sleep_duration.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "object"] in {!Graph_result_graph_workflow_payload.t}. *)
-module Graph_result_graph_workflow_payload_Object : sig
+(** The members of [type = "object"] in {!Graph_result_graph_workflow_payload.t}. *)
+module Graph_result_graph_workflow_payload_object : sig
   type t = {
     fields : Jsont.json Cloudflare_runtime.String_map.t;
         (** Nested JsonShape fields (recursive structure). *)
@@ -329,28 +329,24 @@ end
 
 (** Shape descriptor for JSON payloads. *)
 module Graph_result_graph_workflow_payload : sig
-  type case =
-    | Unknown
-    | Object of Graph_result_graph_workflow_payload_Object.t
+  type t =
+    | Unknown  (** [type = "unknown"] *)
+    | Object of Graph_result_graph_workflow_payload_object.t
+        (** [type = "object"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "step_wait_for_event"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Step_wait_for_event : sig
+(** The members of [type = "step_wait_for_event"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_step_wait_for_event : sig
   type t = {
     name : string;
     options :
-      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options.t
+      Graph_result_graph_workflow_nodes_item_step_wait_for_event_options.t
       option;
         (** Options for a waitForEvent step. *)
     payload : Graph_result_graph_workflow_payload.t option;
@@ -365,7 +361,7 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event : sig
   val make :
     name:string ->
     ?options:
-      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options.t ->
+      Graph_result_graph_workflow_nodes_item_step_wait_for_event_options.t ->
     ?payload:Graph_result_graph_workflow_payload.t ->
     ?resolves:float ->
     ?starts:float ->
@@ -374,8 +370,8 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "step_sleep_until"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Step_sleep_until : sig
+(** The members of [type = "step_sleep_until"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_step_sleep_until : sig
   type t = {
     name : string;
     resolves : float option;
@@ -396,8 +392,8 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep_until : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [mode = "manual"] in {!Graph_result_graph_workflow_nodes_item_Step_runner_options_cache.t}. *)
-module Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual : sig
+(** The members of [mode = "manual"] in {!Graph_result_graph_workflow_nodes_item_step_runner_options_cache.t}. *)
+module Graph_result_graph_workflow_nodes_item_step_runner_options_cache_manual : sig
   type t = { key : string option }
 
   val jsont : t Jsont.t
@@ -408,32 +404,27 @@ module Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual :
 end
 
 (** The step.runner() cache option: off (false or unset), manual (true or \{ key \}; key is null when unset or not a literal) or auto ("auto"). *)
-module Graph_result_graph_workflow_nodes_item_Step_runner_options_cache : sig
-  type case =
-    | Off
+module Graph_result_graph_workflow_nodes_item_step_runner_options_cache : sig
+  type t =
+    | Off  (** [mode = "off"] *)
     | Manual of
-        Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual
-        .t
-    | Auto
+        Graph_result_graph_workflow_nodes_item_step_runner_options_cache_manual
+        .t  (** [mode = "manual"] *)
+    | Auto  (** [mode = "auto"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included. *)
-module Graph_result_graph_workflow_nodes_item_Step_runner_options : sig
+module Graph_result_graph_workflow_nodes_item_step_runner_options : sig
   type t = {
     allow_failure : bool option;
     cache :
-      Graph_result_graph_workflow_nodes_item_Step_runner_options_cache.t option;
+      Graph_result_graph_workflow_nodes_item_step_runner_options_cache.t option;
         (** The step.runner() cache option: off (false or unset), manual (true or \{ key \}; key is null when unset or not a literal) or auto ("auto"). *)
     command : string option;
     image : string option;
@@ -446,7 +437,7 @@ module Graph_result_graph_workflow_nodes_item_Step_runner_options : sig
 
   val make :
     ?allow_failure:bool ->
-    ?cache:Graph_result_graph_workflow_nodes_item_Step_runner_options_cache.t ->
+    ?cache:Graph_result_graph_workflow_nodes_item_step_runner_options_cache.t ->
     ?command:string ->
     ?image:string ->
     ?instance_size:string ->
@@ -457,12 +448,12 @@ module Graph_result_graph_workflow_nodes_item_Step_runner_options : sig
 end
 
 (** A step.runner() call (managed CI): a shell command run in a container as one durable step. *)
-module Graph_result_graph_workflow_nodes_item_Step_runner : sig
+module Graph_result_graph_workflow_nodes_item_step_runner : sig
   type t = {
-    config : Graph_result_graph_workflow_nodes_item_Step_do_config.t;
+    config : Graph_result_graph_workflow_nodes_item_step_do_config.t;
         (** Configuration for a step (retries and timeout). *)
     name : string;
-    options : Graph_result_graph_workflow_nodes_item_Step_runner_options.t;
+    options : Graph_result_graph_workflow_nodes_item_step_runner_options.t;
         (** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included. *)
     resolves : float option;
     starts : float option;
@@ -472,9 +463,9 @@ module Graph_result_graph_workflow_nodes_item_Step_runner : sig
   (** JSON codec. *)
 
   val make :
-    config:Graph_result_graph_workflow_nodes_item_Step_do_config.t ->
+    config:Graph_result_graph_workflow_nodes_item_step_do_config.t ->
     name:string ->
-    options:Graph_result_graph_workflow_nodes_item_Step_runner_options.t ->
+    options:Graph_result_graph_workflow_nodes_item_step_runner_options.t ->
     ?resolves:float ->
     ?starts:float ->
     unit ->
@@ -483,7 +474,7 @@ module Graph_result_graph_workflow_nodes_item_Step_runner : sig
 end
 
 (** A step.dynamic() call (managed CI): runs a workflow bundle in a dynamic Worker. The steps of the child workflow are not known statically, so nodes is empty. *)
-module Graph_result_graph_workflow_nodes_item_Step_dynamic : sig
+module Graph_result_graph_workflow_nodes_item_step_dynamic : sig
   type t = {
     entrypoint : string option;
     isolation_key : string option;
@@ -508,8 +499,8 @@ module Graph_result_graph_workflow_nodes_item_Step_dynamic : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "loop"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Loop : sig
+(** The members of [type = "loop"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_loop : sig
   type t = { nodes : Jsont.json list  (** Child nodes (recursive). *) }
 
   val jsont : t Jsont.t
@@ -520,7 +511,7 @@ module Graph_result_graph_workflow_nodes_item_Loop : sig
 end
 
 (** Parallel execution strategy. *)
-module Graph_result_graph_workflow_nodes_item_Parallel_kind : sig
+module Graph_result_graph_workflow_nodes_item_parallel_kind : sig
   type t =
     | All
     | Any
@@ -538,10 +529,10 @@ module Graph_result_graph_workflow_nodes_item_Parallel_kind : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "parallel"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Parallel : sig
+(** The members of [type = "parallel"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_parallel : sig
   type t = {
-    kind : Graph_result_graph_workflow_nodes_item_Parallel_kind.t;
+    kind : Graph_result_graph_workflow_nodes_item_parallel_kind.t;
         (** Parallel execution strategy. *)
     nodes : Jsont.json list;  (** Child nodes (recursive). *)
   }
@@ -550,15 +541,15 @@ module Graph_result_graph_workflow_nodes_item_Parallel : sig
   (** JSON codec. *)
 
   val make :
-    kind:Graph_result_graph_workflow_nodes_item_Parallel_kind.t ->
+    kind:Graph_result_graph_workflow_nodes_item_parallel_kind.t ->
     nodes:Jsont.json list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [catch_block] member of {!Graph_result_graph_workflow_nodes_item_Try.t}. *)
-module Graph_result_graph_workflow_nodes_item_Try_try_block : sig
+(** Type of the [catch_block] member of {!Graph_result_graph_workflow_nodes_item_try.t}. *)
+module Graph_result_graph_workflow_nodes_item_try_try_block : sig
   type t = {
     nodes : Jsont.json list;  (** Child nodes (recursive). *)
     type_ : string;  (** Always ["block"]: [make] sets it. *)
@@ -571,29 +562,29 @@ module Graph_result_graph_workflow_nodes_item_Try_try_block : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "try"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Try : sig
+(** The members of [type = "try"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_try : sig
   type t = {
-    catch_block : Graph_result_graph_workflow_nodes_item_Try_try_block.t option;
+    catch_block : Graph_result_graph_workflow_nodes_item_try_try_block.t option;
     finally_block :
-      Graph_result_graph_workflow_nodes_item_Try_try_block.t option;
-    try_block : Graph_result_graph_workflow_nodes_item_Try_try_block.t option;
+      Graph_result_graph_workflow_nodes_item_try_try_block.t option;
+    try_block : Graph_result_graph_workflow_nodes_item_try_try_block.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?catch_block:Graph_result_graph_workflow_nodes_item_Try_try_block.t ->
-    ?finally_block:Graph_result_graph_workflow_nodes_item_Try_try_block.t ->
-    ?try_block:Graph_result_graph_workflow_nodes_item_Try_try_block.t ->
+    ?catch_block:Graph_result_graph_workflow_nodes_item_try_try_block.t ->
+    ?finally_block:Graph_result_graph_workflow_nodes_item_try_try_block.t ->
+    ?try_block:Graph_result_graph_workflow_nodes_item_try_try_block.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "block"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Block : sig
+(** The members of [type = "block"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_block : sig
   type t = { nodes : Jsont.json list  (** Child nodes (recursive). *) }
 
   val jsont : t Jsont.t
@@ -603,8 +594,8 @@ module Graph_result_graph_workflow_nodes_item_Block : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [branches] member of {!Graph_result_graph_workflow_nodes_item_If.t}. *)
-module Graph_result_graph_workflow_nodes_item_If_branches_item : sig
+(** Type of the [branches] member of {!Graph_result_graph_workflow_nodes_item_if.t}. *)
+module Graph_result_graph_workflow_nodes_item_if_branches_item : sig
   type t = {
     condition : string option;
     nodes : Jsont.json list;  (** Child nodes (recursive). *)
@@ -617,26 +608,26 @@ module Graph_result_graph_workflow_nodes_item_If_branches_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "if"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_If : sig
+(** The members of [type = "if"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_if : sig
   type t = {
-    branches : Graph_result_graph_workflow_nodes_item_If_branches_item.t list;
+    branches : Graph_result_graph_workflow_nodes_item_if_branches_item.t list;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    branches:Graph_result_graph_workflow_nodes_item_If_branches_item.t list ->
+    branches:Graph_result_graph_workflow_nodes_item_if_branches_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "switch"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Switch : sig
+(** The members of [type = "switch"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_switch : sig
   type t = {
-    branches : Graph_result_graph_workflow_nodes_item_If_branches_item.t list;
+    branches : Graph_result_graph_workflow_nodes_item_if_branches_item.t list;
     discriminant : string;
   }
 
@@ -644,15 +635,15 @@ module Graph_result_graph_workflow_nodes_item_Switch : sig
   (** JSON codec. *)
 
   val make :
-    branches:Graph_result_graph_workflow_nodes_item_If_branches_item.t list ->
+    branches:Graph_result_graph_workflow_nodes_item_if_branches_item.t list ->
     discriminant:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "start"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Start : sig
+(** The members of [type = "start"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_start : sig
   type t = {
     class_name : string;
     functions :
@@ -678,8 +669,8 @@ module Graph_result_graph_workflow_nodes_item_Start : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "function_call"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Function_call : sig
+(** The members of [type = "function_call"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_function_call : sig
   type t = { name : string; resolves : float option; starts : float option }
 
   val jsont : t Jsont.t
@@ -689,8 +680,8 @@ module Graph_result_graph_workflow_nodes_item_Function_call : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "function_def"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Function_def : sig
+(** The members of [type = "function_def"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_function_def : sig
   type t = {
     name : string;
     nodes : Jsont.json list;  (** Child nodes (recursive). *)
@@ -704,7 +695,7 @@ module Graph_result_graph_workflow_nodes_item_Function_def : sig
 end
 
 (** Break or return from a loop. *)
-module Graph_result_graph_workflow_nodes_item_Break_kind : sig
+module Graph_result_graph_workflow_nodes_item_break_kind : sig
   type t =
     | Break
     | Return
@@ -720,10 +711,10 @@ module Graph_result_graph_workflow_nodes_item_Break_kind : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "break"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
-module Graph_result_graph_workflow_nodes_item_Break : sig
+(** The members of [type = "break"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
+module Graph_result_graph_workflow_nodes_item_break : sig
   type t = {
-    kind : Graph_result_graph_workflow_nodes_item_Break_kind.t;
+    kind : Graph_result_graph_workflow_nodes_item_break_kind.t;
         (** Break or return from a loop. *)
   }
 
@@ -731,42 +722,51 @@ module Graph_result_graph_workflow_nodes_item_Break : sig
   (** JSON codec. *)
 
   val make :
-    kind:Graph_result_graph_workflow_nodes_item_Break_kind.t -> unit -> t
+    kind:Graph_result_graph_workflow_nodes_item_break_kind.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [nodes] member of {!Graph_result_graph_workflow.t}. *)
 module Graph_result_graph_workflow_nodes_item : sig
-  type case =
-    | Step_sleep of Graph_result_graph_workflow_nodes_item_Step_sleep.t
-    | Step_do of Graph_result_graph_workflow_nodes_item_Step_do.t
+  type t =
+    | Step_sleep of Graph_result_graph_workflow_nodes_item_step_sleep.t
+        (** [type = "step_sleep"] *)
+    | Step_do of Graph_result_graph_workflow_nodes_item_step_do.t
+        (** [type = "step_do"] *)
     | Step_wait_for_event of
-        Graph_result_graph_workflow_nodes_item_Step_wait_for_event.t
+        Graph_result_graph_workflow_nodes_item_step_wait_for_event.t
+        (** [type = "step_wait_for_event"] *)
     | Step_sleep_until of
-        Graph_result_graph_workflow_nodes_item_Step_sleep_until.t
-    | Step_runner of Graph_result_graph_workflow_nodes_item_Step_runner.t
-    | Step_dynamic of Graph_result_graph_workflow_nodes_item_Step_dynamic.t
-    | Loop of Graph_result_graph_workflow_nodes_item_Loop.t
-    | Parallel of Graph_result_graph_workflow_nodes_item_Parallel.t
-    | Try of Graph_result_graph_workflow_nodes_item_Try.t
-    | Block of Graph_result_graph_workflow_nodes_item_Block.t
-    | If of Graph_result_graph_workflow_nodes_item_If.t
-    | Switch of Graph_result_graph_workflow_nodes_item_Switch.t
-    | Start of Graph_result_graph_workflow_nodes_item_Start.t
-    | Function_call of Graph_result_graph_workflow_nodes_item_Function_call.t
-    | Function_def of Graph_result_graph_workflow_nodes_item_Function_def.t
-    | Break of Graph_result_graph_workflow_nodes_item_Break.t
+        Graph_result_graph_workflow_nodes_item_step_sleep_until.t
+        (** [type = "step_sleep_until"] *)
+    | Step_runner of Graph_result_graph_workflow_nodes_item_step_runner.t
+        (** [type = "step_runner"] *)
+    | Step_dynamic of Graph_result_graph_workflow_nodes_item_step_dynamic.t
+        (** [type = "step_dynamic"] *)
+    | Loop of Graph_result_graph_workflow_nodes_item_loop.t
+        (** [type = "loop"] *)
+    | Parallel of Graph_result_graph_workflow_nodes_item_parallel.t
+        (** [type = "parallel"] *)
+    | Try of Graph_result_graph_workflow_nodes_item_try.t  (** [type = "try"] *)
+    | Block of Graph_result_graph_workflow_nodes_item_block.t
+        (** [type = "block"] *)
+    | If of Graph_result_graph_workflow_nodes_item_if.t  (** [type = "if"] *)
+    | Switch of Graph_result_graph_workflow_nodes_item_switch.t
+        (** [type = "switch"] *)
+    | Start of Graph_result_graph_workflow_nodes_item_start.t
+        (** [type = "start"] *)
+    | Function_call of Graph_result_graph_workflow_nodes_item_function_call.t
+        (** [type = "function_call"] *)
+    | Function_def of Graph_result_graph_workflow_nodes_item_function_def.t
+        (** [type = "function_def"] *)
+    | Break of Graph_result_graph_workflow_nodes_item_break.t
+        (** [type = "break"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** A parsed workflow entrypoint with its step graph. *)

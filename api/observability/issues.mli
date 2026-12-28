@@ -632,24 +632,25 @@ module Issue_occurrence_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "log"] in {!Issue_occurrence_trail_item.t}. *)
-module Issue_occurrence_trail_item_Log : sig
-  type t = { level : string; message : string }
+(** The members of [type = "log"] in {!Issue_occurrence_trail_item.t}. *)
+module Issue_occurrence_trail_item_log : sig
+  type t = { level : string; message : string; timestamp : float }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : level:string -> message:string -> unit -> t
+  val make : level:string -> message:string -> timestamp:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "span"] in {!Issue_occurrence_trail_item.t}. *)
-module Issue_occurrence_trail_item_Span : sig
+(** The members of [type = "span"] in {!Issue_occurrence_trail_item.t}. *)
+module Issue_occurrence_trail_item_span : sig
   type t = {
     name : string;
     ongoing : bool;
     parent_span_id : string option;
     span_id : string;
+    timestamp : float;
   }
 
   val jsont : t Jsont.t
@@ -660,6 +661,7 @@ module Issue_occurrence_trail_item_Span : sig
     ongoing:bool ->
     ?parent_span_id:string ->
     span_id:string ->
+    timestamp:float ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -667,23 +669,18 @@ end
 
 (** Type of the [trail] member of {!Issue_occurrence.t}. *)
 module Issue_occurrence_trail_item : sig
-  type case =
-    | Log of Issue_occurrence_trail_item_Log.t
-    | Span of Issue_occurrence_trail_item_Span.t
+  type t =
+    | Log of Issue_occurrence_trail_item_log.t  (** [type = "log"] *)
+    | Span of Issue_occurrence_trail_item_span.t  (** [type = "span"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
-    timestamp : float;
-    type_ : case;  (** The member [type] selects the case. *)
-  }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamp:float -> type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
+  val timestamp : t -> float
+  (** The member [timestamp], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Type of the [scriptVersion] member of {!Issue_occurrence_worker.t}. *)

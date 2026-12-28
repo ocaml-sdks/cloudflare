@@ -158,57 +158,74 @@ module Cloudflare_jwt_token = struct
     { created; expires; jti; label; operations; secret }
 end
 
-module Issuer = struct
-  type case = Cloudflare | Other of Jsont.json
-
+module Cloudflare_jwt_issuer = struct
   type t = {
     cloudflare_tokens : Cloudflare_jwt_token.t list;
+    issuer : string;
     type_ : string;
-    issuer : case;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"issuer" in
-         let known = [ "cloudflare" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let case_Cloudflare =
-           Jsont.Object.Case.map (Stdlib.Option.Some "cloudflare")
-             (Jsont.Object.map ~kind:"cloudflare" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Cloudflare)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Issuer" (fun cloudflare_tokens type_ issuer ->
-             { cloudflare_tokens; type_; issuer })
-         |> Jsont.Object.mem "cloudflare_tokens"
-              (Cloudflare_runtime.lenient []
-                 (Jsont.list Cloudflare_jwt_token.jsont))
-              ~dec_absent:[]
-              ~enc:(fun (r : t) -> r.cloudflare_tokens)
-         |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-         |> Jsont.Object.case_mem "issuer"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.issuer)
-              ~enc_case:(function
-                | Cloudflare -> Jsont.Object.Case.value case_Cloudflare ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.[ make case_Cloudflare; make case_other ]
-         |> Jsont.Object.finish))
+        (Jsont.Object.map ~kind:"Cloudflare_jwt_issuer"
+           (fun cloudflare_tokens issuer type_ ->
+             { cloudflare_tokens; issuer; type_ })
+        |> Jsont.Object.mem "cloudflare_tokens"
+             (Cloudflare_runtime.lenient []
+                (Jsont.list Cloudflare_jwt_token.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.cloudflare_tokens)
+        |> Jsont.Object.mem "issuer"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issuer)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~cloudflare_tokens ~issuer () =
-    { cloudflare_tokens; type_ = "cloudflare_jwt"; issuer }
+  let make ~cloudflare_tokens () =
+    { cloudflare_tokens; issuer = "cloudflare"; type_ = "cloudflare_jwt" }
+end
+
+module Issuer = struct
+  type t = Cloudflare_jwt of Cloudflare_jwt_issuer.t | Other of Jsont.json
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Cloudflare_runtime.Tagged.union ~kind:"Issuer" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "cloudflare_jwt" ->
+                 Cloudflare_jwt
+                   (Cloudflare_runtime.Tagged.case Cloudflare_jwt_issuer.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Cloudflare_jwt x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "cloudflare_jwt" Cloudflare_jwt_issuer.jsont x
+             | Other j -> j)))
+
+  module Shared__ = struct
+    type t = { cloudflare_tokens : Cloudflare_jwt_token.t list }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Issuer" (fun cloudflare_tokens ->
+               { cloudflare_tokens })
+          |> Jsont.Object.mem "cloudflare_tokens"
+               (Cloudflare_runtime.lenient []
+                  (Jsont.list Cloudflare_jwt_token.jsont))
+               ~dec_absent:[]
+               ~enc:(fun (r : t) -> r.cloudflare_tokens)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let cloudflare_tokens = function
+    | Cloudflare_jwt x -> x.cloudflare_tokens
+    | Other j ->
+        (Cloudflare_runtime.Tagged.case Shared__.jsont j).cloudflare_tokens
 end
 
 module Relay_create_response = struct

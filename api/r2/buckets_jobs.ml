@@ -2,6 +2,34 @@
 
 [@@@warning "-30"]
 
+module Prefix_delete_job_prefix_delete = struct
+  type t = {
+    deleted_objects : int;
+    is_bucket_clear : bool option;
+    prefix : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Prefix_delete_job_prefix_delete"
+           (fun deleted_objects is_bucket_clear prefix ->
+             { deleted_objects; is_bucket_clear; prefix })
+        |> Jsont.Object.mem "deletedObjects"
+             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.deleted_objects)
+        |> Jsont.Object.mem "isBucketClear" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_bucket_clear)
+        |> Jsont.Object.mem "prefix"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~deleted_objects ?is_bucket_clear ~prefix () =
+    { deleted_objects; is_bucket_clear; prefix }
+end
+
 module R2_bucket_job_status = struct
   type t =
     | ENQUEUED
@@ -34,47 +62,50 @@ module R2_bucket_job_status = struct
            Jsont.string))
 end
 
-module Prefix_delete_job_prefix_delete = struct
+module Prefix_delete_job = struct
   type t = {
-    deleted_objects : int;
-    is_bucket_clear : bool option;
-    prefix : string;
+    end_time : Ptime.t option;
+    id : string;
+    job_type : string;
+    prefix_delete : Prefix_delete_job_prefix_delete.t;
+    start_time : Ptime.t option;
+    status : R2_bucket_job_status.t;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Prefix_delete_job_prefix_delete"
-           (fun deleted_objects is_bucket_clear prefix ->
-             { deleted_objects; is_bucket_clear; prefix })
-        |> Jsont.Object.mem "deletedObjects"
-             (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-             ~enc:(fun (r : t) -> r.deleted_objects)
-        |> Jsont.Object.mem "isBucketClear" (Jsont.option Jsont.bool)
+        (Jsont.Object.map ~kind:"Prefix_delete_job"
+           (fun end_time id job_type prefix_delete start_time status ->
+             { end_time; id; job_type; prefix_delete; start_time; status })
+        |> Jsont.Object.mem "endTime"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.is_bucket_clear)
-        |> Jsont.Object.mem "prefix"
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "jobType"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.prefix)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~deleted_objects ?is_bucket_clear ~prefix () =
-    { deleted_objects; is_bucket_clear; prefix }
-end
-
-module Prefix_delete_job = struct
-  type t = { prefix_delete : Prefix_delete_job_prefix_delete.t }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Prefix_delete_job" (fun prefix_delete ->
-             { prefix_delete })
+             ~enc:(fun (r : t) -> r.job_type)
         |> Jsont.Object.mem "prefixDelete" Prefix_delete_job_prefix_delete.jsont
              ~enc:(fun (r : t) -> r.prefix_delete)
+        |> Jsont.Object.mem "startTime"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "status" R2_bucket_job_status.jsont
+             ~enc:(fun (r : t) -> r.status)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~prefix_delete () = { prefix_delete }
+  let make ?end_time ~id ~prefix_delete ?start_time ~status () =
+    {
+      end_time;
+      id;
+      job_type = "prefixDelete";
+      prefix_delete;
+      start_time;
+      status;
+    }
 end
 
 module
@@ -214,6 +245,11 @@ end
 
 module Storage_class_migration_job = struct
   type t = {
+    end_time : Ptime.t option;
+    id : string;
+    job_type : string;
+    start_time : Ptime.t option;
+    status : R2_bucket_job_status.t;
     storage_class_migration :
       Storage_class_migration_job_storage_class_migration.t;
   }
@@ -222,96 +258,124 @@ module Storage_class_migration_job = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Storage_class_migration_job"
-           (fun storage_class_migration -> { storage_class_migration })
+           (fun
+             end_time id job_type start_time status storage_class_migration ->
+             {
+               end_time;
+               id;
+               job_type;
+               start_time;
+               status;
+               storage_class_migration;
+             })
+        |> Jsont.Object.mem "endTime"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_time)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "jobType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.job_type)
+        |> Jsont.Object.mem "startTime"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_time)
+        |> Jsont.Object.mem "status" R2_bucket_job_status.jsont
+             ~enc:(fun (r : t) -> r.status)
         |> Jsont.Object.mem "storageClassMigration"
              Storage_class_migration_job_storage_class_migration.jsont
              ~enc:(fun (r : t) -> r.storage_class_migration)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~storage_class_migration () = { storage_class_migration }
+  let make ?end_time ~id ?start_time ~status ~storage_class_migration () =
+    {
+      end_time;
+      id;
+      job_type = "storageClassMigration";
+      start_time;
+      status;
+      storage_class_migration;
+    }
 end
 
 module R2_bucket_job = struct
-  type case =
+  type t =
     | Prefix_delete of Prefix_delete_job.t
     | Storage_class_migration of Storage_class_migration_job.t
     | Other of Jsont.json
 
-  type t = {
-    end_time : Ptime.t option;
-    id : string;
-    start_time : Ptime.t option;
-    status : R2_bucket_job_status.t;
-    job_type : case;
-  }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"jobType" in
-         let known = [ "prefixDelete"; "storageClassMigration" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Prefix_delete =
-           Jsont.Object.Case.map (Stdlib.Option.Some "prefixDelete")
-             (object_codec Prefix_delete_job.jsont) ~dec:(fun x ->
-               Prefix_delete x)
-         in
-         let case_Storage_class_migration =
-           Jsont.Object.Case.map (Stdlib.Option.Some "storageClassMigration")
-             (object_codec Storage_class_migration_job.jsont) ~dec:(fun x ->
-               Storage_class_migration x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"R2_bucket_job"
-           (fun end_time id start_time status job_type ->
-             { end_time; id; start_time; status; job_type })
-         |> Jsont.Object.mem "endTime"
-              (Cloudflare_runtime.optional Openapi_runtime.date_time)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.end_time)
-         |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-         |> Jsont.Object.mem "startTime"
-              (Cloudflare_runtime.optional Openapi_runtime.date_time)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.start_time)
-         |> Jsont.Object.mem "status" R2_bucket_job_status.jsont
-              ~enc:(fun (r : t) -> r.status)
-         |> Jsont.Object.case_mem "jobType"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.job_type)
-              ~enc_case:(function
-                | Prefix_delete x ->
-                    Jsont.Object.Case.value case_Prefix_delete x
-                | Storage_class_migration x ->
-                    Jsont.Object.Case.value case_Storage_class_migration x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Prefix_delete;
-                  make case_Storage_class_migration;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"R2_bucket_job" ~tag:"jobType"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "prefixDelete" ->
+                 Prefix_delete
+                   (Cloudflare_runtime.Tagged.case Prefix_delete_job.jsont j)
+             | Stdlib.Option.Some "storageClassMigration" ->
+                 Storage_class_migration
+                   (Cloudflare_runtime.Tagged.case
+                      Storage_class_migration_job.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Prefix_delete x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"jobType"
+                   "prefixDelete" Prefix_delete_job.jsont x
+             | Storage_class_migration x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"jobType"
+                   "storageClassMigration" Storage_class_migration_job.jsont x
+             | Other j -> j)))
 
-  let make ?end_time ~id ?start_time ~status ~job_type () =
-    { end_time; id; start_time; status; job_type }
+  module Shared__ = struct
+    type t = {
+      end_time : Ptime.t option;
+      id : string;
+      start_time : Ptime.t option;
+      status : R2_bucket_job_status.t;
+    }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"R2_bucket_job"
+             (fun end_time id start_time status ->
+               { end_time; id; start_time; status })
+          |> Jsont.Object.mem "endTime"
+               (Cloudflare_runtime.optional Openapi_runtime.date_time)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.end_time)
+          |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+               ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+          |> Jsont.Object.mem "startTime"
+               (Cloudflare_runtime.optional Openapi_runtime.date_time)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.start_time)
+          |> Jsont.Object.mem "status" R2_bucket_job_status.jsont
+               ~enc:(fun (r : t) -> r.status)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let end_time = function
+    | Prefix_delete x -> x.end_time
+    | Storage_class_migration x -> x.end_time
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).end_time
+
+  let id = function
+    | Prefix_delete x -> x.id
+    | Storage_class_migration x -> x.id
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).id
+
+  let start_time = function
+    | Prefix_delete x -> x.start_time
+    | Storage_class_migration x -> x.start_time
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).start_time
+
+  let status = function
+    | Prefix_delete x -> x.status
+    | Storage_class_migration x -> x.status
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).status
 end
 
 module R2_bucket_jobs_result = struct
@@ -385,19 +449,22 @@ module List_job_type = struct
 end
 
 module Create_prefix_delete_job_request = struct
-  type t = { prefix : string }
+  type t = { job_type : string; prefix : string }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Create_prefix_delete_job_request"
-           (fun prefix -> { prefix })
+           (fun job_type prefix -> { job_type; prefix })
+        |> Jsont.Object.mem "jobType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.job_type)
         |> Jsont.Object.mem "prefix"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.prefix)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~prefix () = { prefix }
+  let make ~prefix () = { job_type = "prefixDelete"; prefix }
 end
 
 module Create_storage_class_migration_job_request_source_storage_class = struct
@@ -426,6 +493,7 @@ module Create_storage_class_migration_job_request = struct
   type t = {
     destination_storage_class :
       Create_storage_class_migration_job_request_source_storage_class.t option;
+    job_type : string;
     source_storage_class :
       Create_storage_class_migration_job_request_source_storage_class.t option;
   }
@@ -434,14 +502,17 @@ module Create_storage_class_migration_job_request = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Create_storage_class_migration_job_request"
-           (fun destination_storage_class source_storage_class ->
-             { destination_storage_class; source_storage_class })
+           (fun destination_storage_class job_type source_storage_class ->
+             { destination_storage_class; job_type; source_storage_class })
         |> Jsont.Object.mem "destinationStorageClass"
              (Jsont.option
                 Create_storage_class_migration_job_request_source_storage_class
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.destination_storage_class)
+        |> Jsont.Object.mem "jobType"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.job_type)
         |> Jsont.Object.mem "sourceStorageClass"
              (Jsont.option
                 Create_storage_class_migration_job_request_source_storage_class
@@ -451,69 +522,43 @@ module Create_storage_class_migration_job_request = struct
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?destination_storage_class ?source_storage_class () =
-    { destination_storage_class; source_storage_class }
+    {
+      destination_storage_class;
+      job_type = "storageClassMigration";
+      source_storage_class;
+    }
 end
 
 module Create_body = struct
-  type case =
+  type t =
     | Prefix_delete of Create_prefix_delete_job_request.t
     | Storage_class_migration of Create_storage_class_migration_job_request.t
     | Other of Jsont.json
 
-  type t = { job_type : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"jobType" in
-         let known = [ "prefixDelete"; "storageClassMigration" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Prefix_delete =
-           Jsont.Object.Case.map (Stdlib.Option.Some "prefixDelete")
-             (object_codec Create_prefix_delete_job_request.jsont)
-             ~dec:(fun x -> Prefix_delete x)
-         in
-         let case_Storage_class_migration =
-           Jsont.Object.Case.map (Stdlib.Option.Some "storageClassMigration")
-             (object_codec Create_storage_class_migration_job_request.jsont)
-             ~dec:(fun x -> Storage_class_migration x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Create_body" (fun job_type -> { job_type })
-         |> Jsont.Object.case_mem "jobType"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.job_type)
-              ~enc_case:(function
-                | Prefix_delete x ->
-                    Jsont.Object.Case.value case_Prefix_delete x
-                | Storage_class_migration x ->
-                    Jsont.Object.Case.value case_Storage_class_migration x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Prefix_delete;
-                  make case_Storage_class_migration;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~job_type () = { job_type }
+        (Cloudflare_runtime.Tagged.union ~kind:"Create_body" ~tag:"jobType"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "prefixDelete" ->
+                 Prefix_delete
+                   (Cloudflare_runtime.Tagged.case
+                      Create_prefix_delete_job_request.jsont j)
+             | Stdlib.Option.Some "storageClassMigration" ->
+                 Storage_class_migration
+                   (Cloudflare_runtime.Tagged.case
+                      Create_storage_class_migration_job_request.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Prefix_delete x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"jobType"
+                   "prefixDelete" Create_prefix_delete_job_request.jsont x
+             | Storage_class_migration x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"jobType"
+                   "storageClassMigration"
+                   Create_storage_class_migration_job_request.jsont x
+             | Other j -> j)))
 end
 
 let list ~account_id ~bucket_name ?job_type ?status ?max_keys

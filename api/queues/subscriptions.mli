@@ -4,93 +4,113 @@
 
 (** {1 Types} *)
 
-(** Destination configuration for the subscription *)
-module Event_destination : sig
-  type case =
-    | Queues_queue
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
+module Event_destination_queue : sig
   type t = {
     queue_id : string;  (** ID of the target queue *)
-    type_ : case;  (** The member [type] selects the case. *)
+    type_ : string;
+        (** Type of destination
+
+Always ["queues.queue"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : queue_id:string -> type_:case -> unit -> t
+  val make : queue_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "workersAi.model"] in {!Event_source.t}. *)
+(** Destination configuration for the subscription *)
+module Event_destination : sig
+  type t =
+    | Queues_queue of Event_destination_queue.t  (** [type = "queues.queue"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val queue_id : t -> string
+  (** The member [queue_id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+ID of the target queue *)
+end
+
 module Event_source_workers_ai_model : sig
-  type t = { model_name : string option  (** Name of the Workers AI model *) }
+  type t = {
+    model_name : string option;  (** Name of the Workers AI model *)
+    type_ : string option;  (** Type of source *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?model_name:string -> unit -> t
+  val make : ?model_name:string -> ?type_:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "workersBuilds.worker"] in {!Event_source.t}. *)
 module Event_source_workers_builds_worker : sig
-  type t = { worker_name : string option  (** Name of the worker *) }
+  type t = {
+    type_ : string option;  (** Type of source *)
+    worker_name : string option;  (** Name of the worker *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?worker_name:string -> unit -> t
+  val make : ?type_:string -> ?worker_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "workers.script"] in {!Event_source.t}. *)
 module Event_source_workers_script : sig
-  type t = { script_tag : string option  (** Tag of the Worker script *) }
+  type t = {
+    script_tag : string option;  (** Tag of the Worker script *)
+    type_ : string option;  (** Type of source *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?script_tag:string -> unit -> t
+  val make : ?script_tag:string -> ?type_:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "workflows.workflow"] in {!Event_source.t}. *)
 module Event_source_workflows_workflow : sig
-  type t = { workflow_name : string option  (** Name of the workflow *) }
+  type t = {
+    type_ : string option;  (** Type of source *)
+    workflow_name : string option;  (** Name of the workflow *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?workflow_name:string -> unit -> t
+  val make : ?type_:string -> ?workflow_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Source configuration for the subscription *)
 module Event_source : sig
-  type case =
-    | Images
-    | Kv
-    | R2
-    | Super_slurper
-    | Vectorize
+  type t =
+    | Images  (** [type = "images"] *)
+    | Kv  (** [type = "kv"] *)
+    | R2  (** [type = "r2"] *)
+    | Super_slurper  (** [type = "superSlurper"] *)
+    | Vectorize  (** [type = "vectorize"] *)
     | Workers_ai_model of Event_source_workers_ai_model.t
+        (** [type = "workersAi.model"] *)
     | Workers_builds_worker of Event_source_workers_builds_worker.t
+        (** [type = "workersBuilds.worker"] *)
     | Workers_script of Event_source_workers_script.t
+        (** [type = "workers.script"] *)
     | Workflows_workflow of Event_source_workflows_workflow.t
+        (** [type = "workflows.workflow"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** An item of the response of {!val-list}. *)

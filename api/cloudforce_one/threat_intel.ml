@@ -61,7 +61,7 @@ module Search_body = struct
     { entity_types; include_analytics_datasets; limit; query }
 end
 
-module Search_result_items_item_Article = struct
+module Search_result_items_item_article = struct
   type t = {
     article_id : string;
     feed_id : string;
@@ -72,7 +72,7 @@ module Search_result_items_item_Article = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Search_result_items_item_Article"
+        (Jsont.Object.map ~kind:"Search_result_items_item_article"
            (fun article_id feed_id published_at title ->
              { article_id; feed_id; published_at; title })
         |> Jsont.Object.mem "article_id"
@@ -93,7 +93,7 @@ module Search_result_items_item_Article = struct
     { article_id; feed_id; published_at; title }
 end
 
-module Search_result_items_item_Actor = struct
+module Search_result_items_item_actor = struct
   type t = {
     actor_id : string;
     description : string option;
@@ -104,7 +104,7 @@ module Search_result_items_item_Actor = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Search_result_items_item_Actor"
+        (Jsont.Object.map ~kind:"Search_result_items_item_actor"
            (fun actor_id description name retrieval_score ->
              { actor_id; description; name; retrieval_score })
         |> Jsont.Object.mem "actor_id"
@@ -123,13 +123,13 @@ module Search_result_items_item_Actor = struct
     { actor_id; description; name; retrieval_score }
 end
 
-module Search_result_items_item_Tag = struct
+module Search_result_items_item_tag = struct
   type t = { description : string option; tag_id : string; value : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Search_result_items_item_Tag"
+        (Jsont.Object.map ~kind:"Search_result_items_item_tag"
            (fun description tag_id value -> { description; tag_id; value })
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
@@ -143,13 +143,13 @@ module Search_result_items_item_Tag = struct
   let make ?description ~tag_id ~value () = { description; tag_id; value }
 end
 
-module Search_result_items_item_Event = struct
+module Search_result_items_item_event = struct
   type t = { dataset_id : string; event_id : string; title : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Search_result_items_item_Event"
+        (Jsont.Object.map ~kind:"Search_result_items_item_event"
            (fun dataset_id event_id title -> { dataset_id; event_id; title })
         |> Jsont.Object.mem "dataset_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -164,13 +164,13 @@ module Search_result_items_item_Event = struct
   let make ~dataset_id ~event_id ~title () = { dataset_id; event_id; title }
 end
 
-module Search_result_items_item_Indicator_tags_item = struct
+module Search_result_items_item_indicator_tags_item = struct
   type t = { category_name : string option; uuid : string; value : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Search_result_items_item_Indicator_tags_item"
+        (Jsont.Object.map ~kind:"Search_result_items_item_indicator_tags_item"
            (fun category_name uuid value -> { category_name; uuid; value })
         |> Jsont.Object.mem "category_name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -184,19 +184,19 @@ module Search_result_items_item_Indicator_tags_item = struct
   let make ?category_name ~uuid ~value () = { category_name; uuid; value }
 end
 
-module Search_result_items_item_Indicator = struct
+module Search_result_items_item_indicator = struct
   type t = {
     dataset_id : string;
     indicator_id : string;
     indicator_type : string;
-    tags : Search_result_items_item_Indicator_tags_item.t list;
+    tags : Search_result_items_item_indicator_tags_item.t list;
     value : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Search_result_items_item_Indicator"
+        (Jsont.Object.map ~kind:"Search_result_items_item_indicator"
            (fun dataset_id indicator_id indicator_type tags value ->
              { dataset_id; indicator_id; indicator_type; tags; value })
         |> Jsont.Object.mem "dataset_id"
@@ -210,7 +210,7 @@ module Search_result_items_item_Indicator = struct
              ~enc:(fun (r : t) -> r.indicator_type)
         |> Jsont.Object.mem "tags"
              (Cloudflare_runtime.lenient []
-                (Jsont.list Search_result_items_item_Indicator_tags_item.jsont))
+                (Jsont.list Search_result_items_item_indicator_tags_item.jsont))
              ~dec_absent:[]
              ~enc:(fun (r : t) -> r.tags)
         |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -222,88 +222,59 @@ module Search_result_items_item_Indicator = struct
 end
 
 module Search_result_items_item = struct
-  type case =
-    | Article of Search_result_items_item_Article.t
-    | Actor of Search_result_items_item_Actor.t
-    | Tag of Search_result_items_item_Tag.t
-    | Event of Search_result_items_item_Event.t
-    | Indicator of Search_result_items_item_Indicator.t
+  type t =
+    | Article of Search_result_items_item_article.t
+    | Actor of Search_result_items_item_actor.t
+    | Tag of Search_result_items_item_tag.t
+    | Event of Search_result_items_item_event.t
+    | Indicator of Search_result_items_item_indicator.t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "article"; "actor"; "tag"; "event"; "indicator" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Article =
-           Jsont.Object.Case.map (Stdlib.Option.Some "article")
-             (object_codec Search_result_items_item_Article.jsont)
-             ~dec:(fun x -> Article x)
-         in
-         let case_Actor =
-           Jsont.Object.Case.map (Stdlib.Option.Some "actor")
-             (object_codec Search_result_items_item_Actor.jsont) ~dec:(fun x ->
-               Actor x)
-         in
-         let case_Tag =
-           Jsont.Object.Case.map (Stdlib.Option.Some "tag")
-             (object_codec Search_result_items_item_Tag.jsont) ~dec:(fun x ->
-               Tag x)
-         in
-         let case_Event =
-           Jsont.Object.Case.map (Stdlib.Option.Some "event")
-             (object_codec Search_result_items_item_Event.jsont) ~dec:(fun x ->
-               Event x)
-         in
-         let case_Indicator =
-           Jsont.Object.Case.map (Stdlib.Option.Some "indicator")
-             (object_codec Search_result_items_item_Indicator.jsont)
-             ~dec:(fun x -> Indicator x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Search_result_items_item" (fun type_ ->
-             { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Article x -> Jsont.Object.Case.value case_Article x
-                | Actor x -> Jsont.Object.Case.value case_Actor x
-                | Tag x -> Jsont.Object.Case.value case_Tag x
-                | Event x -> Jsont.Object.Case.value case_Event x
-                | Indicator x -> Jsont.Object.Case.value case_Indicator x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Article;
-                  make case_Actor;
-                  make case_Tag;
-                  make case_Event;
-                  make case_Indicator;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Search_result_items_item"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "article" ->
+                 Article
+                   (Cloudflare_runtime.Tagged.case
+                      Search_result_items_item_article.jsont j)
+             | Stdlib.Option.Some "actor" ->
+                 Actor
+                   (Cloudflare_runtime.Tagged.case
+                      Search_result_items_item_actor.jsont j)
+             | Stdlib.Option.Some "tag" ->
+                 Tag
+                   (Cloudflare_runtime.Tagged.case
+                      Search_result_items_item_tag.jsont j)
+             | Stdlib.Option.Some "event" ->
+                 Event
+                   (Cloudflare_runtime.Tagged.case
+                      Search_result_items_item_event.jsont j)
+             | Stdlib.Option.Some "indicator" ->
+                 Indicator
+                   (Cloudflare_runtime.Tagged.case
+                      Search_result_items_item_indicator.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Article x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "article"
+                   Search_result_items_item_article.jsont x
+             | Actor x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "actor"
+                   Search_result_items_item_actor.jsont x
+             | Tag x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "tag"
+                   Search_result_items_item_tag.jsont x
+             | Event x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "event"
+                   Search_result_items_item_event.jsont x
+             | Indicator x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "indicator"
+                   Search_result_items_item_indicator.jsont x
+             | Other j -> j)))
 end
 
 module Search_result_sources_item_source = struct

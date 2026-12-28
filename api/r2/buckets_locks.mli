@@ -6,7 +6,10 @@
 
 (** Condition to apply a lock rule to an object for how long in seconds. *)
 module Lock_rule_age_condition : sig
-  type t = { max_age_seconds : int  (** Example: [100]. *) }
+  type t = {
+    max_age_seconds : int;  (** Example: [100]. *)
+    type_ : string;  (** Always ["Age"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -17,7 +20,10 @@ end
 
 (** Condition to apply a lock rule to an object until a specific date. *)
 module Lock_rule_date_condition : sig
-  type t = { date : Ptime.t option }
+  type t = {
+    date : Ptime.t option;
+    type_ : string;  (** Always ["Date"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -28,21 +34,16 @@ end
 
 (** Type of the [condition] member of {!Bucket_lock_rule.t}. *)
 module Bucket_lock_rule_condition : sig
-  type case =
-    | Age of Lock_rule_age_condition.t
-    | Date of Lock_rule_date_condition.t
-    | Indefinite
+  type t =
+    | Age of Lock_rule_age_condition.t  (** [type = "Age"] *)
+    | Date of Lock_rule_date_condition.t  (** [type = "Date"] *)
+    | Indefinite  (** [type = "Indefinite"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Bucket_lock_rule_config.t}. *)

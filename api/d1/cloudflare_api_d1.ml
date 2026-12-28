@@ -621,13 +621,13 @@ module Export_result = struct
     { at_bookmark; error; messages; result; status; success; type_ }
 end
 
-module Import_body_Init = struct
+module Import_body_init = struct
   type t = { etag : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Import_body_Init" (fun etag -> { etag })
+        (Jsont.Object.map ~kind:"Import_body_init" (fun etag -> { etag })
         |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
@@ -635,13 +635,13 @@ module Import_body_Init = struct
   let make ~etag () = { etag }
 end
 
-module Import_body_Ingest = struct
+module Import_body_ingest = struct
   type t = { etag : string; filename : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Import_body_Ingest" (fun etag filename ->
+        (Jsont.Object.map ~kind:"Import_body_ingest" (fun etag filename ->
              { etag; filename })
         |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
@@ -653,13 +653,13 @@ module Import_body_Ingest = struct
   let make ~etag ~filename () = { etag; filename }
 end
 
-module Import_body_Poll = struct
+module Import_body_poll = struct
   type t = { current_bookmark : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Import_body_Poll" (fun current_bookmark ->
+        (Jsont.Object.map ~kind:"Import_body_poll" (fun current_bookmark ->
              { current_bookmark })
         |> Jsont.Object.mem "current_bookmark"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -670,68 +670,37 @@ module Import_body_Poll = struct
 end
 
 module Import_body = struct
-  type case =
-    | Init of Import_body_Init.t
-    | Ingest of Import_body_Ingest.t
-    | Poll of Import_body_Poll.t
+  type t =
+    | Init of Import_body_init.t
+    | Ingest of Import_body_ingest.t
+    | Poll of Import_body_poll.t
     | Other of Jsont.json
-
-  type t = { action : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
-         let known = [ "init"; "ingest"; "poll" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Init =
-           Jsont.Object.Case.map (Stdlib.Option.Some "init")
-             (object_codec Import_body_Init.jsont) ~dec:(fun x -> Init x)
-         in
-         let case_Ingest =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ingest")
-             (object_codec Import_body_Ingest.jsont) ~dec:(fun x -> Ingest x)
-         in
-         let case_Poll =
-           Jsont.Object.Case.map (Stdlib.Option.Some "poll")
-             (object_codec Import_body_Poll.jsont) ~dec:(fun x -> Poll x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Import_body" (fun action -> { action })
-         |> Jsont.Object.case_mem "action"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.action)
-              ~enc_case:(function
-                | Init x -> Jsont.Object.Case.value case_Init x
-                | Ingest x -> Jsont.Object.Case.value case_Ingest x
-                | Poll x -> Jsont.Object.Case.value case_Poll x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Init;
-                  make case_Ingest;
-                  make case_Poll;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~action () = { action }
+        (Cloudflare_runtime.Tagged.union ~kind:"Import_body" ~tag:"action"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "init" ->
+                 Init (Cloudflare_runtime.Tagged.case Import_body_init.jsont j)
+             | Stdlib.Option.Some "ingest" ->
+                 Ingest
+                   (Cloudflare_runtime.Tagged.case Import_body_ingest.jsont j)
+             | Stdlib.Option.Some "poll" ->
+                 Poll (Cloudflare_runtime.Tagged.case Import_body_poll.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Init x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "init"
+                   Import_body_init.jsont x
+             | Ingest x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "ingest"
+                   Import_body_ingest.jsont x
+             | Poll x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "poll"
+                   Import_body_poll.jsont x
+             | Other j -> j)))
 end
 
 module Served_by_region = struct

@@ -3,105 +3,76 @@
 [@@@warning "-30"]
 
 module Lock_rule_age_condition = struct
-  type t = { max_age_seconds : int }
+  type t = { max_age_seconds : int; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Lock_rule_age_condition"
-           (fun max_age_seconds -> { max_age_seconds })
+           (fun max_age_seconds type_ -> { max_age_seconds; type_ })
         |> Jsont.Object.mem "maxAgeSeconds"
              (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
              ~enc:(fun (r : t) -> r.max_age_seconds)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~max_age_seconds () = { max_age_seconds }
+  let make ~max_age_seconds () = { max_age_seconds; type_ = "Age" }
 end
 
 module Lock_rule_date_condition = struct
-  type t = { date : Ptime.t option }
+  type t = { date : Ptime.t option; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Lock_rule_date_condition" (fun date ->
-             { date })
+        (Jsont.Object.map ~kind:"Lock_rule_date_condition" (fun date type_ ->
+             { date; type_ })
         |> Jsont.Object.mem "date"
              (Cloudflare_runtime.optional Openapi_runtime.date_time)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?date () = { date }
+  let make ?date () = { date; type_ = "Date" }
 end
 
 module Bucket_lock_rule_condition = struct
-  type case =
+  type t =
     | Age of Lock_rule_age_condition.t
     | Date of Lock_rule_date_condition.t
     | Indefinite
     | Other of Jsont.json
 
-  type t = { type_ : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "Age"; "Date"; "Indefinite" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Age =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Age")
-             (object_codec Lock_rule_age_condition.jsont) ~dec:(fun x -> Age x)
-         in
-         let case_Date =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Date")
-             (object_codec Lock_rule_date_condition.jsont) ~dec:(fun x ->
-               Date x)
-         in
-         let case_Indefinite =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Indefinite")
-             (Jsont.Object.map ~kind:"Indefinite" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Indefinite)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Bucket_lock_rule_condition" (fun type_ ->
-             { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Age x -> Jsont.Object.Case.value case_Age x
-                | Date x -> Jsont.Object.Case.value case_Date x
-                | Indefinite -> Jsont.Object.Case.value case_Indefinite ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Age;
-                  make case_Date;
-                  make case_Indefinite;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Bucket_lock_rule_condition"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "Age" ->
+                 Age
+                   (Cloudflare_runtime.Tagged.case Lock_rule_age_condition.jsont
+                      j)
+             | Stdlib.Option.Some "Date" ->
+                 Date
+                   (Cloudflare_runtime.Tagged.case
+                      Lock_rule_date_condition.jsont j)
+             | Stdlib.Option.Some "Indefinite" -> Indefinite
+             | _ -> Other j)
+           ~enc:(function
+             | Age x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "Age"
+                   Lock_rule_age_condition.jsont x
+             | Date x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "Date"
+                   Lock_rule_date_condition.jsont x
+             | Indefinite ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"type" "Indefinite"
+             | Other j -> j)))
 end
 
 module Bucket_lock_rule = struct

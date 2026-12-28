@@ -76,13 +76,13 @@ module Prompt_topic_type = struct
            Jsont.string))
 end
 
-module Predefined_entry_variant_Prompt_topic = struct
+module Predefined_entry_variant_prompt_topic = struct
   type t = { description : string option; topic_type : Prompt_topic_type.t }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Predefined_entry_variant_Prompt_topic"
+        (Jsont.Object.map ~kind:"Predefined_entry_variant_prompt_topic"
            (fun description topic_type -> { description; topic_type })
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -94,13 +94,13 @@ module Predefined_entry_variant_Prompt_topic = struct
   let make ?description ~topic_type () = { description; topic_type }
 end
 
-module Predefined_entry_variant_General = struct
+module Predefined_entry_variant_general = struct
   type t = { description : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Predefined_entry_variant_General"
+        (Jsont.Object.map ~kind:"Predefined_entry_variant_general"
            (fun description -> { description })
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -111,60 +111,35 @@ module Predefined_entry_variant_General = struct
 end
 
 module Predefined_entry_variant = struct
-  type case =
-    | Prompt_topic of Predefined_entry_variant_Prompt_topic.t
-    | General of Predefined_entry_variant_General.t
+  type t =
+    | Prompt_topic of Predefined_entry_variant_prompt_topic.t
+    | General of Predefined_entry_variant_general.t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "PromptTopic"; "General" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Prompt_topic =
-           Jsont.Object.Case.map (Stdlib.Option.Some "PromptTopic")
-             (object_codec Predefined_entry_variant_Prompt_topic.jsont)
-             ~dec:(fun x -> Prompt_topic x)
-         in
-         let case_General =
-           Jsont.Object.Case.map (Stdlib.Option.Some "General")
-             (object_codec Predefined_entry_variant_General.jsont)
-             ~dec:(fun x -> General x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Predefined_entry_variant" (fun type_ ->
-             { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Prompt_topic x -> Jsont.Object.Case.value case_Prompt_topic x
-                | General x -> Jsont.Object.Case.value case_General x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Prompt_topic; make case_General; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Predefined_entry_variant"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "PromptTopic" ->
+                 Prompt_topic
+                   (Cloudflare_runtime.Tagged.case
+                      Predefined_entry_variant_prompt_topic.jsont j)
+             | Stdlib.Option.Some "General" ->
+                 General
+                   (Cloudflare_runtime.Tagged.case
+                      Predefined_entry_variant_general.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Prompt_topic x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "PromptTopic"
+                   Predefined_entry_variant_prompt_topic.jsont x
+             | General x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "General"
+                   Predefined_entry_variant_general.jsont x
+             | Other j -> j)))
 end
 
 module Predefined_entry = struct

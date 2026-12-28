@@ -39,11 +39,11 @@ module Email_rule_scalar_condition_value : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "scalar"] in {!Email_rule_condition.t}. *)
 module Email_rule_scalar_condition : sig
   type t = {
     field : string;
     operator : Email_rule_header_condition_operator.t;
+    type_ : string;  (** Always ["scalar"]: [make] sets it. *)
     value : Email_rule_scalar_condition_value.t;
   }
 
@@ -96,12 +96,12 @@ module Email_rule_array_condition_quantifier : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "array"] in {!Email_rule_condition.t}. *)
 module Email_rule_array_condition : sig
   type t = {
     conditions : Email_rule_array_condition_conditions_item.t list;
     field : string;
     quantifier : Email_rule_array_condition_quantifier.t option;
+    type_ : string;  (** Always ["array"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -147,12 +147,12 @@ module Email_rule_header_condition_value : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "header"] in {!Email_rule_condition.t}. *)
 module Email_rule_header_condition : sig
   type t = {
     header_name : string;
     match_type : Email_rule_header_condition_match_type.t;
     operator : Email_rule_header_condition_operator.t;
+    type_ : string;  (** Always ["header"]: [make] sets it. *)
     value : Email_rule_header_condition_value.t;
   }
 
@@ -169,7 +169,7 @@ module Email_rule_header_condition : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [operator] member of {!Email_rule_condition_group_2.t}. *)
+(** Type of the [operator] member of {!Email_rule_condition_group.t}. *)
 module Email_rule_condition_group_operator : sig
   type t =
     | And
@@ -186,46 +186,23 @@ module Email_rule_condition_group_operator : sig
   (** JSON codec. *)
 end
 
-(** Nested condition groups support up to 10 levels of depth. *)
-module rec Email_rule_condition_group_2 : sig
-  type t = {
-    conditions : Email_rule_condition.t list;
-    operator : Email_rule_condition_group_operator.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    conditions:Email_rule_condition.t list ->
-    operator:Email_rule_condition_group_operator.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [conditions] member of {!Email_rule_condition_group_2.t}. *)
-and Email_rule_condition : sig
-  type case =
-    | Scalar of Email_rule_scalar_condition.t
-    | Array of Email_rule_array_condition.t
-    | Header of Email_rule_header_condition.t
-    | Group of Email_rule_condition_group_2.t
+(** Type of the [conditions] member of {!Email_rule_condition_group.t}. *)
+module rec Email_rule_condition : sig
+  type t =
+    | Scalar of Email_rule_scalar_condition.t  (** [type = "scalar"] *)
+    | Array of Email_rule_array_condition.t  (** [type = "array"] *)
+    | Header of Email_rule_header_condition.t  (** [type = "header"] *)
+    | Group of Email_rule_condition_group.t  (** [type = "group"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Nested condition groups support up to 10 levels of depth. *)
-module Email_rule_condition_group : sig
+and Email_rule_condition_group : sig
   type t = {
     conditions : Email_rule_condition.t list;
     operator : Email_rule_condition_group_operator.t;
@@ -392,8 +369,8 @@ module Edit_approval_response_approval_change_type : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "create"] in {!Approval_proposed_changes.t}. *)
-module Approval_proposed_changes_Create : sig
+(** The members of [type = "create"] in {!Approval_proposed_changes.t}. *)
+module Approval_proposed_changes_create : sig
   type t = {
     content : string option;
     created_at : float;
@@ -402,9 +379,12 @@ module Approval_proposed_changes_Create : sig
     enabled : bool;
     id : string;
     is_public : bool;
+    name : string;
     namespaces : string list;
     path : string;
     structured_source : string option;
+    sync_message : string option;
+    sync_source : string option;
   }
 
   val jsont : t Jsont.t
@@ -418,24 +398,30 @@ module Approval_proposed_changes_Create : sig
     enabled:bool ->
     id:string ->
     is_public:bool ->
+    name:string ->
     namespaces:string list ->
     path:string ->
     ?structured_source:string ->
+    ?sync_message:string ->
+    ?sync_source:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "update"] in {!Approval_proposed_changes.t}. *)
-module Approval_proposed_changes_Update : sig
+(** The members of [type = "update"] in {!Approval_proposed_changes.t}. *)
+module Approval_proposed_changes_update : sig
   type t = {
     content : string option;
     description : string option;
     enabled : bool option;
     is_public : bool option;
+    name : string option;
     namespaces : string list option;
     path : string option;
     structured_source : string option;
+    sync_message : string option;
+    sync_source : string option;
   }
 
   val jsont : t Jsont.t
@@ -446,53 +432,57 @@ module Approval_proposed_changes_Update : sig
     ?description:string ->
     ?enabled:bool ->
     ?is_public:bool ->
+    ?name:string ->
     ?namespaces:string list ->
     ?path:string ->
     ?structured_source:string ->
+    ?sync_message:string ->
+    ?sync_source:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "delete"] in {!Approval_proposed_changes.t}. *)
-module Approval_proposed_changes_Delete : sig
-  type t = { id : string }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Contains structured proposed rule changes, or null for unresolved persisted data. *)
-module Approval_proposed_changes : sig
-  type case =
-    | Create of Approval_proposed_changes_Create.t
-    | Update of Approval_proposed_changes_Update.t
-    | Delete of Approval_proposed_changes_Delete.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
+(** The members of [type = "delete"] in {!Approval_proposed_changes.t}. *)
+module Approval_proposed_changes_delete : sig
   type t = {
-    name : string option;
+    id : string;
+    name : string;
     sync_message : string option;
     sync_source : string option;
-    type_ : case;  (** The member [type] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?name:string ->
+    id:string ->
+    name:string ->
     ?sync_message:string ->
     ?sync_source:string ->
-    type_:case ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Contains structured proposed rule changes, or null for unresolved persisted data. *)
+module Approval_proposed_changes : sig
+  type t =
+    | Create of Approval_proposed_changes_create.t  (** [type = "create"] *)
+    | Update of Approval_proposed_changes_update.t  (** [type = "update"] *)
+    | Delete of Approval_proposed_changes_delete.t  (** [type = "delete"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val sync_message : t -> string option
+  (** The member [sync_message], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val sync_source : t -> string option
+  (** The member [sync_source], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Review policy: general Nomos approvers for default; general approvers or Phishguard for email. *)

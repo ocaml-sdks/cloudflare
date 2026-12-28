@@ -22,154 +22,206 @@ module Destination_overrides_item = struct
 end
 
 module End_user_public_destination = struct
-  type t = { uri : string }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"End_user_public_destination" (fun uri ->
-             { uri })
-        |> Jsont.Object.mem "uri" (Cloudflare_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.uri)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~uri () = { uri }
-end
-
-module End_user_worker_destination = struct
-  type t = { worker_id : string }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"End_user_worker_destination" (fun worker_id ->
-             { worker_id })
-        |> Jsont.Object.mem "worker_id"
-             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.worker_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~worker_id () = { worker_id }
-end
-
-module End_user_preview_worker_destination = struct
-  type t = { worker_id : string }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"End_user_preview_worker_destination"
-           (fun worker_id -> { worker_id })
-        |> Jsont.Object.mem "worker_id"
-             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.worker_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~worker_id () = { worker_id }
-end
-
-module End_user_destinations_item = struct
-  type case =
-    | Public of End_user_public_destination.t
-    | Worker of End_user_worker_destination.t
-    | Preview_worker of End_user_preview_worker_destination.t
-    | All_workers
-    | All_preview_workers
-    | Other of Jsont.json
-
   type t = {
     overrides : Destination_overrides_item.t list option;
-    type_ : case;
+    type_ : string option;
+    uri : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "public";
-             "worker";
-             "preview_worker";
-             "all_workers";
-             "all_preview_workers";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Public =
-           Jsont.Object.Case.map (Stdlib.Option.Some "public")
-             (object_codec End_user_public_destination.jsont) ~dec:(fun x ->
-               Public x)
-         in
-         let case_Worker =
-           Jsont.Object.Case.map (Stdlib.Option.Some "worker")
-             (object_codec End_user_worker_destination.jsont) ~dec:(fun x ->
-               Worker x)
-         in
-         let case_Preview_worker =
-           Jsont.Object.Case.map (Stdlib.Option.Some "preview_worker")
-             (object_codec End_user_preview_worker_destination.jsont)
-             ~dec:(fun x -> Preview_worker x)
-         in
-         let case_All_workers =
-           Jsont.Object.Case.map (Stdlib.Option.Some "all_workers")
-             (Jsont.Object.map ~kind:"all_workers" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> All_workers)
-         in
-         let case_All_preview_workers =
-           Jsont.Object.Case.map (Stdlib.Option.Some "all_preview_workers")
-             (Jsont.Object.map ~kind:"all_preview_workers" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> All_preview_workers)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"End_user_destinations_item"
-           (fun overrides type_ -> { overrides; type_ })
-         |> Jsont.Object.mem "overrides"
-              (Jsont.option (Jsont.list Destination_overrides_item.jsont))
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.overrides)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Public x -> Jsont.Object.Case.value case_Public x
-                | Worker x -> Jsont.Object.Case.value case_Worker x
-                | Preview_worker x ->
-                    Jsont.Object.Case.value case_Preview_worker x
-                | All_workers -> Jsont.Object.Case.value case_All_workers ()
-                | All_preview_workers ->
-                    Jsont.Object.Case.value case_All_preview_workers ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Public;
-                  make case_Worker;
-                  make case_Preview_worker;
-                  make case_All_workers;
-                  make case_All_preview_workers;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Jsont.Object.map ~kind:"End_user_public_destination"
+           (fun overrides type_ uri -> { overrides; type_; uri })
+        |> Jsont.Object.mem "overrides"
+             (Jsont.option (Jsont.list Destination_overrides_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overrides)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "uri" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?overrides ~type_ () = { overrides; type_ }
+  let make ?overrides ?type_ ~uri () = { overrides; type_; uri }
+end
+
+module End_user_worker_destination = struct
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+    type_ : string;
+    worker_id : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"End_user_worker_destination"
+           (fun overrides type_ worker_id -> { overrides; type_; worker_id })
+        |> Jsont.Object.mem "overrides"
+             (Jsont.option (Jsont.list Destination_overrides_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overrides)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "worker_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.worker_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?overrides ~worker_id () = { overrides; type_ = "worker"; worker_id }
+end
+
+module End_user_preview_worker_destination = struct
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+    type_ : string;
+    worker_id : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"End_user_preview_worker_destination"
+           (fun overrides type_ worker_id -> { overrides; type_; worker_id })
+        |> Jsont.Object.mem "overrides"
+             (Jsont.option (Jsont.list Destination_overrides_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overrides)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "worker_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.worker_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?overrides ~worker_id () =
+    { overrides; type_ = "preview_worker"; worker_id }
+end
+
+module End_user_all_workers_destination = struct
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"End_user_all_workers_destination"
+           (fun overrides type_ -> { overrides; type_ })
+        |> Jsont.Object.mem "overrides"
+             (Jsont.option (Jsont.list Destination_overrides_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overrides)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?overrides () = { overrides; type_ = "all_workers" }
+end
+
+module End_user_all_preview_workers_destination = struct
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"End_user_all_preview_workers_destination"
+           (fun overrides type_ -> { overrides; type_ })
+        |> Jsont.Object.mem "overrides"
+             (Jsont.option (Jsont.list Destination_overrides_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.overrides)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?overrides () = { overrides; type_ = "all_preview_workers" }
+end
+
+module End_user_destinations_item = struct
+  type t =
+    | Public of End_user_public_destination.t
+    | Worker of End_user_worker_destination.t
+    | Preview_worker of End_user_preview_worker_destination.t
+    | All_workers of End_user_all_workers_destination.t
+    | All_preview_workers of End_user_all_preview_workers_destination.t
+    | Other of Jsont.json
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Cloudflare_runtime.Tagged.union ~kind:"End_user_destinations_item"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "public" ->
+                 Public
+                   (Cloudflare_runtime.Tagged.case
+                      End_user_public_destination.jsont j)
+             | Stdlib.Option.Some "worker" ->
+                 Worker
+                   (Cloudflare_runtime.Tagged.case
+                      End_user_worker_destination.jsont j)
+             | Stdlib.Option.Some "preview_worker" ->
+                 Preview_worker
+                   (Cloudflare_runtime.Tagged.case
+                      End_user_preview_worker_destination.jsont j)
+             | Stdlib.Option.Some "all_workers" ->
+                 All_workers
+                   (Cloudflare_runtime.Tagged.case
+                      End_user_all_workers_destination.jsont j)
+             | Stdlib.Option.Some "all_preview_workers" ->
+                 All_preview_workers
+                   (Cloudflare_runtime.Tagged.case
+                      End_user_all_preview_workers_destination.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Public x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "public"
+                   End_user_public_destination.jsont x
+             | Worker x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "worker"
+                   End_user_worker_destination.jsont x
+             | Preview_worker x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "preview_worker" End_user_preview_worker_destination.jsont x
+             | All_workers x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "all_workers"
+                   End_user_all_workers_destination.jsont x
+             | All_preview_workers x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "all_preview_workers"
+                   End_user_all_preview_workers_destination.jsont x
+             | Other j -> j)))
+
+  module Shared__ = struct
+    type t = { overrides : Destination_overrides_item.t list option }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"End_user_destinations_item" (fun overrides ->
+               { overrides })
+          |> Jsont.Object.mem "overrides"
+               (Jsont.option (Jsont.list Destination_overrides_item.jsont))
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.overrides)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let overrides = function
+    | Public x -> x.overrides
+    | Worker x -> x.overrides
+    | Preview_worker x -> x.overrides
+    | All_workers x -> x.overrides
+    | All_preview_workers x -> x.overrides
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).overrides
 end
 
 module Oauth_configuration_device_authorization = struct
@@ -596,7 +648,7 @@ module Cors_headers = struct
     }
 end
 
-module Destinations_item_Public = struct
+module Destinations_item_public = struct
   type t = {
     overrides : Destination_overrides_item.t list option;
     uri : string option;
@@ -605,7 +657,7 @@ module Destinations_item_Public = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Destinations_item_Public" (fun overrides uri ->
+        (Jsont.Object.map ~kind:"Destinations_item_public" (fun overrides uri ->
              { overrides; uri })
         |> Jsont.Object.mem "overrides"
              (Jsont.option (Jsont.list Destination_overrides_item.jsont))
@@ -619,7 +671,7 @@ module Destinations_item_Public = struct
   let make ?overrides ?uri () = { overrides; uri }
 end
 
-module Destinations_item_Private_l4_protocol = struct
+module Destinations_item_private_l4_protocol = struct
   type t = Tcp | Udp | Other of string
 
   let of_string = function "tcp" -> Tcp | "udp" -> Udp | s -> Other s
@@ -628,15 +680,15 @@ module Destinations_item_Private_l4_protocol = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.map ~kind:"Destinations_item_Private_l4_protocol" ~dec:of_string
+        (Jsont.map ~kind:"Destinations_item_private_l4_protocol" ~dec:of_string
            ~enc:to_string Jsont.string))
 end
 
-module Destinations_item_Private = struct
+module Destinations_item_private = struct
   type t = {
     cidr : string option;
     hostname : string option;
-    l4_protocol : Destinations_item_Private_l4_protocol.t option;
+    l4_protocol : Destinations_item_private_l4_protocol.t option;
     port_range : string option;
     vnet_id : string option;
   }
@@ -644,7 +696,7 @@ module Destinations_item_Private = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Destinations_item_Private"
+        (Jsont.Object.map ~kind:"Destinations_item_private"
            (fun cidr hostname l4_protocol port_range vnet_id ->
              { cidr; hostname; l4_protocol; port_range; vnet_id })
         |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
@@ -654,7 +706,7 @@ module Destinations_item_Private = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.hostname)
         |> Jsont.Object.mem "l4_protocol"
-             (Jsont.option Destinations_item_Private_l4_protocol.jsont)
+             (Jsont.option Destinations_item_private_l4_protocol.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.l4_protocol)
         |> Jsont.Object.mem "port_range" (Jsont.option Jsont.string)
@@ -669,13 +721,13 @@ module Destinations_item_Private = struct
     { cidr; hostname; l4_protocol; port_range; vnet_id }
 end
 
-module Destinations_item_Via_mcp_server_portal = struct
+module Destinations_item_via_mcp_server_portal = struct
   type t = { mcp_server_id : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Destinations_item_Via_mcp_server_portal"
+        (Jsont.Object.map ~kind:"Destinations_item_via_mcp_server_portal"
            (fun mcp_server_id -> { mcp_server_id })
         |> Jsont.Object.mem "mcp_server_id" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -685,7 +737,7 @@ module Destinations_item_Via_mcp_server_portal = struct
   let make ?mcp_server_id () = { mcp_server_id }
 end
 
-module Destinations_item_Worker = struct
+module Destinations_item_worker = struct
   type t = {
     overrides : Destination_overrides_item.t list option;
     worker_id : string;
@@ -694,7 +746,7 @@ module Destinations_item_Worker = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Destinations_item_Worker"
+        (Jsont.Object.map ~kind:"Destinations_item_worker"
            (fun overrides worker_id -> { overrides; worker_id })
         |> Jsont.Object.mem "overrides"
              (Jsont.option (Jsont.list Destination_overrides_item.jsont))
@@ -708,7 +760,7 @@ module Destinations_item_Worker = struct
   let make ?overrides ~worker_id () = { overrides; worker_id }
 end
 
-module Destinations_item_Preview_worker = struct
+module Destinations_item_preview_worker = struct
   type t = {
     overrides : Destination_overrides_item.t list option;
     worker_id : string;
@@ -717,7 +769,7 @@ module Destinations_item_Preview_worker = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Destinations_item_Preview_worker"
+        (Jsont.Object.map ~kind:"Destinations_item_preview_worker"
            (fun overrides worker_id -> { overrides; worker_id })
         |> Jsont.Object.mem "overrides"
              (Jsont.option (Jsont.list Destination_overrides_item.jsont))
@@ -731,13 +783,13 @@ module Destinations_item_Preview_worker = struct
   let make ?overrides ~worker_id () = { overrides; worker_id }
 end
 
-module Destinations_item_All_workers = struct
+module Destinations_item_all_workers = struct
   type t = { overrides : Destination_overrides_item.t list option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Destinations_item_All_workers"
+        (Jsont.Object.map ~kind:"Destinations_item_all_workers"
            (fun overrides -> { overrides })
         |> Jsont.Object.mem "overrides"
              (Jsont.option (Jsont.list Destination_overrides_item.jsont))
@@ -748,13 +800,13 @@ module Destinations_item_All_workers = struct
   let make ?overrides () = { overrides }
 end
 
-module Destinations_item_All_preview_workers = struct
+module Destinations_item_all_preview_workers = struct
   type t = { overrides : Destination_overrides_item.t list option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Destinations_item_All_preview_workers"
+        (Jsont.Object.map ~kind:"Destinations_item_all_preview_workers"
            (fun overrides -> { overrides })
         |> Jsont.Object.mem "overrides"
              (Jsont.option (Jsont.list Destination_overrides_item.jsont))
@@ -766,116 +818,76 @@ module Destinations_item_All_preview_workers = struct
 end
 
 module Destinations_item = struct
-  type case =
-    | Public of Destinations_item_Public.t
-    | Private of Destinations_item_Private.t
-    | Via_mcp_server_portal of Destinations_item_Via_mcp_server_portal.t
-    | Worker of Destinations_item_Worker.t
-    | Preview_worker of Destinations_item_Preview_worker.t
-    | All_workers of Destinations_item_All_workers.t
-    | All_preview_workers of Destinations_item_All_preview_workers.t
+  type t =
+    | Public of Destinations_item_public.t
+    | Private of Destinations_item_private.t
+    | Via_mcp_server_portal of Destinations_item_via_mcp_server_portal.t
+    | Worker of Destinations_item_worker.t
+    | Preview_worker of Destinations_item_preview_worker.t
+    | All_workers of Destinations_item_all_workers.t
+    | All_preview_workers of Destinations_item_all_preview_workers.t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "public";
-             "private";
-             "via_mcp_server_portal";
-             "worker";
-             "preview_worker";
-             "all_workers";
-             "all_preview_workers";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Public =
-           Jsont.Object.Case.map (Stdlib.Option.Some "public")
-             (object_codec Destinations_item_Public.jsont) ~dec:(fun x ->
-               Public x)
-         in
-         let case_Private =
-           Jsont.Object.Case.map (Stdlib.Option.Some "private")
-             (object_codec Destinations_item_Private.jsont) ~dec:(fun x ->
-               Private x)
-         in
-         let case_Via_mcp_server_portal =
-           Jsont.Object.Case.map (Stdlib.Option.Some "via_mcp_server_portal")
-             (object_codec Destinations_item_Via_mcp_server_portal.jsont)
-             ~dec:(fun x -> Via_mcp_server_portal x)
-         in
-         let case_Worker =
-           Jsont.Object.Case.map (Stdlib.Option.Some "worker")
-             (object_codec Destinations_item_Worker.jsont) ~dec:(fun x ->
-               Worker x)
-         in
-         let case_Preview_worker =
-           Jsont.Object.Case.map (Stdlib.Option.Some "preview_worker")
-             (object_codec Destinations_item_Preview_worker.jsont)
-             ~dec:(fun x -> Preview_worker x)
-         in
-         let case_All_workers =
-           Jsont.Object.Case.map (Stdlib.Option.Some "all_workers")
-             (object_codec Destinations_item_All_workers.jsont) ~dec:(fun x ->
-               All_workers x)
-         in
-         let case_All_preview_workers =
-           Jsont.Object.Case.map (Stdlib.Option.Some "all_preview_workers")
-             (object_codec Destinations_item_All_preview_workers.jsont)
-             ~dec:(fun x -> All_preview_workers x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Destinations_item" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Public x -> Jsont.Object.Case.value case_Public x
-                | Private x -> Jsont.Object.Case.value case_Private x
-                | Via_mcp_server_portal x ->
-                    Jsont.Object.Case.value case_Via_mcp_server_portal x
-                | Worker x -> Jsont.Object.Case.value case_Worker x
-                | Preview_worker x ->
-                    Jsont.Object.Case.value case_Preview_worker x
-                | All_workers x -> Jsont.Object.Case.value case_All_workers x
-                | All_preview_workers x ->
-                    Jsont.Object.Case.value case_All_preview_workers x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Public;
-                  make case_Private;
-                  make case_Via_mcp_server_portal;
-                  make case_Worker;
-                  make case_Preview_worker;
-                  make case_All_workers;
-                  make case_All_preview_workers;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Destinations_item" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "public" ->
+                 Public
+                   (Cloudflare_runtime.Tagged.case
+                      Destinations_item_public.jsont j)
+             | Stdlib.Option.Some "private" ->
+                 Private
+                   (Cloudflare_runtime.Tagged.case
+                      Destinations_item_private.jsont j)
+             | Stdlib.Option.Some "via_mcp_server_portal" ->
+                 Via_mcp_server_portal
+                   (Cloudflare_runtime.Tagged.case
+                      Destinations_item_via_mcp_server_portal.jsont j)
+             | Stdlib.Option.Some "worker" ->
+                 Worker
+                   (Cloudflare_runtime.Tagged.case
+                      Destinations_item_worker.jsont j)
+             | Stdlib.Option.Some "preview_worker" ->
+                 Preview_worker
+                   (Cloudflare_runtime.Tagged.case
+                      Destinations_item_preview_worker.jsont j)
+             | Stdlib.Option.Some "all_workers" ->
+                 All_workers
+                   (Cloudflare_runtime.Tagged.case
+                      Destinations_item_all_workers.jsont j)
+             | Stdlib.Option.Some "all_preview_workers" ->
+                 All_preview_workers
+                   (Cloudflare_runtime.Tagged.case
+                      Destinations_item_all_preview_workers.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Public x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "public"
+                   Destinations_item_public.jsont x
+             | Private x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "private"
+                   Destinations_item_private.jsont x
+             | Via_mcp_server_portal x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "via_mcp_server_portal"
+                   Destinations_item_via_mcp_server_portal.jsont x
+             | Worker x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "worker"
+                   Destinations_item_worker.jsont x
+             | Preview_worker x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "preview_worker" Destinations_item_preview_worker.jsont x
+             | All_workers x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "all_workers"
+                   Destinations_item_all_workers.jsont x
+             | All_preview_workers x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "all_preview_workers"
+                   Destinations_item_all_preview_workers.jsont x
+             | Other j -> j)))
 end
 
 module Mfa_config_allowed_authenticators_item = struct
@@ -1100,178 +1112,54 @@ module Scim_config_authentication_access_service_token = struct
     { client_id; client_secret; scheme = "access_service_token" }
 end
 
-module Scim_config_authentication_http_basic_2 = struct
-  type t = { password : string; user : string }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Scim_config_authentication_http_basic_2"
-           (fun password user -> { password; user })
-        |> Jsont.Object.mem "password"
-             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.password)
-        |> Jsont.Object.mem "user" (Cloudflare_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~password ~user () = { password; user }
-end
-
-module Scim_config_authentication_oauth_bearer_token_2 = struct
-  type t = { token : string }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Scim_config_authentication_oauth_bearer_token_2" (fun token ->
-             { token })
-        |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~token () = { token }
-end
-
-module Scim_config_authentication_oauth2_2 = struct
-  type t = {
-    authorization_url : string;
-    client_id : string;
-    client_secret : string;
-    scopes : string list option;
-    token_url : string;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Scim_config_authentication_oauth2_2"
-           (fun authorization_url client_id client_secret scopes token_url ->
-             { authorization_url; client_id; client_secret; scopes; token_url })
-        |> Jsont.Object.mem "authorization_url"
-             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.authorization_url)
-        |> Jsont.Object.mem "client_id"
-             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.client_id)
-        |> Jsont.Object.mem "client_secret"
-             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.client_secret)
-        |> Jsont.Object.mem "scopes"
-             (Jsont.option (Jsont.list Jsont.string))
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.scopes)
-        |> Jsont.Object.mem "token_url"
-             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.token_url)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~authorization_url ~client_id ~client_secret ?scopes ~token_url () =
-    { authorization_url; client_id; client_secret; scopes; token_url }
-end
-
-module Scim_config_authentication_access_service_token_2 = struct
-  type t = { client_id : string; client_secret : string }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Scim_config_authentication_access_service_token_2"
-           (fun client_id client_secret -> { client_id; client_secret })
-        |> Jsont.Object.mem "client_id"
-             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.client_id)
-        |> Jsont.Object.mem "client_secret"
-             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-             ~enc:(fun (r : t) -> r.client_secret)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~client_id ~client_secret () = { client_id; client_secret }
-end
-
 module Scim_config_single_authentication = struct
-  type case =
-    | Httpbasic of Scim_config_authentication_http_basic_2.t
-    | Oauthbearertoken of Scim_config_authentication_oauth_bearer_token_2.t
-    | Oauth2 of Scim_config_authentication_oauth2_2.t
-    | Access_service_token of
-        Scim_config_authentication_access_service_token_2.t
+  type t =
+    | Httpbasic of Scim_config_authentication_http_basic.t
+    | Oauthbearertoken of Scim_config_authentication_oauth_bearer_token.t
+    | Oauth2 of Scim_config_authentication_oauth2.t
+    | Access_service_token of Scim_config_authentication_access_service_token.t
     | Other of Jsont.json
 
-  type t = { scheme : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"scheme" in
-         let known =
-           [ "httpbasic"; "oauthbearertoken"; "oauth2"; "access_service_token" ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Httpbasic =
-           Jsont.Object.Case.map (Stdlib.Option.Some "httpbasic")
-             (object_codec Scim_config_authentication_http_basic_2.jsont)
-             ~dec:(fun x -> Httpbasic x)
-         in
-         let case_Oauthbearertoken =
-           Jsont.Object.Case.map (Stdlib.Option.Some "oauthbearertoken")
-             (object_codec Scim_config_authentication_oauth_bearer_token_2.jsont)
-             ~dec:(fun x -> Oauthbearertoken x)
-         in
-         let case_Oauth2 =
-           Jsont.Object.Case.map (Stdlib.Option.Some "oauth2")
-             (object_codec Scim_config_authentication_oauth2_2.jsont)
-             ~dec:(fun x -> Oauth2 x)
-         in
-         let case_Access_service_token =
-           Jsont.Object.Case.map (Stdlib.Option.Some "access_service_token")
-             (object_codec
-                Scim_config_authentication_access_service_token_2.jsont)
-             ~dec:(fun x -> Access_service_token x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Scim_config_single_authentication"
-           (fun scheme -> { scheme })
-         |> Jsont.Object.case_mem "scheme"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.scheme)
-              ~enc_case:(function
-                | Httpbasic x -> Jsont.Object.Case.value case_Httpbasic x
-                | Oauthbearertoken x ->
-                    Jsont.Object.Case.value case_Oauthbearertoken x
-                | Oauth2 x -> Jsont.Object.Case.value case_Oauth2 x
-                | Access_service_token x ->
-                    Jsont.Object.Case.value case_Access_service_token x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Httpbasic;
-                  make case_Oauthbearertoken;
-                  make case_Oauth2;
-                  make case_Access_service_token;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~scheme () = { scheme }
+        (Cloudflare_runtime.Tagged.union
+           ~kind:"Scim_config_single_authentication" ~tag:"scheme"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "httpbasic" ->
+                 Httpbasic
+                   (Cloudflare_runtime.Tagged.case
+                      Scim_config_authentication_http_basic.jsont j)
+             | Stdlib.Option.Some "oauthbearertoken" ->
+                 Oauthbearertoken
+                   (Cloudflare_runtime.Tagged.case
+                      Scim_config_authentication_oauth_bearer_token.jsont j)
+             | Stdlib.Option.Some "oauth2" ->
+                 Oauth2
+                   (Cloudflare_runtime.Tagged.case
+                      Scim_config_authentication_oauth2.jsont j)
+             | Stdlib.Option.Some "access_service_token" ->
+                 Access_service_token
+                   (Cloudflare_runtime.Tagged.case
+                      Scim_config_authentication_access_service_token.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Httpbasic x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"scheme" "httpbasic"
+                   Scim_config_authentication_http_basic.jsont x
+             | Oauthbearertoken x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"scheme"
+                   "oauthbearertoken"
+                   Scim_config_authentication_oauth_bearer_token.jsont x
+             | Oauth2 x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"scheme" "oauth2"
+                   Scim_config_authentication_oauth2.jsont x
+             | Access_service_token x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"scheme"
+                   "access_service_token"
+                   Scim_config_authentication_access_service_token.jsont x
+             | Other j -> j)))
 end
 
 module Scim_config_authentication = struct

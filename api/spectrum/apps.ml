@@ -39,7 +39,7 @@ module Dns = struct
   let make ?name ?type_ () = { name; type_ }
 end
 
-module Edge_ips_Dynamic_connectivity = struct
+module Edge_ips_dynamic_connectivity = struct
   type t = All | Ipv4 | Ipv6 | Other of string
 
   let of_string = function
@@ -57,20 +57,20 @@ module Edge_ips_Dynamic_connectivity = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.map ~kind:"Edge_ips_Dynamic_connectivity" ~dec:of_string
+        (Jsont.map ~kind:"Edge_ips_dynamic_connectivity" ~dec:of_string
            ~enc:to_string Jsont.string))
 end
 
-module Edge_ips_Dynamic = struct
-  type t = { connectivity : Edge_ips_Dynamic_connectivity.t option }
+module Edge_ips_dynamic = struct
+  type t = { connectivity : Edge_ips_dynamic_connectivity.t option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Edge_ips_Dynamic" (fun connectivity ->
+        (Jsont.Object.map ~kind:"Edge_ips_dynamic" (fun connectivity ->
              { connectivity })
         |> Jsont.Object.mem "connectivity"
-             (Jsont.option Edge_ips_Dynamic_connectivity.jsont)
+             (Jsont.option Edge_ips_dynamic_connectivity.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.connectivity)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
@@ -78,13 +78,13 @@ module Edge_ips_Dynamic = struct
   let make ?connectivity () = { connectivity }
 end
 
-module Edge_ips_Static = struct
+module Edge_ips_static = struct
   type t = { ips : string list option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Edge_ips_Static" (fun ips -> { ips })
+        (Jsont.Object.map ~kind:"Edge_ips_static" (fun ips -> { ips })
         |> Jsont.Object.mem "ips"
              (Jsont.option (Jsont.list Jsont.string))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -95,57 +95,31 @@ module Edge_ips_Static = struct
 end
 
 module Edge_ips = struct
-  type case =
-    | Dynamic of Edge_ips_Dynamic.t
-    | Static of Edge_ips_Static.t
+  type t =
+    | Dynamic of Edge_ips_dynamic.t
+    | Static of Edge_ips_static.t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "dynamic"; "static" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Dynamic =
-           Jsont.Object.Case.map (Stdlib.Option.Some "dynamic")
-             (object_codec Edge_ips_Dynamic.jsont) ~dec:(fun x -> Dynamic x)
-         in
-         let case_Static =
-           Jsont.Object.Case.map (Stdlib.Option.Some "static")
-             (object_codec Edge_ips_Static.jsont) ~dec:(fun x -> Static x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Edge_ips" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Dynamic x -> Jsont.Object.Case.value case_Dynamic x
-                | Static x -> Jsont.Object.Case.value case_Static x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Dynamic; make case_Static; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Edge_ips" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "dynamic" ->
+                 Dynamic
+                   (Cloudflare_runtime.Tagged.case Edge_ips_dynamic.jsont j)
+             | Stdlib.Option.Some "static" ->
+                 Static (Cloudflare_runtime.Tagged.case Edge_ips_static.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Dynamic x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "dynamic"
+                   Edge_ips_dynamic.jsont x
+             | Static x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "static"
+                   Edge_ips_static.jsont x
+             | Other j -> j)))
 end
 
 module Origin_dns_type = struct

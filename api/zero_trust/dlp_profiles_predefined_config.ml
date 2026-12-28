@@ -20,11 +20,13 @@ module Pattern = struct
   let make ~regex ?validation () = { regex; validation }
 end
 
-module Entry_Custom = struct
+module Entry_custom = struct
   type t = {
     created_at : Ptime.t option;
     description : string option;
     enabled : bool;
+    id : string;
+    name : string;
     pattern : Pattern.t;
     profile_id : string option;
     updated_at : Ptime.t option;
@@ -34,11 +36,13 @@ module Entry_Custom = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Entry_Custom"
+        (Jsont.Object.map ~kind:"Entry_custom"
            (fun
              created_at
              description
              enabled
+             id
+             name
              pattern
              profile_id
              updated_at
@@ -48,6 +52,8 @@ module Entry_Custom = struct
                created_at;
                description;
                enabled;
+               id;
+               name;
                pattern;
                profile_id;
                updated_at;
@@ -63,6 +69,10 @@ module Entry_Custom = struct
         |> Jsont.Object.mem "enabled"
              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
              ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "pattern" Pattern.jsont ~enc:(fun (r : t) ->
             r.pattern)
         |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
@@ -78,12 +88,14 @@ module Entry_Custom = struct
              ~enc:(fun (r : t) -> r.validator_ids)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?created_at ?description ~enabled ~pattern ?profile_id ?updated_at
-      ?validator_ids () =
+  let make ?created_at ?description ~enabled ~id ~name ~pattern ?profile_id
+      ?updated_at ?validator_ids () =
     {
       created_at;
       description;
       enabled;
+      id;
+      name;
       pattern;
       profile_id;
       updated_at;
@@ -91,20 +103,22 @@ module Entry_Custom = struct
     }
 end
 
-module Entry_Custom_prompt_topic = struct
+module Entry_custom_prompt_topic = struct
   type t = {
     created_at : Ptime.t option;
     description : string option;
     enabled : bool;
+    id : string;
+    name : string;
     updated_at : Ptime.t option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Entry_Custom_prompt_topic"
-           (fun created_at description enabled updated_at ->
-             { created_at; description; enabled; updated_at })
+        (Jsont.Object.map ~kind:"Entry_custom_prompt_topic"
+           (fun created_at description enabled id name updated_at ->
+             { created_at; description; enabled; id; name; updated_at })
         |> Jsont.Object.mem "created_at"
              (Cloudflare_runtime.optional Openapi_runtime.date_time)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -115,14 +129,18 @@ module Entry_Custom_prompt_topic = struct
         |> Jsont.Object.mem "enabled"
              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
              ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "updated_at"
              (Cloudflare_runtime.optional Openapi_runtime.date_time)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.updated_at)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?created_at ?description ~enabled ?updated_at () =
-    { created_at; description; enabled; updated_at }
+  let make ?created_at ?description ~enabled ~id ~name ?updated_at () =
+    { created_at; description; enabled; id; name; updated_at }
 end
 
 module Entry_confidence = struct
@@ -166,13 +184,13 @@ module Prompt_topic_type = struct
            Jsont.string))
 end
 
-module Predefined_entry_variant_Prompt_topic = struct
+module Predefined_entry_variant_prompt_topic = struct
   type t = { description : string option; topic_type : Prompt_topic_type.t }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Predefined_entry_variant_Prompt_topic"
+        (Jsont.Object.map ~kind:"Predefined_entry_variant_prompt_topic"
            (fun description topic_type -> { description; topic_type })
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -184,13 +202,13 @@ module Predefined_entry_variant_Prompt_topic = struct
   let make ?description ~topic_type () = { description; topic_type }
 end
 
-module Predefined_entry_variant_General = struct
+module Predefined_entry_variant_general = struct
   type t = { description : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Predefined_entry_variant_General"
+        (Jsont.Object.map ~kind:"Predefined_entry_variant_general"
            (fun description -> { description })
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -201,67 +219,44 @@ module Predefined_entry_variant_General = struct
 end
 
 module Predefined_entry_variant = struct
-  type case =
-    | Prompt_topic of Predefined_entry_variant_Prompt_topic.t
-    | General of Predefined_entry_variant_General.t
+  type t =
+    | Prompt_topic of Predefined_entry_variant_prompt_topic.t
+    | General of Predefined_entry_variant_general.t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "PromptTopic"; "General" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Prompt_topic =
-           Jsont.Object.Case.map (Stdlib.Option.Some "PromptTopic")
-             (object_codec Predefined_entry_variant_Prompt_topic.jsont)
-             ~dec:(fun x -> Prompt_topic x)
-         in
-         let case_General =
-           Jsont.Object.Case.map (Stdlib.Option.Some "General")
-             (object_codec Predefined_entry_variant_General.jsont)
-             ~dec:(fun x -> General x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Predefined_entry_variant" (fun type_ ->
-             { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Prompt_topic x -> Jsont.Object.Case.value case_Prompt_topic x
-                | General x -> Jsont.Object.Case.value case_General x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Prompt_topic; make case_General; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Predefined_entry_variant"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "PromptTopic" ->
+                 Prompt_topic
+                   (Cloudflare_runtime.Tagged.case
+                      Predefined_entry_variant_prompt_topic.jsont j)
+             | Stdlib.Option.Some "General" ->
+                 General
+                   (Cloudflare_runtime.Tagged.case
+                      Predefined_entry_variant_general.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Prompt_topic x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "PromptTopic"
+                   Predefined_entry_variant_prompt_topic.jsont x
+             | General x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "General"
+                   Predefined_entry_variant_general.jsont x
+             | Other j -> j)))
 end
 
-module Entry_Predefined = struct
+module Entry_predefined = struct
   type t = {
     confidence : Entry_confidence.t;
     deprecated : bool option;
     enabled : bool;
+    id : string;
+    name : string;
     profile_id : string option;
     variant : Predefined_entry_variant.t option;
   }
@@ -269,9 +264,9 @@ module Entry_Predefined = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Entry_Predefined"
-           (fun confidence deprecated enabled profile_id variant ->
-             { confidence; deprecated; enabled; profile_id; variant })
+        (Jsont.Object.map ~kind:"Entry_predefined"
+           (fun confidence deprecated enabled id name profile_id variant ->
+             { confidence; deprecated; enabled; id; name; profile_id; variant })
         |> Jsont.Object.mem "confidence" Entry_confidence.jsont
              ~enc:(fun (r : t) -> r.confidence)
         |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.bool)
@@ -280,6 +275,10 @@ module Entry_Predefined = struct
         |> Jsont.Object.mem "enabled"
              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
              ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.profile_id)
@@ -289,14 +288,16 @@ module Entry_Predefined = struct
              ~enc:(fun (r : t) -> r.variant)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~confidence ?deprecated ~enabled ?profile_id ?variant () =
-    { confidence; deprecated; enabled; profile_id; variant }
+  let make ~confidence ?deprecated ~enabled ~id ~name ?profile_id ?variant () =
+    { confidence; deprecated; enabled; id; name; profile_id; variant }
 end
 
-module Entry_Integration = struct
+module Entry_integration = struct
   type t = {
     created_at : Ptime.t option;
     enabled : bool;
+    id : string;
+    name : string;
     profile_id : string option;
     updated_at : Ptime.t option;
   }
@@ -304,9 +305,9 @@ module Entry_Integration = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Entry_Integration"
-           (fun created_at enabled profile_id updated_at ->
-             { created_at; enabled; profile_id; updated_at })
+        (Jsont.Object.map ~kind:"Entry_integration"
+           (fun created_at enabled id name profile_id updated_at ->
+             { created_at; enabled; id; name; profile_id; updated_at })
         |> Jsont.Object.mem "created_at"
              (Cloudflare_runtime.optional Openapi_runtime.date_time)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -314,6 +315,10 @@ module Entry_Integration = struct
         |> Jsont.Object.mem "enabled"
              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
              ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.profile_id)
@@ -323,16 +328,18 @@ module Entry_Integration = struct
              ~enc:(fun (r : t) -> r.updated_at)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?created_at ~enabled ?profile_id ?updated_at () =
-    { created_at; enabled; profile_id; updated_at }
+  let make ?created_at ~enabled ~id ~name ?profile_id ?updated_at () =
+    { created_at; enabled; id; name; profile_id; updated_at }
 end
 
-module Entry_Exact_data = struct
+module Entry_exact_data = struct
   type t = {
     case_sensitive : bool;
     created_at : Ptime.t option;
     description : string option;
     enabled : bool;
+    id : string;
+    name : string;
     secret : bool;
     updated_at : Ptime.t option;
   }
@@ -340,14 +347,24 @@ module Entry_Exact_data = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Entry_Exact_data"
+        (Jsont.Object.map ~kind:"Entry_exact_data"
            (fun
-             case_sensitive created_at description enabled secret updated_at ->
+             case_sensitive
+             created_at
+             description
+             enabled
+             id
+             name
+             secret
+             updated_at
+           ->
              {
                case_sensitive;
                created_at;
                description;
                enabled;
+               id;
+               name;
                secret;
                updated_at;
              })
@@ -364,6 +381,10 @@ module Entry_Exact_data = struct
         |> Jsont.Object.mem "enabled"
              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
              ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "secret"
              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
              ~enc:(fun (r : t) -> r.secret)
@@ -373,25 +394,36 @@ module Entry_Exact_data = struct
              ~enc:(fun (r : t) -> r.updated_at)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~case_sensitive ?created_at ?description ~enabled ~secret ?updated_at
-      () =
-    { case_sensitive; created_at; description; enabled; secret; updated_at }
+  let make ~case_sensitive ?created_at ?description ~enabled ~id ~name ~secret
+      ?updated_at () =
+    {
+      case_sensitive;
+      created_at;
+      description;
+      enabled;
+      id;
+      name;
+      secret;
+      updated_at;
+    }
 end
 
-module Entry_Document_fingerprint = struct
+module Entry_document_fingerprint = struct
   type t = {
     created_at : Ptime.t option;
     description : string option;
     enabled : bool;
+    id : string;
+    name : string;
     updated_at : Ptime.t option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Entry_Document_fingerprint"
-           (fun created_at description enabled updated_at ->
-             { created_at; description; enabled; updated_at })
+        (Jsont.Object.map ~kind:"Entry_document_fingerprint"
+           (fun created_at description enabled id name updated_at ->
+             { created_at; description; enabled; id; name; updated_at })
         |> Jsont.Object.mem "created_at"
              (Cloudflare_runtime.optional Openapi_runtime.date_time)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -402,20 +434,26 @@ module Entry_Document_fingerprint = struct
         |> Jsont.Object.mem "enabled"
              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
              ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "updated_at"
              (Cloudflare_runtime.optional Openapi_runtime.date_time)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.updated_at)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?created_at ?description ~enabled ?updated_at () =
-    { created_at; description; enabled; updated_at }
+  let make ?created_at ?description ~enabled ~id ~name ?updated_at () =
+    { created_at; description; enabled; id; name; updated_at }
 end
 
-module Entry_Word_list = struct
+module Entry_word_list = struct
   type t = {
     created_at : Ptime.t option;
     enabled : bool;
+    id : string;
+    name : string;
     profile_id : string option;
     updated_at : Ptime.t option;
     word_list : string list;
@@ -424,9 +462,17 @@ module Entry_Word_list = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Entry_Word_list"
-           (fun created_at enabled profile_id updated_at word_list ->
-             { created_at; enabled; profile_id; updated_at; word_list })
+        (Jsont.Object.map ~kind:"Entry_word_list"
+           (fun created_at enabled id name profile_id updated_at word_list ->
+             {
+               created_at;
+               enabled;
+               id;
+               name;
+               profile_id;
+               updated_at;
+               word_list;
+             })
         |> Jsont.Object.mem "created_at"
              (Cloudflare_runtime.optional Openapi_runtime.date_time)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -434,6 +480,10 @@ module Entry_Word_list = struct
         |> Jsont.Object.mem "enabled"
              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
              ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.profile_id)
@@ -447,121 +497,109 @@ module Entry_Word_list = struct
              ~enc:(fun (r : t) -> r.word_list)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?created_at ~enabled ?profile_id ?updated_at ~word_list () =
-    { created_at; enabled; profile_id; updated_at; word_list }
+  let make ?created_at ~enabled ~id ~name ?profile_id ?updated_at ~word_list ()
+      =
+    { created_at; enabled; id; name; profile_id; updated_at; word_list }
 end
 
 module Entry = struct
-  type case =
-    | Custom of Entry_Custom.t
-    | Custom_prompt_topic of Entry_Custom_prompt_topic.t
-    | Predefined of Entry_Predefined.t
-    | Integration of Entry_Integration.t
-    | Exact_data of Entry_Exact_data.t
-    | Document_fingerprint of Entry_Document_fingerprint.t
-    | Word_list of Entry_Word_list.t
+  type t =
+    | Custom of Entry_custom.t
+    | Custom_prompt_topic of Entry_custom_prompt_topic.t
+    | Predefined of Entry_predefined.t
+    | Integration of Entry_integration.t
+    | Exact_data of Entry_exact_data.t
+    | Document_fingerprint of Entry_document_fingerprint.t
+    | Word_list of Entry_word_list.t
     | Other of Jsont.json
-
-  type t = { id : string; name : string; type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "custom";
-             "custom_prompt_topic";
-             "predefined";
-             "integration";
-             "exact_data";
-             "document_fingerprint";
-             "word_list";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Custom =
-           Jsont.Object.Case.map (Stdlib.Option.Some "custom")
-             (object_codec Entry_Custom.jsont) ~dec:(fun x -> Custom x)
-         in
-         let case_Custom_prompt_topic =
-           Jsont.Object.Case.map (Stdlib.Option.Some "custom_prompt_topic")
-             (object_codec Entry_Custom_prompt_topic.jsont) ~dec:(fun x ->
-               Custom_prompt_topic x)
-         in
-         let case_Predefined =
-           Jsont.Object.Case.map (Stdlib.Option.Some "predefined")
-             (object_codec Entry_Predefined.jsont) ~dec:(fun x -> Predefined x)
-         in
-         let case_Integration =
-           Jsont.Object.Case.map (Stdlib.Option.Some "integration")
-             (object_codec Entry_Integration.jsont) ~dec:(fun x ->
-               Integration x)
-         in
-         let case_Exact_data =
-           Jsont.Object.Case.map (Stdlib.Option.Some "exact_data")
-             (object_codec Entry_Exact_data.jsont) ~dec:(fun x -> Exact_data x)
-         in
-         let case_Document_fingerprint =
-           Jsont.Object.Case.map (Stdlib.Option.Some "document_fingerprint")
-             (object_codec Entry_Document_fingerprint.jsont) ~dec:(fun x ->
-               Document_fingerprint x)
-         in
-         let case_Word_list =
-           Jsont.Object.Case.map (Stdlib.Option.Some "word_list")
-             (object_codec Entry_Word_list.jsont) ~dec:(fun x -> Word_list x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Entry" (fun id name type_ ->
-             { id; name; type_ })
-         |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Custom x -> Jsont.Object.Case.value case_Custom x
-                | Custom_prompt_topic x ->
-                    Jsont.Object.Case.value case_Custom_prompt_topic x
-                | Predefined x -> Jsont.Object.Case.value case_Predefined x
-                | Integration x -> Jsont.Object.Case.value case_Integration x
-                | Exact_data x -> Jsont.Object.Case.value case_Exact_data x
-                | Document_fingerprint x ->
-                    Jsont.Object.Case.value case_Document_fingerprint x
-                | Word_list x -> Jsont.Object.Case.value case_Word_list x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Custom;
-                  make case_Custom_prompt_topic;
-                  make case_Predefined;
-                  make case_Integration;
-                  make case_Exact_data;
-                  make case_Document_fingerprint;
-                  make case_Word_list;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Entry" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "custom" ->
+                 Custom (Cloudflare_runtime.Tagged.case Entry_custom.jsont j)
+             | Stdlib.Option.Some "custom_prompt_topic" ->
+                 Custom_prompt_topic
+                   (Cloudflare_runtime.Tagged.case
+                      Entry_custom_prompt_topic.jsont j)
+             | Stdlib.Option.Some "predefined" ->
+                 Predefined
+                   (Cloudflare_runtime.Tagged.case Entry_predefined.jsont j)
+             | Stdlib.Option.Some "integration" ->
+                 Integration
+                   (Cloudflare_runtime.Tagged.case Entry_integration.jsont j)
+             | Stdlib.Option.Some "exact_data" ->
+                 Exact_data
+                   (Cloudflare_runtime.Tagged.case Entry_exact_data.jsont j)
+             | Stdlib.Option.Some "document_fingerprint" ->
+                 Document_fingerprint
+                   (Cloudflare_runtime.Tagged.case
+                      Entry_document_fingerprint.jsont j)
+             | Stdlib.Option.Some "word_list" ->
+                 Word_list
+                   (Cloudflare_runtime.Tagged.case Entry_word_list.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Custom x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "custom"
+                   Entry_custom.jsont x
+             | Custom_prompt_topic x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "custom_prompt_topic" Entry_custom_prompt_topic.jsont x
+             | Predefined x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "predefined"
+                   Entry_predefined.jsont x
+             | Integration x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "integration"
+                   Entry_integration.jsont x
+             | Exact_data x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "exact_data"
+                   Entry_exact_data.jsont x
+             | Document_fingerprint x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "document_fingerprint" Entry_document_fingerprint.jsont x
+             | Word_list x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "word_list"
+                   Entry_word_list.jsont x
+             | Other j -> j)))
 
-  let make ~id ~name ~type_ () = { id; name; type_ }
+  module Shared__ = struct
+    type t = { id : string; name : string }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Entry" (fun id name -> { id; name })
+          |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+               ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+          |> Jsont.Object.mem "name"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.name)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let id = function
+    | Custom x -> x.id
+    | Custom_prompt_topic x -> x.id
+    | Predefined x -> x.id
+    | Integration x -> x.id
+    | Exact_data x -> x.id
+    | Document_fingerprint x -> x.id
+    | Word_list x -> x.id
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).id
+
+  let name = function
+    | Custom x -> x.name
+    | Custom_prompt_topic x -> x.name
+    | Predefined x -> x.name
+    | Integration x -> x.name
+    | Exact_data x -> x.name
+    | Document_fingerprint x -> x.name
+    | Word_list x -> x.name
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).name
 end
 
 module Predefined_profile_config = struct

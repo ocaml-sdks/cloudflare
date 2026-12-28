@@ -2020,8 +2020,8 @@ Example: [{"test":true,"user_id":"user-123"}]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "text"] in {!Search_body_messages_item_content_2_item.t}. *)
-module Search_body_messages_item_content_2_item_Text : sig
+(** The members of [type = "text"] in {!Search_body_messages_item_content_2_item.t}. *)
+module Search_body_messages_item_content_2_item_text : sig
   type t = { text : string }
 
   val jsont : t Jsont.t
@@ -2031,8 +2031,8 @@ module Search_body_messages_item_content_2_item_Text : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [image_url] member of {!Search_body_messages_item_content_2_item_Image_url.t}. *)
-module Search_body_messages_item_content_2_item_Image_url_image_url : sig
+(** Type of the [image_url] member of {!Search_body_messages_item_content_2_item_image_url.t}. *)
+module Search_body_messages_item_content_2_item_image_url_image_url : sig
   type t = { url : string }
 
   val jsont : t Jsont.t
@@ -2042,24 +2042,24 @@ module Search_body_messages_item_content_2_item_Image_url_image_url : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "image_url"] in {!Search_body_messages_item_content_2_item.t}. *)
-module Search_body_messages_item_content_2_item_Image_url : sig
+(** The members of [type = "image_url"] in {!Search_body_messages_item_content_2_item.t}. *)
+module Search_body_messages_item_content_2_item_image_url : sig
   type t = {
-    image_url : Search_body_messages_item_content_2_item_Image_url_image_url.t;
+    image_url : Search_body_messages_item_content_2_item_image_url_image_url.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    image_url:Search_body_messages_item_content_2_item_Image_url_image_url.t ->
+    image_url:Search_body_messages_item_content_2_item_image_url_image_url.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [file] member of {!Search_body_messages_item_content_2_item_File.t}. *)
-module Search_body_messages_item_content_2_item_File_file : sig
+(** Type of the [file] member of {!Search_body_messages_item_content_2_item_file.t}. *)
+module Search_body_messages_item_content_2_item_file_file : sig
   type t = {
     file_data : string option;
     file_id : string option;
@@ -2074,35 +2074,33 @@ module Search_body_messages_item_content_2_item_File_file : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "file"] in {!Search_body_messages_item_content_2_item.t}. *)
-module Search_body_messages_item_content_2_item_File : sig
-  type t = { file : Search_body_messages_item_content_2_item_File_file.t }
+(** The members of [type = "file"] in {!Search_body_messages_item_content_2_item.t}. *)
+module Search_body_messages_item_content_2_item_file : sig
+  type t = { file : Search_body_messages_item_content_2_item_file_file.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    file:Search_body_messages_item_content_2_item_File_file.t -> unit -> t
+    file:Search_body_messages_item_content_2_item_file_file.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Search_body_messages_item_content.t}. *)
 module Search_body_messages_item_content_2_item : sig
-  type case =
-    | Text of Search_body_messages_item_content_2_item_Text.t
-    | Image_url of Search_body_messages_item_content_2_item_Image_url.t
-    | File of Search_body_messages_item_content_2_item_File.t
+  type t =
+    | Text of Search_body_messages_item_content_2_item_text.t
+        (** [type = "text"] *)
+    | Image_url of Search_body_messages_item_content_2_item_image_url.t
+        (** [type = "image_url"] *)
+    | File of Search_body_messages_item_content_2_item_file.t
+        (** [type = "file"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [content] member of {!Search_body_messages_item.t}. *)

@@ -26,6 +26,12 @@ module M0rtt : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [0rtt].
+
+Always ["0rtt"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -65,6 +71,12 @@ module Advanced_ddos : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [advanced_ddos].
+
+Always ["advanced_ddos"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -107,6 +119,12 @@ end
 (** Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses. *)
 module Cache_rules_aegis : sig
   type t = {
+    id : string;
+        (** ID of the zone setting.
+
+Example: [aegis].
+
+Always ["aegis"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
@@ -144,6 +162,12 @@ module Always_online : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [always_online].
+
+Always ["always_online"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -188,6 +212,12 @@ module Always_use_https_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [always_use_https].
+
+Always ["always_use_https"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -232,6 +262,12 @@ module Automatic_https_rewrites_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [automatic_https_rewrites].
+
+Always ["automatic_https_rewrites"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -276,6 +312,12 @@ module Brotli : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [brotli].
+
+Always ["brotli"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -298,6 +340,12 @@ module Browser_cache_ttl_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [browser_cache_ttl].
+
+Always ["browser_cache_ttl"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -343,6 +391,12 @@ module Browser_check_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [browser_check].
+
+Always ["browser_check"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -388,6 +442,12 @@ module Cache_level_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [cache_level].
+
+Always ["cache_level"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -415,6 +475,12 @@ module Challenge_ttl : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [challenge_ttl].
+
+Always ["challenge_ttl"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -436,6 +502,12 @@ module Ciphers : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [ciphers].
+
+Always ["ciphers"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -478,6 +550,12 @@ module Content_converter : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [content_converter].
+
+Always ["content_converter"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -522,6 +600,10 @@ module Cname_flattening : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** How to flatten the cname destination.
+
+Always ["cname_flattening"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -568,6 +650,12 @@ module Development_mode : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [development_mode].
+
+Always ["development_mode"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -617,6 +705,12 @@ module Early_hints : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [early_hints].
+
+Always ["early_hints"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -644,6 +738,12 @@ module Edge_cache_ttl_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [edge_cache_ttl].
+
+Always ["edge_cache_ttl"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -683,6 +783,12 @@ module Email_obfuscation_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [email_obfuscation].
+
+Always ["email_obfuscation"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -728,6 +834,12 @@ module H2_prioritization : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [h2_prioritization].
+
+Always ["h2_prioritization"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -772,6 +884,12 @@ module Hotlink_protection : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [hotlink_protection].
+
+Always ["hotlink_protection"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -816,6 +934,12 @@ module Http2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [http2].
+
+Always ["http2"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -855,6 +979,12 @@ module Http3 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [http3].
+
+Always ["http3"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -895,6 +1025,12 @@ module Image_resizing : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [image_resizing].
+
+Always ["image_resizing"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -939,6 +1075,12 @@ module Ip_geolocation_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [ip_geolocation].
+
+Always ["ip_geolocation"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -983,6 +1125,12 @@ module Ipv6 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [ipv6].
+
+Always ["ipv6"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1005,6 +1153,12 @@ module Max_upload : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** identifier of the zone setting.
+
+Example: [max_upload].
+
+Always ["max_upload"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1046,6 +1200,12 @@ module Min_tls_version : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [min_tls_version].
+
+Always ["min_tls_version"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1090,6 +1250,12 @@ module Mirage_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [mirage].
+
+Always ["mirage"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1126,6 +1292,12 @@ module Nel : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** Zone setting identifier.
+
+Example: [nel].
+
+Always ["nel"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1166,6 +1338,12 @@ module Opportunistic_encryption_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [opportunistic_encryption].
+
+Always ["opportunistic_encryption"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1210,6 +1388,12 @@ module Opportunistic_onion : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [opportunistic_onion].
+
+Always ["opportunistic_onion"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1254,6 +1438,12 @@ module Orange_to_orange : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [orange_to_orange].
+
+Always ["orange_to_orange"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1300,6 +1490,12 @@ module Origin_error_page_pass_thru_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [origin_error_page_pass_thru].
+
+Always ["origin_error_page_pass_thru"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1325,6 +1521,12 @@ end
 (** Origin H2 Max Streams configures the max number of concurrent requests that Cloudflare will send within the same connection when communicating with the origin server, if the origin supports it. Note that if your origin does not support H2 multiplexing, 5xx errors may be observed, particularly 520s. Also note that the default value is [100] for all plan types except Enterprise where it is [1]. [1] means that H2 multiplexing is disabled. *)
 module Cache_rules_origin_h2_max_streams : sig
   type t = {
+    id : string;
+        (** Value of the zone setting.
+
+Example: [origin_h2_max_streams].
+
+Always ["origin_h2_max_streams"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
@@ -1362,6 +1564,12 @@ end
 (** Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare will attempt to use with your origin. This setting allows Cloudflare to make HTTP/2 requests to your origin. (Refer to {{:https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/} Enable HTTP/2 to Origin}, for more information.). The default value is "2" for all plan types except Enterprise where it is "1". *)
 module Cache_rules_origin_max_http_version : sig
   type t = {
+    id : string;
+        (** Value of the zone setting.
+
+Example: [origin_max_http_version].
+
+Always ["origin_max_http_version"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
@@ -1404,6 +1612,12 @@ module Polish_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [polish].
+
+Always ["polish"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1443,6 +1657,12 @@ module Prefetch_preload : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [prefetch_preload].
+
+Always ["prefetch_preload"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1487,6 +1707,12 @@ module Pre_render : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [pre_render].
+
+Always ["pre_render"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1531,6 +1757,12 @@ module Privacy_pass : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [privacy_pass].
+
+Always ["privacy_pass"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1571,6 +1803,12 @@ module Proxy_read_timeout : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [proxy_read_timeout].
+
+Always ["proxy_read_timeout"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1614,6 +1852,10 @@ module Pseudo_ipv4 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** Value of the Pseudo IPv4 setting.
+
+Always ["pseudo_ipv4"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1658,6 +1900,12 @@ module Redirects_for_ai_training : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [redirects_for_ai_training].
+
+Always ["redirects_for_ai_training"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1702,6 +1950,12 @@ module Replace_insecure_js : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [replace_insecure_js].
+
+Always ["replace_insecure_js"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1746,6 +2000,12 @@ module Response_buffering_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [response_buffering].
+
+Always ["response_buffering"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1790,6 +2050,12 @@ module Rocket_loader_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [rocket_loader].
+
+Always ["rocket_loader"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1869,6 +2135,12 @@ module Schemas_automatic_platform_optimization : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [automatic_platform_optimization].
+
+Always ["automatic_platform_optimization"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1910,6 +2182,12 @@ module Search_for_agents : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [search_for_agents].
+
+Always ["search_for_agents"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -1994,6 +2272,12 @@ module Security_header : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone's security header.
+
+Example: [security_header].
+
+Always ["security_header"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2040,6 +2324,12 @@ module Security_level_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [security_level].
+
+Always ["security_level"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2084,6 +2374,12 @@ module Server_side_exclude : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [server_side_exclude].
+
+Always ["server_side_exclude"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2128,6 +2424,12 @@ module Sha1_support : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** Zone setting identifier.
+
+Example: [sha1_support].
+
+Always ["sha1_support"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2172,6 +2474,12 @@ module Sort_query_string_for_cache_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [sort_query_string_for_cache].
+
+Always ["sort_query_string_for_cache"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2218,6 +2526,12 @@ module Ssl_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [ssl].
+
+Always ["ssl"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2236,14 +2550,19 @@ Default: ["off"]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [id = "ssl_recommender"] in {!List_result_item.t}. *)
 module Ssl_recommender : sig
-  type t = { enabled : bool option  (** ssl-recommender enrollment setting. *) }
+  type t = {
+    enabled : bool option;  (** ssl-recommender enrollment setting. *)
+    id : string option;
+        (** Enrollment value for SSL/TLS Recommender.
+
+Example: [ssl_recommender]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> unit -> t
+  val make : ?enabled:bool -> ?id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2269,6 +2588,12 @@ module Tls_1_2_only : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** Zone setting identifier.
+
+Example: [tls_1_2_only].
+
+Always ["tls_1_2_only"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2314,6 +2639,12 @@ module Tls_1_3 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [tls_1_3].
+
+Always ["tls_1_3"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2358,6 +2689,12 @@ module Tls_client_auth : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [tls_client_auth].
+
+Always ["tls_client_auth"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2385,6 +2722,12 @@ module Transformations : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting. Shared between Image Transformations and Video Transformations.
+
+Example: [transformations].
+
+Always ["transformations"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2412,6 +2755,12 @@ module Transformations_allowed_origins : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting. Shared between Image Transformations and Video Transformations.
+
+Example: [transformations_allowed_origins].
+
+Always ["transformations_allowed_origins"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2449,6 +2798,12 @@ module True_client_ip_header_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [true_client_ip_header].
+
+Always ["true_client_ip_header"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2493,6 +2848,12 @@ module Waf_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [waf].
+
+Always ["waf"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2532,6 +2893,12 @@ module Webmcp_enabled : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [webmcp_enabled].
+
+Always ["webmcp_enabled"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2559,6 +2926,12 @@ module Webmcp_mcp_url : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [webmcp_mcp_url].
+
+Always ["webmcp_mcp_url"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2584,6 +2957,12 @@ module Webmcp_packs : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [webmcp_packs].
+
+Always ["webmcp_packs"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2624,6 +3003,12 @@ module Webp : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [webp].
+
+Always ["webp"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2663,6 +3048,12 @@ module Avif : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [avif].
+
+Always ["avif"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2702,6 +3093,12 @@ module Websockets : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [websockets].
+
+Always ["websockets"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2726,86 +3123,102 @@ end
 
 (** An item of the response of {!val-list}. *)
 module List_result_item : sig
-  type case =
-    | M0rtt of M0rtt.t
-    | Advanced_ddos of Advanced_ddos.t
-    | Aegis of Cache_rules_aegis.t
-    | Always_online of Always_online.t
-    | Always_use_https of Always_use_https_2.t
+  type t =
+    | M0rtt of M0rtt.t  (** [id = "0rtt"] *)
+    | Advanced_ddos of Advanced_ddos.t  (** [id = "advanced_ddos"] *)
+    | Aegis of Cache_rules_aegis.t  (** [id = "aegis"] *)
+    | Always_online of Always_online.t  (** [id = "always_online"] *)
+    | Always_use_https of Always_use_https_2.t  (** [id = "always_use_https"] *)
     | Automatic_https_rewrites of Automatic_https_rewrites_2.t
-    | Brotli of Brotli.t
+        (** [id = "automatic_https_rewrites"] *)
+    | Brotli of Brotli.t  (** [id = "brotli"] *)
     | Browser_cache_ttl of Browser_cache_ttl_2.t
-    | Browser_check of Browser_check_2.t
-    | Cache_level of Cache_level_2.t
-    | Challenge_ttl of Challenge_ttl.t
-    | Ciphers of Ciphers.t
+        (** [id = "browser_cache_ttl"] *)
+    | Browser_check of Browser_check_2.t  (** [id = "browser_check"] *)
+    | Cache_level of Cache_level_2.t  (** [id = "cache_level"] *)
+    | Challenge_ttl of Challenge_ttl.t  (** [id = "challenge_ttl"] *)
+    | Ciphers of Ciphers.t  (** [id = "ciphers"] *)
     | Content_converter of Content_converter.t
-    | Cname_flattening of Cname_flattening.t
-    | Development_mode of Development_mode.t
-    | Early_hints of Early_hints.t
-    | Edge_cache_ttl of Edge_cache_ttl_2.t
+        (** [id = "content_converter"] *)
+    | Cname_flattening of Cname_flattening.t  (** [id = "cname_flattening"] *)
+    | Development_mode of Development_mode.t  (** [id = "development_mode"] *)
+    | Early_hints of Early_hints.t  (** [id = "early_hints"] *)
+    | Edge_cache_ttl of Edge_cache_ttl_2.t  (** [id = "edge_cache_ttl"] *)
     | Email_obfuscation of Email_obfuscation_2.t
+        (** [id = "email_obfuscation"] *)
     | H2_prioritization of H2_prioritization.t
+        (** [id = "h2_prioritization"] *)
     | Hotlink_protection of Hotlink_protection.t
-    | Http2 of Http2.t
-    | Http3 of Http3.t
-    | Image_resizing of Image_resizing.t
-    | Ip_geolocation of Ip_geolocation_2.t
-    | Ipv6 of Ipv6.t
-    | Max_upload of Max_upload.t
-    | Min_tls_version of Min_tls_version.t
-    | Mirage of Mirage_2.t
-    | Nel of Nel.t
+        (** [id = "hotlink_protection"] *)
+    | Http2 of Http2.t  (** [id = "http2"] *)
+    | Http3 of Http3.t  (** [id = "http3"] *)
+    | Image_resizing of Image_resizing.t  (** [id = "image_resizing"] *)
+    | Ip_geolocation of Ip_geolocation_2.t  (** [id = "ip_geolocation"] *)
+    | Ipv6 of Ipv6.t  (** [id = "ipv6"] *)
+    | Max_upload of Max_upload.t  (** [id = "max_upload"] *)
+    | Min_tls_version of Min_tls_version.t  (** [id = "min_tls_version"] *)
+    | Mirage of Mirage_2.t  (** [id = "mirage"] *)
+    | Nel of Nel.t  (** [id = "nel"] *)
     | Opportunistic_encryption of Opportunistic_encryption_2.t
+        (** [id = "opportunistic_encryption"] *)
     | Opportunistic_onion of Opportunistic_onion.t
-    | Orange_to_orange of Orange_to_orange.t
+        (** [id = "opportunistic_onion"] *)
+    | Orange_to_orange of Orange_to_orange.t  (** [id = "orange_to_orange"] *)
     | Origin_error_page_pass_thru of Origin_error_page_pass_thru_2.t
+        (** [id = "origin_error_page_pass_thru"] *)
     | Origin_h2_max_streams of Cache_rules_origin_h2_max_streams.t
+        (** [id = "origin_h2_max_streams"] *)
     | Origin_max_http_version of Cache_rules_origin_max_http_version.t
-    | Polish of Polish_2.t
-    | Prefetch_preload of Prefetch_preload.t
-    | Pre_render of Pre_render.t
-    | Privacy_pass of Privacy_pass.t
+        (** [id = "origin_max_http_version"] *)
+    | Polish of Polish_2.t  (** [id = "polish"] *)
+    | Prefetch_preload of Prefetch_preload.t  (** [id = "prefetch_preload"] *)
+    | Pre_render of Pre_render.t  (** [id = "pre_render"] *)
+    | Privacy_pass of Privacy_pass.t  (** [id = "privacy_pass"] *)
     | Proxy_read_timeout of Proxy_read_timeout.t
-    | Pseudo_ipv4 of Pseudo_ipv4.t
+        (** [id = "proxy_read_timeout"] *)
+    | Pseudo_ipv4 of Pseudo_ipv4.t  (** [id = "pseudo_ipv4"] *)
     | Redirects_for_ai_training of Redirects_for_ai_training.t
+        (** [id = "redirects_for_ai_training"] *)
     | Replace_insecure_js of Replace_insecure_js.t
+        (** [id = "replace_insecure_js"] *)
     | Response_buffering of Response_buffering_2.t
-    | Rocket_loader of Rocket_loader_2.t
+        (** [id = "response_buffering"] *)
+    | Rocket_loader of Rocket_loader_2.t  (** [id = "rocket_loader"] *)
     | Automatic_platform_optimization of
         Schemas_automatic_platform_optimization.t
+        (** [id = "automatic_platform_optimization"] *)
     | Search_for_agents of Search_for_agents.t
-    | Security_header of Security_header.t
-    | Security_level of Security_level_2.t
+        (** [id = "search_for_agents"] *)
+    | Security_header of Security_header.t  (** [id = "security_header"] *)
+    | Security_level of Security_level_2.t  (** [id = "security_level"] *)
     | Server_side_exclude of Server_side_exclude.t
-    | Sha1_support of Sha1_support.t
+        (** [id = "server_side_exclude"] *)
+    | Sha1_support of Sha1_support.t  (** [id = "sha1_support"] *)
     | Sort_query_string_for_cache of Sort_query_string_for_cache_2.t
-    | Ssl of Ssl_2.t
-    | Ssl_recommender of Ssl_recommender.t
-    | Tls_1_2_only of Tls_1_2_only.t
-    | Tls_1_3 of Tls_1_3.t
-    | Tls_client_auth of Tls_client_auth.t
-    | Transformations of Transformations.t
+        (** [id = "sort_query_string_for_cache"] *)
+    | Ssl of Ssl_2.t  (** [id = "ssl"] *)
+    | Ssl_recommender of Ssl_recommender.t  (** [id = "ssl_recommender"] *)
+    | Tls_1_2_only of Tls_1_2_only.t  (** [id = "tls_1_2_only"] *)
+    | Tls_1_3 of Tls_1_3.t  (** [id = "tls_1_3"] *)
+    | Tls_client_auth of Tls_client_auth.t  (** [id = "tls_client_auth"] *)
+    | Transformations of Transformations.t  (** [id = "transformations"] *)
     | Transformations_allowed_origins of Transformations_allowed_origins.t
+        (** [id = "transformations_allowed_origins"] *)
     | True_client_ip_header of True_client_ip_header_2.t
-    | Waf of Waf_2.t
-    | Webmcp_enabled of Webmcp_enabled.t
-    | Webmcp_mcp_url of Webmcp_mcp_url.t
-    | Webmcp_packs of Webmcp_packs.t
-    | Webp of Webp.t
-    | Avif of Avif.t
-    | Websockets of Websockets.t
+        (** [id = "true_client_ip_header"] *)
+    | Waf of Waf_2.t  (** [id = "waf"] *)
+    | Webmcp_enabled of Webmcp_enabled.t  (** [id = "webmcp_enabled"] *)
+    | Webmcp_mcp_url of Webmcp_mcp_url.t  (** [id = "webmcp_mcp_url"] *)
+    | Webmcp_packs of Webmcp_packs.t  (** [id = "webmcp_packs"] *)
+    | Webp of Webp.t  (** [id = "webp"] *)
+    | Avif of Avif.t  (** [id = "avif"] *)
+    | Websockets of Websockets.t  (** [id = "websockets"] *)
     | Other of Jsont.json
-        (** A [id] that was not known when these bindings were generated: the
-            object's members other than the common ones, [id] included. *)
-
-  type t = { id : case  (** The member [id] selects the case. *) }
+        (** An object whose [id] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : id:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -2830,6 +3243,12 @@ module China_network_enabled : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
+    id : string;
+        (** ID of the zone setting.
+
+Example: [china_network_enabled].
+
+Always ["china_network_enabled"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** last time this setting was modified.
 
@@ -2851,169 +3270,202 @@ end
 
 (** Request body of {!val-bulk_edit}. *)
 module Multiple_settings_item : sig
-  type case =
-    | M0rtt of M0rtt.t
-    | Advanced_ddos of Advanced_ddos.t
-    | Aegis of Cache_rules_aegis.t
-    | Always_online of Always_online.t
-    | Always_use_https of Always_use_https_2.t
+  type t =
+    | M0rtt of M0rtt.t  (** [id = "0rtt"] *)
+    | Advanced_ddos of Advanced_ddos.t  (** [id = "advanced_ddos"] *)
+    | Aegis of Cache_rules_aegis.t  (** [id = "aegis"] *)
+    | Always_online of Always_online.t  (** [id = "always_online"] *)
+    | Always_use_https of Always_use_https_2.t  (** [id = "always_use_https"] *)
     | Automatic_https_rewrites of Automatic_https_rewrites_2.t
-    | Brotli of Brotli.t
+        (** [id = "automatic_https_rewrites"] *)
+    | Brotli of Brotli.t  (** [id = "brotli"] *)
     | Browser_cache_ttl of Browser_cache_ttl_2.t
-    | Browser_check of Browser_check_2.t
-    | Cache_level of Cache_level_2.t
-    | Challenge_ttl of Challenge_ttl.t
+        (** [id = "browser_cache_ttl"] *)
+    | Browser_check of Browser_check_2.t  (** [id = "browser_check"] *)
+    | Cache_level of Cache_level_2.t  (** [id = "cache_level"] *)
+    | Challenge_ttl of Challenge_ttl.t  (** [id = "challenge_ttl"] *)
     | China_network_enabled of China_network_enabled.t
+        (** [id = "china_network_enabled"] *)
     | Content_converter of Content_converter.t
-    | Ciphers of Ciphers.t
-    | Cname_flattening of Cname_flattening.t
-    | Development_mode of Development_mode.t
-    | Early_hints of Early_hints.t
-    | Edge_cache_ttl of Edge_cache_ttl_2.t
+        (** [id = "content_converter"] *)
+    | Ciphers of Ciphers.t  (** [id = "ciphers"] *)
+    | Cname_flattening of Cname_flattening.t  (** [id = "cname_flattening"] *)
+    | Development_mode of Development_mode.t  (** [id = "development_mode"] *)
+    | Early_hints of Early_hints.t  (** [id = "early_hints"] *)
+    | Edge_cache_ttl of Edge_cache_ttl_2.t  (** [id = "edge_cache_ttl"] *)
     | Email_obfuscation of Email_obfuscation_2.t
+        (** [id = "email_obfuscation"] *)
     | H2_prioritization of H2_prioritization.t
+        (** [id = "h2_prioritization"] *)
     | Hotlink_protection of Hotlink_protection.t
-    | Http2 of Http2.t
-    | Http3 of Http3.t
-    | Ip_geolocation of Ip_geolocation_2.t
-    | Ipv6 of Ipv6.t
-    | Max_upload of Max_upload.t
-    | Min_tls_version of Min_tls_version.t
-    | Mirage of Mirage_2.t
-    | Nel of Nel.t
+        (** [id = "hotlink_protection"] *)
+    | Http2 of Http2.t  (** [id = "http2"] *)
+    | Http3 of Http3.t  (** [id = "http3"] *)
+    | Ip_geolocation of Ip_geolocation_2.t  (** [id = "ip_geolocation"] *)
+    | Ipv6 of Ipv6.t  (** [id = "ipv6"] *)
+    | Max_upload of Max_upload.t  (** [id = "max_upload"] *)
+    | Min_tls_version of Min_tls_version.t  (** [id = "min_tls_version"] *)
+    | Mirage of Mirage_2.t  (** [id = "mirage"] *)
+    | Nel of Nel.t  (** [id = "nel"] *)
     | Opportunistic_encryption of Opportunistic_encryption_2.t
+        (** [id = "opportunistic_encryption"] *)
     | Opportunistic_onion of Opportunistic_onion.t
-    | Orange_to_orange of Orange_to_orange.t
+        (** [id = "opportunistic_onion"] *)
+    | Orange_to_orange of Orange_to_orange.t  (** [id = "orange_to_orange"] *)
     | Origin_error_page_pass_thru of Origin_error_page_pass_thru_2.t
+        (** [id = "origin_error_page_pass_thru"] *)
     | Origin_h2_max_streams of Cache_rules_origin_h2_max_streams.t
+        (** [id = "origin_h2_max_streams"] *)
     | Origin_max_http_version of Cache_rules_origin_max_http_version.t
-    | Polish of Polish_2.t
-    | Prefetch_preload of Prefetch_preload.t
-    | Pre_render of Pre_render.t
-    | Privacy_pass of Privacy_pass.t
+        (** [id = "origin_max_http_version"] *)
+    | Polish of Polish_2.t  (** [id = "polish"] *)
+    | Prefetch_preload of Prefetch_preload.t  (** [id = "prefetch_preload"] *)
+    | Pre_render of Pre_render.t  (** [id = "pre_render"] *)
+    | Privacy_pass of Privacy_pass.t  (** [id = "privacy_pass"] *)
     | Proxy_read_timeout of Proxy_read_timeout.t
-    | Pseudo_ipv4 of Pseudo_ipv4.t
+        (** [id = "proxy_read_timeout"] *)
+    | Pseudo_ipv4 of Pseudo_ipv4.t  (** [id = "pseudo_ipv4"] *)
     | Redirects_for_ai_training of Redirects_for_ai_training.t
+        (** [id = "redirects_for_ai_training"] *)
     | Replace_insecure_js of Replace_insecure_js.t
+        (** [id = "replace_insecure_js"] *)
     | Response_buffering of Response_buffering_2.t
-    | Rocket_loader of Rocket_loader_2.t
+        (** [id = "response_buffering"] *)
+    | Rocket_loader of Rocket_loader_2.t  (** [id = "rocket_loader"] *)
     | Automatic_platform_optimization of
         Schemas_automatic_platform_optimization.t
+        (** [id = "automatic_platform_optimization"] *)
     | Search_for_agents of Search_for_agents.t
-    | Security_header of Security_header.t
-    | Security_level of Security_level_2.t
+        (** [id = "search_for_agents"] *)
+    | Security_header of Security_header.t  (** [id = "security_header"] *)
+    | Security_level of Security_level_2.t  (** [id = "security_level"] *)
     | Server_side_exclude of Server_side_exclude.t
-    | Sha1_support of Sha1_support.t
+        (** [id = "server_side_exclude"] *)
+    | Sha1_support of Sha1_support.t  (** [id = "sha1_support"] *)
     | Sort_query_string_for_cache of Sort_query_string_for_cache_2.t
-    | Ssl of Ssl_2.t
-    | Ssl_recommender of Ssl_recommender.t
-    | Tls_1_2_only of Tls_1_2_only.t
-    | Tls_1_3 of Tls_1_3.t
-    | Tls_client_auth of Tls_client_auth.t
+        (** [id = "sort_query_string_for_cache"] *)
+    | Ssl of Ssl_2.t  (** [id = "ssl"] *)
+    | Ssl_recommender of Ssl_recommender.t  (** [id = "ssl_recommender"] *)
+    | Tls_1_2_only of Tls_1_2_only.t  (** [id = "tls_1_2_only"] *)
+    | Tls_1_3 of Tls_1_3.t  (** [id = "tls_1_3"] *)
+    | Tls_client_auth of Tls_client_auth.t  (** [id = "tls_client_auth"] *)
     | True_client_ip_header of True_client_ip_header_2.t
-    | Waf of Waf_2.t
-    | Webmcp_enabled of Webmcp_enabled.t
-    | Webmcp_mcp_url of Webmcp_mcp_url.t
-    | Webmcp_packs of Webmcp_packs.t
-    | Webp of Webp.t
-    | Avif of Avif.t
-    | Websockets of Websockets.t
+        (** [id = "true_client_ip_header"] *)
+    | Waf of Waf_2.t  (** [id = "waf"] *)
+    | Webmcp_enabled of Webmcp_enabled.t  (** [id = "webmcp_enabled"] *)
+    | Webmcp_mcp_url of Webmcp_mcp_url.t  (** [id = "webmcp_mcp_url"] *)
+    | Webmcp_packs of Webmcp_packs.t  (** [id = "webmcp_packs"] *)
+    | Webp of Webp.t  (** [id = "webp"] *)
+    | Avif of Avif.t  (** [id = "avif"] *)
+    | Websockets of Websockets.t  (** [id = "websockets"] *)
     | Other of Jsont.json
-        (** A [id] that was not known when these bindings were generated: the
-            object's members other than the common ones, [id] included. *)
-
-  type t = { id : case  (** The member [id] selects the case. *) }
+        (** An object whose [id] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : id:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
 module Setting : sig
-  type case =
-    | M0rtt of M0rtt.t
-    | Advanced_ddos of Advanced_ddos.t
-    | Aegis of Cache_rules_aegis.t
-    | Always_online of Always_online.t
-    | Always_use_https of Always_use_https_2.t
+  type t =
+    | M0rtt of M0rtt.t  (** [id = "0rtt"] *)
+    | Advanced_ddos of Advanced_ddos.t  (** [id = "advanced_ddos"] *)
+    | Aegis of Cache_rules_aegis.t  (** [id = "aegis"] *)
+    | Always_online of Always_online.t  (** [id = "always_online"] *)
+    | Always_use_https of Always_use_https_2.t  (** [id = "always_use_https"] *)
     | Automatic_https_rewrites of Automatic_https_rewrites_2.t
-    | Brotli of Brotli.t
+        (** [id = "automatic_https_rewrites"] *)
+    | Brotli of Brotli.t  (** [id = "brotli"] *)
     | Browser_cache_ttl of Browser_cache_ttl_2.t
-    | Browser_check of Browser_check_2.t
-    | Cache_level of Cache_level_2.t
-    | Challenge_ttl of Challenge_ttl.t
+        (** [id = "browser_cache_ttl"] *)
+    | Browser_check of Browser_check_2.t  (** [id = "browser_check"] *)
+    | Cache_level of Cache_level_2.t  (** [id = "cache_level"] *)
+    | Challenge_ttl of Challenge_ttl.t  (** [id = "challenge_ttl"] *)
     | China_network_enabled of China_network_enabled.t
+        (** [id = "china_network_enabled"] *)
     | Content_converter of Content_converter.t
-    | Ciphers of Ciphers.t
-    | Cname_flattening of Cname_flattening.t
-    | Development_mode of Development_mode.t
-    | Early_hints of Early_hints.t
-    | Edge_cache_ttl of Edge_cache_ttl_2.t
+        (** [id = "content_converter"] *)
+    | Ciphers of Ciphers.t  (** [id = "ciphers"] *)
+    | Cname_flattening of Cname_flattening.t  (** [id = "cname_flattening"] *)
+    | Development_mode of Development_mode.t  (** [id = "development_mode"] *)
+    | Early_hints of Early_hints.t  (** [id = "early_hints"] *)
+    | Edge_cache_ttl of Edge_cache_ttl_2.t  (** [id = "edge_cache_ttl"] *)
     | Email_obfuscation of Email_obfuscation_2.t
+        (** [id = "email_obfuscation"] *)
     | H2_prioritization of H2_prioritization.t
+        (** [id = "h2_prioritization"] *)
     | Hotlink_protection of Hotlink_protection.t
-    | Http2 of Http2.t
-    | Http3 of Http3.t
-    | Image_resizing of Image_resizing.t
-    | Ip_geolocation of Ip_geolocation_2.t
-    | Ipv6 of Ipv6.t
-    | Max_upload of Max_upload.t
-    | Min_tls_version of Min_tls_version.t
-    | Mirage of Mirage_2.t
-    | Nel of Nel.t
+        (** [id = "hotlink_protection"] *)
+    | Http2 of Http2.t  (** [id = "http2"] *)
+    | Http3 of Http3.t  (** [id = "http3"] *)
+    | Image_resizing of Image_resizing.t  (** [id = "image_resizing"] *)
+    | Ip_geolocation of Ip_geolocation_2.t  (** [id = "ip_geolocation"] *)
+    | Ipv6 of Ipv6.t  (** [id = "ipv6"] *)
+    | Max_upload of Max_upload.t  (** [id = "max_upload"] *)
+    | Min_tls_version of Min_tls_version.t  (** [id = "min_tls_version"] *)
+    | Mirage of Mirage_2.t  (** [id = "mirage"] *)
+    | Nel of Nel.t  (** [id = "nel"] *)
     | Opportunistic_encryption of Opportunistic_encryption_2.t
+        (** [id = "opportunistic_encryption"] *)
     | Opportunistic_onion of Opportunistic_onion.t
-    | Orange_to_orange of Orange_to_orange.t
+        (** [id = "opportunistic_onion"] *)
+    | Orange_to_orange of Orange_to_orange.t  (** [id = "orange_to_orange"] *)
     | Origin_error_page_pass_thru of Origin_error_page_pass_thru_2.t
+        (** [id = "origin_error_page_pass_thru"] *)
     | Origin_h2_max_streams of Cache_rules_origin_h2_max_streams.t
+        (** [id = "origin_h2_max_streams"] *)
     | Origin_max_http_version of Cache_rules_origin_max_http_version.t
-    | Polish of Polish_2.t
-    | Prefetch_preload of Prefetch_preload.t
-    | Pre_render of Pre_render.t
-    | Privacy_pass of Privacy_pass.t
+        (** [id = "origin_max_http_version"] *)
+    | Polish of Polish_2.t  (** [id = "polish"] *)
+    | Prefetch_preload of Prefetch_preload.t  (** [id = "prefetch_preload"] *)
+    | Pre_render of Pre_render.t  (** [id = "pre_render"] *)
+    | Privacy_pass of Privacy_pass.t  (** [id = "privacy_pass"] *)
     | Proxy_read_timeout of Proxy_read_timeout.t
-    | Pseudo_ipv4 of Pseudo_ipv4.t
+        (** [id = "proxy_read_timeout"] *)
+    | Pseudo_ipv4 of Pseudo_ipv4.t  (** [id = "pseudo_ipv4"] *)
     | Redirects_for_ai_training of Redirects_for_ai_training.t
+        (** [id = "redirects_for_ai_training"] *)
     | Replace_insecure_js of Replace_insecure_js.t
+        (** [id = "replace_insecure_js"] *)
     | Response_buffering of Response_buffering_2.t
-    | Rocket_loader of Rocket_loader_2.t
+        (** [id = "response_buffering"] *)
+    | Rocket_loader of Rocket_loader_2.t  (** [id = "rocket_loader"] *)
     | Automatic_platform_optimization of
         Schemas_automatic_platform_optimization.t
+        (** [id = "automatic_platform_optimization"] *)
     | Search_for_agents of Search_for_agents.t
-    | Security_header of Security_header.t
-    | Security_level of Security_level_2.t
+        (** [id = "search_for_agents"] *)
+    | Security_header of Security_header.t  (** [id = "security_header"] *)
+    | Security_level of Security_level_2.t  (** [id = "security_level"] *)
     | Server_side_exclude of Server_side_exclude.t
-    | Sha1_support of Sha1_support.t
+        (** [id = "server_side_exclude"] *)
+    | Sha1_support of Sha1_support.t  (** [id = "sha1_support"] *)
     | Sort_query_string_for_cache of Sort_query_string_for_cache_2.t
-    | Ssl of Ssl_2.t
-    | Ssl_recommender of Ssl_recommender.t
-    | Tls_1_2_only of Tls_1_2_only.t
-    | Tls_1_3 of Tls_1_3.t
-    | Tls_client_auth of Tls_client_auth.t
-    | Transformations of Transformations.t
+        (** [id = "sort_query_string_for_cache"] *)
+    | Ssl of Ssl_2.t  (** [id = "ssl"] *)
+    | Ssl_recommender of Ssl_recommender.t  (** [id = "ssl_recommender"] *)
+    | Tls_1_2_only of Tls_1_2_only.t  (** [id = "tls_1_2_only"] *)
+    | Tls_1_3 of Tls_1_3.t  (** [id = "tls_1_3"] *)
+    | Tls_client_auth of Tls_client_auth.t  (** [id = "tls_client_auth"] *)
+    | Transformations of Transformations.t  (** [id = "transformations"] *)
     | Transformations_allowed_origins of Transformations_allowed_origins.t
+        (** [id = "transformations_allowed_origins"] *)
     | True_client_ip_header of True_client_ip_header_2.t
-    | Waf of Waf_2.t
-    | Webmcp_enabled of Webmcp_enabled.t
-    | Webmcp_mcp_url of Webmcp_mcp_url.t
-    | Webmcp_packs of Webmcp_packs.t
-    | Webp of Webp.t
-    | Avif of Avif.t
-    | Websockets of Websockets.t
+        (** [id = "true_client_ip_header"] *)
+    | Waf of Waf_2.t  (** [id = "waf"] *)
+    | Webmcp_enabled of Webmcp_enabled.t  (** [id = "webmcp_enabled"] *)
+    | Webmcp_mcp_url of Webmcp_mcp_url.t  (** [id = "webmcp_mcp_url"] *)
+    | Webmcp_packs of Webmcp_packs.t  (** [id = "webmcp_packs"] *)
+    | Webp of Webp.t  (** [id = "webp"] *)
+    | Avif of Avif.t  (** [id = "avif"] *)
+    | Websockets of Websockets.t  (** [id = "websockets"] *)
     | Other of Jsont.json
-        (** A [id] that was not known when these bindings were generated: the
-            object's members other than the common ones, [id] included. *)
-
-  type t = { id : case  (** The member [id] selects the case. *) }
+        (** An object whose [id] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : id:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Zone_settings_single_request.t}. *)

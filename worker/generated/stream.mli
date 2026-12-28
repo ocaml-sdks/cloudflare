@@ -461,47 +461,58 @@ module Access_rule_action : sig
   (** JSON codec. *)
 end
 
-module Access_rule_Ip_geoip_country : sig
+module Access_rule_any : sig
+  type t = { action : Access_rule_action.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : action:Access_rule_action.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Access_rule_ip_geoip_country : sig
   type t = {
+    action : Access_rule_action.t;
     country : string list;  (** Two-letter ISO 3166-1 alpha-2 country codes. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : country:string list -> unit -> t
+  val make : action:Access_rule_action.t -> country:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-module Access_rule_Ip_src : sig
-  type t = { ip : string list  (** IPv4 or IPv6 addresses or CIDR ranges. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ip:string list -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-module Access_rule : sig
-  type case =
-    | Any
-    | Ip_geoip_country of Access_rule_Ip_geoip_country.t
-    | Ip_src of Access_rule_Ip_src.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
+module Access_rule_ip_src : sig
   type t = {
     action : Access_rule_action.t;
-    type_ : case;  (** The member [type] selects the case. *)
+    ip : string list;  (** IPv4 or IPv6 addresses or CIDR ranges. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : action:Access_rule_action.t -> type_:case -> unit -> t
+  val make : action:Access_rule_action.t -> ip:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+module Access_rule : sig
+  type t =
+    | Any of Access_rule_any.t  (** [type = "any"] *)
+    | Ip_geoip_country of Access_rule_ip_geoip_country.t
+        (** [type = "ip.geoip.country"] *)
+    | Ip_src of Access_rule_ip_src.t  (** [type = "ip.src"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val action : t -> Access_rule_action.t
+  (** The member [action], which every alternative has. For [Other j], it is
+      decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 module Signed_token_flags : sig

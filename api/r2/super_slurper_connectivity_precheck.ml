@@ -25,32 +25,55 @@ end
 
 module S3_source_schema = struct
   type t = {
+    bucket : string;
     endpoint : string option option;
+    keys : string list option option;
+    path_prefix : string option option;
     region : string option option;
     secret : S3_like_creds_schema.t;
+    vendor : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"S3_source_schema"
-           (fun endpoint region secret -> { endpoint; region; secret })
+           (fun bucket endpoint keys path_prefix region secret vendor ->
+             { bucket; endpoint; keys; path_prefix; region; secret; vendor })
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
         |> Jsont.Object.mem "endpoint"
              (Cloudflare_runtime.nullable Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.endpoint)
+        |> Jsont.Object.mem "keys"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.mem "pathPrefix"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path_prefix)
         |> Jsont.Object.mem "region" (Cloudflare_runtime.nullable Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.region)
         |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont
              ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "vendor"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.vendor)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?endpoint ?region ~secret () =
+  let make ~bucket ?endpoint ?keys ?path_prefix ?region ~secret () =
     {
+      bucket;
       endpoint = Stdlib.Option.map Stdlib.Option.some endpoint;
+      keys = Stdlib.Option.map Stdlib.Option.some keys;
+      path_prefix = Stdlib.Option.map Stdlib.Option.some path_prefix;
       region = Stdlib.Option.map Stdlib.Option.some region;
       secret;
+      vendor = "s3";
     }
 end
 
@@ -74,17 +97,46 @@ module Gcs_like_creds_schema = struct
 end
 
 module Gcs_source_schema = struct
-  type t = { secret : Gcs_like_creds_schema.t }
+  type t = {
+    bucket : string;
+    keys : string list option option;
+    path_prefix : string option option;
+    secret : Gcs_like_creds_schema.t;
+    vendor : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Gcs_source_schema" (fun secret -> { secret })
+        (Jsont.Object.map ~kind:"Gcs_source_schema"
+           (fun bucket keys path_prefix secret vendor ->
+             { bucket; keys; path_prefix; secret; vendor })
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
+        |> Jsont.Object.mem "keys"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.mem "pathPrefix"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path_prefix)
         |> Jsont.Object.mem "secret" Gcs_like_creds_schema.jsont
              ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "vendor"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.vendor)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~secret () = { secret }
+  let make ~bucket ?keys ?path_prefix ~secret () =
+    {
+      bucket;
+      keys = Stdlib.Option.map Stdlib.Option.some keys;
+      path_prefix = Stdlib.Option.map Stdlib.Option.some path_prefix;
+      secret;
+      vendor = "gcs";
+    }
 end
 
 module Jurisdiction = struct
@@ -113,109 +165,128 @@ end
 
 module R2_source_schema = struct
   type t = {
+    bucket : string;
     jurisdiction : Jurisdiction.t option option;
+    keys : string list option option;
+    path_prefix : string option option;
     secret : S3_like_creds_schema.t;
+    vendor : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"R2_source_schema" (fun jurisdiction secret ->
-             { jurisdiction; secret })
+        (Jsont.Object.map ~kind:"R2_source_schema"
+           (fun bucket jurisdiction keys path_prefix secret vendor ->
+             { bucket; jurisdiction; keys; path_prefix; secret; vendor })
+        |> Jsont.Object.mem "bucket"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket)
         |> Jsont.Object.mem "jurisdiction"
              (Cloudflare_runtime.nullable Jurisdiction.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.jurisdiction)
+        |> Jsont.Object.mem "keys"
+             (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.mem "pathPrefix"
+             (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path_prefix)
         |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont
              ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "vendor"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.vendor)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?jurisdiction ~secret () =
-    { jurisdiction = Stdlib.Option.map Stdlib.Option.some jurisdiction; secret }
+  let make ~bucket ?jurisdiction ?keys ?path_prefix ~secret () =
+    {
+      bucket;
+      jurisdiction = Stdlib.Option.map Stdlib.Option.some jurisdiction;
+      keys = Stdlib.Option.map Stdlib.Option.some keys;
+      path_prefix = Stdlib.Option.map Stdlib.Option.some path_prefix;
+      secret;
+      vendor = "r2";
+    }
 end
 
 module Source_job_schema = struct
-  type case =
+  type t =
     | S3 of S3_source_schema.t
     | Gcs of Gcs_source_schema.t
     | R2 of R2_source_schema.t
     | Other of Jsont.json
 
-  type t = {
-    bucket : string;
-    keys : string list option option;
-    path_prefix : string option option;
-    vendor : case;
-  }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"vendor" in
-         let known = [ "s3"; "gcs"; "r2" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_S3 =
-           Jsont.Object.Case.map (Stdlib.Option.Some "s3")
-             (object_codec S3_source_schema.jsont) ~dec:(fun x -> S3 x)
-         in
-         let case_Gcs =
-           Jsont.Object.Case.map (Stdlib.Option.Some "gcs")
-             (object_codec Gcs_source_schema.jsont) ~dec:(fun x -> Gcs x)
-         in
-         let case_R2 =
-           Jsont.Object.Case.map (Stdlib.Option.Some "r2")
-             (object_codec R2_source_schema.jsont) ~dec:(fun x -> R2 x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Source_job_schema"
-           (fun bucket keys path_prefix vendor ->
-             { bucket; keys; path_prefix; vendor })
-         |> Jsont.Object.mem "bucket"
-              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-              ~enc:(fun (r : t) -> r.bucket)
-         |> Jsont.Object.mem "keys"
-              (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.keys)
-         |> Jsont.Object.mem "pathPrefix"
-              (Cloudflare_runtime.nullable Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.path_prefix)
-         |> Jsont.Object.case_mem "vendor"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.vendor)
-              ~enc_case:(function
-                | S3 x -> Jsont.Object.Case.value case_S3 x
-                | Gcs x -> Jsont.Object.Case.value case_Gcs x
-                | R2 x -> Jsont.Object.Case.value case_R2 x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_S3; make case_Gcs; make case_R2; make case_other ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Source_job_schema" ~tag:"vendor"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "s3" ->
+                 S3 (Cloudflare_runtime.Tagged.case S3_source_schema.jsont j)
+             | Stdlib.Option.Some "gcs" ->
+                 Gcs (Cloudflare_runtime.Tagged.case Gcs_source_schema.jsont j)
+             | Stdlib.Option.Some "r2" ->
+                 R2 (Cloudflare_runtime.Tagged.case R2_source_schema.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | S3 x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"vendor" "s3"
+                   S3_source_schema.jsont x
+             | Gcs x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"vendor" "gcs"
+                   Gcs_source_schema.jsont x
+             | R2 x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"vendor" "r2"
+                   R2_source_schema.jsont x
+             | Other j -> j)))
 
-  let make ~bucket ?keys ?path_prefix ~vendor () =
-    {
-      bucket;
-      keys = Stdlib.Option.map Stdlib.Option.some keys;
-      path_prefix = Stdlib.Option.map Stdlib.Option.some path_prefix;
-      vendor;
+  module Shared__ = struct
+    type t = {
+      bucket : string;
+      keys : string list option option;
+      path_prefix : string option option;
     }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Source_job_schema"
+             (fun bucket keys path_prefix -> { bucket; keys; path_prefix })
+          |> Jsont.Object.mem "bucket"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.bucket)
+          |> Jsont.Object.mem "keys"
+               (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.keys)
+          |> Jsont.Object.mem "pathPrefix"
+               (Cloudflare_runtime.nullable Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.path_prefix)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let bucket = function
+    | S3 x -> x.bucket
+    | Gcs x -> x.bucket
+    | R2 x -> x.bucket
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).bucket
+
+  let keys = function
+    | S3 x -> x.keys
+    | Gcs x -> x.keys
+    | R2 x -> x.keys
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).keys
+
+  let path_prefix = function
+    | S3 x -> x.path_prefix
+    | Gcs x -> x.path_prefix
+    | R2 x -> x.path_prefix
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).path_prefix
 end
 
 module Connectivity_response_connectivity_status = struct

@@ -1322,38 +1322,42 @@ module Issue_occurrence_request = struct
   let make ~headers () = { headers }
 end
 
-module Issue_occurrence_trail_item_Log = struct
-  type t = { level : string; message : string }
+module Issue_occurrence_trail_item_log = struct
+  type t = { level : string; message : string; timestamp : float }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Issue_occurrence_trail_item_Log"
-           (fun level message -> { level; message })
+        (Jsont.Object.map ~kind:"Issue_occurrence_trail_item_log"
+           (fun level message timestamp -> { level; message; timestamp })
         |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.level)
         |> Jsont.Object.mem "message"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.timestamp)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~level ~message () = { level; message }
+  let make ~level ~message ~timestamp () = { level; message; timestamp }
 end
 
-module Issue_occurrence_trail_item_Span = struct
+module Issue_occurrence_trail_item_span = struct
   type t = {
     name : string;
     ongoing : bool;
     parent_span_id : string option;
     span_id : string;
+    timestamp : float;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Issue_occurrence_trail_item_Span"
-           (fun name ongoing parent_span_id span_id ->
-             { name; ongoing; parent_span_id; span_id })
+        (Jsont.Object.map ~kind:"Issue_occurrence_trail_item_span"
+           (fun name ongoing parent_span_id span_id timestamp ->
+             { name; ongoing; parent_span_id; span_id; timestamp })
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "ongoing"
@@ -1365,70 +1369,64 @@ module Issue_occurrence_trail_item_Span = struct
         |> Jsont.Object.mem "spanId"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.span_id)
+        |> Jsont.Object.mem "timestamp"
+             (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.timestamp)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~ongoing ?parent_span_id ~span_id () =
-    { name; ongoing; parent_span_id; span_id }
+  let make ~name ~ongoing ?parent_span_id ~span_id ~timestamp () =
+    { name; ongoing; parent_span_id; span_id; timestamp }
 end
 
 module Issue_occurrence_trail_item = struct
-  type case =
-    | Log of Issue_occurrence_trail_item_Log.t
-    | Span of Issue_occurrence_trail_item_Span.t
+  type t =
+    | Log of Issue_occurrence_trail_item_log.t
+    | Span of Issue_occurrence_trail_item_span.t
     | Other of Jsont.json
-
-  type t = { timestamp : float; type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "log"; "span" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Log =
-           Jsont.Object.Case.map (Stdlib.Option.Some "log")
-             (object_codec Issue_occurrence_trail_item_Log.jsont) ~dec:(fun x ->
-               Log x)
-         in
-         let case_Span =
-           Jsont.Object.Case.map (Stdlib.Option.Some "span")
-             (object_codec Issue_occurrence_trail_item_Span.jsont)
-             ~dec:(fun x -> Span x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Issue_occurrence_trail_item"
-           (fun timestamp type_ -> { timestamp; type_ })
-         |> Jsont.Object.mem "timestamp"
-              (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-              ~enc:(fun (r : t) -> r.timestamp)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Log x -> Jsont.Object.Case.value case_Log x
-                | Span x -> Jsont.Object.Case.value case_Span x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Log; make case_Span; make case_other ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Issue_occurrence_trail_item"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "log" ->
+                 Log
+                   (Cloudflare_runtime.Tagged.case
+                      Issue_occurrence_trail_item_log.jsont j)
+             | Stdlib.Option.Some "span" ->
+                 Span
+                   (Cloudflare_runtime.Tagged.case
+                      Issue_occurrence_trail_item_span.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Log x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "log"
+                   Issue_occurrence_trail_item_log.jsont x
+             | Span x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "span"
+                   Issue_occurrence_trail_item_span.jsont x
+             | Other j -> j)))
 
-  let make ~timestamp ~type_ () = { timestamp; type_ }
+  module Shared__ = struct
+    type t = { timestamp : float }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Issue_occurrence_trail_item"
+             (fun timestamp -> { timestamp })
+          |> Jsont.Object.mem "timestamp"
+               (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+               ~enc:(fun (r : t) -> r.timestamp)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let timestamp = function
+    | Log x -> x.timestamp
+    | Span x -> x.timestamp
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).timestamp
 end
 
 module Issue_occurrence_worker_script_version = struct

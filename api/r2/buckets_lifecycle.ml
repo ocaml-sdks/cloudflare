@@ -53,93 +53,55 @@ module Lifecycle_rule_conditions = struct
   let make ~prefix () = { prefix }
 end
 
-module Lifecycle_age_condition_2 = struct
-  type t = { max_age : int }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Lifecycle_age_condition_2" (fun max_age ->
-             { max_age })
-        |> Jsont.Object.mem "maxAge" (Cloudflare_runtime.lenient 0 Jsont.int)
-             ~dec_absent:0 ~enc:(fun (r : t) -> r.max_age)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~max_age () = { max_age }
-end
-
 module Lifecycle_date_condition = struct
-  type t = { date : Ptime.t option }
+  type t = { date : Ptime.t option; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Lifecycle_date_condition" (fun date ->
-             { date })
+        (Jsont.Object.map ~kind:"Lifecycle_date_condition" (fun date type_ ->
+             { date; type_ })
         |> Jsont.Object.mem "date"
              (Cloudflare_runtime.optional Openapi_runtime.date_time)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?date () = { date }
+  let make ?date () = { date; type_ = "Date" }
 end
 
 module Lifecycle_storage_transition_condition = struct
-  type case =
-    | Age of Lifecycle_age_condition_2.t
+  type t =
+    | Age of Lifecycle_age_condition.t
     | Date of Lifecycle_date_condition.t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "Age"; "Date" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Age =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Age")
-             (object_codec Lifecycle_age_condition_2.jsont) ~dec:(fun x ->
-               Age x)
-         in
-         let case_Date =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Date")
-             (object_codec Lifecycle_date_condition.jsont) ~dec:(fun x ->
-               Date x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Lifecycle_storage_transition_condition"
-           (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Age x -> Jsont.Object.Case.value case_Age x
-                | Date x -> Jsont.Object.Case.value case_Date x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Age; make case_Date; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union
+           ~kind:"Lifecycle_storage_transition_condition" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "Age" ->
+                 Age
+                   (Cloudflare_runtime.Tagged.case Lifecycle_age_condition.jsont
+                      j)
+             | Stdlib.Option.Some "Date" ->
+                 Date
+                   (Cloudflare_runtime.Tagged.case
+                      Lifecycle_date_condition.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Age x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "Age"
+                   Lifecycle_age_condition.jsont x
+             | Date x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "Date"
+                   Lifecycle_date_condition.jsont x
+             | Other j -> j)))
 end
 
 module Lifecycle_rule_delete_objects_transition = struct

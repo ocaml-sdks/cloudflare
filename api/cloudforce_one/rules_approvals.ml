@@ -26,7 +26,7 @@ module Rule_approval_detail_response_approval_change_type = struct
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Approval_proposed_changes_Create = struct
+module Approval_proposed_changes_create = struct
   type t = {
     content : string option;
     created_at : float;
@@ -35,15 +35,18 @@ module Approval_proposed_changes_Create = struct
     enabled : bool;
     id : string;
     is_public : bool;
+    name : string;
     namespaces : string list;
     path : string;
     structured_source : string option;
+    sync_message : string option;
+    sync_source : string option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Approval_proposed_changes_Create"
+        (Jsont.Object.map ~kind:"Approval_proposed_changes_create"
            (fun
              content
              created_at
@@ -52,9 +55,12 @@ module Approval_proposed_changes_Create = struct
              enabled
              id
              is_public
+             name
              namespaces
              path
              structured_source
+             sync_message
+             sync_source
            ->
              {
                content;
@@ -64,9 +70,12 @@ module Approval_proposed_changes_Create = struct
                enabled;
                id;
                is_public;
+               name;
                namespaces;
                path;
                structured_source;
+               sync_message;
+               sync_source;
              })
         |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -88,6 +97,8 @@ module Approval_proposed_changes_Create = struct
         |> Jsont.Object.mem "is_public"
              (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
              ~enc:(fun (r : t) -> r.is_public)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "namespaces"
              (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
              ~dec_absent:[]
@@ -97,10 +108,16 @@ module Approval_proposed_changes_Create = struct
         |> Jsont.Object.mem "structured_source" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.structured_source)
+        |> Jsont.Object.mem "sync_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sync_message)
+        |> Jsont.Object.mem "sync_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sync_source)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content ~created_at ~created_by ~description ~enabled ~id ~is_public
-      ~namespaces ~path ?structured_source () =
+      ~name ~namespaces ~path ?structured_source ?sync_message ?sync_source () =
     {
       content;
       created_at;
@@ -109,44 +126,56 @@ module Approval_proposed_changes_Create = struct
       enabled;
       id;
       is_public;
+      name;
       namespaces;
       path;
       structured_source;
+      sync_message;
+      sync_source;
     }
 end
 
-module Approval_proposed_changes_Update = struct
+module Approval_proposed_changes_update = struct
   type t = {
     content : string option;
     description : string option;
     enabled : bool option;
     is_public : bool option;
+    name : string option;
     namespaces : string list option;
     path : string option;
     structured_source : string option;
+    sync_message : string option;
+    sync_source : string option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Approval_proposed_changes_Update"
+        (Jsont.Object.map ~kind:"Approval_proposed_changes_update"
            (fun
              content
              description
              enabled
              is_public
+             name
              namespaces
              path
              structured_source
+             sync_message
+             sync_source
            ->
              {
                content;
                description;
                enabled;
                is_public;
+               name;
                namespaces;
                path;
                structured_source;
+               sync_message;
+               sync_source;
              })
         |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -160,6 +189,9 @@ module Approval_proposed_changes_Update = struct
         |> Jsont.Object.mem "is_public" (Jsont.option Jsont.bool)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.is_public)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
         |> Jsont.Object.mem "namespaces"
              (Jsont.option (Jsont.list Jsont.string))
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -170,119 +202,127 @@ module Approval_proposed_changes_Update = struct
         |> Jsont.Object.mem "structured_source" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.structured_source)
+        |> Jsont.Object.mem "sync_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sync_message)
+        |> Jsont.Object.mem "sync_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sync_source)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?content ?description ?enabled ?is_public ?namespaces ?path
-      ?structured_source () =
+  let make ?content ?description ?enabled ?is_public ?name ?namespaces ?path
+      ?structured_source ?sync_message ?sync_source () =
     {
       content;
       description;
       enabled;
       is_public;
+      name;
       namespaces;
       path;
       structured_source;
+      sync_message;
+      sync_source;
     }
 end
 
-module Approval_proposed_changes_Delete = struct
-  type t = { id : string }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Approval_proposed_changes_Delete" (fun id ->
-             { id })
-        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~id () = { id }
-end
-
-module Approval_proposed_changes = struct
-  type case =
-    | Create of Approval_proposed_changes_Create.t
-    | Update of Approval_proposed_changes_Update.t
-    | Delete of Approval_proposed_changes_Delete.t
-    | Other of Jsont.json
-
+module Approval_proposed_changes_delete = struct
   type t = {
-    name : string option;
+    id : string;
+    name : string;
     sync_message : string option;
     sync_source : string option;
-    type_ : case;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "create"; "update"; "delete" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Create =
-           Jsont.Object.Case.map (Stdlib.Option.Some "create")
-             (object_codec Approval_proposed_changes_Create.jsont)
-             ~dec:(fun x -> Create x)
-         in
-         let case_Update =
-           Jsont.Object.Case.map (Stdlib.Option.Some "update")
-             (object_codec Approval_proposed_changes_Update.jsont)
-             ~dec:(fun x -> Update x)
-         in
-         let case_Delete =
-           Jsont.Object.Case.map (Stdlib.Option.Some "delete")
-             (object_codec Approval_proposed_changes_Delete.jsont)
-             ~dec:(fun x -> Delete x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Approval_proposed_changes"
-           (fun name sync_message sync_source type_ ->
-             { name; sync_message; sync_source; type_ })
-         |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.name)
-         |> Jsont.Object.mem "sync_message" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.sync_message)
-         |> Jsont.Object.mem "sync_source" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.sync_source)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Create x -> Jsont.Object.Case.value case_Create x
-                | Update x -> Jsont.Object.Case.value case_Update x
-                | Delete x -> Jsont.Object.Case.value case_Delete x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Create;
-                  make case_Update;
-                  make case_Delete;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Jsont.Object.map ~kind:"Approval_proposed_changes_delete"
+           (fun id name sync_message sync_source ->
+             { id; name; sync_message; sync_source })
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "sync_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sync_message)
+        |> Jsont.Object.mem "sync_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sync_source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?name ?sync_message ?sync_source ~type_ () =
-    { name; sync_message; sync_source; type_ }
+  let make ~id ~name ?sync_message ?sync_source () =
+    { id; name; sync_message; sync_source }
+end
+
+module Approval_proposed_changes = struct
+  type t =
+    | Create of Approval_proposed_changes_create.t
+    | Update of Approval_proposed_changes_update.t
+    | Delete of Approval_proposed_changes_delete.t
+    | Other of Jsont.json
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Cloudflare_runtime.Tagged.union ~kind:"Approval_proposed_changes"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "create" ->
+                 Create
+                   (Cloudflare_runtime.Tagged.case
+                      Approval_proposed_changes_create.jsont j)
+             | Stdlib.Option.Some "update" ->
+                 Update
+                   (Cloudflare_runtime.Tagged.case
+                      Approval_proposed_changes_update.jsont j)
+             | Stdlib.Option.Some "delete" ->
+                 Delete
+                   (Cloudflare_runtime.Tagged.case
+                      Approval_proposed_changes_delete.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Create x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "create"
+                   Approval_proposed_changes_create.jsont x
+             | Update x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "update"
+                   Approval_proposed_changes_update.jsont x
+             | Delete x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "delete"
+                   Approval_proposed_changes_delete.jsont x
+             | Other j -> j)))
+
+  module Shared__ = struct
+    type t = { sync_message : string option; sync_source : string option }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Approval_proposed_changes"
+             (fun sync_message sync_source -> { sync_message; sync_source })
+          |> Jsont.Object.mem "sync_message" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.sync_message)
+          |> Jsont.Object.mem "sync_source" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.sync_source)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let sync_message = function
+    | Create x -> x.sync_message
+    | Update x -> x.sync_message
+    | Delete x -> x.sync_message
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).sync_message
+
+  let sync_source = function
+    | Create x -> x.sync_source
+    | Update x -> x.sync_source
+    | Delete x -> x.sync_source
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).sync_source
 end
 
 module Rule_approval_detail_response_approval_reviewer_scope = struct

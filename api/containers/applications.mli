@@ -383,19 +383,37 @@ end
 (** The Containers scheduler manages this application's instances, configuration, versions, and rollouts. *)
 module Scheduled_application : sig
   type t = {
+    account_id : string;  (** A unique identifier for the user's account. *)
+    active_rollout_id : string option;
+        (** An identifier for a specific rollout within an application. *)
     configuration : User_deployment_configuration.t;
         (** User-specified container configuration. *)
     constraints : Application_constraints.t option;
+    created_at : string;
+        (** UTC timestamp string in ISO 8601 format.
+
+Example: [2021-04-01T12:32:41.488Z]. *)
     durable_objects : Application_durable_objects_configuration.t option;
         (** Durable object configuration stored on and returned from a Cloudchamber application. *)
     health : Application_health.t option;
+    id : string;
+        (** An Application ID represents an identifier of an application. *)
     instances : int;  (** Number of deployments to create. *)
     max_instances : int option;
         (** Maximum number of instances the application allows. This is relevant for applications that auto-scale. *)
+    name : string;  (** The application name. *)
     observability : Application_observability.t option;
         (** Top-level observability settings for the application. This field is mutually exclusive with configuration.observability. *)
     rollout_active_grace_period : int option;
         (** Grace period for active instances to stay alive before becoming eligible for shutdown signal due to a rollout, in seconds. Defaults to 0. *)
+    scheduling_policy : string;
+        (** Selects a scheduler-backed application. Use [default] when the Containers scheduler should maintain the requested number of instances and manage deployment configuration, placement, scaling, versions, and rollouts.
+
+Always ["default"]: [make] sets it. *)
+    updated_at : string;
+        (** UTC timestamp string in ISO 8601 format.
+
+Example: [2021-04-01T12:32:41.488Z]. *)
     version : int;
   }
 
@@ -403,14 +421,20 @@ module Scheduled_application : sig
   (** JSON codec. *)
 
   val make :
+    account_id:string ->
+    ?active_rollout_id:string ->
     configuration:User_deployment_configuration.t ->
     ?constraints:Application_constraints.t ->
+    created_at:string ->
     ?durable_objects:Application_durable_objects_configuration.t ->
     ?health:Application_health.t ->
+    id:string ->
     instances:int ->
     ?max_instances:int ->
+    name:string ->
     ?observability:Application_observability.t ->
     ?rollout_active_grace_period:int ->
+    updated_at:string ->
     version:int ->
     unit ->
     t
@@ -585,60 +609,35 @@ end
 (** Each Durable Object creates and manages the lifecycle of its container instance. *)
 module Durable_object_application : sig
   type t = {
+    account_id : string;  (** A unique identifier for the user's account. *)
+    active_rollout_id : string option;
+        (** An identifier for a specific rollout within an application. *)
     configuration : Durable_object_application_configuration.t option;
         (** Application-wide settings for a Durable Object-managed application. *)
     constraints : Durable_object_application_constraints.t option;
         (** The jurisdiction of a Durable Object-managed application's primary control-plane object. Set this when creating the application; it cannot be changed afterwards. Other placement constraints are not supported by this scheduling policy. *)
-    durable_objects : Durable_objects_configuration_namespace_id.t;
-        (** Durable object configuration using a namespace ID. *)
-    health : Durable_object_application_health.t option;
-        (** Aggregate current activity for the latest observed placement of each instance. Runtime snapshots feed periodic background sweeps. Counts refresh after each complete sweep. Instance listings retain their separate three-month history for failure discovery. *)
-    observability : Durable_object_application_observability.t option;
-        (** Application-wide logging settings for a Durable Object-managed application. The application publishes these settings to its runtime metadata. Updating them does not create a deployment or rollout. *)
-    version : int option;  (** The latest application configuration version. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?configuration:Durable_object_application_configuration.t ->
-    ?constraints:Durable_object_application_constraints.t ->
-    durable_objects:Durable_objects_configuration_namespace_id.t ->
-    ?health:Durable_object_application_health.t ->
-    ?observability:Durable_object_application_observability.t ->
-    ?version:int ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The public Containers API returns an application. *)
-module Containers_application_response : sig
-  type case =
-    | Default of Scheduled_application.t
-    | Durable_object of Durable_object_application.t
-    | Other of Jsont.json
-        (** A [scheduling_policy] that was not known when these bindings were generated: the
-            object's members other than the common ones, [scheduling_policy] included. *)
-
-  type t = {
-    account_id : string;  (** A unique identifier for the user's account. *)
-    active_rollout_id : string option;
-        (** An identifier for a specific rollout within an application. *)
     created_at : string;
         (** UTC timestamp string in ISO 8601 format.
 
 Example: [2021-04-01T12:32:41.488Z]. *)
+    durable_objects : Durable_objects_configuration_namespace_id.t;
+        (** Durable object configuration using a namespace ID. *)
+    health : Durable_object_application_health.t option;
+        (** Aggregate current activity for the latest observed placement of each instance. Runtime snapshots feed periodic background sweeps. Counts refresh after each complete sweep. Instance listings retain their separate three-month history for failure discovery. *)
     id : string;
         (** An Application ID represents an identifier of an application. *)
     name : string;  (** The application name. *)
+    observability : Durable_object_application_observability.t option;
+        (** Application-wide logging settings for a Durable Object-managed application. The application publishes these settings to its runtime metadata. Updating them does not create a deployment or rollout. *)
+    scheduling_policy : string;
+        (** Selects a Durable Object-managed application. Each Durable Object creates and manages the lifecycle of its container instance. Configure application-wide observability settings here. Deployment configuration, scaling, placement constraints, versions, and rollouts do not apply.
+
+Always ["durable_object"]: [make] sets it. *)
     updated_at : string;
         (** UTC timestamp string in ISO 8601 format.
 
 Example: [2021-04-01T12:32:41.488Z]. *)
-    scheduling_policy : case;
-        (** The member [scheduling_policy] selects the case. *)
+    version : int option;  (** The latest application configuration version. *)
   }
 
   val jsont : t Jsont.t
@@ -647,14 +646,67 @@ Example: [2021-04-01T12:32:41.488Z]. *)
   val make :
     account_id:string ->
     ?active_rollout_id:string ->
+    ?configuration:Durable_object_application_configuration.t ->
+    ?constraints:Durable_object_application_constraints.t ->
     created_at:string ->
+    durable_objects:Durable_objects_configuration_namespace_id.t ->
+    ?health:Durable_object_application_health.t ->
     id:string ->
     name:string ->
+    ?observability:Durable_object_application_observability.t ->
     updated_at:string ->
-    scheduling_policy:case ->
+    ?version:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** The public Containers API returns an application. *)
+module Containers_application_response : sig
+  type t =
+    | Default of Scheduled_application.t  (** [scheduling_policy = "default"] *)
+    | Durable_object of Durable_object_application.t
+        (** [scheduling_policy = "durable_object"] *)
+    | Other of Jsont.json
+        (** An object whose [scheduling_policy] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val account_id : t -> string
+  (** The member [account_id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+A unique identifier for the user's account. *)
+
+  val active_rollout_id : t -> string option
+  (** The member [active_rollout_id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+An identifier for a specific rollout within an application. *)
+
+  val created_at : t -> string
+  (** The member [created_at], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+UTC timestamp string in ISO 8601 format.
+
+Example: [2021-04-01T12:32:41.488Z]. *)
+
+  val id : t -> string
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+An Application ID represents an identifier of an application. *)
+
+  val name : t -> string
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The application name. *)
+
+  val updated_at : t -> string
+  (** The member [updated_at], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+UTC timestamp string in ISO 8601 format.
+
+Example: [2021-04-01T12:32:41.488Z]. *)
 end
 
 (** Durable object configuration using script and class names. *)
@@ -698,10 +750,15 @@ module Containers_create_scheduled_application_request : sig
     instances : int;  (** The initial number of deployments to create. *)
     max_instances : int;
         (** Sets the maximum number of instances that the application can run. *)
+    name : string;  (** The name for this application. *)
     observability : Application_observability.t option;
         (** Top-level observability settings for the application. This field is mutually exclusive with configuration.observability. *)
     rollout_active_grace_period : int option;
         (** Grace period for active instances to stay alive before becoming eligible for shutdown signal due to a rollout, in seconds. Defaults to 0. *)
+    scheduling_policy : string;
+        (** Selects a scheduler-backed application. Use [default] when the Containers scheduler should maintain the requested number of instances and manage deployment configuration, placement, scaling, versions, and rollouts.
+
+Always ["default"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -713,6 +770,7 @@ module Containers_create_scheduled_application_request : sig
     ?durable_objects:Durable_objects_configuration.t ->
     instances:int ->
     max_instances:int ->
+    name:string ->
     ?observability:Application_observability.t ->
     ?rollout_active_grace_period:int ->
     unit ->
@@ -729,8 +787,13 @@ module Containers_create_durable_object_application_request : sig
         (** The jurisdiction of a Durable Object-managed application's primary control-plane object. Set this when creating the application; it cannot be changed afterwards. Other placement constraints are not supported by this scheduling policy. *)
     durable_objects : Durable_objects_configuration.t;
         (** The customer-owned Durable Object namespace that owns this application and its instances. *)
+    name : string;  (** The name for this application. *)
     observability : Durable_object_application_observability.t option;
         (** Application-wide logging settings for a Durable Object-managed application. The application publishes these settings to its runtime metadata. Updating them does not create a deployment or rollout. *)
+    scheduling_policy : string;
+        (** Selects a Durable Object-managed application. Each Durable Object creates and manages the lifecycle of its container instance. Configure application-wide observability settings here. Deployment configuration, scaling, placement constraints, versions, and rollouts do not apply.
+
+Always ["durable_object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -740,6 +803,7 @@ module Containers_create_durable_object_application_request : sig
     ?configuration:Durable_object_application_configuration.t ->
     ?constraints:Durable_object_application_constraints.t ->
     durable_objects:Durable_objects_configuration.t ->
+    name:string ->
     ?observability:Durable_object_application_observability.t ->
     unit ->
     t
@@ -748,24 +812,22 @@ end
 
 (** Create a Containers application. Set [scheduling_policy] to [default] for a scheduler-backed application with deployment configuration, instance counts, constraints, versions, and rollouts. Set it to [durable_object] for a Durable Object-managed application where each Durable Object creates and manages the lifecycle of its container instance. For [durable_object] requests, supply [name], [scheduling_policy], and [durable_objects], with optional [configuration] and top-level [observability] settings. *)
 module Containers_create_application_request : sig
-  type case =
+  type t =
     | Default of Containers_create_scheduled_application_request.t
+        (** [scheduling_policy = "default"] *)
     | Durable_object of Containers_create_durable_object_application_request.t
+        (** [scheduling_policy = "durable_object"] *)
     | Other of Jsont.json
-        (** A [scheduling_policy] that was not known when these bindings were generated: the
-            object's members other than the common ones, [scheduling_policy] included. *)
-
-  type t = {
-    name : string;  (** The name for this application. *)
-    scheduling_policy : case;
-        (** The member [scheduling_policy] selects the case. *)
-  }
+        (** An object whose [scheduling_policy] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> scheduling_policy:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
+  val name : t -> string
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The name for this application. *)
 end
 
 (** Application configuration fields you can change without creating a rollout. *)

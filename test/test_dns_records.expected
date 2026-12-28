@@ -15,7 +15,7 @@
 == export returns text
   Text
 == encode an unknown-type record (Other)
-  {"type":"","name":"x.example.com","content":"z"}
+  {"name":"x.example.com","content":"z"}
 == lenient decoding: required string null, required bool absent, empty date-time
   name="" proxied=false comment=None created_on=2014-01-01T05:20:00.12345Z modified_on=None
 == unknown record type: decode, then encode back

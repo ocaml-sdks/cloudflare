@@ -211,7 +211,6 @@ module Json_compression : sig
   (** JSON codec. *)
 end
 
-(** Json *)
 module Sink_json_format : sig
   type t = {
     decimal_encoding : Decimal_encoding.t option;
@@ -219,6 +218,7 @@ module Sink_json_format : sig
     unstructured : bool option;
     compression : Json_compression.t option;
         (** Specifies the compression applied to JSON sink output. *)
+    type_ : string;  (** Always ["json"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -254,12 +254,12 @@ module Parquet_compression : sig
   (** JSON codec. *)
 end
 
-(** Parquet *)
 module Sink_parquet_format : sig
   type t = {
     compression : Parquet_compression.t option;
     row_group_bytes : int64 option option;
         (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with row_group_bytes = Some None }]. *)
+    type_ : string;  (** Always ["parquet"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -272,23 +272,18 @@ end
 
 (** Defines the output data format of a sink. *)
 module Sink_format : sig
-  type case =
-    | Json of Sink_json_format.t
-    | Parquet of Sink_parquet_format.t
+  type t =
+    | Json of Sink_json_format.t  (** [type = "json"] *)
+    | Parquet of Sink_parquet_format.t  (** [type = "parquet"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [unit] member of {!Source_field_Timestamp.t}. *)
+(** Type of the [unit] member of {!Source_field_timestamp.t}. *)
 module Timestamp_unit : sig
   type t =
     | Second
@@ -308,7 +303,7 @@ module Timestamp_unit : sig
 end
 
 (** Timestamp *)
-module Source_field_Timestamp : sig
+module Source_field_timestamp : sig
   type t = { unit : Timestamp_unit.t option }
 
   val jsont : t Jsont.t
@@ -319,7 +314,7 @@ module Source_field_Timestamp : sig
 end
 
 (** Struct *)
-module rec Source_field_Struct : sig
+module rec Source_field_struct : sig
   type t = { fields : Source_field.t list }
 
   val jsont : t Jsont.t
@@ -330,7 +325,7 @@ module rec Source_field_Struct : sig
 end
 
 (** List *)
-and Source_field_List : sig
+and Source_field_list : sig
   type t = { items : Source_field.t }
 
   val jsont : t Jsont.t
@@ -340,7 +335,7 @@ and Source_field_List : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [fields] member of {!Source_field_Struct.t}. *)
+(** Type of the [fields] member of {!Source_field_struct.t}. *)
 and Source_field : sig
   type case =
     | Int32
@@ -350,10 +345,10 @@ and Source_field : sig
     | Bool
     | String
     | Binary
-    | Timestamp of Source_field_Timestamp.t
+    | Timestamp of Source_field_timestamp.t
     | Json
-    | Struct of Source_field_Struct.t
-    | List of Source_field_List.t
+    | Struct of Source_field_struct.t
+    | List of Source_field_list.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)

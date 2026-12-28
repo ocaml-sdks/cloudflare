@@ -26,7 +26,7 @@ let () =
       let others =
         List.filter
           (fun (i : S.List_result_item.t) ->
-            match i.id with Other _ -> true | _ -> false)
+            match i with Other _ -> true | _ -> false)
           items
       in
       Printf.printf
@@ -34,7 +34,7 @@ let () =
         (List.length items) (List.length others);
       List.iter
         (fun (i : S.List_result_item.t) ->
-          match i.id with
+          match i with
           | Other j ->
               (* Other keeps the unknown object whole, its "id" included. *)
               let id =

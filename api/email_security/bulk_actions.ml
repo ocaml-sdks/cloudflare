@@ -81,7 +81,7 @@ module Disposition_label = struct
            Jsont.string))
 end
 
-module Bulk_job_action_params_MOVE = struct
+module Bulk_job_action_params_move = struct
   type t = {
     destination : Mailbox_destination.t;
     expected_disposition : Disposition_label.t option;
@@ -90,7 +90,7 @@ module Bulk_job_action_params_MOVE = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Bulk_job_action_params_MOVE"
+        (Jsont.Object.map ~kind:"Bulk_job_action_params_move"
            (fun destination expected_disposition ->
              { destination; expected_disposition })
         |> Jsont.Object.mem "destination" Mailbox_destination.jsont
@@ -106,61 +106,31 @@ module Bulk_job_action_params_MOVE = struct
 end
 
 module Bulk_job_action_params = struct
-  type case =
-    | MOVE of Bulk_job_action_params_MOVE.t
+  type t =
+    | MOVE of Bulk_job_action_params_move.t
     | RELEASE
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "MOVE"; "RELEASE" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_MOVE =
-           Jsont.Object.Case.map (Stdlib.Option.Some "MOVE")
-             (object_codec Bulk_job_action_params_MOVE.jsont) ~dec:(fun x ->
-               MOVE x)
-         in
-         let case_RELEASE =
-           Jsont.Object.Case.map (Stdlib.Option.Some "RELEASE")
-             (Jsont.Object.map ~kind:"RELEASE" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> RELEASE)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Bulk_job_action_params" (fun type_ ->
-             { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | MOVE x -> Jsont.Object.Case.value case_MOVE x
-                | RELEASE -> Jsont.Object.Case.value case_RELEASE ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_MOVE; make case_RELEASE; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Bulk_job_action_params"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "MOVE" ->
+                 MOVE
+                   (Cloudflare_runtime.Tagged.case
+                      Bulk_job_action_params_move.jsont j)
+             | Stdlib.Option.Some "RELEASE" -> RELEASE
+             | _ -> Other j)
+           ~enc:(function
+             | MOVE x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "MOVE"
+                   Bulk_job_action_params_move.jsont x
+             | RELEASE ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"type" "RELEASE"
+             | Other j -> j)))
 end
 
 module List_action_type = struct

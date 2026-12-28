@@ -4,9 +4,12 @@
 
 (** {1 Types} *)
 
-(** An IP address configuration. *)
 module Schemas_ip_configuration : sig
   type t = {
+    target : string option;
+        (** The configuration target. You must set the target to [ip] when specifying an IP address in the Zone Lockdown rule.
+
+Example: [ip]. *)
     value : string option;
         (** The IP address to match. This address will be compared to the IP address of incoming requests.
 
@@ -16,13 +19,16 @@ Example: [198.51.100.4]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?target:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** An IP address range configuration. *)
 module Schemas_cidr_configuration : sig
   type t = {
+    target : string option;
+        (** The configuration target. You must set the target to [ip_range] when specifying an IP address range in the Zone Lockdown rule.
+
+Example: [ip_range]. *)
     value : string option;
         (** The IP address range to match. You can only use prefix lengths [/16] and [/24].
 
@@ -32,26 +38,21 @@ Example: [198.51.100.4/16]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?target:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [configurations] member of {!Zonelockdown.t}. *)
 module Configurations_item : sig
-  type case =
-    | Ip of Schemas_ip_configuration.t
-    | Ip_range of Schemas_cidr_configuration.t
+  type t =
+    | Ip of Schemas_ip_configuration.t  (** [target = "ip"] *)
+    | Ip_range of Schemas_cidr_configuration.t  (** [target = "ip_range"] *)
     | Other of Jsont.json
-        (** A [target] that was not known when these bindings were generated: the
-            object's members other than the common ones, [target] included. *)
-
-  type t = { target : case  (** The member [target] selects the case. *) }
+        (** An object whose [target] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : target:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** An item of the response of {!val-list}. *)

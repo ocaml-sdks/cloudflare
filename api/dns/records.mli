@@ -57,7 +57,7 @@ Example: [true]. *)
 end
 
 (** A Record *)
-module A_record : sig
+module A_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -83,7 +83,7 @@ Example: [true]. *)
 end
 
 (** AAAA Record *)
-module Aaaa_record : sig
+module Aaaa_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -134,7 +134,7 @@ Example: [true]. *)
 end
 
 (** CNAME Record *)
-module Cname_record : sig
+module Cname_record_members : sig
   type t = {
     settings : Cname_record_settings.t option;
     content : string option;
@@ -149,7 +149,7 @@ module Cname_record : sig
 end
 
 (** MX Record *)
-module Mx_record : sig
+module Mx_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -171,7 +171,7 @@ Example: [10]. *)
 end
 
 (** NS Record *)
-module Ns_record : sig
+module Ns_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -188,7 +188,7 @@ Example: [ns1.example.com]. *)
 end
 
 (** OPENPGPKEY Record *)
-module Openpgpkey_record : sig
+module Openpgpkey_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -203,7 +203,7 @@ module Openpgpkey_record : sig
 end
 
 (** PTR Record *)
-module Ptr_record : sig
+module Ptr_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -220,7 +220,7 @@ Example: [example.com]. *)
 end
 
 (** TXT Record *)
-module Txt_record : sig
+module Txt_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -260,7 +260,7 @@ Example: [issue]. *)
 end
 
 (** CAA Record *)
-module Caa_record : sig
+module Caa_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -309,7 +309,7 @@ Example: [9]. *)
 end
 
 (** CERT Record *)
-module Cert_record : sig
+module Cert_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -358,7 +358,7 @@ Example: [3]. *)
 end
 
 (** DNSKEY Record *)
-module Dnskey_record : sig
+module Dnskey_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -407,7 +407,7 @@ Example: [1]. *)
 end
 
 (** DS Record *)
-module Ds_record : sig
+module Ds_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -450,7 +450,7 @@ Example: [alpn="h3,h2" ipv4hint="127.0.0.1" ipv6hint="::1"]. *)
 end
 
 (** HTTPS Record *)
-module Https_record : sig
+module Https_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -572,7 +572,7 @@ Example: [100]. *)
 end
 
 (** LOC Record *)
-module Loc_record : sig
+module Loc_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -625,7 +625,7 @@ Example: [10]. *)
 end
 
 (** NAPTR Record *)
-module Naptr_record : sig
+module Naptr_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -674,7 +674,7 @@ Example: [3]. *)
 end
 
 (** SMIMEA Record *)
-module Smimea_record : sig
+module Smimea_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -726,7 +726,7 @@ Example: [5]. *)
 end
 
 (** SRV Record *)
-module Srv_record : sig
+module Srv_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -769,7 +769,7 @@ Example: [1]. *)
 end
 
 (** SSHFP Record *)
-module Sshfp_record : sig
+module Sshfp_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -812,7 +812,7 @@ Example: [alpn="h3,h2" ipv4hint="127.0.0.1" ipv6hint="::1"]. *)
 end
 
 (** SVCB Record *)
-module Svcb_record : sig
+module Svcb_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -861,7 +861,7 @@ Example: [0]. *)
 end
 
 (** TLSA Record *)
-module Tlsa_record : sig
+module Tlsa_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -901,7 +901,7 @@ Example: [20]. *)
 end
 
 (** URI Record *)
-module Uri_record : sig
+module Uri_record_members : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
@@ -929,27 +929,27 @@ end
 (** An item of the response of {!val-list}. *)
 module Dns_record_response : sig
   type case =
-    | A of A_record.t
-    | AAAA of Aaaa_record.t
-    | CNAME of Cname_record.t
-    | MX of Mx_record.t
-    | NS of Ns_record.t
-    | OPENPGPKEY of Openpgpkey_record.t
-    | PTR of Ptr_record.t
-    | TXT of Txt_record.t
-    | CAA of Caa_record.t
-    | CERT of Cert_record.t
-    | DNSKEY of Dnskey_record.t
-    | DS of Ds_record.t
-    | HTTPS of Https_record.t
-    | LOC of Loc_record.t
-    | NAPTR of Naptr_record.t
-    | SMIMEA of Smimea_record.t
-    | SRV of Srv_record.t
-    | SSHFP of Sshfp_record.t
-    | SVCB of Svcb_record.t
-    | TLSA of Tlsa_record.t
-    | URI of Uri_record.t
+    | A of A_record_members.t
+    | AAAA of Aaaa_record_members.t
+    | CNAME of Cname_record_members.t
+    | MX of Mx_record_members.t
+    | NS of Ns_record_members.t
+    | OPENPGPKEY of Openpgpkey_record_members.t
+    | PTR of Ptr_record_members.t
+    | TXT of Txt_record_members.t
+    | CAA of Caa_record_members.t
+    | CERT of Cert_record_members.t
+    | DNSKEY of Dnskey_record_members.t
+    | DS of Ds_record_members.t
+    | HTTPS of Https_record_members.t
+    | LOC of Loc_record_members.t
+    | NAPTR of Naptr_record_members.t
+    | SMIMEA of Smimea_record_members.t
+    | SRV of Srv_record_members.t
+    | SSHFP of Sshfp_record_members.t
+    | SVCB of Svcb_record_members.t
+    | TLSA of Tlsa_record_members.t
+    | URI of Uri_record_members.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)
@@ -1139,34 +1139,7 @@ module Direction : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-create}. *)
-module Dns_record_post : sig
-  type case =
-    | A of A_record.t
-    | AAAA of Aaaa_record.t
-    | CNAME of Cname_record.t
-    | MX of Mx_record.t
-    | NS of Ns_record.t
-    | OPENPGPKEY of Openpgpkey_record.t
-    | PTR of Ptr_record.t
-    | TXT of Txt_record.t
-    | CAA of Caa_record.t
-    | CERT of Cert_record.t
-    | DNSKEY of Dnskey_record.t
-    | DS of Ds_record.t
-    | HTTPS of Https_record.t
-    | LOC of Loc_record.t
-    | NAPTR of Naptr_record.t
-    | SMIMEA of Smimea_record.t
-    | SRV of Srv_record.t
-    | SSHFP of Sshfp_record.t
-    | SVCB of Svcb_record.t
-    | TLSA of Tlsa_record.t
-    | URI of Uri_record.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
+module A_record : sig
   type t = {
     comment : string option option;
         (** Comments or notes about the DNS record. This field has no effect on DNS responses.
@@ -1182,13 +1155,24 @@ Example: [example.com]. *)
         (** Whether the record is receiving the performance and security benefits of Cloudflare.
 
 Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
     tags : string list option;
         (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
     ttl : float option;
         (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
 
 Example: [3600]. *)
-    type_ : case;  (** The member [type] selects the case. *)
+    content : string option;
+        (** A valid IPv4 address.
+
+Example: [198.51.100.4]. *)
+    private_routing : bool option;
+        (** Enables private network routing to the origin.
+
+Example: [true]. *)
+    type_ : string option;  (** Record type.
+
+Example: [A]. *)
   }
 
   val jsont : t Jsont.t
@@ -1198,12 +1182,1077 @@ Example: [3600]. *)
     ?comment:string ->
     ?name:string ->
     ?proxied:bool ->
+    ?settings:Settings.t ->
     ?tags:string list ->
     ?ttl:float ->
-    type_:case ->
+    ?content:string ->
+    ?private_routing:bool ->
+    ?type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+module Aaaa_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** A valid IPv6 address.
+
+Example: [2400:cb00:2049::1]. *)
+    private_routing : bool option;
+        (** Enables private network routing to the origin.
+
+Example: [true]. *)
+    type_ : string option;  (** Record type.
+
+Example: [AAAA]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?private_routing:bool ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Cname_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Cname_record_settings.t option;
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** A valid hostname. Must not match the record's name. *)
+    type_ : string option;  (** Record type.
+
+Example: [CNAME]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Cname_record_settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Mx_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** A valid mail server hostname.
+
+Example: [mx.example.com]. *)
+    priority : float option;
+        (** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map.
+
+Example: [10]. *)
+    type_ : string option;  (** Record type.
+
+Example: [MX]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?priority:float ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Ns_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** A valid name server host name.
+
+Example: [ns1.example.com]. *)
+    type_ : string option;  (** Record type.
+
+Example: [NS]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Openpgpkey_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) *)
+    type_ : string option;  (** Record type.
+
+Example: [OPENPGPKEY]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Ptr_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Domain name pointing to the address.
+
+Example: [example.com]. *)
+    type_ : string option;  (** Record type.
+
+Example: [PTR]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Txt_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Text content for the record. The content must consist of quoted "character strings" (RFC 1035), each with a length of up to 255 bytes. Strings exceeding this allowed maximum length are automatically split.
+
+Learn more at {{:https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/} https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/}.
+
+Example: ["v=spf1 include:example.com -all"]. *)
+    type_ : string option;  (** Record type.
+
+Example: [TXT]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Caa_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted CAA content. See 'data' to set CAA properties. *)
+    data : Caa_record_data.t option;  (** Components of a CAA record. *)
+    type_ : string option;  (** Record type.
+
+Example: [CAA]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Caa_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Cert_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted CERT content. See 'data' to set CERT properties. *)
+    data : Cert_record_data.t option;  (** Components of a CERT record. *)
+    type_ : string option;  (** Record type.
+
+Example: [CERT]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Cert_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Dnskey_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted DNSKEY content. See 'data' to set DNSKEY properties. *)
+    data : Dnskey_record_data.t option;  (** Components of a DNSKEY record. *)
+    type_ : string option;  (** Record type.
+
+Example: [DNSKEY]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Dnskey_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Ds_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted DS content. See 'data' to set DS properties. *)
+    data : Ds_record_data.t option;  (** Components of a DS record. *)
+    type_ : string option;  (** Record type.
+
+Example: [DS]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Ds_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Https_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted HTTPS content. See 'data' to set HTTPS properties. *)
+    data : Https_record_data.t option;  (** Components of a HTTPS record. *)
+    type_ : string option;  (** Record type.
+
+Example: [HTTPS]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Https_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Loc_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted LOC content. See 'data' to set LOC properties.
+
+Example: [IN LOC 37 46 46 N 122 23 35 W 0m 100m 0m 0m]. *)
+    data : Loc_record_data.t option;  (** Components of a LOC record. *)
+    type_ : string option;  (** Record type.
+
+Example: [LOC]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Loc_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Naptr_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted NAPTR content. See 'data' to set NAPTR properties. *)
+    data : Naptr_record_data.t option;  (** Components of a NAPTR record. *)
+    type_ : string option;  (** Record type.
+
+Example: [NAPTR]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Naptr_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Smimea_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted SMIMEA content. See 'data' to set SMIMEA properties. *)
+    data : Smimea_record_data.t option;  (** Components of a SMIMEA record. *)
+    type_ : string option;  (** Record type.
+
+Example: [SMIMEA]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Smimea_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Srv_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Priority, weight, port, and SRV target. See 'data' for setting the individual component values.
+
+Example: [10 IN SRV 5 8806 example.com.]. *)
+    data : Srv_record_data.t option;  (** Components of a SRV record. *)
+    type_ : string option;  (** Record type.
+
+Example: [SRV]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Srv_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Sshfp_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted SSHFP content. See 'data' to set SSHFP properties. *)
+    data : Sshfp_record_data.t option;  (** Components of a SSHFP record. *)
+    type_ : string option;  (** Record type.
+
+Example: [SSHFP]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Sshfp_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Svcb_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted SVCB content. See 'data' to set SVCB properties. *)
+    data : Svcb_record_data.t option;  (** Components of a SVCB record. *)
+    type_ : string option;  (** Record type.
+
+Example: [SVCB]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Svcb_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Tlsa_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted TLSA content. See 'data' to set TLSA properties. *)
+    data : Tlsa_record_data.t option;  (** Components of a TLSA record. *)
+    type_ : string option;  (** Record type.
+
+Example: [TLSA]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Tlsa_record_data.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Uri_record : sig
+  type t = {
+    comment : string option option;
+        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
+    name : string option;
+        (** Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+    proxied : bool option;
+        (** Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+    settings : Settings.t option;  (** Settings for the DNS record. *)
+    tags : string list option;
+        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
+    ttl : float option;
+        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
+    content : string option;
+        (** Formatted URI content. See 'data' to set URI properties. *)
+    data : Uri_record_data.t option;  (** Components of a URI record. *)
+    priority : float option;
+        (** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map.
+
+Example: [10]. *)
+    type_ : string option;  (** Record type.
+
+Example: [URI]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?settings:Settings.t ->
+    ?tags:string list ->
+    ?ttl:float ->
+    ?content:string ->
+    ?data:Uri_record_data.t ->
+    ?priority:float ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-create}. *)
+module Dns_record_post : sig
+  type t =
+    | A of A_record.t  (** [type = "A"] *)
+    | AAAA of Aaaa_record.t  (** [type = "AAAA"] *)
+    | CNAME of Cname_record.t  (** [type = "CNAME"] *)
+    | MX of Mx_record.t  (** [type = "MX"] *)
+    | NS of Ns_record.t  (** [type = "NS"] *)
+    | OPENPGPKEY of Openpgpkey_record.t  (** [type = "OPENPGPKEY"] *)
+    | PTR of Ptr_record.t  (** [type = "PTR"] *)
+    | TXT of Txt_record.t  (** [type = "TXT"] *)
+    | CAA of Caa_record.t  (** [type = "CAA"] *)
+    | CERT of Cert_record.t  (** [type = "CERT"] *)
+    | DNSKEY of Dnskey_record.t  (** [type = "DNSKEY"] *)
+    | DS of Ds_record.t  (** [type = "DS"] *)
+    | HTTPS of Https_record.t  (** [type = "HTTPS"] *)
+    | LOC of Loc_record.t  (** [type = "LOC"] *)
+    | NAPTR of Naptr_record.t  (** [type = "NAPTR"] *)
+    | SMIMEA of Smimea_record.t  (** [type = "SMIMEA"] *)
+    | SRV of Srv_record.t  (** [type = "SRV"] *)
+    | SSHFP of Sshfp_record.t  (** [type = "SSHFP"] *)
+    | SVCB of Svcb_record.t  (** [type = "SVCB"] *)
+    | TLSA of Tlsa_record.t  (** [type = "TLSA"] *)
+    | URI of Uri_record.t  (** [type = "URI"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val comment : t -> string option option
+  (** The member [comment], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record]. *)
+
+  val name : t -> string option
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+
+  val proxied : t -> bool option
+  (** The member [proxied], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+
+  val tags : t -> string list option
+  (** The member [tags], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Custom tags for the DNS record. This field has no effect on DNS responses. *)
+
+  val ttl : t -> float option
+  (** The member [ttl], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
 end
 
 (** Type of the [deletes] member of {!Dns_request_batch_object.t}. *)
@@ -1225,27 +2274,27 @@ end
 (** Type of the [patches] member of {!Dns_request_batch_object.t}. *)
 module Dns_record_batch_patch : sig
   type case =
-    | A of A_record.t
-    | AAAA of Aaaa_record.t
-    | CNAME of Cname_record.t
-    | MX of Mx_record.t
-    | NS of Ns_record.t
-    | OPENPGPKEY of Openpgpkey_record.t
-    | PTR of Ptr_record.t
-    | TXT of Txt_record.t
-    | CAA of Caa_record.t
-    | CERT of Cert_record.t
-    | DNSKEY of Dnskey_record.t
-    | DS of Ds_record.t
-    | HTTPS of Https_record.t
-    | LOC of Loc_record.t
-    | NAPTR of Naptr_record.t
-    | SMIMEA of Smimea_record.t
-    | SRV of Srv_record.t
-    | SSHFP of Sshfp_record.t
-    | SVCB of Svcb_record.t
-    | TLSA of Tlsa_record.t
-    | URI of Uri_record.t
+    | A of A_record_members.t
+    | AAAA of Aaaa_record_members.t
+    | CNAME of Cname_record_members.t
+    | MX of Mx_record_members.t
+    | NS of Ns_record_members.t
+    | OPENPGPKEY of Openpgpkey_record_members.t
+    | PTR of Ptr_record_members.t
+    | TXT of Txt_record_members.t
+    | CAA of Caa_record_members.t
+    | CERT of Cert_record_members.t
+    | DNSKEY of Dnskey_record_members.t
+    | DS of Ds_record_members.t
+    | HTTPS of Https_record_members.t
+    | LOC of Loc_record_members.t
+    | NAPTR of Naptr_record_members.t
+    | SMIMEA of Smimea_record_members.t
+    | SRV of Srv_record_members.t
+    | SSHFP of Sshfp_record_members.t
+    | SVCB of Svcb_record_members.t
+    | TLSA of Tlsa_record_members.t
+    | URI of Uri_record_members.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)
@@ -1296,95 +2345,93 @@ end
 
 (** Type of the [posts] member of {!Dns_request_batch_object.t}. *)
 module Dns_record_batch_post : sig
-  type case =
-    | A of A_record.t
-    | AAAA of Aaaa_record.t
-    | CNAME of Cname_record.t
-    | MX of Mx_record.t
-    | NS of Ns_record.t
-    | OPENPGPKEY of Openpgpkey_record.t
-    | PTR of Ptr_record.t
-    | TXT of Txt_record.t
-    | CAA of Caa_record.t
-    | CERT of Cert_record.t
-    | DNSKEY of Dnskey_record.t
-    | DS of Ds_record.t
-    | HTTPS of Https_record.t
-    | LOC of Loc_record.t
-    | NAPTR of Naptr_record.t
-    | SMIMEA of Smimea_record.t
-    | SRV of Srv_record.t
-    | SSHFP of Sshfp_record.t
-    | SVCB of Svcb_record.t
-    | TLSA of Tlsa_record.t
-    | URI of Uri_record.t
+  type t =
+    | A of A_record.t  (** [type = "A"] *)
+    | AAAA of Aaaa_record.t  (** [type = "AAAA"] *)
+    | CNAME of Cname_record.t  (** [type = "CNAME"] *)
+    | MX of Mx_record.t  (** [type = "MX"] *)
+    | NS of Ns_record.t  (** [type = "NS"] *)
+    | OPENPGPKEY of Openpgpkey_record.t  (** [type = "OPENPGPKEY"] *)
+    | PTR of Ptr_record.t  (** [type = "PTR"] *)
+    | TXT of Txt_record.t  (** [type = "TXT"] *)
+    | CAA of Caa_record.t  (** [type = "CAA"] *)
+    | CERT of Cert_record.t  (** [type = "CERT"] *)
+    | DNSKEY of Dnskey_record.t  (** [type = "DNSKEY"] *)
+    | DS of Ds_record.t  (** [type = "DS"] *)
+    | HTTPS of Https_record.t  (** [type = "HTTPS"] *)
+    | LOC of Loc_record.t  (** [type = "LOC"] *)
+    | NAPTR of Naptr_record.t  (** [type = "NAPTR"] *)
+    | SMIMEA of Smimea_record.t  (** [type = "SMIMEA"] *)
+    | SRV of Srv_record.t  (** [type = "SRV"] *)
+    | SSHFP of Sshfp_record.t  (** [type = "SSHFP"] *)
+    | SVCB of Svcb_record.t  (** [type = "SVCB"] *)
+    | TLSA of Tlsa_record.t  (** [type = "TLSA"] *)
+    | URI of Uri_record.t  (** [type = "URI"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
-    comment : string option option;
-        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
-
-Example: [Domain verification record].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
-    name : string option;
-        (** Complete DNS record name, including the zone name, in Punycode.
-
-Example: [example.com]. *)
-    proxied : bool option;
-        (** Whether the record is receiving the performance and security benefits of Cloudflare.
-
-Example: [true]. *)
-    tags : string list option;
-        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
-    ttl : float option;
-        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
-
-Example: [3600]. *)
-    type_ : case;  (** The member [type] selects the case. *)
-  }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?comment:string ->
-    ?name:string ->
-    ?proxied:bool ->
-    ?tags:string list ->
-    ?ttl:float ->
-    type_:case ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
+  val comment : t -> string option option
+  (** The member [comment], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record]. *)
+
+  val name : t -> string option
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+
+  val proxied : t -> bool option
+  (** The member [proxied], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+
+  val tags : t -> string list option
+  (** The member [tags], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Custom tags for the DNS record. This field has no effect on DNS responses. *)
+
+  val ttl : t -> float option
+  (** The member [ttl], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
 end
 
 (** Type of the [puts] member of {!Dns_request_batch_object.t}. *)
 module Dns_record_batch_put : sig
   type case =
-    | A of A_record.t
-    | AAAA of Aaaa_record.t
-    | CNAME of Cname_record.t
-    | MX of Mx_record.t
-    | NS of Ns_record.t
-    | OPENPGPKEY of Openpgpkey_record.t
-    | PTR of Ptr_record.t
-    | TXT of Txt_record.t
-    | CAA of Caa_record.t
-    | CERT of Cert_record.t
-    | DNSKEY of Dnskey_record.t
-    | DS of Ds_record.t
-    | HTTPS of Https_record.t
-    | LOC of Loc_record.t
-    | NAPTR of Naptr_record.t
-    | SMIMEA of Smimea_record.t
-    | SRV of Srv_record.t
-    | SSHFP of Sshfp_record.t
-    | SVCB of Svcb_record.t
-    | TLSA of Tlsa_record.t
-    | URI of Uri_record.t
+    | A of A_record_members.t
+    | AAAA of Aaaa_record_members.t
+    | CNAME of Cname_record_members.t
+    | MX of Mx_record_members.t
+    | NS of Ns_record_members.t
+    | OPENPGPKEY of Openpgpkey_record_members.t
+    | PTR of Ptr_record_members.t
+    | TXT of Txt_record_members.t
+    | CAA of Caa_record_members.t
+    | CERT of Cert_record_members.t
+    | DNSKEY of Dnskey_record_members.t
+    | DS of Ds_record_members.t
+    | HTTPS of Https_record_members.t
+    | LOC of Loc_record_members.t
+    | NAPTR of Naptr_record_members.t
+    | SMIMEA of Smimea_record_members.t
+    | SRV of Srv_record_members.t
+    | SSHFP of Sshfp_record_members.t
+    | SVCB of Svcb_record_members.t
+    | TLSA of Tlsa_record_members.t
+    | URI of Uri_record_members.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)
@@ -1502,69 +2549,67 @@ module Scan_result = Import_result
 
 (** Type of the [accepts] member of {!Dns_request_review_scan_object.t}. *)
 module Dns_record_scan_batch_accept : sig
-  type case =
-    | A of A_record.t
-    | AAAA of Aaaa_record.t
-    | CNAME of Cname_record.t
-    | MX of Mx_record.t
-    | NS of Ns_record.t
-    | OPENPGPKEY of Openpgpkey_record.t
-    | PTR of Ptr_record.t
-    | TXT of Txt_record.t
-    | CAA of Caa_record.t
-    | CERT of Cert_record.t
-    | DNSKEY of Dnskey_record.t
-    | DS of Ds_record.t
-    | HTTPS of Https_record.t
-    | LOC of Loc_record.t
-    | NAPTR of Naptr_record.t
-    | SMIMEA of Smimea_record.t
-    | SRV of Srv_record.t
-    | SSHFP of Sshfp_record.t
-    | SVCB of Svcb_record.t
-    | TLSA of Tlsa_record.t
-    | URI of Uri_record.t
+  type t =
+    | A of A_record.t  (** [type = "A"] *)
+    | AAAA of Aaaa_record.t  (** [type = "AAAA"] *)
+    | CNAME of Cname_record.t  (** [type = "CNAME"] *)
+    | MX of Mx_record.t  (** [type = "MX"] *)
+    | NS of Ns_record.t  (** [type = "NS"] *)
+    | OPENPGPKEY of Openpgpkey_record.t  (** [type = "OPENPGPKEY"] *)
+    | PTR of Ptr_record.t  (** [type = "PTR"] *)
+    | TXT of Txt_record.t  (** [type = "TXT"] *)
+    | CAA of Caa_record.t  (** [type = "CAA"] *)
+    | CERT of Cert_record.t  (** [type = "CERT"] *)
+    | DNSKEY of Dnskey_record.t  (** [type = "DNSKEY"] *)
+    | DS of Ds_record.t  (** [type = "DS"] *)
+    | HTTPS of Https_record.t  (** [type = "HTTPS"] *)
+    | LOC of Loc_record.t  (** [type = "LOC"] *)
+    | NAPTR of Naptr_record.t  (** [type = "NAPTR"] *)
+    | SMIMEA of Smimea_record.t  (** [type = "SMIMEA"] *)
+    | SRV of Srv_record.t  (** [type = "SRV"] *)
+    | SSHFP of Sshfp_record.t  (** [type = "SSHFP"] *)
+    | SVCB of Svcb_record.t  (** [type = "SVCB"] *)
+    | TLSA of Tlsa_record.t  (** [type = "TLSA"] *)
+    | URI of Uri_record.t  (** [type = "URI"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
-    comment : string option option;
-        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
-
-Example: [Domain verification record].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
-    name : string option;
-        (** Complete DNS record name, including the zone name, in Punycode.
-
-Example: [example.com]. *)
-    proxied : bool option;
-        (** Whether the record is receiving the performance and security benefits of Cloudflare.
-
-Example: [true]. *)
-    tags : string list option;
-        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
-    ttl : float option;
-        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
-
-Example: [3600]. *)
-    type_ : case;  (** The member [type] selects the case. *)
-  }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?comment:string ->
-    ?name:string ->
-    ?proxied:bool ->
-    ?tags:string list ->
-    ?ttl:float ->
-    type_:case ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
+  val comment : t -> string option option
+  (** The member [comment], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record]. *)
+
+  val name : t -> string option
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+
+  val proxied : t -> bool option
+  (** The member [proxied], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+
+  val tags : t -> string list option
+  (** The member [tags], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Custom tags for the DNS record. This field has no effect on DNS responses. *)
+
+  val ttl : t -> float option
+  (** The member [ttl], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
 end
 
 (** Type of the [rejects] member of {!Dns_request_review_scan_object.t}. *)
@@ -1618,69 +2663,67 @@ end
 
 (** Request body of {!val-edit}. *)
 module Dns_record_patch : sig
-  type case =
-    | A of A_record.t
-    | AAAA of Aaaa_record.t
-    | CNAME of Cname_record.t
-    | MX of Mx_record.t
-    | NS of Ns_record.t
-    | OPENPGPKEY of Openpgpkey_record.t
-    | PTR of Ptr_record.t
-    | TXT of Txt_record.t
-    | CAA of Caa_record.t
-    | CERT of Cert_record.t
-    | DNSKEY of Dnskey_record.t
-    | DS of Ds_record.t
-    | HTTPS of Https_record.t
-    | LOC of Loc_record.t
-    | NAPTR of Naptr_record.t
-    | SMIMEA of Smimea_record.t
-    | SRV of Srv_record.t
-    | SSHFP of Sshfp_record.t
-    | SVCB of Svcb_record.t
-    | TLSA of Tlsa_record.t
-    | URI of Uri_record.t
+  type t =
+    | A of A_record.t  (** [type = "A"] *)
+    | AAAA of Aaaa_record.t  (** [type = "AAAA"] *)
+    | CNAME of Cname_record.t  (** [type = "CNAME"] *)
+    | MX of Mx_record.t  (** [type = "MX"] *)
+    | NS of Ns_record.t  (** [type = "NS"] *)
+    | OPENPGPKEY of Openpgpkey_record.t  (** [type = "OPENPGPKEY"] *)
+    | PTR of Ptr_record.t  (** [type = "PTR"] *)
+    | TXT of Txt_record.t  (** [type = "TXT"] *)
+    | CAA of Caa_record.t  (** [type = "CAA"] *)
+    | CERT of Cert_record.t  (** [type = "CERT"] *)
+    | DNSKEY of Dnskey_record.t  (** [type = "DNSKEY"] *)
+    | DS of Ds_record.t  (** [type = "DS"] *)
+    | HTTPS of Https_record.t  (** [type = "HTTPS"] *)
+    | LOC of Loc_record.t  (** [type = "LOC"] *)
+    | NAPTR of Naptr_record.t  (** [type = "NAPTR"] *)
+    | SMIMEA of Smimea_record.t  (** [type = "SMIMEA"] *)
+    | SRV of Srv_record.t  (** [type = "SRV"] *)
+    | SSHFP of Sshfp_record.t  (** [type = "SSHFP"] *)
+    | SVCB of Svcb_record.t  (** [type = "SVCB"] *)
+    | TLSA of Tlsa_record.t  (** [type = "TLSA"] *)
+    | URI of Uri_record.t  (** [type = "URI"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
-    comment : string option option;
-        (** Comments or notes about the DNS record. This field has no effect on DNS responses.
-
-Example: [Domain verification record].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
-    name : string option;
-        (** Complete DNS record name, including the zone name, in Punycode.
-
-Example: [example.com]. *)
-    proxied : bool option;
-        (** Whether the record is receiving the performance and security benefits of Cloudflare.
-
-Example: [true]. *)
-    tags : string list option;
-        (** Custom tags for the DNS record. This field has no effect on DNS responses. *)
-    ttl : float option;
-        (** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
-
-Example: [3600]. *)
-    type_ : case;  (** The member [type] selects the case. *)
-  }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?comment:string ->
-    ?name:string ->
-    ?proxied:bool ->
-    ?tags:string list ->
-    ?ttl:float ->
-    type_:case ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
+  val comment : t -> string option option
+  (** The member [comment], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Comments or notes about the DNS record. This field has no effect on DNS responses.
+
+Example: [Domain verification record]. *)
+
+  val name : t -> string option
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Complete DNS record name, including the zone name, in Punycode.
+
+Example: [example.com]. *)
+
+  val proxied : t -> bool option
+  (** The member [proxied], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Whether the record is receiving the performance and security benefits of Cloudflare.
+
+Example: [true]. *)
+
+  val tags : t -> string list option
+  (** The member [tags], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Custom tags for the DNS record. This field has no effect on DNS responses. *)
+
+  val ttl : t -> float option
+  (** The member [ttl], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
+
+Example: [3600]. *)
 end
 
 (** Type of the [result] member of {!Delete_response.t}. *)

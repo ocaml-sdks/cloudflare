@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [filterCombination] member of {!Filter_node_Group.t}. *)
-module Filter_node_Group_filter_combination : sig
+(** Type of the [filterCombination] member of {!Filter_node_group.t}. *)
+module Filter_node_group_filter_combination : sig
   type t =
     | And
     | Or
@@ -103,6 +103,8 @@ module Filter_leaf : sig
   type t = {
     key : string;
         (** Filter field name. Use verified keys from previous query results or the keys endpoint. Common keys include $metadata.service, $metadata.origin, $metadata.trigger, $metadata.message, and $metadata.error. *)
+    kind : string option;
+        (** Discriminator for leaf filter nodes. Always 'filter' when present; may be omitted. *)
     operation : Filter_leaf_operation.t;
         (** Comparison operator. String operators: includes, not_includes, starts_with, ends_with, regex. Existence: exists, is_null. Set membership: in, not_in (comma-separated values). Numeric: eq, neq, gt, gte, lt, lte. *)
     type_ : Filter_leaf_type.t;
@@ -116,6 +118,7 @@ module Filter_leaf : sig
 
   val make :
     key:string ->
+    ?kind:string ->
     operation:Filter_leaf_operation.t ->
     type_:Filter_leaf_type.t ->
     ?value:Filter_leaf_value.t ->
@@ -124,10 +127,10 @@ module Filter_leaf : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [kind = "group"] in {!Filter_node.t}. *)
-module rec Filter_node_Group : sig
+(** The members of [kind = "group"] in {!Filter_node.t}. *)
+module rec Filter_node_group : sig
   type t = {
-    filter_combination : Filter_node_Group_filter_combination.t;
+    filter_combination : Filter_node_group_filter_combination.t;
     filters : Filter_node.t list;
   }
 
@@ -135,7 +138,7 @@ module rec Filter_node_Group : sig
   (** JSON codec. *)
 
   val make :
-    filter_combination:Filter_node_Group_filter_combination.t ->
+    filter_combination:Filter_node_group_filter_combination.t ->
     filters:Filter_node.t list ->
     unit ->
     t
@@ -144,26 +147,21 @@ end
 
 (** Supports nested groups via kind: 'group'. *)
 and Filter_node : sig
-  type case =
-    | Group of Filter_node_Group.t
-    | Filter of Filter_leaf.t
+  type t =
+    | Group of Filter_node_group.t  (** [kind = "group"] *)
+    | Filter of Filter_leaf.t  (** [kind = "filter"] *)
     | Other of Jsont.json
-        (** A [kind] that was not known when these bindings were generated: the
-            object's members other than the common ones, [kind] included. *)
-
-  type t = { kind : case  (** The member [kind] selects the case. *) }
+        (** An object whose [kind] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : kind:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [kind = "group"] in {!Keys_body_filters_item.t}. *)
-module Keys_body_filters_item_Group : sig
+(** The members of [kind = "group"] in {!Keys_body_filters_item.t}. *)
+module Keys_body_filters_item_group : sig
   type t = {
-    filter_combination : Filter_node_Group_filter_combination.t;
+    filter_combination : Filter_node_group_filter_combination.t;
     filters : Filter_node.t list;
   }
 
@@ -171,7 +169,7 @@ module Keys_body_filters_item_Group : sig
   (** JSON codec. *)
 
   val make :
-    filter_combination:Filter_node_Group_filter_combination.t ->
+    filter_combination:Filter_node_group_filter_combination.t ->
     filters:Filter_node.t list ->
     unit ->
     t
@@ -180,20 +178,15 @@ end
 
 (** Supports nested groups via kind: 'group'. *)
 module Keys_body_filters_item : sig
-  type case =
-    | Group of Keys_body_filters_item_Group.t
-    | Filter of Filter_leaf.t
+  type t =
+    | Group of Keys_body_filters_item_group.t  (** [kind = "group"] *)
+    | Filter of Filter_leaf.t  (** [kind = "filter"] *)
     | Other of Jsont.json
-        (** A [kind] that was not known when these bindings were generated: the
-            object's members other than the common ones, [kind] included. *)
-
-  type t = { kind : case  (** The member [kind] selects the case. *) }
+        (** An object whose [kind] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : kind:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** The text or pattern to search for. *)

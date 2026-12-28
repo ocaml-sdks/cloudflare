@@ -462,14 +462,14 @@ module Create_body_secret_name_format = struct
            ~enc:to_string Jsont.string))
 end
 
-module Create_body_spend_limits_rules_item_metadata_value_Filter = struct
+module Create_body_spend_limits_rules_item_metadata_value_filter = struct
   type t = { values : string list }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Create_body_spend_limits_rules_item_metadata_value_Filter"
+           ~kind:"Create_body_spend_limits_rules_item_metadata_value_filter"
            (fun values -> { values })
         |> Jsont.Object.mem "values"
              (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -481,63 +481,34 @@ module Create_body_spend_limits_rules_item_metadata_value_Filter = struct
 end
 
 module Create_body_spend_limits_rules_item_metadata_value = struct
-  type case =
+  type t =
     | Partition
-    | Filter of Create_body_spend_limits_rules_item_metadata_value_Filter.t
+    | Filter of Create_body_spend_limits_rules_item_metadata_value_filter.t
     | Other of Jsont.json
-
-  type t = { mode : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
-         let known = [ "partition"; "filter" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Partition =
-           Jsont.Object.Case.map (Stdlib.Option.Some "partition")
-             (Jsont.Object.map ~kind:"partition" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Partition)
-         in
-         let case_Filter =
-           Jsont.Object.Case.map (Stdlib.Option.Some "filter")
-             (object_codec
-                Create_body_spend_limits_rules_item_metadata_value_Filter.jsont)
-             ~dec:(fun x -> Filter x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map
+        (Cloudflare_runtime.Tagged.union
            ~kind:"Create_body_spend_limits_rules_item_metadata_value"
-           (fun mode -> { mode })
-         |> Jsont.Object.case_mem "mode"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.mode)
-              ~enc_case:(function
-                | Partition -> Jsont.Object.Case.value case_Partition ()
-                | Filter x -> Jsont.Object.Case.value case_Filter x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Partition; make case_Filter; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~mode () = { mode }
+           ~tag:"mode"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "partition" -> Partition
+             | Stdlib.Option.Some "filter" ->
+                 Filter
+                   (Cloudflare_runtime.Tagged.case
+                      Create_body_spend_limits_rules_item_metadata_value_filter
+                      .jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Partition ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"mode" "partition"
+             | Filter x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"mode" "filter"
+                   Create_body_spend_limits_rules_item_metadata_value_filter
+                   .jsont x
+             | Other j -> j)))
 end
 
 module Create_body_spend_limits_rules_item_model = struct

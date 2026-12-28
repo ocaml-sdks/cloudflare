@@ -150,100 +150,60 @@ module Ppu_operator_prices = struct
 end
 
 module Ppu_publisher_price_propose_request = struct
-  type t = { price_usd_microcents : int64 }
+  type t = { action : string; price_usd_microcents : int64 }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Ppu_publisher_price_propose_request"
-           (fun price_usd_microcents -> { price_usd_microcents })
+           (fun action price_usd_microcents -> { action; price_usd_microcents })
+        |> Jsont.Object.mem "action"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.action)
         |> Jsont.Object.mem "price_usd_microcents"
              (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64)
              ~dec_absent:0L ~enc:(fun (r : t) -> r.price_usd_microcents)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~price_usd_microcents () = { price_usd_microcents }
+  let make ~price_usd_microcents () =
+    { action = "propose"; price_usd_microcents }
 end
 
 module Ppu_publisher_price_action_request = struct
-  type case =
+  type t =
     | Propose of Ppu_publisher_price_propose_request.t
     | Withdraw
     | Accept_default
     | Resume
     | Other of Jsont.json
 
-  type t = { action : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
-         let known = [ "propose"; "withdraw"; "accept_default"; "resume" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Propose =
-           Jsont.Object.Case.map (Stdlib.Option.Some "propose")
-             (object_codec Ppu_publisher_price_propose_request.jsont)
-             ~dec:(fun x -> Propose x)
-         in
-         let case_Withdraw =
-           Jsont.Object.Case.map (Stdlib.Option.Some "withdraw")
-             (Jsont.Object.map ~kind:"withdraw" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Withdraw)
-         in
-         let case_Accept_default =
-           Jsont.Object.Case.map (Stdlib.Option.Some "accept_default")
-             (Jsont.Object.map ~kind:"accept_default" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Accept_default)
-         in
-         let case_Resume =
-           Jsont.Object.Case.map (Stdlib.Option.Some "resume")
-             (Jsont.Object.map ~kind:"resume" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Resume)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Ppu_publisher_price_action_request"
-           (fun action -> { action })
-         |> Jsont.Object.case_mem "action"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.action)
-              ~enc_case:(function
-                | Propose x -> Jsont.Object.Case.value case_Propose x
-                | Withdraw -> Jsont.Object.Case.value case_Withdraw ()
-                | Accept_default ->
-                    Jsont.Object.Case.value case_Accept_default ()
-                | Resume -> Jsont.Object.Case.value case_Resume ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Propose;
-                  make case_Withdraw;
-                  make case_Accept_default;
-                  make case_Resume;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~action () = { action }
+        (Cloudflare_runtime.Tagged.union
+           ~kind:"Ppu_publisher_price_action_request" ~tag:"action"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "propose" ->
+                 Propose
+                   (Cloudflare_runtime.Tagged.case
+                      Ppu_publisher_price_propose_request.jsont j)
+             | Stdlib.Option.Some "withdraw" -> Withdraw
+             | Stdlib.Option.Some "accept_default" -> Accept_default
+             | Stdlib.Option.Some "resume" -> Resume
+             | _ -> Other j)
+           ~enc:(function
+             | Propose x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "propose"
+                   Ppu_publisher_price_propose_request.jsont x
+             | Withdraw ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"action" "withdraw"
+             | Accept_default ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"action"
+                   "accept_default"
+             | Resume ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"action" "resume"
+             | Other j -> j)))
 end
 
 let list_operators ~zone_id ?page ?per_page () =

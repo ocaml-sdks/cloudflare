@@ -535,25 +535,31 @@ module Zaraz_config_return_triggers_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "string"] in {!Zaraz_config_return_variables_value.t}. *)
 module String_variable : sig
-  type t = { value : string }
+  type t = {
+    name : string;
+    type_ : string;  (** Always ["string"]: [make] sets it. *)
+    value : string;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : value:string -> unit -> t
+  val make : name:string -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "secret"] in {!Zaraz_config_return_variables_value.t}. *)
 module Secret_variable : sig
-  type t = { value : string }
+  type t = {
+    name : string;
+    type_ : string;  (** Always ["secret"]: [make] sets it. *)
+    value : string;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : value:string -> unit -> t
+  val make : name:string -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -568,41 +574,39 @@ module Worker_variable_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "worker"] in {!Zaraz_config_return_variables_value.t}. *)
 module Worker_variable : sig
-  type t = { value : Worker_variable_value.t }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : value:Worker_variable_value.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [variables] member of {!Zaraz_config_return.t}. *)
-module Zaraz_config_return_variables_value : sig
-  type case =
-    | String of String_variable.t
-    | Secret of Secret_variable.t
-    | Worker of Worker_variable.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
   type t = {
     name : string;
-    type_ : case;  (** The member [type] selects the case. *)
+    type_ : string;  (** Always ["worker"]: [make] sets it. *)
+    value : Worker_variable_value.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> type_:case -> unit -> t
+  val make : name:string -> value:Worker_variable_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [defaultFields] member of {!Zaraz_config_return_tools_value.t}. *)
-module Zaraz_config_return_tools_value_default_fields_value : sig
+(** Type of the [variables] member of {!Zaraz_config_return.t}. *)
+module Zaraz_config_return_variables_value : sig
+  type t =
+    | String of String_variable.t  (** [type = "string"] *)
+    | Secret of Secret_variable.t  (** [type = "secret"] *)
+    | Worker of Worker_variable.t  (** [type = "worker"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val name : t -> string
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+end
+
+(** Type of the [defaultFields] member of {!Managed_component.t}. *)
+module Managed_component_default_fields_value : sig
   type t =
     | String of string
     | Bool of bool
@@ -612,8 +616,8 @@ module Zaraz_config_return_tools_value_default_fields_value : sig
   (** JSON codec. *)
 end
 
-(** Type of the [actions] member of {!Zaraz_config_return_tools_value.t}. *)
-module Zaraz_config_return_tools_value_actions_value : sig
+(** Type of the [actions] member of {!Managed_component.t}. *)
+module Managed_component_actions_value : sig
   type t = {
     action_type : string;  (** Tool event type. *)
     blocking_triggers : string list;  (** List of blocking triggers IDs. *)
@@ -634,8 +638,8 @@ module Zaraz_config_return_tools_value_actions_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [settings] member of {!Zaraz_config_return_tools_value.t}. *)
-module Zaraz_config_return_tools_value_settings_value : sig
+(** Type of the [settings] member of {!Managed_component.t}. *)
+module Managed_component_settings_value : sig
   type t =
     | String of string
     | Bool of bool
@@ -643,6 +647,58 @@ module Zaraz_config_return_tools_value_settings_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+end
+
+module Managed_component : sig
+  type t = {
+    blocking_triggers : string list;  (** List of blocking trigger IDs. *)
+    default_fields :
+      Managed_component_default_fields_value.t Cloudflare_runtime.String_map.t;
+        (** Default fields for tool's actions. *)
+    default_purpose : string option;  (** Default consent purpose ID. *)
+    enabled : bool;  (** Whether tool is enabled. *)
+    name : string;  (** Tool's name defined by the user. *)
+    vendor_name : string option;
+        (** Vendor name for TCF compliant consent modal, required for Custom Managed Components and Custom HTML tool with a defaultPurpose assigned. *)
+    vendor_policy_url : string option;
+        (** Vendor's Privacy Policy URL for TCF compliant consent modal, required for Custom Managed Components and Custom HTML tool with a defaultPurpose assigned. *)
+    actions :
+      Managed_component_actions_value.t Cloudflare_runtime.String_map.t option;
+        (** Actions configured on a tool. Either this or neoEvents field is required. *)
+    component : string;
+        (** Name of the Managed Component the tool runs, for example [google-analytics_v4]. *)
+    neo_events : Managed_component_actions_value.t list option;
+        (** DEPRECATED - List of actions configured on a tool. Either this or actions field is required. If both are present, actions field will take precedence.
+
+{b Deprecated.} *)
+    permissions : string list;
+        (** List of permissions granted to the component. *)
+    settings :
+      Managed_component_settings_value.t Cloudflare_runtime.String_map.t;
+        (** Tool's settings. *)
+    type_ : string;  (** Always ["component"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    blocking_triggers:string list ->
+    default_fields:
+      Managed_component_default_fields_value.t Cloudflare_runtime.String_map.t ->
+    ?default_purpose:string ->
+    enabled:bool ->
+    name:string ->
+    ?vendor_name:string ->
+    ?vendor_policy_url:string ->
+    ?actions:Managed_component_actions_value.t Cloudflare_runtime.String_map.t ->
+    component:string ->
+    ?neo_events:Managed_component_actions_value.t list ->
+    permissions:string list ->
+    settings:Managed_component_settings_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Cloudflare Worker that acts as a Managed Component. *)
@@ -666,34 +722,11 @@ module Custom_managed_component_worker : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "custom-mc"] in {!Zaraz_config_return_tools_value.t}. *)
 module Custom_managed_component : sig
-  type t = {
-    worker : Custom_managed_component_worker.t;
-        (** Cloudflare Worker that acts as a Managed Component. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : worker:Custom_managed_component_worker.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [tools] member of {!Zaraz_config_return.t}. *)
-module Zaraz_config_return_tools_value : sig
-  type case =
-    | Component
-    | Custom_mc of Custom_managed_component.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
   type t = {
     blocking_triggers : string list;  (** List of blocking trigger IDs. *)
     default_fields :
-      Zaraz_config_return_tools_value_default_fields_value.t
-      Cloudflare_runtime.String_map.t;
+      Managed_component_default_fields_value.t Cloudflare_runtime.String_map.t;
         (** Default fields for tool's actions. *)
     default_purpose : string option;  (** Default consent purpose ID. *)
     enabled : bool;  (** Whether tool is enabled. *)
@@ -703,23 +736,22 @@ module Zaraz_config_return_tools_value : sig
     vendor_policy_url : string option;
         (** Vendor's Privacy Policy URL for TCF compliant consent modal, required for Custom Managed Components and Custom HTML tool with a defaultPurpose assigned. *)
     actions :
-      Zaraz_config_return_tools_value_actions_value.t
-      Cloudflare_runtime.String_map.t
-      option;
+      Managed_component_actions_value.t Cloudflare_runtime.String_map.t option;
         (** Actions configured on a tool. Either this or neoEvents field is required. *)
     component : string;
         (** Name of the Managed Component the tool runs, for example [google-analytics_v4]. *)
-    neo_events : Zaraz_config_return_tools_value_actions_value.t list option;
+    neo_events : Managed_component_actions_value.t list option;
         (** DEPRECATED - List of actions configured on a tool. Either this or actions field is required. If both are present, actions field will take precedence.
 
 {b Deprecated.} *)
     permissions : string list;
         (** List of permissions granted to the component. *)
     settings :
-      Zaraz_config_return_tools_value_settings_value.t
-      Cloudflare_runtime.String_map.t;
+      Managed_component_settings_value.t Cloudflare_runtime.String_map.t;
         (** Tool's settings. *)
-    type_ : case;  (** The member [type] selects the case. *)
+    type_ : string;  (** Always ["custom-mc"]: [make] sets it. *)
+    worker : Custom_managed_component_worker.t;
+        (** Cloudflare Worker that acts as a Managed Component. *)
   }
 
   val jsont : t Jsont.t
@@ -728,26 +760,74 @@ module Zaraz_config_return_tools_value : sig
   val make :
     blocking_triggers:string list ->
     default_fields:
-      Zaraz_config_return_tools_value_default_fields_value.t
-      Cloudflare_runtime.String_map.t ->
+      Managed_component_default_fields_value.t Cloudflare_runtime.String_map.t ->
     ?default_purpose:string ->
     enabled:bool ->
     name:string ->
     ?vendor_name:string ->
     ?vendor_policy_url:string ->
-    ?actions:
-      Zaraz_config_return_tools_value_actions_value.t
-      Cloudflare_runtime.String_map.t ->
+    ?actions:Managed_component_actions_value.t Cloudflare_runtime.String_map.t ->
     component:string ->
-    ?neo_events:Zaraz_config_return_tools_value_actions_value.t list ->
+    ?neo_events:Managed_component_actions_value.t list ->
     permissions:string list ->
-    settings:
-      Zaraz_config_return_tools_value_settings_value.t
-      Cloudflare_runtime.String_map.t ->
-    type_:case ->
+    settings:Managed_component_settings_value.t Cloudflare_runtime.String_map.t ->
+    worker:Custom_managed_component_worker.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [tools] member of {!Zaraz_config_return.t}. *)
+module Zaraz_config_return_tools_value : sig
+  type t =
+    | Component of Managed_component.t  (** [type = "component"] *)
+    | Custom_mc of Custom_managed_component.t  (** [type = "custom-mc"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val blocking_triggers : t -> string list
+  (** The member [blockingTriggers], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+List of blocking trigger IDs. *)
+
+  val default_purpose : t -> string option
+  (** The member [defaultPurpose], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Default consent purpose ID. *)
+
+  val enabled : t -> bool
+  (** The member [enabled], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Whether tool is enabled. *)
+
+  val name : t -> string
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Tool's name defined by the user. *)
+
+  val vendor_name : t -> string option
+  (** The member [vendorName], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Vendor name for TCF compliant consent modal, required for Custom Managed Components and Custom HTML tool with a defaultPurpose assigned. *)
+
+  val vendor_policy_url : t -> string option
+  (** The member [vendorPolicyUrl], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Vendor's Privacy Policy URL for TCF compliant consent modal, required for Custom Managed Components and Custom HTML tool with a defaultPurpose assigned. *)
+
+  val component : t -> string
+  (** The member [component], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Name of the Managed Component the tool runs, for example [google-analytics_v4]. *)
+
+  val permissions : t -> string list
+  (** The member [permissions], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+List of permissions granted to the component. *)
 end
 
 (** Zaraz configuration. *)

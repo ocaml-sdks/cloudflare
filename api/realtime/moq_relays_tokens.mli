@@ -21,7 +21,7 @@ module Create_body_operations_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [cloudflare_tokens] member of {!Issuer.t}. *)
+(** Type of the [cloudflare_tokens] member of {!Cloudflare_jwt_issuer.t}. *)
 module Cloudflare_jwt_token : sig
   type t = {
     created : Ptime.t option;
@@ -60,27 +60,38 @@ Example: [eyJhbGciOiJFZDI1NTE5...]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** One arm of the discriminated-union token collection. *)
-module Issuer : sig
-  type case =
-    | Cloudflare
-    | Other of Jsont.json
-        (** A [issuer] that was not known when these bindings were generated: the
-            object's members other than the common ones, [issuer] included. *)
-
+(** Cloudflare-managed, Ed25519-signed JWT tokens (the only V1 type). *)
+module Cloudflare_jwt_issuer : sig
   type t = {
     cloudflare_tokens : Cloudflare_jwt_token.t list;
         (** Always present (\[\] when empty). *)
+    issuer : string;  (** Always ["cloudflare"]: [make] sets it. *)
     type_ : string;  (** Always ["cloudflare_jwt"]: [make] sets it. *)
-    issuer : case;  (** The member [issuer] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    cloudflare_tokens:Cloudflare_jwt_token.t list -> issuer:case -> unit -> t
+  val make : cloudflare_tokens:Cloudflare_jwt_token.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** One arm of the discriminated-union token collection. *)
+module Issuer : sig
+  type t =
+    | Cloudflare_jwt of Cloudflare_jwt_issuer.t
+        (** [type = "cloudflare_jwt"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val cloudflare_tokens : t -> Cloudflare_jwt_token.t list
+  (** The member [cloudflare_tokens], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Always present (\[\] when empty). *)
 end
 
 (** A relay's token collection, keyed on issuer [type] (a discriminated union). V1 ships exactly one arm ([cloudflare_jwt]). Clients iterate [issuers], switch on [type], and ignore unknown types — that contract is what makes adding or removing an arm non-breaking. *)

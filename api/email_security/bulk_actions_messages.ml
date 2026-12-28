@@ -81,8 +81,9 @@ module Disposition_label = struct
            Jsont.string))
 end
 
-module Bulk_message_action_params_MOVE = struct
+module Bulk_message_action_params_move = struct
   type t = {
+    client_recipient : string;
     destination : Mailbox_destination.t;
     expected_disposition : Disposition_label.t option;
   }
@@ -90,9 +91,12 @@ module Bulk_message_action_params_MOVE = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Bulk_message_action_params_MOVE"
-           (fun destination expected_disposition ->
-             { destination; expected_disposition })
+        (Jsont.Object.map ~kind:"Bulk_message_action_params_move"
+           (fun client_recipient destination expected_disposition ->
+             { client_recipient; destination; expected_disposition })
+        |> Jsont.Object.mem "client_recipient"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_recipient)
         |> Jsont.Object.mem "destination" Mailbox_destination.jsont
              ~enc:(fun (r : t) -> r.destination)
         |> Jsont.Object.mem "expected_disposition"
@@ -101,69 +105,76 @@ module Bulk_message_action_params_MOVE = struct
              ~enc:(fun (r : t) -> r.expected_disposition)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~destination ?expected_disposition () =
-    { destination; expected_disposition }
+  let make ~client_recipient ~destination ?expected_disposition () =
+    { client_recipient; destination; expected_disposition }
 end
 
-module Bulk_message_action_params = struct
-  type case =
-    | MOVE of Bulk_message_action_params_MOVE.t
-    | RELEASE
-    | Other of Jsont.json
-
-  type t = { client_recipient : string; type_ : case }
+module Bulk_message_action_params_release = struct
+  type t = { client_recipient : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "MOVE"; "RELEASE" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_MOVE =
-           Jsont.Object.Case.map (Stdlib.Option.Some "MOVE")
-             (object_codec Bulk_message_action_params_MOVE.jsont) ~dec:(fun x ->
-               MOVE x)
-         in
-         let case_RELEASE =
-           Jsont.Object.Case.map (Stdlib.Option.Some "RELEASE")
-             (Jsont.Object.map ~kind:"RELEASE" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> RELEASE)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Bulk_message_action_params"
-           (fun client_recipient type_ -> { client_recipient; type_ })
-         |> Jsont.Object.mem "client_recipient"
-              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-              ~enc:(fun (r : t) -> r.client_recipient)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | MOVE x -> Jsont.Object.Case.value case_MOVE x
-                | RELEASE -> Jsont.Object.Case.value case_RELEASE ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_MOVE; make case_RELEASE; make case_other ]
-         |> Jsont.Object.finish))
+        (Jsont.Object.map ~kind:"Bulk_message_action_params_release"
+           (fun client_recipient -> { client_recipient })
+        |> Jsont.Object.mem "client_recipient"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_recipient)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~client_recipient ~type_ () = { client_recipient; type_ }
+  let make ~client_recipient () = { client_recipient }
+end
+
+module Bulk_message_action_params = struct
+  type t =
+    | MOVE of Bulk_message_action_params_move.t
+    | RELEASE of Bulk_message_action_params_release.t
+    | Other of Jsont.json
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Cloudflare_runtime.Tagged.union ~kind:"Bulk_message_action_params"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "MOVE" ->
+                 MOVE
+                   (Cloudflare_runtime.Tagged.case
+                      Bulk_message_action_params_move.jsont j)
+             | Stdlib.Option.Some "RELEASE" ->
+                 RELEASE
+                   (Cloudflare_runtime.Tagged.case
+                      Bulk_message_action_params_release.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | MOVE x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "MOVE"
+                   Bulk_message_action_params_move.jsont x
+             | RELEASE x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "RELEASE"
+                   Bulk_message_action_params_release.jsont x
+             | Other j -> j)))
+
+  module Shared__ = struct
+    type t = { client_recipient : string }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Bulk_message_action_params"
+             (fun client_recipient -> { client_recipient })
+          |> Jsont.Object.mem "client_recipient"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.client_recipient)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let client_recipient = function
+    | MOVE x -> x.client_recipient
+    | RELEASE x -> x.client_recipient
+    | Other j ->
+        (Cloudflare_runtime.Tagged.case Shared__.jsont j).client_recipient
 end
 
 module Bulk_action_message_detail_action_type = struct

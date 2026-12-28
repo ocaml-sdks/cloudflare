@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Members specific to [type = "Org"] in {!Addin_auth.t}. *)
-module Addin_auth_Org : sig
+(** The members of [type = "Org"] in {!Addin_auth.t}. *)
+module Addin_auth_org : sig
   type t = { allowed_microsoft_organizations : string list }
 
   val jsont : t Jsont.t
@@ -17,20 +17,15 @@ end
 
 (** Type of the [auth_requirements] member of {!Addin_account_mapping.t}. *)
 module Addin_auth : sig
-  type case =
-    | Org of Addin_auth_Org.t
-    | No_auth
+  type t =
+    | Org of Addin_auth_org.t  (** [type = "Org"] *)
+    | No_auth  (** [type = "NoAuth"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)

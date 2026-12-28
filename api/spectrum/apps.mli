@@ -42,7 +42,7 @@ Example: [CNAME]. *)
 end
 
 (** The IP versions supported for inbound connections on Spectrum anycast IPs. *)
-module Edge_ips_Dynamic_connectivity : sig
+module Edge_ips_dynamic_connectivity : sig
   type t =
     | All
     | Ipv4
@@ -59,10 +59,10 @@ module Edge_ips_Dynamic_connectivity : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "dynamic"] in {!Edge_ips.t}. *)
-module Edge_ips_Dynamic : sig
+(** The members of [type = "dynamic"] in {!Edge_ips.t}. *)
+module Edge_ips_dynamic : sig
   type t = {
-    connectivity : Edge_ips_Dynamic_connectivity.t option;
+    connectivity : Edge_ips_dynamic_connectivity.t option;
         (** The IP versions supported for inbound connections on Spectrum anycast IPs.
 
 Example: [all]. *)
@@ -71,12 +71,12 @@ Example: [all]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?connectivity:Edge_ips_Dynamic_connectivity.t -> unit -> t
+  val make : ?connectivity:Edge_ips_dynamic_connectivity.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "static"] in {!Edge_ips.t}. *)
-module Edge_ips_Static : sig
+(** The members of [type = "static"] in {!Edge_ips.t}. *)
+module Edge_ips_static : sig
   type t = {
     ips : string list option;
         (** The array of customer owned IPs we broadcast via anycast for this hostname and application.
@@ -93,20 +93,15 @@ end
 
 (** The anycast edge IP configuration for the hostname of this application. *)
 module Edge_ips : sig
-  type case =
-    | Dynamic of Edge_ips_Dynamic.t
-    | Static of Edge_ips_Static.t
+  type t =
+    | Dynamic of Edge_ips_dynamic.t  (** [type = "dynamic"] *)
+    | Static of Edge_ips_static.t  (** [type = "static"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of DNS record associated with the origin. "" is used to specify a combination of A/AAAA records. *)

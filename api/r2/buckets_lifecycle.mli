@@ -46,20 +46,12 @@ module Lifecycle_rule_conditions : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Condition for lifecycle transitions to apply after an object reaches an age in seconds. *)
-module Lifecycle_age_condition_2 : sig
-  type t = { max_age : int }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : max_age:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Condition for lifecycle transitions to apply on a specific date. *)
 module Lifecycle_date_condition : sig
-  type t = { date : Ptime.t option }
+  type t = {
+    date : Ptime.t option;
+    type_ : string;  (** Always ["Date"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -70,20 +62,15 @@ end
 
 (** Type of the [condition] member of {!Lifecycle_rule_delete_objects_transition.t}. *)
 module Lifecycle_storage_transition_condition : sig
-  type case =
-    | Age of Lifecycle_age_condition_2.t
-    | Date of Lifecycle_date_condition.t
+  type t =
+    | Age of Lifecycle_age_condition.t  (** [type = "Age"] *)
+    | Date of Lifecycle_date_condition.t  (** [type = "Date"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Transition to delete objects. *)

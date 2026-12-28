@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Members specific to [type = "sending_domain"] in {!List_item_scope.t}. *)
-module List_item_scope_Sending_domain : sig
+(** The members of [type = "sending_domain"] in {!List_item_scope.t}. *)
+module List_item_scope_sending_domain : sig
   type t = {
     value : string;
         (** The sending domain: the domain part of the envelope MAIL FROM, lowercase, without a trailing dot.
@@ -22,20 +22,16 @@ end
 
 (** Where the suppression applies: [account] for every sending domain of the account, or [sending_domain] for one envelope MAIL FROM domain. *)
 module List_item_scope : sig
-  type case =
-    | Account
-    | Sending_domain of List_item_scope_Sending_domain.t
+  type t =
+    | Account  (** [type = "account"] *)
+    | Sending_domain of List_item_scope_sending_domain.t
+        (** [type = "sending_domain"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** An item of the response of {!val-list}. *)
@@ -129,8 +125,8 @@ module List_scope_type : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "sending_domain"] in {!Create_body_scope.t}. *)
-module Create_body_scope_Sending_domain : sig
+(** The members of [type = "sending_domain"] in {!Create_body_scope.t}. *)
+module Create_body_scope_sending_domain : sig
   type t = {
     value : string;
         (** The sending domain to suppress for: the domain part of the envelope MAIL FROM. It is lowercased and trailing dots are removed. Internationalized domains must use the ASCII (punycode) form. Ownership is not checked; a domain the account does not send from never matches.
@@ -147,20 +143,16 @@ end
 
 (** Where the suppression applies. Omit for [{ "type": "account" }], which blocks the recipient for every sending domain of the account. *)
 module Create_body_scope : sig
-  type case =
-    | Account
-    | Sending_domain of Create_body_scope_Sending_domain.t
+  type t =
+    | Account  (** [type = "account"] *)
+    | Sending_domain of Create_body_scope_sending_domain.t
+        (** [type = "sending_domain"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)

@@ -102,12 +102,19 @@ Example: [social security number]. *)
 end
 
 (** A reusable list of weighted words. Attaching it to a detection entry raises the confidence of that entry's matches when one of the words appears nearby, and lowers it when none do. *)
-module Validator_Proximity_words : sig
+module Validator_proximity_words : sig
   type t = {
+    created_at : Ptime.t option;
+    id : string;
     name : string;
         (** A name for this validator, at most 50 characters.
 
 Example: [HIPAA context words]. *)
+    referenced_by : Validator_references.t;
+        (** What currently uses a validator. Deleting a validator that is still in use returns [409], so check this first.
+
+Read-only. A validator is attached or detached by updating the detection entry that uses it, not by writing this back. *)
+    updated_at : Ptime.t option;
     words : Proximity_word.t list;
         (** The words that raise confidence when found near a match. *)
   }
@@ -115,11 +122,19 @@ Example: [HIPAA context words]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> words:Proximity_word.t list -> unit -> t
+  val make :
+    ?created_at:Ptime.t ->
+    id:string ->
+    name:string ->
+    referenced_by:Validator_references.t ->
+    ?updated_at:Ptime.t ->
+    words:Proximity_word.t list ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [default] member of {!Validator_Worker.t}. *)
+(** Type of the [default] member of {!Validator_worker.t}. *)
 module Worker_default : sig
   type t =
     | Number of float
@@ -131,45 +146,24 @@ module Worker_default : sig
 end
 
 (** A customer Worker registered as a validator. *)
-module Validator_Worker : sig
+module Validator_worker : sig
   type t = {
+    created_at : Ptime.t option;
     default : Worker_default.t option;
+    id : string;
     name : string;
         (** A name for this validator, at most 50 characters.
 
 Example: [Invoice Validator]. *)
-    script_tag : string;
-        (** The public script tag of the customer's Worker that scores matches.
-
-Example: [0123456789abcdef0123456789abcdef]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?default:Worker_default.t -> name:string -> script_tag:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Reusable logic that a detection entry can attach to in order to refine its matches. The [kind] field determines the rest of the body. *)
-module Validator : sig
-  type case =
-    | Proximity_words of Validator_Proximity_words.t
-    | Worker of Validator_Worker.t
-    | Other of Jsont.json
-        (** A [kind] that was not known when these bindings were generated: the
-            object's members other than the common ones, [kind] included. *)
-
-  type t = {
-    created_at : Ptime.t option;
-    id : string;
     referenced_by : Validator_references.t;
         (** What currently uses a validator. Deleting a validator that is still in use returns [409], so check this first.
 
 Read-only. A validator is attached or detached by updating the detection entry that uses it, not by writing this back. *)
+    script_tag : string;
+        (** The public script tag of the customer's Worker that scores matches.
+
+Example: [0123456789abcdef0123456789abcdef]. *)
     updated_at : Ptime.t option;
-    kind : case;  (** The member [kind] selects the case. *)
   }
 
   val jsont : t Jsont.t
@@ -177,13 +171,45 @@ Read-only. A validator is attached or detached by updating the detection entry t
 
   val make :
     ?created_at:Ptime.t ->
+    ?default:Worker_default.t ->
     id:string ->
+    name:string ->
     referenced_by:Validator_references.t ->
+    script_tag:string ->
     ?updated_at:Ptime.t ->
-    kind:case ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Reusable logic that a detection entry can attach to in order to refine its matches. The [kind] field determines the rest of the body. *)
+module Validator : sig
+  type t =
+    | Proximity_words of Validator_proximity_words.t
+        (** [kind = "proximity_words"] *)
+    | Worker of Validator_worker.t  (** [kind = "worker"] *)
+    | Other of Jsont.json
+        (** An object whose [kind] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val created_at : t -> Ptime.t option
+  (** The member [created_at], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val id : t -> string
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val referenced_by : t -> Validator_references.t
+  (** The member [referenced_by], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+What currently uses a validator. Deleting a validator that is still in use returns [409], so check this first.
+
+Read-only. A validator is attached or detached by updating the detection entry that uses it, not by writing this back. *)
+
+  val updated_at : t -> Ptime.t option
+  (** The member [updated_at], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** The type of a validator, and the accepted values of the [kind] filter when listing. *)

@@ -36,7 +36,7 @@ module Message_builder_from : sig
   (** JSON codec. *)
 end
 
-module Attachment_content : sig
+module Attachment_attachment_content : sig
   type t =
     | Bytes of string
     | String of string
@@ -46,54 +46,67 @@ module Attachment_content : sig
   (** JSON codec. *)
 end
 
-module Attachment_Attachment : sig
-  type t = { content_id : Jsont.json option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?content_id:Jsont.json -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-module Attachment_Inline : sig
-  type t = { content_id : string }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : content_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A file attachment for an email message *)
-module Attachment : sig
-  type case =
-    | Attachment of Attachment_Attachment.t
-    | Inline of Attachment_Inline.t
-    | Other of Jsont.json
-        (** A [disposition] that was not known when these bindings were
-            generated: the object's members other than the common ones,
-            [disposition] included. *)
-
+module Attachment_attachment : sig
   type t = {
+    content_id : Jsont.json option;
     filename : string;
     type_ : string;
-    content : Attachment_content.t;
-    disposition : case;  (** The member [disposition] selects the case. *)
+    content : Attachment_attachment_content.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?content_id:Jsont.json ->
     filename:string ->
     type_:string ->
-    content:Attachment_content.t ->
-    disposition:case ->
+    content:Attachment_attachment_content.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+module Attachment_inline : sig
+  type t = {
+    content_id : string;
+    filename : string;
+    type_ : string;
+    content : Attachment_attachment_content.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    content_id:string ->
+    filename:string ->
+    type_:string ->
+    content:Attachment_attachment_content.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A file attachment for an email message *)
+module Attachment : sig
+  type t =
+    | Attachment of Attachment_attachment.t  (** [disposition = "attachment"] *)
+    | Inline of Attachment_inline.t  (** [disposition = "inline"] *)
+    | Other of Jsont.json
+        (** An object whose [disposition] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val filename : t -> string
+  (** The member [filename], which every alternative has. For [Other j], it is
+      decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val type_ : t -> string
+  (** The member [type], which every alternative has. For [Other j], it is
+      decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 module Message_builder_to : sig

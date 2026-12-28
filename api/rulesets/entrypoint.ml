@@ -288,7 +288,7 @@ module Block_rule_action_parameters = struct
   let make ?response () = { response }
 end
 
-module Block_rule = struct
+module Block_rule_members = struct
   type t = {
     action_parameters : Block_rule_action_parameters.t option;
     description : string option;
@@ -297,7 +297,7 @@ module Block_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Block_rule"
+        (Jsont.Object.map ~kind:"Block_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -313,7 +313,7 @@ module Block_rule = struct
     { action_parameters; description }
 end
 
-module Challenge_rule = struct
+module Challenge_rule_members = struct
   type t = {
     action_parameters : Jsont.json option;
     description : string option;
@@ -322,7 +322,7 @@ module Challenge_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Challenge_rule"
+        (Jsont.Object.map ~kind:"Challenge_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
@@ -411,7 +411,7 @@ module Compress_response_rule_action_parameters = struct
   let make ~algorithms () = { algorithms }
 end
 
-module Compress_response_rule = struct
+module Compress_response_rule_members = struct
   type t = {
     action_parameters : Compress_response_rule_action_parameters.t option;
     description : string option;
@@ -420,7 +420,7 @@ module Compress_response_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Compress_response_rule"
+        (Jsont.Object.map ~kind:"Compress_response_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -436,7 +436,7 @@ module Compress_response_rule = struct
     { action_parameters; description }
 end
 
-module Ddos_dynamic_rule = struct
+module Ddos_dynamic_rule_members = struct
   type t = {
     action_parameters : Jsont.json option;
     description : string option;
@@ -445,7 +445,7 @@ module Ddos_dynamic_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Ddos_dynamic_rule"
+        (Jsont.Object.map ~kind:"Ddos_dynamic_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
@@ -684,7 +684,7 @@ module Execute_rule_action_parameters = struct
   let make ~id ?matched_data ?overrides () = { id; matched_data; overrides }
 end
 
-module Execute_rule = struct
+module Execute_rule_members = struct
   type t = {
     action_parameters : Execute_rule_action_parameters.t option;
     description : string option;
@@ -693,7 +693,7 @@ module Execute_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Execute_rule"
+        (Jsont.Object.map ~kind:"Execute_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -709,7 +709,7 @@ module Execute_rule = struct
     { action_parameters; description }
 end
 
-module Force_connection_close_rule = struct
+module Force_connection_close_rule_members = struct
   type t = {
     action_parameters : Jsont.json option;
     description : string option;
@@ -718,7 +718,7 @@ module Force_connection_close_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Force_connection_close_rule"
+        (Jsont.Object.map ~kind:"Force_connection_close_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
@@ -733,7 +733,7 @@ module Force_connection_close_rule = struct
     { action_parameters; description }
 end
 
-module Js_challenge_rule = struct
+module Js_challenge_rule_members = struct
   type t = {
     action_parameters : Jsont.json option;
     description : string option;
@@ -742,7 +742,7 @@ module Js_challenge_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Js_challenge_rule"
+        (Jsont.Object.map ~kind:"Js_challenge_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
@@ -757,7 +757,7 @@ module Js_challenge_rule = struct
     { action_parameters; description }
 end
 
-module Log_rule = struct
+module Log_rule_members = struct
   type t = {
     action_parameters : Jsont.json option;
     description : string option;
@@ -766,7 +766,8 @@ module Log_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Log_rule" (fun action_parameters description ->
+        (Jsont.Object.map ~kind:"Log_rule_members"
+           (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -930,7 +931,7 @@ module Log_custom_field_rule_action_parameters = struct
     }
 end
 
-module Log_custom_field_rule = struct
+module Log_custom_field_rule_members = struct
   type t = {
     action_parameters : Log_custom_field_rule_action_parameters.t option;
     description : string option;
@@ -939,7 +940,7 @@ module Log_custom_field_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Log_custom_field_rule"
+        (Jsont.Object.map ~kind:"Log_custom_field_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -955,7 +956,7 @@ module Log_custom_field_rule = struct
     { action_parameters; description }
 end
 
-module Managed_challenge_rule = struct
+module Managed_challenge_rule_members = struct
   type t = {
     action_parameters : Jsont.json option;
     description : string option;
@@ -964,7 +965,7 @@ module Managed_challenge_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Managed_challenge_rule"
+        (Jsont.Object.map ~kind:"Managed_challenge_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
@@ -1065,7 +1066,7 @@ module Redirect_rule_action_parameters = struct
   let make ?from_list ?from_value () = { from_list; from_value }
 end
 
-module Redirect_rule = struct
+module Redirect_rule_members = struct
   type t = {
     action_parameters : Redirect_rule_action_parameters.t option;
     description : string option;
@@ -1074,7 +1075,7 @@ module Redirect_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Redirect_rule"
+        (Jsont.Object.map ~kind:"Redirect_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -1369,7 +1370,7 @@ module Rewrite_rule_action_parameters = struct
   let make ?headers ?uri () = { headers; uri }
 end
 
-module Rewrite_rule = struct
+module Rewrite_rule_members = struct
   type t = {
     action_parameters : Rewrite_rule_action_parameters.t option;
     description : string option;
@@ -1378,7 +1379,7 @@ module Rewrite_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Rewrite_rule"
+        (Jsont.Object.map ~kind:"Rewrite_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -1452,7 +1453,7 @@ module Route_rule_action_parameters = struct
   let make ?host_header ?origin ?sni () = { host_header; origin; sni }
 end
 
-module Route_rule = struct
+module Route_rule_members = struct
   type t = {
     action_parameters : Route_rule_action_parameters.t option;
     description : string option;
@@ -1461,7 +1462,7 @@ module Route_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Route_rule"
+        (Jsont.Object.map ~kind:"Route_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -1492,7 +1493,7 @@ module Score_rule_action_parameters = struct
   let make ~increment () = { increment }
 end
 
-module Score_rule = struct
+module Score_rule_members = struct
   type t = {
     action_parameters : Score_rule_action_parameters.t option;
     description : string option;
@@ -1501,7 +1502,7 @@ module Score_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Score_rule"
+        (Jsont.Object.map ~kind:"Score_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -1595,7 +1596,7 @@ module Serve_error_rule_action_parameters = struct
            Jsont.json))
 end
 
-module Serve_error_rule = struct
+module Serve_error_rule_members = struct
   type t = {
     action_parameters : Serve_error_rule_action_parameters.t option;
     description : string option;
@@ -1604,7 +1605,7 @@ module Serve_error_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Serve_error_rule"
+        (Jsont.Object.map ~kind:"Serve_error_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -1991,7 +1992,7 @@ module Set_cache_control_rule_action_parameters = struct
     }
 end
 
-module Set_cache_control_rule = struct
+module Set_cache_control_rule_members = struct
   type t = {
     action_parameters : Set_cache_control_rule_action_parameters.t option;
     description : string option;
@@ -2000,7 +2001,7 @@ module Set_cache_control_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Set_cache_control_rule"
+        (Jsont.Object.map ~kind:"Set_cache_control_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -2764,7 +2765,7 @@ module Set_cache_settings_rule_action_parameters = struct
     }
 end
 
-module Set_cache_settings_rule = struct
+module Set_cache_settings_rule_members = struct
   type t = {
     action_parameters : Set_cache_settings_rule_action_parameters.t option;
     description : string option;
@@ -2773,7 +2774,7 @@ module Set_cache_settings_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Set_cache_settings_rule"
+        (Jsont.Object.map ~kind:"Set_cache_settings_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -3111,7 +3112,7 @@ module Set_cache_tags_rule_action_parameters = struct
            Jsont.json))
 end
 
-module Set_cache_tags_rule = struct
+module Set_cache_tags_rule_members = struct
   type t = {
     action_parameters : Set_cache_tags_rule_action_parameters.t option;
     description : string option;
@@ -3120,7 +3121,7 @@ module Set_cache_tags_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Set_cache_tags_rule"
+        (Jsont.Object.map ~kind:"Set_cache_tags_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -3501,7 +3502,7 @@ module Set_config_rule_action_parameters = struct
     }
 end
 
-module Set_config_rule = struct
+module Set_config_rule_members = struct
   type t = {
     action_parameters : Set_config_rule_action_parameters.t option;
     description : string option;
@@ -3510,7 +3511,7 @@ module Set_config_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Set_config_rule"
+        (Jsont.Object.map ~kind:"Set_config_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -3701,7 +3702,7 @@ module Skip_rule_action_parameters = struct
     { phase; phases; products; rules; ruleset; rulesets }
 end
 
-module Skip_rule = struct
+module Skip_rule_members = struct
   type t = {
     action_parameters : Skip_rule_action_parameters.t option;
     description : string option;
@@ -3710,7 +3711,7 @@ module Skip_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Skip_rule"
+        (Jsont.Object.map ~kind:"Skip_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -3741,7 +3742,7 @@ module Transform_response_html_rule_action_parameters = struct
   let make ~link_maze () = { link_maze }
 end
 
-module Transform_response_html_rule = struct
+module Transform_response_html_rule_members = struct
   type t = {
     action_parameters : Transform_response_html_rule_action_parameters.t option;
     description : string option;
@@ -3750,7 +3751,7 @@ module Transform_response_html_rule = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Transform_response_html_rule"
+        (Jsont.Object.map ~kind:"Transform_response_html_rule_members"
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
@@ -3768,27 +3769,27 @@ end
 
 module Response_rule = struct
   type case =
-    | Block of Block_rule.t
-    | Challenge of Challenge_rule.t
-    | Compress_response of Compress_response_rule.t
-    | Ddos_dynamic of Ddos_dynamic_rule.t
-    | Execute of Execute_rule.t
-    | Force_connection_close of Force_connection_close_rule.t
-    | Js_challenge of Js_challenge_rule.t
-    | Log of Log_rule.t
-    | Log_custom_field of Log_custom_field_rule.t
-    | Managed_challenge of Managed_challenge_rule.t
-    | Redirect of Redirect_rule.t
-    | Rewrite of Rewrite_rule.t
-    | Route of Route_rule.t
-    | Score of Score_rule.t
-    | Serve_error of Serve_error_rule.t
-    | Set_cache_control of Set_cache_control_rule.t
-    | Set_cache_settings of Set_cache_settings_rule.t
-    | Set_cache_tags of Set_cache_tags_rule.t
-    | Set_config of Set_config_rule.t
-    | Skip of Skip_rule.t
-    | Transform_response_html of Transform_response_html_rule.t
+    | Block of Block_rule_members.t
+    | Challenge of Challenge_rule_members.t
+    | Compress_response of Compress_response_rule_members.t
+    | Ddos_dynamic of Ddos_dynamic_rule_members.t
+    | Execute of Execute_rule_members.t
+    | Force_connection_close of Force_connection_close_rule_members.t
+    | Js_challenge of Js_challenge_rule_members.t
+    | Log of Log_rule_members.t
+    | Log_custom_field of Log_custom_field_rule_members.t
+    | Managed_challenge of Managed_challenge_rule_members.t
+    | Redirect of Redirect_rule_members.t
+    | Rewrite of Rewrite_rule_members.t
+    | Route of Route_rule_members.t
+    | Score of Score_rule_members.t
+    | Serve_error of Serve_error_rule_members.t
+    | Set_cache_control of Set_cache_control_rule_members.t
+    | Set_cache_settings of Set_cache_settings_rule_members.t
+    | Set_cache_tags of Set_cache_tags_rule_members.t
+    | Set_config of Set_config_rule_members.t
+    | Skip of Skip_rule_members.t
+    | Transform_response_html of Transform_response_html_rule_members.t
     | Other of Jsont.json
 
   type t = {
@@ -3844,97 +3845,101 @@ module Response_rule = struct
          in
          let case_Block =
            Jsont.Object.Case.map (Stdlib.Option.Some "block")
-             (object_codec Block_rule.jsont) ~dec:(fun x -> Block x)
+             (object_codec Block_rule_members.jsont) ~dec:(fun x -> Block x)
          in
          let case_Challenge =
            Jsont.Object.Case.map (Stdlib.Option.Some "challenge")
-             (object_codec Challenge_rule.jsont) ~dec:(fun x -> Challenge x)
+             (object_codec Challenge_rule_members.jsont) ~dec:(fun x ->
+               Challenge x)
          in
          let case_Compress_response =
            Jsont.Object.Case.map (Stdlib.Option.Some "compress_response")
-             (object_codec Compress_response_rule.jsont) ~dec:(fun x ->
+             (object_codec Compress_response_rule_members.jsont) ~dec:(fun x ->
                Compress_response x)
          in
          let case_Ddos_dynamic =
            Jsont.Object.Case.map (Stdlib.Option.Some "ddos_dynamic")
-             (object_codec Ddos_dynamic_rule.jsont) ~dec:(fun x ->
+             (object_codec Ddos_dynamic_rule_members.jsont) ~dec:(fun x ->
                Ddos_dynamic x)
          in
          let case_Execute =
            Jsont.Object.Case.map (Stdlib.Option.Some "execute")
-             (object_codec Execute_rule.jsont) ~dec:(fun x -> Execute x)
+             (object_codec Execute_rule_members.jsont) ~dec:(fun x -> Execute x)
          in
          let case_Force_connection_close =
            Jsont.Object.Case.map (Stdlib.Option.Some "force_connection_close")
-             (object_codec Force_connection_close_rule.jsont) ~dec:(fun x ->
-               Force_connection_close x)
+             (object_codec Force_connection_close_rule_members.jsont)
+             ~dec:(fun x -> Force_connection_close x)
          in
          let case_Js_challenge =
            Jsont.Object.Case.map (Stdlib.Option.Some "js_challenge")
-             (object_codec Js_challenge_rule.jsont) ~dec:(fun x ->
+             (object_codec Js_challenge_rule_members.jsont) ~dec:(fun x ->
                Js_challenge x)
          in
          let case_Log =
            Jsont.Object.Case.map (Stdlib.Option.Some "log")
-             (object_codec Log_rule.jsont) ~dec:(fun x -> Log x)
+             (object_codec Log_rule_members.jsont) ~dec:(fun x -> Log x)
          in
          let case_Log_custom_field =
            Jsont.Object.Case.map (Stdlib.Option.Some "log_custom_field")
-             (object_codec Log_custom_field_rule.jsont) ~dec:(fun x ->
+             (object_codec Log_custom_field_rule_members.jsont) ~dec:(fun x ->
                Log_custom_field x)
          in
          let case_Managed_challenge =
            Jsont.Object.Case.map (Stdlib.Option.Some "managed_challenge")
-             (object_codec Managed_challenge_rule.jsont) ~dec:(fun x ->
+             (object_codec Managed_challenge_rule_members.jsont) ~dec:(fun x ->
                Managed_challenge x)
          in
          let case_Redirect =
            Jsont.Object.Case.map (Stdlib.Option.Some "redirect")
-             (object_codec Redirect_rule.jsont) ~dec:(fun x -> Redirect x)
+             (object_codec Redirect_rule_members.jsont) ~dec:(fun x ->
+               Redirect x)
          in
          let case_Rewrite =
            Jsont.Object.Case.map (Stdlib.Option.Some "rewrite")
-             (object_codec Rewrite_rule.jsont) ~dec:(fun x -> Rewrite x)
+             (object_codec Rewrite_rule_members.jsont) ~dec:(fun x -> Rewrite x)
          in
          let case_Route =
            Jsont.Object.Case.map (Stdlib.Option.Some "route")
-             (object_codec Route_rule.jsont) ~dec:(fun x -> Route x)
+             (object_codec Route_rule_members.jsont) ~dec:(fun x -> Route x)
          in
          let case_Score =
            Jsont.Object.Case.map (Stdlib.Option.Some "score")
-             (object_codec Score_rule.jsont) ~dec:(fun x -> Score x)
+             (object_codec Score_rule_members.jsont) ~dec:(fun x -> Score x)
          in
          let case_Serve_error =
            Jsont.Object.Case.map (Stdlib.Option.Some "serve_error")
-             (object_codec Serve_error_rule.jsont) ~dec:(fun x -> Serve_error x)
+             (object_codec Serve_error_rule_members.jsont) ~dec:(fun x ->
+               Serve_error x)
          in
          let case_Set_cache_control =
            Jsont.Object.Case.map (Stdlib.Option.Some "set_cache_control")
-             (object_codec Set_cache_control_rule.jsont) ~dec:(fun x ->
+             (object_codec Set_cache_control_rule_members.jsont) ~dec:(fun x ->
                Set_cache_control x)
          in
          let case_Set_cache_settings =
            Jsont.Object.Case.map (Stdlib.Option.Some "set_cache_settings")
-             (object_codec Set_cache_settings_rule.jsont) ~dec:(fun x ->
+             (object_codec Set_cache_settings_rule_members.jsont) ~dec:(fun x ->
                Set_cache_settings x)
          in
          let case_Set_cache_tags =
            Jsont.Object.Case.map (Stdlib.Option.Some "set_cache_tags")
-             (object_codec Set_cache_tags_rule.jsont) ~dec:(fun x ->
+             (object_codec Set_cache_tags_rule_members.jsont) ~dec:(fun x ->
                Set_cache_tags x)
          in
          let case_Set_config =
            Jsont.Object.Case.map (Stdlib.Option.Some "set_config")
-             (object_codec Set_config_rule.jsont) ~dec:(fun x -> Set_config x)
+             (object_codec Set_config_rule_members.jsont) ~dec:(fun x ->
+               Set_config x)
          in
          let case_Skip =
            Jsont.Object.Case.map (Stdlib.Option.Some "skip")
-             (object_codec Skip_rule.jsont) ~dec:(fun x -> Skip x)
+             (object_codec Skip_rule_members.jsont) ~dec:(fun x -> Skip x)
          in
          let case_Transform_response_html =
            Jsont.Object.Case.map (Stdlib.Option.Some "transform_response_html")
-             (object_codec Transform_response_html_rule.jsont) ~dec:(fun x ->
-               Transform_response_html x)
+             (object_codec Transform_response_html_rule_members.jsont)
+             ~dec:(fun x -> Transform_response_html x)
          in
          let case_other =
            Jsont.Object.Case.map Stdlib.Option.None
@@ -4158,8 +4163,2480 @@ module Account_or_zone = struct
            Jsont.string))
 end
 
+module Block_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Block_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Block_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Block_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Challenge_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Jsont.json option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Challenge_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Compress_response_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Compress_response_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Compress_response_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Compress_response_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Ddos_dynamic_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Jsont.json option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ddos_dynamic_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Execute_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Execute_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Execute_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Execute_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Force_connection_close_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Jsont.json option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Force_connection_close_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Js_challenge_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Jsont.json option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Js_challenge_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Log_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Jsont.json option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Log_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Log_custom_field_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Log_custom_field_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Log_custom_field_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Log_custom_field_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Managed_challenge_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Jsont.json option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Managed_challenge_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Redirect_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Redirect_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Redirect_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Redirect_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Rewrite_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Rewrite_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rewrite_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Rewrite_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Route_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Route_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Route_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Route_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Score_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Score_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Score_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Score_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Serve_error_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Serve_error_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Serve_error_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Serve_error_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Set_cache_control_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Set_cache_control_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_cache_control_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Set_cache_control_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Set_cache_settings_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Set_cache_settings_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_cache_settings_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Set_cache_settings_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Set_cache_tags_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Set_cache_tags_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_cache_tags_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Set_cache_tags_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Set_config_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Set_config_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_config_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Set_config_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Skip_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Skip_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Skip_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Skip_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
+module Transform_response_html_rule = struct
+  type t = {
+    action : string option;
+    action_parameters : Transform_response_html_rule_action_parameters.t option;
+    categories : string list option;
+    description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    expression : string option;
+    id : string option;
+    last_updated : Ptime.t option;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    ref : string option;
+    version : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Transform_response_html_rule"
+           (fun
+             action
+             action_parameters
+             categories
+             description
+             enabled
+             exposed_credential_check
+             expression
+             id
+             last_updated
+             logging
+             ratelimit
+             ref
+             version
+           ->
+             {
+               action;
+               action_parameters;
+               categories;
+               description;
+               enabled;
+               exposed_credential_check;
+               expression;
+               id;
+               last_updated;
+               logging;
+               ratelimit;
+               ref;
+               version;
+             })
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "action_parameters"
+             (Jsont.option Transform_response_html_rule_action_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.action_parameters)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "exposed_credential_check"
+             (Jsont.option Rule_exposed_credential_check.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exposed_credential_check)
+        |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expression)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "last_updated"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_updated)
+        |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.logging)
+        |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ratelimit)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "version"
+             (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:""
+             ~enc_omit:(fun v -> v = "")
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?action ?action_parameters ?categories ?description ?enabled
+      ?exposed_credential_check ?expression ?id ?last_updated ?logging
+      ?ratelimit ?ref ?(version = "") () =
+    {
+      action;
+      action_parameters;
+      categories;
+      description;
+      enabled;
+      exposed_credential_check;
+      expression;
+      id;
+      last_updated;
+      logging;
+      ratelimit;
+      ref;
+      version;
+    }
+end
+
 module Request_rule = struct
-  type case =
+  type t =
     | Block of Block_rule.t
     | Challenge of Challenge_rule.t
     | Compress_response of Compress_response_rule.t
@@ -4183,299 +6660,432 @@ module Request_rule = struct
     | Transform_response_html of Transform_response_html_rule.t
     | Other of Jsont.json
 
-  type t = {
-    categories : string list option;
-    enabled : bool option;
-    exposed_credential_check : Rule_exposed_credential_check.t option;
-    expression : string option;
-    id : string option;
-    last_updated : Ptime.t option;
-    logging : Rule_logging.t option;
-    ratelimit : Rule_ratelimit.t option;
-    ref : string option;
-    version : string;
-    action : case;
-  }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
-         let known =
-           [
-             "block";
-             "challenge";
-             "compress_response";
-             "ddos_dynamic";
-             "execute";
-             "force_connection_close";
-             "js_challenge";
-             "log";
-             "log_custom_field";
-             "managed_challenge";
-             "redirect";
-             "rewrite";
-             "route";
-             "score";
-             "serve_error";
-             "set_cache_control";
-             "set_cache_settings";
-             "set_cache_tags";
-             "set_config";
-             "skip";
-             "transform_response_html";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Block =
-           Jsont.Object.Case.map (Stdlib.Option.Some "block")
-             (object_codec Block_rule.jsont) ~dec:(fun x -> Block x)
-         in
-         let case_Challenge =
-           Jsont.Object.Case.map (Stdlib.Option.Some "challenge")
-             (object_codec Challenge_rule.jsont) ~dec:(fun x -> Challenge x)
-         in
-         let case_Compress_response =
-           Jsont.Object.Case.map (Stdlib.Option.Some "compress_response")
-             (object_codec Compress_response_rule.jsont) ~dec:(fun x ->
-               Compress_response x)
-         in
-         let case_Ddos_dynamic =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ddos_dynamic")
-             (object_codec Ddos_dynamic_rule.jsont) ~dec:(fun x ->
-               Ddos_dynamic x)
-         in
-         let case_Execute =
-           Jsont.Object.Case.map (Stdlib.Option.Some "execute")
-             (object_codec Execute_rule.jsont) ~dec:(fun x -> Execute x)
-         in
-         let case_Force_connection_close =
-           Jsont.Object.Case.map (Stdlib.Option.Some "force_connection_close")
-             (object_codec Force_connection_close_rule.jsont) ~dec:(fun x ->
-               Force_connection_close x)
-         in
-         let case_Js_challenge =
-           Jsont.Object.Case.map (Stdlib.Option.Some "js_challenge")
-             (object_codec Js_challenge_rule.jsont) ~dec:(fun x ->
-               Js_challenge x)
-         in
-         let case_Log =
-           Jsont.Object.Case.map (Stdlib.Option.Some "log")
-             (object_codec Log_rule.jsont) ~dec:(fun x -> Log x)
-         in
-         let case_Log_custom_field =
-           Jsont.Object.Case.map (Stdlib.Option.Some "log_custom_field")
-             (object_codec Log_custom_field_rule.jsont) ~dec:(fun x ->
-               Log_custom_field x)
-         in
-         let case_Managed_challenge =
-           Jsont.Object.Case.map (Stdlib.Option.Some "managed_challenge")
-             (object_codec Managed_challenge_rule.jsont) ~dec:(fun x ->
-               Managed_challenge x)
-         in
-         let case_Redirect =
-           Jsont.Object.Case.map (Stdlib.Option.Some "redirect")
-             (object_codec Redirect_rule.jsont) ~dec:(fun x -> Redirect x)
-         in
-         let case_Rewrite =
-           Jsont.Object.Case.map (Stdlib.Option.Some "rewrite")
-             (object_codec Rewrite_rule.jsont) ~dec:(fun x -> Rewrite x)
-         in
-         let case_Route =
-           Jsont.Object.Case.map (Stdlib.Option.Some "route")
-             (object_codec Route_rule.jsont) ~dec:(fun x -> Route x)
-         in
-         let case_Score =
-           Jsont.Object.Case.map (Stdlib.Option.Some "score")
-             (object_codec Score_rule.jsont) ~dec:(fun x -> Score x)
-         in
-         let case_Serve_error =
-           Jsont.Object.Case.map (Stdlib.Option.Some "serve_error")
-             (object_codec Serve_error_rule.jsont) ~dec:(fun x -> Serve_error x)
-         in
-         let case_Set_cache_control =
-           Jsont.Object.Case.map (Stdlib.Option.Some "set_cache_control")
-             (object_codec Set_cache_control_rule.jsont) ~dec:(fun x ->
-               Set_cache_control x)
-         in
-         let case_Set_cache_settings =
-           Jsont.Object.Case.map (Stdlib.Option.Some "set_cache_settings")
-             (object_codec Set_cache_settings_rule.jsont) ~dec:(fun x ->
-               Set_cache_settings x)
-         in
-         let case_Set_cache_tags =
-           Jsont.Object.Case.map (Stdlib.Option.Some "set_cache_tags")
-             (object_codec Set_cache_tags_rule.jsont) ~dec:(fun x ->
-               Set_cache_tags x)
-         in
-         let case_Set_config =
-           Jsont.Object.Case.map (Stdlib.Option.Some "set_config")
-             (object_codec Set_config_rule.jsont) ~dec:(fun x -> Set_config x)
-         in
-         let case_Skip =
-           Jsont.Object.Case.map (Stdlib.Option.Some "skip")
-             (object_codec Skip_rule.jsont) ~dec:(fun x -> Skip x)
-         in
-         let case_Transform_response_html =
-           Jsont.Object.Case.map (Stdlib.Option.Some "transform_response_html")
-             (object_codec Transform_response_html_rule.jsont) ~dec:(fun x ->
-               Transform_response_html x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Request_rule"
-           (fun
-             categories
-             enabled
-             exposed_credential_check
-             expression
-             id
-             last_updated
-             logging
-             ratelimit
-             ref
-             version
-             action
-           ->
-             {
-               categories;
-               enabled;
-               exposed_credential_check;
-               expression;
-               id;
-               last_updated;
-               logging;
-               ratelimit;
-               ref;
-               version;
-               action;
-             })
-         |> Jsont.Object.mem "categories"
-              (Jsont.option (Jsont.list Jsont.string))
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.categories)
-         |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.enabled)
-         |> Jsont.Object.mem "exposed_credential_check"
-              (Jsont.option Rule_exposed_credential_check.jsont)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.exposed_credential_check)
-         |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.expression)
-         |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.id)
-         |> Jsont.Object.mem "last_updated"
-              (Cloudflare_runtime.optional Openapi_runtime.date_time)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.last_updated)
-         |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.logging)
-         |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.ratelimit)
-         |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.ref)
-         |> Jsont.Object.mem "version"
-              (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:""
-              ~enc_omit:(fun v -> v = "")
-              ~enc:(fun (r : t) -> r.version)
-         |> Jsont.Object.case_mem "action"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.action)
-              ~enc_case:(function
-                | Block x -> Jsont.Object.Case.value case_Block x
-                | Challenge x -> Jsont.Object.Case.value case_Challenge x
-                | Compress_response x ->
-                    Jsont.Object.Case.value case_Compress_response x
-                | Ddos_dynamic x -> Jsont.Object.Case.value case_Ddos_dynamic x
-                | Execute x -> Jsont.Object.Case.value case_Execute x
-                | Force_connection_close x ->
-                    Jsont.Object.Case.value case_Force_connection_close x
-                | Js_challenge x -> Jsont.Object.Case.value case_Js_challenge x
-                | Log x -> Jsont.Object.Case.value case_Log x
-                | Log_custom_field x ->
-                    Jsont.Object.Case.value case_Log_custom_field x
-                | Managed_challenge x ->
-                    Jsont.Object.Case.value case_Managed_challenge x
-                | Redirect x -> Jsont.Object.Case.value case_Redirect x
-                | Rewrite x -> Jsont.Object.Case.value case_Rewrite x
-                | Route x -> Jsont.Object.Case.value case_Route x
-                | Score x -> Jsont.Object.Case.value case_Score x
-                | Serve_error x -> Jsont.Object.Case.value case_Serve_error x
-                | Set_cache_control x ->
-                    Jsont.Object.Case.value case_Set_cache_control x
-                | Set_cache_settings x ->
-                    Jsont.Object.Case.value case_Set_cache_settings x
-                | Set_cache_tags x ->
-                    Jsont.Object.Case.value case_Set_cache_tags x
-                | Set_config x -> Jsont.Object.Case.value case_Set_config x
-                | Skip x -> Jsont.Object.Case.value case_Skip x
-                | Transform_response_html x ->
-                    Jsont.Object.Case.value case_Transform_response_html x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Block;
-                  make case_Challenge;
-                  make case_Compress_response;
-                  make case_Ddos_dynamic;
-                  make case_Execute;
-                  make case_Force_connection_close;
-                  make case_Js_challenge;
-                  make case_Log;
-                  make case_Log_custom_field;
-                  make case_Managed_challenge;
-                  make case_Redirect;
-                  make case_Rewrite;
-                  make case_Route;
-                  make case_Score;
-                  make case_Serve_error;
-                  make case_Set_cache_control;
-                  make case_Set_cache_settings;
-                  make case_Set_cache_tags;
-                  make case_Set_config;
-                  make case_Skip;
-                  make case_Transform_response_html;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Request_rule" ~tag:"action"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "block" ->
+                 Block (Cloudflare_runtime.Tagged.case Block_rule.jsont j)
+             | Stdlib.Option.Some "challenge" ->
+                 Challenge
+                   (Cloudflare_runtime.Tagged.case Challenge_rule.jsont j)
+             | Stdlib.Option.Some "compress_response" ->
+                 Compress_response
+                   (Cloudflare_runtime.Tagged.case Compress_response_rule.jsont
+                      j)
+             | Stdlib.Option.Some "ddos_dynamic" ->
+                 Ddos_dynamic
+                   (Cloudflare_runtime.Tagged.case Ddos_dynamic_rule.jsont j)
+             | Stdlib.Option.Some "execute" ->
+                 Execute (Cloudflare_runtime.Tagged.case Execute_rule.jsont j)
+             | Stdlib.Option.Some "force_connection_close" ->
+                 Force_connection_close
+                   (Cloudflare_runtime.Tagged.case
+                      Force_connection_close_rule.jsont j)
+             | Stdlib.Option.Some "js_challenge" ->
+                 Js_challenge
+                   (Cloudflare_runtime.Tagged.case Js_challenge_rule.jsont j)
+             | Stdlib.Option.Some "log" ->
+                 Log (Cloudflare_runtime.Tagged.case Log_rule.jsont j)
+             | Stdlib.Option.Some "log_custom_field" ->
+                 Log_custom_field
+                   (Cloudflare_runtime.Tagged.case Log_custom_field_rule.jsont j)
+             | Stdlib.Option.Some "managed_challenge" ->
+                 Managed_challenge
+                   (Cloudflare_runtime.Tagged.case Managed_challenge_rule.jsont
+                      j)
+             | Stdlib.Option.Some "redirect" ->
+                 Redirect (Cloudflare_runtime.Tagged.case Redirect_rule.jsont j)
+             | Stdlib.Option.Some "rewrite" ->
+                 Rewrite (Cloudflare_runtime.Tagged.case Rewrite_rule.jsont j)
+             | Stdlib.Option.Some "route" ->
+                 Route (Cloudflare_runtime.Tagged.case Route_rule.jsont j)
+             | Stdlib.Option.Some "score" ->
+                 Score (Cloudflare_runtime.Tagged.case Score_rule.jsont j)
+             | Stdlib.Option.Some "serve_error" ->
+                 Serve_error
+                   (Cloudflare_runtime.Tagged.case Serve_error_rule.jsont j)
+             | Stdlib.Option.Some "set_cache_control" ->
+                 Set_cache_control
+                   (Cloudflare_runtime.Tagged.case Set_cache_control_rule.jsont
+                      j)
+             | Stdlib.Option.Some "set_cache_settings" ->
+                 Set_cache_settings
+                   (Cloudflare_runtime.Tagged.case Set_cache_settings_rule.jsont
+                      j)
+             | Stdlib.Option.Some "set_cache_tags" ->
+                 Set_cache_tags
+                   (Cloudflare_runtime.Tagged.case Set_cache_tags_rule.jsont j)
+             | Stdlib.Option.Some "set_config" ->
+                 Set_config
+                   (Cloudflare_runtime.Tagged.case Set_config_rule.jsont j)
+             | Stdlib.Option.Some "skip" ->
+                 Skip (Cloudflare_runtime.Tagged.case Skip_rule.jsont j)
+             | Stdlib.Option.Some "transform_response_html" ->
+                 Transform_response_html
+                   (Cloudflare_runtime.Tagged.case
+                      Transform_response_html_rule.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Block x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "block"
+                   Block_rule.jsont x
+             | Challenge x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "challenge"
+                   Challenge_rule.jsont x
+             | Compress_response x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "compress_response" Compress_response_rule.jsont x
+             | Ddos_dynamic x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "ddos_dynamic" Ddos_dynamic_rule.jsont x
+             | Execute x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "execute"
+                   Execute_rule.jsont x
+             | Force_connection_close x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "force_connection_close" Force_connection_close_rule.jsont x
+             | Js_challenge x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "js_challenge" Js_challenge_rule.jsont x
+             | Log x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "log"
+                   Log_rule.jsont x
+             | Log_custom_field x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "log_custom_field" Log_custom_field_rule.jsont x
+             | Managed_challenge x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "managed_challenge" Managed_challenge_rule.jsont x
+             | Redirect x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "redirect"
+                   Redirect_rule.jsont x
+             | Rewrite x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "rewrite"
+                   Rewrite_rule.jsont x
+             | Route x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "route"
+                   Route_rule.jsont x
+             | Score x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "score"
+                   Score_rule.jsont x
+             | Serve_error x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "serve_error" Serve_error_rule.jsont x
+             | Set_cache_control x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "set_cache_control" Set_cache_control_rule.jsont x
+             | Set_cache_settings x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "set_cache_settings" Set_cache_settings_rule.jsont x
+             | Set_cache_tags x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "set_cache_tags" Set_cache_tags_rule.jsont x
+             | Set_config x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "set_config" Set_config_rule.jsont x
+             | Skip x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "skip"
+                   Skip_rule.jsont x
+             | Transform_response_html x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action"
+                   "transform_response_html" Transform_response_html_rule.jsont
+                   x
+             | Other j -> j)))
 
-  let make ?categories ?enabled ?exposed_credential_check ?expression ?id
-      ?last_updated ?logging ?ratelimit ?ref ?(version = "") ~action () =
-    {
-      categories;
-      enabled;
-      exposed_credential_check;
-      expression;
-      id;
-      last_updated;
-      logging;
-      ratelimit;
-      ref;
-      version;
-      action;
+  module Shared__ = struct
+    type t = {
+      categories : string list option;
+      exposed_credential_check : Rule_exposed_credential_check.t option;
+      expression : string option;
+      id : string option;
+      last_updated : Ptime.t option;
+      logging : Rule_logging.t option;
+      ratelimit : Rule_ratelimit.t option;
+      ref : string option;
+      version : string;
     }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Request_rule"
+             (fun
+               categories
+               exposed_credential_check
+               expression
+               id
+               last_updated
+               logging
+               ratelimit
+               ref
+               version
+             ->
+               {
+                 categories;
+                 exposed_credential_check;
+                 expression;
+                 id;
+                 last_updated;
+                 logging;
+                 ratelimit;
+                 ref;
+                 version;
+               })
+          |> Jsont.Object.mem "categories"
+               (Jsont.option (Jsont.list Jsont.string))
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.categories)
+          |> Jsont.Object.mem "exposed_credential_check"
+               (Jsont.option Rule_exposed_credential_check.jsont)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.exposed_credential_check)
+          |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.expression)
+          |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.id)
+          |> Jsont.Object.mem "last_updated"
+               (Cloudflare_runtime.optional Openapi_runtime.date_time)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.last_updated)
+          |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.logging)
+          |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.ratelimit)
+          |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.ref)
+          |> Jsont.Object.mem "version"
+               (Cloudflare_runtime.lenient "" Jsont.string)
+               ~dec_absent:""
+               ~enc_omit:(fun v -> v = "")
+               ~enc:(fun (r : t) -> r.version)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let categories = function
+    | Block x -> x.categories
+    | Challenge x -> x.categories
+    | Compress_response x -> x.categories
+    | Ddos_dynamic x -> x.categories
+    | Execute x -> x.categories
+    | Force_connection_close x -> x.categories
+    | Js_challenge x -> x.categories
+    | Log x -> x.categories
+    | Log_custom_field x -> x.categories
+    | Managed_challenge x -> x.categories
+    | Redirect x -> x.categories
+    | Rewrite x -> x.categories
+    | Route x -> x.categories
+    | Score x -> x.categories
+    | Serve_error x -> x.categories
+    | Set_cache_control x -> x.categories
+    | Set_cache_settings x -> x.categories
+    | Set_cache_tags x -> x.categories
+    | Set_config x -> x.categories
+    | Skip x -> x.categories
+    | Transform_response_html x -> x.categories
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).categories
+
+  let exposed_credential_check = function
+    | Block x -> x.exposed_credential_check
+    | Challenge x -> x.exposed_credential_check
+    | Compress_response x -> x.exposed_credential_check
+    | Ddos_dynamic x -> x.exposed_credential_check
+    | Execute x -> x.exposed_credential_check
+    | Force_connection_close x -> x.exposed_credential_check
+    | Js_challenge x -> x.exposed_credential_check
+    | Log x -> x.exposed_credential_check
+    | Log_custom_field x -> x.exposed_credential_check
+    | Managed_challenge x -> x.exposed_credential_check
+    | Redirect x -> x.exposed_credential_check
+    | Rewrite x -> x.exposed_credential_check
+    | Route x -> x.exposed_credential_check
+    | Score x -> x.exposed_credential_check
+    | Serve_error x -> x.exposed_credential_check
+    | Set_cache_control x -> x.exposed_credential_check
+    | Set_cache_settings x -> x.exposed_credential_check
+    | Set_cache_tags x -> x.exposed_credential_check
+    | Set_config x -> x.exposed_credential_check
+    | Skip x -> x.exposed_credential_check
+    | Transform_response_html x -> x.exposed_credential_check
+    | Other j ->
+        (Cloudflare_runtime.Tagged.case Shared__.jsont j)
+          .exposed_credential_check
+
+  let expression = function
+    | Block x -> x.expression
+    | Challenge x -> x.expression
+    | Compress_response x -> x.expression
+    | Ddos_dynamic x -> x.expression
+    | Execute x -> x.expression
+    | Force_connection_close x -> x.expression
+    | Js_challenge x -> x.expression
+    | Log x -> x.expression
+    | Log_custom_field x -> x.expression
+    | Managed_challenge x -> x.expression
+    | Redirect x -> x.expression
+    | Rewrite x -> x.expression
+    | Route x -> x.expression
+    | Score x -> x.expression
+    | Serve_error x -> x.expression
+    | Set_cache_control x -> x.expression
+    | Set_cache_settings x -> x.expression
+    | Set_cache_tags x -> x.expression
+    | Set_config x -> x.expression
+    | Skip x -> x.expression
+    | Transform_response_html x -> x.expression
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).expression
+
+  let id = function
+    | Block x -> x.id
+    | Challenge x -> x.id
+    | Compress_response x -> x.id
+    | Ddos_dynamic x -> x.id
+    | Execute x -> x.id
+    | Force_connection_close x -> x.id
+    | Js_challenge x -> x.id
+    | Log x -> x.id
+    | Log_custom_field x -> x.id
+    | Managed_challenge x -> x.id
+    | Redirect x -> x.id
+    | Rewrite x -> x.id
+    | Route x -> x.id
+    | Score x -> x.id
+    | Serve_error x -> x.id
+    | Set_cache_control x -> x.id
+    | Set_cache_settings x -> x.id
+    | Set_cache_tags x -> x.id
+    | Set_config x -> x.id
+    | Skip x -> x.id
+    | Transform_response_html x -> x.id
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).id
+
+  let last_updated = function
+    | Block x -> x.last_updated
+    | Challenge x -> x.last_updated
+    | Compress_response x -> x.last_updated
+    | Ddos_dynamic x -> x.last_updated
+    | Execute x -> x.last_updated
+    | Force_connection_close x -> x.last_updated
+    | Js_challenge x -> x.last_updated
+    | Log x -> x.last_updated
+    | Log_custom_field x -> x.last_updated
+    | Managed_challenge x -> x.last_updated
+    | Redirect x -> x.last_updated
+    | Rewrite x -> x.last_updated
+    | Route x -> x.last_updated
+    | Score x -> x.last_updated
+    | Serve_error x -> x.last_updated
+    | Set_cache_control x -> x.last_updated
+    | Set_cache_settings x -> x.last_updated
+    | Set_cache_tags x -> x.last_updated
+    | Set_config x -> x.last_updated
+    | Skip x -> x.last_updated
+    | Transform_response_html x -> x.last_updated
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).last_updated
+
+  let logging = function
+    | Block x -> x.logging
+    | Challenge x -> x.logging
+    | Compress_response x -> x.logging
+    | Ddos_dynamic x -> x.logging
+    | Execute x -> x.logging
+    | Force_connection_close x -> x.logging
+    | Js_challenge x -> x.logging
+    | Log x -> x.logging
+    | Log_custom_field x -> x.logging
+    | Managed_challenge x -> x.logging
+    | Redirect x -> x.logging
+    | Rewrite x -> x.logging
+    | Route x -> x.logging
+    | Score x -> x.logging
+    | Serve_error x -> x.logging
+    | Set_cache_control x -> x.logging
+    | Set_cache_settings x -> x.logging
+    | Set_cache_tags x -> x.logging
+    | Set_config x -> x.logging
+    | Skip x -> x.logging
+    | Transform_response_html x -> x.logging
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).logging
+
+  let ratelimit = function
+    | Block x -> x.ratelimit
+    | Challenge x -> x.ratelimit
+    | Compress_response x -> x.ratelimit
+    | Ddos_dynamic x -> x.ratelimit
+    | Execute x -> x.ratelimit
+    | Force_connection_close x -> x.ratelimit
+    | Js_challenge x -> x.ratelimit
+    | Log x -> x.ratelimit
+    | Log_custom_field x -> x.ratelimit
+    | Managed_challenge x -> x.ratelimit
+    | Redirect x -> x.ratelimit
+    | Rewrite x -> x.ratelimit
+    | Route x -> x.ratelimit
+    | Score x -> x.ratelimit
+    | Serve_error x -> x.ratelimit
+    | Set_cache_control x -> x.ratelimit
+    | Set_cache_settings x -> x.ratelimit
+    | Set_cache_tags x -> x.ratelimit
+    | Set_config x -> x.ratelimit
+    | Skip x -> x.ratelimit
+    | Transform_response_html x -> x.ratelimit
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).ratelimit
+
+  let ref = function
+    | Block x -> x.ref
+    | Challenge x -> x.ref
+    | Compress_response x -> x.ref
+    | Ddos_dynamic x -> x.ref
+    | Execute x -> x.ref
+    | Force_connection_close x -> x.ref
+    | Js_challenge x -> x.ref
+    | Log x -> x.ref
+    | Log_custom_field x -> x.ref
+    | Managed_challenge x -> x.ref
+    | Redirect x -> x.ref
+    | Rewrite x -> x.ref
+    | Route x -> x.ref
+    | Score x -> x.ref
+    | Serve_error x -> x.ref
+    | Set_cache_control x -> x.ref
+    | Set_cache_settings x -> x.ref
+    | Set_cache_tags x -> x.ref
+    | Set_config x -> x.ref
+    | Skip x -> x.ref
+    | Transform_response_html x -> x.ref
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).ref
+
+  let version = function
+    | Block x -> x.version
+    | Challenge x -> x.version
+    | Compress_response x -> x.version
+    | Ddos_dynamic x -> x.version
+    | Execute x -> x.version
+    | Force_connection_close x -> x.version
+    | Js_challenge x -> x.version
+    | Log x -> x.version
+    | Log_custom_field x -> x.version
+    | Managed_challenge x -> x.version
+    | Redirect x -> x.version
+    | Rewrite x -> x.version
+    | Route x -> x.version
+    | Score x -> x.version
+    | Serve_error x -> x.version
+    | Set_cache_control x -> x.version
+    | Set_cache_settings x -> x.version
+    | Set_cache_tags x -> x.version
+    | Set_config x -> x.version
+    | Skip x -> x.version
+    | Transform_response_html x -> x.version
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).version
 end
 
 module Replace_body = struct

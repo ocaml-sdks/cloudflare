@@ -16,7 +16,7 @@ let roundtrip name codec s f =
 module T = Cloudflare_api_observability.Telemetry
 
 let rec filter (n : T.Filter_node.t) =
-  match n.kind with
+  match n with
   | Group g -> "(" ^ String.concat " " (List.map filter g.filters) ^ ")"
   | Filter l -> l.key
   | Other _ -> "?"
@@ -36,7 +36,7 @@ module S =
   Cloudflare_api_workers_for_platforms.Dispatch_namespaces.Scripts.Settings
 
 let binding (b : S.Binding_item.t) =
-  match b.type_ with
+  match b with
   | Kv_namespace k -> "kv " ^ k.name ^ "=" ^ k.namespace_id
   | Plain_text p -> "text " ^ p.name
   | Other _ -> "other"

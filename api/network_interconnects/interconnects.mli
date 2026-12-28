@@ -194,8 +194,8 @@ module Default_name_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [state = "Down"] in {!Status_info.t}. *)
-module Status_info_Down : sig
+(** The members of [state = "Down"] in {!Status_info.t}. *)
+module Status_info_down : sig
   type t = {
     reason : string option;  (** Diagnostic information, if available *)
   }
@@ -207,8 +207,8 @@ module Status_info_Down : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [state = "Unhealthy"] in {!Status_info.t}. *)
-module Status_info_Unhealthy : sig
+(** The members of [state = "Unhealthy"] in {!Status_info.t}. *)
+module Status_info_unhealthy : sig
   type t = {
     reason : string option;  (** Diagnostic information, if available *)
   }
@@ -222,22 +222,17 @@ end
 
 (** Response of {!val-status}. *)
 module Status_info : sig
-  type case =
-    | Pending
-    | Down of Status_info_Down.t
-    | Unhealthy of Status_info_Unhealthy.t
-    | Healthy
+  type t =
+    | Pending  (** [state = "Pending"] *)
+    | Down of Status_info_down.t  (** [state = "Down"] *)
+    | Unhealthy of Status_info_unhealthy.t  (** [state = "Unhealthy"] *)
+    | Healthy  (** [state = "Healthy"] *)
     | Other of Jsont.json
-        (** A [state] that was not known when these bindings were generated: the
-            object's members other than the common ones, [state] included. *)
-
-  type t = { state : case  (** The member [state] selects the case. *) }
+        (** An object whose [state] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : state:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

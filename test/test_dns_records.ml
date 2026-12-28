@@ -69,20 +69,9 @@ let () =
     (String.concat "&" (List.map (fun (k, v) -> k ^ "=" ^ v) op.query));
   print_endline "== encode a request body (create)";
   let body : Dns_record_post.t =
-    {
-      comment = Some (Some "Mail");
-      name = Some "example.com";
-      proxied = None;
-      tags = None;
-      ttl = Some 3600.;
-      type_ =
-        MX
-          {
-            settings = None;
-            content = Some "mx.example.com";
-            priority = Some 10.;
-          };
-    }
+    MX
+      (Mx_record.make ~comment:"Mail" ~name:"example.com" ~ttl:3600.
+         ~content:"mx.example.com" ~priority:10. ())
   in
   let op = create ~zone_id:"z" ~body () in
   (match op.body with
@@ -99,21 +88,13 @@ let () =
 let () =
   print_endline "== encode an unknown-type record (Other)";
   let r : Dns_record_post.t =
-    {
-      comment = None;
-      name = Some "x.example.com";
-      proxied = None;
-      tags = None;
-      ttl = None;
-      type_ =
-        Other
-          (Jsont.Json.object'
-             [
-               Jsont.Json.mem
-                 (Jsont.Json.name "content")
-                 (Jsont.Json.string "z");
-             ]);
-    }
+    Other
+      (Jsont.Json.object'
+         [
+           Jsont.Json.mem (Jsont.Json.name "name")
+             (Jsont.Json.string "x.example.com");
+           Jsont.Json.mem (Jsont.Json.name "content") (Jsont.Json.string "z");
+         ])
   in
   print_endline
     ("  " ^ Result.get_ok (Jsont_bytesrw.encode_string Dns_record_post.jsont r))

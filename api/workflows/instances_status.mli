@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Members specific to [status = "terminate"] in {!Edit_body.t}. *)
-module Edit_body_Terminate : sig
+(** The members of [status = "terminate"] in {!Edit_body.t}. *)
+module Edit_body_terminate : sig
   type t = { rollback : bool option  (** Run rollback before terminating. *) }
 
   val jsont : t Jsont.t
@@ -15,8 +15,8 @@ module Edit_body_Terminate : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [type] member of {!Edit_body_Restart_from.t}. *)
-module Edit_body_Restart_from_type : sig
+(** Type of the [type] member of {!Edit_body_restart_from.t}. *)
+module Edit_body_restart_from_type : sig
   type t =
     | Do
     | Sleep
@@ -34,11 +34,11 @@ module Edit_body_Restart_from_type : sig
 end
 
 (** Step to restart from. *)
-module Edit_body_Restart_from : sig
+module Edit_body_restart_from : sig
   type t = {
     count : int64 option;
     name : string;
-    type_ : Edit_body_Restart_from_type.t option;
+    type_ : Edit_body_restart_from_type.t option;
   }
 
   val jsont : t Jsont.t
@@ -47,43 +47,38 @@ module Edit_body_Restart_from : sig
   val make :
     ?count:int64 ->
     name:string ->
-    ?type_:Edit_body_Restart_from_type.t ->
+    ?type_:Edit_body_restart_from_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [status = "restart"] in {!Edit_body.t}. *)
-module Edit_body_Restart : sig
+(** The members of [status = "restart"] in {!Edit_body.t}. *)
+module Edit_body_restart : sig
   type t = {
-    from : Edit_body_Restart_from.t option;  (** Step to restart from. *)
+    from : Edit_body_restart_from.t option;  (** Step to restart from. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?from:Edit_body_Restart_from.t -> unit -> t
+  val make : ?from:Edit_body_restart_from.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
-  type case =
-    | Pause
-    | Resume
-    | Terminate of Edit_body_Terminate.t
-    | Restart of Edit_body_Restart.t
+  type t =
+    | Pause  (** [status = "pause"] *)
+    | Resume  (** [status = "resume"] *)
+    | Terminate of Edit_body_terminate.t  (** [status = "terminate"] *)
+    | Restart of Edit_body_restart.t  (** [status = "restart"] *)
     | Other of Jsont.json
-        (** A [status] that was not known when these bindings were generated: the
-            object's members other than the common ones, [status] included. *)
-
-  type t = { status : case  (** The member [status] selects the case. *) }
+        (** An object whose [status] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : status:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Edit_result.t}. *)

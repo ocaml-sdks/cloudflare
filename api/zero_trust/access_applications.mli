@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** Type of the [overrides] member of {!End_user_destinations_item.t}. *)
+(** Type of the [overrides] member of {!End_user_public_destination.t}. *)
 module Destination_overrides_item : sig
   type t = {
     behavior : string;
@@ -24,9 +24,11 @@ Example: [/health/*]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "public"] in {!End_user_destinations_item.t}. *)
 module End_user_public_destination : sig
   type t = {
+    overrides : Destination_overrides_item.t list option;
+        (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
+    type_ : string option;
     uri : string;
         (** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. *)
   }
@@ -34,26 +36,39 @@ module End_user_public_destination : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : uri:string -> unit -> t
+  val make :
+    ?overrides:Destination_overrides_item.t list ->
+    ?type_:string ->
+    uri:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "worker"] in {!End_user_destinations_item.t}. *)
 module End_user_worker_destination : sig
   type t = {
+    overrides : Destination_overrides_item.t list option;
+        (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
+    type_ : string;  (** Always ["worker"]: [make] sets it. *)
     worker_id : string;  (** The ID of the Cloudflare Worker to secure. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : worker_id:string -> unit -> t
+  val make :
+    ?overrides:Destination_overrides_item.t list ->
+    worker_id:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "preview_worker"] in {!End_user_destinations_item.t}. *)
 module End_user_preview_worker_destination : sig
   type t = {
+    overrides : Destination_overrides_item.t list option;
+        (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
+    type_ : string;  (** Always ["preview_worker"]: [make] sets it. *)
     worker_id : string;
         (** The ID of the Cloudflare Worker whose previews to secure. *)
   }
@@ -61,34 +76,64 @@ module End_user_preview_worker_destination : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : worker_id:string -> unit -> t
+  val make :
+    ?overrides:Destination_overrides_item.t list ->
+    worker_id:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [destinations] member of {!App_response_end_user_application.t}. *)
-module End_user_destinations_item : sig
-  type case =
-    | Public of End_user_public_destination.t
-    | Worker of End_user_worker_destination.t
-    | Preview_worker of End_user_preview_worker_destination.t
-    | All_workers
-    | All_preview_workers
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
+module End_user_all_workers_destination : sig
   type t = {
     overrides : Destination_overrides_item.t list option;
         (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
-    type_ : case;  (** The member [type] selects the case. *)
+    type_ : string;  (** Always ["all_workers"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?overrides:Destination_overrides_item.t list -> type_:case -> unit -> t
+  val make : ?overrides:Destination_overrides_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+module End_user_all_preview_workers_destination : sig
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+        (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
+    type_ : string;  (** Always ["all_preview_workers"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?overrides:Destination_overrides_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [destinations] member of {!App_response_end_user_application.t}. *)
+module End_user_destinations_item : sig
+  type t =
+    | Public of End_user_public_destination.t  (** [type = "public"] *)
+    | Worker of End_user_worker_destination.t  (** [type = "worker"] *)
+    | Preview_worker of End_user_preview_worker_destination.t
+        (** [type = "preview_worker"] *)
+    | All_workers of End_user_all_workers_destination.t
+        (** [type = "all_workers"] *)
+    | All_preview_workers of End_user_all_preview_workers_destination.t
+        (** [type = "all_preview_workers"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val overrides : t -> Destination_overrides_item.t list option
+  (** The member [overrides], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
 end
 
 (** Settings for the OAuth 2.0 Device Authorization Grant ({{:https://datatracker.ietf.org/doc/html/rfc8628} RFC 8628}), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. *)
@@ -338,7 +383,7 @@ Example: [-1]. *)
 end
 
 (** A public hostname that Access will secure. Public destinations support sub-domain and path. Wildcard '*' can be used in the definition. *)
-module Destinations_item_Public : sig
+module Destinations_item_public : sig
   type t = {
     overrides : Destination_overrides_item.t list option;
         (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
@@ -355,7 +400,7 @@ module Destinations_item_Public : sig
 end
 
 (** The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match. *)
-module Destinations_item_Private_l4_protocol : sig
+module Destinations_item_private_l4_protocol : sig
   type t =
     | Tcp
     | Udp
@@ -372,13 +417,13 @@ module Destinations_item_Private_l4_protocol : sig
 end
 
 (** Private destination *)
-module Destinations_item_Private : sig
+module Destinations_item_private : sig
   type t = {
     cidr : string option;
         (** The CIDR range of the destination. Single IPs will be computed as /32. *)
     hostname : string option;
         (** The hostname of the destination. Matches a valid SNI served by an HTTPS origin. *)
-    l4_protocol : Destinations_item_Private_l4_protocol.t option;
+    l4_protocol : Destinations_item_private_l4_protocol.t option;
         (** The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match. *)
     port_range : string option;
         (** The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match. *)
@@ -392,7 +437,7 @@ module Destinations_item_Private : sig
   val make :
     ?cidr:string ->
     ?hostname:string ->
-    ?l4_protocol:Destinations_item_Private_l4_protocol.t ->
+    ?l4_protocol:Destinations_item_private_l4_protocol.t ->
     ?port_range:string ->
     ?vnet_id:string ->
     unit ->
@@ -401,7 +446,7 @@ module Destinations_item_Private : sig
 end
 
 (** A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal. *)
-module Destinations_item_Via_mcp_server_portal : sig
+module Destinations_item_via_mcp_server_portal : sig
   type t = {
     mcp_server_id : string option;
         (** The MCP server id configured in ai-controls. *)
@@ -415,7 +460,7 @@ module Destinations_item_Via_mcp_server_portal : sig
 end
 
 (** A specific Cloudflare Worker that Access will secure. All requests routed to the specified Worker, including its preview deployments, will be protected. The [preview_worker] and [public] destination types takes precedence, so you can create separate applications to override the policies for the Worker's previews or specific paths. *)
-module Destinations_item_Worker : sig
+module Destinations_item_worker : sig
   type t = {
     overrides : Destination_overrides_item.t list option;
         (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
@@ -435,7 +480,7 @@ module Destinations_item_Worker : sig
 end
 
 (** A specific Cloudflare Worker whose preview deployments Access will secure. Only requests routed to the preview deployments of the specified Worker will be protected. The [public] destination type takes precedence, so you can create separate applications to override the policies for specific paths. *)
-module Destinations_item_Preview_worker : sig
+module Destinations_item_preview_worker : sig
   type t = {
     overrides : Destination_overrides_item.t list option;
         (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
@@ -455,7 +500,7 @@ module Destinations_item_Preview_worker : sig
 end
 
 (** Protects all Cloudflare Workers on the account with Access, including their preview deployments. At most one destination of this type can exist per account. The [worker], [preview_worker], [all_preview_workers], and [public] destination types take precedence, so you can create separate applications to override the policies for specific Workers, their previews, or specific paths. *)
-module Destinations_item_All_workers : sig
+module Destinations_item_all_workers : sig
   type t = {
     overrides : Destination_overrides_item.t list option;
         (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
@@ -469,7 +514,7 @@ module Destinations_item_All_workers : sig
 end
 
 (** Protects the preview deployments of all Cloudflare Workers on the account with Access. At most one destination of this type can exist per account. The [worker], [preview_worker], and [public] destination types take precedence, so you can create separate applications to override the policies for specific Workers, their previews, or specific paths. *)
-module Destinations_item_All_preview_workers : sig
+module Destinations_item_all_preview_workers : sig
   type t = {
     overrides : Destination_overrides_item.t list option;
         (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
@@ -484,25 +529,24 @@ end
 
 (** Type of the [destinations] member of {!App_response_self_hosted_application.t}. *)
 module Destinations_item : sig
-  type case =
-    | Public of Destinations_item_Public.t
-    | Private of Destinations_item_Private.t
-    | Via_mcp_server_portal of Destinations_item_Via_mcp_server_portal.t
-    | Worker of Destinations_item_Worker.t
-    | Preview_worker of Destinations_item_Preview_worker.t
-    | All_workers of Destinations_item_All_workers.t
-    | All_preview_workers of Destinations_item_All_preview_workers.t
+  type t =
+    | Public of Destinations_item_public.t  (** [type = "public"] *)
+    | Private of Destinations_item_private.t  (** [type = "private"] *)
+    | Via_mcp_server_portal of Destinations_item_via_mcp_server_portal.t
+        (** [type = "via_mcp_server_portal"] *)
+    | Worker of Destinations_item_worker.t  (** [type = "worker"] *)
+    | Preview_worker of Destinations_item_preview_worker.t
+        (** [type = "preview_worker"] *)
+    | All_workers of Destinations_item_all_workers.t
+        (** [type = "all_workers"] *)
+    | All_preview_workers of Destinations_item_all_preview_workers.t
+        (** [type = "all_preview_workers"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [allowed_authenticators] member of {!Mfa_config.t}. *)
@@ -672,100 +716,22 @@ Always ["access_service_token"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Attributes for configuring HTTP Basic authentication scheme for SCIM provisioning to an application. *)
-module Scim_config_authentication_http_basic_2 : sig
-  type t = {
-    password : string;
-        (** Password used to authenticate with the remote SCIM service. *)
-    user : string;
-        (** User name used to authenticate with the remote SCIM service. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : password:string -> user:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Attributes for configuring OAuth Bearer Token authentication scheme for SCIM provisioning to an application. *)
-module Scim_config_authentication_oauth_bearer_token_2 : sig
-  type t = {
-    token : string;
-        (** Token used to authenticate with the remote SCIM service. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : token:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Attributes for configuring OAuth 2 authentication scheme for SCIM provisioning to an application. *)
-module Scim_config_authentication_oauth2_2 : sig
-  type t = {
-    authorization_url : string;
-        (** URL used to generate the auth code used during token generation. *)
-    client_id : string;
-        (** Client ID used to authenticate when generating a token for authenticating with the remote SCIM service. *)
-    client_secret : string;
-        (** Secret used to authenticate when generating a token for authenticating with the remove SCIM service. *)
-    scopes : string list option;
-        (** The authorization scopes to request when generating the token used to authenticate with the remove SCIM service. *)
-    token_url : string;
-        (** URL used to generate the token used to authenticate with the remote SCIM service. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    authorization_url:string ->
-    client_id:string ->
-    client_secret:string ->
-    ?scopes:string list ->
-    token_url:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Attributes for configuring Access Service Token authentication scheme for SCIM provisioning to an application. *)
-module Scim_config_authentication_access_service_token_2 : sig
-  type t = {
-    client_id : string;
-        (** Client ID of the Access service token used to authenticate with the remote service. *)
-    client_secret : string;
-        (** Client secret of the Access service token used to authenticate with the remote service. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : client_id:string -> client_secret:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** An alternative of {!Scim_config_authentication.t}. *)
 module Scim_config_single_authentication : sig
-  type case =
-    | Httpbasic of Scim_config_authentication_http_basic_2.t
-    | Oauthbearertoken of Scim_config_authentication_oauth_bearer_token_2.t
-    | Oauth2 of Scim_config_authentication_oauth2_2.t
-    | Access_service_token of
-        Scim_config_authentication_access_service_token_2.t
+  type t =
+    | Httpbasic of Scim_config_authentication_http_basic.t
+        (** [scheme = "httpbasic"] *)
+    | Oauthbearertoken of Scim_config_authentication_oauth_bearer_token.t
+        (** [scheme = "oauthbearertoken"] *)
+    | Oauth2 of Scim_config_authentication_oauth2.t  (** [scheme = "oauth2"] *)
+    | Access_service_token of Scim_config_authentication_access_service_token.t
+        (** [scheme = "access_service_token"] *)
     | Other of Jsont.json
-        (** A [scheme] that was not known when these bindings were generated: the
-            object's members other than the common ones, [scheme] included. *)
-
-  type t = { scheme : case  (** The member [scheme] selects the case. *) }
+        (** An object whose [scheme] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : scheme:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [authentication] member of {!Scim_config.t}. *)

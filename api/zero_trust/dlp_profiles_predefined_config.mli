@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** Type of the [pattern] member of {!Entry_Custom.t}. *)
+(** Type of the [pattern] member of {!Entry_custom.t}. *)
 module Pattern : sig
   type t = {
     regex : string;
@@ -19,11 +19,13 @@ module Pattern : sig
 end
 
 (** Custom Entry *)
-module Entry_Custom : sig
+module Entry_custom : sig
   type t = {
     created_at : Ptime.t option;
     description : string option;
     enabled : bool;  (** {b Deprecated.} *)
+    id : string;
+    name : string;
     pattern : Pattern.t;
     profile_id : string option;  (** {b Deprecated.} *)
     updated_at : Ptime.t option;
@@ -40,6 +42,8 @@ Returned by the entry endpoints. Not returned on entries embedded in other respo
     ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
+    id:string ->
+    name:string ->
     pattern:Pattern.t ->
     ?profile_id:string ->
     ?updated_at:Ptime.t ->
@@ -50,12 +54,14 @@ Returned by the entry endpoints. Not returned on entries embedded in other respo
 end
 
 (** Custom Prompt Topic Entry *)
-module Entry_Custom_prompt_topic : sig
+module Entry_custom_prompt_topic : sig
   type t = {
     created_at : Ptime.t option;
     description : string option;
         (** The optional description of the custom prompt topic entry. *)
     enabled : bool;  (** {b Deprecated.} *)
+    id : string;
+    name : string;
     updated_at : Ptime.t option;
   }
 
@@ -66,13 +72,15 @@ module Entry_Custom_prompt_topic : sig
     ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
+    id:string ->
+    name:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [confidence] member of {!Entry_Predefined.t}. *)
+(** Type of the [confidence] member of {!Entry_predefined.t}. *)
 module Entry_confidence : sig
   type t = {
     ai_context_available : bool;
@@ -88,7 +96,7 @@ module Entry_confidence : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [topic_type] member of {!Predefined_entry_variant_Prompt_topic.t}. *)
+(** Type of the [topic_type] member of {!Predefined_entry_variant_prompt_topic.t}. *)
 module Prompt_topic_type : sig
   type t =
     | Intent
@@ -106,7 +114,7 @@ module Prompt_topic_type : sig
 end
 
 (** A Predefined AI prompt classification topic entry. *)
-module Predefined_entry_variant_Prompt_topic : sig
+module Predefined_entry_variant_prompt_topic : sig
   type t = {
     description : string option;
         (** A customer-facing explanation of what this predefined AI prompt topic represents. *)
@@ -121,7 +129,7 @@ module Predefined_entry_variant_Prompt_topic : sig
 end
 
 (** A general predefined entry. *)
-module Predefined_entry_variant_General : sig
+module Predefined_entry_variant_general : sig
   type t = {
     description : string option;
         (** A customer-facing explanation of what this predefined entry represents. *)
@@ -134,31 +142,29 @@ module Predefined_entry_variant_General : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [variant] member of {!Entry_Predefined.t}. *)
+(** Type of the [variant] member of {!Entry_predefined.t}. *)
 module Predefined_entry_variant : sig
-  type case =
-    | Prompt_topic of Predefined_entry_variant_Prompt_topic.t
-    | General of Predefined_entry_variant_General.t
+  type t =
+    | Prompt_topic of Predefined_entry_variant_prompt_topic.t
+        (** [type = "PromptTopic"] *)
+    | General of Predefined_entry_variant_general.t  (** [type = "General"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Predefined Entry *)
-module Entry_Predefined : sig
+module Entry_predefined : sig
   type t = {
     confidence : Entry_confidence.t;
     deprecated : bool option;
         (** Whether this entry is deprecated for new use. This is computed from the static catalog and emitted only when true. *)
     enabled : bool;
+    id : string;
+    name : string;
     profile_id : string option;  (** {b Deprecated.} *)
     variant : Predefined_entry_variant.t option;
   }
@@ -170,6 +176,8 @@ module Entry_Predefined : sig
     confidence:Entry_confidence.t ->
     ?deprecated:bool ->
     enabled:bool ->
+    id:string ->
+    name:string ->
     ?profile_id:string ->
     ?variant:Predefined_entry_variant.t ->
     unit ->
@@ -178,10 +186,12 @@ module Entry_Predefined : sig
 end
 
 (** Integration Entry *)
-module Entry_Integration : sig
+module Entry_integration : sig
   type t = {
     created_at : Ptime.t option;
     enabled : bool;
+    id : string;
+    name : string;
     profile_id : string option;
     updated_at : Ptime.t option;
   }
@@ -192,6 +202,8 @@ module Entry_Integration : sig
   val make :
     ?created_at:Ptime.t ->
     enabled:bool ->
+    id:string ->
+    name:string ->
     ?profile_id:string ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -200,7 +212,7 @@ module Entry_Integration : sig
 end
 
 (** Exact Data Entry *)
-module Entry_Exact_data : sig
+module Entry_exact_data : sig
   type t = {
     case_sensitive : bool;
         (** Only applies to custom word lists. Determines if the words should be matched in a case-sensitive manner Cannot be set to false if secret is true *)
@@ -208,6 +220,8 @@ module Entry_Exact_data : sig
     description : string option;
         (** The optional description of the exact data entry. *)
     enabled : bool;
+    id : string;
+    name : string;
     secret : bool;
     updated_at : Ptime.t option;
   }
@@ -220,6 +234,8 @@ module Entry_Exact_data : sig
     ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
+    id:string ->
+    name:string ->
     secret:bool ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -228,12 +244,14 @@ module Entry_Exact_data : sig
 end
 
 (** Document Fingerprint Entry *)
-module Entry_Document_fingerprint : sig
+module Entry_document_fingerprint : sig
   type t = {
     created_at : Ptime.t option;
     description : string option;
         (** The optional description of the document fingerprint entry. *)
     enabled : bool;
+    id : string;
+    name : string;
     updated_at : Ptime.t option;
   }
 
@@ -244,6 +262,8 @@ module Entry_Document_fingerprint : sig
     ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
+    id:string ->
+    name:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -251,10 +271,12 @@ module Entry_Document_fingerprint : sig
 end
 
 (** Word List Entry *)
-module Entry_Word_list : sig
+module Entry_word_list : sig
   type t = {
     created_at : Ptime.t option;
     enabled : bool;
+    id : string;
+    name : string;
     profile_id : string option;
     updated_at : Ptime.t option;
     word_list : string list;
@@ -266,6 +288,8 @@ module Entry_Word_list : sig
   val make :
     ?created_at:Ptime.t ->
     enabled:bool ->
+    id:string ->
+    name:string ->
     ?profile_id:string ->
     ?updated_at:Ptime.t ->
     word_list:string list ->
@@ -276,29 +300,28 @@ end
 
 (** Type of the [entries] member of {!Predefined_profile_config.t}. *)
 module Entry : sig
-  type case =
-    | Custom of Entry_Custom.t
-    | Custom_prompt_topic of Entry_Custom_prompt_topic.t
-    | Predefined of Entry_Predefined.t
-    | Integration of Entry_Integration.t
-    | Exact_data of Entry_Exact_data.t
-    | Document_fingerprint of Entry_Document_fingerprint.t
-    | Word_list of Entry_Word_list.t
+  type t =
+    | Custom of Entry_custom.t  (** [type = "custom"] *)
+    | Custom_prompt_topic of Entry_custom_prompt_topic.t
+        (** [type = "custom_prompt_topic"] *)
+    | Predefined of Entry_predefined.t  (** [type = "predefined"] *)
+    | Integration of Entry_integration.t  (** [type = "integration"] *)
+    | Exact_data of Entry_exact_data.t  (** [type = "exact_data"] *)
+    | Document_fingerprint of Entry_document_fingerprint.t
+        (** [type = "document_fingerprint"] *)
+    | Word_list of Entry_word_list.t  (** [type = "word_list"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
-    id : string;
-    name : string;
-    type_ : case;  (** The member [type] selects the case. *)
-  }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> name:string -> type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
+  val id : t -> string
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val name : t -> string
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Response of {!val-get}. *)

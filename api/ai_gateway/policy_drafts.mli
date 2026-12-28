@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Members specific to [type = "block"] in {!List_item_action.t}. *)
-module List_item_action_Block : sig
+(** The members of [type = "block"] in {!List_item_action.t}. *)
+module List_item_action_block : sig
   type t = {
     except : bool option;
         (** When true, block requests that do not match [resource] instead. *)
@@ -18,8 +18,8 @@ module List_item_action_Block : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [alerts] member of {!List_item_action_Limit.t}. *)
-module List_item_action_Limit_alerts_item : sig
+(** Type of the [alerts] member of {!List_item_action_limit.t}. *)
+module List_item_action_limit_alerts_item : sig
   type t = {
     percentage : int;
         (** The share of the limit, in whole percent, at which to alert. *)
@@ -33,7 +33,7 @@ module List_item_action_Limit_alerts_item : sig
 end
 
 (** A UTC calendar period. Required for [named-interval], and only for it. *)
-module List_item_action_Limit_period : sig
+module List_item_action_limit_period : sig
   type t =
     | Monthly
     | Weekly
@@ -52,7 +52,7 @@ module List_item_action_Limit_period : sig
 end
 
 (** How the limit resets: [sliding] covers the last [window] seconds, [fixed] resets every [window] seconds, and [named-interval] resets at the start of each [period]. *)
-module List_item_action_Limit_technique : sig
+module List_item_action_limit_technique : sig
   type t =
     | Fixed
     | Sliding
@@ -69,15 +69,15 @@ module List_item_action_Limit_technique : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "limit"] in {!List_item_action.t}. *)
-module List_item_action_Limit : sig
+(** The members of [type = "limit"] in {!List_item_action.t}. *)
+module List_item_action_limit : sig
   type t = {
-    alerts : List_item_action_Limit_alerts_item.t list option;
+    alerts : List_item_action_limit_alerts_item.t list option;
         (** Up to 5 alerts. Only for [named-interval]. *)
     amount : float;  (** The spend limit in USD. *)
-    period : List_item_action_Limit_period.t option;
+    period : List_item_action_limit_period.t option;
         (** A UTC calendar period. Required for [named-interval], and only for it. *)
-    technique : List_item_action_Limit_technique.t;
+    technique : List_item_action_limit_technique.t;
         (** How the limit resets: [sliding] covers the last [window] seconds, [fixed] resets every [window] seconds, and [named-interval] resets at the start of each [period]. *)
     window : int option;
         (** The window length in seconds. Required for [fixed] and [sliding], and only for them. *)
@@ -87,10 +87,10 @@ module List_item_action_Limit : sig
   (** JSON codec. *)
 
   val make :
-    ?alerts:List_item_action_Limit_alerts_item.t list ->
+    ?alerts:List_item_action_limit_alerts_item.t list ->
     amount:float ->
-    ?period:List_item_action_Limit_period.t ->
-    technique:List_item_action_Limit_technique.t ->
+    ?period:List_item_action_limit_period.t ->
+    technique:List_item_action_limit_technique.t ->
     ?window:int ->
     unit ->
     t
@@ -99,21 +99,16 @@ end
 
 (** What the policy does to matching requests. *)
 module List_item_action : sig
-  type case =
-    | No_limit
-    | Block of List_item_action_Block.t
-    | Limit of List_item_action_Limit.t
+  type t =
+    | No_limit  (** [type = "no-limit"] *)
+    | Block of List_item_action_block.t  (** [type = "block"] *)
+    | Limit of List_item_action_limit.t  (** [type = "limit"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** The requests the policy applies to. Omit both fields to match every request. *)

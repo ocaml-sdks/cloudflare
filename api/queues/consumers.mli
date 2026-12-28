@@ -43,22 +43,35 @@ Example: [10]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "worker"] in {!Consumer_response.t}. *)
 module Worker_consumer_response : sig
   type t = {
+    consumer_id : string option;
+        (** A Resource identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    created_on : Ptime.t option;
+    dead_letter_queue : string option;
+        (** Name of the dead letter queue, or empty string if not configured *)
+    queue_name : string option;  (** Example: [example-queue]. *)
     script_name : string option;
         (** Name of a Worker
 
 Example: [my-consumer-worker]. *)
     settings : Worker_consumer_request_settings.t option;
+    type_ : string option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?consumer_id:string ->
+    ?created_on:Ptime.t ->
+    ?dead_letter_queue:string ->
+    ?queue_name:string ->
     ?script_name:string ->
     ?settings:Worker_consumer_request_settings.t ->
+    ?type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -98,26 +111,7 @@ Example: [6000]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "http_pull"] in {!Consumer_response.t}. *)
 module Http_consumer_response : sig
-  type t = { settings : Http_consumer_request_settings.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?settings:Http_consumer_request_settings.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Response body representing a consumer *)
-module Consumer_response : sig
-  type case =
-    | Worker of Worker_consumer_response.t
-    | Http_pull of Http_consumer_response.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
   type t = {
     consumer_id : string option;
         (** A Resource identifier.
@@ -127,7 +121,8 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     dead_letter_queue : string option;
         (** Name of the dead letter queue, or empty string if not configured *)
     queue_name : string option;  (** Example: [example-queue]. *)
-    type_ : case;  (** The member [type] selects the case. *)
+    settings : Http_consumer_request_settings.t option;
+    type_ : string option;
   }
 
   val jsont : t Jsont.t
@@ -138,26 +133,62 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     ?created_on:Ptime.t ->
     ?dead_letter_queue:string ->
     ?queue_name:string ->
-    type_:case ->
+    ?settings:Http_consumer_request_settings.t ->
+    ?type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "worker"] in {!Consumer_request.t}. *)
+(** Response body representing a consumer *)
+module Consumer_response : sig
+  type t =
+    | Worker of Worker_consumer_response.t  (** [type = "worker"] *)
+    | Http_pull of Http_consumer_response.t  (** [type = "http_pull"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val consumer_id : t -> string option
+  (** The member [consumer_id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+A Resource identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+
+  val created_on : t -> Ptime.t option
+  (** The member [created_on], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val dead_letter_queue : t -> string option
+  (** The member [dead_letter_queue], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Name of the dead letter queue, or empty string if not configured *)
+
+  val queue_name : t -> string option
+  (** The member [queue_name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Example: [example-queue]. *)
+end
+
 module Worker_consumer_request : sig
   type t = {
+    dead_letter_queue : string option;  (** Example: [example-queue]. *)
     script_name : string;
         (** Name of a Worker
 
 Example: [my-consumer-worker]. *)
     settings : Worker_consumer_request_settings.t option;
+    type_ : string;  (** Always ["worker"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?dead_letter_queue:string ->
     script_name:string ->
     ?settings:Worker_consumer_request_settings.t ->
     unit ->
@@ -165,36 +196,40 @@ Example: [my-consumer-worker]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "http_pull"] in {!Consumer_request.t}. *)
 module Http_consumer_request : sig
-  type t = { settings : Http_consumer_request_settings.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?settings:Http_consumer_request_settings.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Request body for creating or updating a consumer *)
-module Consumer_request : sig
-  type case =
-    | Worker of Worker_consumer_request.t
-    | Http_pull of Http_consumer_request.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
   type t = {
     dead_letter_queue : string option;  (** Example: [example-queue]. *)
-    type_ : case;  (** The member [type] selects the case. *)
+    settings : Http_consumer_request_settings.t option;
+    type_ : string;  (** Always ["http_pull"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?dead_letter_queue:string -> type_:case -> unit -> t
+  val make :
+    ?dead_letter_queue:string ->
+    ?settings:Http_consumer_request_settings.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Request body for creating or updating a consumer *)
+module Consumer_request : sig
+  type t =
+    | Worker of Worker_consumer_request.t  (** [type = "worker"] *)
+    | Http_pull of Http_consumer_request.t  (** [type = "http_pull"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val dead_letter_queue : t -> string option
+  (** The member [dead_letter_queue], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Example: [example-queue]. *)
 end
 
 (** {1 Operations}

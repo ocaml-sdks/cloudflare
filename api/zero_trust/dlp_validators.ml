@@ -117,23 +117,44 @@ module Proximity_word = struct
   let make ~weight ~word () = { weight; word }
 end
 
-module Validator_Proximity_words = struct
-  type t = { name : string; words : Proximity_word.t list }
+module Validator_proximity_words = struct
+  type t = {
+    created_at : Ptime.t option;
+    id : string;
+    name : string;
+    referenced_by : Validator_references.t;
+    updated_at : Ptime.t option;
+    words : Proximity_word.t list;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Validator_Proximity_words" (fun name words ->
-             { name; words })
+        (Jsont.Object.map ~kind:"Validator_proximity_words"
+           (fun created_at id name referenced_by updated_at words ->
+             { created_at; id; name; referenced_by; updated_at; words })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "referenced_by" Validator_references.jsont
+             ~enc:(fun (r : t) -> r.referenced_by)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
         |> Jsont.Object.mem "words"
              (Cloudflare_runtime.lenient [] (Jsont.list Proximity_word.jsont))
              ~dec_absent:[]
              ~enc:(fun (r : t) -> r.words)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~name ~words () = { name; words }
+  let make ?created_at ~id ~name ~referenced_by ?updated_at ~words () =
+    { created_at; id; name; referenced_by; updated_at; words }
 end
 
 module Worker_default = struct
@@ -162,106 +183,136 @@ module Worker_default = struct
          Jsont.map ~kind:"Worker_default" ~dec ~enc Jsont.json))
 end
 
-module Validator_Worker = struct
+module Validator_worker = struct
   type t = {
+    created_at : Ptime.t option;
     default : Worker_default.t option;
+    id : string;
     name : string;
+    referenced_by : Validator_references.t;
     script_tag : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Validator_Worker"
-           (fun default name script_tag -> { default; name; script_tag })
+        (Jsont.Object.map ~kind:"Validator_worker"
+           (fun
+             created_at default id name referenced_by script_tag updated_at ->
+             {
+               created_at;
+               default;
+               id;
+               name;
+               referenced_by;
+               script_tag;
+               updated_at;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
         |> Jsont.Object.mem "default" (Jsont.option Worker_default.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "referenced_by" Validator_references.jsont
+             ~enc:(fun (r : t) -> r.referenced_by)
         |> Jsont.Object.mem "script_tag"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.script_tag)
+        |> Jsont.Object.mem "updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?default ~name ~script_tag () = { default; name; script_tag }
+  let make ?created_at ?default ~id ~name ~referenced_by ~script_tag ?updated_at
+      () =
+    { created_at; default; id; name; referenced_by; script_tag; updated_at }
 end
 
 module Validator = struct
-  type case =
-    | Proximity_words of Validator_Proximity_words.t
-    | Worker of Validator_Worker.t
+  type t =
+    | Proximity_words of Validator_proximity_words.t
+    | Worker of Validator_worker.t
     | Other of Jsont.json
-
-  type t = {
-    created_at : Ptime.t option;
-    id : string;
-    referenced_by : Validator_references.t;
-    updated_at : Ptime.t option;
-    kind : case;
-  }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"kind" in
-         let known = [ "proximity_words"; "worker" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Proximity_words =
-           Jsont.Object.Case.map (Stdlib.Option.Some "proximity_words")
-             (object_codec Validator_Proximity_words.jsont) ~dec:(fun x ->
-               Proximity_words x)
-         in
-         let case_Worker =
-           Jsont.Object.Case.map (Stdlib.Option.Some "worker")
-             (object_codec Validator_Worker.jsont) ~dec:(fun x -> Worker x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Validator"
-           (fun created_at id referenced_by updated_at kind ->
-             { created_at; id; referenced_by; updated_at; kind })
-         |> Jsont.Object.mem "created_at"
-              (Cloudflare_runtime.optional Openapi_runtime.date_time)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.created_at)
-         |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-         |> Jsont.Object.mem "referenced_by" Validator_references.jsont
-              ~enc:(fun (r : t) -> r.referenced_by)
-         |> Jsont.Object.mem "updated_at"
-              (Cloudflare_runtime.optional Openapi_runtime.date_time)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.updated_at)
-         |> Jsont.Object.case_mem "kind"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.kind)
-              ~enc_case:(function
-                | Proximity_words x ->
-                    Jsont.Object.Case.value case_Proximity_words x
-                | Worker x -> Jsont.Object.Case.value case_Worker x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Proximity_words; make case_Worker; make case_other ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Validator" ~tag:"kind"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "proximity_words" ->
+                 Proximity_words
+                   (Cloudflare_runtime.Tagged.case
+                      Validator_proximity_words.jsont j)
+             | Stdlib.Option.Some "worker" ->
+                 Worker
+                   (Cloudflare_runtime.Tagged.case Validator_worker.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Proximity_words x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"kind"
+                   "proximity_words" Validator_proximity_words.jsont x
+             | Worker x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"kind" "worker"
+                   Validator_worker.jsont x
+             | Other j -> j)))
 
-  let make ?created_at ~id ~referenced_by ?updated_at ~kind () =
-    { created_at; id; referenced_by; updated_at; kind }
+  module Shared__ = struct
+    type t = {
+      created_at : Ptime.t option;
+      id : string;
+      referenced_by : Validator_references.t;
+      updated_at : Ptime.t option;
+    }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Validator"
+             (fun created_at id referenced_by updated_at ->
+               { created_at; id; referenced_by; updated_at })
+          |> Jsont.Object.mem "created_at"
+               (Cloudflare_runtime.optional Openapi_runtime.date_time)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.created_at)
+          |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+               ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+          |> Jsont.Object.mem "referenced_by" Validator_references.jsont
+               ~enc:(fun (r : t) -> r.referenced_by)
+          |> Jsont.Object.mem "updated_at"
+               (Cloudflare_runtime.optional Openapi_runtime.date_time)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.updated_at)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let created_at = function
+    | Proximity_words x -> x.created_at
+    | Worker x -> x.created_at
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).created_at
+
+  let id = function
+    | Proximity_words x -> x.id
+    | Worker x -> x.id
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).id
+
+  let referenced_by = function
+    | Proximity_words x -> x.referenced_by
+    | Worker x -> x.referenced_by
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).referenced_by
+
+  let updated_at = function
+    | Proximity_words x -> x.updated_at
+    | Worker x -> x.updated_at
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).updated_at
 end
 
 module Validator_kind = struct

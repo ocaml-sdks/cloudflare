@@ -49,8 +49,8 @@ module Disposition_label : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "MOVE"] in {!Bulk_job_action_params.t}. *)
-module Bulk_job_action_params_MOVE : sig
+(** The members of [type = "MOVE"] in {!Bulk_job_action_params.t}. *)
+module Bulk_job_action_params_move : sig
   type t = {
     destination : Mailbox_destination.t;
         (** The mailbox folder to move messages to. *)
@@ -73,20 +73,15 @@ end
 
 (** Type of the [action_params] member of {!Bulk_job_detail.t}. *)
 module Bulk_job_action_params : sig
-  type case =
-    | MOVE of Bulk_job_action_params_MOVE.t
-    | RELEASE
+  type t =
+    | MOVE of Bulk_job_action_params_move.t  (** [type = "MOVE"] *)
+    | RELEASE  (** [type = "RELEASE"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_type] parameter of {!val-list}. *)

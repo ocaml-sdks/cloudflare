@@ -44,7 +44,7 @@ module Timestamp_format = struct
            Jsont.string))
 end
 
-module Format_Json = struct
+module Format_json = struct
   type t = {
     decimal_encoding : Decimal_encoding.t option;
     timestamp_format : Timestamp_format.t option;
@@ -54,7 +54,7 @@ module Format_Json = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Format_Json"
+        (Jsont.Object.map ~kind:"Format_json"
            (fun decimal_encoding timestamp_format unstructured ->
              { decimal_encoding; timestamp_format; unstructured })
         |> Jsont.Object.mem "decimal_encoding"
@@ -100,7 +100,7 @@ module Parquet_compression = struct
            Jsont.string))
 end
 
-module Format_Parquet = struct
+module Format_parquet = struct
   type t = {
     compression : Parquet_compression.t option;
     row_group_bytes : int64 option option;
@@ -109,7 +109,7 @@ module Format_Parquet = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Format_Parquet"
+        (Jsont.Object.map ~kind:"Format_parquet"
            (fun compression row_group_bytes -> { compression; row_group_bytes })
         |> Jsont.Object.mem "compression"
              (Jsont.option Parquet_compression.jsont)
@@ -129,57 +129,30 @@ module Format_Parquet = struct
 end
 
 module Format = struct
-  type case =
-    | Json of Format_Json.t
-    | Parquet of Format_Parquet.t
+  type t =
+    | Json of Format_json.t
+    | Parquet of Format_parquet.t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "json"; "parquet" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Json =
-           Jsont.Object.Case.map (Stdlib.Option.Some "json")
-             (object_codec Format_Json.jsont) ~dec:(fun x -> Json x)
-         in
-         let case_Parquet =
-           Jsont.Object.Case.map (Stdlib.Option.Some "parquet")
-             (object_codec Format_Parquet.jsont) ~dec:(fun x -> Parquet x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Format" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Json x -> Jsont.Object.Case.value case_Json x
-                | Parquet x -> Jsont.Object.Case.value case_Parquet x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Json; make case_Parquet; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Format" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "json" ->
+                 Json (Cloudflare_runtime.Tagged.case Format_json.jsont j)
+             | Stdlib.Option.Some "parquet" ->
+                 Parquet (Cloudflare_runtime.Tagged.case Format_parquet.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Json x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "json"
+                   Format_json.jsont x
+             | Parquet x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "parquet"
+                   Format_parquet.jsont x
+             | Other j -> j)))
 end
 
 module List_item_http_cors = struct
@@ -250,13 +223,13 @@ module Timestamp_unit = struct
            Jsont.string))
 end
 
-module Source_field_Timestamp = struct
+module Source_field_timestamp = struct
   type t = { unit : Timestamp_unit.t option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Source_field_Timestamp" (fun unit -> { unit })
+        (Jsont.Object.map ~kind:"Source_field_timestamp" (fun unit -> { unit })
         |> Jsont.Object.mem "unit" (Jsont.option Timestamp_unit.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.unit)
@@ -265,7 +238,7 @@ module Source_field_Timestamp = struct
   let make ?unit () = { unit }
 end
 
-module rec Source_field_Struct_rec : sig
+module rec Source_field_struct_rec : sig
   type t = { fields : Source_field_rec.t list }
 
   val self : t Jsont.t Stdlib.Lazy.t
@@ -274,7 +247,7 @@ end = struct
 
   let self =
     lazy
-      (Jsont.Object.map ~kind:"Source_field_Struct" (fun fields -> { fields })
+      (Jsont.Object.map ~kind:"Source_field_struct" (fun fields -> { fields })
       |> Jsont.Object.mem "fields"
            (Cloudflare_runtime.lenient []
               (Jsont.list (Jsont.rec' Source_field_rec.self)))
@@ -283,7 +256,7 @@ end = struct
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 end
 
-and Source_field_List_rec : sig
+and Source_field_list_rec : sig
   type t = { items : Source_field_rec.t }
 
   val self : t Jsont.t Stdlib.Lazy.t
@@ -292,7 +265,7 @@ end = struct
 
   let self =
     lazy
-      (Jsont.Object.map ~kind:"Source_field_List" (fun items -> { items })
+      (Jsont.Object.map ~kind:"Source_field_list" (fun items -> { items })
       |> Jsont.Object.mem "items" (Jsont.rec' Source_field_rec.self)
            ~enc:(fun (r : t) -> r.items)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
@@ -307,10 +280,10 @@ and Source_field_rec : sig
     | Bool
     | String
     | Binary
-    | Timestamp of Source_field_Timestamp.t
+    | Timestamp of Source_field_timestamp.t
     | Json
-    | Struct of Source_field_Struct_rec.t
-    | List of Source_field_List_rec.t
+    | Struct of Source_field_struct_rec.t
+    | List of Source_field_list_rec.t
     | Other of Jsont.json
 
   type t = {
@@ -331,10 +304,10 @@ end = struct
     | Bool
     | String
     | Binary
-    | Timestamp of Source_field_Timestamp.t
+    | Timestamp of Source_field_timestamp.t
     | Json
-    | Struct of Source_field_Struct_rec.t
-    | List of Source_field_List_rec.t
+    | Struct of Source_field_struct_rec.t
+    | List of Source_field_list_rec.t
     | Other of Jsont.json
 
   type t = {
@@ -415,7 +388,7 @@ end = struct
        in
        let case_Timestamp =
          Jsont.Object.Case.map (Stdlib.Option.Some "timestamp")
-           (object_codec Source_field_Timestamp.jsont) ~dec:(fun x ->
+           (object_codec Source_field_timestamp.jsont) ~dec:(fun x ->
              Timestamp x)
        in
        let case_Json =
@@ -426,12 +399,12 @@ end = struct
        in
        let case_Struct =
          Jsont.Object.Case.map (Stdlib.Option.Some "struct")
-           (Stdlib.Lazy.force Source_field_Struct_rec.self) ~dec:(fun x ->
+           (Stdlib.Lazy.force Source_field_struct_rec.self) ~dec:(fun x ->
              Struct x)
        in
        let case_List =
          Jsont.Object.Case.map (Stdlib.Option.Some "list")
-           (Stdlib.Lazy.force Source_field_List_rec.self) ~dec:(fun x -> List x)
+           (Stdlib.Lazy.force Source_field_list_rec.self) ~dec:(fun x -> List x)
        in
        let case_other =
          Jsont.Object.Case.map Stdlib.Option.None
@@ -492,15 +465,15 @@ end = struct
        |> Jsont.Object.finish)
 end
 
-module Source_field_Struct = struct
-  include Source_field_Struct_rec
+module Source_field_struct = struct
+  include Source_field_struct_rec
 
   let jsont = Jsont.rec' self
   let make ~fields () = { fields }
 end
 
-module Source_field_List = struct
-  include Source_field_List_rec
+module Source_field_list = struct
+  include Source_field_list_rec
 
   let jsont = Jsont.rec' self
   let make ~items () = { items }

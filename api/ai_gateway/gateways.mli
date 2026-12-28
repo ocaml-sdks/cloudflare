@@ -333,8 +333,8 @@ module Create_body_secret_name_format : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [mode = "filter"] in {!Create_body_spend_limits_rules_item_metadata_value.t}. *)
-module Create_body_spend_limits_rules_item_metadata_value_Filter : sig
+(** The members of [mode = "filter"] in {!Create_body_spend_limits_rules_item_metadata_value.t}. *)
+module Create_body_spend_limits_rules_item_metadata_value_filter : sig
   type t = { values : string list }
 
   val jsont : t Jsont.t
@@ -346,20 +346,16 @@ end
 
 (** Type of the [metadata] member of {!Create_body_spend_limits_rules_item.t}. *)
 module Create_body_spend_limits_rules_item_metadata_value : sig
-  type case =
-    | Partition
-    | Filter of Create_body_spend_limits_rules_item_metadata_value_Filter.t
+  type t =
+    | Partition  (** [mode = "partition"] *)
+    | Filter of Create_body_spend_limits_rules_item_metadata_value_filter.t
+        (** [mode = "filter"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [model] member of {!Create_body_spend_limits_rules_item.t}. *)

@@ -200,7 +200,7 @@ module List_direction : sig
   (** JSON codec. *)
 end
 
-(** Type of the [messages] member of {!Create_body_Reclassification.t}. *)
+(** Type of the [messages] member of {!Create_body_reclassification.t}. *)
 module Reclassification_submission : sig
   type t = {
     alert_id : string;  (** Alert ID of the detection to reclassify. *)
@@ -222,8 +222,8 @@ module Reclassification_submission : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "reclassification"] in {!Create_body.t}. *)
-module Create_body_Reclassification : sig
+(** The members of [type = "reclassification"] in {!Create_body.t}. *)
+module Create_body_reclassification : sig
   type t = { messages : Reclassification_submission.t list }
 
   val jsont : t Jsont.t
@@ -233,7 +233,7 @@ module Create_body_Reclassification : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [messages] member of {!Create_body_Missed_detection.t}. *)
+(** Type of the [messages] member of {!Create_body_missed_detection.t}. *)
 module Missed_detection_submission : sig
   type t = {
     eml_content : string option;  (** Base64 encoded content of the EML file. *)
@@ -266,8 +266,8 @@ Example: [4Njp3P0STMz2c02Q]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "missed_detection"] in {!Create_body.t}. *)
-module Create_body_Missed_detection : sig
+(** The members of [type = "missed_detection"] in {!Create_body.t}. *)
+module Create_body_missed_detection : sig
   type t = { messages : Missed_detection_submission.t list }
 
   val jsont : t Jsont.t
@@ -279,20 +279,17 @@ end
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
-  type case =
-    | Reclassification of Create_body_Reclassification.t
-    | Missed_detection of Create_body_Missed_detection.t
+  type t =
+    | Reclassification of Create_body_reclassification.t
+        (** [type = "reclassification"] *)
+    | Missed_detection of Create_body_missed_detection.t
+        (** [type = "missed_detection"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [results] member of {!Create_result.t}. *)

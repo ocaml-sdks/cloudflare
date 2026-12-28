@@ -4,9 +4,10 @@
 
 (** {1 Types} *)
 
-(** Members specific to [type = "provider"] in {!Get_result_flows_item.t}. *)
-module Get_result_flows_item_Provider : sig
+(** The members of [type = "provider"] in {!Get_result_flows_item.t}. *)
+module Get_result_flows_item_provider : sig
   type t = {
+    enabled : bool;
     provider : string;  (** Always ["fastly"]: [make] sets it. *)
     version : float;
   }
@@ -14,12 +15,12 @@ module Get_result_flows_item_Provider : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : version:float -> unit -> t
+  val make : enabled:bool -> version:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [params] member of {!Get_result_flows_item_Custom_trigger_Query_param.t}. *)
-module Get_result_flows_item_Custom_transformations_item : sig
+(** Type of the [params] member of {!Get_result_flows_item_custom_trigger_query_param.t}. *)
+module Get_result_flows_item_custom_transformations_item : sig
   type t = { key : string; value : string }
 
   val jsont : t Jsont.t
@@ -29,8 +30,8 @@ module Get_result_flows_item_Custom_transformations_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "and"] in {!Get_result_flows_item_Custom_trigger.t}. *)
-module Get_result_flows_item_Custom_trigger_And : sig
+(** The members of [type = "and"] in {!Get_result_flows_item_custom_trigger.t}. *)
+module Get_result_flows_item_custom_trigger_and : sig
   type t = { triggers : Jsont.json list }
 
   val jsont : t Jsont.t
@@ -40,8 +41,8 @@ module Get_result_flows_item_Custom_trigger_And : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "or"] in {!Get_result_flows_item_Custom_trigger.t}. *)
-module Get_result_flows_item_Custom_trigger_Or : sig
+(** The members of [type = "or"] in {!Get_result_flows_item_custom_trigger.t}. *)
+module Get_result_flows_item_custom_trigger_or : sig
   type t = { triggers : Jsont.json list }
 
   val jsont : t Jsont.t
@@ -51,8 +52,8 @@ module Get_result_flows_item_Custom_trigger_Or : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "path"] in {!Get_result_flows_item_Custom_trigger.t}. *)
-module Get_result_flows_item_Custom_trigger_Path : sig
+(** The members of [type = "path"] in {!Get_result_flows_item_custom_trigger.t}. *)
+module Get_result_flows_item_custom_trigger_path : sig
   type t = { paths : string list }
 
   val jsont : t Jsont.t
@@ -62,8 +63,8 @@ module Get_result_flows_item_Custom_trigger_Path : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "extension"] in {!Get_result_flows_item_Custom_trigger.t}. *)
-module Get_result_flows_item_Custom_trigger_Extension : sig
+(** The members of [type = "extension"] in {!Get_result_flows_item_custom_trigger.t}. *)
+module Get_result_flows_item_custom_trigger_extension : sig
   type t = { extensions : string list }
 
   val jsont : t Jsont.t
@@ -73,54 +74,54 @@ module Get_result_flows_item_Custom_trigger_Extension : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "query-param"] in {!Get_result_flows_item_Custom_trigger.t}. *)
-module Get_result_flows_item_Custom_trigger_Query_param : sig
-  type t = { params : Get_result_flows_item_Custom_transformations_item.t list }
+(** The members of [type = "query-param"] in {!Get_result_flows_item_custom_trigger.t}. *)
+module Get_result_flows_item_custom_trigger_query_param : sig
+  type t = { params : Get_result_flows_item_custom_transformations_item.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    params:Get_result_flows_item_Custom_transformations_item.t list -> unit -> t
+    params:Get_result_flows_item_custom_transformations_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [trigger] member of {!Get_result_flows_item_Custom.t}. *)
-module Get_result_flows_item_Custom_trigger : sig
-  type case =
-    | And of Get_result_flows_item_Custom_trigger_And.t
-    | Or of Get_result_flows_item_Custom_trigger_Or.t
-    | Path of Get_result_flows_item_Custom_trigger_Path.t
-    | Extension of Get_result_flows_item_Custom_trigger_Extension.t
-    | Query_param of Get_result_flows_item_Custom_trigger_Query_param.t
+(** Type of the [trigger] member of {!Get_result_flows_item_custom.t}. *)
+module Get_result_flows_item_custom_trigger : sig
+  type t =
+    | And of Get_result_flows_item_custom_trigger_and.t  (** [type = "and"] *)
+    | Or of Get_result_flows_item_custom_trigger_or.t  (** [type = "or"] *)
+    | Path of Get_result_flows_item_custom_trigger_path.t
+        (** [type = "path"] *)
+    | Extension of Get_result_flows_item_custom_trigger_extension.t
+        (** [type = "extension"] *)
+    | Query_param of Get_result_flows_item_custom_trigger_query_param.t
+        (** [type = "query-param"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "custom"] in {!Get_result_flows_item.t}. *)
-module Get_result_flows_item_Custom : sig
+(** The members of [type = "custom"] in {!Get_result_flows_item.t}. *)
+module Get_result_flows_item_custom : sig
   type t = {
+    enabled : bool;
     name : string;
-    transformations : Get_result_flows_item_Custom_transformations_item.t list;
-    trigger : Get_result_flows_item_Custom_trigger.t;
+    transformations : Get_result_flows_item_custom_transformations_item.t list;
+    trigger : Get_result_flows_item_custom_trigger.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    enabled:bool ->
     name:string ->
-    transformations:Get_result_flows_item_Custom_transformations_item.t list ->
-    trigger:Get_result_flows_item_Custom_trigger.t ->
+    transformations:Get_result_flows_item_custom_transformations_item.t list ->
+    trigger:Get_result_flows_item_custom_trigger.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -128,23 +129,18 @@ end
 
 (** Type of the [flows] member of {!Get_result.t}. *)
 module Get_result_flows_item : sig
-  type case =
-    | Provider of Get_result_flows_item_Provider.t
-    | Custom of Get_result_flows_item_Custom.t
+  type t =
+    | Provider of Get_result_flows_item_provider.t  (** [type = "provider"] *)
+    | Custom of Get_result_flows_item_custom.t  (** [type = "custom"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
-    enabled : bool;
-    type_ : case;  (** The member [type] selects the case. *)
-  }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : enabled:bool -> type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
+  val enabled : t -> bool
+  (** The member [enabled], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Response of {!val-get}. *)

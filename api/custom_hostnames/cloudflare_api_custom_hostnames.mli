@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. *)
-module Ssl_bundle_method : sig
+module Ssl_dv_bundle_method : sig
   type t =
     | Ubiquitous
     | Optimal
@@ -96,7 +96,7 @@ Example: [810b7d5f01154524b961ba0cd578acc2]. *)
 end
 
 (** Domain control validation (DCV) method used for this hostname. *)
-module Ssl_method : sig
+module Ssl_dv_method : sig
   type t =
     | Http
     | Txt
@@ -223,7 +223,7 @@ Example: [on]. *)
 end
 
 (** Status of the hostname's SSL certificates. *)
-module Ssl_status : sig
+module Ssl_dv_status : sig
   type t =
     | Initializing
     | Pending_validation
@@ -258,8 +258,8 @@ module Ssl_status : sig
   (** JSON codec. *)
 end
 
-(** Type of the [validation_errors] member of {!Ssl.t}. *)
-module Ssl_validation_errors_item : sig
+(** Type of the [validation_errors] member of {!Ssl_dv.t}. *)
+module Ssl_dv_validation_errors_item : sig
   type t = {
     message : string option;
         (** A domain validation error.
@@ -274,16 +274,10 @@ Example: [SERVFAIL looking up CAA for app.example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** SSL properties for the custom hostname. *)
-module Ssl : sig
-  type case =
-    | Dv
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
+(** The members of [type = "dv"] in {!Ssl.t}. *)
+module Ssl_dv : sig
   type t = {
-    bundle_method : Ssl_bundle_method.t option;
+    bundle_method : Ssl_dv_bundle_method.t option;
         (** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it.
 
 Example: [ubiquitous]. *)
@@ -313,7 +307,7 @@ Example: [0d89c70d-ad9f-4843-b99f-6cc0252067e9]. *)
         (** The issuer on a custom uploaded certificate.
 
 Example: [DigiCertInc]. *)
-    method_ : Ssl_method.t option;
+    method_ : Ssl_dv_method.t option;
         (** Domain control validation (DCV) method used for this hostname.
 
 Example: [txt]. *)
@@ -326,7 +320,7 @@ Example: [6743787633689793699141714808227354901]. *)
         (** The signature on a custom uploaded certificate.
 
 Example: [SHA256WithRSA]. *)
-    status : Ssl_status.t option;
+    status : Ssl_dv_status.t option;
         (** Status of the hostname's SSL certificates.
 
 Example: [pending_validation]. *)
@@ -334,21 +328,20 @@ Example: [pending_validation]. *)
         (** The time the custom certificate was uploaded.
 
 Example: [2020-02-06T18:11:23.531995Z]. *)
-    validation_errors : Ssl_validation_errors_item.t list option;
+    validation_errors : Ssl_dv_validation_errors_item.t list option;
         (** Domain validation errors that have been received by the certificate authority (CA). *)
     validation_records : Validation_record.t list option;
     wildcard : bool option;
         (** Indicates whether the certificate covers a wildcard.
 
 Example: [false]. *)
-    type_ : case;  (** The member [type] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?bundle_method:Ssl_bundle_method.t ->
+    ?bundle_method:Ssl_dv_bundle_method.t ->
     ?certificate_authority:Certificate_authority.t ->
     ?custom_csr_id:string ->
     ?dcv_delegation_records:Validation_record.t list ->
@@ -356,29 +349,117 @@ Example: [false]. *)
     ?hosts:string list ->
     ?id:string ->
     ?issuer:string ->
-    ?method_:Ssl_method.t ->
+    ?method_:Ssl_dv_method.t ->
     ?serial_number:string ->
     ?settings:Sslsettings.t ->
     ?signature:string ->
-    ?status:Ssl_status.t ->
+    ?status:Ssl_dv_status.t ->
     ?uploaded_on:Ptime.t ->
-    ?validation_errors:Ssl_validation_errors_item.t list ->
+    ?validation_errors:Ssl_dv_validation_errors_item.t list ->
     ?validation_records:Validation_record.t list ->
     ?wildcard:bool ->
-    type_:case ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** This is a record which can be placed to activate a hostname. *)
-module Ownership_verification : sig
-  type case =
-    | Txt
+(** SSL properties for the custom hostname. *)
+module Ssl : sig
+  type t =
+    | Dv of Ssl_dv.t  (** [type = "dv"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val certificate_authority : t -> Certificate_authority.t option
+  (** The member [certificate_authority], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The Certificate Authority that will issue the certificate.
+
+Example: [google]. *)
+
+  val custom_csr_id : t -> string option
+  (** The member [custom_csr_id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The identifier for the Custom CSR that was used.
+
+Example: [7b163417-1d2b-4c84-a38a-2fb7a0cd7752]. *)
+
+  val dcv_delegation_records : t -> Validation_record.t list option
+  (** The member [dcv_delegation_records], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+DCV Delegation records for domain validation. *)
+
+  val expires_on : t -> Ptime.t option
+  (** The member [expires_on], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The time the custom certificate expires on.
+
+Example: [2021-02-06T18:11:23.531995Z]. *)
+
+  val hosts : t -> string list option
+  (** The member [hosts], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+A list of Hostnames on a custom uploaded certificate.
+
+Example: [["app.example.com","*.app.example.com"]]. *)
+
+  val id : t -> string option
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Custom hostname SSL identifier tag.
+
+Example: [0d89c70d-ad9f-4843-b99f-6cc0252067e9]. *)
+
+  val issuer : t -> string option
+  (** The member [issuer], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The issuer on a custom uploaded certificate.
+
+Example: [DigiCertInc]. *)
+
+  val serial_number : t -> string option
+  (** The member [serial_number], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The serial number on a custom uploaded certificate.
+
+Example: [6743787633689793699141714808227354901]. *)
+
+  val settings : t -> Sslsettings.t option
+  (** The member [settings], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+SSL specific settings. *)
+
+  val signature : t -> string option
+  (** The member [signature], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The signature on a custom uploaded certificate.
+
+Example: [SHA256WithRSA]. *)
+
+  val uploaded_on : t -> Ptime.t option
+  (** The member [uploaded_on], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The time the custom certificate was uploaded.
+
+Example: [2020-02-06T18:11:23.531995Z]. *)
+
+  val validation_records : t -> Validation_record.t list option
+  (** The member [validation_records], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val wildcard : t -> bool option
+  (** The member [wildcard], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Indicates whether the certificate covers a wildcard.
+
+Example: [false]. *)
+end
+
+(** The members of [type = "txt"] in {!Ownership_verification.t}. *)
+module Ownership_verification_txt : sig
   type t = {
     name : string option;
         (** DNS Name for record.
@@ -388,14 +469,39 @@ Example: [_cf-custom-hostname.app.example.com]. *)
         (** Content for the record.
 
 Example: [5cc07c04-ea62-4a5a-95f0-419334a875a4]. *)
-    type_ : case;  (** The member [type] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?name:string -> ?value:string -> type_:case -> unit -> t
+  val make : ?name:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** This is a record which can be placed to activate a hostname. *)
+module Ownership_verification : sig
+  type t =
+    | Txt of Ownership_verification_txt.t  (** [type = "txt"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val name : t -> string option
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+DNS Name for record.
+
+Example: [_cf-custom-hostname.app.example.com]. *)
+
+  val value : t -> string option
+  (** The member [value], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Content for the record.
+
+Example: [5cc07c04-ea62-4a5a-95f0-419334a875a4]. *)
 end
 
 (** This presents the token to be served by the given http url to activate a hostname. *)
@@ -626,7 +732,7 @@ module List_certificate_authority : sig
   (** JSON codec. *)
 end
 
-(** Type of the [custom_cert_bundle] member of {!Sslpost.t}. *)
+(** Type of the [custom_cert_bundle] member of {!Sslpost_dv.t}. *)
 module Custom_cert_and_key : sig
   type t = {
     custom_certificate : string;
@@ -647,7 +753,7 @@ Example: [-----BEGIN PRIVATE KEY----- MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAg
 end
 
 (** Domain control validation (DCV) method used for this hostname. *)
-module Sslpost_method : sig
+module Sslpost_dv_method : sig
   type t =
     | Http
     | Txt
@@ -664,16 +770,10 @@ module Sslpost_method : sig
   (** JSON codec. *)
 end
 
-(** SSL properties used when creating the custom hostname. *)
-module Sslpost : sig
-  type case =
-    | Dv
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
+(** The members of [type = "dv"] in {!Sslpost.t}. *)
+module Sslpost_dv : sig
   type t = {
-    bundle_method : Ssl_bundle_method.t option;
+    bundle_method : Ssl_dv_bundle_method.t option;
         (** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it.
 
 Example: [ubiquitous]. *)
@@ -695,7 +795,7 @@ Example: [false]. *)
 Example: [7b163417-1d2b-4c84-a38a-2fb7a0cd7752]. *)
     custom_key : string option;
         (** The key for a custom uploaded certificate. *)
-    method_ : Sslpost_method.t option;
+    method_ : Sslpost_dv_method.t option;
         (** Domain control validation (DCV) method used for this hostname.
 
 Example: [http]. *)
@@ -704,27 +804,85 @@ Example: [http]. *)
         (** Indicates whether the certificate covers a wildcard.
 
 Example: [false]. *)
-    type_ : case;  (** The member [type] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?bundle_method:Ssl_bundle_method.t ->
+    ?bundle_method:Ssl_dv_bundle_method.t ->
     ?certificate_authority:Certificate_authority.t ->
     ?cloudflare_branding:bool ->
     ?custom_cert_bundle:Custom_cert_and_key.t list ->
     ?custom_certificate:string ->
     ?custom_csr_id:string ->
     ?custom_key:string ->
-    ?method_:Sslpost_method.t ->
+    ?method_:Sslpost_dv_method.t ->
     ?settings:Sslsettings.t ->
     ?wildcard:bool ->
-    type_:case ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** SSL properties used when creating the custom hostname. *)
+module Sslpost : sig
+  type t =
+    | Dv of Sslpost_dv.t  (** [type = "dv"] *)
+    | Other of Jsont.json
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val certificate_authority : t -> Certificate_authority.t option
+  (** The member [certificate_authority], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The Certificate Authority that will issue the certificate.
+
+Example: [google]. *)
+
+  val cloudflare_branding : t -> bool option
+  (** The member [cloudflare_branding], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Whether or not to add Cloudflare Branding for the order.  This will add a subdomain of sni.cloudflaressl.com as the Common Name if set to true.
+
+Example: [false]. *)
+
+  val custom_cert_bundle : t -> Custom_cert_and_key.t list option
+  (** The member [custom_cert_bundle], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Array of custom certificate and key pairs (1 or 2 pairs allowed). *)
+
+  val custom_certificate : t -> string option
+  (** The member [custom_certificate], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+If a custom uploaded certificate is used. *)
+
+  val custom_csr_id : t -> string option
+  (** The member [custom_csr_id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The identifier for the Custom CSR that was used.
+
+Example: [7b163417-1d2b-4c84-a38a-2fb7a0cd7752]. *)
+
+  val custom_key : t -> string option
+  (** The member [custom_key], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The key for a custom uploaded certificate. *)
+
+  val settings : t -> Sslsettings.t option
+  (** The member [settings], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+SSL specific settings. *)
+
+  val wildcard : t -> bool option
+  (** The member [wildcard], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Indicates whether the certificate covers a wildcard.
+
+Example: [false]. *)
 end
 
 (** Request body of {!val-create}. *)

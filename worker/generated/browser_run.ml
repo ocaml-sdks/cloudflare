@@ -1706,6 +1706,7 @@ end
 
 module Incoming_request_cf_properties_tls_client_auth = struct
   type t = {
+    cert_presented : string;
     cert_verified :
       Incoming_request_cf_properties_tls_client_auth_cert_verified.t;
     cert_revoked :
@@ -1735,6 +1736,7 @@ module Incoming_request_cf_properties_tls_client_auth = struct
       (lazy
         (Jsont.Object.map ~kind:"Incoming_request_cf_properties_tls_client_auth"
            (fun
+             cert_presented
              cert_verified
              cert_revoked
              cert_issuer_dn
@@ -1757,6 +1759,7 @@ module Incoming_request_cf_properties_tls_client_auth = struct
              cert_chain_rfc9440_too_large
            ->
              {
+               cert_presented;
                cert_verified;
                cert_revoked;
                cert_issuer_dn;
@@ -1778,6 +1781,9 @@ module Incoming_request_cf_properties_tls_client_auth = struct
                cert_chain_rfc9440;
                cert_chain_rfc9440_too_large;
              })
+        |> Jsont.Object.mem "certPresented"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cert_presented)
         |> Jsont.Object.mem "certVerified"
              Incoming_request_cf_properties_tls_client_auth_cert_verified.jsont
              ~enc:(fun (r : t) -> r.cert_verified)
@@ -1847,6 +1853,7 @@ module Incoming_request_cf_properties_tls_client_auth = struct
       ~cert_not_before ~cert_not_after ~cert_rfc9440 ~cert_rfc9440_too_large
       ~cert_chain_rfc9440 ~cert_chain_rfc9440_too_large () =
     {
+      cert_presented = "1";
       cert_verified;
       cert_revoked;
       cert_issuer_dn;
@@ -1872,6 +1879,7 @@ end
 
 module Incoming_request_cf_properties_tls_client_auth_placeholder = struct
   type t = {
+    cert_presented : string;
     cert_verified : string;
     cert_revoked : string;
     cert_issuer_dn : string;
@@ -1900,6 +1908,7 @@ module Incoming_request_cf_properties_tls_client_auth_placeholder = struct
         (Jsont.Object.map
            ~kind:"Incoming_request_cf_properties_tls_client_auth_placeholder"
            (fun
+             cert_presented
              cert_verified
              cert_revoked
              cert_issuer_dn
@@ -1922,6 +1931,7 @@ module Incoming_request_cf_properties_tls_client_auth_placeholder = struct
              cert_chain_rfc9440_too_large
            ->
              {
+               cert_presented;
                cert_verified;
                cert_revoked;
                cert_issuer_dn;
@@ -1943,6 +1953,9 @@ module Incoming_request_cf_properties_tls_client_auth_placeholder = struct
                cert_chain_rfc9440;
                cert_chain_rfc9440_too_large;
              })
+        |> Jsont.Object.mem "certPresented"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cert_presented)
         |> Jsont.Object.mem "certVerified"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.cert_verified)
@@ -2007,6 +2020,7 @@ module Incoming_request_cf_properties_tls_client_auth_placeholder = struct
 
   let make ~cert_rfc9440_too_large ~cert_chain_rfc9440_too_large () =
     {
+      cert_presented = "0";
       cert_verified = "NONE";
       cert_revoked = "0";
       cert_issuer_dn = "";
@@ -2031,60 +2045,37 @@ module Incoming_request_cf_properties_tls_client_auth_placeholder = struct
 end
 
 module Fetch_init_cf_with_colo_tls_client_auth = struct
-  type case =
+  type t =
     | M1 of Incoming_request_cf_properties_tls_client_auth.t
     | M0 of Incoming_request_cf_properties_tls_client_auth_placeholder.t
     | Other of Jsont.json
 
-  type t = { cert_presented : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"certPresented" in
-         let known = [ "1"; "0" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_M1 =
-           Jsont.Object.Case.map (Stdlib.Option.Some "1")
-             (object_codec Incoming_request_cf_properties_tls_client_auth.jsont)
-             ~dec:(fun x -> M1 x)
-         in
-         let case_M0 =
-           Jsont.Object.Case.map (Stdlib.Option.Some "0")
-             (object_codec
-                Incoming_request_cf_properties_tls_client_auth_placeholder.jsont)
-             ~dec:(fun x -> M0 x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Fetch_init_cf_with_colo_tls_client_auth"
-           (fun cert_presented -> { cert_presented })
-         |> Jsont.Object.case_mem "certPresented"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.cert_presented)
-              ~enc_case:(function
-                | M1 x -> Jsont.Object.Case.value case_M1 x
-                | M0 x -> Jsont.Object.Case.value case_M0 x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.[ make case_M1; make case_M0; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~cert_presented () = { cert_presented }
+        (Cloudflare_runtime.Tagged.union
+           ~kind:"Fetch_init_cf_with_colo_tls_client_auth" ~tag:"certPresented"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "1" ->
+                 M1
+                   (Cloudflare_runtime.Tagged.case
+                      Incoming_request_cf_properties_tls_client_auth.jsont j)
+             | Stdlib.Option.Some "0" ->
+                 M0
+                   (Cloudflare_runtime.Tagged.case
+                      Incoming_request_cf_properties_tls_client_auth_placeholder
+                      .jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | M1 x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"certPresented" "1"
+                   Incoming_request_cf_properties_tls_client_auth.jsont x
+             | M0 x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"certPresented" "0"
+                   Incoming_request_cf_properties_tls_client_auth_placeholder
+                   .jsont x
+             | Other j -> j)))
 end
 
 module Fetch_init_cf_with_colo = struct

@@ -92,7 +92,8 @@ the first one.
 
 Request bodies are OCaml records, and every record type has a `make`
 function. Its arguments for optional members are optional, so you only
-write what you set. This creates an `A` record:
+write what you set. This creates an `A` record, one of the cases of
+the variant that a creation takes:
 
 ```ocaml
 module Dns = Cloudflare_api_dns.Records
@@ -100,8 +101,7 @@ module Dns = Cloudflare_api_dns.Records
 let create_a ~zone_id ~name ip =
   Cloudflare_lwt.run client
     (Dns.create ~zone_id
-       ~body:(Dns.Dns_record_post.make ~name ~ttl:300.
-                ~type_:(A (Dns.A_record.make ~content:ip ())) ())
+       ~body:(A (Dns.A_record.make ~name ~ttl:300. ~content:ip ()))
        ())
 ```
 
@@ -119,7 +119,7 @@ gives. This removes a comment:
 let clear_comment ~zone_id ~dns_record_id =
   Cloudflare_lwt.run client
     (Dns.edit ~zone_id ~dns_record_id
-       ~body:{ (Dns.Dns_record_patch.make ~type_:(A (Dns.A_record.make ())) ()) with comment = Some None }
+       ~body:(A { (Dns.A_record.make ()) with comment = Some None })
        ())
 ```
 

@@ -2,49 +2,61 @@
 
 [@@@warning "-30"]
 
-module Email_rule_action = struct
-  type case = Block | Other of Jsont.json
-  type t = { message : string option option; action : case }
+module Email_rule_action_block = struct
+  type t = { message : string option option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
-         let known = [ "Block" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let case_Block =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Block")
-             (Jsont.Object.map ~kind:"Block" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Block)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Email_rule_action" (fun message action ->
-             { message; action })
-         |> Jsont.Object.mem "message"
-              (Cloudflare_runtime.nullable Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.message)
-         |> Jsont.Object.case_mem "action"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.action)
-              ~enc_case:(function
-                | Block -> Jsont.Object.Case.value case_Block ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.[ make case_Block; make case_other ]
-         |> Jsont.Object.finish))
+        (Jsont.Object.map ~kind:"Email_rule_action_block" (fun message ->
+             { message })
+        |> Jsont.Object.mem "message" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?message ~action () =
-    { message = Stdlib.Option.map Stdlib.Option.some message; action }
+  let make ?message () =
+    { message = Stdlib.Option.map Stdlib.Option.some message }
+end
+
+module Email_rule_action = struct
+  type t = Block of Email_rule_action_block.t | Other of Jsont.json
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Cloudflare_runtime.Tagged.union ~kind:"Email_rule_action" ~tag:"action"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "Block" ->
+                 Block
+                   (Cloudflare_runtime.Tagged.case Email_rule_action_block.jsont
+                      j)
+             | _ -> Other j)
+           ~enc:(function
+             | Block x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"action" "Block"
+                   Email_rule_action_block.jsont x
+             | Other j -> j)))
+
+  module Shared__ = struct
+    type t = { message : string option option }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Email_rule_action" (fun message ->
+               { message })
+          |> Jsont.Object.mem "message"
+               (Cloudflare_runtime.nullable Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.message)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let message = function
+    | Block x -> x.message
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).message
 end
 
 module Email_rule_operator = struct

@@ -2,115 +2,141 @@
 
 [@@@warning "-30"]
 
-module Event_destination = struct
-  type case = Queues_queue | Other of Jsont.json
-  type t = { queue_id : string; type_ : case }
+module Event_destination_queue = struct
+  type t = { queue_id : string; type_ : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "queues.queue" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let case_Queues_queue =
-           Jsont.Object.Case.map (Stdlib.Option.Some "queues.queue")
-             (Jsont.Object.map ~kind:"queues.queue" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Queues_queue)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Event_destination" (fun queue_id type_ ->
+        (Jsont.Object.map ~kind:"Event_destination_queue" (fun queue_id type_ ->
              { queue_id; type_ })
-         |> Jsont.Object.mem "queue_id"
-              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-              ~enc:(fun (r : t) -> r.queue_id)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Queues_queue -> Jsont.Object.Case.value case_Queues_queue ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.[ make case_Queues_queue; make case_other ]
-         |> Jsont.Object.finish))
+        |> Jsont.Object.mem "queue_id"
+             (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.queue_id)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~queue_id ~type_ () = { queue_id; type_ }
+  let make ~queue_id () = { queue_id; type_ = "queues.queue" }
+end
+
+module Event_destination = struct
+  type t = Queues_queue of Event_destination_queue.t | Other of Jsont.json
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Cloudflare_runtime.Tagged.union ~kind:"Event_destination" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "queues.queue" ->
+                 Queues_queue
+                   (Cloudflare_runtime.Tagged.case Event_destination_queue.jsont
+                      j)
+             | _ -> Other j)
+           ~enc:(function
+             | Queues_queue x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "queues.queue" Event_destination_queue.jsont x
+             | Other j -> j)))
+
+  module Shared__ = struct
+    type t = { queue_id : string }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Event_destination" (fun queue_id ->
+               { queue_id })
+          |> Jsont.Object.mem "queue_id"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.queue_id)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let queue_id = function
+    | Queues_queue x -> x.queue_id
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).queue_id
 end
 
 module Event_source_workers_ai_model = struct
-  type t = { model_name : string option }
+  type t = { model_name : string option; type_ : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Event_source_workers_ai_model"
-           (fun model_name -> { model_name })
+           (fun model_name type_ -> { model_name; type_ })
         |> Jsont.Object.mem "model_name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.model_name)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?model_name () = { model_name }
+  let make ?model_name ?type_ () = { model_name; type_ }
 end
 
 module Event_source_workers_builds_worker = struct
-  type t = { worker_name : string option }
+  type t = { type_ : string option; worker_name : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Event_source_workers_builds_worker"
-           (fun worker_name -> { worker_name })
+           (fun type_ worker_name -> { type_; worker_name })
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "worker_name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.worker_name)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?worker_name () = { worker_name }
+  let make ?type_ ?worker_name () = { type_; worker_name }
 end
 
 module Event_source_workers_script = struct
-  type t = { script_tag : string option }
+  type t = { script_tag : string option; type_ : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Event_source_workers_script" (fun script_tag ->
-             { script_tag })
+        (Jsont.Object.map ~kind:"Event_source_workers_script"
+           (fun script_tag type_ -> { script_tag; type_ })
         |> Jsont.Object.mem "script_tag" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.script_tag)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?script_tag () = { script_tag }
+  let make ?script_tag ?type_ () = { script_tag; type_ }
 end
 
 module Event_source_workflows_workflow = struct
-  type t = { workflow_name : string option }
+  type t = { type_ : string option; workflow_name : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Event_source_workflows_workflow"
-           (fun workflow_name -> { workflow_name })
+           (fun type_ workflow_name -> { type_; workflow_name })
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "workflow_name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.workflow_name)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?workflow_name () = { workflow_name }
+  let make ?type_ ?workflow_name () = { type_; workflow_name }
 end
 
 module Event_source = struct
-  type case =
+  type t =
     | Images
     | Kv
     | R2
@@ -122,128 +148,56 @@ module Event_source = struct
     | Workflows_workflow of Event_source_workflows_workflow.t
     | Other of Jsont.json
 
-  type t = { type_ : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "images";
-             "kv";
-             "r2";
-             "superSlurper";
-             "vectorize";
-             "workersAi.model";
-             "workersBuilds.worker";
-             "workers.script";
-             "workflows.workflow";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Images =
-           Jsont.Object.Case.map (Stdlib.Option.Some "images")
-             (Jsont.Object.map ~kind:"images" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Images)
-         in
-         let case_Kv =
-           Jsont.Object.Case.map (Stdlib.Option.Some "kv")
-             (Jsont.Object.map ~kind:"kv" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Kv)
-         in
-         let case_R2 =
-           Jsont.Object.Case.map (Stdlib.Option.Some "r2")
-             (Jsont.Object.map ~kind:"r2" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> R2)
-         in
-         let case_Super_slurper =
-           Jsont.Object.Case.map (Stdlib.Option.Some "superSlurper")
-             (Jsont.Object.map ~kind:"superSlurper" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Super_slurper)
-         in
-         let case_Vectorize =
-           Jsont.Object.Case.map (Stdlib.Option.Some "vectorize")
-             (Jsont.Object.map ~kind:"vectorize" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Vectorize)
-         in
-         let case_Workers_ai_model =
-           Jsont.Object.Case.map (Stdlib.Option.Some "workersAi.model")
-             (object_codec Event_source_workers_ai_model.jsont) ~dec:(fun x ->
-               Workers_ai_model x)
-         in
-         let case_Workers_builds_worker =
-           Jsont.Object.Case.map (Stdlib.Option.Some "workersBuilds.worker")
-             (object_codec Event_source_workers_builds_worker.jsont)
-             ~dec:(fun x -> Workers_builds_worker x)
-         in
-         let case_Workers_script =
-           Jsont.Object.Case.map (Stdlib.Option.Some "workers.script")
-             (object_codec Event_source_workers_script.jsont) ~dec:(fun x ->
-               Workers_script x)
-         in
-         let case_Workflows_workflow =
-           Jsont.Object.Case.map (Stdlib.Option.Some "workflows.workflow")
-             (object_codec Event_source_workflows_workflow.jsont) ~dec:(fun x ->
-               Workflows_workflow x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Event_source" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Images -> Jsont.Object.Case.value case_Images ()
-                | Kv -> Jsont.Object.Case.value case_Kv ()
-                | R2 -> Jsont.Object.Case.value case_R2 ()
-                | Super_slurper -> Jsont.Object.Case.value case_Super_slurper ()
-                | Vectorize -> Jsont.Object.Case.value case_Vectorize ()
-                | Workers_ai_model x ->
-                    Jsont.Object.Case.value case_Workers_ai_model x
-                | Workers_builds_worker x ->
-                    Jsont.Object.Case.value case_Workers_builds_worker x
-                | Workers_script x ->
-                    Jsont.Object.Case.value case_Workers_script x
-                | Workflows_workflow x ->
-                    Jsont.Object.Case.value case_Workflows_workflow x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Images;
-                  make case_Kv;
-                  make case_R2;
-                  make case_Super_slurper;
-                  make case_Vectorize;
-                  make case_Workers_ai_model;
-                  make case_Workers_builds_worker;
-                  make case_Workers_script;
-                  make case_Workflows_workflow;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Event_source" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "images" -> Images
+             | Stdlib.Option.Some "kv" -> Kv
+             | Stdlib.Option.Some "r2" -> R2
+             | Stdlib.Option.Some "superSlurper" -> Super_slurper
+             | Stdlib.Option.Some "vectorize" -> Vectorize
+             | Stdlib.Option.Some "workersAi.model" ->
+                 Workers_ai_model
+                   (Cloudflare_runtime.Tagged.case
+                      Event_source_workers_ai_model.jsont j)
+             | Stdlib.Option.Some "workersBuilds.worker" ->
+                 Workers_builds_worker
+                   (Cloudflare_runtime.Tagged.case
+                      Event_source_workers_builds_worker.jsont j)
+             | Stdlib.Option.Some "workers.script" ->
+                 Workers_script
+                   (Cloudflare_runtime.Tagged.case
+                      Event_source_workers_script.jsont j)
+             | Stdlib.Option.Some "workflows.workflow" ->
+                 Workflows_workflow
+                   (Cloudflare_runtime.Tagged.case
+                      Event_source_workflows_workflow.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Images -> Cloudflare_runtime.Tagged.tag_only ~tag:"type" "images"
+             | Kv -> Cloudflare_runtime.Tagged.tag_only ~tag:"type" "kv"
+             | R2 -> Cloudflare_runtime.Tagged.tag_only ~tag:"type" "r2"
+             | Super_slurper ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"type" "superSlurper"
+             | Vectorize ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"type" "vectorize"
+             | Workers_ai_model x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "workersAi.model" Event_source_workers_ai_model.jsont x
+             | Workers_builds_worker x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "workersBuilds.worker"
+                   Event_source_workers_builds_worker.jsont x
+             | Workers_script x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "workers.script" Event_source_workers_script.jsont x
+             | Workflows_workflow x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "workflows.workflow" Event_source_workflows_workflow.jsont x
+             | Other j -> j)))
 end
 
 module Event_subscription = struct

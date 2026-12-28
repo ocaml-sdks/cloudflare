@@ -199,11 +199,11 @@ module Email_rule_scalar_condition_value : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "scalar"] in {!Email_rule_condition.t}. *)
 module Email_rule_scalar_condition : sig
   type t = {
     field : string;
     operator : Email_rule_header_condition_operator.t;
+    type_ : string;  (** Always ["scalar"]: [make] sets it. *)
     value : Email_rule_scalar_condition_value.t;
   }
 
@@ -256,12 +256,12 @@ module Email_rule_array_condition_quantifier : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "array"] in {!Email_rule_condition.t}. *)
 module Email_rule_array_condition : sig
   type t = {
     conditions : Email_rule_array_condition_conditions_item.t list;
     field : string;
     quantifier : Email_rule_array_condition_quantifier.t option;
+    type_ : string;  (** Always ["array"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -307,12 +307,12 @@ module Email_rule_header_condition_value : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "header"] in {!Email_rule_condition.t}. *)
 module Email_rule_header_condition : sig
   type t = {
     header_name : string;
     match_type : Email_rule_header_condition_match_type.t;
     operator : Email_rule_header_condition_operator.t;
+    type_ : string;  (** Always ["header"]: [make] sets it. *)
     value : Email_rule_header_condition_value.t;
   }
 
@@ -329,7 +329,7 @@ module Email_rule_header_condition : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [operator] member of {!Email_rule_condition_group_2.t}. *)
+(** Type of the [operator] member of {!Email_rule_condition_group.t}. *)
 module Email_rule_condition_group_operator : sig
   type t =
     | And
@@ -346,46 +346,23 @@ module Email_rule_condition_group_operator : sig
   (** JSON codec. *)
 end
 
-(** Nested condition groups support up to 10 levels of depth. *)
-module rec Email_rule_condition_group_2 : sig
-  type t = {
-    conditions : Email_rule_condition.t list;
-    operator : Email_rule_condition_group_operator.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    conditions:Email_rule_condition.t list ->
-    operator:Email_rule_condition_group_operator.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [conditions] member of {!Email_rule_condition_group_2.t}. *)
-and Email_rule_condition : sig
-  type case =
-    | Scalar of Email_rule_scalar_condition.t
-    | Array of Email_rule_array_condition.t
-    | Header of Email_rule_header_condition.t
-    | Group of Email_rule_condition_group_2.t
+(** Type of the [conditions] member of {!Email_rule_condition_group.t}. *)
+module rec Email_rule_condition : sig
+  type t =
+    | Scalar of Email_rule_scalar_condition.t  (** [type = "scalar"] *)
+    | Array of Email_rule_array_condition.t  (** [type = "array"] *)
+    | Header of Email_rule_header_condition.t  (** [type = "header"] *)
+    | Group of Email_rule_condition_group.t  (** [type = "group"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Nested condition groups support up to 10 levels of depth. *)
-module Email_rule_condition_group : sig
+and Email_rule_condition_group : sig
   type t = {
     conditions : Email_rule_condition.t list;
     operator : Email_rule_condition_group_operator.t;

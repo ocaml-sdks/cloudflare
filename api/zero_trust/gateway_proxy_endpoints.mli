@@ -4,32 +4,15 @@
 
 (** {1 Types} *)
 
-(** Members specific to [kind = "ip"] in {!Proxy_endpoints.t}. *)
 module Proxy_endpoint_ip : sig
-  type t = {
-    ips : string list;
-        (** Specify the list of CIDRs to restrict ingress connections. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ips:string list -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** An item of the response of {!val-list}. *)
-module Proxy_endpoints : sig
-  type case =
-    | Ip of Proxy_endpoint_ip.t
-    | Identity
-    | Other of Jsont.json
-        (** A [kind] that was not known when these bindings were generated: the
-            object's members other than the common ones, [kind] included. *)
-
   type t = {
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;  (** Example: [ed35569b41ce4d1facfe683550f54086]. *)
+    ips : string list;
+        (** Specify the list of CIDRs to restrict ingress connections. *)
+    kind : string option;  (** The proxy endpoint kind
+
+Example: [ip]. *)
     name : string;
         (** Specify the name of the proxy endpoint.
 
@@ -39,7 +22,43 @@ Example: [Devops team]. *)
 
 Example: [oli3n9zkz5.proxy.cloudflare-gateway.com]. *)
     updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    kind : case;  (** The member [kind] selects the case. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?created_at:Ptime.t ->
+    ?id:string ->
+    ips:string list ->
+    ?kind:string ->
+    name:string ->
+    ?subdomain:string ->
+    ?updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Proxy_endpoint_identity : sig
+  type t = {
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    id : string option;  (** Example: [ed35569b41ce4d1facfe683550f54086]. *)
+    kind : string;
+        (** The proxy endpoint kind
+
+Example: [identity].
+
+Always ["identity"]: [make] sets it. *)
+    name : string;
+        (** Specify the name of the proxy endpoint.
+
+Example: [Devops team]. *)
+    subdomain : string option;
+        (** Specify the subdomain to use as the destination in the proxy client.
+
+Example: [oli3n9zkz5.proxy.cloudflare-gateway.com]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -51,10 +70,51 @@ Example: [oli3n9zkz5.proxy.cloudflare-gateway.com]. *)
     name:string ->
     ?subdomain:string ->
     ?updated_at:Ptime.t ->
-    kind:case ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** An item of the response of {!val-list}. *)
+module Proxy_endpoints : sig
+  type t =
+    | Ip of Proxy_endpoint_ip.t  (** [kind = "ip"] *)
+    | Identity of Proxy_endpoint_identity.t  (** [kind = "identity"] *)
+    | Other of Jsont.json
+        (** An object whose [kind] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val created_at : t -> Ptime.t option
+  (** The member [created_at], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Example: [2014-01-01T05:20:00.12345Z]. *)
+
+  val id : t -> string option
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Example: [ed35569b41ce4d1facfe683550f54086]. *)
+
+  val name : t -> string
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Specify the name of the proxy endpoint.
+
+Example: [Devops team]. *)
+
+  val subdomain : t -> string option
+  (** The member [subdomain], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Specify the subdomain to use as the destination in the proxy client.
+
+Example: [oli3n9zkz5.proxy.cloudflare-gateway.com]. *)
+
+  val updated_at : t -> Ptime.t option
+  (** The member [updated_at], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Example: [2014-01-01T05:20:00.12345Z]. *)
 end
 
 (** Type of the [order_by] parameter of {!val-list}. *)
@@ -92,28 +152,63 @@ module List_direction : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-create}. *)
-module Create_body : sig
-  type case =
-    | Ip
-    | Identity
-    | Other of Jsont.json
-        (** A [kind] that was not known when these bindings were generated: the
-            object's members other than the common ones, [kind] included. *)
-
+module Proxy_endpoint_ip_create : sig
   type t = {
+    kind : string option;  (** The proxy endpoint kind
+
+Example: [ip]. *)
     name : string;
         (** Specify the name of the proxy endpoint.
 
 Example: [Devops team]. *)
-    kind : case;  (** The member [kind] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> kind:case -> unit -> t
+  val make : ?kind:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+module Proxy_endpoint_identity_create : sig
+  type t = {
+    kind : string;
+        (** The proxy endpoint kind
+
+Example: [identity].
+
+Always ["identity"]: [make] sets it. *)
+    name : string;
+        (** Specify the name of the proxy endpoint.
+
+Example: [Devops team]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-create}. *)
+module Create_body : sig
+  type t =
+    | Ip of Proxy_endpoint_ip_create.t  (** [kind = "ip"] *)
+    | Identity of Proxy_endpoint_identity_create.t  (** [kind = "identity"] *)
+    | Other of Jsont.json
+        (** An object whose [kind] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val name : t -> string
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Specify the name of the proxy endpoint.
+
+Example: [Devops team]. *)
 end
 
 (** Request body of {!val-edit}. *)

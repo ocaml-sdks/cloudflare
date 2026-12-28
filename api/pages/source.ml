@@ -337,87 +337,66 @@ module Project_latest_deployment_deployment_trigger = struct
 end
 
 module Plain_text_env_var = struct
-  type t = { value : string }
+  type t = { type_ : string; value : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Plain_text_env_var" (fun value -> { value })
+        (Jsont.Object.map ~kind:"Plain_text_env_var" (fun type_ value ->
+             { type_; value })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~value () = { value }
+  let make ~value () = { type_ = "plain_text"; value }
 end
 
 module Secret_text_env_var = struct
-  type t = { value : string }
+  type t = { type_ : string; value : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Secret_text_env_var" (fun value -> { value })
+        (Jsont.Object.map ~kind:"Secret_text_env_var" (fun type_ value ->
+             { type_; value })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~value () = { value }
+  let make ~value () = { type_ = "secret_text"; value }
 end
 
 module Env_vars_value = struct
-  type case =
+  type t =
     | Plain_text of Plain_text_env_var.t
     | Secret_text of Secret_text_env_var.t
     | Other of Jsont.json
 
-  type t = { type_ : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "plain_text"; "secret_text" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Plain_text =
-           Jsont.Object.Case.map (Stdlib.Option.Some "plain_text")
-             (object_codec Plain_text_env_var.jsont) ~dec:(fun x ->
-               Plain_text x)
-         in
-         let case_Secret_text =
-           Jsont.Object.Case.map (Stdlib.Option.Some "secret_text")
-             (object_codec Secret_text_env_var.jsont) ~dec:(fun x ->
-               Secret_text x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Env_vars_value" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Plain_text x -> Jsont.Object.Case.value case_Plain_text x
-                | Secret_text x -> Jsont.Object.Case.value case_Secret_text x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Plain_text; make case_Secret_text; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Env_vars_value" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "plain_text" ->
+                 Plain_text
+                   (Cloudflare_runtime.Tagged.case Plain_text_env_var.jsont j)
+             | Stdlib.Option.Some "secret_text" ->
+                 Secret_text
+                   (Cloudflare_runtime.Tagged.case Secret_text_env_var.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Plain_text x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "plain_text"
+                   Plain_text_env_var.jsont x
+             | Secret_text x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "secret_text"
+                   Secret_text_env_var.jsont x
+             | Other j -> j)))
 end
 
 module Project_latest_deployment_environment = struct

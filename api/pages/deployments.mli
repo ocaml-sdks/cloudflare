@@ -123,7 +123,10 @@ end
 
 (** A plaintext environment variable. *)
 module Plain_text_env_var : sig
-  type t = { value : string  (** Environment variable value. *) }
+  type t = {
+    type_ : string;  (** Always ["plain_text"]: [make] sets it. *)
+    value : string;  (** Environment variable value. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -134,7 +137,10 @@ end
 
 (** An encrypted environment variable. *)
 module Secret_text_env_var : sig
-  type t = { value : string  (** Secret value. *) }
+  type t = {
+    type_ : string;  (** Always ["secret_text"]: [make] sets it. *)
+    value : string;  (** Secret value. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -145,20 +151,15 @@ end
 
 (** Type of the [env_vars] member of {!Deployment.t}. *)
 module Env_vars_value : sig
-  type case =
-    | Plain_text of Plain_text_env_var.t
-    | Secret_text of Secret_text_env_var.t
+  type t =
+    | Plain_text of Plain_text_env_var.t  (** [type = "plain_text"] *)
+    | Secret_text of Secret_text_env_var.t  (** [type = "secret_text"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of deploy. *)

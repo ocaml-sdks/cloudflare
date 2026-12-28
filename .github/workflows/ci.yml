@@ -20,7 +20,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#3c8d10c2104ab44e8b96ace4326cb59d07df5b3b
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
@@ -98,7 +98,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#3c8d10c2104ab44e8b96ace4326cb59d07df5b3b
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
@@ -130,7 +130,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#3c8d10c2104ab44e8b96ace4326cb59d07df5b3b
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
@@ -164,7 +164,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#37dffda0e9aa197139bebf179add02986b5d5588
+      - run: opam pin add -n --with-version=dev git+https://github.com/ocaml-sdks/openapi-gen.git#3c8d10c2104ab44e8b96ace4326cb59d07df5b3b
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.

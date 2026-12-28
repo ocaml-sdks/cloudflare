@@ -213,7 +213,7 @@ module Response_header = struct
   let jsont = Jsont.json
 end
 
-module Block_rule_action_parameters_response = struct
+module Block_rule_members_action_parameters_response = struct
   type t = {
     content : string;
     content_type : string;
@@ -224,7 +224,7 @@ module Block_rule_action_parameters_response = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Block_rule_action_parameters_response"
+        (Jsont.Object.map ~kind:"Block_rule_members_action_parameters_response"
            (fun content content_type headers status_code ->
              { content; content_type; headers; status_code })
         |> Jsont.Object.mem "content"
@@ -246,16 +246,16 @@ module Block_rule_action_parameters_response = struct
     { content; content_type; headers; status_code }
 end
 
-module Block_rule_action_parameters = struct
-  type t = { response : Block_rule_action_parameters_response.t option }
+module Block_rule_members_action_parameters = struct
+  type t = { response : Block_rule_members_action_parameters_response.t option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Block_rule_action_parameters" (fun response ->
-             { response })
+        (Jsont.Object.map ~kind:"Block_rule_members_action_parameters"
+           (fun response -> { response })
         |> Jsont.Object.mem "response"
-             (Jsont.option Block_rule_action_parameters_response.jsont)
+             (Jsont.option Block_rule_members_action_parameters_response.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.response)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
@@ -265,7 +265,7 @@ end
 
 module Block_rule = struct
   type t = {
-    action_parameters : Block_rule_action_parameters.t option;
+    action_parameters : Block_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -276,7 +276,7 @@ module Block_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Block_rule_action_parameters.jsont)
+             (Jsont.option Block_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -312,7 +312,8 @@ module Challenge_rule = struct
     { action_parameters; description }
 end
 
-module Compress_response_rule_action_parameters_algorithms_item_name = struct
+module Compress_response_rule_members_action_parameters_algorithms_item_name =
+struct
   type t = None | Auto | Default | Gzip | Brotli | Zstd | Other of string
 
   let of_string = function
@@ -337,25 +338,28 @@ module Compress_response_rule_action_parameters_algorithms_item_name = struct
     Jsont.rec'
       (lazy
         (Jsont.map
-           ~kind:"Compress_response_rule_action_parameters_algorithms_item_name"
+           ~kind:
+             "Compress_response_rule_members_action_parameters_algorithms_item_name"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Compress_response_rule_action_parameters_algorithms_item = struct
+module Compress_response_rule_members_action_parameters_algorithms_item = struct
   type t = {
     name :
-      Compress_response_rule_action_parameters_algorithms_item_name.t option;
+      Compress_response_rule_members_action_parameters_algorithms_item_name.t
+      option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Compress_response_rule_action_parameters_algorithms_item"
+           ~kind:
+             "Compress_response_rule_members_action_parameters_algorithms_item"
            (fun name -> { name })
         |> Jsont.Object.mem "name"
              (Jsont.option
-                Compress_response_rule_action_parameters_algorithms_item_name
+                Compress_response_rule_members_action_parameters_algorithms_item_name
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.name)
@@ -364,20 +368,22 @@ module Compress_response_rule_action_parameters_algorithms_item = struct
   let make ?name () = { name }
 end
 
-module Compress_response_rule_action_parameters = struct
+module Compress_response_rule_members_action_parameters = struct
   type t = {
-    algorithms : Compress_response_rule_action_parameters_algorithms_item.t list;
+    algorithms :
+      Compress_response_rule_members_action_parameters_algorithms_item.t list;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Compress_response_rule_action_parameters"
+        (Jsont.Object.map
+           ~kind:"Compress_response_rule_members_action_parameters"
            (fun algorithms -> { algorithms })
         |> Jsont.Object.mem "algorithms"
              (Cloudflare_runtime.lenient []
                 (Jsont.list
-                   Compress_response_rule_action_parameters_algorithms_item
+                   Compress_response_rule_members_action_parameters_algorithms_item
                    .jsont))
              ~dec_absent:[]
              ~enc:(fun (r : t) -> r.algorithms)
@@ -388,7 +394,8 @@ end
 
 module Compress_response_rule = struct
   type t = {
-    action_parameters : Compress_response_rule_action_parameters.t option;
+    action_parameters :
+      Compress_response_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -399,7 +406,8 @@ module Compress_response_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Compress_response_rule_action_parameters.jsont)
+             (Jsont.option
+                Compress_response_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -633,7 +641,7 @@ module Execute_overrides = struct
     { action; categories; enabled; rules; sensitivity_level }
 end
 
-module Execute_rule_action_parameters = struct
+module Execute_rule_members_action_parameters = struct
   type t = {
     id : string;
     matched_data : Execute_matched_data.t option;
@@ -643,7 +651,7 @@ module Execute_rule_action_parameters = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Execute_rule_action_parameters"
+        (Jsont.Object.map ~kind:"Execute_rule_members_action_parameters"
            (fun id matched_data overrides -> { id; matched_data; overrides })
         |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -661,7 +669,7 @@ end
 
 module Execute_rule = struct
   type t = {
-    action_parameters : Execute_rule_action_parameters.t option;
+    action_parameters : Execute_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -672,7 +680,7 @@ module Execute_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Execute_rule_action_parameters.jsont)
+             (Jsont.option Execute_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -837,7 +845,7 @@ module Log_custom_field_transformed_request_fields_item = struct
   let make ~name () = { name }
 end
 
-module Log_custom_field_rule_action_parameters = struct
+module Log_custom_field_rule_members_action_parameters = struct
   type t = {
     cookie_fields : Log_custom_field_cookie_fields_item.t list option;
     raw_response_fields :
@@ -851,7 +859,8 @@ module Log_custom_field_rule_action_parameters = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Log_custom_field_rule_action_parameters"
+        (Jsont.Object.map
+           ~kind:"Log_custom_field_rule_members_action_parameters"
            (fun
              cookie_fields
              raw_response_fields
@@ -907,7 +916,8 @@ end
 
 module Log_custom_field_rule = struct
   type t = {
-    action_parameters : Log_custom_field_rule_action_parameters.t option;
+    action_parameters :
+      Log_custom_field_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -918,7 +928,7 @@ module Log_custom_field_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Log_custom_field_rule_action_parameters.jsont)
+             (Jsont.option Log_custom_field_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -1017,7 +1027,7 @@ module Redirect_from_value = struct
     { preserve_query_string; status_code; target_url }
 end
 
-module Redirect_rule_action_parameters = struct
+module Redirect_rule_members_action_parameters = struct
   type t = {
     from_list : Redirect_from_list.t option;
     from_value : Redirect_from_value.t option;
@@ -1026,7 +1036,7 @@ module Redirect_rule_action_parameters = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Redirect_rule_action_parameters"
+        (Jsont.Object.map ~kind:"Redirect_rule_members_action_parameters"
            (fun from_list from_value -> { from_list; from_value })
         |> Jsont.Object.mem "from_list" (Jsont.option Redirect_from_list.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1042,7 +1052,7 @@ end
 
 module Redirect_rule = struct
   type t = {
-    action_parameters : Redirect_rule_action_parameters.t option;
+    action_parameters : Redirect_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -1053,7 +1063,7 @@ module Redirect_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Redirect_rule_action_parameters.jsont)
+             (Jsont.option Redirect_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -1320,7 +1330,7 @@ module Rewrite_uri = struct
          Jsont.map ~kind:"Rewrite_uri" ~dec ~enc Jsont.json))
 end
 
-module Rewrite_rule_action_parameters = struct
+module Rewrite_rule_members_action_parameters = struct
   type t = {
     headers : Rewrite_headers_value.t Cloudflare_runtime.String_map.t option;
     uri : Rewrite_uri.t option;
@@ -1329,7 +1339,7 @@ module Rewrite_rule_action_parameters = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Rewrite_rule_action_parameters"
+        (Jsont.Object.map ~kind:"Rewrite_rule_members_action_parameters"
            (fun headers uri -> { headers; uri })
         |> Jsont.Object.mem "headers"
              (Jsont.option
@@ -1346,7 +1356,7 @@ end
 
 module Rewrite_rule = struct
   type t = {
-    action_parameters : Rewrite_rule_action_parameters.t option;
+    action_parameters : Rewrite_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -1357,7 +1367,7 @@ module Rewrite_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Rewrite_rule_action_parameters.jsont)
+             (Jsont.option Rewrite_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -1401,7 +1411,7 @@ module Route_sni = struct
   let make ~value () = { value }
 end
 
-module Route_rule_action_parameters = struct
+module Route_rule_members_action_parameters = struct
   type t = {
     host_header : string option;
     origin : Route_origin.t option;
@@ -1411,7 +1421,7 @@ module Route_rule_action_parameters = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Route_rule_action_parameters"
+        (Jsont.Object.map ~kind:"Route_rule_members_action_parameters"
            (fun host_header origin sni -> { host_header; origin; sni })
         |> Jsont.Object.mem "host_header" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1429,7 +1439,7 @@ end
 
 module Route_rule = struct
   type t = {
-    action_parameters : Route_rule_action_parameters.t option;
+    action_parameters : Route_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -1440,7 +1450,7 @@ module Route_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Route_rule_action_parameters.jsont)
+             (Jsont.option Route_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -1452,14 +1462,14 @@ module Route_rule = struct
     { action_parameters; description }
 end
 
-module Score_rule_action_parameters = struct
+module Score_rule_members_action_parameters = struct
   type t = { increment : int }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Score_rule_action_parameters" (fun increment ->
-             { increment })
+        (Jsont.Object.map ~kind:"Score_rule_members_action_parameters"
+           (fun increment -> { increment })
         |> Jsont.Object.mem "increment" (Cloudflare_runtime.lenient 0 Jsont.int)
              ~dec_absent:0 ~enc:(fun (r : t) -> r.increment)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
@@ -1469,7 +1479,7 @@ end
 
 module Score_rule = struct
   type t = {
-    action_parameters : Score_rule_action_parameters.t option;
+    action_parameters : Score_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -1480,7 +1490,7 @@ module Score_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Score_rule_action_parameters.jsont)
+             (Jsont.option Score_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -1492,14 +1502,16 @@ module Score_rule = struct
     { action_parameters; description }
 end
 
-module Serve_error_rule_action_parameters_action_parameters_content = struct
+module Serve_error_rule_members_action_parameters_action_parameters_content =
+struct
   type t = { content : string }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Serve_error_rule_action_parameters_action_parameters_content"
+           ~kind:
+             "Serve_error_rule_members_action_parameters_action_parameters_content"
            (fun content -> { content })
         |> Jsont.Object.mem "content"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -1509,14 +1521,16 @@ module Serve_error_rule_action_parameters_action_parameters_content = struct
   let make ~content () = { content }
 end
 
-module Serve_error_rule_action_parameters_action_parameters_asset = struct
+module Serve_error_rule_members_action_parameters_action_parameters_asset =
+struct
   type t = { asset_name : string }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Serve_error_rule_action_parameters_action_parameters_asset"
+           ~kind:
+             "Serve_error_rule_members_action_parameters_action_parameters_asset"
            (fun asset_name -> { asset_name })
         |> Jsont.Object.mem "asset_name"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -1526,12 +1540,12 @@ module Serve_error_rule_action_parameters_action_parameters_asset = struct
   let make ~asset_name () = { asset_name }
 end
 
-module Serve_error_rule_action_parameters = struct
+module Serve_error_rule_members_action_parameters = struct
   type t =
     | Action_parameters_content of
-        Serve_error_rule_action_parameters_action_parameters_content.t
+        Serve_error_rule_members_action_parameters_action_parameters_content.t
     | Action_parameters_asset of
-        Serve_error_rule_action_parameters_action_parameters_asset.t
+        Serve_error_rule_members_action_parameters_action_parameters_asset.t
     | Other of Jsont.json
 
   let jsont =
@@ -1544,13 +1558,13 @@ module Serve_error_rule_action_parameters = struct
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
                     ([ "content" ], [ "content" ]))
-                 Serve_error_rule_action_parameters_action_parameters_content
+                 Serve_error_rule_members_action_parameters_action_parameters_content
                  .jsont
                  (fun x -> Action_parameters_content x);
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
                     ([ "asset_name" ], [ "asset_name" ]))
-                 Serve_error_rule_action_parameters_action_parameters_asset
+                 Serve_error_rule_members_action_parameters_action_parameters_asset
                  .jsont
                  (fun x -> Action_parameters_asset x);
              ]
@@ -1558,21 +1572,21 @@ module Serve_error_rule_action_parameters = struct
          let enc = function
            | Action_parameters_content x ->
                Cloudflare_runtime.Untagged.encode
-                 Serve_error_rule_action_parameters_action_parameters_content
+                 Serve_error_rule_members_action_parameters_action_parameters_content
                  .jsont x
            | Action_parameters_asset x ->
                Cloudflare_runtime.Untagged.encode
-                 Serve_error_rule_action_parameters_action_parameters_asset
+                 Serve_error_rule_members_action_parameters_action_parameters_asset
                  .jsont x
            | Other j -> j
          in
-         Jsont.map ~kind:"Serve_error_rule_action_parameters" ~dec ~enc
+         Jsont.map ~kind:"Serve_error_rule_members_action_parameters" ~dec ~enc
            Jsont.json))
 end
 
 module Serve_error_rule = struct
   type t = {
-    action_parameters : Serve_error_rule_action_parameters.t option;
+    action_parameters : Serve_error_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -1583,7 +1597,7 @@ module Serve_error_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Serve_error_rule_action_parameters.jsont)
+             (Jsont.option Serve_error_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -1841,7 +1855,7 @@ module Set_cache_control_directive_with_qualifiers = struct
            Jsont.json))
 end
 
-module Set_cache_control_rule_action_parameters = struct
+module Set_cache_control_rule_members_action_parameters = struct
   type t = {
     immutable : Set_cache_control_directive.t option;
     max_age : Set_cache_control_directive_with_value.t option;
@@ -1861,7 +1875,8 @@ module Set_cache_control_rule_action_parameters = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Set_cache_control_rule_action_parameters"
+        (Jsont.Object.map
+           ~kind:"Set_cache_control_rule_members_action_parameters"
            (fun
              immutable
              max_age
@@ -1968,7 +1983,8 @@ end
 
 module Set_cache_control_rule = struct
   type t = {
-    action_parameters : Set_cache_control_rule_action_parameters.t option;
+    action_parameters :
+      Set_cache_control_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -1979,7 +1995,8 @@ module Set_cache_control_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Set_cache_control_rule_action_parameters.jsont)
+             (Jsont.option
+                Set_cache_control_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -2588,7 +2605,7 @@ module Set_cache_settings_vary = struct
   let make ?default ?headers () = { default; headers }
 end
 
-module Set_cache_settings_rule_action_parameters = struct
+module Set_cache_settings_rule_members_action_parameters = struct
   type t = {
     additional_cacheable_ports : int list option;
     browser_ttl : Set_cache_settings_browser_ttl.t option;
@@ -2612,7 +2629,8 @@ module Set_cache_settings_rule_action_parameters = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Set_cache_settings_rule_action_parameters"
+        (Jsont.Object.map
+           ~kind:"Set_cache_settings_rule_members_action_parameters"
            (fun
              additional_cacheable_ports
              browser_ttl
@@ -2741,7 +2759,8 @@ end
 
 module Set_cache_settings_rule = struct
   type t = {
-    action_parameters : Set_cache_settings_rule_action_parameters.t option;
+    action_parameters :
+      Set_cache_settings_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -2752,7 +2771,8 @@ module Set_cache_settings_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Set_cache_settings_rule_action_parameters.jsont)
+             (Jsont.option
+                Set_cache_settings_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -2764,7 +2784,8 @@ module Set_cache_settings_rule = struct
     { action_parameters; description }
 end
 
-module Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation =
+module
+  Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation =
 struct
   type t = Add | Remove | Set | Other of string
 
@@ -2785,14 +2806,16 @@ struct
       (lazy
         (Jsont.map
            ~kind:
-             "Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation"
+             "Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Set_cache_tags_rule_action_parameters_add_cache_tags_values = struct
+module Set_cache_tags_rule_members_action_parameters_add_cache_tags_values =
+struct
   type t = {
     operation :
-      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation
+      .t;
     values : string list;
   }
 
@@ -2800,10 +2823,11 @@ module Set_cache_tags_rule_action_parameters_add_cache_tags_values = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Set_cache_tags_rule_action_parameters_add_cache_tags_values"
+           ~kind:
+             "Set_cache_tags_rule_members_action_parameters_add_cache_tags_values"
            (fun operation values -> { operation; values })
         |> Jsont.Object.mem "operation"
-             Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation
+             Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation
              .jsont ~enc:(fun (r : t) -> r.operation)
         |> Jsont.Object.mem "values"
              (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -2814,11 +2838,13 @@ module Set_cache_tags_rule_action_parameters_add_cache_tags_values = struct
   let make ~operation ~values () = { operation; values }
 end
 
-module Set_cache_tags_rule_action_parameters_add_cache_tags_expression = struct
+module Set_cache_tags_rule_members_action_parameters_add_cache_tags_expression =
+struct
   type t = {
     expression : string;
     operation :
-      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation
+      .t;
   }
 
   let jsont =
@@ -2826,20 +2852,21 @@ module Set_cache_tags_rule_action_parameters_add_cache_tags_expression = struct
       (lazy
         (Jsont.Object.map
            ~kind:
-             "Set_cache_tags_rule_action_parameters_add_cache_tags_expression"
+             "Set_cache_tags_rule_members_action_parameters_add_cache_tags_expression"
            (fun expression operation -> { expression; operation })
         |> Jsont.Object.mem "expression"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.expression)
         |> Jsont.Object.mem "operation"
-             Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation
+             Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation
              .jsont ~enc:(fun (r : t) -> r.operation)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~expression ~operation () = { expression; operation }
 end
 
-module Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation =
+module
+  Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation =
 struct
   type t = Add | Remove | Set | Other of string
 
@@ -2860,14 +2887,16 @@ struct
       (lazy
         (Jsont.map
            ~kind:
-             "Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation"
+             "Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Set_cache_tags_rule_action_parameters_remove_cache_tags_values = struct
+module Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values =
+struct
   type t = {
     operation :
-      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation
+      .t;
     values : string list;
   }
 
@@ -2876,10 +2905,10 @@ module Set_cache_tags_rule_action_parameters_remove_cache_tags_values = struct
       (lazy
         (Jsont.Object.map
            ~kind:
-             "Set_cache_tags_rule_action_parameters_remove_cache_tags_values"
+             "Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values"
            (fun operation values -> { operation; values })
         |> Jsont.Object.mem "operation"
-             Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation
+             Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation
              .jsont ~enc:(fun (r : t) -> r.operation)
         |> Jsont.Object.mem "values"
              (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -2890,12 +2919,14 @@ module Set_cache_tags_rule_action_parameters_remove_cache_tags_values = struct
   let make ~operation ~values () = { operation; values }
 end
 
-module Set_cache_tags_rule_action_parameters_remove_cache_tags_expression =
+module
+  Set_cache_tags_rule_members_action_parameters_remove_cache_tags_expression =
 struct
   type t = {
     expression : string;
     operation :
-      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation
+      .t;
   }
 
   let jsont =
@@ -2903,20 +2934,21 @@ struct
       (lazy
         (Jsont.Object.map
            ~kind:
-             "Set_cache_tags_rule_action_parameters_remove_cache_tags_expression"
+             "Set_cache_tags_rule_members_action_parameters_remove_cache_tags_expression"
            (fun expression operation -> { expression; operation })
         |> Jsont.Object.mem "expression"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.expression)
         |> Jsont.Object.mem "operation"
-             Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation
+             Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation
              .jsont ~enc:(fun (r : t) -> r.operation)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~expression ~operation () = { expression; operation }
 end
 
-module Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation =
+module
+  Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation =
 struct
   type t = Add | Remove | Set | Other of string
 
@@ -2937,14 +2969,16 @@ struct
       (lazy
         (Jsont.map
            ~kind:
-             "Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation"
+             "Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Set_cache_tags_rule_action_parameters_set_cache_tags_values = struct
+module Set_cache_tags_rule_members_action_parameters_set_cache_tags_values =
+struct
   type t = {
     operation :
-      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation
+      .t;
     values : string list;
   }
 
@@ -2952,10 +2986,11 @@ module Set_cache_tags_rule_action_parameters_set_cache_tags_values = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Set_cache_tags_rule_action_parameters_set_cache_tags_values"
+           ~kind:
+             "Set_cache_tags_rule_members_action_parameters_set_cache_tags_values"
            (fun operation values -> { operation; values })
         |> Jsont.Object.mem "operation"
-             Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation
+             Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation
              .jsont ~enc:(fun (r : t) -> r.operation)
         |> Jsont.Object.mem "values"
              (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -2966,11 +3001,13 @@ module Set_cache_tags_rule_action_parameters_set_cache_tags_values = struct
   let make ~operation ~values () = { operation; values }
 end
 
-module Set_cache_tags_rule_action_parameters_set_cache_tags_expression = struct
+module Set_cache_tags_rule_members_action_parameters_set_cache_tags_expression =
+struct
   type t = {
     expression : string;
     operation :
-      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation
+      .t;
   }
 
   let jsont =
@@ -2978,33 +3015,36 @@ module Set_cache_tags_rule_action_parameters_set_cache_tags_expression = struct
       (lazy
         (Jsont.Object.map
            ~kind:
-             "Set_cache_tags_rule_action_parameters_set_cache_tags_expression"
+             "Set_cache_tags_rule_members_action_parameters_set_cache_tags_expression"
            (fun expression operation -> { expression; operation })
         |> Jsont.Object.mem "expression"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.expression)
         |> Jsont.Object.mem "operation"
-             Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation
+             Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation
              .jsont ~enc:(fun (r : t) -> r.operation)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~expression ~operation () = { expression; operation }
 end
 
-module Set_cache_tags_rule_action_parameters = struct
+module Set_cache_tags_rule_members_action_parameters = struct
   type t =
     | Add_cache_tags_values of
-        Set_cache_tags_rule_action_parameters_add_cache_tags_values.t
+        Set_cache_tags_rule_members_action_parameters_add_cache_tags_values.t
     | Add_cache_tags_expression of
-        Set_cache_tags_rule_action_parameters_add_cache_tags_expression.t
+        Set_cache_tags_rule_members_action_parameters_add_cache_tags_expression
+        .t
     | Remove_cache_tags_values of
-        Set_cache_tags_rule_action_parameters_remove_cache_tags_values.t
+        Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values.t
     | Remove_cache_tags_expression of
-        Set_cache_tags_rule_action_parameters_remove_cache_tags_expression.t
+        Set_cache_tags_rule_members_action_parameters_remove_cache_tags_expression
+        .t
     | Set_cache_tags_values of
-        Set_cache_tags_rule_action_parameters_set_cache_tags_values.t
+        Set_cache_tags_rule_members_action_parameters_set_cache_tags_values.t
     | Set_cache_tags_expression of
-        Set_cache_tags_rule_action_parameters_set_cache_tags_expression.t
+        Set_cache_tags_rule_members_action_parameters_set_cache_tags_expression
+        .t
     | Other of Jsont.json
 
   let jsont =
@@ -3017,40 +3057,40 @@ module Set_cache_tags_rule_action_parameters = struct
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
                     ([ "operation"; "values" ], [ "operation"; "values" ]))
-                 Set_cache_tags_rule_action_parameters_add_cache_tags_values
+                 Set_cache_tags_rule_members_action_parameters_add_cache_tags_values
                  .jsont
                  (fun x -> Add_cache_tags_values x);
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
                     ( [ "expression"; "operation" ],
                       [ "operation"; "expression" ] ))
-                 Set_cache_tags_rule_action_parameters_add_cache_tags_expression
+                 Set_cache_tags_rule_members_action_parameters_add_cache_tags_expression
                  .jsont
                  (fun x -> Add_cache_tags_expression x);
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
                     ([ "operation"; "values" ], [ "operation"; "values" ]))
-                 Set_cache_tags_rule_action_parameters_remove_cache_tags_values
+                 Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values
                  .jsont
                  (fun x -> Remove_cache_tags_values x);
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
                     ( [ "expression"; "operation" ],
                       [ "operation"; "expression" ] ))
-                 Set_cache_tags_rule_action_parameters_remove_cache_tags_expression
+                 Set_cache_tags_rule_members_action_parameters_remove_cache_tags_expression
                  .jsont
                  (fun x -> Remove_cache_tags_expression x);
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
                     ([ "operation"; "values" ], [ "operation"; "values" ]))
-                 Set_cache_tags_rule_action_parameters_set_cache_tags_values
+                 Set_cache_tags_rule_members_action_parameters_set_cache_tags_values
                  .jsont
                  (fun x -> Set_cache_tags_values x);
                Cloudflare_runtime.Untagged.case
                  (Cloudflare_runtime.Untagged.Object
                     ( [ "expression"; "operation" ],
                       [ "operation"; "expression" ] ))
-                 Set_cache_tags_rule_action_parameters_set_cache_tags_expression
+                 Set_cache_tags_rule_members_action_parameters_set_cache_tags_expression
                  .jsont
                  (fun x -> Set_cache_tags_expression x);
              ]
@@ -3058,37 +3098,37 @@ module Set_cache_tags_rule_action_parameters = struct
          let enc = function
            | Add_cache_tags_values x ->
                Cloudflare_runtime.Untagged.encode
-                 Set_cache_tags_rule_action_parameters_add_cache_tags_values
+                 Set_cache_tags_rule_members_action_parameters_add_cache_tags_values
                  .jsont x
            | Add_cache_tags_expression x ->
                Cloudflare_runtime.Untagged.encode
-                 Set_cache_tags_rule_action_parameters_add_cache_tags_expression
+                 Set_cache_tags_rule_members_action_parameters_add_cache_tags_expression
                  .jsont x
            | Remove_cache_tags_values x ->
                Cloudflare_runtime.Untagged.encode
-                 Set_cache_tags_rule_action_parameters_remove_cache_tags_values
+                 Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values
                  .jsont x
            | Remove_cache_tags_expression x ->
                Cloudflare_runtime.Untagged.encode
-                 Set_cache_tags_rule_action_parameters_remove_cache_tags_expression
+                 Set_cache_tags_rule_members_action_parameters_remove_cache_tags_expression
                  .jsont x
            | Set_cache_tags_values x ->
                Cloudflare_runtime.Untagged.encode
-                 Set_cache_tags_rule_action_parameters_set_cache_tags_values
+                 Set_cache_tags_rule_members_action_parameters_set_cache_tags_values
                  .jsont x
            | Set_cache_tags_expression x ->
                Cloudflare_runtime.Untagged.encode
-                 Set_cache_tags_rule_action_parameters_set_cache_tags_expression
+                 Set_cache_tags_rule_members_action_parameters_set_cache_tags_expression
                  .jsont x
            | Other j -> j
          in
-         Jsont.map ~kind:"Set_cache_tags_rule_action_parameters" ~dec ~enc
-           Jsont.json))
+         Jsont.map ~kind:"Set_cache_tags_rule_members_action_parameters" ~dec
+           ~enc Jsont.json))
 end
 
 module Set_cache_tags_rule = struct
   type t = {
-    action_parameters : Set_cache_tags_rule_action_parameters.t option;
+    action_parameters : Set_cache_tags_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -3099,7 +3139,7 @@ module Set_cache_tags_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Set_cache_tags_rule_action_parameters.jsont)
+             (Jsont.option Set_cache_tags_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -3133,7 +3173,7 @@ module Set_config_autominify = struct
   let make ?css ?html ?js () = { css; html; js }
 end
 
-module Set_config_rule_action_parameters_polish = struct
+module Set_config_rule_members_action_parameters_polish = struct
   type t = Off | Lossless | Lossy | Webp | Other of string
 
   let of_string = function
@@ -3153,11 +3193,11 @@ module Set_config_rule_action_parameters_polish = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.map ~kind:"Set_config_rule_action_parameters_polish"
+        (Jsont.map ~kind:"Set_config_rule_members_action_parameters_polish"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Set_config_rule_action_parameters_request_body_buffering = struct
+module Set_config_rule_members_action_parameters_request_body_buffering = struct
   type t = None | Standard | Full | Other of string
 
   let of_string = function
@@ -3176,11 +3216,13 @@ module Set_config_rule_action_parameters_request_body_buffering = struct
     Jsont.rec'
       (lazy
         (Jsont.map
-           ~kind:"Set_config_rule_action_parameters_request_body_buffering"
+           ~kind:
+             "Set_config_rule_members_action_parameters_request_body_buffering"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Set_config_rule_action_parameters_response_body_buffering = struct
+module Set_config_rule_members_action_parameters_response_body_buffering =
+struct
   type t = None | Standard | Other of string
 
   let of_string = function
@@ -3197,11 +3239,12 @@ module Set_config_rule_action_parameters_response_body_buffering = struct
     Jsont.rec'
       (lazy
         (Jsont.map
-           ~kind:"Set_config_rule_action_parameters_response_body_buffering"
+           ~kind:
+             "Set_config_rule_members_action_parameters_response_body_buffering"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Set_config_rule_action_parameters_security_level = struct
+module Set_config_rule_members_action_parameters_security_level = struct
   type t =
     | Off
     | Essentially_off
@@ -3232,11 +3275,12 @@ module Set_config_rule_action_parameters_security_level = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.map ~kind:"Set_config_rule_action_parameters_security_level"
+        (Jsont.map
+           ~kind:"Set_config_rule_members_action_parameters_security_level"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Set_config_rule_action_parameters_ssl = struct
+module Set_config_rule_members_action_parameters_ssl = struct
   type t = Off | Flexible | Full | Strict | Origin_pull | Other of string
 
   let of_string = function
@@ -3258,11 +3302,11 @@ module Set_config_rule_action_parameters_ssl = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.map ~kind:"Set_config_rule_action_parameters_ssl" ~dec:of_string
-           ~enc:to_string Jsont.string))
+        (Jsont.map ~kind:"Set_config_rule_members_action_parameters_ssl"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Set_config_rule_action_parameters = struct
+module Set_config_rule_members_action_parameters = struct
   type t = {
     automatic_https_rewrites : bool option;
     autominify : Set_config_autominify.t option;
@@ -3278,16 +3322,17 @@ module Set_config_rule_action_parameters = struct
     hotlink_protection : bool option;
     mirage : bool option;
     opportunistic_encryption : bool option;
-    polish : Set_config_rule_action_parameters_polish.t option;
+    polish : Set_config_rule_members_action_parameters_polish.t option;
     redirects_for_ai_training : bool option;
     request_body_buffering :
-      Set_config_rule_action_parameters_request_body_buffering.t option;
+      Set_config_rule_members_action_parameters_request_body_buffering.t option;
     response_body_buffering :
-      Set_config_rule_action_parameters_response_body_buffering.t option;
+      Set_config_rule_members_action_parameters_response_body_buffering.t option;
     rocket_loader : bool option;
-    security_level : Set_config_rule_action_parameters_security_level.t option;
+    security_level :
+      Set_config_rule_members_action_parameters_security_level.t option;
     server_side_excludes : bool option;
-    ssl : Set_config_rule_action_parameters_ssl.t option;
+    ssl : Set_config_rule_members_action_parameters_ssl.t option;
     sxg : bool option;
     webmcp_enabled : bool option;
     webmcp_packs : string list option;
@@ -3296,7 +3341,7 @@ module Set_config_rule_action_parameters = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Set_config_rule_action_parameters"
+        (Jsont.Object.map ~kind:"Set_config_rule_members_action_parameters"
            (fun
              automatic_https_rewrites
              autominify
@@ -3396,7 +3441,8 @@ module Set_config_rule_action_parameters = struct
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.opportunistic_encryption)
         |> Jsont.Object.mem "polish"
-             (Jsont.option Set_config_rule_action_parameters_polish.jsont)
+             (Jsont.option
+                Set_config_rule_members_action_parameters_polish.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.polish)
         |> Jsont.Object.mem "redirects_for_ai_training"
@@ -3405,12 +3451,14 @@ module Set_config_rule_action_parameters = struct
                r.redirects_for_ai_training)
         |> Jsont.Object.mem "request_body_buffering"
              (Jsont.option
-                Set_config_rule_action_parameters_request_body_buffering.jsont)
+                Set_config_rule_members_action_parameters_request_body_buffering
+                .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.request_body_buffering)
         |> Jsont.Object.mem "response_body_buffering"
              (Jsont.option
-                Set_config_rule_action_parameters_response_body_buffering.jsont)
+                Set_config_rule_members_action_parameters_response_body_buffering
+                .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.response_body_buffering)
         |> Jsont.Object.mem "rocket_loader" (Jsont.option Jsont.bool)
@@ -3418,14 +3466,14 @@ module Set_config_rule_action_parameters = struct
              ~enc:(fun (r : t) -> r.rocket_loader)
         |> Jsont.Object.mem "security_level"
              (Jsont.option
-                Set_config_rule_action_parameters_security_level.jsont)
+                Set_config_rule_members_action_parameters_security_level.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.security_level)
         |> Jsont.Object.mem "server_side_excludes" (Jsont.option Jsont.bool)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.server_side_excludes)
         |> Jsont.Object.mem "ssl"
-             (Jsont.option Set_config_rule_action_parameters_ssl.jsont)
+             (Jsont.option Set_config_rule_members_action_parameters_ssl.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.ssl)
         |> Jsont.Object.mem "sxg" (Jsont.option Jsont.bool)
@@ -3478,7 +3526,7 @@ end
 
 module Set_config_rule = struct
   type t = {
-    action_parameters : Set_config_rule_action_parameters.t option;
+    action_parameters : Set_config_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -3489,7 +3537,7 @@ module Set_config_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Set_config_rule_action_parameters.jsont)
+             (Jsont.option Set_config_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -3631,7 +3679,7 @@ module Skip_products_item = struct
            Jsont.string))
 end
 
-module Skip_rule_action_parameters = struct
+module Skip_rule_members_action_parameters = struct
   type t = {
     phase : string option;
     phases : Skip_phases_item.t list option;
@@ -3644,7 +3692,7 @@ module Skip_rule_action_parameters = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Skip_rule_action_parameters"
+        (Jsont.Object.map ~kind:"Skip_rule_members_action_parameters"
            (fun phase phases products rules ruleset rulesets ->
              { phase; phases; products; rules; ruleset; rulesets })
         |> Jsont.Object.mem "phase" (Jsont.option Jsont.string)
@@ -3678,7 +3726,7 @@ end
 
 module Skip_rule = struct
   type t = {
-    action_parameters : Skip_rule_action_parameters.t option;
+    action_parameters : Skip_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -3689,7 +3737,7 @@ module Skip_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Skip_rule_action_parameters.jsont)
+             (Jsont.option Skip_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -3701,13 +3749,14 @@ module Skip_rule = struct
     { action_parameters; description }
 end
 
-module Transform_response_html_rule_action_parameters = struct
+module Transform_response_html_rule_members_action_parameters = struct
   type t = { link_maze : Jsont.json }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Transform_response_html_rule_action_parameters"
+        (Jsont.Object.map
+           ~kind:"Transform_response_html_rule_members_action_parameters"
            (fun link_maze -> { link_maze })
         |> Jsont.Object.mem "link_maze" Jsont.json ~enc:(fun (r : t) ->
             r.link_maze)
@@ -3718,7 +3767,8 @@ end
 
 module Transform_response_html_rule = struct
   type t = {
-    action_parameters : Transform_response_html_rule_action_parameters.t option;
+    action_parameters :
+      Transform_response_html_rule_members_action_parameters.t option;
     description : string option;
   }
 
@@ -3729,7 +3779,8 @@ module Transform_response_html_rule = struct
            (fun action_parameters description ->
              { action_parameters; description })
         |> Jsont.Object.mem "action_parameters"
-             (Jsont.option Transform_response_html_rule_action_parameters.jsont)
+             (Jsont.option
+                Transform_response_html_rule_members_action_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.action_parameters)
         |> Jsont.Object.mem "description" (Jsont.option Jsont.string)

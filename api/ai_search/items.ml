@@ -257,7 +257,7 @@ module List_status = struct
 end
 
 module
-  Upload_result_warnings_item_Custom_metadata_value_not_indexed_expected_type =
+  Upload_result_warnings_item_custom_metadata_value_not_indexed_expected_type =
 struct
   type t = Text | Number | Boolean | Datetime | Other of string
 
@@ -280,107 +280,108 @@ struct
       (lazy
         (Jsont.map
            ~kind:
-             "Upload_result_warnings_item_Custom_metadata_value_not_indexed_expected_type"
+             "Upload_result_warnings_item_custom_metadata_value_not_indexed_expected_type"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Upload_result_warnings_item_Custom_metadata_value_not_indexed = struct
+module Upload_result_warnings_item_custom_metadata_value_not_indexed = struct
   type t = {
     expected_type :
-      Upload_result_warnings_item_Custom_metadata_value_not_indexed_expected_type
+      Upload_result_warnings_item_custom_metadata_value_not_indexed_expected_type
       .t;
+    field : string;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Upload_result_warnings_item_Custom_metadata_value_not_indexed"
-           (fun expected_type -> { expected_type })
+           ~kind:"Upload_result_warnings_item_custom_metadata_value_not_indexed"
+           (fun expected_type field -> { expected_type; field })
         |> Jsont.Object.mem "expected_type"
-             Upload_result_warnings_item_Custom_metadata_value_not_indexed_expected_type
+             Upload_result_warnings_item_custom_metadata_value_not_indexed_expected_type
              .jsont ~enc:(fun (r : t) -> r.expected_type)
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~expected_type () = { expected_type }
+  let make ~expected_type ~field () = { expected_type; field }
 end
 
-module Upload_result_warnings_item = struct
-  type case =
-    | Custom_metadata_value_not_indexed of
-        Upload_result_warnings_item_Custom_metadata_value_not_indexed.t
-    | Custom_metadata_field_not_filterable
-    | Other of Jsont.json
-
-  type t = { field : string; code : case }
+module Upload_result_warnings_item_custom_metadata_field_not_filterable = struct
+  type t = { field : string }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"code" in
-         let known =
-           [
-             "custom_metadata_value_not_indexed";
-             "custom_metadata_field_not_filterable";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Custom_metadata_value_not_indexed =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "custom_metadata_value_not_indexed")
-             (object_codec
-                Upload_result_warnings_item_Custom_metadata_value_not_indexed
-                .jsont) ~dec:(fun x -> Custom_metadata_value_not_indexed x)
-         in
-         let case_Custom_metadata_field_not_filterable =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "custom_metadata_field_not_filterable")
-             (Jsont.Object.map ~kind:"custom_metadata_field_not_filterable" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Custom_metadata_field_not_filterable)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Upload_result_warnings_item" (fun field code ->
-             { field; code })
-         |> Jsont.Object.mem "field"
-              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-              ~enc:(fun (r : t) -> r.field)
-         |> Jsont.Object.case_mem "code"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.code)
-              ~enc_case:(function
-                | Custom_metadata_value_not_indexed x ->
-                    Jsont.Object.Case.value
-                      case_Custom_metadata_value_not_indexed x
-                | Custom_metadata_field_not_filterable ->
-                    Jsont.Object.Case.value
-                      case_Custom_metadata_field_not_filterable ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Custom_metadata_value_not_indexed;
-                  make case_Custom_metadata_field_not_filterable;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Jsont.Object.map
+           ~kind:
+             "Upload_result_warnings_item_custom_metadata_field_not_filterable"
+           (fun field -> { field })
+        |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~field ~code () = { field; code }
+  let make ~field () = { field }
+end
+
+module Upload_result_warnings_item = struct
+  type t =
+    | Custom_metadata_value_not_indexed of
+        Upload_result_warnings_item_custom_metadata_value_not_indexed.t
+    | Custom_metadata_field_not_filterable of
+        Upload_result_warnings_item_custom_metadata_field_not_filterable.t
+    | Other of Jsont.json
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Cloudflare_runtime.Tagged.union ~kind:"Upload_result_warnings_item"
+           ~tag:"code"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "custom_metadata_value_not_indexed" ->
+                 Custom_metadata_value_not_indexed
+                   (Cloudflare_runtime.Tagged.case
+                      Upload_result_warnings_item_custom_metadata_value_not_indexed
+                      .jsont j)
+             | Stdlib.Option.Some "custom_metadata_field_not_filterable" ->
+                 Custom_metadata_field_not_filterable
+                   (Cloudflare_runtime.Tagged.case
+                      Upload_result_warnings_item_custom_metadata_field_not_filterable
+                      .jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Custom_metadata_value_not_indexed x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"code"
+                   "custom_metadata_value_not_indexed"
+                   Upload_result_warnings_item_custom_metadata_value_not_indexed
+                   .jsont x
+             | Custom_metadata_field_not_filterable x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"code"
+                   "custom_metadata_field_not_filterable"
+                   Upload_result_warnings_item_custom_metadata_field_not_filterable
+                   .jsont x
+             | Other j -> j)))
+
+  module Shared__ = struct
+    type t = { field : string }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Upload_result_warnings_item" (fun field ->
+               { field })
+          |> Jsont.Object.mem "field"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.field)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let field = function
+    | Custom_metadata_value_not_indexed x -> x.field
+    | Custom_metadata_field_not_filterable x -> x.field
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).field
 end
 
 module Upload_result = struct

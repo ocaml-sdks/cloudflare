@@ -15,8 +15,8 @@ module Create_body_based_on : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "datasets"] in {!Create_body_dataset_scope.t}. *)
-module Create_body_dataset_scope_Datasets : sig
+(** The members of [type = "datasets"] in {!Create_body_dataset_scope.t}. *)
+module Create_body_dataset_scope_datasets : sig
   type t = { dataset_ids : string list }
 
   val jsont : t Jsont.t
@@ -28,24 +28,61 @@ end
 
 (** [default]: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. [datasets]: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its [definition.event_source]. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. *)
 module Create_body_dataset_scope : sig
-  type case =
-    | Default
-    | Datasets of Create_body_dataset_scope_Datasets.t
+  type t =
+    | Default  (** [type = "default"] *)
+    | Datasets of Create_body_dataset_scope_datasets.t
+        (** [type = "datasets"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [band] member of {!Pir_relevance_criterion.t}. *)
+module Pir_relevance_criterion_band : sig
+  type t =
+    | Highly
+    | Somewhat
+    | Not
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [additional_criteria] member of {!Pir_definition_managed.t}. *)
+module Pir_relevance_criterion : sig
+  type t = { band : Pir_relevance_criterion_band.t; id : string; text : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:case -> unit -> t
+  val make :
+    band:Pir_relevance_criterion_band.t -> id:string -> text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [criterion_selections] member of {!Pir_definition_managed.t}. *)
+module Pir_definition_managed_criterion_selections : sig
+  type t = { add : string list option; remove : string list option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?add:string list -> ?remove:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** The event datasets the PIR searches: [operational] (the default) or [analytics]. Its event query only fits datasets of this kind. Required when replacing the definition of an [analytics] PIR. *)
-module Pir_definition_event_source : sig
+module Pir_definition_custom_event_source : sig
   type t =
     | Operational
     | Analytics
@@ -61,8 +98,33 @@ module Pir_definition_event_source : sig
   (** JSON codec. *)
 end
 
-(** Type of the [value] member of {!Pir_selections_actor_types_Replace.t}. *)
-module Pir_selections_actor_types_Replace_value_item : sig
+(** The members of [mode = "replace"] in {!Pir_definition_managed_question.t}. *)
+module Pir_definition_managed_question_replace : sig
+  type t = { value : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [question] member of {!Pir_definition_managed.t}. *)
+module Pir_definition_managed_question : sig
+  type t =
+    | Inherit  (** [mode = "inherit"] *)
+    | Replace of Pir_definition_managed_question_replace.t
+        (** [mode = "replace"] *)
+    | Other of Jsont.json
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [value] member of {!Pir_selections_actor_types_replace.t}. *)
+module Pir_selections_actor_types_replace_value_item : sig
   type t =
     | Nation_state
     | Crime_syndicate
@@ -87,34 +149,29 @@ module Pir_selections_actor_types_Replace_value_item : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [mode = "replace"] in {!Pir_selections_actor_types.t}. *)
-module Pir_selections_actor_types_Replace : sig
-  type t = { value : Pir_selections_actor_types_Replace_value_item.t list }
+(** The members of [mode = "replace"] in {!Pir_selections_actor_types.t}. *)
+module Pir_selections_actor_types_replace : sig
+  type t = { value : Pir_selections_actor_types_replace_value_item.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    value:Pir_selections_actor_types_Replace_value_item.t list -> unit -> t
+    value:Pir_selections_actor_types_replace_value_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [actor_types] member of {!Pir_selections.t}. *)
 module Pir_selections_actor_types : sig
-  type case =
-    | Inherit
-    | Replace of Pir_selections_actor_types_Replace.t
+  type t =
+    | Inherit  (** [mode = "inherit"] *)
+    | Replace of Pir_selections_actor_types_replace.t  (** [mode = "replace"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [actors] member of {!Pir_selections.t}. *)
@@ -128,8 +185,8 @@ module Pir_selections_actors : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [mode = "replace"] in {!Pir_selections_countries.t}. *)
-module Pir_selections_countries_Replace : sig
+(** The members of [mode = "replace"] in {!Pir_selections_countries.t}. *)
+module Pir_selections_countries_replace : sig
   type t = { value : string list }
 
   val jsont : t Jsont.t
@@ -141,23 +198,18 @@ end
 
 (** Type of the [countries] member of {!Pir_selections.t}. *)
 module Pir_selections_countries : sig
-  type case =
-    | Inherit
-    | Replace of Pir_selections_countries_Replace.t
+  type t =
+    | Inherit  (** [mode = "inherit"] *)
+    | Replace of Pir_selections_countries_replace.t  (** [mode = "replace"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [value] member of {!Pir_selections_peers_Replace.t}. *)
+(** Type of the [value] member of {!Pir_selections_peers_replace.t}. *)
 module Pir_organization_reference : sig
   type t = { domains : string list option; name : string }
 
@@ -168,8 +220,8 @@ module Pir_organization_reference : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [mode = "replace"] in {!Pir_selections_peers.t}. *)
-module Pir_selections_peers_Replace : sig
+(** The members of [mode = "replace"] in {!Pir_selections_peers.t}. *)
+module Pir_selections_peers_replace : sig
   type t = { value : Pir_organization_reference.t list }
 
   val jsont : t Jsont.t
@@ -181,24 +233,19 @@ end
 
 (** Type of the [key_suppliers] member of {!Pir_selections.t}. *)
 module Pir_selections_peers : sig
-  type case =
-    | Inherit
-    | Replace of Pir_selections_peers_Replace.t
+  type t =
+    | Inherit  (** [mode = "inherit"] *)
+    | Replace of Pir_selections_peers_replace.t  (** [mode = "replace"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [value] member of {!Pir_selections_motivations_Replace.t}. *)
-module Pir_selections_motivations_Replace_value_item : sig
+(** Type of the [value] member of {!Pir_selections_motivations_replace.t}. *)
+module Pir_selections_motivations_replace_value_item : sig
   type t =
     | Personal_gain
     | Organizational_gain
@@ -219,38 +266,33 @@ module Pir_selections_motivations_Replace_value_item : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [mode = "replace"] in {!Pir_selections_motivations.t}. *)
-module Pir_selections_motivations_Replace : sig
-  type t = { value : Pir_selections_motivations_Replace_value_item.t list }
+(** The members of [mode = "replace"] in {!Pir_selections_motivations.t}. *)
+module Pir_selections_motivations_replace : sig
+  type t = { value : Pir_selections_motivations_replace_value_item.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    value:Pir_selections_motivations_Replace_value_item.t list -> unit -> t
+    value:Pir_selections_motivations_replace_value_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [motivations] member of {!Pir_selections.t}. *)
 module Pir_selections_motivations : sig
-  type case =
-    | Inherit
-    | Replace of Pir_selections_motivations_Replace.t
+  type t =
+    | Inherit  (** [mode = "inherit"] *)
+    | Replace of Pir_selections_motivations_replace.t  (** [mode = "replace"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [value] member of {!Pir_selections_sectors_Replace.t}. *)
-module Pir_selections_sectors_Replace_value_item : sig
+(** Type of the [value] member of {!Pir_selections_sectors_replace.t}. *)
+module Pir_selections_sectors_replace_value_item : sig
   type t =
     | Aerospace
     | Agriculture
@@ -294,37 +336,32 @@ module Pir_selections_sectors_Replace_value_item : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [mode = "replace"] in {!Pir_selections_sectors.t}. *)
-module Pir_selections_sectors_Replace : sig
-  type t = { value : Pir_selections_sectors_Replace_value_item.t list }
+(** The members of [mode = "replace"] in {!Pir_selections_sectors.t}. *)
+module Pir_selections_sectors_replace : sig
+  type t = { value : Pir_selections_sectors_replace_value_item.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : value:Pir_selections_sectors_Replace_value_item.t list -> unit -> t
+  val make : value:Pir_selections_sectors_replace_value_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [sectors] member of {!Pir_selections.t}. *)
 module Pir_selections_sectors : sig
-  type case =
-    | Inherit
-    | Replace of Pir_selections_sectors_Replace.t
+  type t =
+    | Inherit  (** [mode = "inherit"] *)
+    | Replace of Pir_selections_sectors_replace.t  (** [mode = "replace"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [value] member of {!Pir_selections_targets_Replace.t}. *)
-module Pir_selections_targets_Replace_value_item : sig
+(** Type of the [value] member of {!Pir_selections_targets_replace.t}. *)
+module Pir_selections_targets_replace_value_item : sig
   type t =
     | Organization
     | Customers
@@ -345,37 +382,32 @@ module Pir_selections_targets_Replace_value_item : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [mode = "replace"] in {!Pir_selections_targets.t}. *)
-module Pir_selections_targets_Replace : sig
-  type t = { value : Pir_selections_targets_Replace_value_item.t list }
+(** The members of [mode = "replace"] in {!Pir_selections_targets.t}. *)
+module Pir_selections_targets_replace : sig
+  type t = { value : Pir_selections_targets_replace_value_item.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : value:Pir_selections_targets_Replace_value_item.t list -> unit -> t
+  val make : value:Pir_selections_targets_replace_value_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [targets] member of {!Pir_selections.t}. *)
 module Pir_selections_targets : sig
-  type case =
-    | Inherit
-    | Replace of Pir_selections_targets_Replace.t
+  type t =
+    | Inherit  (** [mode = "inherit"] *)
+    | Replace of Pir_selections_targets_replace.t  (** [mode = "replace"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [mode = "replace"] in {!Pir_selections_technologies.t}. *)
-module Pir_selections_technologies_Replace : sig
+(** The members of [mode = "replace"] in {!Pir_selections_technologies.t}. *)
+module Pir_selections_technologies_replace : sig
   type t = { value : string list }
 
   val jsont : t Jsont.t
@@ -387,23 +419,19 @@ end
 
 (** Type of the [technologies] member of {!Pir_selections.t}. *)
 module Pir_selections_technologies : sig
-  type case =
-    | Inherit
-    | Replace of Pir_selections_technologies_Replace.t
+  type t =
+    | Inherit  (** [mode = "inherit"] *)
+    | Replace of Pir_selections_technologies_replace.t
+        (** [mode = "replace"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [selections] member of {!Pir_definition.t}. *)
+(** Type of the [selections] member of {!Pir_definition_managed.t}. *)
 module Pir_selections : sig
   type t = {
     actor_notes : string option;
@@ -447,112 +475,42 @@ module Pir_selections : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [band] member of {!Pir_relevance_criterion.t}. *)
-module Pir_relevance_criterion_band : sig
+(** The members of [mode = "replace"] in {!Pir_definition_managed_title.t}. *)
+module Pir_definition_managed_title_replace : sig
+  type t = { value : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [title] member of {!Pir_definition_managed.t}. *)
+module Pir_definition_managed_title : sig
   type t =
-    | Highly
-    | Somewhat
-    | Not
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [additional_criteria] member of {!Pir_definition_Managed.t}. *)
-module Pir_relevance_criterion : sig
-  type t = { band : Pir_relevance_criterion_band.t; id : string; text : string }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    band:Pir_relevance_criterion_band.t -> id:string -> text:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [criterion_selections] member of {!Pir_definition_Managed.t}. *)
-module Pir_definition_Managed_criterion_selections : sig
-  type t = { add : string list option; remove : string list option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?add:string list -> ?remove:string list -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Members specific to [mode = "replace"] in {!Pir_definition_Managed_question.t}. *)
-module Pir_definition_Managed_question_Replace : sig
-  type t = { value : string }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : value:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [question] member of {!Pir_definition_Managed.t}. *)
-module Pir_definition_Managed_question : sig
-  type case =
-    | Inherit
-    | Replace of Pir_definition_Managed_question_Replace.t
+    | Inherit  (** [mode = "inherit"] *)
+    | Replace of Pir_definition_managed_title_replace.t
+        (** [mode = "replace"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [mode = "replace"] in {!Pir_definition_Managed_title.t}. *)
-module Pir_definition_Managed_title_Replace : sig
-  type t = { value : string }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : value:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [title] member of {!Pir_definition_Managed.t}. *)
-module Pir_definition_Managed_title : sig
-  type case =
-    | Inherit
-    | Replace of Pir_definition_Managed_title_Replace.t
-    | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = { mode : case  (** The member [mode] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : mode:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Members specific to [mode = "managed"] in {!Pir_definition.t}. *)
-module Pir_definition_Managed : sig
+(** The members of [mode = "managed"] in {!Pir_definition.t}. *)
+module Pir_definition_managed : sig
   type t = {
     additional_criteria : Pir_relevance_criterion.t list option;
-    criterion_selections : Pir_definition_Managed_criterion_selections.t option;
-    question : Pir_definition_Managed_question.t option;
-    title : Pir_definition_Managed_title.t option;
+    criterion_selections : Pir_definition_managed_criterion_selections.t option;
+    event_source : Pir_definition_custom_event_source.t option;
+        (** The event datasets the PIR searches: [operational] (the default) or [analytics]. Its event query only fits datasets of this kind. Required when replacing the definition of an [analytics] PIR. *)
+    question : Pir_definition_managed_question.t option;
+    schema_version : float;
+    selections : Pir_selections.t option;
+    title : Pir_definition_managed_title.t option;
     topic_id : string;
   }
 
@@ -561,20 +519,27 @@ module Pir_definition_Managed : sig
 
   val make :
     ?additional_criteria:Pir_relevance_criterion.t list ->
-    ?criterion_selections:Pir_definition_Managed_criterion_selections.t ->
-    ?question:Pir_definition_Managed_question.t ->
-    ?title:Pir_definition_Managed_title.t ->
+    ?criterion_selections:Pir_definition_managed_criterion_selections.t ->
+    ?event_source:Pir_definition_custom_event_source.t ->
+    ?question:Pir_definition_managed_question.t ->
+    schema_version:float ->
+    ?selections:Pir_selections.t ->
+    ?title:Pir_definition_managed_title.t ->
     topic_id:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [mode = "custom"] in {!Pir_definition.t}. *)
-module Pir_definition_Custom : sig
+(** The members of [mode = "custom"] in {!Pir_definition.t}. *)
+module Pir_definition_custom : sig
   type t = {
+    event_source : Pir_definition_custom_event_source.t option;
+        (** The event datasets the PIR searches: [operational] (the default) or [analytics]. Its event query only fits datasets of this kind. Required when replacing the definition of an [analytics] PIR. *)
     question : string;
     relevance_criteria : Pir_relevance_criterion.t list;
+    schema_version : float;
+    selections : Pir_selections.t option;
     title : string;
   }
 
@@ -582,8 +547,11 @@ module Pir_definition_Custom : sig
   (** JSON codec. *)
 
   val make :
+    ?event_source:Pir_definition_custom_event_source.t ->
     question:string ->
     relevance_criteria:Pir_relevance_criterion.t list ->
+    schema_version:float ->
+    ?selections:Pir_selections.t ->
     title:string ->
     unit ->
     t
@@ -592,32 +560,18 @@ end
 
 (** Structured PIR answers. [managed] follows a topic from [GET /topics]; [custom] has its own question and criteria. The requirement text and event query are generated from it. *)
 module Pir_definition : sig
-  type case =
-    | Managed of Pir_definition_Managed.t
-    | Custom of Pir_definition_Custom.t
+  type t =
+    | Managed of Pir_definition_managed.t  (** [mode = "managed"] *)
+    | Custom of Pir_definition_custom.t  (** [mode = "custom"] *)
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated: the
-            object's members other than the common ones, [mode] included. *)
-
-  type t = {
-    event_source : Pir_definition_event_source.t option;
-        (** The event datasets the PIR searches: [operational] (the default) or [analytics]. Its event query only fits datasets of this kind. Required when replacing the definition of an [analytics] PIR. *)
-    schema_version : float;
-    selections : Pir_selections.t option;
-    mode : case;  (** The member [mode] selects the case. *)
-  }
+        (** An object whose [mode] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?event_source:Pir_definition_event_source.t ->
-    schema_version:float ->
-    ?selections:Pir_selections.t ->
-    mode:case ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
+  val selections : t -> Pir_selections.t option
+  (** The member [selections], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Type of the [clauses] member of {!Create_body_intent.t}. *)

@@ -2,13 +2,13 @@
 
 [@@@warning "-30"]
 
-module Addin_auth_Org = struct
+module Addin_auth_org = struct
   type t = { allowed_microsoft_organizations : string list }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Addin_auth_Org"
+        (Jsont.Object.map ~kind:"Addin_auth_org"
            (fun allowed_microsoft_organizations ->
              { allowed_microsoft_organizations })
         |> Jsont.Object.mem "allowed_microsoft_organizations"
@@ -22,55 +22,25 @@ module Addin_auth_Org = struct
 end
 
 module Addin_auth = struct
-  type case = Org of Addin_auth_Org.t | No_auth | Other of Jsont.json
-  type t = { type_ : case }
+  type t = Org of Addin_auth_org.t | No_auth | Other of Jsont.json
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "Org"; "NoAuth" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Org =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Org")
-             (object_codec Addin_auth_Org.jsont) ~dec:(fun x -> Org x)
-         in
-         let case_No_auth =
-           Jsont.Object.Case.map (Stdlib.Option.Some "NoAuth")
-             (Jsont.Object.map ~kind:"NoAuth" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> No_auth)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Addin_auth" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Org x -> Jsont.Object.Case.value case_Org x
-                | No_auth -> Jsont.Object.Case.value case_No_auth ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_Org; make case_No_auth; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Cloudflare_runtime.Tagged.union ~kind:"Addin_auth" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "Org" ->
+                 Org (Cloudflare_runtime.Tagged.case Addin_auth_org.jsont j)
+             | Stdlib.Option.Some "NoAuth" -> No_auth
+             | _ -> Other j)
+           ~enc:(function
+             | Org x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "Org"
+                   Addin_auth_org.jsont x
+             | No_auth ->
+                 Cloudflare_runtime.Tagged.tag_only ~tag:"type" "NoAuth"
+             | Other j -> j)))
 end
 
 module Addin_account_mapping = struct

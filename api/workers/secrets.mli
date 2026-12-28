@@ -4,18 +4,25 @@
 
 (** {1 Types} *)
 
-(** Members specific to [type = "secret_text"] in {!Secret.t}. *)
 module Binding_kind_secret_text : sig
   type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
     text : string;  (** The secret value to use.
 
 Example: [My secret.]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["secret_text"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : text:string -> unit -> t
+  val make : name:string -> text:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -61,7 +68,6 @@ module Binding_kind_secret_key_usages_item : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "secret_key"] in {!Secret.t}. *)
 module Binding_kind_secret_key : sig
   type t = {
     algorithm : Jsont.json;
@@ -74,6 +80,14 @@ Example: [raw]. *)
         (** Base64-encoded key data. Required if [format] is "raw", "pkcs8", or "spki". *)
     key_jwk : Jsont.json option;
         (** Key data in {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key} JSON Web Key} format. Required if [format] is "jwk". *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["secret_key"]: [make] sets it. *)
     usages : Binding_kind_secret_key_usages_item.t list;
         (** Allowed operations with the key. {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages} Learn more}.
 
@@ -88,6 +102,7 @@ Example: [["encrypt","decrypt"]]. *)
     format:Binding_kind_secret_key_format.t ->
     ?key_base64:string ->
     ?key_jwk:Jsont.json ->
+    name:string ->
     usages:Binding_kind_secret_key_usages_item.t list ->
     unit ->
     t
@@ -96,26 +111,22 @@ end
 
 (** A secret value accessible through a binding. *)
 module Secret : sig
-  type case =
-    | Secret_text of Binding_kind_secret_text.t
-    | Secret_key of Binding_kind_secret_key.t
+  type t =
+    | Secret_text of Binding_kind_secret_text.t  (** [type = "secret_text"] *)
+    | Secret_key of Binding_kind_secret_key.t  (** [type = "secret_key"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
-    name : string;
-        (** A JavaScript variable name for the binding.
-
-Example: [myBinding]. *)
-    type_ : case;  (** The member [type] selects the case. *)
-  }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
+  val name : t -> string
+  (** The member [name], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
 end
 
 (** JSON Merge Patch (RFC 7396) request body for bulk secret changes. *)

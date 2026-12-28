@@ -90,9 +90,9 @@ module Ppu_operator_prices : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "propose"] in {!Ppu_publisher_price_action_request.t}. *)
 module Ppu_publisher_price_propose_request : sig
   type t = {
+    action : string;  (** Always ["propose"]: [make] sets it. *)
     price_usd_microcents : int64;
         (** Price of one use in microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. *)
   }
@@ -106,22 +106,18 @@ end
 
 (** Request body of {!val-set_operator_price}. *)
 module Ppu_publisher_price_action_request : sig
-  type case =
+  type t =
     | Propose of Ppu_publisher_price_propose_request.t
-    | Withdraw
-    | Accept_default
-    | Resume
+        (** [action = "propose"] *)
+    | Withdraw  (** [action = "withdraw"] *)
+    | Accept_default  (** [action = "accept_default"] *)
+    | Resume  (** [action = "resume"] *)
     | Other of Jsont.json
-        (** A [action] that was not known when these bindings were generated: the
-            object's members other than the common ones, [action] included. *)
-
-  type t = { action : case  (** The member [action] selects the case. *) }
+        (** An object whose [action] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : action:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

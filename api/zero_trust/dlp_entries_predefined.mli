@@ -40,7 +40,7 @@ module Entry_confidence : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [topic_type] member of {!Predefined_entry_variant_Prompt_topic.t}. *)
+(** Type of the [topic_type] member of {!Predefined_entry_variant_prompt_topic.t}. *)
 module Prompt_topic_type : sig
   type t =
     | Intent
@@ -58,7 +58,7 @@ module Prompt_topic_type : sig
 end
 
 (** A Predefined AI prompt classification topic entry. *)
-module Predefined_entry_variant_Prompt_topic : sig
+module Predefined_entry_variant_prompt_topic : sig
   type t = {
     description : string option;
         (** A customer-facing explanation of what this predefined AI prompt topic represents. *)
@@ -73,7 +73,7 @@ module Predefined_entry_variant_Prompt_topic : sig
 end
 
 (** A general predefined entry. *)
-module Predefined_entry_variant_General : sig
+module Predefined_entry_variant_general : sig
   type t = {
     description : string option;
         (** A customer-facing explanation of what this predefined entry represents. *)
@@ -88,20 +88,16 @@ end
 
 (** Type of the [variant] member of {!Predefined_entry.t}. *)
 module Predefined_entry_variant : sig
-  type case =
-    | Prompt_topic of Predefined_entry_variant_Prompt_topic.t
-    | General of Predefined_entry_variant_General.t
+  type t =
+    | Prompt_topic of Predefined_entry_variant_prompt_topic.t
+        (** [type = "PromptTopic"] *)
+    | General of Predefined_entry_variant_general.t  (** [type = "General"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)

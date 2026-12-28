@@ -54,7 +54,7 @@ module Settings = struct
   let make ?ipv4_only ?ipv6_only () = { ipv4_only; ipv6_only }
 end
 
-module A_record = struct
+module A_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -64,7 +64,7 @@ module A_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"A_record"
+        (Jsont.Object.map ~kind:"A_record_members"
            (fun settings content private_routing ->
              { settings; content; private_routing })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
@@ -82,7 +82,7 @@ module A_record = struct
     { settings; content; private_routing }
 end
 
-module Aaaa_record = struct
+module Aaaa_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -92,7 +92,7 @@ module Aaaa_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Aaaa_record"
+        (Jsont.Object.map ~kind:"Aaaa_record_members"
            (fun settings content private_routing ->
              { settings; content; private_routing })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
@@ -138,7 +138,7 @@ module Cname_record_settings = struct
     { ipv4_only; ipv6_only; flatten_cname }
 end
 
-module Cname_record = struct
+module Cname_record_members = struct
   type t = {
     settings : Cname_record_settings.t option;
     content : string option;
@@ -147,7 +147,7 @@ module Cname_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Cname_record" (fun settings content ->
+        (Jsont.Object.map ~kind:"Cname_record_members" (fun settings content ->
              { settings; content })
         |> Jsont.Object.mem "settings"
              (Jsont.option Cname_record_settings.jsont)
@@ -161,7 +161,7 @@ module Cname_record = struct
   let make ?settings ?content () = { settings; content }
 end
 
-module Mx_record = struct
+module Mx_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -171,8 +171,8 @@ module Mx_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Mx_record" (fun settings content priority ->
-             { settings; content; priority })
+        (Jsont.Object.map ~kind:"Mx_record_members"
+           (fun settings content priority -> { settings; content; priority })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -187,13 +187,13 @@ module Mx_record = struct
   let make ?settings ?content ?priority () = { settings; content; priority }
 end
 
-module Ns_record = struct
+module Ns_record_members = struct
   type t = { settings : Settings.t option; content : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Ns_record" (fun settings content ->
+        (Jsont.Object.map ~kind:"Ns_record_members" (fun settings content ->
              { settings; content })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -206,13 +206,32 @@ module Ns_record = struct
   let make ?settings ?content () = { settings; content }
 end
 
-module Openpgpkey_record = struct
+module Openpgpkey_record_members = struct
   type t = { settings : Settings.t option; content : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Openpgpkey_record" (fun settings content ->
+        (Jsont.Object.map ~kind:"Openpgpkey_record_members"
+           (fun settings content -> { settings; content })
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?settings ?content () = { settings; content }
+end
+
+module Ptr_record_members = struct
+  type t = { settings : Settings.t option; content : string option }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ptr_record_members" (fun settings content ->
              { settings; content })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -225,32 +244,13 @@ module Openpgpkey_record = struct
   let make ?settings ?content () = { settings; content }
 end
 
-module Ptr_record = struct
+module Txt_record_members = struct
   type t = { settings : Settings.t option; content : string option }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Ptr_record" (fun settings content ->
-             { settings; content })
-        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.settings)
-        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.content)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?settings ?content () = { settings; content }
-end
-
-module Txt_record = struct
-  type t = { settings : Settings.t option; content : string option }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Txt_record" (fun settings content ->
+        (Jsont.Object.map ~kind:"Txt_record_members" (fun settings content ->
              { settings; content })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -285,7 +285,7 @@ module Caa_record_data = struct
   let make ?flags ?tag ?value () = { flags; tag; value }
 end
 
-module Caa_record = struct
+module Caa_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -295,8 +295,8 @@ module Caa_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Caa_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Caa_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -343,7 +343,7 @@ module Cert_record_data = struct
     { algorithm; certificate; key_tag; type_ }
 end
 
-module Cert_record = struct
+module Cert_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -353,8 +353,8 @@ module Cert_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Cert_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Cert_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -401,7 +401,7 @@ module Dnskey_record_data = struct
     { algorithm; flags; protocol; public_key }
 end
 
-module Dnskey_record = struct
+module Dnskey_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -411,8 +411,8 @@ module Dnskey_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Dnskey_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Dnskey_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -459,7 +459,7 @@ module Ds_record_data = struct
     { algorithm; digest; digest_type; key_tag }
 end
 
-module Ds_record = struct
+module Ds_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -469,8 +469,8 @@ module Ds_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Ds_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Ds_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -511,7 +511,7 @@ module Https_record_data = struct
   let make ?priority ?target ?value () = { priority; target; value }
 end
 
-module Https_record = struct
+module Https_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -521,8 +521,8 @@ module Https_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Https_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Https_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -670,7 +670,7 @@ module Loc_record_data = struct
     }
 end
 
-module Loc_record = struct
+module Loc_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -680,8 +680,8 @@ module Loc_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Loc_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Loc_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -736,7 +736,7 @@ module Naptr_record_data = struct
     { flags; order; preference; regex; replacement; service }
 end
 
-module Naptr_record = struct
+module Naptr_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -746,8 +746,8 @@ module Naptr_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Naptr_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Naptr_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -794,7 +794,7 @@ module Smimea_record_data = struct
     { certificate; matching_type; selector; usage }
 end
 
-module Smimea_record = struct
+module Smimea_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -804,8 +804,8 @@ module Smimea_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Smimea_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Smimea_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -852,7 +852,7 @@ module Srv_record_data = struct
     { port; priority; target; weight }
 end
 
-module Srv_record = struct
+module Srv_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -862,8 +862,8 @@ module Srv_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Srv_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Srv_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -905,7 +905,7 @@ module Sshfp_record_data = struct
   let make ?algorithm ?fingerprint ?type_ () = { algorithm; fingerprint; type_ }
 end
 
-module Sshfp_record = struct
+module Sshfp_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -915,8 +915,8 @@ module Sshfp_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Sshfp_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Sshfp_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -957,7 +957,7 @@ module Svcb_record_data = struct
   let make ?priority ?target ?value () = { priority; target; value }
 end
 
-module Svcb_record = struct
+module Svcb_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -967,8 +967,8 @@ module Svcb_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Svcb_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Svcb_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -1015,7 +1015,7 @@ module Tlsa_record_data = struct
     { certificate; matching_type; selector; usage }
 end
 
-module Tlsa_record = struct
+module Tlsa_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -1025,8 +1025,8 @@ module Tlsa_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Tlsa_record" (fun settings content data ->
-             { settings; content; data })
+        (Jsont.Object.map ~kind:"Tlsa_record_members"
+           (fun settings content data -> { settings; content; data })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.settings)
@@ -1060,7 +1060,7 @@ module Uri_record_data = struct
   let make ?target ?weight () = { target; weight }
 end
 
-module Uri_record = struct
+module Uri_record_members = struct
   type t = {
     settings : Settings.t option;
     content : string option;
@@ -1071,7 +1071,7 @@ module Uri_record = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Uri_record"
+        (Jsont.Object.map ~kind:"Uri_record_members"
            (fun settings content data priority ->
              { settings; content; data; priority })
         |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
@@ -1094,27 +1094,27 @@ end
 
 module Dns_record_response = struct
   type case =
-    | A of A_record.t
-    | AAAA of Aaaa_record.t
-    | CNAME of Cname_record.t
-    | MX of Mx_record.t
-    | NS of Ns_record.t
-    | OPENPGPKEY of Openpgpkey_record.t
-    | PTR of Ptr_record.t
-    | TXT of Txt_record.t
-    | CAA of Caa_record.t
-    | CERT of Cert_record.t
-    | DNSKEY of Dnskey_record.t
-    | DS of Ds_record.t
-    | HTTPS of Https_record.t
-    | LOC of Loc_record.t
-    | NAPTR of Naptr_record.t
-    | SMIMEA of Smimea_record.t
-    | SRV of Srv_record.t
-    | SSHFP of Sshfp_record.t
-    | SVCB of Svcb_record.t
-    | TLSA of Tlsa_record.t
-    | URI of Uri_record.t
+    | A of A_record_members.t
+    | AAAA of Aaaa_record_members.t
+    | CNAME of Cname_record_members.t
+    | MX of Mx_record_members.t
+    | NS of Ns_record_members.t
+    | OPENPGPKEY of Openpgpkey_record_members.t
+    | PTR of Ptr_record_members.t
+    | TXT of Txt_record_members.t
+    | CAA of Caa_record_members.t
+    | CERT of Cert_record_members.t
+    | DNSKEY of Dnskey_record_members.t
+    | DS of Ds_record_members.t
+    | HTTPS of Https_record_members.t
+    | LOC of Loc_record_members.t
+    | NAPTR of Naptr_record_members.t
+    | SMIMEA of Smimea_record_members.t
+    | SRV of Srv_record_members.t
+    | SSHFP of Sshfp_record_members.t
+    | SVCB of Svcb_record_members.t
+    | TLSA of Tlsa_record_members.t
+    | URI of Uri_record_members.t
     | Other of Jsont.json
 
   type t = {
@@ -1172,87 +1172,88 @@ module Dns_record_response = struct
          in
          let case_A =
            Jsont.Object.Case.map (Stdlib.Option.Some "A")
-             (object_codec A_record.jsont) ~dec:(fun x -> A x)
+             (object_codec A_record_members.jsont) ~dec:(fun x -> A x)
          in
          let case_AAAA =
            Jsont.Object.Case.map (Stdlib.Option.Some "AAAA")
-             (object_codec Aaaa_record.jsont) ~dec:(fun x -> AAAA x)
+             (object_codec Aaaa_record_members.jsont) ~dec:(fun x -> AAAA x)
          in
          let case_CNAME =
            Jsont.Object.Case.map (Stdlib.Option.Some "CNAME")
-             (object_codec Cname_record.jsont) ~dec:(fun x -> CNAME x)
+             (object_codec Cname_record_members.jsont) ~dec:(fun x -> CNAME x)
          in
          let case_MX =
            Jsont.Object.Case.map (Stdlib.Option.Some "MX")
-             (object_codec Mx_record.jsont) ~dec:(fun x -> MX x)
+             (object_codec Mx_record_members.jsont) ~dec:(fun x -> MX x)
          in
          let case_NS =
            Jsont.Object.Case.map (Stdlib.Option.Some "NS")
-             (object_codec Ns_record.jsont) ~dec:(fun x -> NS x)
+             (object_codec Ns_record_members.jsont) ~dec:(fun x -> NS x)
          in
          let case_OPENPGPKEY =
            Jsont.Object.Case.map (Stdlib.Option.Some "OPENPGPKEY")
-             (object_codec Openpgpkey_record.jsont) ~dec:(fun x -> OPENPGPKEY x)
+             (object_codec Openpgpkey_record_members.jsont) ~dec:(fun x ->
+               OPENPGPKEY x)
          in
          let case_PTR =
            Jsont.Object.Case.map (Stdlib.Option.Some "PTR")
-             (object_codec Ptr_record.jsont) ~dec:(fun x -> PTR x)
+             (object_codec Ptr_record_members.jsont) ~dec:(fun x -> PTR x)
          in
          let case_TXT =
            Jsont.Object.Case.map (Stdlib.Option.Some "TXT")
-             (object_codec Txt_record.jsont) ~dec:(fun x -> TXT x)
+             (object_codec Txt_record_members.jsont) ~dec:(fun x -> TXT x)
          in
          let case_CAA =
            Jsont.Object.Case.map (Stdlib.Option.Some "CAA")
-             (object_codec Caa_record.jsont) ~dec:(fun x -> CAA x)
+             (object_codec Caa_record_members.jsont) ~dec:(fun x -> CAA x)
          in
          let case_CERT =
            Jsont.Object.Case.map (Stdlib.Option.Some "CERT")
-             (object_codec Cert_record.jsont) ~dec:(fun x -> CERT x)
+             (object_codec Cert_record_members.jsont) ~dec:(fun x -> CERT x)
          in
          let case_DNSKEY =
            Jsont.Object.Case.map (Stdlib.Option.Some "DNSKEY")
-             (object_codec Dnskey_record.jsont) ~dec:(fun x -> DNSKEY x)
+             (object_codec Dnskey_record_members.jsont) ~dec:(fun x -> DNSKEY x)
          in
          let case_DS =
            Jsont.Object.Case.map (Stdlib.Option.Some "DS")
-             (object_codec Ds_record.jsont) ~dec:(fun x -> DS x)
+             (object_codec Ds_record_members.jsont) ~dec:(fun x -> DS x)
          in
          let case_HTTPS =
            Jsont.Object.Case.map (Stdlib.Option.Some "HTTPS")
-             (object_codec Https_record.jsont) ~dec:(fun x -> HTTPS x)
+             (object_codec Https_record_members.jsont) ~dec:(fun x -> HTTPS x)
          in
          let case_LOC =
            Jsont.Object.Case.map (Stdlib.Option.Some "LOC")
-             (object_codec Loc_record.jsont) ~dec:(fun x -> LOC x)
+             (object_codec Loc_record_members.jsont) ~dec:(fun x -> LOC x)
          in
          let case_NAPTR =
            Jsont.Object.Case.map (Stdlib.Option.Some "NAPTR")
-             (object_codec Naptr_record.jsont) ~dec:(fun x -> NAPTR x)
+             (object_codec Naptr_record_members.jsont) ~dec:(fun x -> NAPTR x)
          in
          let case_SMIMEA =
            Jsont.Object.Case.map (Stdlib.Option.Some "SMIMEA")
-             (object_codec Smimea_record.jsont) ~dec:(fun x -> SMIMEA x)
+             (object_codec Smimea_record_members.jsont) ~dec:(fun x -> SMIMEA x)
          in
          let case_SRV =
            Jsont.Object.Case.map (Stdlib.Option.Some "SRV")
-             (object_codec Srv_record.jsont) ~dec:(fun x -> SRV x)
+             (object_codec Srv_record_members.jsont) ~dec:(fun x -> SRV x)
          in
          let case_SSHFP =
            Jsont.Object.Case.map (Stdlib.Option.Some "SSHFP")
-             (object_codec Sshfp_record.jsont) ~dec:(fun x -> SSHFP x)
+             (object_codec Sshfp_record_members.jsont) ~dec:(fun x -> SSHFP x)
          in
          let case_SVCB =
            Jsont.Object.Case.map (Stdlib.Option.Some "SVCB")
-             (object_codec Svcb_record.jsont) ~dec:(fun x -> SVCB x)
+             (object_codec Svcb_record_members.jsont) ~dec:(fun x -> SVCB x)
          in
          let case_TLSA =
            Jsont.Object.Case.map (Stdlib.Option.Some "TLSA")
-             (object_codec Tlsa_record.jsont) ~dec:(fun x -> TLSA x)
+             (object_codec Tlsa_record_members.jsont) ~dec:(fun x -> TLSA x)
          in
          let case_URI =
            Jsont.Object.Case.map (Stdlib.Option.Some "URI")
-             (object_codec Uri_record.jsont) ~dec:(fun x -> URI x)
+             (object_codec Uri_record_members.jsont) ~dec:(fun x -> URI x)
          in
          let case_other =
            Jsont.Object.Case.map Stdlib.Option.None
@@ -1555,8 +1556,1520 @@ module Direction = struct
         (Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
+module A_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    private_routing : bool option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"A_record"
+           (fun
+             comment
+             name
+             proxied
+             settings
+             tags
+             ttl
+             content
+             private_routing
+             type_
+           ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               private_routing;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "private_routing" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.private_routing)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content
+      ?private_routing ?type_ () =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      private_routing;
+      type_;
+    }
+end
+
+module Aaaa_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    private_routing : bool option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Aaaa_record"
+           (fun
+             comment
+             name
+             proxied
+             settings
+             tags
+             ttl
+             content
+             private_routing
+             type_
+           ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               private_routing;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "private_routing" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.private_routing)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content
+      ?private_routing ?type_ () =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      private_routing;
+      type_;
+    }
+end
+
+module Cname_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Cname_record_settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cname_record"
+           (fun comment name proxied settings tags ttl content type_ ->
+             { comment; name; proxied; settings; tags; ttl; content; type_ })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings"
+             (Jsont.option Cname_record_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?type_ () =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      type_;
+    }
+end
+
+module Mx_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    priority : float option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mx_record"
+           (fun comment name proxied settings tags ttl content priority type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               priority;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?priority
+      ?type_ () =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      priority;
+      type_;
+    }
+end
+
+module Ns_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ns_record"
+           (fun comment name proxied settings tags ttl content type_ ->
+             { comment; name; proxied; settings; tags; ttl; content; type_ })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?type_ () =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      type_;
+    }
+end
+
+module Openpgpkey_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Openpgpkey_record"
+           (fun comment name proxied settings tags ttl content type_ ->
+             { comment; name; proxied; settings; tags; ttl; content; type_ })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?type_ () =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      type_;
+    }
+end
+
+module Ptr_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ptr_record"
+           (fun comment name proxied settings tags ttl content type_ ->
+             { comment; name; proxied; settings; tags; ttl; content; type_ })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?type_ () =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      type_;
+    }
+end
+
+module Txt_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Txt_record"
+           (fun comment name proxied settings tags ttl content type_ ->
+             { comment; name; proxied; settings; tags; ttl; content; type_ })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?type_ () =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      type_;
+    }
+end
+
+module Caa_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Caa_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Caa_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Caa_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Cert_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Cert_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cert_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Cert_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Dnskey_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Dnskey_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dnskey_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Dnskey_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Ds_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Ds_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ds_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Ds_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Https_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Https_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Https_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Https_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Loc_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Loc_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Loc_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Loc_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Naptr_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Naptr_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Naptr_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Naptr_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Smimea_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Smimea_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Smimea_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Smimea_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Srv_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Srv_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Srv_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Srv_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Sshfp_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Sshfp_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sshfp_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Sshfp_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Svcb_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Svcb_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Svcb_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Svcb_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Tlsa_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Tlsa_record_data.t option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tlsa_record"
+           (fun comment name proxied settings tags ttl content data type_ ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Tlsa_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?type_ ()
+      =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      type_;
+    }
+end
+
+module Uri_record = struct
+  type t = {
+    comment : string option option;
+    name : string option;
+    proxied : bool option;
+    settings : Settings.t option;
+    tags : string list option;
+    ttl : float option;
+    content : string option;
+    data : Uri_record_data.t option;
+    priority : float option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Uri_record"
+           (fun
+             comment
+             name
+             proxied
+             settings
+             tags
+             ttl
+             content
+             data
+             priority
+             type_
+           ->
+             {
+               comment;
+               name;
+               proxied;
+               settings;
+               tags;
+               ttl;
+               content;
+               data;
+               priority;
+               type_;
+             })
+        |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.proxied)
+        |> Jsont.Object.mem "settings" (Jsont.option Settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "tags"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ttl)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "data" (Jsont.option Uri_record_data.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.priority)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?comment ?name ?proxied ?settings ?tags ?ttl ?content ?data ?priority
+      ?type_ () =
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      settings;
+      tags;
+      ttl;
+      content;
+      data;
+      priority;
+      type_;
+    }
+end
+
 module Dns_record_post = struct
-  type case =
+  type t =
     | A of A_record.t
     | AAAA of Aaaa_record.t
     | CNAME of Cname_record.t
@@ -1580,228 +3093,276 @@ module Dns_record_post = struct
     | URI of Uri_record.t
     | Other of Jsont.json
 
-  type t = {
-    comment : string option option;
-    name : string option;
-    proxied : bool option;
-    tags : string list option;
-    ttl : float option;
-    type_ : case;
-  }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "A";
-             "AAAA";
-             "CNAME";
-             "MX";
-             "NS";
-             "OPENPGPKEY";
-             "PTR";
-             "TXT";
-             "CAA";
-             "CERT";
-             "DNSKEY";
-             "DS";
-             "HTTPS";
-             "LOC";
-             "NAPTR";
-             "SMIMEA";
-             "SRV";
-             "SSHFP";
-             "SVCB";
-             "TLSA";
-             "URI";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_A =
-           Jsont.Object.Case.map (Stdlib.Option.Some "A")
-             (object_codec A_record.jsont) ~dec:(fun x -> A x)
-         in
-         let case_AAAA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "AAAA")
-             (object_codec Aaaa_record.jsont) ~dec:(fun x -> AAAA x)
-         in
-         let case_CNAME =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CNAME")
-             (object_codec Cname_record.jsont) ~dec:(fun x -> CNAME x)
-         in
-         let case_MX =
-           Jsont.Object.Case.map (Stdlib.Option.Some "MX")
-             (object_codec Mx_record.jsont) ~dec:(fun x -> MX x)
-         in
-         let case_NS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "NS")
-             (object_codec Ns_record.jsont) ~dec:(fun x -> NS x)
-         in
-         let case_OPENPGPKEY =
-           Jsont.Object.Case.map (Stdlib.Option.Some "OPENPGPKEY")
-             (object_codec Openpgpkey_record.jsont) ~dec:(fun x -> OPENPGPKEY x)
-         in
-         let case_PTR =
-           Jsont.Object.Case.map (Stdlib.Option.Some "PTR")
-             (object_codec Ptr_record.jsont) ~dec:(fun x -> PTR x)
-         in
-         let case_TXT =
-           Jsont.Object.Case.map (Stdlib.Option.Some "TXT")
-             (object_codec Txt_record.jsont) ~dec:(fun x -> TXT x)
-         in
-         let case_CAA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CAA")
-             (object_codec Caa_record.jsont) ~dec:(fun x -> CAA x)
-         in
-         let case_CERT =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CERT")
-             (object_codec Cert_record.jsont) ~dec:(fun x -> CERT x)
-         in
-         let case_DNSKEY =
-           Jsont.Object.Case.map (Stdlib.Option.Some "DNSKEY")
-             (object_codec Dnskey_record.jsont) ~dec:(fun x -> DNSKEY x)
-         in
-         let case_DS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "DS")
-             (object_codec Ds_record.jsont) ~dec:(fun x -> DS x)
-         in
-         let case_HTTPS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "HTTPS")
-             (object_codec Https_record.jsont) ~dec:(fun x -> HTTPS x)
-         in
-         let case_LOC =
-           Jsont.Object.Case.map (Stdlib.Option.Some "LOC")
-             (object_codec Loc_record.jsont) ~dec:(fun x -> LOC x)
-         in
-         let case_NAPTR =
-           Jsont.Object.Case.map (Stdlib.Option.Some "NAPTR")
-             (object_codec Naptr_record.jsont) ~dec:(fun x -> NAPTR x)
-         in
-         let case_SMIMEA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SMIMEA")
-             (object_codec Smimea_record.jsont) ~dec:(fun x -> SMIMEA x)
-         in
-         let case_SRV =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SRV")
-             (object_codec Srv_record.jsont) ~dec:(fun x -> SRV x)
-         in
-         let case_SSHFP =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SSHFP")
-             (object_codec Sshfp_record.jsont) ~dec:(fun x -> SSHFP x)
-         in
-         let case_SVCB =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SVCB")
-             (object_codec Svcb_record.jsont) ~dec:(fun x -> SVCB x)
-         in
-         let case_TLSA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "TLSA")
-             (object_codec Tlsa_record.jsont) ~dec:(fun x -> TLSA x)
-         in
-         let case_URI =
-           Jsont.Object.Case.map (Stdlib.Option.Some "URI")
-             (object_codec Uri_record.jsont) ~dec:(fun x -> URI x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Dns_record_post"
-           (fun comment name proxied tags ttl type_ ->
-             { comment; name; proxied; tags; ttl; type_ })
-         |> Jsont.Object.mem "comment"
-              (Cloudflare_runtime.nullable Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.comment)
-         |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.name)
-         |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.proxied)
-         |> Jsont.Object.mem "tags"
-              (Jsont.option (Jsont.list Jsont.string))
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.tags)
-         |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.ttl)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | A x -> Jsont.Object.Case.value case_A x
-                | AAAA x -> Jsont.Object.Case.value case_AAAA x
-                | CNAME x -> Jsont.Object.Case.value case_CNAME x
-                | MX x -> Jsont.Object.Case.value case_MX x
-                | NS x -> Jsont.Object.Case.value case_NS x
-                | OPENPGPKEY x -> Jsont.Object.Case.value case_OPENPGPKEY x
-                | PTR x -> Jsont.Object.Case.value case_PTR x
-                | TXT x -> Jsont.Object.Case.value case_TXT x
-                | CAA x -> Jsont.Object.Case.value case_CAA x
-                | CERT x -> Jsont.Object.Case.value case_CERT x
-                | DNSKEY x -> Jsont.Object.Case.value case_DNSKEY x
-                | DS x -> Jsont.Object.Case.value case_DS x
-                | HTTPS x -> Jsont.Object.Case.value case_HTTPS x
-                | LOC x -> Jsont.Object.Case.value case_LOC x
-                | NAPTR x -> Jsont.Object.Case.value case_NAPTR x
-                | SMIMEA x -> Jsont.Object.Case.value case_SMIMEA x
-                | SRV x -> Jsont.Object.Case.value case_SRV x
-                | SSHFP x -> Jsont.Object.Case.value case_SSHFP x
-                | SVCB x -> Jsont.Object.Case.value case_SVCB x
-                | TLSA x -> Jsont.Object.Case.value case_TLSA x
-                | URI x -> Jsont.Object.Case.value case_URI x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_A;
-                  make case_AAAA;
-                  make case_CNAME;
-                  make case_MX;
-                  make case_NS;
-                  make case_OPENPGPKEY;
-                  make case_PTR;
-                  make case_TXT;
-                  make case_CAA;
-                  make case_CERT;
-                  make case_DNSKEY;
-                  make case_DS;
-                  make case_HTTPS;
-                  make case_LOC;
-                  make case_NAPTR;
-                  make case_SMIMEA;
-                  make case_SRV;
-                  make case_SSHFP;
-                  make case_SVCB;
-                  make case_TLSA;
-                  make case_URI;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Dns_record_post" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "A" ->
+                 A (Cloudflare_runtime.Tagged.case A_record.jsont j)
+             | Stdlib.Option.Some "AAAA" ->
+                 AAAA (Cloudflare_runtime.Tagged.case Aaaa_record.jsont j)
+             | Stdlib.Option.Some "CNAME" ->
+                 CNAME (Cloudflare_runtime.Tagged.case Cname_record.jsont j)
+             | Stdlib.Option.Some "MX" ->
+                 MX (Cloudflare_runtime.Tagged.case Mx_record.jsont j)
+             | Stdlib.Option.Some "NS" ->
+                 NS (Cloudflare_runtime.Tagged.case Ns_record.jsont j)
+             | Stdlib.Option.Some "OPENPGPKEY" ->
+                 OPENPGPKEY
+                   (Cloudflare_runtime.Tagged.case Openpgpkey_record.jsont j)
+             | Stdlib.Option.Some "PTR" ->
+                 PTR (Cloudflare_runtime.Tagged.case Ptr_record.jsont j)
+             | Stdlib.Option.Some "TXT" ->
+                 TXT (Cloudflare_runtime.Tagged.case Txt_record.jsont j)
+             | Stdlib.Option.Some "CAA" ->
+                 CAA (Cloudflare_runtime.Tagged.case Caa_record.jsont j)
+             | Stdlib.Option.Some "CERT" ->
+                 CERT (Cloudflare_runtime.Tagged.case Cert_record.jsont j)
+             | Stdlib.Option.Some "DNSKEY" ->
+                 DNSKEY (Cloudflare_runtime.Tagged.case Dnskey_record.jsont j)
+             | Stdlib.Option.Some "DS" ->
+                 DS (Cloudflare_runtime.Tagged.case Ds_record.jsont j)
+             | Stdlib.Option.Some "HTTPS" ->
+                 HTTPS (Cloudflare_runtime.Tagged.case Https_record.jsont j)
+             | Stdlib.Option.Some "LOC" ->
+                 LOC (Cloudflare_runtime.Tagged.case Loc_record.jsont j)
+             | Stdlib.Option.Some "NAPTR" ->
+                 NAPTR (Cloudflare_runtime.Tagged.case Naptr_record.jsont j)
+             | Stdlib.Option.Some "SMIMEA" ->
+                 SMIMEA (Cloudflare_runtime.Tagged.case Smimea_record.jsont j)
+             | Stdlib.Option.Some "SRV" ->
+                 SRV (Cloudflare_runtime.Tagged.case Srv_record.jsont j)
+             | Stdlib.Option.Some "SSHFP" ->
+                 SSHFP (Cloudflare_runtime.Tagged.case Sshfp_record.jsont j)
+             | Stdlib.Option.Some "SVCB" ->
+                 SVCB (Cloudflare_runtime.Tagged.case Svcb_record.jsont j)
+             | Stdlib.Option.Some "TLSA" ->
+                 TLSA (Cloudflare_runtime.Tagged.case Tlsa_record.jsont j)
+             | Stdlib.Option.Some "URI" ->
+                 URI (Cloudflare_runtime.Tagged.case Uri_record.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | A x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "A"
+                   A_record.jsont x
+             | AAAA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "AAAA"
+                   Aaaa_record.jsont x
+             | CNAME x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CNAME"
+                   Cname_record.jsont x
+             | MX x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "MX"
+                   Mx_record.jsont x
+             | NS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "NS"
+                   Ns_record.jsont x
+             | OPENPGPKEY x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "OPENPGPKEY"
+                   Openpgpkey_record.jsont x
+             | PTR x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "PTR"
+                   Ptr_record.jsont x
+             | TXT x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "TXT"
+                   Txt_record.jsont x
+             | CAA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CAA"
+                   Caa_record.jsont x
+             | CERT x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CERT"
+                   Cert_record.jsont x
+             | DNSKEY x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "DNSKEY"
+                   Dnskey_record.jsont x
+             | DS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "DS"
+                   Ds_record.jsont x
+             | HTTPS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "HTTPS"
+                   Https_record.jsont x
+             | LOC x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "LOC"
+                   Loc_record.jsont x
+             | NAPTR x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "NAPTR"
+                   Naptr_record.jsont x
+             | SMIMEA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SMIMEA"
+                   Smimea_record.jsont x
+             | SRV x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SRV"
+                   Srv_record.jsont x
+             | SSHFP x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SSHFP"
+                   Sshfp_record.jsont x
+             | SVCB x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SVCB"
+                   Svcb_record.jsont x
+             | TLSA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "TLSA"
+                   Tlsa_record.jsont x
+             | URI x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "URI"
+                   Uri_record.jsont x
+             | Other j -> j)))
 
-  let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
-    {
-      comment = Stdlib.Option.map Stdlib.Option.some comment;
-      name;
-      proxied;
-      tags;
-      ttl;
-      type_;
+  module Shared__ = struct
+    type t = {
+      comment : string option option;
+      name : string option;
+      proxied : bool option;
+      tags : string list option;
+      ttl : float option;
     }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Dns_record_post"
+             (fun comment name proxied tags ttl ->
+               { comment; name; proxied; tags; ttl })
+          |> Jsont.Object.mem "comment"
+               (Cloudflare_runtime.nullable Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.comment)
+          |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.name)
+          |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.proxied)
+          |> Jsont.Object.mem "tags"
+               (Jsont.option (Jsont.list Jsont.string))
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.tags)
+          |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.ttl)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let comment = function
+    | A x -> x.comment
+    | AAAA x -> x.comment
+    | CNAME x -> x.comment
+    | MX x -> x.comment
+    | NS x -> x.comment
+    | OPENPGPKEY x -> x.comment
+    | PTR x -> x.comment
+    | TXT x -> x.comment
+    | CAA x -> x.comment
+    | CERT x -> x.comment
+    | DNSKEY x -> x.comment
+    | DS x -> x.comment
+    | HTTPS x -> x.comment
+    | LOC x -> x.comment
+    | NAPTR x -> x.comment
+    | SMIMEA x -> x.comment
+    | SRV x -> x.comment
+    | SSHFP x -> x.comment
+    | SVCB x -> x.comment
+    | TLSA x -> x.comment
+    | URI x -> x.comment
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).comment
+
+  let name = function
+    | A x -> x.name
+    | AAAA x -> x.name
+    | CNAME x -> x.name
+    | MX x -> x.name
+    | NS x -> x.name
+    | OPENPGPKEY x -> x.name
+    | PTR x -> x.name
+    | TXT x -> x.name
+    | CAA x -> x.name
+    | CERT x -> x.name
+    | DNSKEY x -> x.name
+    | DS x -> x.name
+    | HTTPS x -> x.name
+    | LOC x -> x.name
+    | NAPTR x -> x.name
+    | SMIMEA x -> x.name
+    | SRV x -> x.name
+    | SSHFP x -> x.name
+    | SVCB x -> x.name
+    | TLSA x -> x.name
+    | URI x -> x.name
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).name
+
+  let proxied = function
+    | A x -> x.proxied
+    | AAAA x -> x.proxied
+    | CNAME x -> x.proxied
+    | MX x -> x.proxied
+    | NS x -> x.proxied
+    | OPENPGPKEY x -> x.proxied
+    | PTR x -> x.proxied
+    | TXT x -> x.proxied
+    | CAA x -> x.proxied
+    | CERT x -> x.proxied
+    | DNSKEY x -> x.proxied
+    | DS x -> x.proxied
+    | HTTPS x -> x.proxied
+    | LOC x -> x.proxied
+    | NAPTR x -> x.proxied
+    | SMIMEA x -> x.proxied
+    | SRV x -> x.proxied
+    | SSHFP x -> x.proxied
+    | SVCB x -> x.proxied
+    | TLSA x -> x.proxied
+    | URI x -> x.proxied
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).proxied
+
+  let tags = function
+    | A x -> x.tags
+    | AAAA x -> x.tags
+    | CNAME x -> x.tags
+    | MX x -> x.tags
+    | NS x -> x.tags
+    | OPENPGPKEY x -> x.tags
+    | PTR x -> x.tags
+    | TXT x -> x.tags
+    | CAA x -> x.tags
+    | CERT x -> x.tags
+    | DNSKEY x -> x.tags
+    | DS x -> x.tags
+    | HTTPS x -> x.tags
+    | LOC x -> x.tags
+    | NAPTR x -> x.tags
+    | SMIMEA x -> x.tags
+    | SRV x -> x.tags
+    | SSHFP x -> x.tags
+    | SVCB x -> x.tags
+    | TLSA x -> x.tags
+    | URI x -> x.tags
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).tags
+
+  let ttl = function
+    | A x -> x.ttl
+    | AAAA x -> x.ttl
+    | CNAME x -> x.ttl
+    | MX x -> x.ttl
+    | NS x -> x.ttl
+    | OPENPGPKEY x -> x.ttl
+    | PTR x -> x.ttl
+    | TXT x -> x.ttl
+    | CAA x -> x.ttl
+    | CERT x -> x.ttl
+    | DNSKEY x -> x.ttl
+    | DS x -> x.ttl
+    | HTTPS x -> x.ttl
+    | LOC x -> x.ttl
+    | NAPTR x -> x.ttl
+    | SMIMEA x -> x.ttl
+    | SRV x -> x.ttl
+    | SSHFP x -> x.ttl
+    | SVCB x -> x.ttl
+    | TLSA x -> x.ttl
+    | URI x -> x.ttl
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).ttl
 end
 
 module Dns_record_batch_delete = struct
@@ -1821,27 +3382,27 @@ end
 
 module Dns_record_batch_patch = struct
   type case =
-    | A of A_record.t
-    | AAAA of Aaaa_record.t
-    | CNAME of Cname_record.t
-    | MX of Mx_record.t
-    | NS of Ns_record.t
-    | OPENPGPKEY of Openpgpkey_record.t
-    | PTR of Ptr_record.t
-    | TXT of Txt_record.t
-    | CAA of Caa_record.t
-    | CERT of Cert_record.t
-    | DNSKEY of Dnskey_record.t
-    | DS of Ds_record.t
-    | HTTPS of Https_record.t
-    | LOC of Loc_record.t
-    | NAPTR of Naptr_record.t
-    | SMIMEA of Smimea_record.t
-    | SRV of Srv_record.t
-    | SSHFP of Sshfp_record.t
-    | SVCB of Svcb_record.t
-    | TLSA of Tlsa_record.t
-    | URI of Uri_record.t
+    | A of A_record_members.t
+    | AAAA of Aaaa_record_members.t
+    | CNAME of Cname_record_members.t
+    | MX of Mx_record_members.t
+    | NS of Ns_record_members.t
+    | OPENPGPKEY of Openpgpkey_record_members.t
+    | PTR of Ptr_record_members.t
+    | TXT of Txt_record_members.t
+    | CAA of Caa_record_members.t
+    | CERT of Cert_record_members.t
+    | DNSKEY of Dnskey_record_members.t
+    | DS of Ds_record_members.t
+    | HTTPS of Https_record_members.t
+    | LOC of Loc_record_members.t
+    | NAPTR of Naptr_record_members.t
+    | SMIMEA of Smimea_record_members.t
+    | SRV of Srv_record_members.t
+    | SSHFP of Sshfp_record_members.t
+    | SVCB of Svcb_record_members.t
+    | TLSA of Tlsa_record_members.t
+    | URI of Uri_record_members.t
     | Other of Jsont.json
 
   type t = {
@@ -1893,87 +3454,88 @@ module Dns_record_batch_patch = struct
          in
          let case_A =
            Jsont.Object.Case.map (Stdlib.Option.Some "A")
-             (object_codec A_record.jsont) ~dec:(fun x -> A x)
+             (object_codec A_record_members.jsont) ~dec:(fun x -> A x)
          in
          let case_AAAA =
            Jsont.Object.Case.map (Stdlib.Option.Some "AAAA")
-             (object_codec Aaaa_record.jsont) ~dec:(fun x -> AAAA x)
+             (object_codec Aaaa_record_members.jsont) ~dec:(fun x -> AAAA x)
          in
          let case_CNAME =
            Jsont.Object.Case.map (Stdlib.Option.Some "CNAME")
-             (object_codec Cname_record.jsont) ~dec:(fun x -> CNAME x)
+             (object_codec Cname_record_members.jsont) ~dec:(fun x -> CNAME x)
          in
          let case_MX =
            Jsont.Object.Case.map (Stdlib.Option.Some "MX")
-             (object_codec Mx_record.jsont) ~dec:(fun x -> MX x)
+             (object_codec Mx_record_members.jsont) ~dec:(fun x -> MX x)
          in
          let case_NS =
            Jsont.Object.Case.map (Stdlib.Option.Some "NS")
-             (object_codec Ns_record.jsont) ~dec:(fun x -> NS x)
+             (object_codec Ns_record_members.jsont) ~dec:(fun x -> NS x)
          in
          let case_OPENPGPKEY =
            Jsont.Object.Case.map (Stdlib.Option.Some "OPENPGPKEY")
-             (object_codec Openpgpkey_record.jsont) ~dec:(fun x -> OPENPGPKEY x)
+             (object_codec Openpgpkey_record_members.jsont) ~dec:(fun x ->
+               OPENPGPKEY x)
          in
          let case_PTR =
            Jsont.Object.Case.map (Stdlib.Option.Some "PTR")
-             (object_codec Ptr_record.jsont) ~dec:(fun x -> PTR x)
+             (object_codec Ptr_record_members.jsont) ~dec:(fun x -> PTR x)
          in
          let case_TXT =
            Jsont.Object.Case.map (Stdlib.Option.Some "TXT")
-             (object_codec Txt_record.jsont) ~dec:(fun x -> TXT x)
+             (object_codec Txt_record_members.jsont) ~dec:(fun x -> TXT x)
          in
          let case_CAA =
            Jsont.Object.Case.map (Stdlib.Option.Some "CAA")
-             (object_codec Caa_record.jsont) ~dec:(fun x -> CAA x)
+             (object_codec Caa_record_members.jsont) ~dec:(fun x -> CAA x)
          in
          let case_CERT =
            Jsont.Object.Case.map (Stdlib.Option.Some "CERT")
-             (object_codec Cert_record.jsont) ~dec:(fun x -> CERT x)
+             (object_codec Cert_record_members.jsont) ~dec:(fun x -> CERT x)
          in
          let case_DNSKEY =
            Jsont.Object.Case.map (Stdlib.Option.Some "DNSKEY")
-             (object_codec Dnskey_record.jsont) ~dec:(fun x -> DNSKEY x)
+             (object_codec Dnskey_record_members.jsont) ~dec:(fun x -> DNSKEY x)
          in
          let case_DS =
            Jsont.Object.Case.map (Stdlib.Option.Some "DS")
-             (object_codec Ds_record.jsont) ~dec:(fun x -> DS x)
+             (object_codec Ds_record_members.jsont) ~dec:(fun x -> DS x)
          in
          let case_HTTPS =
            Jsont.Object.Case.map (Stdlib.Option.Some "HTTPS")
-             (object_codec Https_record.jsont) ~dec:(fun x -> HTTPS x)
+             (object_codec Https_record_members.jsont) ~dec:(fun x -> HTTPS x)
          in
          let case_LOC =
            Jsont.Object.Case.map (Stdlib.Option.Some "LOC")
-             (object_codec Loc_record.jsont) ~dec:(fun x -> LOC x)
+             (object_codec Loc_record_members.jsont) ~dec:(fun x -> LOC x)
          in
          let case_NAPTR =
            Jsont.Object.Case.map (Stdlib.Option.Some "NAPTR")
-             (object_codec Naptr_record.jsont) ~dec:(fun x -> NAPTR x)
+             (object_codec Naptr_record_members.jsont) ~dec:(fun x -> NAPTR x)
          in
          let case_SMIMEA =
            Jsont.Object.Case.map (Stdlib.Option.Some "SMIMEA")
-             (object_codec Smimea_record.jsont) ~dec:(fun x -> SMIMEA x)
+             (object_codec Smimea_record_members.jsont) ~dec:(fun x -> SMIMEA x)
          in
          let case_SRV =
            Jsont.Object.Case.map (Stdlib.Option.Some "SRV")
-             (object_codec Srv_record.jsont) ~dec:(fun x -> SRV x)
+             (object_codec Srv_record_members.jsont) ~dec:(fun x -> SRV x)
          in
          let case_SSHFP =
            Jsont.Object.Case.map (Stdlib.Option.Some "SSHFP")
-             (object_codec Sshfp_record.jsont) ~dec:(fun x -> SSHFP x)
+             (object_codec Sshfp_record_members.jsont) ~dec:(fun x -> SSHFP x)
          in
          let case_SVCB =
            Jsont.Object.Case.map (Stdlib.Option.Some "SVCB")
-             (object_codec Svcb_record.jsont) ~dec:(fun x -> SVCB x)
+             (object_codec Svcb_record_members.jsont) ~dec:(fun x -> SVCB x)
          in
          let case_TLSA =
            Jsont.Object.Case.map (Stdlib.Option.Some "TLSA")
-             (object_codec Tlsa_record.jsont) ~dec:(fun x -> TLSA x)
+             (object_codec Tlsa_record_members.jsont) ~dec:(fun x -> TLSA x)
          in
          let case_URI =
            Jsont.Object.Case.map (Stdlib.Option.Some "URI")
-             (object_codec Uri_record.jsont) ~dec:(fun x -> URI x)
+             (object_codec Uri_record_members.jsont) ~dec:(fun x -> URI x)
          in
          let case_other =
            Jsont.Object.Case.map Stdlib.Option.None
@@ -2073,7 +3635,7 @@ module Dns_record_batch_patch = struct
 end
 
 module Dns_record_batch_post = struct
-  type case =
+  type t =
     | A of A_record.t
     | AAAA of Aaaa_record.t
     | CNAME of Cname_record.t
@@ -2097,253 +3659,302 @@ module Dns_record_batch_post = struct
     | URI of Uri_record.t
     | Other of Jsont.json
 
-  type t = {
-    comment : string option option;
-    name : string option;
-    proxied : bool option;
-    tags : string list option;
-    ttl : float option;
-    type_ : case;
-  }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "A";
-             "AAAA";
-             "CNAME";
-             "MX";
-             "NS";
-             "OPENPGPKEY";
-             "PTR";
-             "TXT";
-             "CAA";
-             "CERT";
-             "DNSKEY";
-             "DS";
-             "HTTPS";
-             "LOC";
-             "NAPTR";
-             "SMIMEA";
-             "SRV";
-             "SSHFP";
-             "SVCB";
-             "TLSA";
-             "URI";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_A =
-           Jsont.Object.Case.map (Stdlib.Option.Some "A")
-             (object_codec A_record.jsont) ~dec:(fun x -> A x)
-         in
-         let case_AAAA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "AAAA")
-             (object_codec Aaaa_record.jsont) ~dec:(fun x -> AAAA x)
-         in
-         let case_CNAME =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CNAME")
-             (object_codec Cname_record.jsont) ~dec:(fun x -> CNAME x)
-         in
-         let case_MX =
-           Jsont.Object.Case.map (Stdlib.Option.Some "MX")
-             (object_codec Mx_record.jsont) ~dec:(fun x -> MX x)
-         in
-         let case_NS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "NS")
-             (object_codec Ns_record.jsont) ~dec:(fun x -> NS x)
-         in
-         let case_OPENPGPKEY =
-           Jsont.Object.Case.map (Stdlib.Option.Some "OPENPGPKEY")
-             (object_codec Openpgpkey_record.jsont) ~dec:(fun x -> OPENPGPKEY x)
-         in
-         let case_PTR =
-           Jsont.Object.Case.map (Stdlib.Option.Some "PTR")
-             (object_codec Ptr_record.jsont) ~dec:(fun x -> PTR x)
-         in
-         let case_TXT =
-           Jsont.Object.Case.map (Stdlib.Option.Some "TXT")
-             (object_codec Txt_record.jsont) ~dec:(fun x -> TXT x)
-         in
-         let case_CAA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CAA")
-             (object_codec Caa_record.jsont) ~dec:(fun x -> CAA x)
-         in
-         let case_CERT =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CERT")
-             (object_codec Cert_record.jsont) ~dec:(fun x -> CERT x)
-         in
-         let case_DNSKEY =
-           Jsont.Object.Case.map (Stdlib.Option.Some "DNSKEY")
-             (object_codec Dnskey_record.jsont) ~dec:(fun x -> DNSKEY x)
-         in
-         let case_DS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "DS")
-             (object_codec Ds_record.jsont) ~dec:(fun x -> DS x)
-         in
-         let case_HTTPS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "HTTPS")
-             (object_codec Https_record.jsont) ~dec:(fun x -> HTTPS x)
-         in
-         let case_LOC =
-           Jsont.Object.Case.map (Stdlib.Option.Some "LOC")
-             (object_codec Loc_record.jsont) ~dec:(fun x -> LOC x)
-         in
-         let case_NAPTR =
-           Jsont.Object.Case.map (Stdlib.Option.Some "NAPTR")
-             (object_codec Naptr_record.jsont) ~dec:(fun x -> NAPTR x)
-         in
-         let case_SMIMEA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SMIMEA")
-             (object_codec Smimea_record.jsont) ~dec:(fun x -> SMIMEA x)
-         in
-         let case_SRV =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SRV")
-             (object_codec Srv_record.jsont) ~dec:(fun x -> SRV x)
-         in
-         let case_SSHFP =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SSHFP")
-             (object_codec Sshfp_record.jsont) ~dec:(fun x -> SSHFP x)
-         in
-         let case_SVCB =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SVCB")
-             (object_codec Svcb_record.jsont) ~dec:(fun x -> SVCB x)
-         in
-         let case_TLSA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "TLSA")
-             (object_codec Tlsa_record.jsont) ~dec:(fun x -> TLSA x)
-         in
-         let case_URI =
-           Jsont.Object.Case.map (Stdlib.Option.Some "URI")
-             (object_codec Uri_record.jsont) ~dec:(fun x -> URI x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Dns_record_batch_post"
-           (fun comment name proxied tags ttl type_ ->
-             { comment; name; proxied; tags; ttl; type_ })
-         |> Jsont.Object.mem "comment"
-              (Cloudflare_runtime.nullable Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.comment)
-         |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.name)
-         |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.proxied)
-         |> Jsont.Object.mem "tags"
-              (Jsont.option (Jsont.list Jsont.string))
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.tags)
-         |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.ttl)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | A x -> Jsont.Object.Case.value case_A x
-                | AAAA x -> Jsont.Object.Case.value case_AAAA x
-                | CNAME x -> Jsont.Object.Case.value case_CNAME x
-                | MX x -> Jsont.Object.Case.value case_MX x
-                | NS x -> Jsont.Object.Case.value case_NS x
-                | OPENPGPKEY x -> Jsont.Object.Case.value case_OPENPGPKEY x
-                | PTR x -> Jsont.Object.Case.value case_PTR x
-                | TXT x -> Jsont.Object.Case.value case_TXT x
-                | CAA x -> Jsont.Object.Case.value case_CAA x
-                | CERT x -> Jsont.Object.Case.value case_CERT x
-                | DNSKEY x -> Jsont.Object.Case.value case_DNSKEY x
-                | DS x -> Jsont.Object.Case.value case_DS x
-                | HTTPS x -> Jsont.Object.Case.value case_HTTPS x
-                | LOC x -> Jsont.Object.Case.value case_LOC x
-                | NAPTR x -> Jsont.Object.Case.value case_NAPTR x
-                | SMIMEA x -> Jsont.Object.Case.value case_SMIMEA x
-                | SRV x -> Jsont.Object.Case.value case_SRV x
-                | SSHFP x -> Jsont.Object.Case.value case_SSHFP x
-                | SVCB x -> Jsont.Object.Case.value case_SVCB x
-                | TLSA x -> Jsont.Object.Case.value case_TLSA x
-                | URI x -> Jsont.Object.Case.value case_URI x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_A;
-                  make case_AAAA;
-                  make case_CNAME;
-                  make case_MX;
-                  make case_NS;
-                  make case_OPENPGPKEY;
-                  make case_PTR;
-                  make case_TXT;
-                  make case_CAA;
-                  make case_CERT;
-                  make case_DNSKEY;
-                  make case_DS;
-                  make case_HTTPS;
-                  make case_LOC;
-                  make case_NAPTR;
-                  make case_SMIMEA;
-                  make case_SRV;
-                  make case_SSHFP;
-                  make case_SVCB;
-                  make case_TLSA;
-                  make case_URI;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Dns_record_batch_post"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "A" ->
+                 A (Cloudflare_runtime.Tagged.case A_record.jsont j)
+             | Stdlib.Option.Some "AAAA" ->
+                 AAAA (Cloudflare_runtime.Tagged.case Aaaa_record.jsont j)
+             | Stdlib.Option.Some "CNAME" ->
+                 CNAME (Cloudflare_runtime.Tagged.case Cname_record.jsont j)
+             | Stdlib.Option.Some "MX" ->
+                 MX (Cloudflare_runtime.Tagged.case Mx_record.jsont j)
+             | Stdlib.Option.Some "NS" ->
+                 NS (Cloudflare_runtime.Tagged.case Ns_record.jsont j)
+             | Stdlib.Option.Some "OPENPGPKEY" ->
+                 OPENPGPKEY
+                   (Cloudflare_runtime.Tagged.case Openpgpkey_record.jsont j)
+             | Stdlib.Option.Some "PTR" ->
+                 PTR (Cloudflare_runtime.Tagged.case Ptr_record.jsont j)
+             | Stdlib.Option.Some "TXT" ->
+                 TXT (Cloudflare_runtime.Tagged.case Txt_record.jsont j)
+             | Stdlib.Option.Some "CAA" ->
+                 CAA (Cloudflare_runtime.Tagged.case Caa_record.jsont j)
+             | Stdlib.Option.Some "CERT" ->
+                 CERT (Cloudflare_runtime.Tagged.case Cert_record.jsont j)
+             | Stdlib.Option.Some "DNSKEY" ->
+                 DNSKEY (Cloudflare_runtime.Tagged.case Dnskey_record.jsont j)
+             | Stdlib.Option.Some "DS" ->
+                 DS (Cloudflare_runtime.Tagged.case Ds_record.jsont j)
+             | Stdlib.Option.Some "HTTPS" ->
+                 HTTPS (Cloudflare_runtime.Tagged.case Https_record.jsont j)
+             | Stdlib.Option.Some "LOC" ->
+                 LOC (Cloudflare_runtime.Tagged.case Loc_record.jsont j)
+             | Stdlib.Option.Some "NAPTR" ->
+                 NAPTR (Cloudflare_runtime.Tagged.case Naptr_record.jsont j)
+             | Stdlib.Option.Some "SMIMEA" ->
+                 SMIMEA (Cloudflare_runtime.Tagged.case Smimea_record.jsont j)
+             | Stdlib.Option.Some "SRV" ->
+                 SRV (Cloudflare_runtime.Tagged.case Srv_record.jsont j)
+             | Stdlib.Option.Some "SSHFP" ->
+                 SSHFP (Cloudflare_runtime.Tagged.case Sshfp_record.jsont j)
+             | Stdlib.Option.Some "SVCB" ->
+                 SVCB (Cloudflare_runtime.Tagged.case Svcb_record.jsont j)
+             | Stdlib.Option.Some "TLSA" ->
+                 TLSA (Cloudflare_runtime.Tagged.case Tlsa_record.jsont j)
+             | Stdlib.Option.Some "URI" ->
+                 URI (Cloudflare_runtime.Tagged.case Uri_record.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | A x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "A"
+                   A_record.jsont x
+             | AAAA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "AAAA"
+                   Aaaa_record.jsont x
+             | CNAME x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CNAME"
+                   Cname_record.jsont x
+             | MX x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "MX"
+                   Mx_record.jsont x
+             | NS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "NS"
+                   Ns_record.jsont x
+             | OPENPGPKEY x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "OPENPGPKEY"
+                   Openpgpkey_record.jsont x
+             | PTR x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "PTR"
+                   Ptr_record.jsont x
+             | TXT x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "TXT"
+                   Txt_record.jsont x
+             | CAA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CAA"
+                   Caa_record.jsont x
+             | CERT x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CERT"
+                   Cert_record.jsont x
+             | DNSKEY x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "DNSKEY"
+                   Dnskey_record.jsont x
+             | DS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "DS"
+                   Ds_record.jsont x
+             | HTTPS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "HTTPS"
+                   Https_record.jsont x
+             | LOC x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "LOC"
+                   Loc_record.jsont x
+             | NAPTR x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "NAPTR"
+                   Naptr_record.jsont x
+             | SMIMEA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SMIMEA"
+                   Smimea_record.jsont x
+             | SRV x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SRV"
+                   Srv_record.jsont x
+             | SSHFP x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SSHFP"
+                   Sshfp_record.jsont x
+             | SVCB x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SVCB"
+                   Svcb_record.jsont x
+             | TLSA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "TLSA"
+                   Tlsa_record.jsont x
+             | URI x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "URI"
+                   Uri_record.jsont x
+             | Other j -> j)))
 
-  let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
-    {
-      comment = Stdlib.Option.map Stdlib.Option.some comment;
-      name;
-      proxied;
-      tags;
-      ttl;
-      type_;
+  module Shared__ = struct
+    type t = {
+      comment : string option option;
+      name : string option;
+      proxied : bool option;
+      tags : string list option;
+      ttl : float option;
     }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Dns_record_batch_post"
+             (fun comment name proxied tags ttl ->
+               { comment; name; proxied; tags; ttl })
+          |> Jsont.Object.mem "comment"
+               (Cloudflare_runtime.nullable Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.comment)
+          |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.name)
+          |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.proxied)
+          |> Jsont.Object.mem "tags"
+               (Jsont.option (Jsont.list Jsont.string))
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.tags)
+          |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.ttl)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let comment = function
+    | A x -> x.comment
+    | AAAA x -> x.comment
+    | CNAME x -> x.comment
+    | MX x -> x.comment
+    | NS x -> x.comment
+    | OPENPGPKEY x -> x.comment
+    | PTR x -> x.comment
+    | TXT x -> x.comment
+    | CAA x -> x.comment
+    | CERT x -> x.comment
+    | DNSKEY x -> x.comment
+    | DS x -> x.comment
+    | HTTPS x -> x.comment
+    | LOC x -> x.comment
+    | NAPTR x -> x.comment
+    | SMIMEA x -> x.comment
+    | SRV x -> x.comment
+    | SSHFP x -> x.comment
+    | SVCB x -> x.comment
+    | TLSA x -> x.comment
+    | URI x -> x.comment
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).comment
+
+  let name = function
+    | A x -> x.name
+    | AAAA x -> x.name
+    | CNAME x -> x.name
+    | MX x -> x.name
+    | NS x -> x.name
+    | OPENPGPKEY x -> x.name
+    | PTR x -> x.name
+    | TXT x -> x.name
+    | CAA x -> x.name
+    | CERT x -> x.name
+    | DNSKEY x -> x.name
+    | DS x -> x.name
+    | HTTPS x -> x.name
+    | LOC x -> x.name
+    | NAPTR x -> x.name
+    | SMIMEA x -> x.name
+    | SRV x -> x.name
+    | SSHFP x -> x.name
+    | SVCB x -> x.name
+    | TLSA x -> x.name
+    | URI x -> x.name
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).name
+
+  let proxied = function
+    | A x -> x.proxied
+    | AAAA x -> x.proxied
+    | CNAME x -> x.proxied
+    | MX x -> x.proxied
+    | NS x -> x.proxied
+    | OPENPGPKEY x -> x.proxied
+    | PTR x -> x.proxied
+    | TXT x -> x.proxied
+    | CAA x -> x.proxied
+    | CERT x -> x.proxied
+    | DNSKEY x -> x.proxied
+    | DS x -> x.proxied
+    | HTTPS x -> x.proxied
+    | LOC x -> x.proxied
+    | NAPTR x -> x.proxied
+    | SMIMEA x -> x.proxied
+    | SRV x -> x.proxied
+    | SSHFP x -> x.proxied
+    | SVCB x -> x.proxied
+    | TLSA x -> x.proxied
+    | URI x -> x.proxied
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).proxied
+
+  let tags = function
+    | A x -> x.tags
+    | AAAA x -> x.tags
+    | CNAME x -> x.tags
+    | MX x -> x.tags
+    | NS x -> x.tags
+    | OPENPGPKEY x -> x.tags
+    | PTR x -> x.tags
+    | TXT x -> x.tags
+    | CAA x -> x.tags
+    | CERT x -> x.tags
+    | DNSKEY x -> x.tags
+    | DS x -> x.tags
+    | HTTPS x -> x.tags
+    | LOC x -> x.tags
+    | NAPTR x -> x.tags
+    | SMIMEA x -> x.tags
+    | SRV x -> x.tags
+    | SSHFP x -> x.tags
+    | SVCB x -> x.tags
+    | TLSA x -> x.tags
+    | URI x -> x.tags
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).tags
+
+  let ttl = function
+    | A x -> x.ttl
+    | AAAA x -> x.ttl
+    | CNAME x -> x.ttl
+    | MX x -> x.ttl
+    | NS x -> x.ttl
+    | OPENPGPKEY x -> x.ttl
+    | PTR x -> x.ttl
+    | TXT x -> x.ttl
+    | CAA x -> x.ttl
+    | CERT x -> x.ttl
+    | DNSKEY x -> x.ttl
+    | DS x -> x.ttl
+    | HTTPS x -> x.ttl
+    | LOC x -> x.ttl
+    | NAPTR x -> x.ttl
+    | SMIMEA x -> x.ttl
+    | SRV x -> x.ttl
+    | SSHFP x -> x.ttl
+    | SVCB x -> x.ttl
+    | TLSA x -> x.ttl
+    | URI x -> x.ttl
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).ttl
 end
 
 module Dns_record_batch_put = struct
   type case =
-    | A of A_record.t
-    | AAAA of Aaaa_record.t
-    | CNAME of Cname_record.t
-    | MX of Mx_record.t
-    | NS of Ns_record.t
-    | OPENPGPKEY of Openpgpkey_record.t
-    | PTR of Ptr_record.t
-    | TXT of Txt_record.t
-    | CAA of Caa_record.t
-    | CERT of Cert_record.t
-    | DNSKEY of Dnskey_record.t
-    | DS of Ds_record.t
-    | HTTPS of Https_record.t
-    | LOC of Loc_record.t
-    | NAPTR of Naptr_record.t
-    | SMIMEA of Smimea_record.t
-    | SRV of Srv_record.t
-    | SSHFP of Sshfp_record.t
-    | SVCB of Svcb_record.t
-    | TLSA of Tlsa_record.t
-    | URI of Uri_record.t
+    | A of A_record_members.t
+    | AAAA of Aaaa_record_members.t
+    | CNAME of Cname_record_members.t
+    | MX of Mx_record_members.t
+    | NS of Ns_record_members.t
+    | OPENPGPKEY of Openpgpkey_record_members.t
+    | PTR of Ptr_record_members.t
+    | TXT of Txt_record_members.t
+    | CAA of Caa_record_members.t
+    | CERT of Cert_record_members.t
+    | DNSKEY of Dnskey_record_members.t
+    | DS of Ds_record_members.t
+    | HTTPS of Https_record_members.t
+    | LOC of Loc_record_members.t
+    | NAPTR of Naptr_record_members.t
+    | SMIMEA of Smimea_record_members.t
+    | SRV of Srv_record_members.t
+    | SSHFP of Sshfp_record_members.t
+    | SVCB of Svcb_record_members.t
+    | TLSA of Tlsa_record_members.t
+    | URI of Uri_record_members.t
     | Other of Jsont.json
 
   type t = {
@@ -2395,87 +4006,88 @@ module Dns_record_batch_put = struct
          in
          let case_A =
            Jsont.Object.Case.map (Stdlib.Option.Some "A")
-             (object_codec A_record.jsont) ~dec:(fun x -> A x)
+             (object_codec A_record_members.jsont) ~dec:(fun x -> A x)
          in
          let case_AAAA =
            Jsont.Object.Case.map (Stdlib.Option.Some "AAAA")
-             (object_codec Aaaa_record.jsont) ~dec:(fun x -> AAAA x)
+             (object_codec Aaaa_record_members.jsont) ~dec:(fun x -> AAAA x)
          in
          let case_CNAME =
            Jsont.Object.Case.map (Stdlib.Option.Some "CNAME")
-             (object_codec Cname_record.jsont) ~dec:(fun x -> CNAME x)
+             (object_codec Cname_record_members.jsont) ~dec:(fun x -> CNAME x)
          in
          let case_MX =
            Jsont.Object.Case.map (Stdlib.Option.Some "MX")
-             (object_codec Mx_record.jsont) ~dec:(fun x -> MX x)
+             (object_codec Mx_record_members.jsont) ~dec:(fun x -> MX x)
          in
          let case_NS =
            Jsont.Object.Case.map (Stdlib.Option.Some "NS")
-             (object_codec Ns_record.jsont) ~dec:(fun x -> NS x)
+             (object_codec Ns_record_members.jsont) ~dec:(fun x -> NS x)
          in
          let case_OPENPGPKEY =
            Jsont.Object.Case.map (Stdlib.Option.Some "OPENPGPKEY")
-             (object_codec Openpgpkey_record.jsont) ~dec:(fun x -> OPENPGPKEY x)
+             (object_codec Openpgpkey_record_members.jsont) ~dec:(fun x ->
+               OPENPGPKEY x)
          in
          let case_PTR =
            Jsont.Object.Case.map (Stdlib.Option.Some "PTR")
-             (object_codec Ptr_record.jsont) ~dec:(fun x -> PTR x)
+             (object_codec Ptr_record_members.jsont) ~dec:(fun x -> PTR x)
          in
          let case_TXT =
            Jsont.Object.Case.map (Stdlib.Option.Some "TXT")
-             (object_codec Txt_record.jsont) ~dec:(fun x -> TXT x)
+             (object_codec Txt_record_members.jsont) ~dec:(fun x -> TXT x)
          in
          let case_CAA =
            Jsont.Object.Case.map (Stdlib.Option.Some "CAA")
-             (object_codec Caa_record.jsont) ~dec:(fun x -> CAA x)
+             (object_codec Caa_record_members.jsont) ~dec:(fun x -> CAA x)
          in
          let case_CERT =
            Jsont.Object.Case.map (Stdlib.Option.Some "CERT")
-             (object_codec Cert_record.jsont) ~dec:(fun x -> CERT x)
+             (object_codec Cert_record_members.jsont) ~dec:(fun x -> CERT x)
          in
          let case_DNSKEY =
            Jsont.Object.Case.map (Stdlib.Option.Some "DNSKEY")
-             (object_codec Dnskey_record.jsont) ~dec:(fun x -> DNSKEY x)
+             (object_codec Dnskey_record_members.jsont) ~dec:(fun x -> DNSKEY x)
          in
          let case_DS =
            Jsont.Object.Case.map (Stdlib.Option.Some "DS")
-             (object_codec Ds_record.jsont) ~dec:(fun x -> DS x)
+             (object_codec Ds_record_members.jsont) ~dec:(fun x -> DS x)
          in
          let case_HTTPS =
            Jsont.Object.Case.map (Stdlib.Option.Some "HTTPS")
-             (object_codec Https_record.jsont) ~dec:(fun x -> HTTPS x)
+             (object_codec Https_record_members.jsont) ~dec:(fun x -> HTTPS x)
          in
          let case_LOC =
            Jsont.Object.Case.map (Stdlib.Option.Some "LOC")
-             (object_codec Loc_record.jsont) ~dec:(fun x -> LOC x)
+             (object_codec Loc_record_members.jsont) ~dec:(fun x -> LOC x)
          in
          let case_NAPTR =
            Jsont.Object.Case.map (Stdlib.Option.Some "NAPTR")
-             (object_codec Naptr_record.jsont) ~dec:(fun x -> NAPTR x)
+             (object_codec Naptr_record_members.jsont) ~dec:(fun x -> NAPTR x)
          in
          let case_SMIMEA =
            Jsont.Object.Case.map (Stdlib.Option.Some "SMIMEA")
-             (object_codec Smimea_record.jsont) ~dec:(fun x -> SMIMEA x)
+             (object_codec Smimea_record_members.jsont) ~dec:(fun x -> SMIMEA x)
          in
          let case_SRV =
            Jsont.Object.Case.map (Stdlib.Option.Some "SRV")
-             (object_codec Srv_record.jsont) ~dec:(fun x -> SRV x)
+             (object_codec Srv_record_members.jsont) ~dec:(fun x -> SRV x)
          in
          let case_SSHFP =
            Jsont.Object.Case.map (Stdlib.Option.Some "SSHFP")
-             (object_codec Sshfp_record.jsont) ~dec:(fun x -> SSHFP x)
+             (object_codec Sshfp_record_members.jsont) ~dec:(fun x -> SSHFP x)
          in
          let case_SVCB =
            Jsont.Object.Case.map (Stdlib.Option.Some "SVCB")
-             (object_codec Svcb_record.jsont) ~dec:(fun x -> SVCB x)
+             (object_codec Svcb_record_members.jsont) ~dec:(fun x -> SVCB x)
          in
          let case_TLSA =
            Jsont.Object.Case.map (Stdlib.Option.Some "TLSA")
-             (object_codec Tlsa_record.jsont) ~dec:(fun x -> TLSA x)
+             (object_codec Tlsa_record_members.jsont) ~dec:(fun x -> TLSA x)
          in
          let case_URI =
            Jsont.Object.Case.map (Stdlib.Option.Some "URI")
-             (object_codec Uri_record.jsont) ~dec:(fun x -> URI x)
+             (object_codec Uri_record_members.jsont) ~dec:(fun x -> URI x)
          in
          let case_other =
            Jsont.Object.Case.map Stdlib.Option.None
@@ -2666,7 +4278,7 @@ end
 module Scan_result = Import_result
 
 module Dns_record_scan_batch_accept = struct
-  type case =
+  type t =
     | A of A_record.t
     | AAAA of Aaaa_record.t
     | CNAME of Cname_record.t
@@ -2690,228 +4302,277 @@ module Dns_record_scan_batch_accept = struct
     | URI of Uri_record.t
     | Other of Jsont.json
 
-  type t = {
-    comment : string option option;
-    name : string option;
-    proxied : bool option;
-    tags : string list option;
-    ttl : float option;
-    type_ : case;
-  }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "A";
-             "AAAA";
-             "CNAME";
-             "MX";
-             "NS";
-             "OPENPGPKEY";
-             "PTR";
-             "TXT";
-             "CAA";
-             "CERT";
-             "DNSKEY";
-             "DS";
-             "HTTPS";
-             "LOC";
-             "NAPTR";
-             "SMIMEA";
-             "SRV";
-             "SSHFP";
-             "SVCB";
-             "TLSA";
-             "URI";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_A =
-           Jsont.Object.Case.map (Stdlib.Option.Some "A")
-             (object_codec A_record.jsont) ~dec:(fun x -> A x)
-         in
-         let case_AAAA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "AAAA")
-             (object_codec Aaaa_record.jsont) ~dec:(fun x -> AAAA x)
-         in
-         let case_CNAME =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CNAME")
-             (object_codec Cname_record.jsont) ~dec:(fun x -> CNAME x)
-         in
-         let case_MX =
-           Jsont.Object.Case.map (Stdlib.Option.Some "MX")
-             (object_codec Mx_record.jsont) ~dec:(fun x -> MX x)
-         in
-         let case_NS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "NS")
-             (object_codec Ns_record.jsont) ~dec:(fun x -> NS x)
-         in
-         let case_OPENPGPKEY =
-           Jsont.Object.Case.map (Stdlib.Option.Some "OPENPGPKEY")
-             (object_codec Openpgpkey_record.jsont) ~dec:(fun x -> OPENPGPKEY x)
-         in
-         let case_PTR =
-           Jsont.Object.Case.map (Stdlib.Option.Some "PTR")
-             (object_codec Ptr_record.jsont) ~dec:(fun x -> PTR x)
-         in
-         let case_TXT =
-           Jsont.Object.Case.map (Stdlib.Option.Some "TXT")
-             (object_codec Txt_record.jsont) ~dec:(fun x -> TXT x)
-         in
-         let case_CAA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CAA")
-             (object_codec Caa_record.jsont) ~dec:(fun x -> CAA x)
-         in
-         let case_CERT =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CERT")
-             (object_codec Cert_record.jsont) ~dec:(fun x -> CERT x)
-         in
-         let case_DNSKEY =
-           Jsont.Object.Case.map (Stdlib.Option.Some "DNSKEY")
-             (object_codec Dnskey_record.jsont) ~dec:(fun x -> DNSKEY x)
-         in
-         let case_DS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "DS")
-             (object_codec Ds_record.jsont) ~dec:(fun x -> DS x)
-         in
-         let case_HTTPS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "HTTPS")
-             (object_codec Https_record.jsont) ~dec:(fun x -> HTTPS x)
-         in
-         let case_LOC =
-           Jsont.Object.Case.map (Stdlib.Option.Some "LOC")
-             (object_codec Loc_record.jsont) ~dec:(fun x -> LOC x)
-         in
-         let case_NAPTR =
-           Jsont.Object.Case.map (Stdlib.Option.Some "NAPTR")
-             (object_codec Naptr_record.jsont) ~dec:(fun x -> NAPTR x)
-         in
-         let case_SMIMEA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SMIMEA")
-             (object_codec Smimea_record.jsont) ~dec:(fun x -> SMIMEA x)
-         in
-         let case_SRV =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SRV")
-             (object_codec Srv_record.jsont) ~dec:(fun x -> SRV x)
-         in
-         let case_SSHFP =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SSHFP")
-             (object_codec Sshfp_record.jsont) ~dec:(fun x -> SSHFP x)
-         in
-         let case_SVCB =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SVCB")
-             (object_codec Svcb_record.jsont) ~dec:(fun x -> SVCB x)
-         in
-         let case_TLSA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "TLSA")
-             (object_codec Tlsa_record.jsont) ~dec:(fun x -> TLSA x)
-         in
-         let case_URI =
-           Jsont.Object.Case.map (Stdlib.Option.Some "URI")
-             (object_codec Uri_record.jsont) ~dec:(fun x -> URI x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Dns_record_scan_batch_accept"
-           (fun comment name proxied tags ttl type_ ->
-             { comment; name; proxied; tags; ttl; type_ })
-         |> Jsont.Object.mem "comment"
-              (Cloudflare_runtime.nullable Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.comment)
-         |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.name)
-         |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.proxied)
-         |> Jsont.Object.mem "tags"
-              (Jsont.option (Jsont.list Jsont.string))
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.tags)
-         |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.ttl)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | A x -> Jsont.Object.Case.value case_A x
-                | AAAA x -> Jsont.Object.Case.value case_AAAA x
-                | CNAME x -> Jsont.Object.Case.value case_CNAME x
-                | MX x -> Jsont.Object.Case.value case_MX x
-                | NS x -> Jsont.Object.Case.value case_NS x
-                | OPENPGPKEY x -> Jsont.Object.Case.value case_OPENPGPKEY x
-                | PTR x -> Jsont.Object.Case.value case_PTR x
-                | TXT x -> Jsont.Object.Case.value case_TXT x
-                | CAA x -> Jsont.Object.Case.value case_CAA x
-                | CERT x -> Jsont.Object.Case.value case_CERT x
-                | DNSKEY x -> Jsont.Object.Case.value case_DNSKEY x
-                | DS x -> Jsont.Object.Case.value case_DS x
-                | HTTPS x -> Jsont.Object.Case.value case_HTTPS x
-                | LOC x -> Jsont.Object.Case.value case_LOC x
-                | NAPTR x -> Jsont.Object.Case.value case_NAPTR x
-                | SMIMEA x -> Jsont.Object.Case.value case_SMIMEA x
-                | SRV x -> Jsont.Object.Case.value case_SRV x
-                | SSHFP x -> Jsont.Object.Case.value case_SSHFP x
-                | SVCB x -> Jsont.Object.Case.value case_SVCB x
-                | TLSA x -> Jsont.Object.Case.value case_TLSA x
-                | URI x -> Jsont.Object.Case.value case_URI x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_A;
-                  make case_AAAA;
-                  make case_CNAME;
-                  make case_MX;
-                  make case_NS;
-                  make case_OPENPGPKEY;
-                  make case_PTR;
-                  make case_TXT;
-                  make case_CAA;
-                  make case_CERT;
-                  make case_DNSKEY;
-                  make case_DS;
-                  make case_HTTPS;
-                  make case_LOC;
-                  make case_NAPTR;
-                  make case_SMIMEA;
-                  make case_SRV;
-                  make case_SSHFP;
-                  make case_SVCB;
-                  make case_TLSA;
-                  make case_URI;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Dns_record_scan_batch_accept"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "A" ->
+                 A (Cloudflare_runtime.Tagged.case A_record.jsont j)
+             | Stdlib.Option.Some "AAAA" ->
+                 AAAA (Cloudflare_runtime.Tagged.case Aaaa_record.jsont j)
+             | Stdlib.Option.Some "CNAME" ->
+                 CNAME (Cloudflare_runtime.Tagged.case Cname_record.jsont j)
+             | Stdlib.Option.Some "MX" ->
+                 MX (Cloudflare_runtime.Tagged.case Mx_record.jsont j)
+             | Stdlib.Option.Some "NS" ->
+                 NS (Cloudflare_runtime.Tagged.case Ns_record.jsont j)
+             | Stdlib.Option.Some "OPENPGPKEY" ->
+                 OPENPGPKEY
+                   (Cloudflare_runtime.Tagged.case Openpgpkey_record.jsont j)
+             | Stdlib.Option.Some "PTR" ->
+                 PTR (Cloudflare_runtime.Tagged.case Ptr_record.jsont j)
+             | Stdlib.Option.Some "TXT" ->
+                 TXT (Cloudflare_runtime.Tagged.case Txt_record.jsont j)
+             | Stdlib.Option.Some "CAA" ->
+                 CAA (Cloudflare_runtime.Tagged.case Caa_record.jsont j)
+             | Stdlib.Option.Some "CERT" ->
+                 CERT (Cloudflare_runtime.Tagged.case Cert_record.jsont j)
+             | Stdlib.Option.Some "DNSKEY" ->
+                 DNSKEY (Cloudflare_runtime.Tagged.case Dnskey_record.jsont j)
+             | Stdlib.Option.Some "DS" ->
+                 DS (Cloudflare_runtime.Tagged.case Ds_record.jsont j)
+             | Stdlib.Option.Some "HTTPS" ->
+                 HTTPS (Cloudflare_runtime.Tagged.case Https_record.jsont j)
+             | Stdlib.Option.Some "LOC" ->
+                 LOC (Cloudflare_runtime.Tagged.case Loc_record.jsont j)
+             | Stdlib.Option.Some "NAPTR" ->
+                 NAPTR (Cloudflare_runtime.Tagged.case Naptr_record.jsont j)
+             | Stdlib.Option.Some "SMIMEA" ->
+                 SMIMEA (Cloudflare_runtime.Tagged.case Smimea_record.jsont j)
+             | Stdlib.Option.Some "SRV" ->
+                 SRV (Cloudflare_runtime.Tagged.case Srv_record.jsont j)
+             | Stdlib.Option.Some "SSHFP" ->
+                 SSHFP (Cloudflare_runtime.Tagged.case Sshfp_record.jsont j)
+             | Stdlib.Option.Some "SVCB" ->
+                 SVCB (Cloudflare_runtime.Tagged.case Svcb_record.jsont j)
+             | Stdlib.Option.Some "TLSA" ->
+                 TLSA (Cloudflare_runtime.Tagged.case Tlsa_record.jsont j)
+             | Stdlib.Option.Some "URI" ->
+                 URI (Cloudflare_runtime.Tagged.case Uri_record.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | A x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "A"
+                   A_record.jsont x
+             | AAAA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "AAAA"
+                   Aaaa_record.jsont x
+             | CNAME x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CNAME"
+                   Cname_record.jsont x
+             | MX x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "MX"
+                   Mx_record.jsont x
+             | NS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "NS"
+                   Ns_record.jsont x
+             | OPENPGPKEY x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "OPENPGPKEY"
+                   Openpgpkey_record.jsont x
+             | PTR x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "PTR"
+                   Ptr_record.jsont x
+             | TXT x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "TXT"
+                   Txt_record.jsont x
+             | CAA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CAA"
+                   Caa_record.jsont x
+             | CERT x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CERT"
+                   Cert_record.jsont x
+             | DNSKEY x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "DNSKEY"
+                   Dnskey_record.jsont x
+             | DS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "DS"
+                   Ds_record.jsont x
+             | HTTPS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "HTTPS"
+                   Https_record.jsont x
+             | LOC x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "LOC"
+                   Loc_record.jsont x
+             | NAPTR x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "NAPTR"
+                   Naptr_record.jsont x
+             | SMIMEA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SMIMEA"
+                   Smimea_record.jsont x
+             | SRV x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SRV"
+                   Srv_record.jsont x
+             | SSHFP x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SSHFP"
+                   Sshfp_record.jsont x
+             | SVCB x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SVCB"
+                   Svcb_record.jsont x
+             | TLSA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "TLSA"
+                   Tlsa_record.jsont x
+             | URI x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "URI"
+                   Uri_record.jsont x
+             | Other j -> j)))
 
-  let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
-    {
-      comment = Stdlib.Option.map Stdlib.Option.some comment;
-      name;
-      proxied;
-      tags;
-      ttl;
-      type_;
+  module Shared__ = struct
+    type t = {
+      comment : string option option;
+      name : string option;
+      proxied : bool option;
+      tags : string list option;
+      ttl : float option;
     }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Dns_record_scan_batch_accept"
+             (fun comment name proxied tags ttl ->
+               { comment; name; proxied; tags; ttl })
+          |> Jsont.Object.mem "comment"
+               (Cloudflare_runtime.nullable Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.comment)
+          |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.name)
+          |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.proxied)
+          |> Jsont.Object.mem "tags"
+               (Jsont.option (Jsont.list Jsont.string))
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.tags)
+          |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.ttl)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let comment = function
+    | A x -> x.comment
+    | AAAA x -> x.comment
+    | CNAME x -> x.comment
+    | MX x -> x.comment
+    | NS x -> x.comment
+    | OPENPGPKEY x -> x.comment
+    | PTR x -> x.comment
+    | TXT x -> x.comment
+    | CAA x -> x.comment
+    | CERT x -> x.comment
+    | DNSKEY x -> x.comment
+    | DS x -> x.comment
+    | HTTPS x -> x.comment
+    | LOC x -> x.comment
+    | NAPTR x -> x.comment
+    | SMIMEA x -> x.comment
+    | SRV x -> x.comment
+    | SSHFP x -> x.comment
+    | SVCB x -> x.comment
+    | TLSA x -> x.comment
+    | URI x -> x.comment
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).comment
+
+  let name = function
+    | A x -> x.name
+    | AAAA x -> x.name
+    | CNAME x -> x.name
+    | MX x -> x.name
+    | NS x -> x.name
+    | OPENPGPKEY x -> x.name
+    | PTR x -> x.name
+    | TXT x -> x.name
+    | CAA x -> x.name
+    | CERT x -> x.name
+    | DNSKEY x -> x.name
+    | DS x -> x.name
+    | HTTPS x -> x.name
+    | LOC x -> x.name
+    | NAPTR x -> x.name
+    | SMIMEA x -> x.name
+    | SRV x -> x.name
+    | SSHFP x -> x.name
+    | SVCB x -> x.name
+    | TLSA x -> x.name
+    | URI x -> x.name
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).name
+
+  let proxied = function
+    | A x -> x.proxied
+    | AAAA x -> x.proxied
+    | CNAME x -> x.proxied
+    | MX x -> x.proxied
+    | NS x -> x.proxied
+    | OPENPGPKEY x -> x.proxied
+    | PTR x -> x.proxied
+    | TXT x -> x.proxied
+    | CAA x -> x.proxied
+    | CERT x -> x.proxied
+    | DNSKEY x -> x.proxied
+    | DS x -> x.proxied
+    | HTTPS x -> x.proxied
+    | LOC x -> x.proxied
+    | NAPTR x -> x.proxied
+    | SMIMEA x -> x.proxied
+    | SRV x -> x.proxied
+    | SSHFP x -> x.proxied
+    | SVCB x -> x.proxied
+    | TLSA x -> x.proxied
+    | URI x -> x.proxied
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).proxied
+
+  let tags = function
+    | A x -> x.tags
+    | AAAA x -> x.tags
+    | CNAME x -> x.tags
+    | MX x -> x.tags
+    | NS x -> x.tags
+    | OPENPGPKEY x -> x.tags
+    | PTR x -> x.tags
+    | TXT x -> x.tags
+    | CAA x -> x.tags
+    | CERT x -> x.tags
+    | DNSKEY x -> x.tags
+    | DS x -> x.tags
+    | HTTPS x -> x.tags
+    | LOC x -> x.tags
+    | NAPTR x -> x.tags
+    | SMIMEA x -> x.tags
+    | SRV x -> x.tags
+    | SSHFP x -> x.tags
+    | SVCB x -> x.tags
+    | TLSA x -> x.tags
+    | URI x -> x.tags
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).tags
+
+  let ttl = function
+    | A x -> x.ttl
+    | AAAA x -> x.ttl
+    | CNAME x -> x.ttl
+    | MX x -> x.ttl
+    | NS x -> x.ttl
+    | OPENPGPKEY x -> x.ttl
+    | PTR x -> x.ttl
+    | TXT x -> x.ttl
+    | CAA x -> x.ttl
+    | CERT x -> x.ttl
+    | DNSKEY x -> x.ttl
+    | DS x -> x.ttl
+    | HTTPS x -> x.ttl
+    | LOC x -> x.ttl
+    | NAPTR x -> x.ttl
+    | SMIMEA x -> x.ttl
+    | SRV x -> x.ttl
+    | SSHFP x -> x.ttl
+    | SVCB x -> x.ttl
+    | TLSA x -> x.ttl
+    | URI x -> x.ttl
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).ttl
 end
 
 module Dns_record_scan_batch_reject = struct
@@ -2979,7 +4640,7 @@ module Dns_response_review_scan_object = struct
 end
 
 module Dns_record_patch = struct
-  type case =
+  type t =
     | A of A_record.t
     | AAAA of Aaaa_record.t
     | CNAME of Cname_record.t
@@ -3003,228 +4664,276 @@ module Dns_record_patch = struct
     | URI of Uri_record.t
     | Other of Jsont.json
 
-  type t = {
-    comment : string option option;
-    name : string option;
-    proxied : bool option;
-    tags : string list option;
-    ttl : float option;
-    type_ : case;
-  }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "A";
-             "AAAA";
-             "CNAME";
-             "MX";
-             "NS";
-             "OPENPGPKEY";
-             "PTR";
-             "TXT";
-             "CAA";
-             "CERT";
-             "DNSKEY";
-             "DS";
-             "HTTPS";
-             "LOC";
-             "NAPTR";
-             "SMIMEA";
-             "SRV";
-             "SSHFP";
-             "SVCB";
-             "TLSA";
-             "URI";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_A =
-           Jsont.Object.Case.map (Stdlib.Option.Some "A")
-             (object_codec A_record.jsont) ~dec:(fun x -> A x)
-         in
-         let case_AAAA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "AAAA")
-             (object_codec Aaaa_record.jsont) ~dec:(fun x -> AAAA x)
-         in
-         let case_CNAME =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CNAME")
-             (object_codec Cname_record.jsont) ~dec:(fun x -> CNAME x)
-         in
-         let case_MX =
-           Jsont.Object.Case.map (Stdlib.Option.Some "MX")
-             (object_codec Mx_record.jsont) ~dec:(fun x -> MX x)
-         in
-         let case_NS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "NS")
-             (object_codec Ns_record.jsont) ~dec:(fun x -> NS x)
-         in
-         let case_OPENPGPKEY =
-           Jsont.Object.Case.map (Stdlib.Option.Some "OPENPGPKEY")
-             (object_codec Openpgpkey_record.jsont) ~dec:(fun x -> OPENPGPKEY x)
-         in
-         let case_PTR =
-           Jsont.Object.Case.map (Stdlib.Option.Some "PTR")
-             (object_codec Ptr_record.jsont) ~dec:(fun x -> PTR x)
-         in
-         let case_TXT =
-           Jsont.Object.Case.map (Stdlib.Option.Some "TXT")
-             (object_codec Txt_record.jsont) ~dec:(fun x -> TXT x)
-         in
-         let case_CAA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CAA")
-             (object_codec Caa_record.jsont) ~dec:(fun x -> CAA x)
-         in
-         let case_CERT =
-           Jsont.Object.Case.map (Stdlib.Option.Some "CERT")
-             (object_codec Cert_record.jsont) ~dec:(fun x -> CERT x)
-         in
-         let case_DNSKEY =
-           Jsont.Object.Case.map (Stdlib.Option.Some "DNSKEY")
-             (object_codec Dnskey_record.jsont) ~dec:(fun x -> DNSKEY x)
-         in
-         let case_DS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "DS")
-             (object_codec Ds_record.jsont) ~dec:(fun x -> DS x)
-         in
-         let case_HTTPS =
-           Jsont.Object.Case.map (Stdlib.Option.Some "HTTPS")
-             (object_codec Https_record.jsont) ~dec:(fun x -> HTTPS x)
-         in
-         let case_LOC =
-           Jsont.Object.Case.map (Stdlib.Option.Some "LOC")
-             (object_codec Loc_record.jsont) ~dec:(fun x -> LOC x)
-         in
-         let case_NAPTR =
-           Jsont.Object.Case.map (Stdlib.Option.Some "NAPTR")
-             (object_codec Naptr_record.jsont) ~dec:(fun x -> NAPTR x)
-         in
-         let case_SMIMEA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SMIMEA")
-             (object_codec Smimea_record.jsont) ~dec:(fun x -> SMIMEA x)
-         in
-         let case_SRV =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SRV")
-             (object_codec Srv_record.jsont) ~dec:(fun x -> SRV x)
-         in
-         let case_SSHFP =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SSHFP")
-             (object_codec Sshfp_record.jsont) ~dec:(fun x -> SSHFP x)
-         in
-         let case_SVCB =
-           Jsont.Object.Case.map (Stdlib.Option.Some "SVCB")
-             (object_codec Svcb_record.jsont) ~dec:(fun x -> SVCB x)
-         in
-         let case_TLSA =
-           Jsont.Object.Case.map (Stdlib.Option.Some "TLSA")
-             (object_codec Tlsa_record.jsont) ~dec:(fun x -> TLSA x)
-         in
-         let case_URI =
-           Jsont.Object.Case.map (Stdlib.Option.Some "URI")
-             (object_codec Uri_record.jsont) ~dec:(fun x -> URI x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Dns_record_patch"
-           (fun comment name proxied tags ttl type_ ->
-             { comment; name; proxied; tags; ttl; type_ })
-         |> Jsont.Object.mem "comment"
-              (Cloudflare_runtime.nullable Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.comment)
-         |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.name)
-         |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.proxied)
-         |> Jsont.Object.mem "tags"
-              (Jsont.option (Jsont.list Jsont.string))
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.tags)
-         |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.ttl)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | A x -> Jsont.Object.Case.value case_A x
-                | AAAA x -> Jsont.Object.Case.value case_AAAA x
-                | CNAME x -> Jsont.Object.Case.value case_CNAME x
-                | MX x -> Jsont.Object.Case.value case_MX x
-                | NS x -> Jsont.Object.Case.value case_NS x
-                | OPENPGPKEY x -> Jsont.Object.Case.value case_OPENPGPKEY x
-                | PTR x -> Jsont.Object.Case.value case_PTR x
-                | TXT x -> Jsont.Object.Case.value case_TXT x
-                | CAA x -> Jsont.Object.Case.value case_CAA x
-                | CERT x -> Jsont.Object.Case.value case_CERT x
-                | DNSKEY x -> Jsont.Object.Case.value case_DNSKEY x
-                | DS x -> Jsont.Object.Case.value case_DS x
-                | HTTPS x -> Jsont.Object.Case.value case_HTTPS x
-                | LOC x -> Jsont.Object.Case.value case_LOC x
-                | NAPTR x -> Jsont.Object.Case.value case_NAPTR x
-                | SMIMEA x -> Jsont.Object.Case.value case_SMIMEA x
-                | SRV x -> Jsont.Object.Case.value case_SRV x
-                | SSHFP x -> Jsont.Object.Case.value case_SSHFP x
-                | SVCB x -> Jsont.Object.Case.value case_SVCB x
-                | TLSA x -> Jsont.Object.Case.value case_TLSA x
-                | URI x -> Jsont.Object.Case.value case_URI x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_A;
-                  make case_AAAA;
-                  make case_CNAME;
-                  make case_MX;
-                  make case_NS;
-                  make case_OPENPGPKEY;
-                  make case_PTR;
-                  make case_TXT;
-                  make case_CAA;
-                  make case_CERT;
-                  make case_DNSKEY;
-                  make case_DS;
-                  make case_HTTPS;
-                  make case_LOC;
-                  make case_NAPTR;
-                  make case_SMIMEA;
-                  make case_SRV;
-                  make case_SSHFP;
-                  make case_SVCB;
-                  make case_TLSA;
-                  make case_URI;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Dns_record_patch" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "A" ->
+                 A (Cloudflare_runtime.Tagged.case A_record.jsont j)
+             | Stdlib.Option.Some "AAAA" ->
+                 AAAA (Cloudflare_runtime.Tagged.case Aaaa_record.jsont j)
+             | Stdlib.Option.Some "CNAME" ->
+                 CNAME (Cloudflare_runtime.Tagged.case Cname_record.jsont j)
+             | Stdlib.Option.Some "MX" ->
+                 MX (Cloudflare_runtime.Tagged.case Mx_record.jsont j)
+             | Stdlib.Option.Some "NS" ->
+                 NS (Cloudflare_runtime.Tagged.case Ns_record.jsont j)
+             | Stdlib.Option.Some "OPENPGPKEY" ->
+                 OPENPGPKEY
+                   (Cloudflare_runtime.Tagged.case Openpgpkey_record.jsont j)
+             | Stdlib.Option.Some "PTR" ->
+                 PTR (Cloudflare_runtime.Tagged.case Ptr_record.jsont j)
+             | Stdlib.Option.Some "TXT" ->
+                 TXT (Cloudflare_runtime.Tagged.case Txt_record.jsont j)
+             | Stdlib.Option.Some "CAA" ->
+                 CAA (Cloudflare_runtime.Tagged.case Caa_record.jsont j)
+             | Stdlib.Option.Some "CERT" ->
+                 CERT (Cloudflare_runtime.Tagged.case Cert_record.jsont j)
+             | Stdlib.Option.Some "DNSKEY" ->
+                 DNSKEY (Cloudflare_runtime.Tagged.case Dnskey_record.jsont j)
+             | Stdlib.Option.Some "DS" ->
+                 DS (Cloudflare_runtime.Tagged.case Ds_record.jsont j)
+             | Stdlib.Option.Some "HTTPS" ->
+                 HTTPS (Cloudflare_runtime.Tagged.case Https_record.jsont j)
+             | Stdlib.Option.Some "LOC" ->
+                 LOC (Cloudflare_runtime.Tagged.case Loc_record.jsont j)
+             | Stdlib.Option.Some "NAPTR" ->
+                 NAPTR (Cloudflare_runtime.Tagged.case Naptr_record.jsont j)
+             | Stdlib.Option.Some "SMIMEA" ->
+                 SMIMEA (Cloudflare_runtime.Tagged.case Smimea_record.jsont j)
+             | Stdlib.Option.Some "SRV" ->
+                 SRV (Cloudflare_runtime.Tagged.case Srv_record.jsont j)
+             | Stdlib.Option.Some "SSHFP" ->
+                 SSHFP (Cloudflare_runtime.Tagged.case Sshfp_record.jsont j)
+             | Stdlib.Option.Some "SVCB" ->
+                 SVCB (Cloudflare_runtime.Tagged.case Svcb_record.jsont j)
+             | Stdlib.Option.Some "TLSA" ->
+                 TLSA (Cloudflare_runtime.Tagged.case Tlsa_record.jsont j)
+             | Stdlib.Option.Some "URI" ->
+                 URI (Cloudflare_runtime.Tagged.case Uri_record.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | A x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "A"
+                   A_record.jsont x
+             | AAAA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "AAAA"
+                   Aaaa_record.jsont x
+             | CNAME x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CNAME"
+                   Cname_record.jsont x
+             | MX x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "MX"
+                   Mx_record.jsont x
+             | NS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "NS"
+                   Ns_record.jsont x
+             | OPENPGPKEY x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "OPENPGPKEY"
+                   Openpgpkey_record.jsont x
+             | PTR x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "PTR"
+                   Ptr_record.jsont x
+             | TXT x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "TXT"
+                   Txt_record.jsont x
+             | CAA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CAA"
+                   Caa_record.jsont x
+             | CERT x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "CERT"
+                   Cert_record.jsont x
+             | DNSKEY x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "DNSKEY"
+                   Dnskey_record.jsont x
+             | DS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "DS"
+                   Ds_record.jsont x
+             | HTTPS x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "HTTPS"
+                   Https_record.jsont x
+             | LOC x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "LOC"
+                   Loc_record.jsont x
+             | NAPTR x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "NAPTR"
+                   Naptr_record.jsont x
+             | SMIMEA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SMIMEA"
+                   Smimea_record.jsont x
+             | SRV x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SRV"
+                   Srv_record.jsont x
+             | SSHFP x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SSHFP"
+                   Sshfp_record.jsont x
+             | SVCB x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "SVCB"
+                   Svcb_record.jsont x
+             | TLSA x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "TLSA"
+                   Tlsa_record.jsont x
+             | URI x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "URI"
+                   Uri_record.jsont x
+             | Other j -> j)))
 
-  let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
-    {
-      comment = Stdlib.Option.map Stdlib.Option.some comment;
-      name;
-      proxied;
-      tags;
-      ttl;
-      type_;
+  module Shared__ = struct
+    type t = {
+      comment : string option option;
+      name : string option;
+      proxied : bool option;
+      tags : string list option;
+      ttl : float option;
     }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Dns_record_patch"
+             (fun comment name proxied tags ttl ->
+               { comment; name; proxied; tags; ttl })
+          |> Jsont.Object.mem "comment"
+               (Cloudflare_runtime.nullable Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.comment)
+          |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.name)
+          |> Jsont.Object.mem "proxied" (Jsont.option Jsont.bool)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.proxied)
+          |> Jsont.Object.mem "tags"
+               (Jsont.option (Jsont.list Jsont.string))
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.tags)
+          |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.ttl)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let comment = function
+    | A x -> x.comment
+    | AAAA x -> x.comment
+    | CNAME x -> x.comment
+    | MX x -> x.comment
+    | NS x -> x.comment
+    | OPENPGPKEY x -> x.comment
+    | PTR x -> x.comment
+    | TXT x -> x.comment
+    | CAA x -> x.comment
+    | CERT x -> x.comment
+    | DNSKEY x -> x.comment
+    | DS x -> x.comment
+    | HTTPS x -> x.comment
+    | LOC x -> x.comment
+    | NAPTR x -> x.comment
+    | SMIMEA x -> x.comment
+    | SRV x -> x.comment
+    | SSHFP x -> x.comment
+    | SVCB x -> x.comment
+    | TLSA x -> x.comment
+    | URI x -> x.comment
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).comment
+
+  let name = function
+    | A x -> x.name
+    | AAAA x -> x.name
+    | CNAME x -> x.name
+    | MX x -> x.name
+    | NS x -> x.name
+    | OPENPGPKEY x -> x.name
+    | PTR x -> x.name
+    | TXT x -> x.name
+    | CAA x -> x.name
+    | CERT x -> x.name
+    | DNSKEY x -> x.name
+    | DS x -> x.name
+    | HTTPS x -> x.name
+    | LOC x -> x.name
+    | NAPTR x -> x.name
+    | SMIMEA x -> x.name
+    | SRV x -> x.name
+    | SSHFP x -> x.name
+    | SVCB x -> x.name
+    | TLSA x -> x.name
+    | URI x -> x.name
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).name
+
+  let proxied = function
+    | A x -> x.proxied
+    | AAAA x -> x.proxied
+    | CNAME x -> x.proxied
+    | MX x -> x.proxied
+    | NS x -> x.proxied
+    | OPENPGPKEY x -> x.proxied
+    | PTR x -> x.proxied
+    | TXT x -> x.proxied
+    | CAA x -> x.proxied
+    | CERT x -> x.proxied
+    | DNSKEY x -> x.proxied
+    | DS x -> x.proxied
+    | HTTPS x -> x.proxied
+    | LOC x -> x.proxied
+    | NAPTR x -> x.proxied
+    | SMIMEA x -> x.proxied
+    | SRV x -> x.proxied
+    | SSHFP x -> x.proxied
+    | SVCB x -> x.proxied
+    | TLSA x -> x.proxied
+    | URI x -> x.proxied
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).proxied
+
+  let tags = function
+    | A x -> x.tags
+    | AAAA x -> x.tags
+    | CNAME x -> x.tags
+    | MX x -> x.tags
+    | NS x -> x.tags
+    | OPENPGPKEY x -> x.tags
+    | PTR x -> x.tags
+    | TXT x -> x.tags
+    | CAA x -> x.tags
+    | CERT x -> x.tags
+    | DNSKEY x -> x.tags
+    | DS x -> x.tags
+    | HTTPS x -> x.tags
+    | LOC x -> x.tags
+    | NAPTR x -> x.tags
+    | SMIMEA x -> x.tags
+    | SRV x -> x.tags
+    | SSHFP x -> x.tags
+    | SVCB x -> x.tags
+    | TLSA x -> x.tags
+    | URI x -> x.tags
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).tags
+
+  let ttl = function
+    | A x -> x.ttl
+    | AAAA x -> x.ttl
+    | CNAME x -> x.ttl
+    | MX x -> x.ttl
+    | NS x -> x.ttl
+    | OPENPGPKEY x -> x.ttl
+    | PTR x -> x.ttl
+    | TXT x -> x.ttl
+    | CAA x -> x.ttl
+    | CERT x -> x.ttl
+    | DNSKEY x -> x.ttl
+    | DS x -> x.ttl
+    | HTTPS x -> x.ttl
+    | LOC x -> x.ttl
+    | NAPTR x -> x.ttl
+    | SMIMEA x -> x.ttl
+    | SRV x -> x.ttl
+    | SSHFP x -> x.ttl
+    | SVCB x -> x.ttl
+    | TLSA x -> x.ttl
+    | URI x -> x.ttl
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).ttl
 end
 
 module Delete_response_result = struct

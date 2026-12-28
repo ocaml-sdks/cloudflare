@@ -21,9 +21,9 @@ module Automatic_https_rewrites_value : sig
   (** JSON codec. *)
 end
 
-(** Automatic HTTPS Rewrites *)
 module Automatic_https_rewrites : sig
   type t = {
+    id : string option;  (** Turn on or off Automatic HTTPS Rewrites. *)
     value : Automatic_https_rewrites_value.t option;
         (** The status of Automatic HTTPS Rewrites.
 
@@ -33,13 +33,14 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Automatic_https_rewrites_value.t -> unit -> t
+  val make : ?id:string -> ?value:Automatic_https_rewrites_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Browser Cache TTL *)
 module Browser_cache_ttl : sig
   type t = {
+    id : string option;
+        (** Control how long resources cached by client browsers remain valid. *)
     value : int option;
         (** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers".
 
@@ -49,7 +50,7 @@ Example: [3600]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:int -> unit -> t
+  val make : ?id:string -> ?value:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -70,9 +71,10 @@ module Browser_check_value : sig
   (** JSON codec. *)
 end
 
-(** Browser Integrity Check *)
 module Browser_check : sig
   type t = {
+    id : string option;
+        (** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. *)
     value : Browser_check_value.t option;
         (** The status of Browser Integrity Check.
 
@@ -82,13 +84,14 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Browser_check_value.t -> unit -> t
+  val make : ?id:string -> ?value:Browser_check_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Bypass Cache on Cookie *)
 module Bypass_cache_on_cookie : sig
   type t = {
+    id : string option;
+        (** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. *)
     value : string option;
         (** The regular expression to use for matching cookie names in the request. Refer to {{:https://developers.cloudflare.com/rules/page-rules/reference/additional-reference/#bypass-cache-on-cookie-setting} Bypass Cache on Cookie setting} to learn about limited regular expression support.
 
@@ -98,7 +101,7 @@ Example: [bypass=.*|PHPSESSID=.*]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?id:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -119,9 +122,10 @@ module Cache_by_device_type_value : sig
   (** JSON codec. *)
 end
 
-(** Cache By Device Type *)
 module Cache_by_device_type : sig
   type t = {
+    id : string option;
+        (** Separate cached content based on the visitor's device type. *)
     value : Cache_by_device_type_value.t option;
         (** The status of Cache By Device Type.
 
@@ -131,7 +135,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Cache_by_device_type_value.t -> unit -> t
+  val make : ?id:string -> ?value:Cache_by_device_type_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -152,9 +156,10 @@ module Cache_deception_armor_value : sig
   (** JSON codec. *)
 end
 
-(** Cache Deception Armor *)
 module Cache_deception_armor : sig
   type t = {
+    id : string option;
+        (** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned [Content-Type]. *)
     value : Cache_deception_armor_value.t option;
         (** The status of Cache Deception Armor.
 
@@ -164,7 +169,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Cache_deception_armor_value.t -> unit -> t
+  val make : ?id:string -> ?value:Cache_deception_armor_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -318,14 +323,17 @@ module Cache_key_fields_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Custom Cache Key *)
 module Cache_key_fields : sig
-  type t = { value : Cache_key_fields_value.t option }
+  type t = {
+    id : string option;
+        (** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. *)
+    value : Cache_key_fields_value.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Cache_key_fields_value.t -> unit -> t
+  val make : ?id:string -> ?value:Cache_key_fields_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -354,9 +362,10 @@ module Cache_level_value : sig
   (** JSON codec. *)
 end
 
-(** Cache Level *)
 module Cache_level : sig
   type t = {
+    id : string option;
+        (** Apply custom caching based on the option selected. *)
     value : Cache_level_value.t option;
         (** {ul
 {- [bypass]: Cloudflare does not cache.}
@@ -371,13 +380,14 @@ Example: [bypass]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Cache_level_value.t -> unit -> t
+  val make : ?id:string -> ?value:Cache_level_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Cache on Cookie *)
 module Cache_on_cookie : sig
   type t = {
+    id : string option;
+        (** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. *)
     value : string option;
         (** The regular expression to use for matching cookie names in the request.
 
@@ -387,7 +397,7 @@ Example: [bypass=.*|PHPSESSID=.*]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?id:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -421,9 +431,10 @@ module Cache_ttl_by_status_value_value : sig
   (** JSON codec. *)
 end
 
-(** Cache TTL by Status Code *)
 module Cache_ttl_by_status : sig
   type t = {
+    id : string option;
+        (** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using [max-age]/[s-maxage]) increases requests to origin web servers and decreases performance. *)
     value :
       Cache_ttl_by_status_value_value.t Cloudflare_runtime.String_map.t option;
         (** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax
@@ -440,20 +451,24 @@ Example: [{"200-299":86400,"300-499":"no-cache","500-599":"no-store"}]. *)
   (** JSON codec. *)
 
   val make :
+    ?id:string ->
     ?value:Cache_ttl_by_status_value_value.t Cloudflare_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Edge Cache TTL *)
 module Edge_cache_ttl : sig
-  type t = { value : int option }
+  type t = {
+    id : string option;
+        (** Specify how long to cache a resource in the Cloudflare global network. {e Edge Cache TTL} is not visible in response headers. *)
+    value : int option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:int -> unit -> t
+  val make : ?id:string -> ?value:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -474,9 +489,9 @@ module Email_obfuscation_value : sig
   (** JSON codec. *)
 end
 
-(** Email Obfuscation *)
 module Email_obfuscation : sig
   type t = {
+    id : string option;  (** Turn on or off {b Email Obfuscation}. *)
     value : Email_obfuscation_value.t option;
         (** The status of Email Obfuscation.
 
@@ -486,7 +501,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Email_obfuscation_value.t -> unit -> t
+  val make : ?id:string -> ?value:Email_obfuscation_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -507,9 +522,10 @@ module Explicit_cache_control_value : sig
   (** JSON codec. *)
 end
 
-(** Origin Cache Control *)
 module Explicit_cache_control : sig
   type t = {
+    id : string option;
+        (** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. *)
     value : Explicit_cache_control_value.t option;
         (** The status of Origin Cache Control.
 
@@ -519,7 +535,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Explicit_cache_control_value.t -> unit -> t
+  val make : ?id:string -> ?value:Explicit_cache_control_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -543,20 +559,25 @@ Example: [http://www.example.com/somewhere/$1/astring/$2/anotherstring/$3]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Forwarding URL *)
 module Forwarding_url : sig
-  type t = { value : Forwarding_url_value.t option }
+  type t = {
+    id : string option;
+        (** Redirects one URL to another using an [HTTP 301/302] redirect. Refer to {{:https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/} Wildcard matching and referencing}.
+
+Example: [forwarding_url]. *)
+    value : Forwarding_url_value.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Forwarding_url_value.t -> unit -> t
+  val make : ?id:string -> ?value:Forwarding_url_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Host Header Override *)
 module Host_header_override : sig
   type t = {
+    id : string option;  (** Apply a specific host header. *)
     value : string option;
         (** The hostname to use in the [Host] header
 
@@ -566,7 +587,7 @@ Example: [example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?id:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -587,9 +608,12 @@ module Ip_geolocation_value : sig
   (** JSON codec. *)
 end
 
-(** IP Geolocation Header *)
 module Ip_geolocation : sig
   type t = {
+    id : string option;
+        (** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor.
+
+Example: [ip_geolocation]. *)
     value : Ip_geolocation_value.t option;
         (** The status of adding the IP Geolocation Header.
 
@@ -599,7 +623,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Ip_geolocation_value.t -> unit -> t
+  val make : ?id:string -> ?value:Ip_geolocation_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -620,9 +644,12 @@ module Mirage_value : sig
   (** JSON codec. *)
 end
 
-(** Mirage *)
 module Mirage : sig
   type t = {
+    id : string option;
+        (** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1.
+
+Example: [mirage]. *)
     value : Mirage_value.t option;  (** The status of Mirage.
 
 Example: [on]. *)
@@ -631,7 +658,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Mirage_value.t -> unit -> t
+  val make : ?id:string -> ?value:Mirage_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -652,9 +679,12 @@ module Opportunistic_encryption_value : sig
   (** JSON codec. *)
 end
 
-(** Opportunistic Encryption *)
 module Opportunistic_encryption : sig
   type t = {
+    id : string option;
+        (** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests.
+
+Example: [opportunistic_encryption]. *)
     value : Opportunistic_encryption_value.t option;
         (** The status of Opportunistic Encryption.
 
@@ -664,7 +694,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Opportunistic_encryption_value.t -> unit -> t
+  val make : ?id:string -> ?value:Opportunistic_encryption_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -685,9 +715,12 @@ module Origin_error_page_pass_thru_value : sig
   (** JSON codec. *)
 end
 
-(** Origin Error Page Passthru *)
 module Origin_error_page_pass_thru : sig
   type t = {
+    id : string option;
+        (** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin.
+
+Example: [origin_error_page_pass_thru]. *)
     value : Origin_error_page_pass_thru_value.t option;
         (** The status of Origin Error Page Passthru.
 
@@ -697,7 +730,8 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Origin_error_page_pass_thru_value.t -> unit -> t
+  val make :
+    ?id:string -> ?value:Origin_error_page_pass_thru_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -719,9 +753,12 @@ module Polish_value : sig
   (** JSON codec. *)
 end
 
-(** Polish *)
 module Polish : sig
   type t = {
+    id : string option;
+        (** Apply options from the Polish feature of the Cloudflare Speed app.
+
+Example: [polish]. *)
     value : Polish_value.t option;
         (** The level of Polish you want applied to your origin.
 
@@ -731,13 +768,16 @@ Example: [lossless]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Polish_value.t -> unit -> t
+  val make : ?id:string -> ?value:Polish_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Resolve Override *)
 module Resolve_override : sig
   type t = {
+    id : string option;
+        (** Change the origin address to the value specified in this setting.
+
+Example: [resolve_override]. *)
     value : string option;
         (** The origin address you want to override with.
 
@@ -747,7 +787,7 @@ Example: [example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:string -> unit -> t
+  val make : ?id:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -768,9 +808,10 @@ module Respect_strong_etag_value : sig
   (** JSON codec. *)
 end
 
-(** Respect Strong ETags *)
 module Respect_strong_etag : sig
   type t = {
+    id : string option;
+        (** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. *)
     value : Respect_strong_etag_value.t option;
         (** The status of Respect Strong ETags
 
@@ -780,7 +821,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Respect_strong_etag_value.t -> unit -> t
+  val make : ?id:string -> ?value:Respect_strong_etag_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -801,9 +842,10 @@ module Response_buffering_value : sig
   (** JSON codec. *)
 end
 
-(** Response Buffering *)
 module Response_buffering : sig
   type t = {
+    id : string option;
+        (** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. *)
     value : Response_buffering_value.t option;
         (** The status of Response Buffering
 
@@ -813,7 +855,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Response_buffering_value.t -> unit -> t
+  val make : ?id:string -> ?value:Response_buffering_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -834,9 +876,10 @@ module Rocket_loader_value : sig
   (** JSON codec. *)
 end
 
-(** Rocket Loader *)
 module Rocket_loader : sig
   type t = {
+    id : string option;
+        (** Turn on or off Rocket Loader in the Cloudflare Speed app. *)
     value : Rocket_loader_value.t option;
         (** The status of Rocket Loader
 
@@ -846,7 +889,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Rocket_loader_value.t -> unit -> t
+  val make : ?id:string -> ?value:Rocket_loader_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -871,16 +914,17 @@ module Security_level_value : sig
   (** JSON codec. *)
 end
 
-(** Security Level *)
 module Security_level : sig
   type t = {
+    id : string option;
+        (** Control options for the {b Security Level} feature from the {b Security} app. *)
     value : Security_level_value.t option;  (** Example: [under_attack]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Security_level_value.t -> unit -> t
+  val make : ?id:string -> ?value:Security_level_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -901,9 +945,12 @@ module Sort_query_string_for_cache_value : sig
   (** JSON codec. *)
 end
 
-(** Query String Sort *)
 module Sort_query_string_for_cache : sig
   type t = {
+    id : string option;
+        (** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves.
+
+Example: [sort_query_string_for_cache]. *)
     value : Sort_query_string_for_cache_value.t option;
         (** The status of Query String Sort
 
@@ -913,7 +960,8 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Sort_query_string_for_cache_value.t -> unit -> t
+  val make :
+    ?id:string -> ?value:Sort_query_string_for_cache_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -937,9 +985,10 @@ module Ssl_value : sig
   (** JSON codec. *)
 end
 
-(** SSL *)
 module Ssl : sig
   type t = {
+    id : string option;
+        (** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. *)
     value : Ssl_value.t option;
         (** The encryption mode that Cloudflare uses to connect to your origin server.
 
@@ -949,7 +998,7 @@ Example: [full]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Ssl_value.t -> unit -> t
+  val make : ?id:string -> ?value:Ssl_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -970,9 +1019,12 @@ module True_client_ip_header_value : sig
   (** JSON codec. *)
 end
 
-(** True Client IP Header *)
 module True_client_ip_header : sig
   type t = {
+    id : string option;
+        (** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app.
+
+Example: [true_client_ip_header]. *)
     value : True_client_ip_header_value.t option;
         (** The status of True Client IP Header.
 
@@ -982,7 +1034,7 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:True_client_ip_header_value.t -> unit -> t
+  val make : ?id:string -> ?value:True_client_ip_header_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1003,9 +1055,12 @@ module Waf_value : sig
   (** JSON codec. *)
 end
 
-(** WAF *)
 module Waf : sig
   type t = {
+    id : string option;
+        (** Turn on or off {{:https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/} WAF managed rules (previous version, deprecated)}. You cannot enable or disable individual WAF managed rules via Page Rules.
+
+Example: [waf]. *)
     value : Waf_value.t option;
         (** The status of WAF managed rules (previous version).
 
@@ -1015,58 +1070,68 @@ Example: [on]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?value:Waf_value.t -> unit -> t
+  val make : ?id:string -> ?value:Waf_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [actions] member of {!Page_rule.t}. *)
 module Actions_item : sig
-  type case =
-    | Always_use_https
+  type t =
+    | Always_use_https  (** [id = "always_use_https"] *)
     | Automatic_https_rewrites of Automatic_https_rewrites.t
+        (** [id = "automatic_https_rewrites"] *)
     | Browser_cache_ttl of Browser_cache_ttl.t
-    | Browser_check of Browser_check.t
+        (** [id = "browser_cache_ttl"] *)
+    | Browser_check of Browser_check.t  (** [id = "browser_check"] *)
     | Bypass_cache_on_cookie of Bypass_cache_on_cookie.t
+        (** [id = "bypass_cache_on_cookie"] *)
     | Cache_by_device_type of Cache_by_device_type.t
+        (** [id = "cache_by_device_type"] *)
     | Cache_deception_armor of Cache_deception_armor.t
-    | Cache_key_fields of Cache_key_fields.t
-    | Cache_level of Cache_level.t
-    | Cache_on_cookie of Cache_on_cookie.t
+        (** [id = "cache_deception_armor"] *)
+    | Cache_key_fields of Cache_key_fields.t  (** [id = "cache_key_fields"] *)
+    | Cache_level of Cache_level.t  (** [id = "cache_level"] *)
+    | Cache_on_cookie of Cache_on_cookie.t  (** [id = "cache_on_cookie"] *)
     | Cache_ttl_by_status of Cache_ttl_by_status.t
-    | Disable_apps
-    | Disable_performance
-    | Disable_security
-    | Disable_zaraz
-    | Edge_cache_ttl of Edge_cache_ttl.t
+        (** [id = "cache_ttl_by_status"] *)
+    | Disable_apps  (** [id = "disable_apps"] *)
+    | Disable_performance  (** [id = "disable_performance"] *)
+    | Disable_security  (** [id = "disable_security"] *)
+    | Disable_zaraz  (** [id = "disable_zaraz"] *)
+    | Edge_cache_ttl of Edge_cache_ttl.t  (** [id = "edge_cache_ttl"] *)
     | Email_obfuscation of Email_obfuscation.t
+        (** [id = "email_obfuscation"] *)
     | Explicit_cache_control of Explicit_cache_control.t
-    | Forwarding_url of Forwarding_url.t
+        (** [id = "explicit_cache_control"] *)
+    | Forwarding_url of Forwarding_url.t  (** [id = "forwarding_url"] *)
     | Host_header_override of Host_header_override.t
-    | Ip_geolocation of Ip_geolocation.t
-    | Mirage of Mirage.t
+        (** [id = "host_header_override"] *)
+    | Ip_geolocation of Ip_geolocation.t  (** [id = "ip_geolocation"] *)
+    | Mirage of Mirage.t  (** [id = "mirage"] *)
     | Opportunistic_encryption of Opportunistic_encryption.t
+        (** [id = "opportunistic_encryption"] *)
     | Origin_error_page_pass_thru of Origin_error_page_pass_thru.t
-    | Polish of Polish.t
-    | Resolve_override of Resolve_override.t
+        (** [id = "origin_error_page_pass_thru"] *)
+    | Polish of Polish.t  (** [id = "polish"] *)
+    | Resolve_override of Resolve_override.t  (** [id = "resolve_override"] *)
     | Respect_strong_etag of Respect_strong_etag.t
+        (** [id = "respect_strong_etag"] *)
     | Response_buffering of Response_buffering.t
-    | Rocket_loader of Rocket_loader.t
-    | Security_level of Security_level.t
+        (** [id = "response_buffering"] *)
+    | Rocket_loader of Rocket_loader.t  (** [id = "rocket_loader"] *)
+    | Security_level of Security_level.t  (** [id = "security_level"] *)
     | Sort_query_string_for_cache of Sort_query_string_for_cache.t
-    | Ssl of Ssl.t
+        (** [id = "sort_query_string_for_cache"] *)
+    | Ssl of Ssl.t  (** [id = "ssl"] *)
     | True_client_ip_header of True_client_ip_header.t
-    | Waf of Waf.t
+        (** [id = "true_client_ip_header"] *)
+    | Waf of Waf.t  (** [id = "waf"] *)
     | Other of Jsont.json
-        (** A [id] that was not known when these bindings were generated: the
-            object's members other than the common ones, [id] included. *)
-
-  type t = { id : case  (** The member [id] selects the case. *) }
+        (** An object whose [id] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : id:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of the Page Rule. *)
@@ -1087,7 +1152,7 @@ module Status : sig
 end
 
 (** The matches operator can use asterisks and pipes as wildcard and 'or' operators. *)
-module Target_constraint_operator : sig
+module Url_target_constraint_operator : sig
   type t =
     | Matches
     | Contains
@@ -1107,9 +1172,9 @@ module Target_constraint_operator : sig
 end
 
 (** The constraint of a target. *)
-module Target_constraint : sig
+module Url_target_constraint : sig
   type t = {
-    operator : Target_constraint_operator.t;
+    operator : Url_target_constraint_operator.t;
         (** The matches operator can use asterisks and pipes as wildcard and 'or' operators.
 
 Default: ["contains"]. *)
@@ -1122,28 +1187,39 @@ Example: [*example.com/images/*]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?operator:Target_constraint_operator.t -> value:string -> unit -> t
+  val make :
+    ?operator:Url_target_constraint_operator.t -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** A request condition target. *)
-module Target : sig
-  type case =
-    | Url
-    | Other of Jsont.json
-        (** A [target] that was not known when these bindings were generated: the
-            object's members other than the common ones, [target] included. *)
-
+(** URL target. *)
+module Url_target : sig
   type t = {
-    constraint_ : Target_constraint.t;  (** The constraint of a target. *)
-    target : case;  (** The member [target] selects the case. *)
+    constraint_ : Url_target_constraint.t option;
+        (** The constraint of a target. *)
+    target : string option;
+        (** A target based on the URL of the request.
+
+Example: [url]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : constraint_:Target_constraint.t -> target:case -> unit -> t
+  val make : ?constraint_:Url_target_constraint.t -> ?target:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** A request condition target. *)
+module Target : sig
+  type t =
+    | Url of Url_target.t  (** [target = "url"] *)
+    | Other of Jsont.json
+        (** An object whose [target] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** An item of the response of {!val-list}. *)

@@ -50,8 +50,8 @@ module Search_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "article"] in {!Search_result_items_item.t}. *)
-module Search_result_items_item_Article : sig
+(** The members of [type = "article"] in {!Search_result_items_item.t}. *)
+module Search_result_items_item_article : sig
   type t = {
     article_id : string;
     feed_id : string;
@@ -72,8 +72,8 @@ module Search_result_items_item_Article : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "actor"] in {!Search_result_items_item.t}. *)
-module Search_result_items_item_Actor : sig
+(** The members of [type = "actor"] in {!Search_result_items_item.t}. *)
+module Search_result_items_item_actor : sig
   type t = {
     actor_id : string;
     description : string option;
@@ -95,8 +95,8 @@ module Search_result_items_item_Actor : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "tag"] in {!Search_result_items_item.t}. *)
-module Search_result_items_item_Tag : sig
+(** The members of [type = "tag"] in {!Search_result_items_item.t}. *)
+module Search_result_items_item_tag : sig
   type t = { description : string option; tag_id : string; value : string }
 
   val jsont : t Jsont.t
@@ -106,8 +106,8 @@ module Search_result_items_item_Tag : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "event"] in {!Search_result_items_item.t}. *)
-module Search_result_items_item_Event : sig
+(** The members of [type = "event"] in {!Search_result_items_item.t}. *)
+module Search_result_items_item_event : sig
   type t = { dataset_id : string; event_id : string; title : string }
 
   val jsont : t Jsont.t
@@ -117,8 +117,8 @@ module Search_result_items_item_Event : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [tags] member of {!Search_result_items_item_Indicator.t}. *)
-module Search_result_items_item_Indicator_tags_item : sig
+(** Type of the [tags] member of {!Search_result_items_item_indicator.t}. *)
+module Search_result_items_item_indicator_tags_item : sig
   type t = { category_name : string option; uuid : string; value : string }
 
   val jsont : t Jsont.t
@@ -128,13 +128,13 @@ module Search_result_items_item_Indicator_tags_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "indicator"] in {!Search_result_items_item.t}. *)
-module Search_result_items_item_Indicator : sig
+(** The members of [type = "indicator"] in {!Search_result_items_item.t}. *)
+module Search_result_items_item_indicator : sig
   type t = {
     dataset_id : string;
     indicator_id : string;
     indicator_type : string;
-    tags : Search_result_items_item_Indicator_tags_item.t list;
+    tags : Search_result_items_item_indicator_tags_item.t list;
     value : string;
   }
 
@@ -145,7 +145,7 @@ module Search_result_items_item_Indicator : sig
     dataset_id:string ->
     indicator_id:string ->
     indicator_type:string ->
-    tags:Search_result_items_item_Indicator_tags_item.t list ->
+    tags:Search_result_items_item_indicator_tags_item.t list ->
     value:string ->
     unit ->
     t
@@ -154,23 +154,19 @@ end
 
 (** Type of the [items] member of {!Search_result.t}. *)
 module Search_result_items_item : sig
-  type case =
-    | Article of Search_result_items_item_Article.t
-    | Actor of Search_result_items_item_Actor.t
-    | Tag of Search_result_items_item_Tag.t
-    | Event of Search_result_items_item_Event.t
-    | Indicator of Search_result_items_item_Indicator.t
+  type t =
+    | Article of Search_result_items_item_article.t  (** [type = "article"] *)
+    | Actor of Search_result_items_item_actor.t  (** [type = "actor"] *)
+    | Tag of Search_result_items_item_tag.t  (** [type = "tag"] *)
+    | Event of Search_result_items_item_event.t  (** [type = "event"] *)
+    | Indicator of Search_result_items_item_indicator.t
+        (** [type = "indicator"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source] member of {!Search_result_sources_item.t}. *)

@@ -725,109 +725,110 @@ module Access_rule_action = struct
            Jsont.string))
 end
 
-module Access_rule_Ip_geoip_country = struct
-  type t = { country : string list }
+module Access_rule_any = struct
+  type t = { action : Access_rule_action.t }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Access_rule_Ip_geoip_country" (fun country ->
-             { country })
+        (Jsont.Object.map ~kind:"Access_rule_any" (fun action -> { action })
+        |> Jsont.Object.mem "action" Access_rule_action.jsont
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~action () = { action }
+end
+
+module Access_rule_ip_geoip_country = struct
+  type t = { action : Access_rule_action.t; country : string list }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Access_rule_ip_geoip_country"
+           (fun action country -> { action; country })
+        |> Jsont.Object.mem "action" Access_rule_action.jsont
+             ~enc:(fun (r : t) -> r.action)
         |> Jsont.Object.mem "country"
              (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
              ~dec_absent:[]
              ~enc:(fun (r : t) -> r.country)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~country () = { country }
+  let make ~action ~country () = { action; country }
 end
 
-module Access_rule_Ip_src = struct
-  type t = { ip : string list }
+module Access_rule_ip_src = struct
+  type t = { action : Access_rule_action.t; ip : string list }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Access_rule_Ip_src" (fun ip -> { ip })
+        (Jsont.Object.map ~kind:"Access_rule_ip_src" (fun action ip ->
+             { action; ip })
+        |> Jsont.Object.mem "action" Access_rule_action.jsont
+             ~enc:(fun (r : t) -> r.action)
         |> Jsont.Object.mem "ip"
              (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
              ~dec_absent:[]
              ~enc:(fun (r : t) -> r.ip)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~ip () = { ip }
+  let make ~action ~ip () = { action; ip }
 end
 
 module Access_rule = struct
-  type case =
-    | Any
-    | Ip_geoip_country of Access_rule_Ip_geoip_country.t
-    | Ip_src of Access_rule_Ip_src.t
+  type t =
+    | Any of Access_rule_any.t
+    | Ip_geoip_country of Access_rule_ip_geoip_country.t
+    | Ip_src of Access_rule_ip_src.t
     | Other of Jsont.json
-
-  type t = { action : Access_rule_action.t; type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known = [ "any"; "ip.geoip.country"; "ip.src" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Any =
-           Jsont.Object.Case.map (Stdlib.Option.Some "any")
-             (Jsont.Object.map ~kind:"any" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Any)
-         in
-         let case_Ip_geoip_country =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ip.geoip.country")
-             (object_codec Access_rule_Ip_geoip_country.jsont) ~dec:(fun x ->
-               Ip_geoip_country x)
-         in
-         let case_Ip_src =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ip.src")
-             (object_codec Access_rule_Ip_src.jsont) ~dec:(fun x -> Ip_src x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Access_rule" (fun action type_ ->
-             { action; type_ })
-         |> Jsont.Object.mem "action" Access_rule_action.jsont
-              ~enc:(fun (r : t) -> r.action)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Any -> Jsont.Object.Case.value case_Any ()
-                | Ip_geoip_country x ->
-                    Jsont.Object.Case.value case_Ip_geoip_country x
-                | Ip_src x -> Jsont.Object.Case.value case_Ip_src x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Any;
-                  make case_Ip_geoip_country;
-                  make case_Ip_src;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Access_rule" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "any" ->
+                 Any (Cloudflare_runtime.Tagged.case Access_rule_any.jsont j)
+             | Stdlib.Option.Some "ip.geoip.country" ->
+                 Ip_geoip_country
+                   (Cloudflare_runtime.Tagged.case
+                      Access_rule_ip_geoip_country.jsont j)
+             | Stdlib.Option.Some "ip.src" ->
+                 Ip_src
+                   (Cloudflare_runtime.Tagged.case Access_rule_ip_src.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Any x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "any"
+                   Access_rule_any.jsont x
+             | Ip_geoip_country x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "ip.geoip.country" Access_rule_ip_geoip_country.jsont x
+             | Ip_src x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "ip.src"
+                   Access_rule_ip_src.jsont x
+             | Other j -> j)))
 
-  let make ~action ~type_ () = { action; type_ }
+  module Shared__ = struct
+    type t = { action : Access_rule_action.t }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Access_rule" (fun action -> { action })
+          |> Jsont.Object.mem "action" Access_rule_action.jsont
+               ~enc:(fun (r : t) -> r.action)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let action = function
+    | Any x -> x.action
+    | Ip_geoip_country x -> x.action
+    | Ip_src x -> x.action
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).action
 end
 
 module Signed_token_flags = struct

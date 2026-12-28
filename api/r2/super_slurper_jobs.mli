@@ -5,17 +5,44 @@
 (** {1 Types} *)
 
 (** S3SourceResponseSchema *)
-module Job_response_source_S3 : sig
-  type t = { endpoint : string option }
+module Job_response_source_s3 : sig
+  type t = {
+    bucket : string option;
+    endpoint : string option;
+    keys : string list option;
+    path_prefix : string option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?endpoint:string -> unit -> t
+  val make :
+    ?bucket:string ->
+    ?endpoint:string ->
+    ?keys:string list ->
+    ?path_prefix:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [jurisdiction] member of {!Job_response_source_R2.t}. *)
+(** GCSSourceResponseSchema *)
+module Job_response_source_gcs : sig
+  type t = {
+    bucket : string option;
+    keys : string list option;
+    path_prefix : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?bucket:string -> ?keys:string list -> ?path_prefix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [jurisdiction] member of {!Job_response_source_r2.t}. *)
 module Jurisdiction : sig
   type t =
     | Default
@@ -35,31 +62,12 @@ module Jurisdiction : sig
 end
 
 (** R2SourceResponseSchema *)
-module Job_response_source_R2 : sig
-  type t = { jurisdiction : Jurisdiction.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?jurisdiction:Jurisdiction.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [source] member of {!Job_response.t}. *)
-module Job_response_source : sig
-  type case =
-    | S3 of Job_response_source_S3.t
-    | Gcs
-    | R2 of Job_response_source_R2.t
-    | Other of Jsont.json
-        (** A [vendor] that was not known when these bindings were generated: the
-            object's members other than the common ones, [vendor] included. *)
-
+module Job_response_source_r2 : sig
   type t = {
     bucket : string option;
+    jurisdiction : Jurisdiction.t option;
     keys : string list option;
     path_prefix : string option;
-    vendor : case;  (** The member [vendor] selects the case. *)
   }
 
   val jsont : t Jsont.t
@@ -67,12 +75,35 @@ module Job_response_source : sig
 
   val make :
     ?bucket:string ->
+    ?jurisdiction:Jurisdiction.t ->
     ?keys:string list ->
     ?path_prefix:string ->
-    vendor:case ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [source] member of {!Job_response.t}. *)
+module Job_response_source : sig
+  type t =
+    | S3 of Job_response_source_s3.t  (** [vendor = "s3"] *)
+    | Gcs of Job_response_source_gcs.t  (** [vendor = "gcs"] *)
+    | R2 of Job_response_source_r2.t  (** [vendor = "r2"] *)
+    | Other of Jsont.json
+        (** An object whose [vendor] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val bucket : t -> string option
+  (** The member [bucket], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val keys : t -> string list option
+  (** The member [keys], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val path_prefix : t -> string option
+  (** The member [pathPrefix], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Type of the [status] member of {!Job_response.t}. *)
@@ -153,23 +184,31 @@ module S3_like_creds_schema : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [vendor = "s3"] in {!Source_job_schema.t}. *)
 module S3_source_schema : sig
   type t = {
+    bucket : string;
     endpoint : string option option;
         (** Custom S3-compatible endpoint that must use https://.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with endpoint = Some None }]. *)
+    keys : string list option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with keys = Some None }]. *)
+    path_prefix : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with path_prefix = Some None }]. *)
     region : string option option;
         (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with region = Some None }]. *)
     secret : S3_like_creds_schema.t;
+    vendor : string;  (** Always ["s3"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    bucket:string ->
     ?endpoint:string ->
+    ?keys:string list ->
+    ?path_prefix:string ->
     ?region:string ->
     secret:S3_like_creds_schema.t ->
     unit ->
@@ -188,50 +227,15 @@ module Gcs_like_creds_schema : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [vendor = "gcs"] in {!Source_job_schema.t}. *)
 module Gcs_source_schema : sig
-  type t = { secret : Gcs_like_creds_schema.t }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : secret:Gcs_like_creds_schema.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Members specific to [vendor = "r2"] in {!Source_job_schema.t}. *)
-module R2_source_schema : sig
-  type t = {
-    jurisdiction : Jurisdiction.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with jurisdiction = Some None }]. *)
-    secret : S3_like_creds_schema.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?jurisdiction:Jurisdiction.t -> secret:S3_like_creds_schema.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [source] member of {!Create_job_request.t}. *)
-module Source_job_schema : sig
-  type case =
-    | S3 of S3_source_schema.t
-    | Gcs of Gcs_source_schema.t
-    | R2 of R2_source_schema.t
-    | Other of Jsont.json
-        (** A [vendor] that was not known when these bindings were generated: the
-            object's members other than the common ones, [vendor] included. *)
-
   type t = {
     bucket : string;
     keys : string list option option;
         (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with keys = Some None }]. *)
     path_prefix : string option option;
         (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with path_prefix = Some None }]. *)
-    vendor : case;  (** The member [vendor] selects the case. *)
+    secret : Gcs_like_creds_schema.t;
+    vendor : string;  (** Always ["gcs"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -241,10 +245,60 @@ module Source_job_schema : sig
     bucket:string ->
     ?keys:string list ->
     ?path_prefix:string ->
-    vendor:case ->
+    secret:Gcs_like_creds_schema.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+module R2_source_schema : sig
+  type t = {
+    bucket : string;
+    jurisdiction : Jurisdiction.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with jurisdiction = Some None }]. *)
+    keys : string list option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with keys = Some None }]. *)
+    path_prefix : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with path_prefix = Some None }]. *)
+    secret : S3_like_creds_schema.t;
+    vendor : string;  (** Always ["r2"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    bucket:string ->
+    ?jurisdiction:Jurisdiction.t ->
+    ?keys:string list ->
+    ?path_prefix:string ->
+    secret:S3_like_creds_schema.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [source] member of {!Create_job_request.t}. *)
+module Source_job_schema : sig
+  type t =
+    | S3 of S3_source_schema.t  (** [vendor = "s3"] *)
+    | Gcs of Gcs_source_schema.t  (** [vendor = "gcs"] *)
+    | R2 of R2_source_schema.t  (** [vendor = "r2"] *)
+    | Other of Jsont.json
+        (** An object whose [vendor] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val bucket : t -> string
+  (** The member [bucket], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val keys : t -> string list option option
+  (** The member [keys], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
+
+  val path_prefix : t -> string option option
+  (** The member [pathPrefix], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be. *)
 end
 
 (** Type of the [target] member of {!Create_job_request.t}. *)

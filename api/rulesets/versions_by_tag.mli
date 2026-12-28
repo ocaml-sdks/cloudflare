@@ -154,7 +154,7 @@ Example: [my-score]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [headers] member of {!Block_rule_action_parameters_response.t}. *)
+(** Type of the [headers] member of {!Block_rule_members_action_parameters_response.t}. *)
 module Response_header : sig
   type t = Jsont.json
   (** Not typed by these bindings: one of [object]. *)
@@ -164,7 +164,7 @@ module Response_header : sig
 end
 
 (** The response to show when the block is applied. *)
-module Block_rule_action_parameters_response : sig
+module Block_rule_members_action_parameters_response : sig
   type t = {
     content : string;
         (** The content to return.
@@ -193,23 +193,24 @@ Example: [application/json]. *)
 end
 
 (** Type of the [action_parameters] member of {!Block_rule.t}. *)
-module Block_rule_action_parameters : sig
+module Block_rule_members_action_parameters : sig
   type t = {
-    response : Block_rule_action_parameters_response.t option;
+    response : Block_rule_members_action_parameters_response.t option;
         (** The response to show when the block is applied. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?response:Block_rule_action_parameters_response.t -> unit -> t
+  val make :
+    ?response:Block_rule_members_action_parameters_response.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Members specific to [action = "block"] in {!Response_rule.t}. *)
 module Block_rule : sig
   type t = {
-    action_parameters : Block_rule_action_parameters.t option;
+    action_parameters : Block_rule_members_action_parameters.t option;
     description : string option;  (** Example: [Block the request.]. *)
   }
 
@@ -217,7 +218,7 @@ module Block_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Block_rule_action_parameters.t ->
+    ?action_parameters:Block_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -241,7 +242,7 @@ module Challenge_rule : sig
 end
 
 (** Name of the compression algorithm to enable. *)
-module Compress_response_rule_action_parameters_algorithms_item_name : sig
+module Compress_response_rule_members_action_parameters_algorithms_item_name : sig
   type t =
     | None
     | Auto
@@ -262,10 +263,11 @@ module Compress_response_rule_action_parameters_algorithms_item_name : sig
 end
 
 (** Compression algorithm to enable. *)
-module Compress_response_rule_action_parameters_algorithms_item : sig
+module Compress_response_rule_members_action_parameters_algorithms_item : sig
   type t = {
     name :
-      Compress_response_rule_action_parameters_algorithms_item_name.t option;
+      Compress_response_rule_members_action_parameters_algorithms_item_name.t
+      option;
         (** Name of the compression algorithm to enable.
 
 Example: [none]. *)
@@ -275,16 +277,18 @@ Example: [none]. *)
   (** JSON codec. *)
 
   val make :
-    ?name:Compress_response_rule_action_parameters_algorithms_item_name.t ->
+    ?name:
+      Compress_response_rule_members_action_parameters_algorithms_item_name.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Compress_response_rule.t}. *)
-module Compress_response_rule_action_parameters : sig
+module Compress_response_rule_members_action_parameters : sig
   type t = {
-    algorithms : Compress_response_rule_action_parameters_algorithms_item.t list;
+    algorithms :
+      Compress_response_rule_members_action_parameters_algorithms_item.t list;
         (** Custom order for compression algorithms. *)
   }
 
@@ -292,7 +296,8 @@ module Compress_response_rule_action_parameters : sig
   (** JSON codec. *)
 
   val make :
-    algorithms:Compress_response_rule_action_parameters_algorithms_item.t list ->
+    algorithms:
+      Compress_response_rule_members_action_parameters_algorithms_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -301,7 +306,8 @@ end
 (** Members specific to [action = "compress_response"] in {!Response_rule.t}. *)
 module Compress_response_rule : sig
   type t = {
-    action_parameters : Compress_response_rule_action_parameters.t option;
+    action_parameters :
+      Compress_response_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Modify the compression algorithm used in the response.]. *)
   }
@@ -310,7 +316,7 @@ module Compress_response_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Compress_response_rule_action_parameters.t ->
+    ?action_parameters:Compress_response_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -481,7 +487,7 @@ module Execute_overrides : sig
 end
 
 (** Type of the [action_parameters] member of {!Execute_rule.t}. *)
-module Execute_rule_action_parameters : sig
+module Execute_rule_members_action_parameters : sig
   type t = {
     id : string;
     matched_data : Execute_matched_data.t option;
@@ -505,7 +511,7 @@ end
 (** Members specific to [action = "execute"] in {!Response_rule.t}. *)
 module Execute_rule : sig
   type t = {
-    action_parameters : Execute_rule_action_parameters.t option;
+    action_parameters : Execute_rule_members_action_parameters.t option;
     description : string option;  (** Example: [Execute another ruleset.]. *)
   }
 
@@ -513,7 +519,7 @@ module Execute_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Execute_rule_action_parameters.t ->
+    ?action_parameters:Execute_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -651,7 +657,7 @@ Example: [my-request-header]. *)
 end
 
 (** Type of the [action_parameters] member of {!Log_custom_field_rule.t}. *)
-module Log_custom_field_rule_action_parameters : sig
+module Log_custom_field_rule_members_action_parameters : sig
   type t = {
     cookie_fields : Log_custom_field_cookie_fields_item.t list option;
         (** The cookie fields to log. *)
@@ -685,7 +691,8 @@ end
 (** Members specific to [action = "log_custom_field"] in {!Response_rule.t}. *)
 module Log_custom_field_rule : sig
   type t = {
-    action_parameters : Log_custom_field_rule_action_parameters.t option;
+    action_parameters :
+      Log_custom_field_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Log additional custom fields.]. *)
   }
@@ -694,7 +701,7 @@ module Log_custom_field_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Log_custom_field_rule_action_parameters.t ->
+    ?action_parameters:Log_custom_field_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -784,7 +791,7 @@ Example: [302]. *)
 end
 
 (** Type of the [action_parameters] member of {!Redirect_rule.t}. *)
-module Redirect_rule_action_parameters : sig
+module Redirect_rule_members_action_parameters : sig
   type t = {
     from_list : Redirect_from_list.t option;
         (** A redirect based on a bulk list lookup. *)
@@ -806,7 +813,7 @@ end
 (** Members specific to [action = "redirect"] in {!Response_rule.t}. *)
 module Redirect_rule : sig
   type t = {
-    action_parameters : Redirect_rule_action_parameters.t option;
+    action_parameters : Redirect_rule_members_action_parameters.t option;
     description : string option;  (** Example: [Redirect the request.]. *)
   }
 
@@ -814,7 +821,7 @@ module Redirect_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Redirect_rule_action_parameters.t ->
+    ?action_parameters:Redirect_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -900,7 +907,7 @@ module Rewrite_headers_value_remove_header : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [headers] member of {!Rewrite_rule_action_parameters.t}. *)
+(** Type of the [headers] member of {!Rewrite_rule_members_action_parameters.t}. *)
 module Rewrite_headers_value : sig
   type t =
     | Add_static_header of Rewrite_headers_value_add_static_header.t
@@ -981,7 +988,7 @@ module Rewrite_uri_uri_query : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [uri] member of {!Rewrite_rule_action_parameters.t}. *)
+(** Type of the [uri] member of {!Rewrite_rule_members_action_parameters.t}. *)
 module Rewrite_uri : sig
   type t =
     | Uri_path of Rewrite_uri_uri_path.t  (** A URI path rewrite. *)
@@ -993,7 +1000,7 @@ module Rewrite_uri : sig
 end
 
 (** Type of the [action_parameters] member of {!Rewrite_rule.t}. *)
-module Rewrite_rule_action_parameters : sig
+module Rewrite_rule_members_action_parameters : sig
   type t = {
     headers : Rewrite_headers_value.t Cloudflare_runtime.String_map.t option;
         (** A map of headers to rewrite.
@@ -1016,7 +1023,7 @@ end
 (** Members specific to [action = "rewrite"] in {!Response_rule.t}. *)
 module Rewrite_rule : sig
   type t = {
-    action_parameters : Rewrite_rule_action_parameters.t option;
+    action_parameters : Rewrite_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Rewrite properties of the request or response.]. *)
   }
@@ -1025,7 +1032,7 @@ module Rewrite_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Rewrite_rule_action_parameters.t ->
+    ?action_parameters:Rewrite_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -1068,7 +1075,7 @@ Example: [static.example.com]. *)
 end
 
 (** Type of the [action_parameters] member of {!Route_rule.t}. *)
-module Route_rule_action_parameters : sig
+module Route_rule_members_action_parameters : sig
   type t = {
     host_header : string option;
         (** A value to rewrite the HTTP host header to.
@@ -1093,7 +1100,7 @@ end
 (** Members specific to [action = "route"] in {!Response_rule.t}. *)
 module Route_rule : sig
   type t = {
-    action_parameters : Route_rule_action_parameters.t option;
+    action_parameters : Route_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Select an origin server to route the request to.]. *)
   }
@@ -1102,7 +1109,7 @@ module Route_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Route_rule_action_parameters.t ->
+    ?action_parameters:Route_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -1110,7 +1117,7 @@ module Route_rule : sig
 end
 
 (** Type of the [action_parameters] member of {!Score_rule.t}. *)
-module Score_rule_action_parameters : sig
+module Score_rule_members_action_parameters : sig
   type t = {
     increment : int;
         (** A delta to change the score by, which can be either positive or negative.
@@ -1128,7 +1135,7 @@ end
 (** Members specific to [action = "score"] in {!Response_rule.t}. *)
 module Score_rule : sig
   type t = {
-    action_parameters : Score_rule_action_parameters.t option;
+    action_parameters : Score_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Increment the cumulative score.]. *)
   }
@@ -1137,15 +1144,15 @@ module Score_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Score_rule_action_parameters.t ->
+    ?action_parameters:Score_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Serve_error_rule_action_parameters.t}. *)
-module Serve_error_rule_action_parameters_action_parameters_content : sig
+(** An alternative of {!Serve_error_rule_members_action_parameters.t}. *)
+module Serve_error_rule_members_action_parameters_action_parameters_content : sig
   type t = {
     content : string;
         (** The response content.
@@ -1160,8 +1167,8 @@ Example: [{   "error": "1xxx error occurred" }]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Serve_error_rule_action_parameters.t}. *)
-module Serve_error_rule_action_parameters_action_parameters_asset : sig
+(** An alternative of {!Serve_error_rule_members_action_parameters.t}. *)
+module Serve_error_rule_members_action_parameters_action_parameters_asset : sig
   type t = {
     asset_name : string;
         (** The name of a custom asset to serve as the error response.
@@ -1177,13 +1184,13 @@ Example: [500_errors]. *)
 end
 
 (** Type of the [action_parameters] member of {!Serve_error_rule.t}. *)
-module Serve_error_rule_action_parameters : sig
+module Serve_error_rule_members_action_parameters : sig
   type t =
     | Action_parameters_content of
-        Serve_error_rule_action_parameters_action_parameters_content.t
+        Serve_error_rule_members_action_parameters_action_parameters_content.t
         (** Action Parameters (Content) *)
     | Action_parameters_asset of
-        Serve_error_rule_action_parameters_action_parameters_asset.t
+        Serve_error_rule_members_action_parameters_action_parameters_asset.t
         (** Action Parameters (Asset) *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -1194,7 +1201,7 @@ end
 (** Members specific to [action = "serve_error"] in {!Response_rule.t}. *)
 module Serve_error_rule : sig
   type t = {
-    action_parameters : Serve_error_rule_action_parameters.t option;
+    action_parameters : Serve_error_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Customize the serving of errors.]. *)
   }
@@ -1203,7 +1210,7 @@ module Serve_error_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Serve_error_rule_action_parameters.t ->
+    ?action_parameters:Serve_error_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -1377,7 +1384,7 @@ module Set_cache_control_directive_with_qualifiers : sig
 end
 
 (** Type of the [action_parameters] member of {!Set_cache_control_rule.t}. *)
-module Set_cache_control_rule_action_parameters : sig
+module Set_cache_control_rule_members_action_parameters : sig
   type t = {
     immutable : Set_cache_control_directive.t option;
         (** A cache-control directive configuration. *)
@@ -1432,7 +1439,8 @@ end
 (** Members specific to [action = "set_cache_control"] in {!Response_rule.t}. *)
 module Set_cache_control_rule : sig
   type t = {
-    action_parameters : Set_cache_control_rule_action_parameters.t option;
+    action_parameters :
+      Set_cache_control_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Modify the cache-control header directives in an Origin response.]. *)
   }
@@ -1441,7 +1449,7 @@ module Set_cache_control_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Set_cache_control_rule_action_parameters.t ->
+    ?action_parameters:Set_cache_control_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -1948,7 +1956,7 @@ Example: [{"accept":{"action":"normalize","media_types":["image/webp","image/png
 end
 
 (** Type of the [action_parameters] member of {!Set_cache_settings_rule.t}. *)
-module Set_cache_settings_rule_action_parameters : sig
+module Set_cache_settings_rule_members_action_parameters : sig
   type t = {
     additional_cacheable_ports : int list option;
         (** A list of additional ports that caching should be enabled on. *)
@@ -2031,7 +2039,8 @@ end
 (** Members specific to [action = "set_cache_settings"] in {!Response_rule.t}. *)
 module Set_cache_settings_rule : sig
   type t = {
-    action_parameters : Set_cache_settings_rule_action_parameters.t option;
+    action_parameters :
+      Set_cache_settings_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Configure settings for how the response is cached.]. *)
   }
@@ -2040,7 +2049,7 @@ module Set_cache_settings_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Set_cache_settings_rule_action_parameters.t ->
+    ?action_parameters:Set_cache_settings_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -2048,7 +2057,8 @@ module Set_cache_settings_rule : sig
 end
 
 (** The operation to perform on the cache tags. *)
-module Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation : sig
+module
+  Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation : sig
   type t =
     | Add
     | Remove
@@ -2066,10 +2076,11 @@ module Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation : s
 end
 
 (** Add cache tags using a list of values. *)
-module Set_cache_tags_rule_action_parameters_add_cache_tags_values : sig
+module Set_cache_tags_rule_members_action_parameters_add_cache_tags_values : sig
   type t = {
     operation :
-      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation
+      .t;
     values : string list;  (** A list of cache tag values. *)
   }
 
@@ -2078,7 +2089,8 @@ module Set_cache_tags_rule_action_parameters_add_cache_tags_values : sig
 
   val make :
     operation:
-      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t ->
+      Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation
+      .t ->
     values:string list ->
     unit ->
     t
@@ -2086,14 +2098,15 @@ module Set_cache_tags_rule_action_parameters_add_cache_tags_values : sig
 end
 
 (** Add cache tags using an expression. *)
-module Set_cache_tags_rule_action_parameters_add_cache_tags_expression : sig
+module Set_cache_tags_rule_members_action_parameters_add_cache_tags_expression : sig
   type t = {
     expression : string;
         (** An expression that evaluates to an array of cache tag values.
 
 Example: [http.request.uri.path.extension]. *)
     operation :
-      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation
+      .t;
   }
 
   val jsont : t Jsont.t
@@ -2102,14 +2115,16 @@ Example: [http.request.uri.path.extension]. *)
   val make :
     expression:string ->
     operation:
-      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t ->
+      Set_cache_tags_rule_members_action_parameters_add_cache_tags_values_operation
+      .t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** The operation to perform on the cache tags. *)
-module Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation : sig
+module
+  Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation : sig
   type t =
     | Add
     | Remove
@@ -2127,10 +2142,11 @@ module Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation 
 end
 
 (** Remove cache tags using a list of values. *)
-module Set_cache_tags_rule_action_parameters_remove_cache_tags_values : sig
+module Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values : sig
   type t = {
     operation :
-      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation
+      .t;
     values : string list;  (** A list of cache tag values. *)
   }
 
@@ -2139,7 +2155,8 @@ module Set_cache_tags_rule_action_parameters_remove_cache_tags_values : sig
 
   val make :
     operation:
-      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t ->
+      Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation
+      .t ->
     values:string list ->
     unit ->
     t
@@ -2147,14 +2164,16 @@ module Set_cache_tags_rule_action_parameters_remove_cache_tags_values : sig
 end
 
 (** Remove cache tags using an expression. *)
-module Set_cache_tags_rule_action_parameters_remove_cache_tags_expression : sig
+module
+  Set_cache_tags_rule_members_action_parameters_remove_cache_tags_expression : sig
   type t = {
     expression : string;
         (** An expression that evaluates to an array of cache tag values.
 
 Example: [http.request.uri.path.extension]. *)
     operation :
-      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation
+      .t;
   }
 
   val jsont : t Jsont.t
@@ -2163,14 +2182,16 @@ Example: [http.request.uri.path.extension]. *)
   val make :
     expression:string ->
     operation:
-      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t ->
+      Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values_operation
+      .t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** The operation to perform on the cache tags. *)
-module Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation : sig
+module
+  Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation : sig
   type t =
     | Add
     | Remove
@@ -2188,10 +2209,11 @@ module Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation : s
 end
 
 (** Set cache tags using a list of values. *)
-module Set_cache_tags_rule_action_parameters_set_cache_tags_values : sig
+module Set_cache_tags_rule_members_action_parameters_set_cache_tags_values : sig
   type t = {
     operation :
-      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation
+      .t;
     values : string list;  (** A list of cache tag values. *)
   }
 
@@ -2200,7 +2222,8 @@ module Set_cache_tags_rule_action_parameters_set_cache_tags_values : sig
 
   val make :
     operation:
-      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t ->
+      Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation
+      .t ->
     values:string list ->
     unit ->
     t
@@ -2208,14 +2231,15 @@ module Set_cache_tags_rule_action_parameters_set_cache_tags_values : sig
 end
 
 (** Set cache tags using an expression. *)
-module Set_cache_tags_rule_action_parameters_set_cache_tags_expression : sig
+module Set_cache_tags_rule_members_action_parameters_set_cache_tags_expression : sig
   type t = {
     expression : string;
         (** An expression that evaluates to an array of cache tag values.
 
 Example: [http.request.uri.path.extension]. *)
     operation :
-      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t;
+      Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation
+      .t;
   }
 
   val jsont : t Jsont.t
@@ -2224,33 +2248,34 @@ Example: [http.request.uri.path.extension]. *)
   val make :
     expression:string ->
     operation:
-      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t ->
+      Set_cache_tags_rule_members_action_parameters_set_cache_tags_values_operation
+      .t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Set_cache_tags_rule.t}. *)
-module Set_cache_tags_rule_action_parameters : sig
+module Set_cache_tags_rule_members_action_parameters : sig
   type t =
     | Add_cache_tags_values of
-        Set_cache_tags_rule_action_parameters_add_cache_tags_values.t
+        Set_cache_tags_rule_members_action_parameters_add_cache_tags_values.t
         (** Add cache tags using a list of values. *)
     | Add_cache_tags_expression of
-        Set_cache_tags_rule_action_parameters_add_cache_tags_expression.t
-        (** Add cache tags using an expression. *)
+        Set_cache_tags_rule_members_action_parameters_add_cache_tags_expression
+        .t  (** Add cache tags using an expression. *)
     | Remove_cache_tags_values of
-        Set_cache_tags_rule_action_parameters_remove_cache_tags_values.t
+        Set_cache_tags_rule_members_action_parameters_remove_cache_tags_values.t
         (** Remove cache tags using a list of values. *)
     | Remove_cache_tags_expression of
-        Set_cache_tags_rule_action_parameters_remove_cache_tags_expression.t
-        (** Remove cache tags using an expression. *)
+        Set_cache_tags_rule_members_action_parameters_remove_cache_tags_expression
+        .t  (** Remove cache tags using an expression. *)
     | Set_cache_tags_values of
-        Set_cache_tags_rule_action_parameters_set_cache_tags_values.t
+        Set_cache_tags_rule_members_action_parameters_set_cache_tags_values.t
         (** Set cache tags using a list of values. *)
     | Set_cache_tags_expression of
-        Set_cache_tags_rule_action_parameters_set_cache_tags_expression.t
-        (** Set cache tags using an expression. *)
+        Set_cache_tags_rule_members_action_parameters_set_cache_tags_expression
+        .t  (** Set cache tags using an expression. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -2260,7 +2285,7 @@ end
 (** Members specific to [action = "set_cache_tags"] in {!Response_rule.t}. *)
 module Set_cache_tags_rule : sig
   type t = {
-    action_parameters : Set_cache_tags_rule_action_parameters.t option;
+    action_parameters : Set_cache_tags_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Modify the cache tags associated with the response.]. *)
   }
@@ -2269,7 +2294,7 @@ module Set_cache_tags_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Set_cache_tags_rule_action_parameters.t ->
+    ?action_parameters:Set_cache_tags_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -2299,7 +2324,7 @@ Example: [true]. *)
 end
 
 (** The Polish level to configure. *)
-module Set_config_rule_action_parameters_polish : sig
+module Set_config_rule_members_action_parameters_polish : sig
   type t =
     | Off
     | Lossless
@@ -2318,7 +2343,7 @@ module Set_config_rule_action_parameters_polish : sig
 end
 
 (** The request body buffering mode. *)
-module Set_config_rule_action_parameters_request_body_buffering : sig
+module Set_config_rule_members_action_parameters_request_body_buffering : sig
   type t =
     | None
     | Standard
@@ -2336,7 +2361,7 @@ module Set_config_rule_action_parameters_request_body_buffering : sig
 end
 
 (** The response body buffering mode. *)
-module Set_config_rule_action_parameters_response_body_buffering : sig
+module Set_config_rule_members_action_parameters_response_body_buffering : sig
   type t =
     | None
     | Standard
@@ -2353,7 +2378,7 @@ module Set_config_rule_action_parameters_response_body_buffering : sig
 end
 
 (** The Security Level to configure. *)
-module Set_config_rule_action_parameters_security_level : sig
+module Set_config_rule_members_action_parameters_security_level : sig
   type t =
     | Off
     | Essentially_off
@@ -2374,7 +2399,7 @@ module Set_config_rule_action_parameters_security_level : sig
 end
 
 (** The SSL level to configure. *)
-module Set_config_rule_action_parameters_ssl : sig
+module Set_config_rule_members_action_parameters_ssl : sig
   type t =
     | Off
     | Flexible
@@ -2394,7 +2419,7 @@ module Set_config_rule_action_parameters_ssl : sig
 end
 
 (** Type of the [action_parameters] member of {!Set_config_rule.t}. *)
-module Set_config_rule_action_parameters : sig
+module Set_config_rule_members_action_parameters : sig
   type t = {
     automatic_https_rewrites : bool option;
         (** Whether to enable Automatic HTTPS Rewrites.
@@ -2443,7 +2468,7 @@ Example: [true].
         (** Whether to enable Opportunistic Encryption.
 
 Example: [true]. *)
-    polish : Set_config_rule_action_parameters_polish.t option;
+    polish : Set_config_rule_members_action_parameters_polish.t option;
         (** The Polish level to configure.
 
 Example: [off]. *)
@@ -2452,12 +2477,12 @@ Example: [off]. *)
 
 Example: [true]. *)
     request_body_buffering :
-      Set_config_rule_action_parameters_request_body_buffering.t option;
+      Set_config_rule_members_action_parameters_request_body_buffering.t option;
         (** The request body buffering mode.
 
 Example: [standard]. *)
     response_body_buffering :
-      Set_config_rule_action_parameters_response_body_buffering.t option;
+      Set_config_rule_members_action_parameters_response_body_buffering.t option;
         (** The response body buffering mode.
 
 Example: [standard]. *)
@@ -2465,7 +2490,8 @@ Example: [standard]. *)
         (** Whether to enable Rocket Loader.
 
 Example: [true]. *)
-    security_level : Set_config_rule_action_parameters_security_level.t option;
+    security_level :
+      Set_config_rule_members_action_parameters_security_level.t option;
         (** The Security Level to configure.
 
 Example: [off]. *)
@@ -2473,7 +2499,7 @@ Example: [off]. *)
         (** Whether to enable Server-Side Excludes.
 
 Example: [true]. *)
-    ssl : Set_config_rule_action_parameters_ssl.t option;
+    ssl : Set_config_rule_members_action_parameters_ssl.t option;
         (** The SSL level to configure.
 
 Example: [off]. *)
@@ -2511,16 +2537,16 @@ Example: [["c2pa","mcp-server-client"]]. *)
     ?hotlink_protection:bool ->
     ?mirage:bool ->
     ?opportunistic_encryption:bool ->
-    ?polish:Set_config_rule_action_parameters_polish.t ->
+    ?polish:Set_config_rule_members_action_parameters_polish.t ->
     ?redirects_for_ai_training:bool ->
     ?request_body_buffering:
-      Set_config_rule_action_parameters_request_body_buffering.t ->
+      Set_config_rule_members_action_parameters_request_body_buffering.t ->
     ?response_body_buffering:
-      Set_config_rule_action_parameters_response_body_buffering.t ->
+      Set_config_rule_members_action_parameters_response_body_buffering.t ->
     ?rocket_loader:bool ->
-    ?security_level:Set_config_rule_action_parameters_security_level.t ->
+    ?security_level:Set_config_rule_members_action_parameters_security_level.t ->
     ?server_side_excludes:bool ->
-    ?ssl:Set_config_rule_action_parameters_ssl.t ->
+    ?ssl:Set_config_rule_members_action_parameters_ssl.t ->
     ?sxg:bool ->
     ?webmcp_enabled:bool ->
     ?webmcp_packs:string list ->
@@ -2532,7 +2558,7 @@ end
 (** Members specific to [action = "set_config"] in {!Response_rule.t}. *)
 module Set_config_rule : sig
   type t = {
-    action_parameters : Set_config_rule_action_parameters.t option;
+    action_parameters : Set_config_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Configure settings for the request and response.]. *)
   }
@@ -2541,7 +2567,7 @@ module Set_config_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Set_config_rule_action_parameters.t ->
+    ?action_parameters:Set_config_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -2611,7 +2637,7 @@ module Skip_products_item : sig
 end
 
 (** Type of the [action_parameters] member of {!Skip_rule.t}. *)
-module Skip_rule_action_parameters : sig
+module Skip_rule_members_action_parameters : sig
   type t = {
     phase : string option;
         (** A phase to skip the execution of. This option is only compatible with the products option. *)
@@ -2647,7 +2673,7 @@ end
 (** Members specific to [action = "skip"] in {!Response_rule.t}. *)
 module Skip_rule : sig
   type t = {
-    action_parameters : Skip_rule_action_parameters.t option;
+    action_parameters : Skip_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Skip executing rulesets, rules, phases, and other products.]. *)
   }
@@ -2656,7 +2682,7 @@ module Skip_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Skip_rule_action_parameters.t ->
+    ?action_parameters:Skip_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t
@@ -2664,7 +2690,7 @@ module Skip_rule : sig
 end
 
 (** Type of the [action_parameters] member of {!Transform_response_html_rule.t}. *)
-module Transform_response_html_rule_action_parameters : sig
+module Transform_response_html_rule_members_action_parameters : sig
   type t = {
     link_maze : Jsont.json;
         (** Enables the link maze transformation on the response. *)
@@ -2680,7 +2706,8 @@ end
 (** Members specific to [action = "transform_response_html"] in {!Response_rule.t}. *)
 module Transform_response_html_rule : sig
   type t = {
-    action_parameters : Transform_response_html_rule_action_parameters.t option;
+    action_parameters :
+      Transform_response_html_rule_members_action_parameters.t option;
     description : string option;
         (** Example: [Apply a HTML transformation to the response.]. *)
   }
@@ -2689,7 +2716,7 @@ module Transform_response_html_rule : sig
   (** JSON codec. *)
 
   val make :
-    ?action_parameters:Transform_response_html_rule_action_parameters.t ->
+    ?action_parameters:Transform_response_html_rule_members_action_parameters.t ->
     ?description:string ->
     unit ->
     t

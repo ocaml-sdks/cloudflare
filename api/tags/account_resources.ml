@@ -2,139 +2,1436 @@
 
 [@@@warning "-30"]
 
+module Tagged_resource_object_access_application = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_access_application"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "access_application"; etag; id; name; tags; tags_updated_at }
+end
+
 module Tagged_resource_object_access_application_policy = struct
-  type t = { access_application_id : string; zone_id : string }
+  type t = {
+    type_ : string;
+    access_application_id : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
            ~kind:"Tagged_resource_object_access_application_policy"
-           (fun access_application_id zone_id ->
-             { access_application_id; zone_id })
+           (fun
+             type_
+             access_application_id
+             etag
+             id
+             name
+             tags
+             tags_updated_at
+             zone_id
+           ->
+             {
+               type_;
+               access_application_id;
+               etag;
+               id;
+               name;
+               tags;
+               tags_updated_at;
+               zone_id;
+             })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "access_application_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.access_application_id)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~access_application_id ~zone_id () =
-    { access_application_id; zone_id }
+  let make ~access_application_id ?(etag = "") ~id ~name ~tags ?tags_updated_at
+      ~zone_id () =
+    {
+      type_ = "access_application_policy";
+      access_application_id;
+      etag;
+      id;
+      name;
+      tags;
+      tags_updated_at;
+      zone_id;
+    }
+end
+
+module Tagged_resource_object_access_group = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_access_group"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "access_group"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_access_service_token = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_access_service_token"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "access_service_token"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_account = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_account"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "account"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_account_ruleset = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_account_ruleset"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "account_ruleset"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_ai_gateway = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_ai_gateway"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "ai_gateway"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_ai_search_instance = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_ai_search_instance"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "ai_search_instance"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_ai_search_namespace = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_ai_search_namespace"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "ai_search_namespace"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_alerting_policy = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_alerting_policy"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "alerting_policy"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_alerting_webhook = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_alerting_webhook"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "alerting_webhook"; etag; id; name; tags; tags_updated_at }
 end
 
 module Tagged_resource_object_api_gateway_operation = struct
-  type t = { zone_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Tagged_resource_object_api_gateway_operation"
-           (fun zone_id -> { zone_id })
+           (fun type_ etag id name tags tags_updated_at zone_id ->
+             { type_; etag; id; name; tags; tags_updated_at; zone_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~zone_id () = { zone_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~zone_id () =
+    {
+      type_ = "api_gateway_operation";
+      etag;
+      id;
+      name;
+      tags;
+      tags_updated_at;
+      zone_id;
+    }
+end
+
+module Tagged_resource_object_app_library_application = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_app_library_application"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "app_library_application"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_cloudflared_tunnel = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_cloudflared_tunnel"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "cloudflared_tunnel"; etag; id; name; tags; tags_updated_at }
 end
 
 module Tagged_resource_object_custom_certificate = struct
-  type t = { zone_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Tagged_resource_object_custom_certificate"
-           (fun zone_id -> { zone_id })
+           (fun type_ etag id name tags tags_updated_at zone_id ->
+             { type_; etag; id; name; tags; tags_updated_at; zone_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~zone_id () = { zone_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~zone_id () =
+    {
+      type_ = "custom_certificate";
+      etag;
+      id;
+      name;
+      tags;
+      tags_updated_at;
+      zone_id;
+    }
 end
 
 module Tagged_resource_object_custom_hostname = struct
-  type t = { zone_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Tagged_resource_object_custom_hostname"
-           (fun zone_id -> { zone_id })
+           (fun type_ etag id name tags tags_updated_at zone_id ->
+             { type_; etag; id; name; tags; tags_updated_at; zone_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~zone_id () = { zone_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~zone_id () =
+    {
+      type_ = "custom_hostname";
+      etag;
+      id;
+      name;
+      tags;
+      tags_updated_at;
+      zone_id;
+    }
+end
+
+module Tagged_resource_object_cws_deployment = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_cws_deployment"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "cws_deployment"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_cws_policy = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_cws_policy"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "cws_policy"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_cws_policy_set = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_cws_policy_set"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "cws_policy_set"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_cws_workload = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_cws_workload"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "cws_workload"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_d1_database = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_d1_database"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "d1_database"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_device = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_device"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "device"; etag; id; name; tags; tags_updated_at }
 end
 
 module Tagged_resource_object_dns_record = struct
-  type t = { zone_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Tagged_resource_object_dns_record"
-           (fun zone_id -> { zone_id })
+           (fun type_ etag id name tags tags_updated_at zone_id ->
+             { type_; etag; id; name; tags; tags_updated_at; zone_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~zone_id () = { zone_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~zone_id () =
+    { type_ = "dns_record"; etag; id; name; tags; tags_updated_at; zone_id }
+end
+
+module Tagged_resource_object_durable_object_namespace = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Tagged_resource_object_durable_object_namespace"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    {
+      type_ = "durable_object_namespace";
+      etag;
+      id;
+      name;
+      tags;
+      tags_updated_at;
+    }
+end
+
+module Tagged_resource_object_gateway_list = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_gateway_list"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "gateway_list"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_gateway_rule = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_gateway_rule"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "gateway_rule"; etag; id; name; tags; tags_updated_at }
 end
 
 module Tagged_resource_object_healthcheck = struct
-  type t = { zone_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Tagged_resource_object_healthcheck"
-           (fun zone_id -> { zone_id })
+           (fun type_ etag id name tags tags_updated_at zone_id ->
+             { type_; etag; id; name; tags; tags_updated_at; zone_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~zone_id () = { zone_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~zone_id () =
+    { type_ = "healthcheck"; etag; id; name; tags; tags_updated_at; zone_id }
+end
+
+module Tagged_resource_object_image = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_image"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "image"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_infrastructure_target = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_infrastructure_target"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "infrastructure_target"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_kv_namespace = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_kv_namespace"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "kv_namespace"; etag; id; name; tags; tags_updated_at }
 end
 
 module Tagged_resource_object_load_balancer = struct
-  type t = { zone_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Tagged_resource_object_load_balancer"
-           (fun zone_id -> { zone_id })
+           (fun type_ etag id name tags tags_updated_at zone_id ->
+             { type_; etag; id; name; tags; tags_updated_at; zone_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~zone_id () = { zone_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~zone_id () =
+    { type_ = "load_balancer"; etag; id; name; tags; tags_updated_at; zone_id }
+end
+
+module Tagged_resource_object_load_balancer_monitor = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_load_balancer_monitor"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "load_balancer_monitor"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_load_balancer_pool = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_load_balancer_pool"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "load_balancer_pool"; etag; id; name; tags; tags_updated_at }
 end
 
 module Tagged_resource_object_managed_client_certificate = struct
-  type t = { zone_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
            ~kind:"Tagged_resource_object_managed_client_certificate"
-           (fun zone_id -> { zone_id })
+           (fun type_ etag id name tags tags_updated_at zone_id ->
+             { type_; etag; id; name; tags; tags_updated_at; zone_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~zone_id () = { zone_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~zone_id () =
+    {
+      type_ = "managed_client_certificate";
+      etag;
+      id;
+      name;
+      tags;
+      tags_updated_at;
+      zone_id;
+    }
 end
 
 module Namespace_worker_navigation = struct
@@ -166,645 +1463,1254 @@ module Namespace_worker_navigation = struct
 end
 
 module Tagged_resource_object_namespace_worker = struct
-  type t = { navigation : Namespace_worker_navigation.t option }
+  type t = {
+    navigation : Namespace_worker_navigation.t option;
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Tagged_resource_object_namespace_worker"
-           (fun navigation -> { navigation })
+           (fun navigation type_ etag id name tags tags_updated_at ->
+             { navigation; type_; etag; id; name; tags; tags_updated_at })
         |> Jsont.Object.mem "navigation"
              (Jsont.option Namespace_worker_navigation.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.navigation)
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?navigation () = { navigation }
+  let make ?navigation ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    {
+      navigation;
+      type_ = "namespace_worker";
+      etag;
+      id;
+      name;
+      tags;
+      tags_updated_at;
+    }
+end
+
+module Tagged_resource_object_pages_project = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_pages_project"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "pages_project"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_queue = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_queue"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "queue"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_r2_bucket = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_r2_bucket"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "r2_bucket"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_resource_share = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_resource_share"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "resource_share"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_stream_live_input = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_stream_live_input"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "stream_live_input"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_stream_video = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_stream_video"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "stream_video"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_vectorize_index = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_vectorize_index"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "vectorize_index"; etag; id; name; tags; tags_updated_at }
+end
+
+module Tagged_resource_object_worker = struct
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tagged_resource_object_worker"
+           (fun type_ etag id name tags tags_updated_at ->
+             { type_; etag; id; name; tags; tags_updated_at })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at () =
+    { type_ = "worker"; etag; id; name; tags; tags_updated_at }
 end
 
 module Tagged_resource_object_worker_route = struct
-  type t = { zone_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Tagged_resource_object_worker_route"
-           (fun zone_id -> { zone_id })
+           (fun type_ etag id name tags tags_updated_at zone_id ->
+             { type_; etag; id; name; tags; tags_updated_at; zone_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~zone_id () = { zone_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~zone_id () =
+    { type_ = "worker_route"; etag; id; name; tags; tags_updated_at; zone_id }
 end
 
 module Tagged_resource_object_worker_version = struct
-  type t = { worker_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    worker_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Tagged_resource_object_worker_version"
-           (fun worker_id -> { worker_id })
+           (fun type_ etag id name tags tags_updated_at worker_id ->
+             { type_; etag; id; name; tags; tags_updated_at; worker_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "worker_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.worker_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~worker_id () = { worker_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~worker_id () =
+    {
+      type_ = "worker_version";
+      etag;
+      id;
+      name;
+      tags;
+      tags_updated_at;
+      worker_id;
+    }
 end
 
 module Tagged_resource_object_zone = struct
-  type t = { zone_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Tagged_resource_object_zone" (fun zone_id ->
-             { zone_id })
+        (Jsont.Object.map ~kind:"Tagged_resource_object_zone"
+           (fun type_ etag id name tags tags_updated_at zone_id ->
+             { type_; etag; id; name; tags; tags_updated_at; zone_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~zone_id () = { zone_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~zone_id () =
+    { type_ = "zone"; etag; id; name; tags; tags_updated_at; zone_id }
 end
 
 module Tagged_resource_object_zone_ruleset = struct
-  type t = { zone_id : string }
+  type t = {
+    type_ : string;
+    etag : string;
+    id : string;
+    name : string;
+    tags : string Cloudflare_runtime.String_map.t;
+    tags_updated_at : Ptime.t option;
+    zone_id : string;
+  }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Tagged_resource_object_zone_ruleset"
-           (fun zone_id -> { zone_id })
+           (fun type_ etag id name tags tags_updated_at zone_id ->
+             { type_; etag; id; name; tags; tags_updated_at; zone_id })
+        |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
+        |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tags"
+             (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Cloudflare_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tags)
+        |> Jsont.Object.mem "tags_updated_at"
+             (Cloudflare_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tags_updated_at)
         |> Jsont.Object.mem "zone_id"
              (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
              ~enc:(fun (r : t) -> r.zone_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~zone_id () = { zone_id }
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~zone_id () =
+    { type_ = "zone_ruleset"; etag; id; name; tags; tags_updated_at; zone_id }
 end
 
 module Tagged_resource_object = struct
-  type case =
-    | Access_application
+  type t =
+    | Access_application of Tagged_resource_object_access_application.t
     | Access_application_policy of
         Tagged_resource_object_access_application_policy.t
-    | Access_group
-    | Access_service_token
-    | Account
-    | Account_ruleset
-    | Ai_gateway
-    | Ai_search_instance
-    | Ai_search_namespace
-    | Alerting_policy
-    | Alerting_webhook
+    | Access_group of Tagged_resource_object_access_group.t
+    | Access_service_token of Tagged_resource_object_access_service_token.t
+    | Account of Tagged_resource_object_account.t
+    | Account_ruleset of Tagged_resource_object_account_ruleset.t
+    | Ai_gateway of Tagged_resource_object_ai_gateway.t
+    | Ai_search_instance of Tagged_resource_object_ai_search_instance.t
+    | Ai_search_namespace of Tagged_resource_object_ai_search_namespace.t
+    | Alerting_policy of Tagged_resource_object_alerting_policy.t
+    | Alerting_webhook of Tagged_resource_object_alerting_webhook.t
     | Api_gateway_operation of Tagged_resource_object_api_gateway_operation.t
-    | App_library_application
-    | Cloudflared_tunnel
+    | App_library_application of
+        Tagged_resource_object_app_library_application.t
+    | Cloudflared_tunnel of Tagged_resource_object_cloudflared_tunnel.t
     | Custom_certificate of Tagged_resource_object_custom_certificate.t
     | Custom_hostname of Tagged_resource_object_custom_hostname.t
-    | Cws_deployment
-    | Cws_policy
-    | Cws_policy_set
-    | Cws_workload
-    | D1_database
-    | Device
+    | Cws_deployment of Tagged_resource_object_cws_deployment.t
+    | Cws_policy of Tagged_resource_object_cws_policy.t
+    | Cws_policy_set of Tagged_resource_object_cws_policy_set.t
+    | Cws_workload of Tagged_resource_object_cws_workload.t
+    | D1_database of Tagged_resource_object_d1_database.t
+    | Device of Tagged_resource_object_device.t
     | Dns_record of Tagged_resource_object_dns_record.t
-    | Durable_object_namespace
-    | Gateway_list
-    | Gateway_rule
+    | Durable_object_namespace of
+        Tagged_resource_object_durable_object_namespace.t
+    | Gateway_list of Tagged_resource_object_gateway_list.t
+    | Gateway_rule of Tagged_resource_object_gateway_rule.t
     | Healthcheck of Tagged_resource_object_healthcheck.t
-    | Image
-    | Infrastructure_target
-    | Kv_namespace
+    | Image of Tagged_resource_object_image.t
+    | Infrastructure_target of Tagged_resource_object_infrastructure_target.t
+    | Kv_namespace of Tagged_resource_object_kv_namespace.t
     | Load_balancer of Tagged_resource_object_load_balancer.t
-    | Load_balancer_monitor
-    | Load_balancer_pool
+    | Load_balancer_monitor of Tagged_resource_object_load_balancer_monitor.t
+    | Load_balancer_pool of Tagged_resource_object_load_balancer_pool.t
     | Managed_client_certificate of
         Tagged_resource_object_managed_client_certificate.t
     | Namespace_worker of Tagged_resource_object_namespace_worker.t
-    | Pages_project
-    | Queue
-    | R2_bucket
-    | Resource_share
-    | Stream_live_input
-    | Stream_video
-    | Vectorize_index
-    | Worker
+    | Pages_project of Tagged_resource_object_pages_project.t
+    | Queue of Tagged_resource_object_queue.t
+    | R2_bucket of Tagged_resource_object_r2_bucket.t
+    | Resource_share of Tagged_resource_object_resource_share.t
+    | Stream_live_input of Tagged_resource_object_stream_live_input.t
+    | Stream_video of Tagged_resource_object_stream_video.t
+    | Vectorize_index of Tagged_resource_object_vectorize_index.t
+    | Worker of Tagged_resource_object_worker.t
     | Worker_route of Tagged_resource_object_worker_route.t
     | Worker_version of Tagged_resource_object_worker_version.t
     | Zone of Tagged_resource_object_zone.t
     | Zone_ruleset of Tagged_resource_object_zone_ruleset.t
     | Other of Jsont.json
 
-  type t = {
-    etag : string;
-    id : string;
-    name : string;
-    tags : string Cloudflare_runtime.String_map.t;
-    tags_updated_at : Ptime.t option;
-    type_ : case;
-  }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "access_application";
-             "access_application_policy";
-             "access_group";
-             "access_service_token";
-             "account";
-             "account_ruleset";
-             "ai_gateway";
-             "ai_search_instance";
-             "ai_search_namespace";
-             "alerting_policy";
-             "alerting_webhook";
-             "api_gateway_operation";
-             "app_library_application";
-             "cloudflared_tunnel";
-             "custom_certificate";
-             "custom_hostname";
-             "cws_deployment";
-             "cws_policy";
-             "cws_policy_set";
-             "cws_workload";
-             "d1_database";
-             "device";
-             "dns_record";
-             "durable_object_namespace";
-             "gateway_list";
-             "gateway_rule";
-             "healthcheck";
-             "image";
-             "infrastructure_target";
-             "kv_namespace";
-             "load_balancer";
-             "load_balancer_monitor";
-             "load_balancer_pool";
-             "managed_client_certificate";
-             "namespace_worker";
-             "pages_project";
-             "queue";
-             "r2_bucket";
-             "resource_share";
-             "stream_live_input";
-             "stream_video";
-             "vectorize_index";
-             "worker";
-             "worker_route";
-             "worker_version";
-             "zone";
-             "zone_ruleset";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Access_application =
-           Jsont.Object.Case.map (Stdlib.Option.Some "access_application")
-             (Jsont.Object.map ~kind:"access_application" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Access_application)
-         in
-         let case_Access_application_policy =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "access_application_policy")
-             (object_codec
-                Tagged_resource_object_access_application_policy.jsont)
-             ~dec:(fun x -> Access_application_policy x)
-         in
-         let case_Access_group =
-           Jsont.Object.Case.map (Stdlib.Option.Some "access_group")
-             (Jsont.Object.map ~kind:"access_group" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Access_group)
-         in
-         let case_Access_service_token =
-           Jsont.Object.Case.map (Stdlib.Option.Some "access_service_token")
-             (Jsont.Object.map ~kind:"access_service_token" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Access_service_token)
-         in
-         let case_Account =
-           Jsont.Object.Case.map (Stdlib.Option.Some "account")
-             (Jsont.Object.map ~kind:"account" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Account)
-         in
-         let case_Account_ruleset =
-           Jsont.Object.Case.map (Stdlib.Option.Some "account_ruleset")
-             (Jsont.Object.map ~kind:"account_ruleset" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Account_ruleset)
-         in
-         let case_Ai_gateway =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ai_gateway")
-             (Jsont.Object.map ~kind:"ai_gateway" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Ai_gateway)
-         in
-         let case_Ai_search_instance =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ai_search_instance")
-             (Jsont.Object.map ~kind:"ai_search_instance" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Ai_search_instance)
-         in
-         let case_Ai_search_namespace =
-           Jsont.Object.Case.map (Stdlib.Option.Some "ai_search_namespace")
-             (Jsont.Object.map ~kind:"ai_search_namespace" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Ai_search_namespace)
-         in
-         let case_Alerting_policy =
-           Jsont.Object.Case.map (Stdlib.Option.Some "alerting_policy")
-             (Jsont.Object.map ~kind:"alerting_policy" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Alerting_policy)
-         in
-         let case_Alerting_webhook =
-           Jsont.Object.Case.map (Stdlib.Option.Some "alerting_webhook")
-             (Jsont.Object.map ~kind:"alerting_webhook" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Alerting_webhook)
-         in
-         let case_Api_gateway_operation =
-           Jsont.Object.Case.map (Stdlib.Option.Some "api_gateway_operation")
-             (object_codec Tagged_resource_object_api_gateway_operation.jsont)
-             ~dec:(fun x -> Api_gateway_operation x)
-         in
-         let case_App_library_application =
-           Jsont.Object.Case.map (Stdlib.Option.Some "app_library_application")
-             (Jsont.Object.map ~kind:"app_library_application" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> App_library_application)
-         in
-         let case_Cloudflared_tunnel =
-           Jsont.Object.Case.map (Stdlib.Option.Some "cloudflared_tunnel")
-             (Jsont.Object.map ~kind:"cloudflared_tunnel" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Cloudflared_tunnel)
-         in
-         let case_Custom_certificate =
-           Jsont.Object.Case.map (Stdlib.Option.Some "custom_certificate")
-             (object_codec Tagged_resource_object_custom_certificate.jsont)
-             ~dec:(fun x -> Custom_certificate x)
-         in
-         let case_Custom_hostname =
-           Jsont.Object.Case.map (Stdlib.Option.Some "custom_hostname")
-             (object_codec Tagged_resource_object_custom_hostname.jsont)
-             ~dec:(fun x -> Custom_hostname x)
-         in
-         let case_Cws_deployment =
-           Jsont.Object.Case.map (Stdlib.Option.Some "cws_deployment")
-             (Jsont.Object.map ~kind:"cws_deployment" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Cws_deployment)
-         in
-         let case_Cws_policy =
-           Jsont.Object.Case.map (Stdlib.Option.Some "cws_policy")
-             (Jsont.Object.map ~kind:"cws_policy" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Cws_policy)
-         in
-         let case_Cws_policy_set =
-           Jsont.Object.Case.map (Stdlib.Option.Some "cws_policy_set")
-             (Jsont.Object.map ~kind:"cws_policy_set" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Cws_policy_set)
-         in
-         let case_Cws_workload =
-           Jsont.Object.Case.map (Stdlib.Option.Some "cws_workload")
-             (Jsont.Object.map ~kind:"cws_workload" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Cws_workload)
-         in
-         let case_D1_database =
-           Jsont.Object.Case.map (Stdlib.Option.Some "d1_database")
-             (Jsont.Object.map ~kind:"d1_database" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> D1_database)
-         in
-         let case_Device =
-           Jsont.Object.Case.map (Stdlib.Option.Some "device")
-             (Jsont.Object.map ~kind:"device" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Device)
-         in
-         let case_Dns_record =
-           Jsont.Object.Case.map (Stdlib.Option.Some "dns_record")
-             (object_codec Tagged_resource_object_dns_record.jsont)
-             ~dec:(fun x -> Dns_record x)
-         in
-         let case_Durable_object_namespace =
-           Jsont.Object.Case.map (Stdlib.Option.Some "durable_object_namespace")
-             (Jsont.Object.map ~kind:"durable_object_namespace" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Durable_object_namespace)
-         in
-         let case_Gateway_list =
-           Jsont.Object.Case.map (Stdlib.Option.Some "gateway_list")
-             (Jsont.Object.map ~kind:"gateway_list" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Gateway_list)
-         in
-         let case_Gateway_rule =
-           Jsont.Object.Case.map (Stdlib.Option.Some "gateway_rule")
-             (Jsont.Object.map ~kind:"gateway_rule" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Gateway_rule)
-         in
-         let case_Healthcheck =
-           Jsont.Object.Case.map (Stdlib.Option.Some "healthcheck")
-             (object_codec Tagged_resource_object_healthcheck.jsont)
-             ~dec:(fun x -> Healthcheck x)
-         in
-         let case_Image =
-           Jsont.Object.Case.map (Stdlib.Option.Some "image")
-             (Jsont.Object.map ~kind:"image" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Image)
-         in
-         let case_Infrastructure_target =
-           Jsont.Object.Case.map (Stdlib.Option.Some "infrastructure_target")
-             (Jsont.Object.map ~kind:"infrastructure_target" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Infrastructure_target)
-         in
-         let case_Kv_namespace =
-           Jsont.Object.Case.map (Stdlib.Option.Some "kv_namespace")
-             (Jsont.Object.map ~kind:"kv_namespace" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Kv_namespace)
-         in
-         let case_Load_balancer =
-           Jsont.Object.Case.map (Stdlib.Option.Some "load_balancer")
-             (object_codec Tagged_resource_object_load_balancer.jsont)
-             ~dec:(fun x -> Load_balancer x)
-         in
-         let case_Load_balancer_monitor =
-           Jsont.Object.Case.map (Stdlib.Option.Some "load_balancer_monitor")
-             (Jsont.Object.map ~kind:"load_balancer_monitor" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Load_balancer_monitor)
-         in
-         let case_Load_balancer_pool =
-           Jsont.Object.Case.map (Stdlib.Option.Some "load_balancer_pool")
-             (Jsont.Object.map ~kind:"load_balancer_pool" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Load_balancer_pool)
-         in
-         let case_Managed_client_certificate =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "managed_client_certificate")
-             (object_codec
-                Tagged_resource_object_managed_client_certificate.jsont)
-             ~dec:(fun x -> Managed_client_certificate x)
-         in
-         let case_Namespace_worker =
-           Jsont.Object.Case.map (Stdlib.Option.Some "namespace_worker")
-             (object_codec Tagged_resource_object_namespace_worker.jsont)
-             ~dec:(fun x -> Namespace_worker x)
-         in
-         let case_Pages_project =
-           Jsont.Object.Case.map (Stdlib.Option.Some "pages_project")
-             (Jsont.Object.map ~kind:"pages_project" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Pages_project)
-         in
-         let case_Queue =
-           Jsont.Object.Case.map (Stdlib.Option.Some "queue")
-             (Jsont.Object.map ~kind:"queue" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Queue)
-         in
-         let case_R2_bucket =
-           Jsont.Object.Case.map (Stdlib.Option.Some "r2_bucket")
-             (Jsont.Object.map ~kind:"r2_bucket" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> R2_bucket)
-         in
-         let case_Resource_share =
-           Jsont.Object.Case.map (Stdlib.Option.Some "resource_share")
-             (Jsont.Object.map ~kind:"resource_share" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Resource_share)
-         in
-         let case_Stream_live_input =
-           Jsont.Object.Case.map (Stdlib.Option.Some "stream_live_input")
-             (Jsont.Object.map ~kind:"stream_live_input" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Stream_live_input)
-         in
-         let case_Stream_video =
-           Jsont.Object.Case.map (Stdlib.Option.Some "stream_video")
-             (Jsont.Object.map ~kind:"stream_video" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Stream_video)
-         in
-         let case_Vectorize_index =
-           Jsont.Object.Case.map (Stdlib.Option.Some "vectorize_index")
-             (Jsont.Object.map ~kind:"vectorize_index" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Vectorize_index)
-         in
-         let case_Worker =
-           Jsont.Object.Case.map (Stdlib.Option.Some "worker")
-             (Jsont.Object.map ~kind:"worker" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Worker)
-         in
-         let case_Worker_route =
-           Jsont.Object.Case.map (Stdlib.Option.Some "worker_route")
-             (object_codec Tagged_resource_object_worker_route.jsont)
-             ~dec:(fun x -> Worker_route x)
-         in
-         let case_Worker_version =
-           Jsont.Object.Case.map (Stdlib.Option.Some "worker_version")
-             (object_codec Tagged_resource_object_worker_version.jsont)
-             ~dec:(fun x -> Worker_version x)
-         in
-         let case_Zone =
-           Jsont.Object.Case.map (Stdlib.Option.Some "zone")
-             (object_codec Tagged_resource_object_zone.jsont) ~dec:(fun x ->
-               Zone x)
-         in
-         let case_Zone_ruleset =
-           Jsont.Object.Case.map (Stdlib.Option.Some "zone_ruleset")
-             (object_codec Tagged_resource_object_zone_ruleset.jsont)
-             ~dec:(fun x -> Zone_ruleset x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Tagged_resource_object"
-           (fun etag id name tags tags_updated_at type_ ->
-             { etag; id; name; tags; tags_updated_at; type_ })
-         |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
-         |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-         |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-              ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-         |> Jsont.Object.mem "tags"
-              (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-                 (Jsont.Object.as_string_map Jsont.string))
-              ~dec_absent:Cloudflare_runtime.String_map.empty
-              ~enc:(fun (r : t) -> r.tags)
-         |> Jsont.Object.mem "tags_updated_at"
-              (Cloudflare_runtime.optional Openapi_runtime.date_time)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.tags_updated_at)
-         |> Jsont.Object.case_mem "type"
-              (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Access_application ->
-                    Jsont.Object.Case.value case_Access_application ()
-                | Access_application_policy x ->
-                    Jsont.Object.Case.value case_Access_application_policy x
-                | Access_group -> Jsont.Object.Case.value case_Access_group ()
-                | Access_service_token ->
-                    Jsont.Object.Case.value case_Access_service_token ()
-                | Account -> Jsont.Object.Case.value case_Account ()
-                | Account_ruleset ->
-                    Jsont.Object.Case.value case_Account_ruleset ()
-                | Ai_gateway -> Jsont.Object.Case.value case_Ai_gateway ()
-                | Ai_search_instance ->
-                    Jsont.Object.Case.value case_Ai_search_instance ()
-                | Ai_search_namespace ->
-                    Jsont.Object.Case.value case_Ai_search_namespace ()
-                | Alerting_policy ->
-                    Jsont.Object.Case.value case_Alerting_policy ()
-                | Alerting_webhook ->
-                    Jsont.Object.Case.value case_Alerting_webhook ()
-                | Api_gateway_operation x ->
-                    Jsont.Object.Case.value case_Api_gateway_operation x
-                | App_library_application ->
-                    Jsont.Object.Case.value case_App_library_application ()
-                | Cloudflared_tunnel ->
-                    Jsont.Object.Case.value case_Cloudflared_tunnel ()
-                | Custom_certificate x ->
-                    Jsont.Object.Case.value case_Custom_certificate x
-                | Custom_hostname x ->
-                    Jsont.Object.Case.value case_Custom_hostname x
-                | Cws_deployment ->
-                    Jsont.Object.Case.value case_Cws_deployment ()
-                | Cws_policy -> Jsont.Object.Case.value case_Cws_policy ()
-                | Cws_policy_set ->
-                    Jsont.Object.Case.value case_Cws_policy_set ()
-                | Cws_workload -> Jsont.Object.Case.value case_Cws_workload ()
-                | D1_database -> Jsont.Object.Case.value case_D1_database ()
-                | Device -> Jsont.Object.Case.value case_Device ()
-                | Dns_record x -> Jsont.Object.Case.value case_Dns_record x
-                | Durable_object_namespace ->
-                    Jsont.Object.Case.value case_Durable_object_namespace ()
-                | Gateway_list -> Jsont.Object.Case.value case_Gateway_list ()
-                | Gateway_rule -> Jsont.Object.Case.value case_Gateway_rule ()
-                | Healthcheck x -> Jsont.Object.Case.value case_Healthcheck x
-                | Image -> Jsont.Object.Case.value case_Image ()
-                | Infrastructure_target ->
-                    Jsont.Object.Case.value case_Infrastructure_target ()
-                | Kv_namespace -> Jsont.Object.Case.value case_Kv_namespace ()
-                | Load_balancer x ->
-                    Jsont.Object.Case.value case_Load_balancer x
-                | Load_balancer_monitor ->
-                    Jsont.Object.Case.value case_Load_balancer_monitor ()
-                | Load_balancer_pool ->
-                    Jsont.Object.Case.value case_Load_balancer_pool ()
-                | Managed_client_certificate x ->
-                    Jsont.Object.Case.value case_Managed_client_certificate x
-                | Namespace_worker x ->
-                    Jsont.Object.Case.value case_Namespace_worker x
-                | Pages_project -> Jsont.Object.Case.value case_Pages_project ()
-                | Queue -> Jsont.Object.Case.value case_Queue ()
-                | R2_bucket -> Jsont.Object.Case.value case_R2_bucket ()
-                | Resource_share ->
-                    Jsont.Object.Case.value case_Resource_share ()
-                | Stream_live_input ->
-                    Jsont.Object.Case.value case_Stream_live_input ()
-                | Stream_video -> Jsont.Object.Case.value case_Stream_video ()
-                | Vectorize_index ->
-                    Jsont.Object.Case.value case_Vectorize_index ()
-                | Worker -> Jsont.Object.Case.value case_Worker ()
-                | Worker_route x -> Jsont.Object.Case.value case_Worker_route x
-                | Worker_version x ->
-                    Jsont.Object.Case.value case_Worker_version x
-                | Zone x -> Jsont.Object.Case.value case_Zone x
-                | Zone_ruleset x -> Jsont.Object.Case.value case_Zone_ruleset x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Cloudflare_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Access_application;
-                  make case_Access_application_policy;
-                  make case_Access_group;
-                  make case_Access_service_token;
-                  make case_Account;
-                  make case_Account_ruleset;
-                  make case_Ai_gateway;
-                  make case_Ai_search_instance;
-                  make case_Ai_search_namespace;
-                  make case_Alerting_policy;
-                  make case_Alerting_webhook;
-                  make case_Api_gateway_operation;
-                  make case_App_library_application;
-                  make case_Cloudflared_tunnel;
-                  make case_Custom_certificate;
-                  make case_Custom_hostname;
-                  make case_Cws_deployment;
-                  make case_Cws_policy;
-                  make case_Cws_policy_set;
-                  make case_Cws_workload;
-                  make case_D1_database;
-                  make case_Device;
-                  make case_Dns_record;
-                  make case_Durable_object_namespace;
-                  make case_Gateway_list;
-                  make case_Gateway_rule;
-                  make case_Healthcheck;
-                  make case_Image;
-                  make case_Infrastructure_target;
-                  make case_Kv_namespace;
-                  make case_Load_balancer;
-                  make case_Load_balancer_monitor;
-                  make case_Load_balancer_pool;
-                  make case_Managed_client_certificate;
-                  make case_Namespace_worker;
-                  make case_Pages_project;
-                  make case_Queue;
-                  make case_R2_bucket;
-                  make case_Resource_share;
-                  make case_Stream_live_input;
-                  make case_Stream_video;
-                  make case_Vectorize_index;
-                  make case_Worker;
-                  make case_Worker_route;
-                  make case_Worker_version;
-                  make case_Zone;
-                  make case_Zone_ruleset;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Cloudflare_runtime.Tagged.union ~kind:"Tagged_resource_object"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "access_application" ->
+                 Access_application
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_access_application.jsont j)
+             | Stdlib.Option.Some "access_application_policy" ->
+                 Access_application_policy
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_access_application_policy.jsont j)
+             | Stdlib.Option.Some "access_group" ->
+                 Access_group
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_access_group.jsont j)
+             | Stdlib.Option.Some "access_service_token" ->
+                 Access_service_token
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_access_service_token.jsont j)
+             | Stdlib.Option.Some "account" ->
+                 Account
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_account.jsont j)
+             | Stdlib.Option.Some "account_ruleset" ->
+                 Account_ruleset
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_account_ruleset.jsont j)
+             | Stdlib.Option.Some "ai_gateway" ->
+                 Ai_gateway
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_ai_gateway.jsont j)
+             | Stdlib.Option.Some "ai_search_instance" ->
+                 Ai_search_instance
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_ai_search_instance.jsont j)
+             | Stdlib.Option.Some "ai_search_namespace" ->
+                 Ai_search_namespace
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_ai_search_namespace.jsont j)
+             | Stdlib.Option.Some "alerting_policy" ->
+                 Alerting_policy
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_alerting_policy.jsont j)
+             | Stdlib.Option.Some "alerting_webhook" ->
+                 Alerting_webhook
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_alerting_webhook.jsont j)
+             | Stdlib.Option.Some "api_gateway_operation" ->
+                 Api_gateway_operation
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_api_gateway_operation.jsont j)
+             | Stdlib.Option.Some "app_library_application" ->
+                 App_library_application
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_app_library_application.jsont j)
+             | Stdlib.Option.Some "cloudflared_tunnel" ->
+                 Cloudflared_tunnel
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_cloudflared_tunnel.jsont j)
+             | Stdlib.Option.Some "custom_certificate" ->
+                 Custom_certificate
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_custom_certificate.jsont j)
+             | Stdlib.Option.Some "custom_hostname" ->
+                 Custom_hostname
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_custom_hostname.jsont j)
+             | Stdlib.Option.Some "cws_deployment" ->
+                 Cws_deployment
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_cws_deployment.jsont j)
+             | Stdlib.Option.Some "cws_policy" ->
+                 Cws_policy
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_cws_policy.jsont j)
+             | Stdlib.Option.Some "cws_policy_set" ->
+                 Cws_policy_set
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_cws_policy_set.jsont j)
+             | Stdlib.Option.Some "cws_workload" ->
+                 Cws_workload
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_cws_workload.jsont j)
+             | Stdlib.Option.Some "d1_database" ->
+                 D1_database
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_d1_database.jsont j)
+             | Stdlib.Option.Some "device" ->
+                 Device
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_device.jsont j)
+             | Stdlib.Option.Some "dns_record" ->
+                 Dns_record
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_dns_record.jsont j)
+             | Stdlib.Option.Some "durable_object_namespace" ->
+                 Durable_object_namespace
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_durable_object_namespace.jsont j)
+             | Stdlib.Option.Some "gateway_list" ->
+                 Gateway_list
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_gateway_list.jsont j)
+             | Stdlib.Option.Some "gateway_rule" ->
+                 Gateway_rule
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_gateway_rule.jsont j)
+             | Stdlib.Option.Some "healthcheck" ->
+                 Healthcheck
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_healthcheck.jsont j)
+             | Stdlib.Option.Some "image" ->
+                 Image
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_image.jsont j)
+             | Stdlib.Option.Some "infrastructure_target" ->
+                 Infrastructure_target
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_infrastructure_target.jsont j)
+             | Stdlib.Option.Some "kv_namespace" ->
+                 Kv_namespace
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_kv_namespace.jsont j)
+             | Stdlib.Option.Some "load_balancer" ->
+                 Load_balancer
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_load_balancer.jsont j)
+             | Stdlib.Option.Some "load_balancer_monitor" ->
+                 Load_balancer_monitor
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_load_balancer_monitor.jsont j)
+             | Stdlib.Option.Some "load_balancer_pool" ->
+                 Load_balancer_pool
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_load_balancer_pool.jsont j)
+             | Stdlib.Option.Some "managed_client_certificate" ->
+                 Managed_client_certificate
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_managed_client_certificate.jsont j)
+             | Stdlib.Option.Some "namespace_worker" ->
+                 Namespace_worker
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_namespace_worker.jsont j)
+             | Stdlib.Option.Some "pages_project" ->
+                 Pages_project
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_pages_project.jsont j)
+             | Stdlib.Option.Some "queue" ->
+                 Queue
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_queue.jsont j)
+             | Stdlib.Option.Some "r2_bucket" ->
+                 R2_bucket
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_r2_bucket.jsont j)
+             | Stdlib.Option.Some "resource_share" ->
+                 Resource_share
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_resource_share.jsont j)
+             | Stdlib.Option.Some "stream_live_input" ->
+                 Stream_live_input
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_stream_live_input.jsont j)
+             | Stdlib.Option.Some "stream_video" ->
+                 Stream_video
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_stream_video.jsont j)
+             | Stdlib.Option.Some "vectorize_index" ->
+                 Vectorize_index
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_vectorize_index.jsont j)
+             | Stdlib.Option.Some "worker" ->
+                 Worker
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_worker.jsont j)
+             | Stdlib.Option.Some "worker_route" ->
+                 Worker_route
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_worker_route.jsont j)
+             | Stdlib.Option.Some "worker_version" ->
+                 Worker_version
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_worker_version.jsont j)
+             | Stdlib.Option.Some "zone" ->
+                 Zone
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_zone.jsont j)
+             | Stdlib.Option.Some "zone_ruleset" ->
+                 Zone_ruleset
+                   (Cloudflare_runtime.Tagged.case
+                      Tagged_resource_object_zone_ruleset.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Access_application x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "access_application"
+                   Tagged_resource_object_access_application.jsont x
+             | Access_application_policy x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "access_application_policy"
+                   Tagged_resource_object_access_application_policy.jsont x
+             | Access_group x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "access_group" Tagged_resource_object_access_group.jsont x
+             | Access_service_token x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "access_service_token"
+                   Tagged_resource_object_access_service_token.jsont x
+             | Account x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "account"
+                   Tagged_resource_object_account.jsont x
+             | Account_ruleset x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "account_ruleset"
+                   Tagged_resource_object_account_ruleset.jsont x
+             | Ai_gateway x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "ai_gateway"
+                   Tagged_resource_object_ai_gateway.jsont x
+             | Ai_search_instance x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "ai_search_instance"
+                   Tagged_resource_object_ai_search_instance.jsont x
+             | Ai_search_namespace x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "ai_search_namespace"
+                   Tagged_resource_object_ai_search_namespace.jsont x
+             | Alerting_policy x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "alerting_policy"
+                   Tagged_resource_object_alerting_policy.jsont x
+             | Alerting_webhook x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "alerting_webhook"
+                   Tagged_resource_object_alerting_webhook.jsont x
+             | Api_gateway_operation x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "api_gateway_operation"
+                   Tagged_resource_object_api_gateway_operation.jsont x
+             | App_library_application x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "app_library_application"
+                   Tagged_resource_object_app_library_application.jsont x
+             | Cloudflared_tunnel x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "cloudflared_tunnel"
+                   Tagged_resource_object_cloudflared_tunnel.jsont x
+             | Custom_certificate x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "custom_certificate"
+                   Tagged_resource_object_custom_certificate.jsont x
+             | Custom_hostname x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "custom_hostname"
+                   Tagged_resource_object_custom_hostname.jsont x
+             | Cws_deployment x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "cws_deployment" Tagged_resource_object_cws_deployment.jsont
+                   x
+             | Cws_policy x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "cws_policy"
+                   Tagged_resource_object_cws_policy.jsont x
+             | Cws_policy_set x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "cws_policy_set" Tagged_resource_object_cws_policy_set.jsont
+                   x
+             | Cws_workload x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "cws_workload" Tagged_resource_object_cws_workload.jsont x
+             | D1_database x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "d1_database"
+                   Tagged_resource_object_d1_database.jsont x
+             | Device x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "device"
+                   Tagged_resource_object_device.jsont x
+             | Dns_record x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "dns_record"
+                   Tagged_resource_object_dns_record.jsont x
+             | Durable_object_namespace x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "durable_object_namespace"
+                   Tagged_resource_object_durable_object_namespace.jsont x
+             | Gateway_list x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "gateway_list" Tagged_resource_object_gateway_list.jsont x
+             | Gateway_rule x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "gateway_rule" Tagged_resource_object_gateway_rule.jsont x
+             | Healthcheck x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "healthcheck"
+                   Tagged_resource_object_healthcheck.jsont x
+             | Image x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "image"
+                   Tagged_resource_object_image.jsont x
+             | Infrastructure_target x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "infrastructure_target"
+                   Tagged_resource_object_infrastructure_target.jsont x
+             | Kv_namespace x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "kv_namespace" Tagged_resource_object_kv_namespace.jsont x
+             | Load_balancer x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "load_balancer" Tagged_resource_object_load_balancer.jsont x
+             | Load_balancer_monitor x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "load_balancer_monitor"
+                   Tagged_resource_object_load_balancer_monitor.jsont x
+             | Load_balancer_pool x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "load_balancer_pool"
+                   Tagged_resource_object_load_balancer_pool.jsont x
+             | Managed_client_certificate x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "managed_client_certificate"
+                   Tagged_resource_object_managed_client_certificate.jsont x
+             | Namespace_worker x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "namespace_worker"
+                   Tagged_resource_object_namespace_worker.jsont x
+             | Pages_project x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "pages_project" Tagged_resource_object_pages_project.jsont x
+             | Queue x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "queue"
+                   Tagged_resource_object_queue.jsont x
+             | R2_bucket x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "r2_bucket"
+                   Tagged_resource_object_r2_bucket.jsont x
+             | Resource_share x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "resource_share" Tagged_resource_object_resource_share.jsont
+                   x
+             | Stream_live_input x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "stream_live_input"
+                   Tagged_resource_object_stream_live_input.jsont x
+             | Stream_video x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "stream_video" Tagged_resource_object_stream_video.jsont x
+             | Vectorize_index x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "vectorize_index"
+                   Tagged_resource_object_vectorize_index.jsont x
+             | Worker x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "worker"
+                   Tagged_resource_object_worker.jsont x
+             | Worker_route x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "worker_route" Tagged_resource_object_worker_route.jsont x
+             | Worker_version x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "worker_version" Tagged_resource_object_worker_version.jsont
+                   x
+             | Zone x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type" "zone"
+                   Tagged_resource_object_zone.jsont x
+             | Zone_ruleset x ->
+                 Cloudflare_runtime.Tagged.encode_case ~tag:"type"
+                   "zone_ruleset" Tagged_resource_object_zone_ruleset.jsont x
+             | Other j -> j)))
 
-  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~type_ () =
-    { etag; id; name; tags; tags_updated_at; type_ }
+  module Shared__ = struct
+    type t = {
+      etag : string;
+      id : string;
+      name : string;
+      tags : string Cloudflare_runtime.String_map.t;
+      tags_updated_at : Ptime.t option;
+    }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Tagged_resource_object"
+             (fun etag id name tags tags_updated_at ->
+               { etag; id; name; tags; tags_updated_at })
+          |> Jsont.Object.mem "etag"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.etag)
+          |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+               ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+          |> Jsont.Object.mem "name"
+               (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+               ~enc:(fun (r : t) -> r.name)
+          |> Jsont.Object.mem "tags"
+               (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+                  (Jsont.Object.as_string_map Jsont.string))
+               ~dec_absent:Cloudflare_runtime.String_map.empty
+               ~enc:(fun (r : t) -> r.tags)
+          |> Jsont.Object.mem "tags_updated_at"
+               (Cloudflare_runtime.optional Openapi_runtime.date_time)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.tags_updated_at)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let etag = function
+    | Access_application x -> x.etag
+    | Access_application_policy x -> x.etag
+    | Access_group x -> x.etag
+    | Access_service_token x -> x.etag
+    | Account x -> x.etag
+    | Account_ruleset x -> x.etag
+    | Ai_gateway x -> x.etag
+    | Ai_search_instance x -> x.etag
+    | Ai_search_namespace x -> x.etag
+    | Alerting_policy x -> x.etag
+    | Alerting_webhook x -> x.etag
+    | Api_gateway_operation x -> x.etag
+    | App_library_application x -> x.etag
+    | Cloudflared_tunnel x -> x.etag
+    | Custom_certificate x -> x.etag
+    | Custom_hostname x -> x.etag
+    | Cws_deployment x -> x.etag
+    | Cws_policy x -> x.etag
+    | Cws_policy_set x -> x.etag
+    | Cws_workload x -> x.etag
+    | D1_database x -> x.etag
+    | Device x -> x.etag
+    | Dns_record x -> x.etag
+    | Durable_object_namespace x -> x.etag
+    | Gateway_list x -> x.etag
+    | Gateway_rule x -> x.etag
+    | Healthcheck x -> x.etag
+    | Image x -> x.etag
+    | Infrastructure_target x -> x.etag
+    | Kv_namespace x -> x.etag
+    | Load_balancer x -> x.etag
+    | Load_balancer_monitor x -> x.etag
+    | Load_balancer_pool x -> x.etag
+    | Managed_client_certificate x -> x.etag
+    | Namespace_worker x -> x.etag
+    | Pages_project x -> x.etag
+    | Queue x -> x.etag
+    | R2_bucket x -> x.etag
+    | Resource_share x -> x.etag
+    | Stream_live_input x -> x.etag
+    | Stream_video x -> x.etag
+    | Vectorize_index x -> x.etag
+    | Worker x -> x.etag
+    | Worker_route x -> x.etag
+    | Worker_version x -> x.etag
+    | Zone x -> x.etag
+    | Zone_ruleset x -> x.etag
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).etag
+
+  let id = function
+    | Access_application x -> x.id
+    | Access_application_policy x -> x.id
+    | Access_group x -> x.id
+    | Access_service_token x -> x.id
+    | Account x -> x.id
+    | Account_ruleset x -> x.id
+    | Ai_gateway x -> x.id
+    | Ai_search_instance x -> x.id
+    | Ai_search_namespace x -> x.id
+    | Alerting_policy x -> x.id
+    | Alerting_webhook x -> x.id
+    | Api_gateway_operation x -> x.id
+    | App_library_application x -> x.id
+    | Cloudflared_tunnel x -> x.id
+    | Custom_certificate x -> x.id
+    | Custom_hostname x -> x.id
+    | Cws_deployment x -> x.id
+    | Cws_policy x -> x.id
+    | Cws_policy_set x -> x.id
+    | Cws_workload x -> x.id
+    | D1_database x -> x.id
+    | Device x -> x.id
+    | Dns_record x -> x.id
+    | Durable_object_namespace x -> x.id
+    | Gateway_list x -> x.id
+    | Gateway_rule x -> x.id
+    | Healthcheck x -> x.id
+    | Image x -> x.id
+    | Infrastructure_target x -> x.id
+    | Kv_namespace x -> x.id
+    | Load_balancer x -> x.id
+    | Load_balancer_monitor x -> x.id
+    | Load_balancer_pool x -> x.id
+    | Managed_client_certificate x -> x.id
+    | Namespace_worker x -> x.id
+    | Pages_project x -> x.id
+    | Queue x -> x.id
+    | R2_bucket x -> x.id
+    | Resource_share x -> x.id
+    | Stream_live_input x -> x.id
+    | Stream_video x -> x.id
+    | Vectorize_index x -> x.id
+    | Worker x -> x.id
+    | Worker_route x -> x.id
+    | Worker_version x -> x.id
+    | Zone x -> x.id
+    | Zone_ruleset x -> x.id
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).id
+
+  let name = function
+    | Access_application x -> x.name
+    | Access_application_policy x -> x.name
+    | Access_group x -> x.name
+    | Access_service_token x -> x.name
+    | Account x -> x.name
+    | Account_ruleset x -> x.name
+    | Ai_gateway x -> x.name
+    | Ai_search_instance x -> x.name
+    | Ai_search_namespace x -> x.name
+    | Alerting_policy x -> x.name
+    | Alerting_webhook x -> x.name
+    | Api_gateway_operation x -> x.name
+    | App_library_application x -> x.name
+    | Cloudflared_tunnel x -> x.name
+    | Custom_certificate x -> x.name
+    | Custom_hostname x -> x.name
+    | Cws_deployment x -> x.name
+    | Cws_policy x -> x.name
+    | Cws_policy_set x -> x.name
+    | Cws_workload x -> x.name
+    | D1_database x -> x.name
+    | Device x -> x.name
+    | Dns_record x -> x.name
+    | Durable_object_namespace x -> x.name
+    | Gateway_list x -> x.name
+    | Gateway_rule x -> x.name
+    | Healthcheck x -> x.name
+    | Image x -> x.name
+    | Infrastructure_target x -> x.name
+    | Kv_namespace x -> x.name
+    | Load_balancer x -> x.name
+    | Load_balancer_monitor x -> x.name
+    | Load_balancer_pool x -> x.name
+    | Managed_client_certificate x -> x.name
+    | Namespace_worker x -> x.name
+    | Pages_project x -> x.name
+    | Queue x -> x.name
+    | R2_bucket x -> x.name
+    | Resource_share x -> x.name
+    | Stream_live_input x -> x.name
+    | Stream_video x -> x.name
+    | Vectorize_index x -> x.name
+    | Worker x -> x.name
+    | Worker_route x -> x.name
+    | Worker_version x -> x.name
+    | Zone x -> x.name
+    | Zone_ruleset x -> x.name
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).name
+
+  let tags = function
+    | Access_application x -> x.tags
+    | Access_application_policy x -> x.tags
+    | Access_group x -> x.tags
+    | Access_service_token x -> x.tags
+    | Account x -> x.tags
+    | Account_ruleset x -> x.tags
+    | Ai_gateway x -> x.tags
+    | Ai_search_instance x -> x.tags
+    | Ai_search_namespace x -> x.tags
+    | Alerting_policy x -> x.tags
+    | Alerting_webhook x -> x.tags
+    | Api_gateway_operation x -> x.tags
+    | App_library_application x -> x.tags
+    | Cloudflared_tunnel x -> x.tags
+    | Custom_certificate x -> x.tags
+    | Custom_hostname x -> x.tags
+    | Cws_deployment x -> x.tags
+    | Cws_policy x -> x.tags
+    | Cws_policy_set x -> x.tags
+    | Cws_workload x -> x.tags
+    | D1_database x -> x.tags
+    | Device x -> x.tags
+    | Dns_record x -> x.tags
+    | Durable_object_namespace x -> x.tags
+    | Gateway_list x -> x.tags
+    | Gateway_rule x -> x.tags
+    | Healthcheck x -> x.tags
+    | Image x -> x.tags
+    | Infrastructure_target x -> x.tags
+    | Kv_namespace x -> x.tags
+    | Load_balancer x -> x.tags
+    | Load_balancer_monitor x -> x.tags
+    | Load_balancer_pool x -> x.tags
+    | Managed_client_certificate x -> x.tags
+    | Namespace_worker x -> x.tags
+    | Pages_project x -> x.tags
+    | Queue x -> x.tags
+    | R2_bucket x -> x.tags
+    | Resource_share x -> x.tags
+    | Stream_live_input x -> x.tags
+    | Stream_video x -> x.tags
+    | Vectorize_index x -> x.tags
+    | Worker x -> x.tags
+    | Worker_route x -> x.tags
+    | Worker_version x -> x.tags
+    | Zone x -> x.tags
+    | Zone_ruleset x -> x.tags
+    | Other j -> (Cloudflare_runtime.Tagged.case Shared__.jsont j).tags
+
+  let tags_updated_at = function
+    | Access_application x -> x.tags_updated_at
+    | Access_application_policy x -> x.tags_updated_at
+    | Access_group x -> x.tags_updated_at
+    | Access_service_token x -> x.tags_updated_at
+    | Account x -> x.tags_updated_at
+    | Account_ruleset x -> x.tags_updated_at
+    | Ai_gateway x -> x.tags_updated_at
+    | Ai_search_instance x -> x.tags_updated_at
+    | Ai_search_namespace x -> x.tags_updated_at
+    | Alerting_policy x -> x.tags_updated_at
+    | Alerting_webhook x -> x.tags_updated_at
+    | Api_gateway_operation x -> x.tags_updated_at
+    | App_library_application x -> x.tags_updated_at
+    | Cloudflared_tunnel x -> x.tags_updated_at
+    | Custom_certificate x -> x.tags_updated_at
+    | Custom_hostname x -> x.tags_updated_at
+    | Cws_deployment x -> x.tags_updated_at
+    | Cws_policy x -> x.tags_updated_at
+    | Cws_policy_set x -> x.tags_updated_at
+    | Cws_workload x -> x.tags_updated_at
+    | D1_database x -> x.tags_updated_at
+    | Device x -> x.tags_updated_at
+    | Dns_record x -> x.tags_updated_at
+    | Durable_object_namespace x -> x.tags_updated_at
+    | Gateway_list x -> x.tags_updated_at
+    | Gateway_rule x -> x.tags_updated_at
+    | Healthcheck x -> x.tags_updated_at
+    | Image x -> x.tags_updated_at
+    | Infrastructure_target x -> x.tags_updated_at
+    | Kv_namespace x -> x.tags_updated_at
+    | Load_balancer x -> x.tags_updated_at
+    | Load_balancer_monitor x -> x.tags_updated_at
+    | Load_balancer_pool x -> x.tags_updated_at
+    | Managed_client_certificate x -> x.tags_updated_at
+    | Namespace_worker x -> x.tags_updated_at
+    | Pages_project x -> x.tags_updated_at
+    | Queue x -> x.tags_updated_at
+    | R2_bucket x -> x.tags_updated_at
+    | Resource_share x -> x.tags_updated_at
+    | Stream_live_input x -> x.tags_updated_at
+    | Stream_video x -> x.tags_updated_at
+    | Vectorize_index x -> x.tags_updated_at
+    | Worker x -> x.tags_updated_at
+    | Worker_route x -> x.tags_updated_at
+    | Worker_version x -> x.tags_updated_at
+    | Zone x -> x.tags_updated_at
+    | Zone_ruleset x -> x.tags_updated_at
+    | Other j ->
+        (Cloudflare_runtime.Tagged.case Shared__.jsont j).tags_updated_at
 end
 
 module Account_or_zone = struct

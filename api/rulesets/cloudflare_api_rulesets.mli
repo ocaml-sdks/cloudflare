@@ -119,6 +119,58 @@ module Account_or_zone : sig
   (** JSON codec. *)
 end
 
+(** Type of the [headers] member of {!Block_rule_action_parameters_response.t}. *)
+module Response_header : sig
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [object]. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The response to show when the block is applied. *)
+module Block_rule_action_parameters_response : sig
+  type t = {
+    content : string;
+        (** The content to return.
+
+Example: [{   "success": false,   "error": "you have been blocked" }]. *)
+    content_type : string;
+        (** The type of the content to return.
+
+Example: [application/json]. *)
+    headers : Response_header.t list option;
+        (** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. *)
+    status_code : int;  (** The status code to return. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    content:string ->
+    content_type:string ->
+    ?headers:Response_header.t list ->
+    status_code:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [action_parameters] member of {!Block_rule.t}. *)
+module Block_rule_action_parameters : sig
+  type t = {
+    response : Block_rule_action_parameters_response.t option;
+        (** The response to show when the block is applied. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?response:Block_rule_action_parameters_response.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Configuration for exposed credential checking. *)
 module Rule_exposed_credential_check : sig
   type t = {
@@ -210,89 +262,117 @@ Example: [my-score]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [headers] member of {!Block_rule_action_parameters_response.t}. *)
-module Response_header : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [object]. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The response to show when the block is applied. *)
-module Block_rule_action_parameters_response : sig
-  type t = {
-    content : string;
-        (** The content to return.
-
-Example: [{   "success": false,   "error": "you have been blocked" }]. *)
-    content_type : string;
-        (** The type of the content to return.
-
-Example: [application/json]. *)
-    headers : Response_header.t list option;
-        (** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. *)
-    status_code : int;  (** The status code to return. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    content:string ->
-    content_type:string ->
-    ?headers:Response_header.t list ->
-    status_code:int ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [action_parameters] member of {!Block_rule.t}. *)
-module Block_rule_action_parameters : sig
-  type t = {
-    response : Block_rule_action_parameters_response.t option;
-        (** The response to show when the block is applied. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?response:Block_rule_action_parameters_response.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Members specific to [action = "block"] in {!Request_rule.t}. *)
 module Block_rule : sig
   type t = {
+    action : string option;
     action_parameters : Block_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;  (** Example: [Block the request.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Block_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "challenge"] in {!Request_rule.t}. *)
 module Challenge_rule : sig
   type t = {
+    action : string option;
     action_parameters : Jsont.json option;
         (** The parameters configuring the rule's action. *)
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Issue an Interactive Challenge if the visitor has not solved an Interactive Challenge prior to the request.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  val make :
+    ?action:string ->
+    ?action_parameters:Jsont.json ->
+    ?categories:string list ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -354,38 +434,118 @@ module Compress_response_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "compress_response"] in {!Request_rule.t}. *)
 module Compress_response_rule : sig
   type t = {
+    action : string option;
     action_parameters : Compress_response_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Modify the compression algorithm used in the response.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Compress_response_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "ddos_dynamic"] in {!Request_rule.t}. *)
 module Ddos_dynamic_rule : sig
   type t = {
+    action : string option;
     action_parameters : Jsont.json option;
         (** The parameters configuring the rule's action. *)
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Perform a specific action according to a set of internal guidelines defined by Cloudflare.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  val make :
+    ?action:string ->
+    ?action_parameters:Jsont.json ->
+    ?categories:string list ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -558,66 +718,230 @@ module Execute_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "execute"] in {!Request_rule.t}. *)
 module Execute_rule : sig
   type t = {
+    action : string option;
     action_parameters : Execute_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;  (** Example: [Execute another ruleset.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Execute_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "force_connection_close"] in {!Request_rule.t}. *)
 module Force_connection_close_rule : sig
   type t = {
+    action : string option;
     action_parameters : Jsont.json option;
         (** The parameters configuring the rule's action. *)
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  val make :
+    ?action:string ->
+    ?action_parameters:Jsont.json ->
+    ?categories:string list ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "js_challenge"] in {!Request_rule.t}. *)
 module Js_challenge_rule : sig
   type t = {
+    action : string option;
     action_parameters : Jsont.json option;
         (** The parameters configuring the rule's action. *)
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  val make :
+    ?action:string ->
+    ?action_parameters:Jsont.json ->
+    ?categories:string list ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "log"] in {!Request_rule.t}. *)
 module Log_rule : sig
   type t = {
+    action : string option;
     action_parameters : Jsont.json option;
         (** The parameters configuring the rule's action. *)
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;  (** Example: [Log the request.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  val make :
+    ?action:string ->
+    ?action_parameters:Jsont.json ->
+    ?categories:string list ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -738,37 +1062,117 @@ module Log_custom_field_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "log_custom_field"] in {!Request_rule.t}. *)
 module Log_custom_field_rule : sig
   type t = {
+    action : string option;
     action_parameters : Log_custom_field_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Log additional custom fields.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Log_custom_field_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "managed_challenge"] in {!Request_rule.t}. *)
 module Managed_challenge_rule : sig
   type t = {
+    action : string option;
     action_parameters : Jsont.json option;
         (** The parameters configuring the rule's action. *)
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  val make :
+    ?action:string ->
+    ?action_parameters:Jsont.json ->
+    ?categories:string list ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -859,19 +1263,57 @@ module Redirect_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "redirect"] in {!Request_rule.t}. *)
 module Redirect_rule : sig
   type t = {
+    action : string option;
     action_parameters : Redirect_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;  (** Example: [Redirect the request.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Redirect_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1069,20 +1511,58 @@ Example: [{"client-http-version":{"expression":"http.request.version","operation
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "rewrite"] in {!Request_rule.t}. *)
 module Rewrite_rule : sig
   type t = {
+    action : string option;
     action_parameters : Rewrite_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Rewrite properties of the request or response.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Rewrite_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1146,20 +1626,58 @@ Example: [static.example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "route"] in {!Request_rule.t}. *)
 module Route_rule : sig
   type t = {
+    action : string option;
     action_parameters : Route_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Select an origin server to route the request to.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Route_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1181,20 +1699,58 @@ Example: [3]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "score"] in {!Request_rule.t}. *)
 module Score_rule : sig
   type t = {
+    action : string option;
     action_parameters : Score_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Increment the cumulative score.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Score_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1247,20 +1803,58 @@ module Serve_error_rule_action_parameters : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [action = "serve_error"] in {!Request_rule.t}. *)
 module Serve_error_rule : sig
   type t = {
+    action : string option;
     action_parameters : Serve_error_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Customize the serving of errors.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Serve_error_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1485,20 +2079,58 @@ module Set_cache_control_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "set_cache_control"] in {!Request_rule.t}. *)
 module Set_cache_control_rule : sig
   type t = {
+    action : string option;
     action_parameters : Set_cache_control_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Modify the cache-control header directives in an Origin response.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Set_cache_control_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2084,20 +2716,58 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "set_cache_settings"] in {!Request_rule.t}. *)
 module Set_cache_settings_rule : sig
   type t = {
+    action : string option;
     action_parameters : Set_cache_settings_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Configure settings for how the response is cached.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Set_cache_settings_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2313,20 +2983,58 @@ module Set_cache_tags_rule_action_parameters : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [action = "set_cache_tags"] in {!Request_rule.t}. *)
 module Set_cache_tags_rule : sig
   type t = {
+    action : string option;
     action_parameters : Set_cache_tags_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Modify the cache tags associated with the response.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Set_cache_tags_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2585,20 +3293,58 @@ Example: [["c2pa","mcp-server-client"]]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "set_config"] in {!Request_rule.t}. *)
 module Set_config_rule : sig
   type t = {
+    action : string option;
     action_parameters : Set_config_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Configure settings for the request and response.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
     ?action_parameters:Set_config_rule_action_parameters.t ->
+    ?categories:string list ->
     ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2700,88 +3446,13 @@ Example: [{"4814384a9e5d4991b9815dcfc25d2f1f":["8ac8bc2a661e475d940980f9317f28e1
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [action = "skip"] in {!Request_rule.t}. *)
 module Skip_rule : sig
   type t = {
+    action : string option;
     action_parameters : Skip_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
     description : string option;
         (** Example: [Skip executing rulesets, rules, phases, and other products.]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?action_parameters:Skip_rule_action_parameters.t ->
-    ?description:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [action_parameters] member of {!Transform_response_html_rule.t}. *)
-module Transform_response_html_rule_action_parameters : sig
-  type t = {
-    link_maze : Jsont.json;
-        (** Enables the link maze transformation on the response. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : link_maze:Jsont.json -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Members specific to [action = "transform_response_html"] in {!Request_rule.t}. *)
-module Transform_response_html_rule : sig
-  type t = {
-    action_parameters : Transform_response_html_rule_action_parameters.t option;
-    description : string option;
-        (** Example: [Apply a HTML transformation to the response.]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?action_parameters:Transform_response_html_rule_action_parameters.t ->
-    ?description:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [rules] member of {!Create_body.t}. *)
-module Request_rule : sig
-  type case =
-    | Block of Block_rule.t
-    | Challenge of Challenge_rule.t
-    | Compress_response of Compress_response_rule.t
-    | Ddos_dynamic of Ddos_dynamic_rule.t
-    | Execute of Execute_rule.t
-    | Force_connection_close of Force_connection_close_rule.t
-    | Js_challenge of Js_challenge_rule.t
-    | Log of Log_rule.t
-    | Log_custom_field of Log_custom_field_rule.t
-    | Managed_challenge of Managed_challenge_rule.t
-    | Redirect of Redirect_rule.t
-    | Rewrite of Rewrite_rule.t
-    | Route of Route_rule.t
-    | Score of Score_rule.t
-    | Serve_error of Serve_error_rule.t
-    | Set_cache_control of Set_cache_control_rule.t
-    | Set_cache_settings of Set_cache_settings_rule.t
-    | Set_cache_tags of Set_cache_tags_rule.t
-    | Set_config of Set_config_rule.t
-    | Skip of Skip_rule.t
-    | Transform_response_html of Transform_response_html_rule.t
-    | Other of Jsont.json
-        (** A [action] that was not known when these bindings were generated: the
-            object's members other than the common ones, [action] included. *)
-
-  type t = {
-    categories : string list option;  (** The categories of the rule. *)
     enabled : bool option;
     exposed_credential_check : Rule_exposed_credential_check.t option;
         (** Configuration for exposed credential checking. *)
@@ -2808,14 +3479,16 @@ Example: [my_ref]. *)
     version : string;  (** The version of the rule.
 
 Example: [1]. *)
-    action : case;  (** The member [action] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?action:string ->
+    ?action_parameters:Skip_rule_action_parameters.t ->
     ?categories:string list ->
+    ?description:string ->
     ?enabled:bool ->
     ?exposed_credential_check:Rule_exposed_credential_check.t ->
     ?expression:string ->
@@ -2825,10 +3498,175 @@ Example: [1]. *)
     ?ratelimit:Rule_ratelimit.t ->
     ?ref:string ->
     ?version:string ->
-    action:case ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [action_parameters] member of {!Transform_response_html_rule.t}. *)
+module Transform_response_html_rule_action_parameters : sig
+  type t = {
+    link_maze : Jsont.json;
+        (** Enables the link maze transformation on the response. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : link_maze:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Transform_response_html_rule : sig
+  type t = {
+    action : string option;
+    action_parameters : Transform_response_html_rule_action_parameters.t option;
+    categories : string list option;  (** The categories of the rule. *)
+    description : string option;
+        (** Example: [Apply a HTML transformation to the response.]. *)
+    enabled : bool option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+        (** Configuration for exposed credential checking. *)
+    expression : string option;
+        (** The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+    id : string option;
+        (** The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+    last_updated : Ptime.t option;
+        (** The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+    logging : Rule_logging.t option;
+        (** An object configuring the rule's logging behavior. *)
+    ratelimit : Rule_ratelimit.t option;
+        (** An object configuring the rule's rate limit behavior. *)
+    ref : string option;
+        (** The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+    version : string;  (** The version of the rule.
+
+Example: [1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?action_parameters:Transform_response_html_rule_action_parameters.t ->
+    ?categories:string list ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:Ptime.t ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [rules] member of {!Create_body.t}. *)
+module Request_rule : sig
+  type t =
+    | Block of Block_rule.t  (** [action = "block"] *)
+    | Challenge of Challenge_rule.t  (** [action = "challenge"] *)
+    | Compress_response of Compress_response_rule.t
+        (** [action = "compress_response"] *)
+    | Ddos_dynamic of Ddos_dynamic_rule.t  (** [action = "ddos_dynamic"] *)
+    | Execute of Execute_rule.t  (** [action = "execute"] *)
+    | Force_connection_close of Force_connection_close_rule.t
+        (** [action = "force_connection_close"] *)
+    | Js_challenge of Js_challenge_rule.t  (** [action = "js_challenge"] *)
+    | Log of Log_rule.t  (** [action = "log"] *)
+    | Log_custom_field of Log_custom_field_rule.t
+        (** [action = "log_custom_field"] *)
+    | Managed_challenge of Managed_challenge_rule.t
+        (** [action = "managed_challenge"] *)
+    | Redirect of Redirect_rule.t  (** [action = "redirect"] *)
+    | Rewrite of Rewrite_rule.t  (** [action = "rewrite"] *)
+    | Route of Route_rule.t  (** [action = "route"] *)
+    | Score of Score_rule.t  (** [action = "score"] *)
+    | Serve_error of Serve_error_rule.t  (** [action = "serve_error"] *)
+    | Set_cache_control of Set_cache_control_rule.t
+        (** [action = "set_cache_control"] *)
+    | Set_cache_settings of Set_cache_settings_rule.t
+        (** [action = "set_cache_settings"] *)
+    | Set_cache_tags of Set_cache_tags_rule.t
+        (** [action = "set_cache_tags"] *)
+    | Set_config of Set_config_rule.t  (** [action = "set_config"] *)
+    | Skip of Skip_rule.t  (** [action = "skip"] *)
+    | Transform_response_html of Transform_response_html_rule.t
+        (** [action = "transform_response_html"] *)
+    | Other of Jsont.json
+        (** An object whose [action] was not known when these bindings were
+            generated, whole. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val categories : t -> string list option
+  (** The member [categories], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The categories of the rule. *)
+
+  val exposed_credential_check : t -> Rule_exposed_credential_check.t option
+  (** The member [exposed_credential_check], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+Configuration for exposed credential checking. *)
+
+  val expression : t -> string option
+  (** The member [expression], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The expression defining which traffic will match the rule.
+
+Example: [ip.src eq 1.1.1.1]. *)
+
+  val id : t -> string option
+  (** The member [id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The unique ID of the rule.
+
+Example: [3a03d665bac047339bb530ecb439a90d]. *)
+
+  val last_updated : t -> Ptime.t option
+  (** The member [last_updated], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The timestamp of when the rule was last modified.
+
+Example: [2000-01-01T00:00:00Z]. *)
+
+  val logging : t -> Rule_logging.t option
+  (** The member [logging], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+An object configuring the rule's logging behavior. *)
+
+  val ratelimit : t -> Rule_ratelimit.t option
+  (** The member [ratelimit], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+An object configuring the rule's rate limit behavior. *)
+
+  val ref : t -> string option
+  (** The member [ref], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The reference of the rule (the rule's ID by default).
+
+Example: [my_ref]. *)
+
+  val version : t -> string
+  (** The member [version], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The version of the rule.
+
+Example: [1]. *)
 end
 
 (** A ruleset object. *)
@@ -2875,30 +3713,404 @@ Example: [http_request_firewall_custom]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "block"] in {!Response_rule.t}. *)
+module Block_rule_members : sig
+  type t = {
+    action_parameters : Block_rule_action_parameters.t option;
+    description : string option;  (** Example: [Block the request.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Block_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "challenge"] in {!Response_rule.t}. *)
+module Challenge_rule_members : sig
+  type t = {
+    action_parameters : Jsont.json option;
+        (** The parameters configuring the rule's action. *)
+    description : string option;
+        (** Example: [Issue an Interactive Challenge if the visitor has not solved an Interactive Challenge prior to the request.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "compress_response"] in {!Response_rule.t}. *)
+module Compress_response_rule_members : sig
+  type t = {
+    action_parameters : Compress_response_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Modify the compression algorithm used in the response.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Compress_response_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "ddos_dynamic"] in {!Response_rule.t}. *)
+module Ddos_dynamic_rule_members : sig
+  type t = {
+    action_parameters : Jsont.json option;
+        (** The parameters configuring the rule's action. *)
+    description : string option;
+        (** Example: [Perform a specific action according to a set of internal guidelines defined by Cloudflare.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "execute"] in {!Response_rule.t}. *)
+module Execute_rule_members : sig
+  type t = {
+    action_parameters : Execute_rule_action_parameters.t option;
+    description : string option;  (** Example: [Execute another ruleset.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Execute_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "force_connection_close"] in {!Response_rule.t}. *)
+module Force_connection_close_rule_members : sig
+  type t = {
+    action_parameters : Jsont.json option;
+        (** The parameters configuring the rule's action. *)
+    description : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "js_challenge"] in {!Response_rule.t}. *)
+module Js_challenge_rule_members : sig
+  type t = {
+    action_parameters : Jsont.json option;
+        (** The parameters configuring the rule's action. *)
+    description : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "log"] in {!Response_rule.t}. *)
+module Log_rule_members : sig
+  type t = {
+    action_parameters : Jsont.json option;
+        (** The parameters configuring the rule's action. *)
+    description : string option;  (** Example: [Log the request.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "log_custom_field"] in {!Response_rule.t}. *)
+module Log_custom_field_rule_members : sig
+  type t = {
+    action_parameters : Log_custom_field_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Log additional custom fields.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Log_custom_field_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "managed_challenge"] in {!Response_rule.t}. *)
+module Managed_challenge_rule_members : sig
+  type t = {
+    action_parameters : Jsont.json option;
+        (** The parameters configuring the rule's action. *)
+    description : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "redirect"] in {!Response_rule.t}. *)
+module Redirect_rule_members : sig
+  type t = {
+    action_parameters : Redirect_rule_action_parameters.t option;
+    description : string option;  (** Example: [Redirect the request.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Redirect_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "rewrite"] in {!Response_rule.t}. *)
+module Rewrite_rule_members : sig
+  type t = {
+    action_parameters : Rewrite_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Rewrite properties of the request or response.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Rewrite_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "route"] in {!Response_rule.t}. *)
+module Route_rule_members : sig
+  type t = {
+    action_parameters : Route_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Select an origin server to route the request to.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Route_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "score"] in {!Response_rule.t}. *)
+module Score_rule_members : sig
+  type t = {
+    action_parameters : Score_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Increment the cumulative score.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Score_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "serve_error"] in {!Response_rule.t}. *)
+module Serve_error_rule_members : sig
+  type t = {
+    action_parameters : Serve_error_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Customize the serving of errors.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Serve_error_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "set_cache_control"] in {!Response_rule.t}. *)
+module Set_cache_control_rule_members : sig
+  type t = {
+    action_parameters : Set_cache_control_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Modify the cache-control header directives in an Origin response.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Set_cache_control_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "set_cache_settings"] in {!Response_rule.t}. *)
+module Set_cache_settings_rule_members : sig
+  type t = {
+    action_parameters : Set_cache_settings_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Configure settings for how the response is cached.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Set_cache_settings_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "set_cache_tags"] in {!Response_rule.t}. *)
+module Set_cache_tags_rule_members : sig
+  type t = {
+    action_parameters : Set_cache_tags_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Modify the cache tags associated with the response.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Set_cache_tags_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "set_config"] in {!Response_rule.t}. *)
+module Set_config_rule_members : sig
+  type t = {
+    action_parameters : Set_config_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Configure settings for the request and response.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Set_config_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "skip"] in {!Response_rule.t}. *)
+module Skip_rule_members : sig
+  type t = {
+    action_parameters : Skip_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Skip executing rulesets, rules, phases, and other products.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Skip_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Members specific to [action = "transform_response_html"] in {!Response_rule.t}. *)
+module Transform_response_html_rule_members : sig
+  type t = {
+    action_parameters : Transform_response_html_rule_action_parameters.t option;
+    description : string option;
+        (** Example: [Apply a HTML transformation to the response.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Transform_response_html_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [rules] member of {!Create_result_with_id.t}. *)
 module Response_rule : sig
   type case =
-    | Block of Block_rule.t
-    | Challenge of Challenge_rule.t
-    | Compress_response of Compress_response_rule.t
-    | Ddos_dynamic of Ddos_dynamic_rule.t
-    | Execute of Execute_rule.t
-    | Force_connection_close of Force_connection_close_rule.t
-    | Js_challenge of Js_challenge_rule.t
-    | Log of Log_rule.t
-    | Log_custom_field of Log_custom_field_rule.t
-    | Managed_challenge of Managed_challenge_rule.t
-    | Redirect of Redirect_rule.t
-    | Rewrite of Rewrite_rule.t
-    | Route of Route_rule.t
-    | Score of Score_rule.t
-    | Serve_error of Serve_error_rule.t
-    | Set_cache_control of Set_cache_control_rule.t
-    | Set_cache_settings of Set_cache_settings_rule.t
-    | Set_cache_tags of Set_cache_tags_rule.t
-    | Set_config of Set_config_rule.t
-    | Skip of Skip_rule.t
-    | Transform_response_html of Transform_response_html_rule.t
+    | Block of Block_rule_members.t
+    | Challenge of Challenge_rule_members.t
+    | Compress_response of Compress_response_rule_members.t
+    | Ddos_dynamic of Ddos_dynamic_rule_members.t
+    | Execute of Execute_rule_members.t
+    | Force_connection_close of Force_connection_close_rule_members.t
+    | Js_challenge of Js_challenge_rule_members.t
+    | Log of Log_rule_members.t
+    | Log_custom_field of Log_custom_field_rule_members.t
+    | Managed_challenge of Managed_challenge_rule_members.t
+    | Redirect of Redirect_rule_members.t
+    | Rewrite of Rewrite_rule_members.t
+    | Route of Route_rule_members.t
+    | Score of Score_rule_members.t
+    | Serve_error of Serve_error_rule_members.t
+    | Set_cache_control of Set_cache_control_rule_members.t
+    | Set_cache_settings of Set_cache_settings_rule_members.t
+    | Set_cache_tags of Set_cache_tags_rule_members.t
+    | Set_config of Set_config_rule_members.t
+    | Skip of Skip_rule_members.t
+    | Transform_response_html of Transform_response_html_rule_members.t
     | Other of Jsont.json
         (** A [action] that was not known when these bindings were generated: the
             object's members other than the common ones, [action] included. *)
