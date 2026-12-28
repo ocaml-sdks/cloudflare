@@ -6,7 +6,7 @@ Cloudflare's REST API. Calling such a function sends nothing: it returns an
 response. A **runner** sends it. There is one runner per I/O library:
 
 - `Cloudflare_lwt` (package `cloudflare-api-lwt`), for Lwt, natively
-  (with httpc, or libcurl or cohttp) or in a Worker (with `fetch`);
+  (with httpc, or libcurl) or in a Worker (with `fetch`);
 - `Cloudflare_eio` (`cloudflare-api-eio`), for Eio;
 - `Cloudflare_async` (`cloudflare-api-async`), for Async.
 
@@ -39,7 +39,7 @@ record, so `zone.id` and `r.name` are ordinary field accesses.
 
 A native program needs no other library: the requests go through httpc
 ([navette](https://github.com/ocaml-sdks/navette)), unless the program
-links another backend, `openapi-lwt-curl` or `openapi-lwt-cohttp`. In a
+links another backend, `openapi-lwt-curl`. In a
 Worker, link `openapi-lwt-js`, which uses `fetch`.
 
 ## Finding an operation
@@ -329,7 +329,6 @@ How connections are reused depends on the backend:
   of connections too. Requests that must not be sent twice and streamed
   uploads get a connection of their own.
 - In a Worker, `fetch` manages its own connections.
-- The cohttp backend opens a connection for each request.
 
 ## Eio
 

@@ -20,15 +20,15 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#47cd1e64fd4668b6c8b9c23f4f32ae34afb6a1cf
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#3f902fe3ab894228e86054adce6033b1cbdeb76d
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
-            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#d46cc048e2d8cc9460f99e288507e29528568437
           done
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#382e434d7c744c74b92e948f29c22da5fdb8fcdc
       - run: >
           opam install --deps-only --with-test ./cloudflare-api.opam
           ./cloudflare-api-lwt.opam ./cloudflare-api-eio.opam
@@ -37,9 +37,8 @@ jobs:
           ./cloudflare-services-async.opam ./cloudflare-gen.opam
       # Not dependencies of any package (--deps-only above would only
       # install their dependencies): gen/gen-api.sh and gen/gen-workers.sh
-      # format their output; eio_main runs the Eio checks; some examples and
-      # checks link the cohttp backend too.
-      - run: opam install ocamlformat.0.30.0 eio_main openapi-lwt-cohttp
+      # format their output; eio_main runs the Eio checks.
+      - run: opam install ocamlformat.0.30.0 eio_main
       # The opam files (generated from dune-project) as opam-repository
       # checks them.
       - run: opam lint *.opam
@@ -51,19 +50,19 @@ jobs:
       # Native examples and README snippet must compile.
       - run: >
           opam exec -- dune build
-          ./examples/dns_records/native.exe ./examples/dns_records/native_cohttp.exe
+          ./examples/dns_records/native.exe
           ./examples/zone_report/zone_report.exe ./examples/r2_copy/r2_copy.exe
           ./test/readme/quick_rest.exe
       # Cloudflare's instances of the runners against a fault-injection
       # server (envelope, CLOUDFLARE_* settings, services through a client;
       # retries and timeouts are checked in openapi-gen).
       - run: |
-          opam exec -- dune build ./checks/robust_check/native.exe ./checks/robust_check/native_cohttp.exe ./checks/robust_check/native_eio.exe ./checks/robust_check/native_async.exe
+          opam exec -- dune build ./checks/robust_check/native.exe ./checks/robust_check/native_eio.exe ./checks/robust_check/native_async.exe
           python3 checks/robust_check/fault_server.py 8787 &
           SERVER_PID=$!
           trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
           sleep 1
-          for v in native native_cohttp native_eio native_async; do
+          for v in native native_eio native_async; do
             echo "== $v"
             ./_build/default/checks/robust_check/$v.exe http://127.0.0.1:8787 | tee $v.txt
             grep -q "all at base_url: true" $v.txt
@@ -71,8 +70,7 @@ jobs:
             grep -v '^ ' $v.txt | sed -E 's/^(.{34}) (ok|error)[^ ]*.*/\1 \2/' > $v.outcomes
           done
           test "$(grep -c 'ok, server saw' native.txt)" -ge 2
-          # All four native runners behave identically, case by case.
-          diff native.outcomes native_cohttp.outcomes
+          # The three native runners behave identically, case by case.
           diff native.outcomes native_eio.outcomes
           diff native.outcomes native_async.outcomes
       # api/, and the page that lists its areas, must be what
@@ -100,15 +98,15 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#47cd1e64fd4668b6c8b9c23f4f32ae34afb6a1cf
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#3f902fe3ab894228e86054adce6033b1cbdeb76d
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
-            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#d46cc048e2d8cc9460f99e288507e29528568437
           done
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#382e434d7c744c74b92e948f29c22da5fdb8fcdc
       - run: >
           opam install ./cloudflare-api.opam ./cloudflare-api-lwt.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
@@ -132,15 +130,15 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#47cd1e64fd4668b6c8b9c23f4f32ae34afb6a1cf
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#3f902fe3ab894228e86054adce6033b1cbdeb76d
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
-            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#d46cc048e2d8cc9460f99e288507e29528568437
           done
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#382e434d7c744c74b92e948f29c22da5fdb8fcdc
       - run: >
           opam install --deps-only ./cloudflare-api.opam ./cloudflare-api-lwt.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
@@ -166,15 +164,15 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#47cd1e64fd4668b6c8b9c23f4f32ae34afb6a1cf
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#3f902fe3ab894228e86054adce6033b1cbdeb76d
       # navette's packages, which the runtime and the runners depend on
       # (httpc sends the requests), are not released either: pinned to a
       # commit, as the version 0.1 that they ask for.
       - run: |
-          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
-            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#3dbb69bcbc1fe30068c9e5199c58bc0f8befd322
+          for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" git+https://github.com/ocaml-sdks/navette.git#d46cc048e2d8cc9460f99e288507e29528568437
           done
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#382e434d7c744c74b92e948f29c22da5fdb8fcdc
       # All the packages' dependencies (dune build @install builds them
       # all).
       - run: opam install --deps-only ./*.opam

@@ -15,9 +15,8 @@ let count_records ~zone_id =
 ]}
 
 Natively, the requests go through httpc, openapi-lwt's default backend,
-unless the program links another one:
-{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-curl/index.html}openapi-lwt-curl} or
-{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-cohttp/index.html}openapi-lwt-cohttp}. A Worker links
+unless the program links another one,
+{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-curl/index.html}openapi-lwt-curl}. A Worker links
 {{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-js/index.html}openapi-lwt-js}.
 
 {1 Where to start}

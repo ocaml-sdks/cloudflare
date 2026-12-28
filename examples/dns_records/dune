@@ -10,14 +10,6 @@
  (modules native)
  (libraries dns_records cloudflare-api.zones lwt.unix))
 
-; The same program with the cohttp-lwt-unix backend.
-(rule (copy native.ml native_cohttp.ml))
-
-(executable
- (name native_cohttp)
- (modules native_cohttp)
- (libraries dns_records openapi-lwt-cohttp cloudflare-api.zones lwt.unix))
-
 (executable
  (name worker)
  (modules worker)

@@ -1,6 +1,6 @@
 ; Cloudflare's API with openapi-lwt (a virtual library): httpc by default,
-; or openapi-lwt-curl, openapi-lwt-cohttp, or openapi-lwt-js (fetch, for
-; js_of_ocaml / wasm_of_ocaml).
+; or openapi-lwt-curl, or openapi-lwt-js (fetch, for js_of_ocaml /
+; wasm_of_ocaml).
 (library
  (name cloudflare_lwt)
  (public_name cloudflare-api-lwt)

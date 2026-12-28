@@ -13,8 +13,7 @@
 
     The same code runs natively and in a Worker or a browser. Natively,
     the requests go through httpc, openapi-lwt's default backend, unless
-    the program links another one, [openapi-lwt-curl] or
-    [openapi-lwt-cohttp]. Compiled with js_of_ocaml or wasm_of_ocaml, the
+    the program links another one, [openapi-lwt-curl]. Compiled with js_of_ocaml or wasm_of_ocaml, the
     program links [openapi-lwt-js], which uses [fetch].
 
     A request that fails makes its promise fail with {!Error}, which is

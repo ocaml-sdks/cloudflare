@@ -27,10 +27,10 @@ What has been checked, how, and when. The programs are in `checks/`,
 - **Runners against failures.** openapi-gen's `checks/robust`, in its
   own CI, checks retries, `Retry-After`, timeouts, streamed bodies and
   early answers against a fault-injection server, with every runner:
-  httpc, curl, cohttp, fetch in node, Eio and Async. Here,
+  httpc, curl, fetch in node, Eio and Async. Here,
   `checks/robust_check` checks Cloudflare's instances of the runners: the
   response envelope, the `CLOUDFLARE_*` settings, and services through a
-  client. CI runs it natively, with all four native runners, and checks
+  client. CI runs it natively, with the three native runners, and checks
   that they behave the same, case by case.
 - **The example Workers** (`checks/examples_run.sh`) run under `wrangler
   dev`, with local storage and no account, under both compilers. Their
